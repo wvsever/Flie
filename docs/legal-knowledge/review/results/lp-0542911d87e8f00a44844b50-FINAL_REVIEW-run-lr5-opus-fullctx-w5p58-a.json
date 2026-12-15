@@ -1,0 +1,392 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0542911d87e8f00a44844b50",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w5p58-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4fa7e800d88518a050a3980656499f58d63c5176",
+  "startedAt": "2026-12-12T00:17:10Z",
+  "completedAt": "2026-12-12T00:19:14Z",
+  "assigned": [
+    "lk-04962908-1428-44b4-9c82-48a8430488b0",
+    "lk-39fb0d38-5c12-4477-b459-56f132054553",
+    "lk-5e8a94ca-a660-463c-b343-e5bf1b4c04e4",
+    "lk-6d162466-df3d-4e21-9845-6769164a077a",
+    "lk-bd81063a-f1d4-4e7d-9f43-bb2df75afc68",
+    "lk-cbb0edbb-19cd-4d64-be28-8eca53a05867",
+    "lk-f19c68bc-a7bb-4e08-b13a-3dd5fd746acc",
+    "lk-f7cb73bd-ec84-418a-a547-8644c449450b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-04962908-1428-44b4-9c82-48a8430488b0",
+      "inputSha256": "6f87f06160a7deb2013bf694c8ad790ff7760f3f23e4c634a078b1a329237e6b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c568ebabe89c7b8a7b5118f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c094245ae73cb7cce723c8ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbd6932a9b57f52753c0be8d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6f87f06160a7deb2013bf694c8ad790ff7760f3f23e4c634a078b1a329237e6b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every employer of workers in Belgium, including construction companies, under the Public Holidays Act.",
+        "blind": true
+      },
+      "notes": "Article 143 checked against the archived Social Penal Code text and against article 13, paragraphs 1 and 2, of the Public Holidays Act 1974 (archived, read): items 1 and 2, the 15 December deadline, the attachment to the work rules, the level 1 wording and the multiplication of the fine all match. Item 1 now names only the employer after the 2024 amendment. Negative scenario: a notice posted on 10 December, signed and dated, with replacement days and compensatory-rest rules, does not trigger item 1(a)."
+    },
+    {
+      "propositionId": "lk-39fb0d38-5c12-4477-b459-56f132054553",
+      "inputSha256": "31d6a4548ccdcf2927f480df810cd09b6d436ce3ea9ad877dac6021b8f0530ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-979223ca757177a52820d1d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-257b04d0de4d21d197c9162a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-814574f54593a52254b3c360",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 7 October 2022 partially transposing Directive (EU) 2019/1152 (not archived; the cases provided by law stay unknown, as the record says)"
+      ],
+      "attestation": {
+        "propositionSha256": "31d6a4548ccdcf2927f480df810cd09b6d436ce3ea9ad877dac6021b8f0530ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any employer of workers in Belgium, including construction companies.",
+        "blind": true
+      },
+      "notes": "Article 174/1 verified word for word; the reserve for cases provided by law is kept and the unread Act of 7 October 2022 is stated as a limitation. Insertion date 10 November 2022 matches the footnote. Negative scenario: an employer that does not forbid other work and does not treat the worker unfavourably for it commits no offence under this article."
+    },
+    {
+      "propositionId": "lk-5e8a94ca-a660-463c-b343-e5bf1b4c04e4",
+      "inputSha256": "a99f8515c8d466a2a6b67ba9363bac89b414b25e04650910f4f29ec41a4a2003",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record says the length of the period over which the average weekly working time must be respected remains unknown because article 20bis of the Labour Act of 16 March 1971 was not read. That article is archived (labour-act-1971, passage p-3187d811727ce7eb439c21fa): article 20bis, paragraph 1, 1°, sets a reference period of one calendar year unless another period of twelve consecutive months is fixed, and neither the work rules nor a collective agreement may derogate from it. The retention anchor in the record is correct; only the statement that the length is unknown is outdated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e15"],
+          "proposedCorrection": "Replace 'the length remains unknown' with: under article 20bis, paragraph 1, 1°, of the Labour Act (labour-act-1971, p-3187d811727ce7eb439c21fa) the reference period is a calendar year unless another period of twelve consecutive months is fixed, so the notice is kept until six months after the end of that period.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9fbbfac2e3d19a669c82167e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcb6faac0c1685fa6c54b2fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3131339ad727fd1b9b81e856",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4c41570ac6046f041091d11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0397a79e945492870dc25f2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83fbcc521b5b16f817cf2bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fd53ed5abc9ae7491e10405",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab9259e574e50e6d29c546af",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3544c67f2f558086927ae262",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b870cd2065df1fdddc351c1c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a99f8515c8d466a2a6b67ba9363bac89b414b25e04650910f4f29ec41a4a2003",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers that use flexible schedules under article 20bis of the Labour Act or temporarily change working hours under a working-time derogation.",
+        "blind": true
+      },
+      "notes": "Article 202, paragraphs 1 and 2, and articles 14 and 14bis of the Work Rules Act verified against the archived texts; actor, 24-hour and seven-day posting terms, posting duration and retention anchor match. No electronic alternative found in the archived Work Rules Act. One MINOR: the reference-period length is readable in archived article 20bis of the Labour Act. Negative scenario: an employer that does not apply article 20bis and makes no temporary change of start, end or rest times has no notice duty under this article."
+    },
+    {
+      "propositionId": "lk-6d162466-df3d-4e21-9845-6769164a077a",
+      "inputSha256": "89c8bda01dbd71f6655df8ee5956fb90222f5ff8ede563bc523b2002a9fa7803",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5b47b27ed0d27e5284536f9d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-dde65a1ad62c83b30afffae9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be5f0ccb31b15b8d34897b36",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Recovery Act of 22 January 1985 containing social provisions and its implementing royal decrees (not archived; the content of the right stays unknown, as the record says)"
+      ],
+      "attestation": {
+        "propositionSha256": "89c8bda01dbd71f6655df8ee5956fb90222f5ff8ede563bc523b2002a9fa7803",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any employer of workers in Belgium, including construction companies.",
+        "blind": true
+      },
+      "notes": "Article 149 verified word for word, including the 2022 addition and the multiplied fine. The record keeps the content of the right in the unread Recovery Act, its royal decrees and the collective agreements and does not overstate it. Negative scenario: refusing a request that does not meet the conditions of those instruments is not an offence under this article."
+    },
+    {
+      "propositionId": "lk-bd81063a-f1d4-4e7d-9f43-bb2df75afc68",
+      "inputSha256": "9a148d0382d760bf7ecced33f3b44199a6bd8420a548160b970977c57c578bb2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record leaves the term as 'within the term set by the King' and says the implementing royal decrees were not verified. The term is in the archived Royal decree of 28 November 1969 (rsz-royal-decree-1969, article 33, passage p-0189465e4133c72be59aba2c): the employer informs RSZ under article 21bis of the Act at the latest on the last day of the month following the full calendar quarter in which it employed no staff subject to social security (inserted by royal decree of 20 July 2000, in force 1 October 2000). The record is not wrong, but the deadline is readable and worth adding.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a timing entry citing rsz-royal-decree-1969, article 33 (p-0189465e4133c72be59aba2c): at the latest on the last day of the month following the full calendar quarter without staff subject to social security; adjust the limitation on unverified royal decrees.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-671e9215b59ab1a41035326c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-130787ec50606974ba1ea198",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0f8b548ac55bd3d30918ff5",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9a148d0382d760bf7ecced33f3b44199a6bd8420a548160b970977c57c578bb2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any employer subject to the Act of 27 June 1969, including construction companies that stop employing staff.",
+        "blind": true
+      },
+      "notes": "Article 21bis verified word for word. No exception or later amendment found in the instrument context. The term set by the King is readable in article 33 of the archived Royal decree of 28 November 1969 (MINOR). Negative scenario: an employer that still employs staff subject to social security in some part of each calendar quarter has no notice duty under this article."
+    },
+    {
+      "propositionId": "lk-cbb0edbb-19cd-4d64-be28-8eca53a05867",
+      "inputSha256": "67290935f45014c432849c40e6213bae9d27600d757b9b919e570dc7681dc39a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The record states that apprentices are treated as employees, but omits that article 1, paragraph 1, also assimilates persons and employers designated by the King under article 2, paragraph 1, 1°, and that article 2, paragraph 1, 2° to 4°, lets the King limit the Act to some schemes or exclude ancillary or short-duration work. The archived Royal decree of 28 November 1969 uses this: article 4 (rsz-royal-decree-1969, p-5a267ed9c0bc49212df1983b) limits the Act for apprentices to the annual-holiday scheme until 31 December of the year they turn 18. Read alone, the condition suggests full application to apprentices. The limitation on assimilations partly covers this, so it is not material, but the record should say so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add to the conditions: article 1, paragraph 1, 1°(b) and 2°(b) (persons and employers designated by the King under article 2, paragraph 1, 1°); add to the exceptions or limitations: article 2, paragraph 1, 2° to 4°, allows the King to limit or exclude the Act for categories of workers, for example article 4 of the Royal decree of 28 November 1969 limits it for apprentices to the annual-holiday scheme until 31 December of the year they turn 18.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e6cfced2d1f894c91208feea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe024510a0909936d99ca467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7e18fd24956c6c51363b5c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feac0d03323e0caa0d8c9ae8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "67290935f45014c432849c40e6213bae9d27600d757b9b919e570dc7681dc39a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers with employees under an employment contract fall within article 1, paragraph 1.",
+        "blind": true
+      },
+      "notes": "Article 1, paragraphs 1 and 4, verified; paragraphs 2 and 3 are correctly marked as not analysed. One MINOR on the King's extensions and limitations under article 2 and the royal decree. Negative scenario: a self-employed subcontractor not bound by an employment contract and not assimilated by royal decree is outside this paragraph."
+    },
+    {
+      "propositionId": "lk-f19c68bc-a7bb-4e08-b13a-3dd5fd746acc",
+      "inputSha256": "6b0ca03d9f8814e7e585fd73745ef1650d501b67ebc44ac2575d6951f704a4a7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-810194da1ba63880aac46468",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-8376d1754d4c32ad1275def3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9f25d3289a96e8c88a923d4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6b0ca03d9f8814e7e585fd73745ef1650d501b67ebc44ac2575d6951f704a4a7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers that reimburse costs borne on behalf of the employer under the Act of 27 June 1969.",
+        "blind": true
+      },
+      "notes": "Article 14, paragraph 4, verified word for word (inserted 2009, in force 1 January 2010): documentary proof or other means allowed by common law except the oath, and an ex officio additional declaration by RSZ on a proposal of the inspection services after hearing the employer. No derogation found in the instrument context. Negative scenario: when the reality of the costs is not contested, this paragraph places no proof burden."
+    },
+    {
+      "propositionId": "lk-f7cb73bd-ec84-418a-a547-8644c449450b",
+      "inputSha256": "2455f999c22ea5b223dd6651ded88964eaa55684d7d958c0977589d3fada0329",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-35f4577aaa34a59e285a205a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e1d9374d5a02c4b78b0c6158",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9552b0ce95cba5d65e815e13",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2455f999c22ea5b223dd6651ded88964eaa55684d7d958c0977589d3fada0329",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any employer subject to the Act of 27 June 1969, including construction companies.",
+        "blind": true
+      },
+      "notes": "Article 26 verified word for word; no amendment marker and no derogation found in the instrument context. The second paragraph is a separate duty that the record places under conditions; the title states it correctly, so this is not material. Negative scenario: an employer that withheld the employee contribution on time and transferred it without delay is not affected."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

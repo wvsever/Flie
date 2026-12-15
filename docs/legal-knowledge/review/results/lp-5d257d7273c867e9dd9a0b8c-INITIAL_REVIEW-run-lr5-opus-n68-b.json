@@ -1,0 +1,876 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-5d257d7273c867e9dd9a0b8c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n68-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9d019efdc820bf3f8a772742767e3cb9a777db3a",
+  "startedAt": "2026-12-11T06:45:52Z",
+  "completedAt": "2026-12-11T06:50:35Z",
+  "assigned": [
+    "lk-07d042c8-9ab0-43dc-ba51-e224fb7afa8e",
+    "lk-1a8dd339-ff40-47c9-9824-77aeb099ac62",
+    "lk-24b4292e-4f85-4b5e-89da-835d975f72b3",
+    "lk-24ca045a-49c6-4a52-8e8b-182f70caabc7",
+    "lk-24edc851-3593-404e-9177-f4367515f921",
+    "lk-9fd1fa4c-15a4-4b6f-a0a6-49d14ade7b63",
+    "lk-ae6219ed-7174-4c30-9f2a-d7c5bb5dc21d",
+    "lk-ea436308-d21d-412c-b7c0-ca986c576a60",
+    "lk-f0e8b51a-2ffe-42a1-a785-579d82ffe94a",
+    "lk-f3611271-e3ab-4645-acf0-5525a8475811"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-07d042c8-9ab0-43dc-ba51-e224fb7afa8e",
+      "inputSha256": "2ba4e3850fb9a3c5204912221812fb966dad81599dac72d73a67c68f656dfe60",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7a9fc93e6cefcc431efdb4f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba96bb98f8443433652f15a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ba87e970b395ec11e450e76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62420e9099e0ecae7918c12e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffc08a41b12d86683d6c14e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec9736e0e062a0560d9ca04b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "pc322-construction-agency-work-cao-2001-12-10 (scan without a text layer; the proposition's by-eye reading that it sets no wage was not verified)",
+        "Any Joint Committee 322 collective agreement granting equivalent benefits under art. 10, second paragraph (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2ba4e3850fb9a3c5204912221812fb966dad81599dac72d73a67c68f656dfe60",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that uses agency workers is the user whose permanent workers' pay sets the art. 10 reference wage, and the PC 124 agency-work agreement sets no derogating wage.",
+        "blind": true
+      },
+      "notes": "Art. 10 quoted and rendered correctly, no amendment note in the consolidated text to 1 June 2026; the art. 17 § 1, 8° item is labelled as related, not as a condition. The PC 124 agency-work agreement of 4 December 2014 (binding RD 26 October 2015) was read and sets no wage."
+    },
+    {
+      "propositionId": "lk-1a8dd339-ff40-47c9-9824-77aeb099ac62",
+      "inputSha256": "221cf7719c8c756e859fa4501d17d286bcead64febf39cae3536ebf971406499",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The condition gives the replacement durations of agreement no. 108, art. 3 §§ 1 and 2, without the prerequisite of art. 4 § 2 that these replacements need the prior consent of the union delegation and notice to the inspector within three working days of that consent; art. 5 § 1 likewise requires the three-working-day notice after consent for a temporary increase. The limitation lists the art. 4 procedure as unrecorded only 'where there is no union delegation', which understates the omission. Read in the archived coordinated text (nar-cao-108-temporary-work-coordinated, arts. 4 and 5).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e14"],
+          "proposedCorrection": "Add to the condition: replacements under art. 3 §§ 1 and 2 need the prior consent of the union delegation (art. 4 § 2), and in both cases the employer informs the inspector within three working days of receiving consent (arts. 4 § 2 and 5 § 1); cite the art. 4 passage. Correct the limitation accordingly.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5e6dd55c3438e9e5ac0e2235",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d048651c742be8156407bc54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c05ae97a4d6be648e8c1bcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eddad8ff3baf7756a324d0fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bd06f56040565c07efd725f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a18cd34f3949bfd235a7ad80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bb8afec6307f1b31b379a9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-054acb0e74e41511bdc10c13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b96ed8eecb11e197539b1b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e777438428110c081d684b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe61edf3c28bb0671d044d90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-697e132e7c3bb0be7991295f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53600d6e6dfbd82210da08f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bad5a13b0c4fa487853a39fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ce80c73366a236fcae2029c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48b47c72d8c8851a90e278bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f436b8c4d08253bf2248289e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4aeb31fe532be6672503d39",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "221cf7719c8c756e859fa4501d17d286bcead64febf39cae3536ebf971406499",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer may hire a temporary worker directly under chapter I of the Act; art. 4 and agreement no. 108, chapter II, apply to it.",
+        "blind": true
+      },
+      "notes": "Art. 4 writing duty, content, consequence of no writing, e-signature and 5-year archiving, and the 10 November 2022 trial-period addition are correctly quoted. Agreement no. 108 chapter II is the non-agency chapter; durations of arts. 3 §§ 1-2, 5 § 1 and 6 § 2 verified."
+    },
+    {
+      "propositionId": "lk-24b4292e-4f85-4b5e-89da-835d975f72b3",
+      "inputSha256": "5c4711de260b97e51c2679ac268b92fc2cc5974387d13eb3c255737f5d75e4e5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions is empty, but art. 152quater § 8 relieves the employer of issuing the start-of-employment certificate again (and no new dossier is filed) when the regional rules re-grant the allowance for a new non-consecutive employment with the same employer, and § 5 stops payment on regional notice of cessation, a regional bar to indemnification or reaching pension age.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Record § 8 (no repeat of the art. 137 § 1, 4° form for a re-granted employment with the same employer) as an exception and the three § 5 stop cases as limits on the period of payment, citing p-775a8d45dbace6e2f4505741 and p-63946a8761b69b1cc3cc2b5f.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91e9bf31cc57b11dc916253f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63946a8761b69b1cc3cc2b5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-775a8d45dbace6e2f4505741",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-068d0287c953ad99114285d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b9ae8025705010d443c2273",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-752970ddee3515a20a7e4605",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-118839aca43a2b1cecc96324",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea40487da96632fac0ac0c86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regional activation-allowance regulations (Flanders, Wallonia, Brussels, German-speaking Community): which schemes still exist and for whom"
+      ],
+      "attestation": {
+        "propositionSha256": "5c4711de260b97e51c2679ac268b92fc2cc5974387d13eb3c255737f5d75e4e5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any employer, including a construction company, that employs a worker with a regional activation allowance carries the art. 152quater § 7 commitments and the art. 137 § 1, 4° and 5° documents.",
+        "blind": true
+      },
+      "notes": "Formula, cap, four-month dossier deadline, late-receipt rule and 0.9 x B x C/D repayment verified; art. 152quater has only its 2015 insertion note in the Justel text to 14 October 2026; competence basis in the special act art. 6 § 1, IX, 7°, b) verified."
+    },
+    {
+      "propositionId": "lk-24ca045a-49c6-4a52-8e8b-182f70caabc7",
+      "inputSha256": "ed7a6a4760997dce6d6d79795bac162aad0e136435fc5250a9f59ed7aae0be45",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d048651c742be8156407bc54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c05ae97a4d6be648e8c1bcb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eddad8ff3baf7756a324d0fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bd06f56040565c07efd725f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e04a92885deedab6ceea2b3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004a668fe9eaa50f9aba4cb3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ed7a6a4760997dce6d6d79795bac162aad0e136435fc5250a9f59ed7aae0be45",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Trial-period rules of art. 5 apply to directly hired temporary workers and, via art. 8 § 1, to agency workers placed at a construction user.",
+        "blind": true
+      },
+      "notes": "Art. 5 default three working days, proportional deviation and both successive-trial prohibitions verified with amendment notes (2014, 10 November 2022); art. 8 § 1 extends art. 5 to agency contracts."
+    },
+    {
+      "propositionId": "lk-24edc851-3593-404e-9177-f4367515f921",
+      "inputSha256": "c154a8706911ea95ac7431386308ff479ae6bfe48ee4e0cb30a962bbff313274",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. 4 of the royal decree of 3 December 1987 reads in full: the royal decree of 30 December 1920 by which the permission to use staff on Sunday mornings is withdrawn for sixteen Brussels municipalities, and the royal decree of 9 October 1922 prohibiting Sunday-morning work for hairdressers and shopkeepers in Ghent, Liege and suburbs and shopkeepers in Antwerp and suburbs, 'worden opgeheven' (are repealed). Art. 4 therefore repeals two earlier municipal restrictions; it does not withdraw a permission. Quote e10 stops before the 1922 decree and the plural verb, and the exception and limitation read it the wrong way round ('withdraws the royal decree of 30 December 1920 permitting Sunday-morning work'; 'reads as a municipal limitation of the kind art. 14, § 1 allows').",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Extend quote e10 to the end of art. 4 and state that art. 4 repeals the royal decree of 30 December 1920 (which had withdrawn the Sunday-morning permission in sixteen Brussels municipalities) and the royal decree of 9 October 1922 (Sunday-morning prohibition in Ghent, Liege, Antwerp and suburbs), so those municipal restrictions no longer apply; correct the limitation sentence.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "For the three additional Sundays, art. 3 makes both the company agreement and the individual arrangement paid at least 100% more conditional on a works council or union delegation existing in the undertaking ('voor zover een ondernemingsraad of een syndicale afvaardiging is ingesteld'); the summary 'or, failing that, an individual arrangement' drops this, and also omits that the volunteers must be on the staff register of the undertaking operating the shop.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Quote the art. 3 wording on the company agreement and the individual arrangement with its works-council or union-delegation condition, and add the staff-register condition.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a78e32927b256e29166ba5f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc1c4325b62d3bf7b7bdc380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6e78a280b8b4f7b594cffef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8762642ded1f0d5e368f3131",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65e47cfa2a861006a01cfa35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05d1359daafc6e0b4957deeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d33aedcb62812ea4d5bc82a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd3fc185309b11d252f44ad5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dec4166fdf5f1ab63c6d56b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-585fae5eb234cf519fc00fac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6248f754dc1d1100fc7dcdc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fbcf171193685f95218915b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees defining seaside resorts, health resorts and tourist centres under art. 14 § 2 (not read)",
+        "Later consolidation of the royal decree of 3 December 1987 after 11 December 2007 (archived Justel text ends there)"
+      ],
+      "attestation": {
+        "propositionSha256": "c154a8706911ea95ac7431386308ff479ae6bfe48ee4e0cb30a962bbff313274",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Retail and hairdressing Sunday-work rules and a decree limited to five distribution joint committees; they do not cover PC 124 construction work.",
+        "blind": true
+      },
+      "notes": "Labour Act art. 14 §§ 1 and 2 (as replaced from 10 November 2018) quoted correctly. The art. 4 misreading of the 1987 decree reverses its legal effect; low construction relevance does not cure the error in the statement."
+    },
+    {
+      "propositionId": "lk-9fd1fa4c-15a4-4b6f-a0a6-49d14ade7b63",
+      "inputSha256": "04a9efbbebcbcf558ed265c6902bd176aa2eae25c24e138d88e5bf7cb5c4b6da",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The level-3 paragraph inserted by art. 77 also covers c) deductions under a wage assignment by private deed after the worker has notified his opposition, and d) payments imposed on, or deductions from, tips and service charges; the action names only a) and b), with no note that the list is partial.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add c) and d) to the action or state in a limitation that only a) and b) are recorded.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 103 of the Social Penal Code (context passage p-1fa7b17269a71bb96f79837b) caps the multiplied fine at one hundred times the maximum fine and applies the multiplication to both criminal and administrative fines; the quantity states the multiplication without this cap.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add: the multiplied fine may not exceed one hundred times the maximum fine (art. 103), for criminal and administrative fines alike.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3709920ea9fab16f4df46f88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8383256fe7bcaaf3ae981428",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4a69e132765653031ca59fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c879b15785bfd6e695a37a1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d65a1f4731be8238e6669c1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea19893cef3279d9efdff27b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-395fbfc139c38c2a6c2e9791",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac77a407bfbb15bc1b8b2e39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cee2da824e3d15a3b196ba7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d842bef04e5e17bfe606056",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb94911432f8080c435524d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44dbff1e5c209965abbb82c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cbd76465c29c156a7cc8ea1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-896b7e4c44bf199b92deda4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b974c2a2c46cc29a7b78252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b17d2484ae1045d3b5bdad1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76e0edef65b72959877512c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-218d4803b037c7e835eeeef3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bb23cd1cacfc6600a04d000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da6e4b6519e4f893e2a7c741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-058b79be5daa37c466aee68e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18e6e5f2c74ca7c2aeed4e4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-739c3b86722262f5c7dc1e2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa7b17269a71bb96f79837b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70b20d3fbbe2e189be1bd630",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c1034a374b5e7dd7bf7ee48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4b939e401c34ba675154bfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a936265b358b337e8dfd43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce2ef0664a868b7435acb04e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc665e10ac9ddfedf6f95ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "04a9efbbebcbcf558ed265c6902bd176aa2eae25c24e138d88e5bf7cb5c4b6da",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer making wage deductions (for example for damage or equipment) is exposed to art. 163 of the Social Penal Code.",
+        "blind": true
+      },
+      "notes": "Consolidated code art. 163 (both the general and the German-speaking Community version) carries the art. 77 level-3 paragraph from 1 July 2024; art. 101 consolidated shows the 16 March 2026 wording from 1 September 2026; decimes 70 -> 90 (1 February 2026) -> 2.5 (1 September 2026) verified against the 1952 Act footnotes."
+    },
+    {
+      "propositionId": "lk-ae6219ed-7174-4c30-9f2a-d7c5bb5dc21d",
+      "inputSha256": "01bc7da47b63fe8dd069c3c4024ce86fc85593c9d623b874d4f7fa4e373880d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "PC 124 agreement art. 12 is stated to rest on National Labour Council agreement no. 53 and bars agency workers for the work of workers on any temporary unemployment, which is wider than the art. 1 § 2, 1° exclusion (suspension for economic reasons or bad weather), so 'this matches art. 1 § 2' overstates the overlap. Also, art. 3 of the same agreement allows agency work in construction only to replace an incapacitated permanent worker, for a temporary increase or for instroom, so the art. 1 grounds of replacing a dismissed worker and exceptional work are not open to agency work at a PC 124 user; this is only pointed to in a limitation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Replace 'This matches art. 1 § 2' with 'This is wider than art. 1 § 2, 1°: it covers any temporary unemployment'; add a short condition (or edge to lk-4833cb9e-c86b-4e86-b635-ad0bf33e50f5) that agency work at a PC 124 user is limited to the three cases of art. 3 of the 4 December 2014 agreement.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-737b634b94989a58d1d63060",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-808c90888fb96b2b1e5b75f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c29996c6903bb427b9276670",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83b6f4c0b6525891177bdedb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39a3c8128c903413f00bfe78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e68014e152d7be0b110948e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f22077f6985fe543f1326528",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8948372cbdd1714f4734e43e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f31fbdc11c6f97d4e641d8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9b29f8ab1f67c39c515832d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e9be9126afa307334abd45a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b237403bf7baf1a15f91e78d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a18cd34f3949bfd235a7ad80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bb8afec6307f1b31b379a9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-054acb0e74e41511bdc10c13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b42a833cb8b312d7942f7e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-681903adfa6167632bf3be74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b96ed8eecb11e197539b1b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e777438428110c081d684b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe61edf3c28bb0671d044d90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53600d6e6dfbd82210da08f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bad5a13b0c4fa487853a39fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ce80c73366a236fcae2029c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-475640c7e5bb9df96eef118c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48b47c72d8c8851a90e278bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f436b8c4d08253bf2248289e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4aeb31fe532be6672503d39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250f2dee20ae3823a1c11069",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f42e6502d22a659f9a8bdda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0b869de6fdacfd6e283e798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32372adc565cf99577b97e49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8c3897d91738003654b3b5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a3fe81f43e9b68c13499ae7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c46e56f355fb9393d9ec7d1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "01bc7da47b63fe8dd069c3c4024ce86fc85593c9d623b874d4f7fa4e373880d8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The art. 1 grounds and the PC 124 agency-work agreement and agreement no. 108 art. 11 govern when a construction company may use temporary or agency workers.",
+        "blind": true
+      },
+      "notes": "Art. 1 §§ 1, 1bis, 2, 3 and 5 quoted correctly; agreement no. 108 arts. 2, 3, 5, 6, 7 § 4 and 11 checked in the archived coordinated text; NAR table confirms binding RD of 26 January 2014 and 108/2, 108/3 as the only amendments listed to April 2026."
+    },
+    {
+      "propositionId": "lk-ea436308-d21d-412c-b7c0-ca986c576a60",
+      "inputSha256": "1b1377f7e1b399ed8a636c4f0381dc9828ceed6dcd79450e1c92b19ee5b67587",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-62420e9099e0ecae7918c12e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffc08a41b12d86683d6c14e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec9736e0e062a0560d9ca04b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1b1377f7e1b399ed8a636c4f0381dc9828ceed6dcd79450e1c92b19ee5b67587",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company using agency workers is the user party to the art. 17 contract.",
+        "blind": true
+      },
+      "notes": "Art. 17 §§ 1 and 2 quoted and summarised correctly; working-day deadlines exact; item 10° in force since 1 May 1994. PC 124 agreement art. 7 also requires the recognition number in the contract, consistent with 1°."
+    },
+    {
+      "propositionId": "lk-f0e8b51a-2ffe-42a1-a785-579d82ffe94a",
+      "inputSha256": "cc98af7be29bdfbd53d468176ddedde66c563aed42c287eaec65110779b39e99",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ba96bb98f8443433652f15a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ba87e970b395ec11e450e76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-323d5df780bff8dff53baf94",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "pc322-construction-agency-work-cao-2001-12-10 (scan without a text layer; not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "cc98af7be29bdfbd53d468176ddedde66c563aed42c287eaec65110779b39e99",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction user must give agency workers equal access to its collective facilities such as canteens and company transport.",
+        "blind": true
+      },
+      "notes": "Art. 10bis quoted fully, inserted from 5 August 2012, no later amendment. PC 124 agreement art. 14 (work clothing and PPE equal to other workers) is a related but separate duty."
+    },
+    {
+      "propositionId": "lk-f3611271-e3ab-4645-acf0-5525a8475811",
+      "inputSha256": "f0aa0a836c4513f71378f48b8bbf3405ca14f6e676b5d04a568c64725c0034ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5a3291174f1be0719739b8c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62420e9099e0ecae7918c12e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffc08a41b12d86683d6c14e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f0aa0a836c4513f71378f48b8bbf3405ca14f6e676b5d04a568c64725c0034ae",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to agency contracts for workers placed at construction users, whom the user may hire.",
+        "blind": true
+      },
+      "notes": "Art. 16 quoted in full with no amendment note; it sits in section 1 (agency work contract), and the proposition correctly states only nullity of the clause."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17,
+      "detail": "exit 0; 6252 propositions; warnings only (version-status warnings on unrelated propositions), none for this package"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "exit 0; 6252 records, 162 edges, 0 errors, 4 warnings on unrelated propositions, 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

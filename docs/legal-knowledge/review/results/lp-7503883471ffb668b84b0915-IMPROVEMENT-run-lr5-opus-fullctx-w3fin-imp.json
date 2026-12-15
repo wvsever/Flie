@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7503883471ffb668b84b0915",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w3fin-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "77ad39c1721910fcb7e3e69e7c6361e0cb853339",
+  "startedAt": "2026-12-11T23:36:12Z",
+  "completedAt": "2026-12-11T23:39:51Z",
+  "assigned": ["lk-fc876204-834e-4308-a492-f7c53de4dfde"],
+  "items": [
+    {
+      "propositionId": "lk-fc876204-834e-4308-a492-f7c53de4dfde",
+      "inputSha256": "ea25733fb951b409bcbfde80047254fd26ba1b9c7a0cd2495e3a39b6f70513df",
+      "outputSha256": "f1de8ca65511f4fe0e50af60f4c7f24bc35c66f0790e3cad954e81922006de7d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record says the working-time limits may be exceeded by up to 360 hours a year but omits the absolute daily and weekly maxima of Labour Act art. 27, § 1 (same section 2): 'Behoudens in de bij de artikelen 22, 2, en 26, § 1, 1 en 2, en § 2 bedoelde gevallen mag de arbeidsduur nooit meer dan elf uren per dag noch vijftig uren per week overschrijden, zelfs niet bij de gelijktijdige toepassing van verschillende bepalingen.' Art. 25bis is not among the cases excepted, so voluntary overtime is capped at 11 hours a day and 50 hours a week (FOD WASO guidance, fod-waso-working-time-and-reduction, states the same: 'Grenzen: 11 uren per dag en 50 uren per week'). Art. 27, § 5 also preserves Directive 2003/88/EC (48-hour average). A company relying on the record could plan voluntary overtime days of more than 11 hours or weeks over 50 hours.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception (or condition) quoting Labour Act art. 27, § 1 (archived labour-act-1971): even with art. 25bis, working time may never exceed 11 hours a day or 50 hours a week; note art. 27, § 5 (Directive 2003/88/EC). Also add as excluded scenarios that young workers may do overtime only in art. 26 cases (art. 32, § 1, so no art. 25bis overtime) and that pregnant employees may not do overtime (art. 44). Negative scenario: a 12-hour day under a voluntary-overtime agreement is not allowed.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in archived art. 27, § 1 (p-02f08231cffd1fe35e64f302): art. 25bis is not among the excepted cases. Added a condition quoting art. 27, § 1 (11 h a day, 50 h a week even with several provisions), § 3 (King may allow exceeding 50 h; no royal decree checked) and § 5 (Directive 2003/88/EC, not archived), with a negative scenario; action and title now state the cap. Young-worker (arts. 2, 30, 2°, 32, § 1) and pregnancy (arts. 44, 29, § 2) exclusions added as exceptions with negative scenarios.",
+          "resolutionEvidence": [
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28",
+            "p-02f08231cffd1fe35e64f302",
+            "p-267d9e455235e379c9137f5f",
+            "p-cfefbe4c84cc587e828a584e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Art. 25bis lets the limits of section 2 be exceeded by up to 360 hours a year. Art. 27, § 1 of the same section still applies: except in art. 22, 2°, and art. 26, § 1, 1° and 2°, and § 2 cases, working time may never exceed eleven hours a day or fifty hours a week, even when several provisions apply together. Art. 25bis is not among those exceptions. The record presents the 360-hour annual quota as the only limit. A company could therefore schedule or accept voluntary overtime beyond 11 h a day or 50 h a week. The archived art. 27 has no amendment by the Act of 18 May 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception or quantity citing Labour Act art. 27, § 1 (archived labour-act-1971): voluntary overtime under art. 25bis never takes daily working time above 11 hours or weekly working time above 50 hours. Negative scenario: a worker with an 8-hour schedule asks for 4 extra hours in one day; only 3 are allowed. Also mention that the art. 38ter rest of 11 consecutive hours still applies.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in archived art. 27, § 1 (p-02f08231cffd1fe35e64f302); art. 27 carries no 2026 amendment marker. Added the 11 h / 50 h cap as a condition with the 8 h + 4 h negative scenario (only 3 allowed) and stated it in action and title. Also added the art. 38ter, § 1 daily rest of 11 consecutive hours, whose derogations in § 2 do not include art. 25bis, with a negative scenario.",
+          "resolutionEvidence": [
+            "e20",
+            "e21",
+            "e29",
+            "e30",
+            "p-02f08231cffd1fe35e64f302",
+            "p-8dd885806e7bf645e3bb084c"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] Other provisions of the same Act take two groups of employees out of art. 25bis. Young workers (art. 2: minors aged 15 or over no longer in full-time compulsory schooling) may do overtime only in art. 26 cases (art. 32, § 1, with overtime defined in art. 30, 2°), so voluntary overtime under art. 25bis is not open to them. Pregnant employees may not do overtime within the meaning of art. 29, § 2 (art. 44), and that covers work above 9 h a day or 40 h a week. The actor and title present voluntary overtime as available to any employee. A construction company with apprentices or a pregnant employee would act wrongly on that.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exceptions citing art. 32, § 1 and art. 30, 2° (young workers: overtime only in art. 26 cases, so no art. 25bis voluntary overtime) and art. 44 (pregnant employees: no overtime above the art. 29, § 2 limits), each with a negative scenario. Narrow the actor accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 32, § 1 limits young workers' overtime to art. 26 cases, with overtime defined in art. 30, 2° and young workers in art. 2; art. 44 bars pregnant employees from overtime within art. 29, § 2 (above 9 h a day, 40 h a week or lower art. 28 limits). Both added as exceptions with negative scenarios; the actor now says the employee must be within section 2 and that young and pregnant workers are excluded, and the title says so.",
+          "resolutionEvidence": [
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28",
+            "e33",
+            "p-267d9e455235e379c9137f5f",
+            "p-fdb0b025ce4eb15762f41169",
+            "p-d0b525ae0915dfbbda2ec0e4",
+            "p-cfefbe4c84cc587e828a584e",
+            "p-1457fc4996abf1e76d9c1b92"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-51ce779de9f4a93954cf8def",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02f08231cffd1fe35e64f302",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-267d9e455235e379c9137f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdb0b025ce4eb15762f41169",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfefbe4c84cc587e828a584e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1457fc4996abf1e76d9c1b92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dd885806e7bf645e3bb084c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0eee8e198ce7f5e34d6a54a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5159e3ed5a47f964ed97d39d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-795b506a007f075e003e403d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3741880a08baa1469c4a2ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a5e742519652ba0b24b6d24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4ab5a3e7943bd6840216d67",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-9bdf5f20376c001a03a4afce",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-47dc78613078a6a0eeb977c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7de99f986d93e6d2ab5063bf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Directive 2003/88/EC (not archived)",
+        "royal decrees under Labour Act art. 27, § 3 (not searched)",
+        "fod-waso-codex-book-x-title-5-maternity-protection (not read)"
+      ],
+      "notes": "Checked the whole of Labour Act ch. III s. 2 (arts. 19-29) and linked arts. 2, 3, 30-33, 38bis, 38ter, 43, 44. Added art. 27 cap, art. 38ter rest, young-worker and pregnancy exclusions, art. 3 scope note and the art. 26bis, § 1 averaging exclusion; no typed relationships added (targets referenced by ID in text, as for the earlier exceptions)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

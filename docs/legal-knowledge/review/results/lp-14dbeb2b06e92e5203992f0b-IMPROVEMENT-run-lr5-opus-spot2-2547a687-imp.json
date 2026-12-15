@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-14dbeb2b06e92e5203992f0b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-spot2-2547a687-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e21e2f628bc7660545e52edaea4a1bd12fe6be8f",
+  "startedAt": "2026-12-11T22:20:32Z",
+  "completedAt": "2026-12-11T22:23:09Z",
+  "assigned": ["lk-f9f373e8-83ab-4e9a-8d0a-ae7d76eb6d33"],
+  "items": [
+    {
+      "propositionId": "lk-f9f373e8-83ab-4e9a-8d0a-ae7d76eb6d33",
+      "inputSha256": "7503f103ed6592380372ad18d0907c32c72f5c554f21aea2a11f07675aa5d230",
+      "outputSha256": "d7a453843c67945d817cd394d2c60ddf46921aa864aba9330553c77a5ff463d6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] Art. 23 of the Act of 15 January 2018 REPLACES ('wordt de bepaling onder 12° vervangen') an existing item 12° of art. 201 § 2; only that replacement waits for the royal decree on art. XII.25 § 5 third paragraph of the Code of Economic Law. Until then the earlier wording of 12° stays in force. Justel's PDF prints the future wording inline (footnote (2), 'onbepaald'), unlike art. 28 of the Code, for which the same 2018 Act's art. 22 is printed as a separate 'Art. 28 TOEKOMSTIG RECHT' next to the text in force. The underlying duty also stands: art. 6 of the Work Rules Act of 8 April 1965 (archived) still requires, as item 17° since 3 June 2007, the identity of the electronic archiving service provider responsible for storing e-signed employment contracts and electronically sent documents. Recording 12° as an exception ('not in force') tells a company that omitting that item is not punished, which is wrong for the wording in force.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e11", "e18", "e19", "e20"],
+          "proposedCorrection": "Replace the exception by a timing/limitation: 'Item 12° in the consolidated text is the wording substituted by art. 23 of the Act of 15 January 2018, not yet in force (art. 24: date the King sets for art. XII.25, § 5, third paragraph, CEL). Until then the earlier wording of 12° applies (omitting the identity of the electronic archiving service provider responsible for storing e-signed contracts and electronically sent documents, cf. Work Rules Act art. 6, 17°); that earlier wording is not in the archived Justel PDF and was not read.' Remove 12° from exceptions.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified: art. 23 of the Act of 15 January 2018 replaces ('vervangen') an existing item 12°, and art. 24 defers only that chapter, so the earlier wording stays in force. The archived Work Rules Act still shows art. 6, § 1, 17° in its 2007 wording (in force 2 August 2007), while art. 20 of the 2018 Act replacing it waits for the same date. Item 12° moved from exceptions to a new condition (/conditions/2): replacement not in force, earlier wording applies and was not read, Work Rules Act 17° cited as its likely counterpart. Exceptions now empty; review set to null.",
+          "resolutionEvidence": [
+            "e9",
+            "e11",
+            "e18",
+            "e19",
+            "e20",
+            "e24",
+            "e25",
+            "e26",
+            "p-5ef6258063525e675a39eb8c",
+            "p-92b8b930523e52df4f1b5468",
+            "p-b02ac756b6b83d0db22bbfa4",
+            "p-4255500b644771ffd650879f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] The exception says the replacement 12° is not in force. It does not say that the earlier wording of 12° therefore still applies, or that that wording was not read (the consolidation shows only the replacement text). A reader may conclude that no item 12° applies at all.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e11"],
+          "proposedCorrection": "Add: 'until then the previous wording of item 12° remains applicable; that wording is not shown in the saved consolidation and was not read'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same fix as f1: the new condition says the earlier wording of item 12° applies until the replacement enters into force and that it was not read.",
+          "resolutionEvidence": ["e9", "e11", "e24"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bb8d0a8245be14c27905fe4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf8dce8d3ca3b65ff3993dc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d09310e450ba4290581a0568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ef6258063525e675a39eb8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92b8b930523e52df4f1b5468",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4255500b644771ffd650879f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86bb215dad2be0dd37caae26",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Earlier (in force) wording of Social Penal Code art. 201, § 2, 12°: not in the archived Justel consolidation, which prints only the replacement wording; Belgian Official Gazette originals not checked."
+      ],
+      "notes": "Item 12° moved from exceptions to conditions: the 2018 replacement is not in force but the earlier wording still applies. Work Rules Act art. 6, § 1, 17° (2007 wording) and 2018 Act art. 20 added as evidence. Listed items, level 1 and the 2026 § 1 amendment unchanged."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 6345 propositions; no error or warning for this record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "6345 records, 268 edges: 0 errors, 3 warnings (other records), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

@@ -1,0 +1,1242 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-f644f84445a2673f362b8576",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-p101-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "79235c4aed14b7f710bf7db1927a8fa28b889b58",
+  "startedAt": "2026-12-11T07:37:31Z",
+  "completedAt": "2026-12-11T07:44:32Z",
+  "assigned": [
+    "lk-15218c55-c49b-4153-8f07-45df833ba8ed",
+    "lk-18ceea55-a37d-41aa-bd73-e99e0ca8790d",
+    "lk-1c9ff0b0-2eeb-4e27-8c57-baa7e99140bb",
+    "lk-2deaf700-c695-455a-8fe5-a8763652114b",
+    "lk-38ee60ca-eb06-425c-a465-a1efd1f8c8cf",
+    "lk-44d305de-5acf-4768-b842-05593363f33b",
+    "lk-4580f520-5ed1-4c88-9fd0-cf3092ea241e",
+    "lk-77ac6592-0c37-4daa-b121-88714e32f0c7",
+    "lk-7ff25404-8484-49ff-8d46-30249488ccb8",
+    "lk-8f941c35-1dfc-4789-8fc8-4b273b0c3735",
+    "lk-8fc90158-f2be-4001-aa61-491c9bff121b",
+    "lk-90f17f68-1b26-456a-b442-776063df5808",
+    "lk-98fe4203-4ba9-42c9-a202-6077e6342cbd",
+    "lk-adbc7d22-9c15-4079-b0a6-afbfc378fe68",
+    "lk-b08dea4d-2f9d-42c2-88f8-72cf40c5209b",
+    "lk-b7416d44-584d-437f-9a61-f2771ff3f5b0",
+    "lk-d2a4c663-cbda-4fa7-aaca-b46cba678bd7",
+    "lk-d8fdd2cf-a2e6-4d04-9cb5-6d7398f03683",
+    "lk-e38da99e-ae36-4816-93ad-72bcd8533cb2",
+    "lk-f3e0eb2f-2bf8-40bb-9899-f87366e2907c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-15218c55-c49b-4153-8f07-45df833ba8ed",
+      "inputSha256": "a415e1a17d2dc243720cda7c86edce618faa6d56ef74ee433b52a62c85240533",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation leaves open whether recipients identified under VAT Code art. 50, § 1, first paragraph, 3° are covered, saying that FisconetPlus copies differ and pointing to lk-99e8ade9. The archived amending Act settles this. The Act of 10 February 2026 on various VAT provisions (vat-act-2026-02-10, art. 4, 1° and 4°, p-d9d5b6332b4e8f674b6b1eaa) removed 'of 3°' from § 2bis, first paragraph, 1°, a) and added the technical-reasons paragraph. Under its art. 22 (p-8bd2777ad890a4792ee54968), art. 4 took effect on the day of publication, 20 February 2026 (p-4b897e01956cfb4b2be81cb2), which FisconetPlus confirms ('met ingang van 20.02.2026', p-c9b411e2e9d0e3a98e4a8e2c). So from 1 January to 19 February 2026, recipients identified under 3° were in scope and the technical-reasons exception did not yet exist; from 20 February 2026, only recipients identified under 1° are in scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e11"],
+          "proposedCorrection": "Cite vat-act-2026-02-10 art. 4 and art. 22 and state both validity periods: recipients identified under 1° or 3° and no technical-reasons exception from 1 January 2026; recipients identified under 1° only, with the exception, from 20 February 2026.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e170a4554de73e6f41a2b130",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d87d3365b15a57a74670e78f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1324021cb3b7c19d3b0b302b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdb45f336a50b1ec11c7c9fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dd6b3b1019db7057dcf42f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c19f7a0b73d1a65801fa0749",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9fc305190d6bf5f734416c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38022d1c9a73939346b63967",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-319c7fd70fb47c8991670cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3836f7dbba274702a4f4308f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-052e48d15b0e5f08c85e3cfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72f5aef3b5b710f5b8d1cbdc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd5ebb2410ca74994b04280",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a415e1a17d2dc243720cda7c86edce618faa6d56ef74ee433b52a62c85240533",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is a taxable person established in Belgium that invoices business customers, so its B2B invoices fall under art. 53 § 2bis.",
+        "blind": true
+      },
+      "notes": "Act arts. 2, 3 and 6 and the consolidated § 2bis read. The obligation, its exclusions (art. 56 scheme, bankruptcy) and the advance-payment branch are correct. The consolidation dates are settled by vat-act-2026-02-10 (MINOR)."
+    },
+    {
+      "propositionId": "lk-18ceea55-a37d-41aa-bd73-e99e0ca8790d",
+      "inputSha256": "f97d04baa4e7f87e960d0c12f945aa6908197ae19255c3a08ba39fa366cdf9f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says later amendments were not checked, but an archived amending act exists. The Act of 22 July 2026 (civil-code-book-7-act-2026) deletes the reference to Code of Economic Law art. I.1 from art. 8.11, § 1, first paragraph (art. 10, p-a43a88d6504c57cf2c883aae). It also inserts Civil Code art. 1.13, which defines onderneming by CEL art. I.8, 39° (art. 4, p-43f07fcde6a29a10b138c42c). Both take effect on 1 September 2027 (art. 50, p-a1b1b703e0b194d9db44abbe). Art. 8.11, § 4 itself is not changed, but from that date who counts as an enterprise that accepted or failed to contest an invoice follows the new definition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace 'later amendments not checked' with this amendment and its date. Note that § 4 itself is unchanged and that the meaning of enterprise changes from 1 September 2027.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-61c17408840e34f83fe33673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-498a3c8deb1d6748282b93af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73c2c6d0caa0e7423431d2df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f97d04baa4e7f87e960d0c12f945aa6908197ae19255c3a08ba39fa366cdf9f1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies send invoices to business and private customers; art. 8.11 § 4 governs the evidential effect of those invoices in civil disputes.",
+        "blind": true
+      },
+      "notes": "Art. 8.11 § 4 is quoted and paraphrased correctly, including that the consumer rule is mandatory before a dispute arises."
+    },
+    {
+      "propositionId": "lk-1c9ff0b0-2eeb-4e27-8c57-baa7e99140bb",
+      "inputSha256": "c6dde07390e8114cdb5992cf242e8cc9dbc75e401acf33d3a32e4f26f2527f2f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-29430db3af518c9d0eac314f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e5f071143413d5bab11dd3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa24d4c06202abc861badcef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c6dde07390e8114cdb5992cf242e8cc9dbc75e401acf33d3a32e4f26f2527f2f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Builders and promoters selling or building dwellings under the Breyne Act are construction companies.",
+        "blind": true
+      },
+      "notes": "I read art. 10 in the consolidated text, where the 1993 changes are marked. The Act of 22 July 2026 amends only arts. 5 and 6 of the Breyne Act (arts. 41-42, p-51027582bc5fd5cd18d441bc, p-fd94fc2e8c3b7464c42aacc3), not art. 10. Quantities, the deed timing and the architect approval are correct."
+    },
+    {
+      "propositionId": "lk-2deaf700-c695-455a-8fe5-a8763652114b",
+      "inputSha256": "61c47ad28308626634b857ab877f4c2d13073169b8212f604656fcb2659a667b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "All evidence is DOC 55 3697/016, the committee text of the draft Programme Act, which is preparatory work and not binding law, while the claims are stated as operative rules. The adopted Programme Act of 22 December 2023 is archived as programme-act-2023-12-22 and I checked that its wording matches the bill for the claims (art. 58 rubric XXXVII: p-a058f0a11e14ca96682e3692, p-72511a48998cfbaa072490e6, p-ec0b24b86d201e648d21f578, p-277a3956794a134c3817e376; art. 61: p-58e78039d8c247e8e68c6315; force arts. 60 and 62: p-6621b0a850f5142829d299f3, p-d8c3395ef40a2e471cfa5f8d). A limitation line saying so does not make the bill the evidence of the law.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Re-anchor every claim on the enacted text in programme-act-2023-12-22 (same wording), keep the bill only as context, and drop 'Bill text' from the title once the claims cite the Act.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The timing and the condition state 'VAT chargeable at the latest on 31 December 2024' as if it were the rule. In the archived FisconetPlus history of rubric XXXVII, the Act of 10 December 2024 amended § 3, first paragraph, 2° from 24 December 2024 (p-f29add83de881d3c91947dea); in the version shown, the date is 30 June 2025. The rubric was replaced again from 1 June 2024 (Act of 12 May 2024) and from 29 July 2025 (Programme Act of 18 July 2025, art. 53, in force under art. 55). The proposition gives no validity window, so its claim arrays describe only the version in force from 1 January to 31 May 2024 while appearing current. The limitations record this, but the claims themselves do not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Bound the proposition to the version in force from 1 January 2024. State in the timing that the chargeability date became 30 June 2025 under the Act of 10 December 2024 (from 24 December 2024) and that the transitional § 3 regime was replaced on 29 July 2025, and link successor propositions on the current § 3.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-10aa98bbdf0f675db84eb6f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cb6f27eb5f17271562f658c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9f64e7747ad5e1bfc2a67a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f1e5a656724083365e166ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf9ca3d70d4d5c4e7c36825",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a439db65ad5f5a6267150a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fde9a30447f6b37e976bffe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bea793cf569d9c3f98c5cda9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 12 May 2024 replacing rubric XXXVII from 1 June 2024 (only known through the FisconetPlus history, p-f29add83de881d3c91947dea)",
+        "Act of 10 December 2024 amending rubric XXXVII (text not archived; known through FisconetPlus history)"
+      ],
+      "attestation": {
+        "propositionSha256": "61c47ad28308626634b857ab877f4c2d13073169b8212f604656fcb2659a667b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It applies to developers and contractors who demolish, rebuild and sell dwellings with VAT, which is a narrow but real construction case.",
+        "blind": true
+      },
+      "notes": "The bill wording matches the enacted art. 58 § 3 and the claims are read correctly. What fails is the authority and the version."
+    },
+    {
+      "propositionId": "lk-38ee60ca-eb06-425c-a465-a1efd1f8c8cf",
+      "inputSha256": "8dec12dcf524cca9e1356ea3c5c593e31028bff564768352b163b67f814e8354",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title and action give both wordings of the European-standard deviation without dates, and the limitations still say that the FisconetPlus copies differ on recipients identified under art. 50, § 1, first paragraph, 3°. The archived Act of 10 February 2026 (vat-act-2026-02-10, art. 4, 2° and 3°, p-d9d5b6332b4e8f674b6b1eaa) replaced the EN 16931-1 / CEN/TS 16931-2 wording and removed 'of 3°' from the fifth paragraph. Under art. 22 these changes took effect on 20 February 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e7"],
+          "proposedCorrection": "Date the two wordings: 1 January to 19 February 2026 under the Act of 6 February 2024, and from 20 February 2026 under the Act of 10 February 2026, art. 4. State that the recipient duty covers only recipients identified under 1° from that date.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e170a4554de73e6f41a2b130",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d87d3365b15a57a74670e78f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1324021cb3b7c19d3b0b302b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-052e48d15b0e5f08c85e3cfc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72f5aef3b5b710f5b8d1cbdc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd5ebb2410ca74994b04280",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe67593fad1c912f204d1f6e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8dec12dcf524cca9e1356ea3c5c593e31028bff564768352b163b67f814e8354",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company issues and receives structured B2B invoices, including credit notes, so it is both issuer and recipient under § 2bis.",
+        "blind": true
+      },
+      "notes": "The deviation rule, the credit-note format, self-billing and the recipient's inability to refuse are correct. The paragraph count of § 2 (fourth paragraph = acceptance of electronic invoices) checks out."
+    },
+    {
+      "propositionId": "lk-44d305de-5acf-4768-b842-05593363f33b",
+      "inputSha256": "dd4ddc370108ca2045f144f51cff1f2d7eb38675a8f3f3071b323985d5183c7d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "All evidence is DOC 55 3697/016, the committee text of the draft Programme Act, which is preparatory work and not binding law, while the claims are stated as operative rules. The adopted Programme Act of 22 December 2023 is archived as programme-act-2023-12-22 and I checked that its wording matches the bill for the claims (art. 58 rubric XXXVII: p-a058f0a11e14ca96682e3692, p-72511a48998cfbaa072490e6, p-ec0b24b86d201e648d21f578, p-277a3956794a134c3817e376; art. 61: p-58e78039d8c247e8e68c6315; force arts. 60 and 62: p-6621b0a850f5142829d299f3, p-d8c3395ef40a2e471cfa5f8d). A limitation line saying so does not make the bill the evidence of the law.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Re-anchor every claim on the enacted text in programme-act-2023-12-22 (same wording), keep the bill only as context, and drop 'Bill text' from the title once the claims cite the Act.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The condition 'VAT chargeable at the latest on 31 December 2024' is stated without a validity window. A legal instrument changed it. In the version from 1 June 2024 the paragraph became § 8 of the renewed rubric, and the Act of 10 December 2024 set the date to 30 June 2025 from 24 December 2024 (p-b3bd2d8d368c707aac5e4c8f; history p-f29add83de881d3c91947dea). Under D-047877e9, that later instrument, not the bill, is the default for that period. The declaration deadline was not amended by law (31 March 2025, p-08b051d2252324dd76323251). Its reading as 30 September 2025 rests only on circular 2025/C/2, which is guidance. The proposition rightly keeps 31 March 2025 as the law value. The whole transitional regime is absent from the version in force from 29 July 2025.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Bound the claims to the version in force from 1 January 2024. Add the 30 June 2025 chargeability date set by the Act of 10 December 2024 as the instrument value from 24 December 2024, and the § 8 / § 9 renumbering from 1 June 2024. Keep 31 March 2025 as the law value and 30 September 2025 as guidance only, and mark the proposition historical from 29 July 2025.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-756f311db102db244245145a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8c554ad43ddf86851ed6ecc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d4a31b05b2b01228bce2858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32cf186b98f0bb5a6ccfa1cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 10 December 2024 amending rubric XXXVII (known through the FisconetPlus history only)"
+      ],
+      "attestation": {
+        "propositionSha256": "dd4ddc370108ca2045f144f51cff1f2d7eb38675a8f3f3071b323985d5183c7d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "It applies to contractors who invoiced demolition and reconstruction works under the former rubric during 2024-2025, so only to historic invoices.",
+        "blind": true
+      },
+      "notes": "The enacted art. 58 §§ 7-8 matches the bill (p-277a3956794a134c3817e376). The law-versus-guidance handling of the declaration date follows D-047877e9."
+    },
+    {
+      "propositionId": "lk-4580f520-5ed1-4c88-9fd0-cf3092ea241e",
+      "inputSha256": "57b3e729471425ddc7bb5706126bf8aaa04a9518ba98db1677fdc14a4e27e255",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-aceaf750f8e1b9fa23bd2f08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e855560933a90dee4018f909",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f04c04b7de3bb21ed8323c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "57b3e729471425ddc7bb5706126bf8aaa04a9518ba98db1677fdc14a4e27e255",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors routinely suspend works when clients do not pay, and art. 5.239 governs that exception.",
+        "blind": true
+      },
+      "notes": "Art. 5.239 §§ 1-3 is paraphrased correctly, including the burden of proof and the written-notice cases. The Act of 22 July 2026 does not amend art. 5.239; it changes only arts. 5.11, 5.74, 5.89 and 5.160 and a reference."
+    },
+    {
+      "propositionId": "lk-77ac6592-0c37-4daa-b121-88714e32f0c7",
+      "inputSha256": "1bb87f54ab82e0f7362041e237cb6f98ab9e8f527395002e00fc605f6d850e5d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "All evidence is DOC 55 3697/016, the committee text of the draft Programme Act, which is preparatory work and not binding law, while the claims are stated as operative rules. The adopted Programme Act of 22 December 2023 is archived as programme-act-2023-12-22 and I checked that its wording matches the bill for the claims (art. 58 rubric XXXVII: p-a058f0a11e14ca96682e3692, p-72511a48998cfbaa072490e6, p-ec0b24b86d201e648d21f578, p-277a3956794a134c3817e376; art. 61: p-58e78039d8c247e8e68c6315; force arts. 60 and 62: p-6621b0a850f5142829d299f3, p-d8c3395ef40a2e471cfa5f8d). A limitation line saying so does not make the bill the evidence of the law.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Re-anchor every claim on the enacted text in programme-act-2023-12-22 (same wording), keep the bill only as context, and drop 'Bill text' from the title once the claims cite the Act.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The claim arrays describe the version in force from 1 January 2024 with no validity window. The current version (from 29 July 2025, amended from 2 March 2026) adds required contents to the declaration. That is recorded only in the limitations.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a validity window, or split the proposition into the version in force from 1 January 2024 and a successor on the current §§ 1, 2 and 4.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d1bf97ae5172fa6f59979aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-957ddfc8a213a30cf7513cf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42afe84ed5058eb6d016c01f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cc5e8e8b0dbaf87f2b8838c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8742433c1fc7edde2f16ab18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c15e92ab1fb71cdf7486776a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10aa98bbdf0f675db84eb6f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1bb87f54ab82e0f7362041e237cb6f98ab9e8f527395002e00fc605f6d850e5d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The contractor invoicing demolition and reconstruction works at 6% must put the justifying statements on its invoices.",
+        "blind": true
+      },
+      "notes": "The enacted art. 58 §§ 1-2 matches the bill (p-a058f0a11e14ca96682e3692, p-72511a48998cfbaa072490e6), and the claims are read correctly."
+    },
+    {
+      "propositionId": "lk-7ff25404-8484-49ff-8d46-30249488ccb8",
+      "inputSha256": "5492663f213256331a893f326cbe9a4164ef3dca95f429ffe8ff75f6fb7718c4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says later amendments were not checked. The Act of 22 July 2026 changes the definition of enterprise used by art. 8.11: art. 10 deletes the CEL art. I.1 reference and art. 4 inserts Civil Code art. 1.13 (CEL art. I.8, 39°), both from 1 September 2027 (art. 50). §§ 2-3 themselves are not amended.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Record the amendment and its date in the limitations.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-61c17408840e34f83fe33673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-498a3c8deb1d6748282b93af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73c2c6d0caa0e7423431d2df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5492663f213256331a893f326cbe9a4164ef3dca95f429ffe8ff75f6fb7718c4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company's accounting can be invoked in disputes with business partners, which is indirect relevance for Flie exports.",
+        "blind": true
+      },
+      "notes": "Art. 8.11 §§ 2-3 is read correctly."
+    },
+    {
+      "propositionId": "lk-8f941c35-1dfc-4789-8fc8-4b273b0c3735",
+      "inputSha256": "fc5371769aaf171f27db642dc5f93633f4d0fe9d2ef3c09327221b834ba37c47",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c699fa85d64d0f60e462b33c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fa2c82794f4e6d9b0d50113",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80dad8864506a1c31f96ab8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f94fe6b290f994a59390da77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ac752381d367e4d1758e586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29430db3af518c9d0eac314f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a83f2905525796014d3bcff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6773ce067ac301f9c31860bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8b8036ab7b68bba8070ad1e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later amendments of the royal decree of 21 October 1971 after the archived update of 28 September 2012 (not verifiable from the archive)"
+      ],
+      "attestation": {
+        "propositionSha256": "fc5371769aaf171f27db642dc5f93633f4d0fe9d2ef3c09327221b834ba37c47",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Builders under Breyne contracts that revise prices must keep within these limits.",
+        "blind": true
+      },
+      "notes": "RD art. 1 §§ 1-4 and Act art. 8 are read correctly; the 80% and 50% limits and the index bases match the text. The § 5 minimum for renovation contracts is not claimed and needs no claim here. The limitations rightly flag that the named ministry and commission may have successors."
+    },
+    {
+      "propositionId": "lk-8fc90158-f2be-4001-aa61-491c9bff121b",
+      "inputSha256": "0d3319294c52ebfedf854250429a8e5dc406dc30de15ec2467d286f1034182df",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e855560933a90dee4018f909",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f04c04b7de3bb21ed8323c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62da0882026a115de829640e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e552c459560dffc5998d8a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0d3319294c52ebfedf854250429a8e5dc406dc30de15ec2467d286f1034182df",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies charge late-payment interest on unpaid invoices; this is the general-law rule, and the late-payment Act of 2002 for commercial transactions is flagged as separate.",
+        "blind": true
+      },
+      "notes": "Arts. 5.240-5.241 are read correctly. The archived late-payment-act-2002 governs B2B invoices and is correctly left to separate propositions."
+    },
+    {
+      "propositionId": "lk-90f17f68-1b26-456a-b442-776063df5808",
+      "inputSha256": "c029cc245ff3f326e2cd452bf20681a9f571e0ab3d37df757e31a712e571bc89",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "All evidence is DOC 55 3697/016, the committee text of the draft Programme Act, which is preparatory work and not binding law, while the claims are stated as operative rules. The adopted Programme Act of 22 December 2023 is archived as programme-act-2023-12-22 and I checked that its wording matches the bill for the claims (art. 58 rubric XXXVII: p-a058f0a11e14ca96682e3692, p-72511a48998cfbaa072490e6, p-ec0b24b86d201e648d21f578, p-277a3956794a134c3817e376; art. 61: p-58e78039d8c247e8e68c6315; force arts. 60 and 62: p-6621b0a850f5142829d299f3, p-d8c3395ef40a2e471cfa5f8d). A limitation line saying so does not make the bill the evidence of the law.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Re-anchor every claim on the enacted text in programme-act-2023-12-22 (same wording), keep the bill only as context, and drop 'Bill text' from the title once the claims cite the Act.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "A cumulative eligibility condition is missing. Art. 1quater/1, § 2, 4° requires the heat pumps to meet the emission benchmarks of annex V to Regulations (EU) 2015/1189 and 2015/1185 and to carry an EU energy label meeting art. 7(2) of Regulation (EU) 2017/1369 (bill p-0565356319e7db5de21ce35f; enacted art. 61, p-58e78039d8c247e8e68c6315). Without it the conditions list overstates eligibility for the 6% rate. The final-consumer condition also refers to rubric XXXI §§ 1 and 2, which the proposition does not name.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add § 2, 4° (emission benchmarks and EU energy label) as a cumulative condition, and name rubric XXXI §§ 1-2 for 'final consumer'.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "For 2026 to 2030 the limitation relies on an unofficial coordination, and no instrument is archived for 2025. The proposition is historical as titled.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep the title's end date; link a successor proposition based on the instrument that re-enacted the measure from 1 January 2026 once it is archived.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-085ec7922d071b27ad112518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6987399d6085bd9ac9d0f1ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58e962cabb7c60070653d895",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0565356319e7db5de21ce35f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d9428ba2a378c3333c1a276",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbea36f19eb54beb4ee66038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17f5ec63a96514fa86857900",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "The instrument that set art. 1quater/1 from 1 January 2026 to 31 December 2030 (only an unofficial coordination is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "c029cc245ff3f326e2cd452bf20681a9f571e0ab3d37df757e31a712e571bc89",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "HVAC and installation contractors invoicing heat-pump installations in dwellings to final consumers.",
+        "blind": true
+      },
+      "notes": "Enacted art. 61 matches the bill. The hybrid, pool and sauna exclusions and the invoice statement are correct."
+    },
+    {
+      "propositionId": "lk-98fe4203-4ba9-42c9-a202-6077e6342cbd",
+      "inputSha256": "c226bd44591fa4cb45b4897a5470fdd10d50fd942fa06615364cb53530b96be1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "All evidence is DOC 55 3697/016, the committee text of the draft Programme Act, which is preparatory work and not binding law, while the claims are stated as operative rules. The adopted Programme Act of 22 December 2023 is archived as programme-act-2023-12-22 and I checked that its wording matches the bill for the claims (art. 58 rubric XXXVII: p-a058f0a11e14ca96682e3692, p-72511a48998cfbaa072490e6, p-ec0b24b86d201e648d21f578, p-277a3956794a134c3817e376; art. 61: p-58e78039d8c247e8e68c6315; force arts. 60 and 62: p-6621b0a850f5142829d299f3, p-d8c3395ef40a2e471cfa5f8d). A limitation line saying so does not make the bill the evidence of the law.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e10"],
+          "proposedCorrection": "Re-anchor every claim on the enacted text in programme-act-2023-12-22 (same wording), keep the bill only as context, and drop 'Bill text' from the title once the claims cite the Act.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The claims describe the version in force from 1 January 2024 with no validity window. The current rubric (from 29 July 2025) also excludes fossil-fuel central-heating components and adds required contents to the declaration, but that appears only in the limitations.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a validity window, or a successor on the current § 1 that cites programme-act-2025-07-18 art. 53 and lists the added exclusion.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ddad8bd9cdc637584e8cfcb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d1bf97ae5172fa6f59979aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-957ddfc8a213a30cf7513cf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42afe84ed5058eb6d016c01f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cc5e8e8b0dbaf87f2b8838c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab98db2f008e52449a35f6d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c064ebf10a3a7fce37e270f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fde9a30447f6b37e976bffe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bea793cf569d9c3f98c5cda9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c1762e6625866e180206eac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c226bd44591fa4cb45b4897a5470fdd10d50fd942fa06615364cb53530b96be1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors carrying out demolition and reconstruction for owner-occupiers invoice at this rate.",
+        "blind": true
+      },
+      "notes": "The enacted art. 58 § 1 matches the bill (p-a058f0a11e14ca96682e3692). The 200 m2 limit, chargeability, exclusions and five-year period are read correctly."
+    },
+    {
+      "propositionId": "lk-adbc7d22-9c15-4079-b0a6-afbfc378fe68",
+      "inputSha256": "7be9df168c169b78ec4f8750141eae504cb631898179aa685b22157463dffaee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ed1f7bd300ed39ecf1b8d1a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21a593de78538d2df742a6af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-666ca17a3d24cc4972732f5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1307cf77da802f1b18bedda5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8087056753658e6279092641",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09cf75cc53f87b72c81c724a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b6a7562187c88618c135a8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4297c6e608079f9a2215ca50",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7be9df168c169b78ec4f8750141eae504cb631898179aa685b22157463dffaee",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The company is both a debtor (subcontractors, suppliers) and a creditor; the rules on valid payment and attachment apply to it.",
+        "blind": true
+      },
+      "notes": "Arts. 5.194 and 5.197-5.199 are read correctly. None of them is amended by the Act of 22 July 2026."
+    },
+    {
+      "propositionId": "lk-b08dea4d-2f9d-42c2-88f8-72cf40c5209b",
+      "inputSha256": "35782e8e0560c08f0c4a7920616e73e8a1587daa54ab05ba8d7d03e216d20c64",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dec270cc35d161f21cc24e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7e05102350ef088b88c1ff9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fdcfab887664b4c16f24c37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d73d8c1abccf90ba661c9214",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b199b9e9b730f60da1ad9d9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b615a1f53346bd45a10ce8a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38995dfabb56c1b9aa0070b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current status of the RENOLUTION scheme (whether applications are still accepted), which no archived text states"
+      ],
+      "attestation": {
+        "propositionSha256": "35782e8e0560c08f0c4a7920616e73e8a1587daa54ab05ba8d7d03e216d20c64",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors invoicing Brussels customers who apply for the premium must put the listed items on the invoice.",
+        "blind": true
+      },
+      "notes": "Art. 1, 9° items and art. 13, 1°, c) are read correctly; art. 1, 7° defines the qualifying contractor, and art. 23 makes the decree apply to invoices dated 2022 or later."
+    },
+    {
+      "propositionId": "lk-b7416d44-584d-437f-9a61-f2771ff3f5b0",
+      "inputSha256": "d7d06d8fb0d6148365b324876e20522372512ae87fda98232b5494c073a92249",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b199b9e9b730f60da1ad9d9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b615a1f53346bd45a10ce8a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38995dfabb56c1b9aa0070b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd5a135d2d3c7bd26bc6877e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95fa2b1eada15e39b9acb75e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90771842a33077e81a298818",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0e5b2721f2481c544cd412b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e29c3f7fb9eea31432ed2f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b831b5c8586697cdca97fccc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcac36058082b3e2378292b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-100cea3e098f58bbbd34c650",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 18 September 2017 (cash-payment limits), which the proposition rightly does not quantify",
+        "Current status of the RENOLUTION scheme"
+      ],
+      "attestation": {
+        "propositionSha256": "d7d06d8fb0d6148365b324876e20522372512ae87fda98232b5494c073a92249",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors' customers in Brussels must prove non-cash payment of the contractor's final invoice, which affects how contractors document payments.",
+        "blind": true
+      },
+      "notes": "Art. 13, 1°, d), art. 18 in chapter VI and the art. 22, § 1, 2° repayment ground are read correctly."
+    },
+    {
+      "propositionId": "lk-d2a4c663-cbda-4fa7-aaca-b46cba678bd7",
+      "inputSha256": "260e2c9d28a02d88327840e1cd951c003d628f63f07b537cfcefe077c9d3cb1e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The actor and evidence e6-e7 define 'enterprise' through CEL art. I.1, which art. 8.11, § 1 currently cites. The archived Act of 22 July 2026 deletes that reference (art. 10, p-a43a88d6504c57cf2c883aae) and inserts Civil Code art. 1.13, which defines onderneming as any person within CEL art. I.8, 39°: a natural or legal person pursuing an economic goal on a lasting basis, and their associations (art. 4, p-43f07fcde6a29a10b138c42c; CEL p-225c6129bd1ec0e7c707cc0c). Both take effect on 1 September 2027 (art. 50, p-a1b1b703e0b194d9db44abbe). The actor scope is right today, but from that date the circle of enterprises differs, for example for organisations without legal personality or a distribution aim. The proposition carries no end date and says later amendments were not checked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e7"],
+          "proposedCorrection": "Bound the I.1-based actor definition to the period up to 31 August 2027. Add the art. 1.13 / CEL art. I.8, 39° definition from 1 September 2027, citing civil-code-book-7-act-2026 arts. 4, 10 and 50.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The Flie note says that against private customers the company remains bound by the signed-writing rule of art. 8.9. Art. 8.9, § 1 (p-8adf05031e45a7b43f12c71a) applies only to legal acts of 3,500 euro or more, subject to the exceptions of arts. 8.10 and 8.12. The note overgeneralises.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say that art. 8.9 requires a signed writing for legal acts of 3,500 euro or more, subject to its exceptions.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-61c17408840e34f83fe33673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-498a3c8deb1d6748282b93af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73c2c6d0caa0e7423431d2df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04fb240d9eccefcaf289c64e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-106dc554d65f9ce0d25220d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed1d7cda9ab03d979d348b02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27598813d5bf32fcd71fcd68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-098d024696723d298aad7a76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27ceb1588b732a9e8f9eae5e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "260e2c9d28a02d88327840e1cd951c003d628f63f07b537cfcefe077c9d3cb1e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies prove claims against business customers and subcontractors, and against consumers, under these evidence rules.",
+        "blind": true
+      },
+      "notes": "The art. 8.11 § 1 and art. 8.29 claims are correct for the current text."
+    },
+    {
+      "propositionId": "lk-d8fdd2cf-a2e6-4d04-9cb5-6d7398f03683",
+      "inputSha256": "dc03e58084e7ec6ad23e4905d2e339f66eea605e6c60f120719f6b844ca0e23d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e7d7b4f2bf1b1628222166dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50ba804eca753a7486e5f2a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6d77faca663f0ca1da417c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60d683906087608b37fe8417",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c866f2e24280168cf87abdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adf50aa0d8348361efe84dad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eebe93d6bfbd0ee5acc2cb07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b6eb7c80ecbd0612cd0e125",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70519733e92a6f925df93eb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2480bcddbfcd5844d7bfee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d96c4b317ced013d2f01e8e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dc03e58084e7ec6ad23e4905d2e339f66eea605e6c60f120719f6b844ca0e23d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors assign receivables (factoring) and receive assignment notices from subcontractors.",
+        "blind": true
+      },
+      "notes": "Arts. 5.174, 5.176 and 5.179-5.182 are read correctly; none is amended by the Act of 22 July 2026."
+    },
+    {
+      "propositionId": "lk-e38da99e-ae36-4816-93ad-72bcd8533cb2",
+      "inputSha256": "f66df3c6434e0e97ab91b49cc5e2e613e1b6b176cb34ccf20f6b5321cfe5b5cf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9bb89a2d0ffd27c57c16b9c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f21d2e9b2f890a6e4d171db6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eff87b6eea9f268713d1cf00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bb494ba5083a8da716e2eda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-008c11d1fe336d45eb401126",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1380cbd5f8ef7d43e965e7e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f66df3c6434e0e97ab91b49cc5e2e613e1b6b176cb34ccf20f6b5321cfe5b5cf",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rules on where and when an invoice payment is made and how it is imputed apply to the company's receivables and debts.",
+        "blind": true
+      },
+      "notes": "Arts. 5.203 and 5.208 are read correctly. Book 7 (from 1 September 2027) refers to art. 5.203 for sales but does not amend it."
+    },
+    {
+      "propositionId": "lk-f3e0eb2f-2bf8-40bb-9899-f87366e2907c",
+      "inputSha256": "62228eb42b166088b76e9e810ac58cf3f0e9f1742a09b284872bc25d7b337316",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1324021cb3b7c19d3b0b302b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fa46a679b3802af6409cbca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2dd6b3b1019db7057dcf42f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c19f7a0b73d1a65801fa0749",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9fc305190d6bf5f734416c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Income Tax Code 1992 arts. 64ter and 194octies in their current consolidated wording (not archived; only the amending Act was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "62228eb42b166088b76e9e810ac58cf3f0e9f1742a09b284872bc25d7b337316",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies, especially small ones, incur structured e-invoicing software costs.",
+        "blind": true
+      },
+      "notes": "Act arts. 4, 5 and 6 are read correctly, including the dates, and no archived later act amends 64ter or 194octies. The deduction amount is rightly left unstated."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18,
+      "detail": "exit 0; no errors; version warnings only, none for the 20 assigned propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6252 records, 169 edges: 0 errors, 3 warnings (unrelated unresolved references), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 50
+  },
+  "notes": "Claim fence 463. Five bill-text VAT propositions (DOC 55 3697/016) need re-anchoring on the enacted Programme Act of 22 December 2023 and validity windows. The Act of 22 July 2026 (from 1 September 2027) changes the enterprise definition used by Civil Code art. 8.11. The Act of 10 February 2026 dates the § 2bis changes to 20 February 2026."
+}

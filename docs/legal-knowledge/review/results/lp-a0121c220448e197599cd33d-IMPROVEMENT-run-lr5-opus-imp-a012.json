@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-a0121c220448e197599cd33d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-imp-a012",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "695323e949197306892facd99573884b0eedc07b",
+  "startedAt": "2026-12-10T22:03:24Z",
+  "completedAt": "2026-12-10T22:05:59Z",
+  "assigned": ["lk-b4d9917a-ebc2-4a5c-9e04-50adf789311a"],
+  "items": [
+    {
+      "propositionId": "lk-b4d9917a-ebc2-4a5c-9e04-50adf789311a",
+      "inputSha256": "1aa56fd110b5a518e609dbaf85c800d768f0c674d612b49e352225d9841b3626",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[reviewer a, f1] Conditions are empty. Art. 15 executes art. 31sexies, § 2 of the Welfare Act, in the section that, under art. 31bis, § 2 (welfare-act-1996, consolidated), applies only to temporary or mobile construction sites where the total amount of works excluding VAT is equal to or above EUR 500,000 (amount since RD 15 February 2016, in force 1 March 2016). Without that threshold the duty reads as applying to every site of a notifying contractor. The notifying contractor is the contractor declaring under art. 30bis of the law of 27 June 1969 (art. 31bis, § 1, last paragraph), which is also not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "proposedCorrection": "Add a condition with evidence from welfare-act-1996 art. 31bis, § 2: applies only on temporary or mobile construction sites where the total amount of works excl. VAT is >= EUR 500,000; and state in the actor that the notifying contractor is the one making the declaration of works under art. 30bis of the law of 27 June 1969.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived welfare-act-1996 art. 31bis (p-d03fc06e3dd6188a0260f476): § 2 limits the section to temporary or mobile sites with works of at least EUR 500,000 excl. VAT, and § 1, last paragraph assimilates the contractor who must declare under art. 30bis of the Act of 27 June 1969 with execution site management. The decree's chapter 4 executes art. 31sexies, § 2. Added e4 and e5 (verbatim), a scope condition (e4), the art. 30bis reading in the actor (e5, noting the decree does not define 'meldingsplichtige aannemer'), the threshold in the title, and a DEPENDS_ON edge to lk-35dba91e-200a-4627-ae4d-00bff61477f4, which states the threshold. Also corrected the action: art. 15 names site management for control of execution, not execution site management.",
+          "resolutionEvidence": [
+            "p-d03fc06e3dd6188a0260f476",
+            "e4",
+            "e5",
+            "p-f912da2f754f71af75f9143b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[reviewer a, f2] Verified in welfare-act-1996: art. 31sexies, § 2, last paragraph (W 2026-05-30, art. 127, in force 1 January 2027) requires each person to hold their own registration means where the online social-security application is used, 'in afwijking van de voorgaande leden'. The limitation is accurate; a timing entry marking that from 1 January 2027 the derogation may displace art. 15 in that case would make the version boundary visible.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add a timing claim citing the welfare-act-1996 passage for art. 31sexies, § 2, last paragraph, from 1 January 2027, stated as an unresolved interaction.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in welfare-act-1996 art. 31sexies (p-8e9bd7ac6be1801242e271d9): the last paragraph of § 2, inserted by W 2026-05-30 art. 127 in force 1 January 2027, applies 'in afwijking van de voorgaande leden'. Added a timing claim from 1 January 2027 citing e6 (paragraph) and e7 (amendment note), stated as an unresolved interaction with art. 15.",
+          "resolutionEvidence": ["p-8e9bd7ac6be1801242e271d9", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7bc664e431a39245ef83bc88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f912da2f754f71af75f9143b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e8ae3f48a88e0b23afd6aae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "outputSha256": "bc648f50dc2e1f654717ad3edaa047dfd10acb53dbe376784f40472e313b4bc6",
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Reviewer b passed with no findings; its note on the 2027 derogation is reflected in the new timing claim. Formal review set to null; schema migrated to 1.2.0 for the relationship."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16,
+      "detail": "exit 0; lk-b4d9917a validates as PROPOSED (formal review set to null); all quotations found in their passages; warnings only for other propositions' version status"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6196 records, 98 edges: 0 errors, 0 warnings, 0 dependency cycles, 0 unresolved dependencies"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

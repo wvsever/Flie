@@ -1,0 +1,193 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1a86f00bd2de9e76b031f088",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-r3-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "23445cd664710c09778181ab3c4f3b79154e6eac",
+  "startedAt": "2026-12-11T23:43:55Z",
+  "completedAt": "2026-12-11T23:48:58Z",
+  "assigned": [
+    "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd",
+    "lk-665d13f9-75c6-4b88-9208-f98b4789adad"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd",
+      "inputSha256": "d255e0e07771f693b2cc664ad8688dd7ff5c594b847123cee2d7524e2be21c91",
+      "outputSha256": "cf775ae067df0ef4e4f532ed8d0306ad1562d9d84c6d21fe647e64d509970da4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus a f1] The record states the form's declaration that the minimum efficiency requirement 'van de warmtepomp' is calculated as COP/2.5 (EN 14511) without the binding default. The ministerial decree of 25 February 2026, art. 2, 1°, e), refers to annex 1. Annex 1 (archived mvp-technical-ministerial-decree-2026, table with footnotes) applies Ns = COP/2.5 (footnote **) only to air-air heat pumps above 12 kW (137%). For geothermal (150%) and air-water (123%) heat pumps above 70 kW, Ns is determined under Regulation (EU) No 813/2013 (footnote *). Up to the stated outputs the requirement is a product label: A++ geothermal, A+ air-water and air-air. Hybrids need a 110% package label (footnote ***). The form asks Ns for geothermal and air-water above 70 kW (e12) yet declares COP/2.5 for every heat pump, which differs from the decree. The record applies the decree-first rule (D-047877e9) to cooling but not to efficiency. The non-residential sibling lk-665d13f9 was corrected for the same divergence against annex 2 of the 2025 decree.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10", "e12", "e13"],
+          "proposedCorrection": "Quote art. 2, 1°, e) and the annex 1 table and footnotes of the 2026 decree as LEGISLATION evidence. State as the binding default: A++ / A+ / A+ product labels where the table requires them; 150% (geothermal) and 123% (air-water) above 70 kW, determined under Regulation (EU) No 813/2013; 137% for air-air above 12 kW with Ns = COP/2.5 per EN 14511; and 110% package label for hybrids. Keep the form's general COP/2.5 declaration as form wording that differs from the decree (D-047877e9). Mark Regulation 813/2013 and EN 14511 as not archived. Adjust the title and quantities accordingly.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Condition 2 now states the 2026 decree, art. 2, 1°, e) and i), 8), and the annex 1 table and footnotes (read in the archived Codex text) as the binding default: labels A++/A+ up to 70 kW (geothermal, air-water) and A+ up to 12 kW (air-air); 150% and 123% above 70 kW under Regulation 813/2013; 137% with Ns = COP/2.5 per EN 14511 only for air-air above 12 kW; 160% under Regulation 206/2012 for air-air without a combination label; 110% package label for hybrids. The form's general COP/2.5 declaration is kept as form wording that differs (D-047877e9). Title, quantities, conditions 3-4 and limitations 1, 3 and 4 corrected; Regulations 813/2013, 206/2012, 2016/2281 and EN 14511 marked as not archived.",
+          "resolutionEvidence": [
+            "e41",
+            "e42",
+            "e43",
+            "e44",
+            "e45",
+            "e46",
+            "e47",
+            "e48",
+            "e49",
+            "e50",
+            "e51",
+            "p-0606e474f00fe97d63a01b4a",
+            "p-ecff76706f78f9991acda914",
+            "p-d2ce736bf1a1c320abb08c75"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus b f1] The record states the form's declaration that 'the minimum energy-efficiency requirement of the heat pump is calculated as COP/2.5' and points for the minimum values to the category page (conditions 4-5, limitation 4), without stating that the binding annex 1 of the ministerial decree of 25 February 2026 (same instrument already cited, art. 2, 1°, e)) applies Ns = COP/2.5 (EN 14511, 6°C wet-bulb / 20°C) only to air-air heat pumps above 12 kW (137%); geothermal (150%) and air-water (123%) above 70 kW are determined under Regulation (EU) No 813/2013, and an air-air heat pump without a label for its indoor/outdoor combination must reach 160% determined under Regulation (EU) No 206/2012, not COP/2.5. Limitation 4 repeats the category page's reading that COP/2.5 applies to air-air heat pumps without a label. This is the same form-versus-decree divergence already corrected in the non-residential sibling lk-665d13f9; here a reader would take the form's general COP/2.5 wording as the rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10", "e13", "e15"],
+          "proposedCorrection": "Quote annex 1 of the 25 February 2026 decree (mvp-technical-ministerial-decree-2026, art. 2, 1°, e) and annex 1 table and footnotes): A++/A+ product label up to 70 kW (geothermal, air-water), air-air A+ up to 12 kW and 137% (Ns = COP/2.5 per EN 14511) above 12 kW, geothermal 150% and air-water 123% above 70 kW under Regulation 813/2013, hybrid 110% package label, and 160% under Regulation 206/2012 for air-air without a combination label. Keep the form's and category page's general COP/2.5 wording as form/guidance text that differs from the decree, with the decree as default (D-047877e9), and correct limitation 4 accordingly (or link lk-5f137c2a and state the divergence explicitly).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Condition 2 now states the 2026 decree, art. 2, 1°, e) and i), 8), and the annex 1 table and footnotes (read in the archived Codex text) as the binding default: labels A++/A+ up to 70 kW (geothermal, air-water) and A+ up to 12 kW (air-air); 150% and 123% above 70 kW under Regulation 813/2013; 137% with Ns = COP/2.5 per EN 14511 only for air-air above 12 kW; 160% under Regulation 206/2012 for air-air without a combination label; 110% package label for hybrids. The form's general COP/2.5 declaration is kept as form wording that differs (D-047877e9). Title, quantities, conditions 3-4 and limitations 1, 3 and 4 corrected; Regulations 813/2013, 206/2012, 2016/2281 and EN 14511 marked as not archived.",
+          "resolutionEvidence": [
+            "e41",
+            "e42",
+            "e43",
+            "e44",
+            "e45",
+            "e46",
+            "e47",
+            "e48",
+            "e49",
+            "e50",
+            "e51",
+            "p-0606e474f00fe97d63a01b4a",
+            "p-ecff76706f78f9991acda914",
+            "p-d2ce736bf1a1c320abb08c75"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0606e474f00fe97d63a01b4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecff76706f78f9991acda914",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2ce736bf1a1c320abb08c75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38203f32f22fc10aa9d90864",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcebdeac8779e3b4ee6eb8d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) No 813/2013 (not archived)",
+        "Regulation (EU) No 206/2012 (not archived)",
+        "Regulation (EU) 2016/2281 (not archived)",
+        "Regulation (EU) No 626/2011 (not archived)",
+        "EN 14511 (paid standard, not archived)"
+      ],
+      "notes": "Efficiency condition rewritten with annex 1 of the 25 February 2026 decree as default; form's general COP/2.5 declaration labelled as divergent form wording (D-047877e9)."
+    },
+    {
+      "propositionId": "lk-665d13f9-75c6-4b88-9208-f98b4789adad",
+      "inputSha256": "a2a5550f98f4f598c8e1327f232b767828760e7c7bd8e001a764b441474cca13",
+      "outputSha256": "7c01f2fa5fc183d3d8bed3aaec773573d5a4fe5df008e4613a888ed393e24395",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] The active-cooling condition gives only the form's wording ('cannot actively cool by default or an option was bought and installed that permanently disables active cooling'). The decree of 26 June 2025, art. 3, 1°, c), which the record already reads, says that irreversible disabling can be shown only by 'reversibel' being a product option not provided or by the unit not being reversible as standard, and that a software or other temporary limit does not count. Art. 3, 1°, i), 11), (ii) also accepts a technical sheet showing the unit combined with a standard product option that irreversibly disables cooling. Point d) allows cooling where the heat pump is the sole central heating (invoices from 1 July 2022). The sibling residential record states the decree's proof rule; this one does not.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e7", "e8"],
+          "proposedCorrection": "Add to the cooling condition the decree's art. 3, 1°, c) and d) and i), 11) wording as the binding default, quoted from p-d745bfdae347ea85bedc3c90, and label the form's 'option bought and installed' sentence as form wording (D-047877e9).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Condition 1 now states the 26 June 2025 decree, art. 3, 1°, c), d) and i), 11) and 12) (archived text read) as the binding default, and the form's 'option bought and installed' route as form wording (D-047877e9). A limitation records the archived cross-reference 'in afwijking van 2°, c)' and the unresolved fit between c)'s two proofs and i), 11), (ii).",
+          "resolutionEvidence": [
+            "e30",
+            "e31",
+            "e32",
+            "e33",
+            "e34",
+            "e35",
+            "p-d745bfdae347ea85bedc3c90",
+            "p-4a8be6dfb13e8b591321e4e4"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d745bfdae347ea85bedc3c90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a8be6dfb13e8b591321e4e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a99b168a2919a52ecd8190b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) No 813/2013 (not archived)",
+        "Regulation (EU) No 206/2012 (not archived)",
+        "EN 14511 (paid standard, not archived)"
+      ],
+      "notes": "Cooling condition now states the 26 June 2025 decree's proof rule (art. 3, 1°, c), d), i), 11)-12)) as default; form route labelled as form wording."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

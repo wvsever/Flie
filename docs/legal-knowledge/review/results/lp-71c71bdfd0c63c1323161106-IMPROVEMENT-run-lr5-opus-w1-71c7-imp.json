@@ -1,0 +1,303 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-71c71bdfd0c63c1323161106",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w1-71c7-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f580540eb453535fd69d898932ead0bb788b072e",
+  "startedAt": "2026-12-11T22:15:41Z",
+  "completedAt": "2026-12-11T22:20:32Z",
+  "assigned": [
+    "lk-46b2da9b-92ec-4930-9baa-4b136ed4cab9",
+    "lk-c0994462-425c-4fb4-9acf-a35178ebfde7",
+    "lk-c99d38d4-1d32-4373-9d09-4bf64e1fde32"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-46b2da9b-92ec-4930-9baa-4b136ed4cab9",
+      "inputSha256": "41480891882721b0eb98be05519374ea59ba01e358d29c49831c32c37f091576",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "outputSha256": "8686a1f7ed6f7cede1bf55cfee48792e93db5ec971ff98deec6d1a950d9f76a6",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Reviewer A (f1): art. 50septies disapplies art. 50bis, §§ 1-3 (incl. repetition) for EU-established employers showing comparable conditions; not recorded and not linked to lk-b7ccb7bb; art. 50ter not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against p-7aa60028a47ea8f1f503c0e7: added the art. 50septies, first paragraph, 1° exception with quotes (e17-e20, in force 15-04-2023), narrowed title and actor, added DEPENDS_ON lk-b7ccb7bb; art. 50ter recorded as context in limitations.",
+          "resolutionEvidence": [
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "p-7aa60028a47ea8f1f503c0e7",
+            "p-17981b81b30bf843149fd866"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Reviewer A (f2): stale limitations citing removed evidence; PC 124 condition is context; initial-training timing belongs to lk-79448326.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e16", "e9", "e10", "e11"],
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Stale limitations rewritten; PC 124 condition and e16 removed; timing now a cross-reference to lk-79448326.",
+          "resolutionEvidence": ["e9", "e10", "e11"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Reviewer B (f1): art. 50septies exclusion for EU-established employers showing comparable conditions omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as a-f1: art. 50septies exception added with archived quotes and edge to lk-b7ccb7bb.",
+          "resolutionEvidence": ["e17", "e18", "e19", "e20", "p-7aa60028a47ea8f1f503c0e7"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Reviewer B (f2): limitations frame the record as FAQ guidance, cite removed e12-e15 and say force not verified.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Limitations now name the royal decree as primary source with the archived in-force date 15 April 2023 (e20); FAQ limited to the written-record reading; references to removed evidence dropped.",
+          "resolutionEvidence": ["e7", "e8", "e20"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Reviewer B (f3): PC 124 binding-decree condition is not a prerequisite; initial deadline is a separate claim.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e16", "e9", "e10", "e11"],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Condition removed (moved to limitations as sector context with links to the sector records); initial deadline kept only as a cross-reference.",
+          "resolutionEvidence": ["e10", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c991d05c6ff8dd53b9f60246",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7aa60028a47ea8f1f503c0e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17981b81b30bf843149fd866",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a75b974740bac2f52a88dd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ab7eb48116467c2e3840ec6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b7ccb7bb-01bd-439c-be10-0a6babf09d01": "ef2f0971b4c46bd45277fe5acb4af1dccf785edbe4f43a401781ec568090d09d"
+      },
+      "unreadSources": [
+        "Amendments to the royal decree of 25 January 2001 after the archived consolidation of 18 April 2023"
+      ],
+      "notes": "Exception added; stale notes cleaned. DEPENDS_ON used because the exception record lk-b7ccb7bb is outside this claim and cannot carry an EXCEPTION_TO edge here."
+    },
+    {
+      "propositionId": "lk-c0994462-425c-4fb4-9acf-a35178ebfde7",
+      "inputSha256": "ed46cdffdc68c5eb945a7f6939f834881ff5bccff5f8772f87810511f60a6dce",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "outputSha256": "b38b4baf4ef16ca3161b055440f671a18f2941c35c16a2aa2810095c41978e47",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Reviewer A (f1): art. 32, § 2 lapse of control tests (pre-1 June 2007 gas, no measuring opening) and art. 8, 4°/art. 13, § 5 chimney-sweep flue cleaning omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e11", "e13"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archive; both exceptions added with quotes (e17-e20) and DEPENDS_ON edges to lk-39a4cde7 and lk-2183b719. Schema raised to 1.2.0 for relationships.",
+          "resolutionEvidence": [
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "p-c7b79eb9c3017a58b79a22d4",
+            "p-ac4d97d15bd035a72b5d970f",
+            "p-fa551b41682a182ef68991cc"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Reviewer A (f2): solid fuel is maintained by the trained professional (art. 8, 4°), not 'the person maintaining the appliance'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e10"],
+          "rootCause": "OTHER",
+          "resolutionNote": "Actor names the recognised technician (liquid/gas, >= 20 kW) or the geschoolde vakman for solid fuel, quoting the art. 8, 4° table (e21).",
+          "resolutionEvidence": ["e21"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Reviewer B (f1): same two omitted exceptions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e13"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as a-f1.",
+          "resolutionEvidence": ["e17", "e18", "e19", "e20"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Reviewer B (f2): title names the recognised technician for all fuels.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e10"],
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Title now says '(for solid fuel, the trained professional)' and names both exceptions.",
+          "resolutionEvidence": ["e21"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e7c3b8ad68492e012d6b0283",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7b79eb9c3017a58b79a22d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac4d97d15bd035a72b5d970f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa551b41682a182ef68991cc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-39a4cde7-67dc-461c-bccf-da8a4c2634bb": "f320204f6c04194cc045a676cc16065e9d1353a0c6220c9ac0a7b323e4359596",
+        "lk-2183b719-5e3f-4007-911a-286df4e5f530": "592151d761fbbd4184a1d7478d6c3224b8c8131c443fc3e6be57e6fa8f0d9dc1"
+      },
+      "unreadSources": [
+        "Authentic Gazette text of the decree and its amending acts (Codex consolidation only)"
+      ],
+      "notes": "Exceptions added; review set to null."
+    },
+    {
+      "propositionId": "lk-c99d38d4-1d32-4373-9d09-4bf64e1fde32",
+      "inputSha256": "cd69212acd7f9ff9fe54225ca1b22319698edcb6d22c9647f8790f84daf3787a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "outputSha256": "ed7a7cd1c86f1691494e6fd1d09c66cb83f547eaf066ef87eded08feae18337e",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Reviewer A (f1): art. 7, § 1, second paragraph exempts gas appliances put into use before 1 June 2010 from the first-use inspection; interplay with § 3 unstated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified at p-438ff8416e5252361bc1ca61: exception added (e6), DEPENDS_ON lk-b7107d8b, and a limitation keeping the § 3 interplay as an open point.",
+          "resolutionEvidence": ["e6", "p-438ff8416e5252361bc1ca61"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Reviewer B (f1): same exemption omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as a-f1.",
+          "resolutionEvidence": ["e6"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Reviewer B (f2): art. 7, § 3 and art. 10, § 1 have different actors; optionally split or explain.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Not split: a limitation explains the joint record (art. 10, § 1 is the follow-up of a refused first-use report) and its differing actors.",
+          "resolutionEvidence": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a2067287e0999c06e9f27028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f5663dcacfda175572be72c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-438ff8416e5252361bc1ca61",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b7107d8b-423a-4a88-afda-413f114f4967": "7e30150ed474e0146f4009fdaa3d41e751663a71322c9f54498aefafc0da25a3"
+      },
+      "unreadSources": [],
+      "notes": "Exemption added; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "0 errors, 3 warnings, 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

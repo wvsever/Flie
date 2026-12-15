@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-33e253fc-cbd0-4af6-9aa4-c5178a805c80",
+  "kind": "obligation",
+  "title": "High-risk AI biometric identification: separate verification",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-e969177c-6815-4727-8dd5-6e1d6b6f2274"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-6932832199de00227f990e5a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor AI-systemen met een hoog risico als bedoeld in bijlage III, punt 1, a), zijn de maatregelen als bedoeld in lid 3 van dit artikel zodanig dat zij waarborgen dat daarnaast door de gebruiksverantwoordelijke geen maatregelen worden getroffen of beslissingen worden genomen op basis van de identificatie door het systeem, tenzij deze identificatie door ten minste twee natuurlijke personen met de nodige bekwaamheid, opleiding en bevoegdheid apart zijn geverifieerd en bevestigd."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-ai-act-regulation-2024-1689",
+      "sourceSha256": "f59650c113891edf41ae7073eae4e689780be4b71f90ac5e75a28656132492a0",
+      "passageId": "p-6932832199de00227f990e5a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het vereiste van een afzonderlijke verificatie door ten minste twee natuurlijke personen is niet van toepassing op AI-systemen met een hoog risico die gebruikt worden voor rechtshandhaving, migratie, grenstoezicht of asiel, in gevallen waarin het Unierecht of het nationale recht de toepassing van dit vereiste onevenredig acht."
+    }
+  ],
+  "actor": {
+    "text": "Provider and deployer of high-risk AI within Annex III point 1(a).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Ensure no deployer action or decision based on identification unless separately verified and confirmed by qualified, trained and authorised persons.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Specified law enforcement, migration, border control or asylum cases where applicable law considers the requirement disproportionate.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "At least two natural persons.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Archived consolidated text; verify articles 2, 6, 113, relevant annexes, authentic amendments and role-specific applicability. No classification of Flie as high-risk is inferred.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; no executable rule. Empty arrays do not establish absence of other conditions or exceptions."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-e969177c-6815-4727-8dd5-6e1d6b6f2274",
+    "propositionSha256": "19021c91887a8d09d40006e0f563312ef3aa9cf92d3926eb1e936b3a4f5f9853",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: Art. 14(4) and (5) of the AI Act were read and paragraph 5 with its exception is stated correctly. It covers only remote biometric identification under Annex III point 1(a), which Flie does not do; it informs the assessment should biometric identification of workers ever be proposed."
+  }
+}

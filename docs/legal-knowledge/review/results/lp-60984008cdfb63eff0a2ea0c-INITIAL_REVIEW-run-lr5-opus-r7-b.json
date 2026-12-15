@@ -1,0 +1,873 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-60984008cdfb63eff0a2ea0c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r7-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "704c3bb162b99e16f7487b04dcc6795478c4c126",
+  "startedAt": "2026-12-10T21:09:46Z",
+  "completedAt": "2026-12-10T21:16:07Z",
+  "assigned": [
+    "lk-142d8f47-64ae-4bfb-ba61-ba39c15c7cc7",
+    "lk-24408323-d8ea-4863-bf50-2b201af34679",
+    "lk-3809a75d-2e02-474e-baf9-ac8efc4d44db",
+    "lk-44b7be03-a5a8-4183-abfb-8233d92cfc95",
+    "lk-4c598661-ea7a-4ba4-86a3-308784159b00",
+    "lk-4d1a9f30-79d6-4feb-8cf8-9cf6b76d2538",
+    "lk-52fbd6c4-4e8b-46e8-baa5-1823df4ce219",
+    "lk-6104b7d5-e4ae-478f-86ba-a512a30f77f5",
+    "lk-632bb23c-4f0c-40b1-a856-c496d55331f0",
+    "lk-64b3313d-8c67-41a7-98ea-24116d1886da",
+    "lk-6afcd544-60ba-4302-90b2-77d469514e3b",
+    "lk-706395b9-04f5-4b35-b086-de633fda7063",
+    "lk-821f32b2-3562-4429-b7e9-448d63b90c84",
+    "lk-902015b6-faaa-461f-b8fd-f20bcf61e44e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-142d8f47-64ae-4bfb-ba61-ba39c15c7cc7",
+      "inputSha256": "f37b6a6d619b39180782ac323bbfa770b9279dcd1c2bca13d92da2e5d680312f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. X.2-11 § 3 is a separate duty with its own actor (the user only, not a designated line member) and trigger (as soon as an agency worker is employed): notify the internal-service prevention adviser and the occupational physician and involve them in the specific measures of the article. The record bundles it with the § 1 reception information and the § 2 reception tasks; the 'involve them' part appears in the action but not in the title.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e14"],
+          "proposedCorrection": "Either split § 3 (notification and involvement of the prevention adviser and occupational physician) into its own record, or add 'and involves them in these measures' to the title so the compound record states all of § 3.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f40b2c7d1a27abe42b5ffefe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fc67eed0a3aa60eeebd906a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04fca2c22aca0347d32e240c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96abc1599e236e48d373ee35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f35528d4fc493630fc20167",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd0d50b379299f39c100bd49",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2ea41258-8fb8-4e69-b647-d80d6cc4888e": "e09ecf06558723f76f2a39ad37d38ffc1d3725ffea86692961eeaccff27a629d"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette publications after the archived Justel consolidation (text updates to 3 June 2026): force on the review date not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "f37b6a6d619b39180782ac323bbfa770b9279dcd1c2bca13d92da2e5d680312f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A Belgian construction company that uses agency workers is the user under Codex title X.2 and must give the reception information, instructions and notifications."
+      },
+      "notes": "Information list a)-g), instructions, training, § 2 reception tasks via art. I.2-11, 9° and the workstation-sheet alternative match the text. Art. I.2-21 (training content) was not read; the record says so."
+    },
+    {
+      "propositionId": "lk-24408323-d8ea-4863-bf50-2b201af34679",
+      "inputSha256": "d7c5bc2f4a81f9331b6a3dc70c88655323999186c6a48635c2df08d7bc194b52",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. X.3-8 forbids letting young workers perform dangerous work ('Het is verboden jongeren op het werk arbeid te laten verrichten'): the ban is addressed to the employer, as the actor field says. The title makes the young workers the subject ('Young workers ... may not do work'), which reads as a duty of the worker.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Start the title with 'The employer may not let young workers (...) do work considered dangerous ...'."
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Category a) is 'elke persoon van 15 tot 18 jaar'. The record renders it 'aged 15 to 18', which an English reader or a date rule may take as including 18-year-olds. 'tot' reads as 'until', i.e. from the 15th up to the 18th birthday; the text does not spell out the upper boundary further.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e18"],
+          "proposedCorrection": "State category a) as 'from 15 and under 18 (until the 18th birthday), our reading of \"van 15 tot 18 jaar\"' in the title and condition."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-99eee061294d1ca3cbfbc025",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-756750023d19028d94712db4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62176f84d4d93e814357c1a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71df9f8316b0b7b1d33e37b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c802d3517209b09f3bb7fae9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa4e8f1464556d357cdbae32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-016aa41f3613553dd0a09e31",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. X.3-11/1 (student workers and motorised handling equipment) is a separate ban, stated in other records of the corpus."
+        },
+        {
+          "passageId": "p-f83c51610148bbdf1f32407a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-876db8aa10d23150e6182680",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Codex annex X.3-1 (lists of agents, processes and places banned for young workers): not in the archived consolidation; the record does not guess its content",
+        "Belgian Official Gazette publications after the archived Justel consolidation (text updates to 3 June 2026): force on the review date not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "d7c5bc2f4a81f9331b6a3dc70c88655323999186c6a48635c2df08d7bc194b52",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Construction employers who take on apprentices, trainees, pupils on work placement, student workers or 15-17-year-olds are bound by the art. X.3-8 ban."
+      },
+      "notes": "Definition a)-e), 'zoals' examples, the annex points A, B and C (2° repealed in 2019) and the bounded X.3-10/X.3-11 exceptions match the text."
+    },
+    {
+      "propositionId": "lk-3809a75d-2e02-474e-baf9-ac8efc4d44db",
+      "inputSha256": "940307c285dff0912a349ccaf32803fef03cfd26671127b56d200f2181730482",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-56a7bd86069e25e6b3262b4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b9d7dc4fecae0bc5a4a3273",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e66c3e0b31e0b50a42d6419",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ebbb5d030129a22cc5405a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba6e255f775875324446db50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a9fed3271e0d7cd79c67a88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a64bf8505561d597cd502fff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb742eab4573fdba157aeacd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecd76f728084209f023d5fce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e3ada8f1329fdc027ee8cc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9980687cec1f2040c117d7ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9b5ab0a6dfc922d600c3bd7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-20cffc52-5887-45ff-84c7-ec9fce35f550": "a32dbfe0f81e6a0b01cb44da846fd294d64d9dd96ef6a1505a3029355ab111f5",
+        "lk-f3e612b9-b0c5-49b1-858e-e7d5949f7853": "fada07d6c7fc037c470c85c07afe9e0405e7a42f3e2fc3709fc0ff1fda99eda6"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette publications after the archived Justel consolidation (text updates to 3 June 2026): force on the review date not verified",
+        "Welfare Act consolidation (updates to 1 June 2026): later amendments not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "940307c285dff0912a349ccaf32803fef03cfd26671127b56d200f2181730482",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A Belgian construction company with a Committee for Prevention and Protection at Work (usually 50 or more workers) has worker representatives holding this right."
+      },
+      "notes": "Right, cost and timing match art. II.7-30; the chapter IV placement and the II.7-1 second-paragraph meaning of 'Comité' are correct; the record rightly does not name a payer. Mines threshold (20) is left to the dependency record."
+    },
+    {
+      "propositionId": "lk-44b7be03-a5a8-4183-abfb-8233d92cfc95",
+      "inputSha256": "1dcfe6f7b9c4715c6a874697d991fb8f5d709e3f23062be1414fddf28c2b93f9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title renders art. III.1-60, 1° ('thermische omgevingsfactoren', thermal factors) as 'heat', which drops cold. Art. III.1-61 also requires that the rest room is protected against the nuisance that made it necessary and that its location is signposted; neither is stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Write 'thermal conditions (heat or cold)' instead of 'heat', and add to the quantities or a further claim: the room is protected against the nuisance that gave rise to it and its location is signposted under book III title 6 (art. III.1-61, second and fifth paragraphs)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa1f56790a630683192bb86e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baca40cafc8fd46cd00d1c54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73bd2121d39f9470dea8614f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3373b0c25772573d32fb690",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff5861b406fdf77e4959d701",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a97cb8c4a9b7c252f002552",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b2553af0-3f68-4794-866f-93dfe1c73d4d": "15fc35d7c9357be0ced3e87e6976403826e7dc6c7105adb4c79a4fb7a4f49629"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette publications after the archived Justel consolidation (text updates to 3 June 2026): force on the review date not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "1dcfe6f7b9c4715c6a874697d991fb8f5d709e3f23062be1414fddf28c2b93f9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to a construction company's own buildings and grounds (offices, depots, workshops); temporary or mobile construction sites are excluded by art. III.1-1 and covered by another record."
+      },
+      "notes": "Trigger, the 'inzonderheid' list 1°-7° in the condition, the site exclusion and the seating rule match the text."
+    },
+    {
+      "propositionId": "lk-4c598661-ea7a-4ba4-86a3-308784159b00",
+      "inputSha256": "f2df96ce36065ccafa668edcca6cfad0d4268d3d060af570cad86dbc8c428e84",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "Art. X.2-17 joins 'no workstation sheet was drawn up' and 'the agency worker was not informed' with 'en'. The record keeps the same conjunction as the text, which is right; whether a sheet that was drawn up but not communicated is also covered is not settled by the wording and should not be resolved by Flie.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-00bca84a22204d18aa770113",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49e0be6677e590770d9e62bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a529772133db06f0e25e2f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5017784164864b3b219f11c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f83c51610148bbdf1f32407a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea27eb23e5f559702cf5732b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdc27900721e58b7c59b49d6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publications after the archived Justel consolidation (text updates to 3 June 2026): force on the review date not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "f2df96ce36065ccafa668edcca6cfad0d4268d3d060af570cad86dbc8c428e84",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A Belgian construction company using agency workers on posts with compulsory health surveillance is the user bound by arts. X.2-17 and X.2-18."
+      },
+      "notes": "Both bans, their actors (user and agency; user only for X.2-18) and the X.2-3 § 2 trigger match the text."
+    },
+    {
+      "propositionId": "lk-4d1a9f30-79d6-4feb-8cf8-9cf6b76d2538",
+      "inputSha256": "c41ce631e65a7405c484803c3aacd1f60490dd6b30ebdf01f19b7aae4e8cb07d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-46964683efc83e029d17e7af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-290dd9dc39ebb8138a69925a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46c6a6a9a148e5a38eaf032f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publications after the archived Justel consolidation (text updates to 3 June 2026): force on the review date not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "c41ce631e65a7405c484803c3aacd1f60490dd6b30ebdf01f19b7aae4e8cb07d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Codex title I.3 on psychosocial risks applies to every employer, including construction companies."
+      },
+      "notes": "Working-hours rule, the subsidiary CBA/work-rules route when hours make it impossible, working-time treatment and travel costs match art. I.3-10."
+    },
+    {
+      "propositionId": "lk-52fbd6c4-4e8b-46e8-baa5-1823df4ce219",
+      "inputSha256": "bc07ea25bcdd02eb243fc415aa751dd891ecfa47014639f4ea6e65c14ee46a90",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. VI.3-38 § 3, d) forbids the workers ('Het is de werknemers verboden') to take work and protective clothing outside the undertaking ('buiten het bedrijf'). The title narrows this to 'may not be taken home', and the action turns it into an employer duty to keep clothing 'inside the company'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Title: 'workers may not take work and protective clothing out of the undertaking'; in the actor or a claim, note that this ban is addressed to the workers, while storage and laundering are the employer's.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9bc0a7bc684cb62744262ee8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4895cfdfd4bddcf0c4ddbb37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c91c062c823529c83049891d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cb23d4c0184f4d73c072cf3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publications after the archived Justel consolidation (text updates to 3 June 2026): force on the review date not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "bc07ea25bcdd02eb243fc415aa751dd891ecfa47014639f4ea6e65c14ee46a90",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Construction employers whose workers are or may be exposed to asbestos (renovation, demolition, removal) fall under Codex title VI.3."
+      },
+      "notes": "The 'unless the risk analysis shows it unnecessary' qualifier, items a)-g), the 2025 fit-test sentence and the rest-period consultation match the text. Checked VI.3-1 to VI.3-12 and that VI.3-38 has no future version."
+    },
+    {
+      "propositionId": "lk-6104b7d5-e4ae-478f-86ba-a512a30f77f5",
+      "inputSha256": "290a0a5546a5366a4b76aa793068ad29397b97e47145f1e5fd73c3ec55a01d83",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "'Diving work' is a defined term (art. V.4-2, 3°: work in a hyperbaric environment, at least 100 hPa above local atmospheric pressure, by workers with breathing apparatus below the surface of a liquid), and art. V.4-1 excludes diving without breathing apparatus and work in pressure-resistant bells or suits. Art. V.4-24 § 2 also treats a rescue-diver certificate from a recognised Belgian fire-service or civil-protection body as equivalent for rescue work. The record states none of this.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a scope condition citing V.4-1 (p-f4bf29715aa989ba4ddc3dac) and V.4-2, 3° (p-0c04b582ad29de4d07eb17bc), and add the rescue-diver equivalence to the certificate condition."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-faeebbfb9a2b6872ee2d0693",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adf634ad0669bfbe42c9d5d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d19da0564681c8f16d35afa8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4bf29715aa989ba4ddc3dac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c04b582ad29de4d07eb17bc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Sector practice ('gebruiken eigen aan de sector') for recognition of training bodies and fitness certificates: not archived",
+        "Belgian Official Gazette publications after the archived Justel consolidation (text updates to 3 June 2026): force on the review date not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "290a0a5546a5366a4b76aa793068ad29397b97e47145f1e5fd73c3ec55a01d83",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Applies to any Belgian employer whose workers carry out diving work, including the rare construction company doing underwater works."
+      },
+      "notes": "The two-certificate rule, recognised training bodies, military equivalence and the physician's diving experience match art. V.4-24."
+    },
+    {
+      "propositionId": "lk-632bb23c-4f0c-40b1-a856-c496d55331f0",
+      "inputSha256": "474dcbfaa8f20566b638db7bec7a10f0b14894b06e6252d9c332a5ed74cdf01b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record covers arts. VIII.3-4, VIII.3-7 and VIII.3-10. Art. VIII.3-9 (prior health assessment before assigning manual handling with a risk of back injury, including a musculoskeletal and a cardiovascular examination) and art. VIII.3-6 (general instructions and, where possible, information on load weight and centre of gravity) sit between them; a search of the propositions at the base commit finds no record citing VIII.3-6 or VIII.3-9.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a sibling record for art. VIII.3-9 (p-e867783428ce827191b33868), and one for VIII.3-6 (p-9b508560336bb57d9a463215), or state them here with evidence."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-044a3916da8156f99cd36d90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbe7859c4c77943f26ecc5cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b3efcbca2017300606e02d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd93665df07f2ffa71b96c27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b1e44420158142497a03921",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b508560336bb57d9a463215",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55be4c39ebfe693b4c5d1199",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e867783428ce827191b33868",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. VIII.3-9 prior health assessment: not stated in this or any other record (see f1)."
+        },
+        {
+          "passageId": "p-9bdfe54b7477dce46f54f860",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-775b658c9ba44fef40be8e37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc01a420ea9825a64b2e4b67",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publications after the archived Justel consolidation (text updates to 3 June 2026): force on the review date not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "474dcbfaa8f20566b638db7bec7a10f0b14894b06e6252d9c332a5ed74cdf01b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Manual handling of loads is common on construction sites and Codex title VIII.3 applies to their employers."
+      },
+      "notes": "Workstation, back-injury, training and periodic-assessment claims match the text; 'individual risk factors' refers to VIII.3-2, second paragraph, 5°, read."
+    },
+    {
+      "propositionId": "lk-64b3313d-8c67-41a7-98ea-24116d1886da",
+      "inputSha256": "1993d0716b158828fbdf48cd4475cd727740a34c96f9e2bd5968d7865edf0007",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The take-home exception of art. IX.3-5 § 2 is general. Stricter special rules apply where clothing may be contaminated: art. VI.3-38 § 3, d) forbids workers to take work and protective clothing out of the undertaking in asbestos work (lk-52fbd6c4-4e8b-46e8-baa5-1823df4ce219), and art. VII.1-35 requires clothing possibly contaminated by biological agents to be removed on leaving the work zone and decontaminated. A construction reader could take the IX.3-5 exception as overriding them. Also, art. IX.3-4 § 3, last paragraph, keeps CBAs concluded before 1 August 2023 applicable only insofar as the employer applies § 3.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that the § 2 exception does not displace the asbestos (VI.3-38 § 3, d)) and biological-agent (VII.1-35) clothing rules, naming the asbestos record, and mention the pre-1 August 2023 CBA transition of art. IX.3-4 § 3 in the CBA exception."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5e54b71b444a53fd32f553f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-164ac1f41e2e040aee5046e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c46bd367e83ac087cdcd339",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5847f44b5dd9af406d03742f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publications after the archived Justel consolidation (text updates to 3 June 2026): force on the review date not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "1993d0716b158828fbdf48cd4475cd727740a34c96f9e2bd5968d7865edf0007",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Construction workers receive work clothing under Codex title IX.3, and changing sites make the § 2 exception relevant."
+      },
+      "notes": "The ban, the three cumulative conditions and the alternative CBA route match art. IX.3-5 as amended in 2023."
+    },
+    {
+      "propositionId": "lk-6afcd544-60ba-4302-90b2-77d469514e3b",
+      "inputSha256": "f1954fe08462e346cba49e4416c28a95356f16119621303ab36ea373d69a6475",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. VII.1-18 (replaced by royal decree of 6 October 2024, in force 31 October 2024): where the risk analysis shows the activity does not involve a deliberate intention to work with biological agents but may cause unintentional exposure, the employer applies arts. VII.1-10 to VII.1-13, VII.1-15 to VII.1-17 and VII.1-33 to VII.1-81 'tenzij uit de risicobeoordeling blijkt dat dit niet noodzakelijk is'. Arts. VII.1-36, VII.1-39 and VII.1-40 fall in that range. Construction exposure (demolition, sewers, contaminated soil, moulds) is unintentional exposure, so for a construction company these duties apply unless its risk assessment shows them unnecessary. The record states them unconditionally with empty conditions and exceptions. Art. VII.1-17 (group 1 agent without identifiable health risk: good occupational safety and hygiene principles) is also not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add evidence from art. VII.1-18 (p-edf28d32bf0df7f72e2dab72) and an exception: for activities with only unintentional exposure, these duties apply unless the risk assessment shows them unnecessary. Add a scope condition from art. VII.1-1 (p-5a8148887b3828d1b19372f6: activities where workers are or may be exposed to biological agents through their work), and a limitation on art. VII.1-17 (p-ee077b1b70ee34f7e9520e45). Reflect the qualifier in the title.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record joins three duties with different triggers: training at the start of the work, standing written instructions, and incident notification (VII.1-40). The notification duty appears in the title and timing but not in the action.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add to the action: 'inform workers and Committee members immediately of a possible release and as soon as possible of any accident or serious incident, its causes and the measures', or split art. VII.1-40 into its own record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24cb3e6af08192803e42b43b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-313b5b0c043fce25b63a8ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-972d7ecd33390a2304ec0ce1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5847f44b5dd9af406d03742f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b493694d273dbb5da7430c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a830ae57adb1306a5ce5577",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9970137737a6eb60099c5dfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edf28d32bf0df7f72e2dab72",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. VII.1-18: the unintentional-exposure qualifier missing from the record (f1)."
+        },
+        {
+          "passageId": "p-ee077b1b70ee34f7e9520e45",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. VII.1-17: group 1 regime, not mentioned."
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. VII.1-1: scope of title VII.1."
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publications after the archived Justel consolidation (text updates to 3 June 2026): force on the review date not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "f1954fe08462e346cba49e4416c28a95356f16119621303ab36ea373d69a6475",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Construction workers can be unintentionally exposed to biological agents, so Codex title VII.1 applies to their employers through art. VII.1-18."
+      },
+      "notes": "The training content, timing, written-instruction and notification wording match the text; the material gap is the VII.1-18 qualifier."
+    },
+    {
+      "propositionId": "lk-706395b9-04f5-4b35-b086-de633fda7063",
+      "inputSha256": "2961d7c87759494ddda3ff24b98c100b08a87700d6cff26e30182134e88bb0ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The durations, the practical half and the respiratory module are also stated in lk-cc437424-1686-4550-a92c-70dab1f9bca0 (from the amending decree). The overlap is recorded only in a limitation; the two quantity statements must stay identical if either is edited. I compared the amending decree's text of art. VI.3-68 (p-33102513e834497c5da853e2): it matches the consolidated text.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f1e7ccc80eaf0f65cf67934e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68cf8520ac43b9878181fc89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f3ab301be6e0c1122e6f2a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33102513e834497c5da853e2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "asbestos-codex-amendment-royal-decree-2025-12-19, art. VI.3-68 as inserted: same wording."
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "asbestos-codex-amendment-royal-decree-2025-12-19, art. 64: in force 22 December 2025; arts. 59-63 hold no transition for VI.3-68."
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette publications after the archived Justel consolidation (text updates to 3 June 2026): force on the review date not verified"
+      ],
+      "attestation": {
+        "propositionSha256": "2961d7c87759494ddda3ff24b98c100b08a87700d6cff26e30182134e88bb0ca",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Construction companies whose workers or site managers demolish or remove asbestos must ensure this training."
+      },
+      "notes": "Subjects 1°-6°, evaluation, 32/8-hour minimums, 8-hour yearly refresher with respiratory module and the practical half match art. VI.3-68 in force since 22 December 2025."
+    },
+    {
+      "propositionId": "lk-821f32b2-3562-4429-b7e9-448d63b90c84",
+      "inputSha256": "ca7b330452a1aa1fe5fe0f9259f6bf8451c8958d3c12c350f63c55d59883a400",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-66cb644169763ff6b3575d7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d011a9824134d693136fb56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cac397b365a49aade154be8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b43e771fcb0daa52f02e4f5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 210 § 2: level 3 sanction for the employer who does not comply with measures under art. 40, 1°, as the limitation says."
+        }
+      ],
+      "unreadSources": [
+        "French and German texts of the Social Penal Code and amendments published after 1 June 2026: not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "ca7b330452a1aa1fe5fe0f9259f6bf8451c8958d3c12c350f63c55d59883a400",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "A social inspector may give a Belgian construction employer an order under art. 40, 1° to post required documents, sanctioned by art. 210 § 2."
+      },
+      "notes": "Power, term and the 'mogen' modality are stated correctly; the split from lk-a85f8103 is clean."
+    },
+    {
+      "propositionId": "lk-902015b6-faaa-461f-b8fd-f20bcf61e44e",
+      "inputSha256": "aa583a89c1872dd32e0c72afb4e11eb46065006728812f375b7caabbc0471c83",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-66cb644169763ff6b3575d7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d011a9824134d693136fb56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cac397b365a49aade154be8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7819339e720fba8fc6d5d724",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 215 § 3, 2°: sanction of social security institutions for not executing art. 40, 2° instructions, as the limitation says."
+        }
+      ],
+      "unreadSources": [
+        "French and German texts of the Social Penal Code and amendments published after 1 June 2026: not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "aa583a89c1872dd32e0c72afb4e11eb46065006728812f375b7caabbc0471c83",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "blind": true,
+        "applicabilityBasis": "The instruction is addressed to social security institutions, not to employers; it imposes nothing on a construction company."
+      },
+      "notes": "Condition, addressee, data operations and term match art. 40, 2°; the title shortens 'incorrect, incomplete, inaccurate or superfluous' but the action states it in full."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  }
+}

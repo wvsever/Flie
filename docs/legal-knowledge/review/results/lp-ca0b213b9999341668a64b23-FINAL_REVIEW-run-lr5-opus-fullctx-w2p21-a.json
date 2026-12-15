@@ -1,0 +1,458 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ca0b213b9999341668a64b23",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w2p21-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c170cb73938953165a03cd68775eeb1c3c2dd2d3",
+  "startedAt": "2026-12-11T22:59:23Z",
+  "completedAt": "2026-12-11T23:01:31Z",
+  "assigned": [
+    "lk-d867e537-11e1-4dff-b4f9-effeb267a46c",
+    "lk-fb23b9fc-6d0e-4ba0-963c-e6f3120c1927",
+    "lk-0751ac2f-79d3-4d63-b3c0-cc1401ffbd1e",
+    "lk-54a13d0e-2324-4465-b1a9-44ce01c4e8c4",
+    "lk-67137446-3b9f-4cc7-b013-f82e7ed287f9",
+    "lk-a4fcd50b-2407-458d-b015-1f6d79b44654",
+    "lk-b2072409-c6fe-4a83-93d1-021af40a2c79"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d867e537-11e1-4dff-b4f9-effeb267a46c",
+      "inputSha256": "b22697175b186a61f7a0417f92b8f8041badb6264a1011cd93c4ec146d17cfd3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-10435762d4155c792932ce97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a54b64c1db6b19002c7c7766",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29618799dc83ee81b364ccd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5feda3ab75ad2fc7d05b295a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a995f59d0293ebe199f26c5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db58eaaf91773b388b60d71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amending royal decrees not archived (e.g. KB 2014-08-04/08 and /09, KB 2021-03-28/03, KB 2022-11-22/03); later consolidations after the archived Justel updates"
+      ],
+      "attestation": {
+        "propositionSha256": "b22697175b186a61f7a0417f92b8f8041badb6264a1011cd93c4ec146d17cfd3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal royal decree fixing joint-committee scope; it sets the borders of the construction committee that a Belgian construction employer's committee assignment depends on.",
+        "blind": true
+      },
+      "notes": "Quotes verified in the 1971 and 1975 archives. Quarry stone-cutting clause (KB 1992) and merchant-navy item b) (KB 2014-08-04/08, in force 1 July 2014) mirror PC 124's stone-cutting carve-out and its 2014 seagoing-dredging exclusion (KB 2014-08-04/09). No other provision in the full context changes the reference; amending decrees not archived, stated in limitations."
+    },
+    {
+      "propositionId": "lk-fb23b9fc-6d0e-4ba0-963c-e6f3120c1927",
+      "inputSha256": "edf44b0d5b01ea27e9e9716233d0aa4cb7b241617083aeb79b4be7308e1db506",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The conditions list the building-materials wholesale and construction-waste categories without the carve-outs attached to them in the same sentence of art. 1 a): wholesalers whose workers fall under another committee because of the specific materials traded are excluded, and waste treatment excludes recovery/processing of plastics or other chemical waste and physico-chemical or chemical treatment. The record also omits 'ondernemingen voor zee- en stroomonderzoek' (sea and river investigation undertakings, if under no other committee) and has empty exceptions although art. 1 contains the logistics exclusion (KB 2007) and the seagoing dredging staff exclusion (KB 2014). These are stated in lk-069f8763 and lk-78649ed2, but this record neither states nor links them, so read alone it overstates the wholesale and waste categories.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Add the wholesale and waste carve-outs to the condition text, add sea and river investigation undertakings, and either list the logistics and seagoing-dredging exclusions under exceptions or add a limitation pointing to lk-78649ed2 and lk-069f8763.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing says listed activities were added by later decrees of 1982, 2001, 2007 and 2014. The 2007 (KB 2007-05-07/46) and 2014 (KB 2014-08-04/09) amendments inserted exclusions (logistics; seagoing dredging staff), not added activities; 1987 (occasional builders) and 1995 (asbestos removal) additions are not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Say: activities were added by decrees of 1982, 1987, 1995 and 2001; exclusions were inserted by decrees of 2007 (in force 10 June 2007) and 2014 (in force 1 July 2014).",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-129ba479b0bc458ff2ed14b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a9019546cbeccacc75dc80f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5ed7ba1b23ee2969a6c8b21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87150b8ed5571b7e039a88b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fe60992d7820e45523daae8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amending royal decrees not archived (e.g. KB 2014-08-04/08 and /09, KB 2021-03-28/03, KB 2022-11-22/03); later consolidations after the archived Justel updates"
+      ],
+      "attestation": {
+        "propositionSha256": "edf44b0d5b01ea27e9e9716233d0aa4cb7b241617083aeb79b4be7308e1db506",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal royal decree fixing joint-committee scope; it sets the borders of the construction committee that a Belgian construction employer's committee assignment depends on.",
+        "blind": true
+      },
+      "notes": "Core competence statement (manual workers, usual construction activities) is correct and quotes match. Minor completeness and timing wording only; exclusions exist in sibling records."
+    },
+    {
+      "propositionId": "lk-0751ac2f-79d3-4d63-b3c0-cc1401ffbd1e",
+      "inputSha256": "09e8e97a7b1511f22d16fa8b96ec27b9823d46e96c37252febc086e2aaf8eeb2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-44b867ececa1090eb17ca268",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6053895cd1aba1a1757b0c7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee5baef45aabfe2937b550",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d46ac4c70ccc09d24e8b2dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a74c224de0380077f9dbcac7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8326da865d05c730c1d7cff0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f738530bc066ed30459a3480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c51e3a6f54f56908317daf9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amending royal decrees not archived (e.g. KB 2014-08-04/08 and /09, KB 2021-03-28/03, KB 2022-11-22/03); later consolidations after the archived Justel updates"
+      ],
+      "attestation": {
+        "propositionSha256": "09e8e97a7b1511f22d16fa8b96ec27b9823d46e96c37252febc086e2aaf8eeb2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal royal decree fixing joint-committee scope; it sets the borders of the construction committee that a Belgian construction employer's committee assignment depends on.",
+        "blind": true
+      },
+      "notes": "Whole art. 1 read. Workers-in-general competence (footnote 1, 1 April 2021), logistics exclusion with proviso (2007) and white-collar exclusion (footnote 2, 2021) match the text; art. 1, 3 deg. correctly stated. Art. 2 is a repeal provision. The 2013 labour-relations decree only cites art. 1. 2021 decree itself not archived (stated)."
+    },
+    {
+      "propositionId": "lk-54a13d0e-2324-4465-b1a9-44ce01c4e8c4",
+      "inputSha256": "f2644291227e5337b2bb278dcad56b49b8e7b4fd1c836918c7134a032198a8f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 1, 3 deg. applies the construction committee's working conditions to 'de werklieden tewerkgesteld aan het plaatsen' (manual workers employed in fitting). Since 1 April 2021 the woodworking committee covers employees in general, so 'their workers employed in fitting' should say manual workers to avoid suggesting white-collar staff are included.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Replace 'their workers employed in fitting those wooden objects' with 'their manual workers (werklieden) employed in fitting those wooden objects'.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-44b867ececa1090eb17ca268",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a74c224de0380077f9dbcac7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6053895cd1aba1a1757b0c7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db58eaaf91773b388b60d71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amending royal decrees not archived (e.g. KB 2014-08-04/08 and /09, KB 2021-03-28/03, KB 2022-11-22/03); later consolidations after the archived Justel updates"
+      ],
+      "attestation": {
+        "propositionSha256": "f2644291227e5337b2bb278dcad56b49b8e7b4fd1c836918c7134a032198a8f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal royal decree fixing joint-committee scope; it sets the borders of the construction committee that a Belgian construction employer's committee assignment depends on.",
+        "blind": true
+      },
+      "notes": "Main-activity condition and the PC 124 b) overlap (make-and-fit or fit-only) are both recorded; the unresolved reconciliation is kept as a limitation, which is the right treatment."
+    },
+    {
+      "propositionId": "lk-67137446-3b9f-4cc7-b013-f82e7ed287f9",
+      "inputSha256": "4b2e38314546e9977071745dccc8a4bf0be27a9942dec8e76a55252071035aa5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions are empty although the same 2007 paragraph ends by excluding activities within the competence of the committees for construction, metal, chemicals, transport and others, and containers other than door-to-door collection (stated in lk-b2072409). The limitation says the façade-cleaning border 'depends on the undertaking's main activity'; the text instead gives express precedence to the construction committee's competence, which itself turns on the undertaking's usual activity.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception or limitation: not competent for activities within the competence of the construction committee (and the other listed committees); see lk-b2072409. Reword the façade-cleaning limitation accordingly.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Door-to-door waste collection is listed under 'also covered when it is the main activity', but the text covers it when done 'hoofdzakelijk of met een duidelijk onderscheiden groep arbeiders' (mainly or with a clearly distinct group of workers), like the core cleaning activity.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "State door-to-door collection separately: covered when carried out mainly or with a clearly distinct group of workers.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22cbb9da7165a6ebeec5af82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10435762d4155c792932ce97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5feda3ab75ad2fc7d05b295a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amending royal decrees not archived (e.g. KB 2014-08-04/08 and /09, KB 2021-03-28/03, KB 2022-11-22/03); later consolidations after the archived Justel updates"
+      ],
+      "attestation": {
+        "propositionSha256": "4b2e38314546e9977071745dccc8a4bf0be27a9942dec8e76a55252071035aa5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal royal decree fixing joint-committee scope; it sets the borders of the construction committee that a Belgian construction employer's committee assignment depends on.",
+        "blind": true
+      },
+      "notes": "Definition and examples match. Art. 30bis Social Security Act and Programme Act 2022 art. 22 reuse this cleaning definition regardless of committee; they do not change this record."
+    },
+    {
+      "propositionId": "lk-a4fcd50b-2407-458d-b015-1f6d79b44654",
+      "inputSha256": "1749938750bf897e06f262533b86a28d7b4d493d89c953e39982459a6773d277",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The § 1 heading quoted in e2 (including 'or, where expressly stated, employees in general') is the version inserted by marker [10], KB 2022-11-22, in force 1 January 2023 (footnote 10). The timing gives only the 1971 entry into force, implying that wording dates from 1971.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add: the § 1 heading in its current wording (including employees in general where expressly stated) applies from 1 January 2023 (royal decree of 22 November 2022, art. 1, per Justel footnote 10; decree not archived).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1efa65323f79994d3c7b4805",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10435762d4155c792932ce97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5feda3ab75ad2fc7d05b295a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e206164221ad5974cb5c594",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fa0354bc9dbc31022e7df61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29618799dc83ee81b364ccd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22cbb9da7165a6ebeec5af82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a54b64c1db6b19002c7c7766",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amending royal decrees not archived (e.g. KB 2014-08-04/08 and /09, KB 2021-03-28/03, KB 2022-11-22/03); later consolidations after the archived Justel updates"
+      ],
+      "attestation": {
+        "propositionSha256": "1749938750bf897e06f262533b86a28d7b4d493d89c953e39982459a6773d277",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal royal decree fixing joint-committee scope; it sets the borders of the construction committee that a Belgian construction employer's committee assignment depends on.",
+        "blind": true
+      },
+      "notes": "Three-group structure verified; no § 4 in the archived text; art. 2 is an amending provision and art. 3 the execution clause."
+    },
+    {
+      "propositionId": "lk-b2072409-c6fe-4a83-93d1-021af40a2c79",
+      "inputSha256": "0b2aeb2d762c2334268b809e652071c5962aee5c56cb97adcddd84e06d8c44f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-22cbb9da7165a6ebeec5af82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5feda3ab75ad2fc7d05b295a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amending royal decrees not archived (e.g. KB 2014-08-04/08 and /09, KB 2021-03-28/03, KB 2022-11-22/03); later consolidations after the archived Justel updates"
+      ],
+      "attestation": {
+        "propositionSha256": "0b2aeb2d762c2334268b809e652071c5962aee5c56cb97adcddd84e06d8c44f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal royal decree fixing joint-committee scope; it sets the borders of the construction committee that a Belgian construction employer's committee assignment depends on.",
+        "blind": true
+      },
+      "notes": "List of eight committees and the door-to-door definition match the 2007 text (KB 2007-05-07/43, in force 10 June 2007). Inference on construction-site containers on request is stated as the wording's reading only."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

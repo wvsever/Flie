@@ -1,0 +1,766 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-aef28cdbb564cd0b151509c9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-spot2-12560a54-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f580540eb453535fd69d898932ead0bb788b072e",
+  "startedAt": "2026-12-11T22:14:56Z",
+  "completedAt": "2026-12-11T22:17:46Z",
+  "assigned": [
+    "lk-0dae53ba-b891-4acc-917a-91bb5adc9269",
+    "lk-1003630e-be6b-4083-b403-bde12e3a647f",
+    "lk-15d6c77e-d75f-4406-b4e0-b24457b63ac4",
+    "lk-849308a8-bcb7-4cf5-9b42-b6c20678e89f",
+    "lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99",
+    "lk-8fe7085e-fc02-442e-a434-30c69ddb54ab",
+    "lk-9631fe56-5fad-4ded-a28e-4db3142ba139",
+    "lk-c4ab9a63-bd18-429e-872e-edd801514b85",
+    "lk-d044b157-f963-4566-9f66-8510587dee8e",
+    "lk-d269899e-74b1-4f0d-a9c8-97d7f7be6f94",
+    "lk-d87ed2f0-2e5b-4efd-bb66-1956748e7a98"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0dae53ba-b891-4acc-917a-91bb5adc9269",
+      "inputSha256": "df1cb6ad77e454c01faa4ea933432d032e2343c108228e9608c699d5087f941b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 30quinquies, § 10 (archived Dutch text of art. 201 of the Act of 15 May 2024 and the French consolidation, passage p-ed06699d7ae481a01cdfcdba) excludes the natural-person principal who has the activities carried out exclusively for private purposes; the exceptions list does not record it, while sibling records on the same article do. It does not change the claim for a construction company, which is never such a principal.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exception: art. 30quinquies does not apply to a natural-person principal having the activities of § 1 carried out exclusively for private purposes (§ 10), citing passage p-ed06699d7ae481a01cdfcdba.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-995d9c210ad6d865ec04df83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a7113fb4adee4aa17f1235",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cd5947d41e9a1da4ce445b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2ded16eb03950c166f3d38f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-585b03addb79fc83d8697dbf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "df1cb6ad77e454c01faa4ea933432d032e2343c108228e9608c699d5087f941b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only when it orders or performs removal activities of art. 4/2 of the royal decree of 22 January 2010, from 1 January 2027 at the latest.",
+        "blind": true
+      },
+      "notes": "Surcharge 100%, cap, 30-day defence, 3-month appeal, waiver and art. 204 / Justel dating match the Dutch and French art. 30quinquies, § 6; art. 201 confirmed inside chapter 12 (heading 'Verhuisactiviteiten'). Reduction wording kept as two readings per conflict 38. Negative scenario: a private person ordering a removal for private purposes (§ 10) is outside the article."
+    },
+    {
+      "propositionId": "lk-1003630e-be6b-4083-b403-bde12e3a647f",
+      "inputSha256": "6888ee51d5ddfe8fe09772e2566bcfac223c331658f6edd0790adbd0216bd98d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-84a7113fb4adee4aa17f1235",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3ddb0a734da9870ca4be8e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6888ee51d5ddfe8fe09772e2566bcfac223c331658f6edd0790adbd0216bd98d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that consults the RSZ withholding databases as a potentially jointly liable principal or contractor is bound from the entry into force of art. 202.",
+        "blind": true
+      },
+      "notes": "Art. 202 wording matches the future-law art. 12, § 4 in the Dutch consolidation (footnote 3: in force 01-01-2027). Negative scenario: a natural person having works done exclusively for private purposes may not consult."
+    },
+    {
+      "propositionId": "lk-15d6c77e-d75f-4406-b4e0-b24457b63ac4",
+      "inputSha256": "225224713c7e8b76e9c8be0ec188694397ef2869b1170c884bfb9048167beeda",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-995d9c210ad6d865ec04df83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "225224713c7e8b76e9c8be0ec188694397ef2869b1170c884bfb9048167beeda",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant only where a construction company is involved in removal activities under art. 30quinquies; construction works use art. 30bis, § 3/1.",
+        "blind": true
+      },
+      "notes": "§ 4 cumulative test (declarations up to the penultimate quarter AND at most EUR 2,500, inclusive) matches the text; mirror of art. 30bis, § 3/1 checked (which adds the PC 124 provisions). Negative scenario: an employer owing EUR 2,600 or missing a declaration is a debtor."
+    },
+    {
+      "propositionId": "lk-849308a8-bcb7-4cf5-9b42-b6c20678e89f",
+      "inputSha256": "22c9b3b0e5aabdb0f01dc70d72cc9f9a7d4d0b2cb3c37c71db5c145de51ab949",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 30bis, § 10 (current consolidated text) excludes a natural-person principal having the works carried out exclusively for private purposes, so no § 4 withholding and no § 5 surcharge arise for such a principal; the record lists only the RSZ exemption. Not material for a construction company.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the § 10 exclusion of the private natural-person principal as an exception, quoting the consolidated art. 30bis, § 10.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af1069c8c6ad47cdba6ebd46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d494e57133babfae7c465f8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22bc64a23a8a803ded8ca268",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e3441964cd608d79c95acdb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "22c9b3b0e5aabdb0f01dc70d72cc9f9a7d4d0b2cb3c37c71db5c145de51ab949",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company paying for art. 30bis works is a principal or contractor exposed to this surcharge.",
+        "blind": true
+      },
+      "notes": "Current art. 30bis, § 5 (paragraphs inserted by W 2022-02-28, in force 12-11-2020) checked: surcharge, defence, reduction wording, exemption and appeal as stated. Negative scenario: a correctly made § 4 payment incurs no surcharge."
+    },
+    {
+      "propositionId": "lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99",
+      "inputSha256": "8b25fd1aaa6a74b62bd95462654cbfb0303cabf01382f9cfb857ea2408b052ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. 15/1, § 1, 5° (passage p-598ed73ca5f65638c93131da) also lets the King, by a decree deliberated in the Council of Ministers, raise the EUR 558.55 amount to at most EUR 5,000. The exception explains the gap with the RSVZ figure of EUR 2,647 only by indexation; the gap may also come from such a decree, which is not archived. The record correctly does not apply either figure as law.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e21", "e22"],
+          "proposedCorrection": "In the exception, add that the King may raise the amount up to EUR 5,000 by a decree deliberated in the Council of Ministers, and that no archived decree shows whether the 2026 figure of EUR 2,647 results from indexation or from such a decree.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b42e1df68b467648f98073f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79932ee0d71129741260fe12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-094699b71f8780533071e873",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0816f0ee3c579c91e09a22ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-692043f80134e76e962c7885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a69a76698aa81f86c18665",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c50b6145b1048f05bb01948d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4fe553620b0324611b8bafb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9821f76d7f3ab432c9559aba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a19892e5d747a06f79f40d9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["rsvz-withholding-start-2026-10-30"],
+      "attestation": {
+        "propositionSha256": "8b25fd1aaa6a74b62bd95462654cbfb0303cabf01382f9cfb857ea2408b052ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company paying a (sub)contractor for art. 30bis, § 1, 1°, a) works is bound by art. 15/1, § 6 of royal decree no. 38.",
+        "blind": true
+      },
+      "notes": "Enacted art. 15/1 (Programme Act 2023 art. 65) and consolidated royal decree no. 38 (art. 142 W 2026-05-30, in force 11-06-2026, repointing § 6 to the § 4 database) checked; 15% excl. VAT, § 7 and § 1, 5° exclusions correct; guidance kept as guidance. Negative scenario: payee not listed in the database at payment, or private-purpose natural-person principal."
+    },
+    {
+      "propositionId": "lk-8fe7085e-fc02-442e-a434-30c69ddb54ab",
+      "inputSha256": "29d671870a4558e629dc26e6ddce2ff2760807e2a8ea338e0eaf221e6f19ae2b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "§ 4 of art. 30quinquies sets the EUR 2,500 and declarations test expressly 'voor de toepassing van paragraaf 2, zevende lid' (the definition of own social debts and debtor status). The condition states it without that anchor, so it reads as a general condition of the joint liability for a co-contractor's social debts, which the text does not say in those words.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Reword: 'For the purposes of § 2, seventh paragraph (debtor status), an employer that sent all declarations up to the penultimate expired quarter and owes no more than EUR 2,500 is not considered a debtor (§ 4).'",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be8ae4754fdba27d0e122e9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a941928d88c9945597e0278a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e04a28d4744696db1918b25f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36d2ffb1818387d6e6aa7cac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68efc980ccdd8f47e947b07b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-839872c9a78640c0106eee38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "29d671870a4558e629dc26e6ddce2ff2760807e2a8ea338e0eaf221e6f19ae2b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only when it orders or performs removal activities; construction works fall under art. 30bis.",
+        "blind": true
+      },
+      "notes": "Joint liability, cascade, cap at total price excl. VAT, § 5 paragraphs 4 and 5 and § 10 verified against the future-law art. 30quinquies. Negative scenario: correct withholding at every payment means no § 2 liability."
+    },
+    {
+      "propositionId": "lk-9631fe56-5fad-4ded-a28e-4db3142ba139",
+      "inputSha256": "fabb8809f0727b0591e5db02ef1bcde926574905c696d38ed4879002562ff5b3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f4131786eca0c3495969a230",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62f5b1b07e136da829f175aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c17d9b1881032ca4403351b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fabb8809f0727b0591e5db02ef1bcde926574905c696d38ed4879002562ff5b3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Determines the debt status a construction company reads in the RSZ databases before paying a co-contractor.",
+        "blind": true
+      },
+      "notes": "Art. 12, § 3 (current and future-law text identical on this point) supports the claim, including RSZ and subsistence-security-fund plans. Negative scenario: a plan whose instalments are not strictly respected does not exclude the debt."
+    },
+    {
+      "propositionId": "lk-c4ab9a63-bd18-429e-872e-edd801514b85",
+      "inputSha256": "3eb91c828a80ba95e86b8be66427059632e025bf61b9cad8ba9877d61c39c589",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/8",
+          "explanation": "The Fable-review limitation says conflict 38 of Q-e694eb3e 'reads it as a reduction to 20%'. The register row for conflict 38 now records both readings (reduced to 20% or reduced by at most 20%), as the record's own condition does; the parenthetical is stale.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Replace the parenthetical with: '(register Q-e694eb3e conflict 38 records both readings; documentation only).'",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b2cc2930a5bc682b64a5828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81c700faff01c9b309822f48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b93fb53b5a53c168e799bf4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c9f78a1be2ed37592eeb856",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf14d67d8b7ed3f1028b4608",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-996bf4ebdcc372e5be6e62b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92618feb80904d44f7981383",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3eb91c828a80ba95e86b8be66427059632e025bf61b9cad8ba9877d61c39c589",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only as principal of activities designated under art. 30ter, such as guarding services of joint committee 317.",
+        "blind": true
+      },
+      "notes": "Art. 30ter, §§ 4, 5 and 10 checked against the consolidated text; 35%, EUR 7,143 inclusive, one-month certificate rule and posting exception correct. Construction works fall under art. 30bis; relevance only as principal of designated activities. Negative scenario: posted foreign employer without Belgian debts."
+    },
+    {
+      "propositionId": "lk-d044b157-f963-4566-9f66-8510587dee8e",
+      "inputSha256": "c57e66cd00334a0fdbad39ba2f13247f088a87fbb6610f0bb352545008d13077",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a941928d88c9945597e0278a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e04a28d4744696db1918b25f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36d2ffb1818387d6e6aa7cac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68efc980ccdd8f47e947b07b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-839872c9a78640c0106eee38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c57e66cd00334a0fdbad39ba2f13247f088a87fbb6610f0bb352545008d13077",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only when it orders or performs removal activities, from 1 January 2027 at the latest.",
+        "blind": true
+      },
+      "notes": "§ 5 paragraph numbering (third: cap, sixth: certificate, eighth: posting) and § 6 checked against the future-law text and art. 201. Negative scenario: foreign employer with valid posting certificates and no Belgian social debts."
+    },
+    {
+      "propositionId": "lk-d269899e-74b1-4f0d-a9c8-97d7f7be6f94",
+      "inputSha256": "ecd39f9ca7026373ee8deddd86657ddc3b5142660ac1716177c42b24b095956f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The same art. 30bis, § 4 (passage p-07a31f6a647d23be01194a45 / p-607c26f11d8a3271ab153e8c) provides that the withholdings of the paragraph do not apply to the payment owed to a contractor that is an employer not established in Belgium, without Belgian social debts, whose workers all hold a valid posting certificate; § 10 also excludes the private natural-person principal. The exceptions array is empty, so the 35%-of-invoice consequence reads as unconditional for those cases.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the § 4 posting exception and the § 10 private-principal exclusion as exceptions, quoting the consolidated art. 30bis.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8899f3390ee9a107ba7d658a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ecd39f9ca7026373ee8deddd86657ddc3b5142660ac1716177c42b24b095956f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company paying invoices of EUR 7,143 or more for art. 30bis works to a listed co-contractor is bound.",
+        "blind": true
+      },
+      "notes": "Current and future-law art. 30bis, § 4, sixth paragraph match: EUR 7,143 or more (inclusive), invitation to produce certificate, one month, 35% of invoice. Negative scenario: invoice of EUR 7,142.99 triggers no certificate request."
+    },
+    {
+      "propositionId": "lk-d87ed2f0-2e5b-4efd-bb66-1956748e7a98",
+      "inputSha256": "47ed7e801e5c3ff270d6424288c73512641a577c77262cf11ea2261b247e3478",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f4131786eca0c3495969a230",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62f5b1b07e136da829f175aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c17d9b1881032ca4403351b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "47ed7e801e5c3ff270d6424288c73512641a577c77262cf11ea2261b247e3478",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company with a legitimate interest may request RSZ's claim amount on a named employer by letter.",
+        "blind": true
+      },
+      "notes": "Art. 12, § 1 (unchanged in the future-law version) supports actor, conditions and one-month term. Negative scenario: a request without a legitimate interest or not by letter."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.0,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.6,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 38
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-87dcd732-4c20-456a-a0dc-d63b93e96314",
+  "kind": "amendment",
+  "title": "Brussels LEZ annex correction for specified heavy vehicle category",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-a369e077-a654-4e3f-b307-d2831aaaa87f"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brussels-lez-decree-2024-03-14",
+      "sourceSha256": "deefea5e79e5dcc2bd50737c1e2ba04ac07679da62b87fc099438580408be85e",
+      "passageId": "p-c13bde9c0a7aff6b697be2ae",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voertuigen van categorie M3, N3 of N2 waarvan de referentiemassa meer dan 2.610 kg bedraagt"
+    },
+    {
+      "id": "e2",
+      "sourceId": "brussels-lez-decree-2024-03-14",
+      "sourceSha256": "deefea5e79e5dcc2bd50737c1e2ba04ac07679da62b87fc099438580408be85e",
+      "passageId": "p-c13bde9c0a7aff6b697be2ae",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in de laatste rij, tweede kolom, worden de woorden \"Euro Ve\" vervangen door de woorden \"Euro VIe\"."
+    }
+  ],
+  "actor": {
+    "text": "Regulatory amendment of the LEZ annex for the specified vehicle categories.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Replace Euro Ve with Euro VIe in the last row, second column of the specified table.",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [
+    {
+      "text": "Table point 5 for categories M3, N3 or N2 with reference mass exceeding 2,610 kg.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Reference mass threshold exceeds 2,610 kg.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-0b68fdb1c90f27f68e4a88e850abf430; archived Brussels decree of 14 March 2024, NUMAC 2024002730, amending the LEZ decree of 25 January 2018. Verify authentic publication, current consolidated wording, later amendments and applicable exceptions before using this proposition.",
+    "No executable rule. Empty collections do not imply absence.",
+    "Do not infer a general admission criterion from a single table cell. Inspect full annex, row/column semantics, effective period, later amendments and actual vehicle classification."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-a369e077-a654-4e3f-b307-d2831aaaa87f",
+    "propositionSha256": "1866a24690a816fca481befd57217677ca761a1ae89f455963046ea4f513996d",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: read the decree of 14 March 2024 in full. Art. 7 corrects one cell of annex 1 for M3, N3 and heavy N2 vehicles, which bears on how the standard of a lorry is set when it is unknown; the annex itself is not in the extracted text."
+  }
+}

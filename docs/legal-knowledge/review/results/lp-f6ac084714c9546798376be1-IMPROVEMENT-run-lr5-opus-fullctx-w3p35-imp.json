@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f6ac084714c9546798376be1",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w3p35-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "612580d355c70007d8a7f6ca9d0ea61421a2e601",
+  "startedAt": "2026-12-11T23:26:47Z",
+  "completedAt": "2026-12-11T23:28:53Z",
+  "assigned": ["lk-2b2dca7a-afa3-4341-a868-e4bc8458612b"],
+  "items": [
+    {
+      "propositionId": "lk-2b2dca7a-afa3-4341-a868-e4bc8458612b",
+      "inputSha256": "1630aa17afeb28dadc5a390847cf36e2769aadc471d1d5660153ea079b9c9ee8",
+      "outputSha256": "ac28ca5c39e602648951f2901715159f070f17ec1b670eab64dfbab7c3f9989b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-fullctx-w3p35-a] The condition states that no royal decree making 155213/CO/124 generally binding is archived, that whether and from when the 280-hour limit binds is unknown, and that without such a decree the statutory 143-hour internal limit applies (title repeats the conditional). The repository now archives pc124-overtime-art-26bis-cao-2019-09-30-binding-2020-03-06: royal decree of 6 March 2020, Gazette 1 April 2020, whose art. 1 declares the agreement generally binding and whose annex reproduces art. 3 (internal limit raised to 280 hours) and art. 4 (in force 1 July 2019). The Labour Act art. 26bis par. 1bis, second paragraph, condition is therefore met. A company or a Flie rule following the record would apply 143 hours (or unknown) instead of 280 hours for the covered road-works workers, a material error on a working-time limit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "State that the agreement was declared generally binding by royal decree of 6 March 2020 (Gazette 1 April 2020, archived as pc124-overtime-art-26bis-cao-2019-09-30-binding-2020-03-06), so the 280-hour internal limit applies to the covered workers; cite its art. 1 and annexed art. 3; drop 'without such a decree 143 applies' as the operative outcome (keep 143 only as the statutory baseline outside the scope); retitle without 'only if declared generally binding'; update the limitation that says the decree is unverified.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Confirmed against the archived royal decree of 6 March 2020 (pc124-overtime-art-26bis-cao-2019-09-30-binding-2020-03-06): art. 1 declares the annexed agreement of 30 September 2019 (155213/CO/124) generally binding; the annex reproduces art. 3 (280 hours) and art. 4 (in force 1 July 2019); published in the Gazette of 1 April 2020. The Labour Act art. 26bis § 1bis second-paragraph condition is met. Condition, title and limitation rewritten and evidence e13-e16 added; a timing entry adds that under Collective Agreements Act art. 32 (e17-e18) the decree takes effect from the agreement's entry into force, at most one year before publication, so from 1 July 2019. 143 hours kept only as the statutory limit outside the agreement's scope.",
+          "resolutionEvidence": [
+            "e10",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "p-21d5653731b15e4cadecc643",
+            "p-ba5e042e084085cb3b25d937",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-fullctx-w3p35-b] The condition (and the title) say that no royal decree making agreement 155213/CO/124 generally binding is archived, so whether and from when the 280-hour limit binds is unknown and 'without such a decree the statutory internal limit of 143 hours applies'. The royal decree of 6 March 2020 (Gazette 1 April 2020, numac 2020200819) declaring this exact agreement generally binding is archived as pc124-overtime-art-26bis-cao-2019-09-30-binding-2020-03-06; its annex reproduces arts. 1-4 unchanged (280 hours, in force 1 July 2019). Labour Act art. 26bis par. 1bis, second paragraph, requires exactly such a decree, so the condition is met. A company relying on the record would apply the 143-hour limit to road workers covered by art. 1 and could wrongly flag or refuse lawful overtime up to 280 hours. docs/legal-sources.md also records that the decree date is confirmed on 11 December 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11"],
+          "missingSource": "pc124-overtime-art-26bis-cao-2019-09-30-binding-2020-03-06 not cited",
+          "proposedCorrection": "Cite the archived royal decree of 6 March 2020 (pc124-overtime-art-26bis-cao-2019-09-30-binding-2020-03-06, art. 1 and annex art. 3). Change the condition to: 'The raise above 143 hours requires a generally binding collective agreement (Labour Act art. 26bis par. 1bis, second paragraph); this agreement was declared generally binding by royal decree of 6 March 2020 (Gazette 1 April 2020).' Drop 'with legal effect only if declared generally binding' from the title or state that it was so declared; remove the limitation that calls the decree unverified; keep the open reference-period issue.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Confirmed against the archived royal decree of 6 March 2020 (pc124-overtime-art-26bis-cao-2019-09-30-binding-2020-03-06): art. 1 declares the annexed agreement of 30 September 2019 (155213/CO/124) generally binding; the annex reproduces art. 3 (280 hours) and art. 4 (in force 1 July 2019); published in the Gazette of 1 April 2020. The Labour Act art. 26bis § 1bis second-paragraph condition is met. Condition, title and limitation rewritten and evidence e13-e16 added; a timing entry adds that under Collective Agreements Act art. 32 (e17-e18) the decree takes effect from the agreement's entry into force, at most one year before publication, so from 1 July 2019. 143 hours kept only as the statutory limit outside the agreement's scope.",
+          "resolutionEvidence": [
+            "e10",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "p-21d5653731b15e4cadecc643",
+            "p-ba5e042e084085cb3b25d937",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35148df82e9733aa26c683c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-983c4adb0deff4873e4f408f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc7f4071dd1e6ed5a2da3d6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05bc3b6005ea6dae6bf31998",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21d5653731b15e4cadecc643",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8b08e0a30b6416ccc171901",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba5e042e084085cb3b25d937",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb4a46d57ffa38260883c5c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b552064db50ca3d1cee19ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: binding royal decree of 6 March 2020 (Gazette 1 April 2020) cited; condition, title and limitations state the 280-hour limit binds from 1 July 2019 (CAO Act art. 32); reference-period issue kept open."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 20
+  }
+}

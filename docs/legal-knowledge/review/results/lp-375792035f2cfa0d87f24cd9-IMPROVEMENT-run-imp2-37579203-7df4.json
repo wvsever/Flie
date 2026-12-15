@@ -1,0 +1,250 @@
+{
+  "schemaVersion": "1.0.0",
+  "protocolVersion": "1.0.0",
+  "packageId": "lp-375792035f2cfa0d87f24cd9",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Sonnet",
+    "sessionId": "run-imp2-37579203-7df4",
+    "assignedBy": "orchestrator-session_01J1edSHpbsmeEQRfwcwy69y"
+  },
+  "baseCommit": "2ff5ade8716fc6ee19e89f64419646a36403dd33",
+  "finalCommit": "2ccd215b2cb298ddf9e0013ba564bf45db44d2a8",
+  "startedAt": "2026-12-10T16:00:00Z",
+  "completedAt": "2026-12-10T16:25:00Z",
+  "assigned": [
+    "lk-222ce3e8-f84f-4828-a605-1d25d3ba313a",
+    "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+    "lk-7a9a4c94-4a40-4753-894b-7d5c39ca0197",
+    "lk-2e3e088f-b5f5-49fe-af35-2fd582983ab4",
+    "lk-0509c83b-e62c-4e0d-b6e4-2a13753d98a1",
+    "lk-8955aeb9-c1b4-40d3-befc-95f443ff1f51",
+    "lk-fd279b78-fb81-431d-8e12-d86f1b3e9cfd",
+    "lk-0779cf71-3265-4015-9623-866e26f582de",
+    "lk-498e3469-f72f-4cb8-9afc-41b1f1b6a437",
+    "lk-55ed41b9-a90e-404b-9378-1ea1d08558bc",
+    "lk-5dc70d0b-7a98-4442-bf97-f7b7f9cc8784",
+    "lk-9bc00a81-9444-4d89-bdc6-5d33159fc45b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-222ce3e8-f84f-4828-a605-1d25d3ba313a",
+      "inputSha256": "7ca99720d819381cde8d9bc81c39294f72000dd48f45d27928c463c7e9c8039a",
+      "outputSha256": "99db28d70c99670e8118dae28b8b68f137a9392cba766ca3124bdfb50a834627",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus f1, Fable f3] The limitation said the Act of 22/12/2023 was not read. It is archived (programme-act-2023-12-22): art. 65 inserts art. 15/1 with 'werken: de werkzaamheden bedoeld in artikel 30bis, § 1, 1°, a)'. Limitation rewritten and art. 65 cited as e26 and e27 (exact quotes); the Act's search for 'onroerende staat' and 'stortklaar' is the reviewers' statement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e26", "e27"],
+          "id": "f1"
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus f2, Fable f2] Conflict (law: ready-mix concrete included in the RSVZ part; RSZ FAQ: only works in immovable property) had no row in the open-question register. Row 62 added to Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d in docs/open-questions-details.md (law reading default, administrator settles); limitations 0 and 1 reference it. lk-67bbe499 not edited (outside this round).",
+          "resolution": "RESOLVED",
+          "id": "f2"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b42e1df68b467648f98073f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "registerLinks": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+      "notes": "Review set to null; limitations rewritten, evidence e26/e27 added to the law-reading condition. Register row 62 added; the record's earlier opinion dispositions (Opus CONFLICT) were caused by the missing row."
+    },
+    {
+      "propositionId": "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+      "inputSha256": "366a645c870416695f68ceafd669450c1e3d7fc40f078dae7e4313b59ad834b8",
+      "outputSha256": "2104f8459adee15c4b277af592f2ddc70cdafeac2f364f3912007ecff7944924",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "explanation": "[Opus f1 MAJOR, Fable f1 MINOR] The condition presented 'at least EUR 7,143 excl. VAT' as the law. Art. 55, § 5 of the Recovery Code says 'hoger is dan of gelijk aan 7.143 euro' with no VAT basis; 'excl. btw' and 'higher than' are RSZ FAQ guidance. Condition 0 now states the law threshold without VAT basis as default (VAT basis unknown); a new condition 1 gives the FAQ reading as a labelled guidance reading; both point to Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d row 25.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e8"],
+          "id": "f1"
+        },
+        {
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus f2] Stale first limitation (record rests only on a guidance page). Rewritten: 20-day validity and two-branch comparison rest on RSZ guidance; threshold, 15% base and cap rest on art. 55 of the Recovery Code. A limitation on the threshold discrepancy and the open question was added.",
+          "resolution": "RESOLVED",
+          "id": "f2"
+        },
+        {
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0/text",
+          "explanation": "[Opus f3, Fable f4] 20-day validity rests on guidance; royal decree not archived. Unchanged limitation.",
+          "resolution": "BOUNDED",
+          "id": "f3"
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Fable f2] One-month branch of art. 55, § 5 not carried; covered by lk-72747e17 which the condition names. Not changed.",
+          "resolution": "BOUNDED",
+          "id": "f4"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15bee4ef2a912785b70b9baa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "registerLinks": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+      "notes": "Review set to null. Reading that the FAQ and the law differ on boundary and VAT basis kept as two labelled readings; no side picked beyond the AGENTS.md default of the legal instrument."
+    },
+    {
+      "propositionId": "lk-7a9a4c94-4a40-4753-894b-7d5c39ca0197",
+      "inputSha256": "2e4e43bb96165d1a71d804948a14be91ee394f144867287a217396db11a87e38",
+      "outputSha256": "2e4e43bb96165d1a71d804948a14be91ee394f144867287a217396db11a87e38",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "registerLinks": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+      "notes": "Not part of this round (no final-review finding to apply); unchanged."
+    },
+    {
+      "propositionId": "lk-2e3e088f-b5f5-49fe-af35-2fd582983ab4",
+      "inputSha256": "0036950bc10ae47d50a9ded5f24e555549398121ca4384bf53c83d55323bcfa4",
+      "outputSha256": "0036950bc10ae47d50a9ded5f24e555549398121ca4384bf53c83d55323bcfa4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "registerLinks": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+      "notes": "Not edited, as instructed. The 'and/or' listing of PC 124 employers against art. 30bis, § 3/1 (documentation only, changes no behaviour) was added as row 63 of Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d in docs/open-questions-details.md."
+    },
+    {
+      "propositionId": "lk-0509c83b-e62c-4e0d-b6e4-2a13753d98a1",
+      "inputSha256": "8c52b1bddbced019d2c618b6defc2bc9d86a8f6641e666b27b9d1e4b19fb870a",
+      "outputSha256": "8c52b1bddbced019d2c618b6defc2bc9d86a8f6641e666b27b9d1e4b19fb870a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "registerLinks": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+      "notes": "Not part of this round (no final-review finding to apply); unchanged."
+    },
+    {
+      "propositionId": "lk-8955aeb9-c1b4-40d3-befc-95f443ff1f51",
+      "inputSha256": "355f29fb9182da68ffd79c296ab2253b7793f8ef2dac1c425d89b8b42e91190c",
+      "outputSha256": "355f29fb9182da68ffd79c296ab2253b7793f8ef2dac1c425d89b8b42e91190c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "registerLinks": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+      "notes": "Not part of this round (no final-review finding to apply); unchanged."
+    },
+    {
+      "propositionId": "lk-fd279b78-fb81-431d-8e12-d86f1b3e9cfd",
+      "inputSha256": "c947eb6d890910d4d306c04e54f71ae4376e6287749e14f0371ca4d3f57d82d0",
+      "outputSha256": "c947eb6d890910d4d306c04e54f71ae4376e6287749e14f0371ca4d3f57d82d0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "registerLinks": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+      "notes": "Not part of this round (no final-review finding to apply); unchanged."
+    },
+    {
+      "propositionId": "lk-0779cf71-3265-4015-9623-866e26f582de",
+      "inputSha256": "8cca635961ea766271a221054a1ed9a13ca99d8ecb8d7766bb0ccca7bd7c5aed",
+      "outputSha256": "8cca635961ea766271a221054a1ed9a13ca99d8ecb8d7766bb0ccca7bd7c5aed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "registerLinks": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+      "notes": "Not part of this round (no final-review finding to apply); unchanged."
+    },
+    {
+      "propositionId": "lk-498e3469-f72f-4cb8-9afc-41b1f1b6a437",
+      "inputSha256": "e18e40f623341ca846f2112f2570f9c0e050418531c08895a2559604f25c54a7",
+      "outputSha256": "e18e40f623341ca846f2112f2570f9c0e050418531c08895a2559604f25c54a7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "registerLinks": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+      "notes": "Not part of this round (no final-review finding to apply); unchanged."
+    },
+    {
+      "propositionId": "lk-55ed41b9-a90e-404b-9378-1ea1d08558bc",
+      "inputSha256": "da9cc4e2ccd257b965e4508b4f019c72b18caf824ea24a3a66941f4780553cb1",
+      "outputSha256": "da9cc4e2ccd257b965e4508b4f019c72b18caf824ea24a3a66941f4780553cb1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "registerLinks": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+      "notes": "Not part of this round (no final-review finding to apply); unchanged."
+    },
+    {
+      "propositionId": "lk-5dc70d0b-7a98-4442-bf97-f7b7f9cc8784",
+      "inputSha256": "25b6ef34ee60eabed21f7db54ec2c40cb4bcce55e078438daf863eb775ba23c5",
+      "outputSha256": "25b6ef34ee60eabed21f7db54ec2c40cb4bcce55e078438daf863eb775ba23c5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "registerLinks": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+      "notes": "Not part of this round (no final-review finding to apply); unchanged."
+    },
+    {
+      "propositionId": "lk-9bc00a81-9444-4d89-bdc6-5d33159fc45b",
+      "inputSha256": "9b7efb488b2183986e6e8d6ff77dd412bb531b396b79028b328191287e4ac971",
+      "outputSha256": "9b7efb488b2183986e6e8d6ff77dd412bb531b396b79028b328191287e4ac971",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "registerLinks": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+      "notes": "Not part of this round (no final-review finding to apply); unchanged."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py fill",
+      "result": "PASS",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "seconds": 20
+    },
+    {
+      "command": "legalfactory.graph.check_graph over docs/legal-knowledge/propositions",
+      "result": "PASS",
+      "seconds": 1,
+      "detail": "0 errors"
+    }
+  ],
+  "notes": "Edited lk-3a795633 and lk-222ce3e8 (review null). Register: rows 62 (RSVZ ready-mix concrete) and 63 (PC 124 'and/or' listing) and a dated progress line added to Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d in docs/open-questions-details.md. lk-2e3e088f and lk-67bbe499 not edited. Round-2 commit also covers package lp-556c62e83fec1d0bc0707601 (see its result file)."
+}

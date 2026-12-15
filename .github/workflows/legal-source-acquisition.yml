@@ -1,0 +1,84 @@
+# Review-only acquisition of public legal source candidates. No repository write token.
+name: Legal source acquisition
+
+on:
+  pull_request:
+    paths:
+      - docs/legal-acquisition-*.json
+      - docs/texts-to-download.md
+      - .github/scripts/*acqui*.py
+      - .github/workflows/legal-source-acquisition.yml
+  workflow_dispatch:
+    inputs:
+      dependency_report:
+        description: Repository-relative dependency discovery JSON (optional)
+        required: false
+        type: string
+  schedule:
+    - cron: '17 6 * * 2'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: legal-acquisition-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  acquire:
+    name: Plan and download bounded review-only batch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+      - name: Offline regressions
+        run: |
+          python3 .github/scripts/test-acquire-legal-sources-language.py
+          python3 .github/scripts/test-legal-acquisition-backlog.py
+      - name: Retrieve previous successful attempt metadata
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/acquisition-previous"
+          previous=$(gh run list --workflow legal-source-acquisition.yml --branch main --status success --limit 20 --json databaseId,event --jq '[.[] | select(.event == "schedule" or .event == "workflow_dispatch")][0].databaseId // empty')
+          if [[ "$previous" =~ ^[0-9]+$ ]]; then
+            gh run download "$previous" --name legal-acquisition-backlog --dir "$RUNNER_TEMP/acquisition-previous" || echo "Previous metadata unavailable"
+          fi
+      - name: Reconcile archive and plan
+        env:
+          DEPENDENCY_REPORT: ${{ inputs.dependency_report }}
+        run: |
+          node scripts/legal-sources.ts manifest > "$RUNNER_TEMP/registry.json"
+          extra=()
+          if [[ -n "$DEPENDENCY_REPORT" ]]; then
+            [[ "$DEPENDENCY_REPORT" =~ ^docs/legal-knowledge/[a-zA-Z0-9_./-]+\.json$ && "$DEPENDENCY_REPORT" != *..* && -f "$DEPENDENCY_REPORT" && ! -L "$DEPENDENCY_REPORT" ]]
+            extra+=(--dependencies "$DEPENDENCY_REPORT")
+          fi
+          python3 .github/scripts/legal-acquisition-backlog.py --registry "$RUNNER_TEMP/registry.json" --output "$RUNNER_TEMP/acquisition-plan" --previous "$RUNNER_TEMP/acquisition-previous/attempts.json" --limit 20 "${extra[@]}"
+      - name: Acquire candidate documents
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          python3 .github/scripts/acquire-legal-sources.py "$RUNNER_TEMP/legal-source-candidates" "$RUNNER_TEMP/acquisition-plan/batch.json"
+          python3 .github/scripts/legal-acquisition-attempts.py "$RUNNER_TEMP/acquisition-previous/attempts.json" "$RUNNER_TEMP/acquisition-plan/batch.json" "$RUNNER_TEMP/legal-source-candidates/acquisition-report.json" "$RUNNER_TEMP/acquisition-plan/attempts.json"
+      - name: Keep candidate documents
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: legal-source-candidates
+          path: ${{ runner.temp }}/legal-source-candidates/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Keep acquisition metadata
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: legal-acquisition-backlog
+          path: ${{ runner.temp }}/acquisition-plan/
+          retention-days: 90
+          if-no-files-found: error

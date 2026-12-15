@@ -102,11 +102,14 @@ type Table = readonly (readonly [from: string, standard: EuroStandard | null])[]
 /*
  * The dates read from the regional texts (ADR 0035 amendment of 5 December 2026): an AI reading
  * of the saved copies, not validated figures (D-f7c4af95-289d-4999-aaf3-792c8f543e82). The
- * Flemish tables (government decree of 26 February 2016, art. 2, § 3, version from 15 December 2025), Brussels annex 1 (decree
- * of 25 January 2018, tables 1 to 5) and the Walloon annex (decree of 17 January 2019) agree for
- * cars (M1) and vans of class I from Euro 1 on. Law check, 5 December 2026: the Flemish and Walloon
- * rows match the saved texts; Brussels annex 1 is an image in the saved copy, so its rows are not
- * verified in a saved text.
+ * Flemish tables (government decree of 26 February 2016, art. 2, § 3, version from 15 December
+ * 2025; flemish-lez-government-decree-2016), Brussels annex 1 (decree of 25 January 2018, tables
+ * 1 to 5, replaced by art. 12 of the decree of 30 June 2022, Gazette of 11 July 2022, pp. 55410 to
+ * 55416, brussels-lez-gazette-2022-07-11; table 5's last row changed by art. 7 of the decree of
+ * 14 March 2024) and the Walloon annex 1 (decree of 17 January 2019, walloon-lez-decree-2019-fr)
+ * agree for cars (M1) and vans of class I from Euro 1 on. Rule check, 6 December 2026: every row
+ * below matches the saved texts; the Brussels rows were read from the Gazette's page images
+ * (the annex is printed as an image and its text layer is not readable), Dutch and French.
  */
 const LIGHT_FROM_EURO_4: Table = [
   ['2006-01-01', 'euro-4'],
@@ -138,8 +141,15 @@ const N1_CLASS_II_III: Table = [
   ['2020-09-01', 'euro-6d-temp'],
   ['2022-01-01', 'euro-6d'],
 ];
-/** The Walloon copy dates Euro 6d from 1 January 2021, against its own 6d-TEMP row: in doubt. */
-const N1_CLASS_II_III_WALLONIA: Table = [...N1_CLASS_II_III.slice(0, 7), ['2021-01-01', null]];
+/**
+ * The Walloon annex dates Euro 6d from 1 January 2021, while its 6d-TEMP row runs to 31 December
+ * 2021: in doubt for 2021, Euro 6d alone from 1 January 2022.
+ */
+const N1_CLASS_II_III_WALLONIA: Table = [
+  ...N1_CLASS_II_III.slice(0, 7),
+  ['2021-01-01', null],
+  ['2022-01-01', 'euro-6d'],
+];
 /** N3 lorries (and N2 above 2,610 kg, which Flie does not record), Flanders and Wallonia. */
 const HEAVY: Table = [
   ['1993-10-01', 'euro-1'],
@@ -150,7 +160,8 @@ const HEAVY: Table = [
   ['2014-01-01', 'euro-6'],
 ];
 /**
- * Brussels table 5: no Euro standard before the first row; its Dutch Euro II row is misprinted,
+ * Brussels table 5: no Euro standard before the first row; its Dutch Euro II row is misprinted
+ * ("vanaf 1 oktober 1996 tot en met 30 september 1996", where the French reads 30 September 2001),
  * and from 1 September 2019 it names Euro VId and VIe, which the vehicle's fact cannot hold yet.
  */
 const HEAVY_BRUSSELS: Table = [

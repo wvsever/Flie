@@ -1,0 +1,445 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-6d2737e3c2704a1259506579",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n16-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "afac2c161dde726179252340f40caed576d55645",
+  "startedAt": "2026-12-11T01:30:41Z",
+  "completedAt": "2026-12-11T01:32:19Z",
+  "assigned": [
+    "lk-2854b3fe-092b-43b2-b0d8-8599fbce8693",
+    "lk-2cdf4ec4-be1e-4497-9e14-5b5df6c1d955",
+    "lk-2e634006-dfbf-4305-a627-793dff04b422",
+    "lk-2faf3176-51fd-49de-aea1-860f1411fcf1",
+    "lk-2ffc63c9-f3c4-4120-bfba-e40422c4a5f3",
+    "lk-33499f3f-cf77-478a-965e-f6251b246055",
+    "lk-36cf8ff6-4247-4299-a506-3d23fee72fc5",
+    "lk-3b5446c7-72ab-472b-8bcc-e0d87956cd3f",
+    "lk-3dfbee39-2b7e-4685-9df5-34ecc66199cb",
+    "lk-41b4413e-b2e0-4eb6-988c-dd250bb86702"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2854b3fe-092b-43b2-b0d8-8599fbce8693",
+      "inputSha256": "453f62656a77cf5b41c34c462b18806f25e6ede4a43e7f9934efeef6badf4c50",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-94cb15ee6fa1a523e8d43bef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2fc1327a56c258ea13bdc39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ba0eb4520ceea1dc8d2f0ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5878d45efb81396e09377eca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "453f62656a77cf5b41c34c462b18806f25e6ede4a43e7f9934efeef6badf4c50",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employment-contract rule of the federal Act of 3 July 1978 that applies to a Belgian construction company employing manual or white-collar workers (PC 124).",
+        "blind": true
+      },
+      "notes": "Art. 23 and 23bis read with art. 24; CAO basis, 15-day deposit, named depositaries, six-month cap and 1985 transition entailed."
+    },
+    {
+      "propositionId": "lk-2cdf4ec4-be1e-4497-9e14-5b5df6c1d955",
+      "inputSha256": "f30451c6f686f4ba9a555634f57f2249891b5086ca480cef2563b2963994dcba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-32c9c58e199dddc19d845599",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a274f2adab4901f1697823c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5790a50c273391848dfa73b1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f30451c6f686f4ba9a555634f57f2249891b5086ca480cef2563b2963994dcba",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employment-contract rule of the federal Act of 3 July 1978 that applies to a Belgian construction company employing manual or white-collar workers (PC 124).",
+        "blind": true
+      },
+      "notes": "Art. 30bis read in full (2022 version, in force 10-11-2022); minimum ten days, five-day care leave counted against it, notice, certificate without reason and protection window entailed."
+    },
+    {
+      "propositionId": "lk-2e634006-dfbf-4305-a627-793dff04b422",
+      "inputSha256": "2d43a0262cc832fc4f8c3a8b07af03f16ef63ca0e7f4d4b9141713ec321f0d01",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 40 §3 limits the §2 notice option to the first contract only where the parties concluded successive fixed-term or specific-work contracts whose succession is justified under art. 10 or 10bis; the claim states 'for successive contracts only the first one' without that qualifier. §2 fourth paragraph (indemnity equal to the notice pay or its remaining part when the §2 notice is not respected) is also not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Say: 'where successive contracts justified under art. 10 or 10bis were concluded, only for the first one'; optionally add that ending in the first half without the art. 37/2 notice costs pay equal to that notice or its remaining part.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-20783b362f9a378287671cab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4d34dbfd942098e8af3e421",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f9d561492d4dde211c469bc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2d43a0262cc832fc4f8c3a8b07af03f16ef63ca0e7f4d4b9141713ec321f0d01",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employment-contract rule of the federal Act of 3 July 1978 that applies to a Belgian construction company employing manual or white-collar workers (PC 124).",
+        "blind": true
+      },
+      "notes": "Art. 40 (in force 1-1-2014) read; indemnity cap and §2 notice window entailed."
+    },
+    {
+      "propositionId": "lk-2faf3176-51fd-49de-aea1-860f1411fcf1",
+      "inputSha256": "be05e314abfbb441df1482fb01370a0f790f90fb66ecee9ee329c96ed507ae3c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 30ter §3 lets employer and employee shorten the one-month notice by agreement, and §1/1 lets inter-country adoption leave start from the day after the central authority's approval; neither derogation is recorded, so the one-month notice and two-month start read as absolute. The rule that leave of less than the maximum must be a week or a multiple of a week is also absent.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add exceptions: notice period may be shortened by agreement (art. 30ter §3); inter-country adoption may start from the day after approval by the competent central authority (§1/1); add condition that a shorter leave is at least one week or a multiple of a week.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9a274f2adab4901f1697823c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5790a50c273391848dfa73b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c0fc8ccebccaa5327cf0782",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feb3ba863fa5dda3151d40d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "be05e314abfbb441df1482fb01370a0f790f90fb66ecee9ee329c96ed507ae3c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employment-contract rule of the federal Act of 3 July 1978 that applies to a Belgian construction company employing manual or white-collar workers (PC 124).",
+        "blind": true
+      },
+      "notes": "Art. 30ter §§1-5 read; weeks, phasing to 1-1-2027, two-month start, written notice and protection entailed. On today's date the extra weeks stand at four; five from 1-1-2027."
+    },
+    {
+      "propositionId": "lk-2ffc63c9-f3c4-4120-bfba-e40422c4a5f3",
+      "inputSha256": "7e2231e7b72459a074d4d400f4d967437008eff4015b206643a5b436edd24ebe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d9f49dd33ecdedb93741bc29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5aa786549355c6962400c34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-978a5b95cc3e44127acf5126",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7e2231e7b72459a074d4d400f4d967437008eff4015b206643a5b436edd24ebe",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employment-contract rule of the federal Act of 3 July 1978 that applies to a Belgian construction company employing manual or white-collar workers (PC 124).",
+        "blind": true
+      },
+      "notes": "Art. 32 list entailed; art. 33 (death of employer does not end the contract) is useful context but not required."
+    },
+    {
+      "propositionId": "lk-33499f3f-cf77-478a-965e-f6251b246055",
+      "inputSha256": "2386c09c80e95dc68e1ad48f3b0ee0ead2d8428f80f5813bc6bb6065c51d3f85",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation 'Article 13 was not read' is contradicted by the later review note and by evidence e4, which quotes art. 13 from the archived text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Replace 'Article 13 was not read.' with 'Article 13 read and quoted (e4).'",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4cd7c04021223aecd74b5524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9caaca4f9d198e00dbe85e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41a4f362b8056ac07e725614",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1402f477e596ee006c5045d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e900bc22f5372b9d493768e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08ecacc5661819c036aa87de",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2386c09c80e95dc68e1ad48f3b0ee0ead2d8428f80f5813bc6bb6065c51d3f85",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employment-contract rule of the federal Act of 3 July 1978 that applies to a Belgian construction company employing manual or white-collar workers (PC 124).",
+        "blind": true
+      },
+      "notes": "Art. 69 and art. 13 read; cumulative wage and management conditions entailed; latest archived note EUR 66,441 from 1-1-2016, later indexation unverified as the limitation says."
+    },
+    {
+      "propositionId": "lk-36cf8ff6-4247-4299-a506-3d23fee72fc5",
+      "inputSha256": "b6aa78e08788d7bee106f88587aebc02ff78936e373404e9b7e15b09c269c8bb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-97304b50e9d72a9b5122165e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0db8b87f75a395f4ba491d6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd67086c57570ba91f50d38d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b6aa78e08788d7bee106f88587aebc02ff78936e373404e9b7e15b09c269c8bb",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employment-contract rule of the federal Act of 3 July 1978 that applies to a Belgian construction company employing manual or white-collar workers (PC 124).",
+        "blind": true
+      },
+      "notes": "Art. 3bis read; equivalence, no compulsion, archiving and five-year term entailed. The archived header confirms an amendment of art. 3bis-3ter with undetermined entry into force, as the limitation says."
+    },
+    {
+      "propositionId": "lk-3b5446c7-72ab-472b-8bcc-e0d87956cd3f",
+      "inputSha256": "ee70a994a5217550c3c31a45d98e3102b0fda69c083491982843b9f6333e71d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-48eab8d35c32d2956da2dc21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13de1ec00a8c82ac093a302b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d0dee33366a42aeb74f36e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ee70a994a5217550c3c31a45d98e3102b0fda69c083491982843b9f6333e71d1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employment-contract rule of the federal Act of 3 July 1978 that applies to a Belgian construction company employing manual or white-collar workers (PC 124).",
+        "blind": true
+      },
+      "notes": "Art. 1 read; categories, non-statutory public staff and associative-work exclusion (art. 42 conditions) entailed."
+    },
+    {
+      "propositionId": "lk-3dfbee39-2b7e-4685-9df5-34ecc66199cb",
+      "inputSha256": "8fa4c9cc06d9ab9fce310f3d7e6dcfe97bcf5fb3180e6e08e3f7eb0a801cf767",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d4d34dbfd942098e8af3e421",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f9d561492d4dde211c469bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1be18e32f2bae2305d5db04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8fa4c9cc06d9ab9fce310f3d7e6dcfe97bcf5fb3180e6e08e3f7eb0a801cf767",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employment-contract rule of the federal Act of 3 July 1978 that applies to a Belgian construction company employing manual or white-collar workers (PC 124).",
+        "blind": true
+      },
+      "notes": "Art. 41 (in force 1-1-2014) read; limits, outplacement rule and pro rata part-time entailed."
+    },
+    {
+      "propositionId": "lk-41b4413e-b2e0-4eb6-988c-dd250bb86702",
+      "inputSha256": "40f5bf410112f3acc770c414cc0742d40c744717c846a8f1e5eaaa806fbd3a77",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-91c08314f3d6bf195d33da22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8def1398d6ac545da0060126",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c58bedfbb236ee45cc052851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ccaa28238a67ee0cf50909a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d98cca7e5a7e61bf7682dd8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc76265c08c8e65ebb78476e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "40f5bf410112f3acc770c414cc0742d40c744717c846a8f1e5eaaa806fbd3a77",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only for staff working as homeworkers under Title VI not covered by the NAR telework agreement; the rule itself is federal employment law.",
+        "blind": true
+      },
+      "notes": "Art. 119.9 and 119.1 §2 read; immediate notice, two working days, derogation by CAO or work rules, force majeure, wage loss and telework exclusion entailed. Homeworker regime is rarely relevant to site work."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 19
+  }
+}

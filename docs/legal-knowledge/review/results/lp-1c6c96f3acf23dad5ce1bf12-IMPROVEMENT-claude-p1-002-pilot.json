@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1c6c96f3acf23dad5ce1bf12",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "claude-p1-002-pilot"
+  },
+  "baseCommit": "ccf338a89828cec703419344d2da28c5d76bd74c",
+  "startedAt": "2026-12-12T06:14:35Z",
+  "completedAt": "2026-12-12T06:39:35Z",
+  "assigned": ["lk-ad49bad6-2270-4b3b-b268-50cc670ed884"],
+  "items": [
+    {
+      "propositionId": "lk-ad49bad6-2270-4b3b-b268-50cc670ed884",
+      "inputSha256": "00beeee1c7b458a117f2a05412db3bb6ca586776b34d56f56714b208b5d081d9",
+      "outputSha256": "6b164442e39451d13f0f10e4fa146341787cc2febee2c3bfa650d4948614e6c8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus r82-a f1] The repeal timing relied on the Justel marker (1 January 2026), but art. 33, second paragraph, of the royal decree of 17 December 2025 brings art. 11 (the repeal) into force on publication day, 31 December 2025; article 4 never applied.",
+          "resolutionNote": "Timing now states the binding date from art. 33, second paragraph (publication day, 31 December 2025, per the archived Gazette header), names the Justel date as an annotation, and explains that article 4 never applied because both dates are no later than the 8 July 2025 decree's commencement on 1 January 2026.",
+          "resolutionEvidence": ["e5", "e6", "e8"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus r82-b f1] The timing gave only the Justel repeal marker; the binding text, not the Justel note, sets the date (art. 33, second paragraph: day of publication, 31 December 2025).",
+          "resolutionNote": "Resolved with f1: the decree's own text governs and is cited; the action no longer calls the report historical explanation of a provision that once applied.",
+          "resolutionEvidence": ["e5", "e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5d92e9d8e6bb36917069d1f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-764c6c3b3c9ace797186c718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1818cdd815e78e481c157441",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71399a57e858cec7c46288aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4867f58bde16a3b16bc21d9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3ca8a9011ff5ff7bdc8e2a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Remote factory pilot (P1-002). Read through the request interface: legal context bundle, source passages Art. 11, Art. 33 and the Gazette header of the royal decree of 17 December 2025, and art. 4 and the commencement article of the royal decree of 8 July 2025. The date conflict changes no behaviour and is documentation only (AGENTS.md conflict rule); lk-d7e5b888 already records both dates and needs no edit."
+    }
+  ],
+  "blocked": [],
+  "checks": [],
+  "notes": "Findings-only improvement routed by improvement.plan for package lp-2e7aaab20e46f9cc814f5663; one record edited, lk-d7e5b888 NO_EDIT."
+}

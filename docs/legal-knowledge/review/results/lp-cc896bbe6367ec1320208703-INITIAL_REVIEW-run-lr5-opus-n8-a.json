@@ -1,0 +1,527 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-cc896bbe6367ec1320208703",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n8-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "af6e0ad798968b7672ba40946b71bd18228b7838",
+  "startedAt": "2026-12-11T00:54:50Z",
+  "completedAt": "2026-12-11T00:58:26Z",
+  "assigned": [
+    "lk-c8c515f1-816c-4cf3-a29f-dc94af2c4540",
+    "lk-ce65e6f4-3121-49d7-8e1a-220ec2dcd39f",
+    "lk-cfd1ec2e-8d3a-4e17-b679-19121ae87bbf",
+    "lk-d903f986-3746-4669-bc38-cacc8d055bae",
+    "lk-e5a82fcf-b442-4590-aa33-4793d119ba12",
+    "lk-e890b0f8-e0f2-4e19-b9e2-eee79e67dd11",
+    "lk-ea87c840-c361-49fd-ae1a-709eaf4a720a",
+    "lk-f4987886-0d4d-4282-a8bd-4dd360b6ad41",
+    "lk-f5c99bb7-c589-4512-a9a2-9de865c8881c",
+    "lk-fa5c9cd3-bb9d-4bdb-b6ef-4ad087f11d54"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c8c515f1-816c-4cf3-a29f-dc94af2c4540",
+      "inputSha256": "26ab8ce441efedccea67535e662b20ee724f2f0754a6567209e4f6fb1284809d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 63 fixes who decides collective holiday dates, but art. 66 (as replaced by the royal decree of 8 February 2023, in force 1 January 2023) says a worker who cannot take holiday for the causes listed there keeps the right to those days 'zelfs in geval van collectieve vakantie' (12 or 24 months), and art. 65 gives the worker a right to ask to join weeks absent a decision. These are the directly linked limits on a collective holiday decision and are not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: a collective holiday decision does not extinguish the days of workers unable to take holiday for the causes in art. 66 a) and b), who keep them for 12 or 24 months; art. 65 applies where no decision or collective agreement exists.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0fb7dea9cf960da2579317a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-580ccf2ae5512c0da658a840",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a6b6819cf7134e8e15dd991",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["pc124-building-holiday-2027"],
+      "attestation": {
+        "propositionSha256": "26ab8ce441efedccea67535e662b20ee724f2f0754a6567209e4f6fb1284809d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 63 of the general implementing decree applies to all Belgian employers subject to the annual holidays laws, including construction companies under PC 124.",
+        "blind": true
+      },
+      "notes": "Hierarchy JC > works council > employer with union delegation or workers > individual agreement matches the text; 'may decide' modality preserved. PC 124 2027 decision not archived (limitation states it)."
+    },
+    {
+      "propositionId": "lk-ce65e6f4-3121-49d7-8e1a-220ec2dcd39f",
+      "inputSha256": "463e429ac5b05eb3ed3d5ad3ad4da9778a132fc5fa21c5f47ab66e441bf56df7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 38bis excludes the crisis wage supplement of the CAO under art. 353bis/4 of the programme act of 24 December 2002 only 'gedurende de periodes van tijdelijke aanpassing van de crisisarbeidsduur' (inserted by KB 30 December 2009, in force 1 July 2009). The action drops that temporal qualifier.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Reword: '... and the wage supplement under the CAO concluded under art. 353bis/4 of the programme act of 24 December 2002, during periods of temporary adjustment of crisis working time (historical crisis measure).'",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b91f1a86835650338c6caeba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4be42df2de7fbf5dae671720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03cfc7f53187f9f1dea30a03",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "463e429ac5b05eb3ed3d5ad3ad4da9778a132fc5fa21c5f47ab66e441bf56df7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title III section I applies to white-collar staff of any Belgian employer, including construction office and site-management staff.",
+        "blind": true
+      },
+      "notes": "'Deze afdeling' is title III, chapter I, section I (arts. 38-49), consistent with the actor. Art. 23 of the 1981 act (contribution base) not analysed, as stated."
+    },
+    {
+      "propositionId": "lk-cfd1ec2e-8d3a-4e17-b679-19121ae87bbf",
+      "inputSha256": "cb762b07639783cb3d41185481af8ea247701521c3d83300b4ccebf2b32c4489",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 3 applies to all employees, but the only assimilation rule given is art. 36 (title II, manual workers) and the limitation points only to the art. 35 table. For white-collar workers the archived decree has its own rules in title III, chapter II: art. 60 (two days per month of work or assimilated interruption in the service year, maximum four weeks save carry-over under art. 64, 1°/1) and art. 61 (assimilated days via arts. 41 to 44, public holidays, supplementary holiday, annual holiday). Also 'legislation' in the condition text is unclear and art. 36 refers to holiday under a generally binding CAO.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to limitations: for white-collar workers the length follows arts. 60 and 61 (not arts. 35 and 36). Reword condition 2 as 'Art. 36 (manual workers, as replaced with effect from 1 January 2003)' and 'holiday under a generally binding collective agreement'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13448e5963882ccc56dcd0a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3947e53321173d3d4dc5a2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cd4e6139391e95c7e14a58e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf326c25c4ce9f8c0c8da0e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23da641cab9149f5d3e9fb50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dea5fa6fff1957683c97cf1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cb762b07639783cb3d41185481af8ea247701521c3d83300b4ccebf2b32c4489",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General annual-holiday rule for all Belgian private-sector employees; art. 36 expressly counts construction catch-up rest days.",
+        "blind": true
+      },
+      "notes": "Art. 3 quotes and service-year definition verified; art. 36 construction catch-up rest day wording verified (KB 22 June 2004, effect 1 January 2003)."
+    },
+    {
+      "propositionId": "lk-d903f986-3746-4669-bc38-cacc8d055bae",
+      "inputSha256": "f098eb4a767bdc08e00d73fb41495c57f45eb9796c5192fd65f4d7918ee55095",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "explanation": "The action says the worker is entitled 'if all listed conditions are met', and condition 4 (part-time worker who switches to full time or raises the regime by at least 20%) is listed as a fourth cumulative condition. In art. 3bis, § 2 is a deeming rule: such part-time workers 'worden beschouwd als een werknemer die een activiteit hervat in de zin van § 1, 1°'. It is an alternative way to satisfy condition 1, not a further requirement. Read as written, a full-time new starter would fail the 'all conditions' test, which misstates eligibility.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e6", "e7"],
+          "proposedCorrection": "Make the cumulative conditions 1° (start or resumption), 2° (three-month run-up period in the same calendar year) and 3° (art. 3 days used up). Move the part-time rule into condition 1 as 'Resumption also includes, under § 2, ...', or mark it as an alternative to condition 1, with the four-day shortfall sentence of item b) kept.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "For 'aanvatten' (start), § 1, 1° defines it as first employment in the general employee scheme 'en dat tot wanneer de werknemer 4 weken vakantie heeft kunnen genieten, in verhouding tot zijn arbeidsstelsel' and then says it runs until the end of the following year. The four-weeks boundary is omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Timing: 'A start of activity means first employment in the general employee scheme, until the worker has been able to enjoy four weeks of holiday in proportion to the work regime; it runs until the end of the year following the start. A resumption likewise runs until the end of the following year.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf326c25c4ce9f8c0c8da0e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13448e5963882ccc56dcd0a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b5b3a3f2ffee5294af38ca8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f098eb4a767bdc08e00d73fb41495c57f45eb9796c5192fd65f4d7918ee55095",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to all Belgian private-sector employees covered by art. 17bis of the coordinated laws, including new construction hires.",
+        "blind": true
+      },
+      "notes": "Quotes, run-up period, 20% threshold against the service-year average and annotations verified. Only the Boolean structure needs correction."
+    },
+    {
+      "propositionId": "lk-e5a82fcf-b442-4590-aa33-4793d119ba12",
+      "inputSha256": "ceacd65fc2bf15ef209d9d999d66e0c2b8eddd483bbb674f53e940256cf17dc6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The archived amending royal decree of 8 February 2023 (holiday-royal-decree-2023-02-08), art. 9, says it 'heeft uitwerking met ingang van 1 januari 2023 en is voor de eerste keer van toepassing op het vakantiejaar 2024, vakantiedienstjaar 2023'. The proposition gives only the 1 January 2023 annotation, so it could be read as covering holiday days of holiday year 2023. The same decree replaced art. 66 (the worker keeps these days 'zelfs in geval van collectieve vakantie' for 24 months) and inserted art. 67bis (the white-collar employer pays holiday pay for the days still to be taken by 31 December of the holiday year); neither is linked. The item-to-cause mapping was checked against arts. 16 and 41 and is correct.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Timing: 'Effect from 1 January 2023; first applies to holiday year 2024 (service year 2023) under art. 9 of the royal decree of 8 February 2023.' Add a limitation pointing to art. 66 b) and art. 67bis.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a6b6819cf7134e8e15dd991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fb7dea9cf960da2579317a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58dd5f4cd45ca801a01a3195",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ceacd65fc2bf15ef209d9d999d66e0c2b8eddd483bbb674f53e940256cf17dc6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 64 is in title IV (common provisions) and applies to manual and white-collar workers of any Belgian employer, construction included.",
+        "blind": true
+      },
+      "notes": "'Must be taken within 24 months' modality matches 'moet ... worden opgenomen'. Listing 'without prejudice to 1°' as an exception is loose but harmless."
+    },
+    {
+      "propositionId": "lk-e890b0f8-e0f2-4e19-b9e2-eee79e67dd11",
+      "inputSha256": "b767679372d2ee09c4559517164277fe0cb110f1c7ca44ab52e02d79977bbc6e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says 'Art. 17 was not read', but art. 17 is in the package context (p-c896042ce189fc3f784bbadd): art. 16 days count as normal actual work days, not as assimilated days, where the employer must declare their pay for contributions. The exception can be stated precisely. Also, the accident relapse sentence (art. 18, 2°) is claimed ('likewise for accident') without a quote, and the 66% waiver applies 'in case of application of' art. 34 of the occupational diseases laws and art. 23 of the Work Accidents Act, which is more specific than 'certain return-to-work cases'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Replace the art. 17 sentence with: 'Art. 17: art. 16 interruption days are treated as normal work days (so outside these limits) where the employer must declare their pay for contribution purposes.' Add an evidence quote for the accident relapse sentence of 2°; name the two statutory provisions for the 66% waiver.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60178956327fef8678741b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c896042ce189fc3f784bbadd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7f62625578fea8ae7a1b4e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b767679372d2ee09c4559517164277fe0cb110f1c7ca44ab52e02d79977bbc6e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 18 is in title II and applies to manual workers, the bulk of construction site staff.",
+        "blind": true
+      },
+      "notes": "Twelve-month limits, 66% condition and 14-day relapse rule verified against the passage."
+    },
+    {
+      "propositionId": "lk-ea87c840-c361-49fd-ae1a-709eaf4a720a",
+      "inputSha256": "4d2987bbb572685b5a3664e7accba4db20b817e3b5689d703d1f91da24db8e27",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6d0d6f6dd9798d7c19cdc3a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c29d8b7ca7f840b0151338a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-567b0b5bb6ff7c0d176ee65a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4600dedc07860508b9071ada",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c9931ca088087dbd3792716",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d75249462be063d36f05ae14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4d2987bbb572685b5a3664e7accba4db20b817e3b5689d703d1f91da24db8e27",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the holiday pay of deceased manual workers paid by the RJV or a special holiday fund (construction workers included); no employer obligation.",
+        "blind": true
+      },
+      "notes": "Five-rank order, ex officio payment to ranks 1 and 2, application to the RJV or fund and one-year forfeiture period verified (full passage reads 'een jaar'). Form and mayor's countersignature omitted; immaterial for Flie."
+    },
+    {
+      "propositionId": "lk-f4987886-0d4d-4282-a8bd-4dd360b6ad41",
+      "inputSha256": "4334ae6073a4a54372b462a73ffb587ebfa6f90f11998353fadbab0c2ed86b4c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The 90% flat deduction is capped by the fifth paragraph: the deductions may not exceed the holiday pay the current employer would owe for the work done with other employers in the service year had it been done in its service. The limitation says the cap is 'not summarised', but it bounds the only quantity claimed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the quantity: 'capped at the holiday pay the current employer would owe for the work performed with other employers during the service year, as if performed in its service (para. 5).' Cite that sentence.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd9a290e39acb66cf66f57fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eb1c4824bccd0468c942afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56987bf24b6df849c53404e2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4334ae6073a4a54372b462a73ffb587ebfa6f90f11998353fadbab0c2ed86b4c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title III applies to white-collar staff of Belgian employers, including construction office and site-management staff.",
+        "blind": true
+      },
+      "notes": "Replacement by KB 28 September 2023 art. 2, effect 1 January 2023, verified from annotation; quotes, actual-deduction option, December correction and cash-advance rule verified."
+    },
+    {
+      "propositionId": "lk-f5c99bb7-c589-4512-a9a2-9de865c8881c",
+      "inputSha256": "8945e1e7b5f36150e9212389938a66404d4eaa99b49f71fc568701faba1764a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says 'Art. 62bis (amount of supplementary holiday pay) was not in the package', but it is in the package context (p-7d6747837059091324eb5b5f): under art. 38, 1°, the employer pays the worker's normal wage for supplementary holiday days on the usual pay date. That is the amount being deducted and confirms the employer as actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace with: 'Art. 62bis: the employer pays the normal wage for supplementary holiday days on the ordinary pay date (art. 38, 1°); that amount is later deducted under art. 62ter.'",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac12092e720cf7628d87a75d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d6747837059091324eb5b5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8a3df87a90e91d87bb53f14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8945e1e7b5f36150e9212389938a66404d4eaa99b49f71fc568701faba1764a3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title III applies to white-collar staff of Belgian employers, construction included.",
+        "blind": true
+      },
+      "notes": "Deduction from later art. 38, 2° payments in the year after the supplementary holiday, or from art. 46 departure pay, verified."
+    },
+    {
+      "propositionId": "lk-fa5c9cd3-bb9d-4bdb-b6ef-4ad087f11d54",
+      "inputSha256": "c7f803c214565025b8ccabf98568e0ede57ad8df51935bd55fb0baa5c4ce0f16",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f3f42e3e4a06e79e0f13e73f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf326c25c4ce9f8c0c8da0e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0da397854cb62fbaab4e2f97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-713efade2b2108166422b111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5672cab91f1014977e01cf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4be42df2de7fbf5dae671720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13448e5963882ccc56dcd0a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b5b3a3f2ffee5294af38ca8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac81728172f63823068fcd1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce43c2d256dfac7a6f19a66a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c7f803c214565025b8ccabf98568e0ede57ad8df51935bd55fb0baa5c4ce0f16",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title II chapter V applies to manual workers, construction site workers included.",
+        "blind": true
+      },
+      "notes": "Placement in title II chapter V (before title III) verified; art. 35 less art. 3 days and the counted days of art. 37duodecies verified. The reference-period reading is flagged as the agent's reading."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 26
+  }
+}

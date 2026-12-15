@@ -1,0 +1,1486 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-1af897dddfa085ea46f62ff8",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r10-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2adc01e333d5847db34e1879cd0395876dc367ea",
+  "startedAt": "2026-12-10T21:55:13Z",
+  "completedAt": "2026-12-10T21:58:40Z",
+  "assigned": [
+    "lk-421fba92-f5ea-49ee-aa04-2da78dd91da1",
+    "lk-67e57e24-e6b0-4201-96ab-9138c068796e",
+    "lk-6c92090c-6c28-48df-b379-c858c73b7630",
+    "lk-6df412f6-e660-42d0-a5d9-636afcb042d9",
+    "lk-6ecc6830-a6ed-4548-ba31-5cf46b80c52c",
+    "lk-aa1ec90e-95f6-4805-8dfc-0a5b353c2bd1",
+    "lk-c7ee434a-4a0a-4f0a-8112-71b2ab623fb8",
+    "lk-d90aedcc-e5a2-4a6d-afa3-801a2fda39e7",
+    "lk-306fd548-f8eb-45cf-b1f5-a1d56cb071d9",
+    "lk-3d25d48a-318e-47d3-a89c-49d79960ad74",
+    "lk-776ed999-ba25-43ab-b7b9-a6d778c8dcf4",
+    "lk-7f2bad77-de8d-4342-a81e-86e96bd855eb",
+    "lk-a3900025-c79f-48e7-abed-dbadaf915769",
+    "lk-aaa4f021-a3a7-46bd-b35e-2bcca42cc1b4",
+    "lk-ba821dc2-aa20-4153-8035-0d0b9ff91999"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-421fba92-f5ea-49ee-aa04-2da78dd91da1",
+      "inputSha256": "2bfd37d865a4fb3346ce9c669a15f6daa39a6c09a55145897fdd302b32cd249b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0f7eb757a5509d7280571874",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49626168acd18c7d4c043347",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-041a695ad852bd4638844e55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-845bc1b8d414d430e5ebe823",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4189327186275384cdffaeff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49911e86042b0a86f266739b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4444dc1806b41c544e15e9f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2bfd37d865a4fb3346ce9c669a15f6daa39a6c09a55145897fdd302b32cd249b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every public works contract is a contract in a fraud-sensitive sector under art. 2, 25°, a), so a Belgian construction contractor on a public works contract within the decree's scope is covered.",
+        "blind": true
+      },
+      "notes": "Art. 12/1 duty, art. 2, 25° definition, art. 5 EUR 30,000 scope rule, art. 6 §§ 2 and 5 and the defence exclusion match the text; art. 9 § 1, 2° (checked in the archived HTML) indeed makes art. 12/1 non-derogable."
+    },
+    {
+      "propositionId": "lk-67e57e24-e6b0-4201-96ab-9138c068796e",
+      "inputSha256": "13562f36eef36489246716bab076366fb15605f3bf28d5cf455b7daf0c231cbd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "The exception says the exclusion covers overtime qualifying for art. 38, § 1, first paragraph, 29°/1 and 30°, 'point a) applying to overtime performed from 1 April 2026'. Read literally this dates the whole of point a) from 1 April 2026, but the income-2025 version (p-9a454a626b374c263eaa3d4b) already excluded art. 38, § 1, first paragraph, 30° overtime; only the addition of 29°/1 applies from 1 April 2026 (e42).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e40", "e42"],
+          "proposedCorrection": "Reword to: '(a) that qualifies for art. 38, § 1, first paragraph, 30° and, for overtime performed from 1 April 2026, 29°/1'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6cf934bd5d50d5b093e2b50d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-581af3c5ca5dec61c9a66ecf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4744937c4791291d85ce7b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd78dc21f837146b00ebff0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e937fcdbfb72eace5211a40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68b8dea96f0711f9909810aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0fb99b1e554fddba33d510f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bc8a109dd1045c53bb97c09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf0f40114ca9e6a7ad44ef6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bea0abbd4323299d96edffe6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5538591b852157a63e547879",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e9fbaf8b737959a230b709f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3924c26d3e348465d1c2fd32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd5564e7bd99a335b4e4526d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d5df833993fc858c5ad4607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a454a626b374c263eaa3d4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4746d6912de6bd21fe8499d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5013211c0d252f68cd16cbb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-550cbdea13f890c28cadcbee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06e8cbed55152bc87a1b237",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11e0e4d719a414ac3588a05c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-509609b217de41d0a18b5d09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aac1e9053e3076afadbcfa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a1c200cd6f590523eb6c7e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1784c77592bc74a72c6741d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f51c4d254188891ed8d1d75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-980a8e01e7306a54855f5784",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff31efde1626f3f3401068be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcde47aa5ecb7c400c805c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-811de9cd5127e512dff09065",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08acbc123e5fd3613dc8e95c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b2872096140c351562bbdb7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3c9cc9c362a1ef86e379ef2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4a58f715d789a081de4b71c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d832065191867d7d9993b566",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-341cfb54b8a62127c6573d6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-099f1005484ad9b5a1718916",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88a7b7277c8848ff761dec92",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "KB/WIB 92 model of fiche 281.10 for income 2026 (not archived; stated in limitations)"
+      ],
+      "attestation": {
+        "propositionSha256": "13562f36eef36489246716bab076366fb15605f3bf28d5cf455b7daf0c231cbd",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers (or their social secretariat) report overtime hours on fiche 281.10, including the construction and road/rail categories.",
+        "blind": true
+      },
+      "notes": "Fields, codes and validation rule match the income-2026 brochure; legislation (art. 154bis income-2025/2026 versions, Programme Act 18 July 2025 arts. 65/69) and guidance are labelled by authority and the field 2.176 gap is kept as an unresolved guidance/legislation difference."
+    },
+    {
+      "propositionId": "lk-6c92090c-6c28-48df-b379-c858c73b7630",
+      "inputSha256": "1b861c22c22afbf5060d1f534c8c7ecea2e57a7fad63b43dff4074301d175717",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4f62e14a21f716067c3ed15c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91d278f8b0e1fb6715456796",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d8f1e7afa149161d40947d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-684e757d7515ff91cb3daf66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dad4c71f48f81b06a2585811",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1a5018998a2debb80b4a6d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4617b88c54dead12f42851db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6175793e8ece9fa4d3e1ed76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25f371e1113041ed758bc460",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6393a50b6bff817441c78085",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-339778fe3192c901481f11f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1b861c22c22afbf5060d1f534c8c7ecea2e57a7fad63b43dff4074301d175717",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Workers, self-employed persons and contractors on construction sites of at least EUR 500,000 excl. VAT are directly covered.",
+        "blind": true
+      },
+      "notes": "Art. 31sexies as inserted is quoted correctly; the end date for 'daily' and § 3 follows Programme Act 2026 art. 127 and royal decree 16 September 2026 art. 8, and the 1 April 2027 guidance date is handled under D-047877e9 with the instrument date as default."
+    },
+    {
+      "propositionId": "lk-6df412f6-e660-42d0-a5d9-636afcb042d9",
+      "inputSha256": "788a397352d3206ef8e42c6b95af344b5bc0c55d16b92a9bd674ef8678bee890",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f59ee867333ff716d23150f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88bbdde0e3f3c112b0180cd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cedfae87ff560ee519290f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-684e757d7515ff91cb3daf66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dad4c71f48f81b06a2585811",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1a5018998a2debb80b4a6d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1eb093d684096a70339ea3a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b867fd6f1e76d482cb9acb7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08a77652cd60e6a4886c35ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d55820fbbd57755003e857b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-339778fe3192c901481f11f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "788a397352d3206ef8e42c6b95af344b5bc0c55d16b92a9bd674ef8678bee890",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical scope threshold of construction-site presence registration; relevant for records of 2014-2016 sites only.",
+        "blind": true
+      },
+      "notes": "EUR 800,000 historical threshold, its end on 29 February 2016 (royal decree 15 February 2016 arts. 1-2) and the HISTORICAL lifecycle are correct. The bundle excerpt of p-88bbdde0e3f3c112b0180cd2 was truncated in this proposition's section; the quotes were confirmed in the archived HTML and by check --blind."
+    },
+    {
+      "propositionId": "lk-6ecc6830-a6ed-4548-ba31-5cf46b80c52c",
+      "inputSha256": "1b363c9aed31c117be5c4c3b1dd55cfc2816086c4b3ae82b33d2fe3a8cb28912",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2d48060660ea96eb7bf9df23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd136e3cdc14d2d1361e6f8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f62e14a21f716067c3ed15c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91d278f8b0e1fb6715456796",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-684e757d7515ff91cb3daf66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dad4c71f48f81b06a2585811",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1a5018998a2debb80b4a6d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6393a50b6bff817441c78085",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53b2450c31c8663d5ce8efed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4617b88c54dead12f42851db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6175793e8ece9fa4d3e1ed76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25f371e1113041ed758bc460",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-339778fe3192c901481f11f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1b363c9aed31c117be5c4c3b1dd55cfc2816086c4b3ae82b33d2fe3a8cb28912",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Execution directorates, contractors and subcontractors on covered construction sites carry the chain duty.",
+        "blind": true
+      },
+      "notes": "Arts. 31quater and 31quinquies as inserted are stated correctly with the 2027 changes of Programme Act 2026 arts. 125-126 linked; the on-site-device condition of the 2013 § 2 is carried in the action wording."
+    },
+    {
+      "propositionId": "lk-aa1ec90e-95f6-4805-8dfc-0a5b353c2bd1",
+      "inputSha256": "cc6c34e7d0d64c420f57f4f776fe26ce96969577536bd2e1f6c7f95659237f26",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-09f1c32cefff2cab45e67547",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acdc708404197f2bf4df9764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28b27154dc40c3df74ea3f01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5b36c8d95586fed9cdd8a1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98b23182f24e79625c7b15d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7f9be2af68f26dd193d4337",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11c7b10b1ca25d1f0689c960",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21f732a0a8e2cc773b8ef4da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6c14bf57f398e5839c4c493",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f9e5914699349f4138ce20a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9e15aa6f19403b036ecdf39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-939b2b9a6f9b9447edfb94ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adde38ff67dfbc2ddda3fed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c43acfdf6305fef06f305ec1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19d83d25a1d56f776db76a16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0740542d1ab811017d02bc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3e437935c95ce8e933895bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52ae50679d4e47da7d307aef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d6d348d25f25dec12645d00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97deb400c086a012f6f129ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca7a5fa56c2b3d01fc9fceec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14bea87936127c0c5b783a42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e0469e6a7a23e68b9093a41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2930d3634d838e7ad836b8fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2dba88609328825894a05e79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b278fda4a3de262f73aafe01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04779ecbd71dc9f6868c6033",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8945046442ec80d69e8d90cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f4a58d40d77313b6530b667",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9aa19ddf939783e8d85abfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a3725d80fd54c835bfa2c88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f023fc84b0818ad77c1bd57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58e4d2110def396fa7989b29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63a3770dc547214198422e5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79e9124f888cb4daa6157adf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d84646e9001b33a9e79f8fb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23fbd5817c4c90410a355e2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14d7ef59d61e463a7ac28092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-906b1be9578167fef9fab092",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85f98caa57279dcd536f683d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8682cab9d0bf2bdcb82cb559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72772a730fffdeb02506a31c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-382351b3d3131cc0fede9024",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4bdfe12e05e792dfd89132c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc486dba6e7deb19aa02d81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47238a5ef17df6a6de24514b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4507aefd9b2661495eef0229",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91c7af8b7b9eb5b1af06f69c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cc6c34e7d0d64c420f57f4f776fe26ce96969577536bd2e1f6c7f95659237f26",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The notice concerns presence registration for works in immovable property, the core construction-site regime.",
+        "blind": true
+      },
+      "notes": "Guidance is labelled as guidance; the legislative commencement (royal decree 16 September 2026 art. 8 within Programme Act 2026 art. 129) is stated as the binding date, the 1 April 2027 guidance date as unresolved, with D-047877e9 default to the instrument in force."
+    },
+    {
+      "propositionId": "lk-c7ee434a-4a0a-4f0a-8112-71b2ab623fb8",
+      "inputSha256": "23845137d35871f6f27d13679e080b773b46076f8703fd0514a8f83f35f412e3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-88bbdde0e3f3c112b0180cd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cedfae87ff560ee519290f06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d48060660ea96eb7bf9df23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd136e3cdc14d2d1361e6f8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-684e757d7515ff91cb3daf66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dad4c71f48f81b06a2585811",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1a5018998a2debb80b4a6d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6393a50b6bff817441c78085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53b2450c31c8663d5ce8efed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4617b88c54dead12f42851db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6175793e8ece9fa4d3e1ed76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25f371e1113041ed758bc460",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-339778fe3192c901481f11f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a8f45901d2b6dd94223209b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "23845137d35871f6f27d13679e080b773b46076f8703fd0514a8f83f35f412e3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Defines how presence on covered construction sites is registered and what data are recorded.",
+        "blind": true
+      },
+      "notes": "Art. 31ter as inserted (system, equivalent method, data list 1° to 6°, social-data status, integrity guarantee) is quoted correctly; the 2027 data-list changes of art. 124 are stated and linked."
+    },
+    {
+      "propositionId": "lk-d90aedcc-e5a2-4a6d-afa3-801a2fda39e7",
+      "inputSha256": "eb1157c03728eab5026759f4a9f1005d1e46c0cb75e090cb3366601e518c6b6e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0c61dd0d642cda39f6a10ef7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7be0f569a2c820eb982d6790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8667bfabf2ab633b8052b27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e409bb31c9deec5af3084c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37e6893031054149d376ced9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a782c83d8bbe0f03aaf18e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8f95c7194d40eae7e49cb27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-339778fe3192c901481f11f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a8f45901d2b6dd94223209b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-813cbf9ad5acd7fb4020ffc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ca3ab2c55771c7ce4a503a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c40651a50904483d3e73b2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a780695f01af65c62d75ac6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0aed704a21af0181cc9f28b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-649b141c8c5c9cf338028392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1156b18bc7e5d201eeb89536",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f0ad1f52094601c3f81fb45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa00c3b5da4207dc76905d84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2a7d7af22e58996220b598b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-581af3c5ca5dec61c9a66ecf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4744937c4791291d85ce7b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd78dc21f837146b00ebff0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e937fcdbfb72eace5211a40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68b8dea96f0711f9909810aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0fb99b1e554fddba33d510f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd5564e7bd99a335b4e4526d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d5df833993fc858c5ad4607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a454a626b374c263eaa3d4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-980a8e01e7306a54855f5784",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff31efde1626f3f3401068be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8497067759df0dfcd9fa88f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcde47aa5ecb7c400c805c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-811de9cd5127e512dff09065",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08acbc123e5fd3613dc8e95c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4746d6912de6bd21fe8499d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5013211c0d252f68cd16cbb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-550cbdea13f890c28cadcbee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a06e8cbed55152bc87a1b237",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11e0e4d719a414ac3588a05c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-509609b217de41d0a18b5d09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aac1e9053e3076afadbcfa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a1c200cd6f590523eb6c7e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1784c77592bc74a72c6741d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a219aa9f9f3b7515f2aa4ca5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-855b1ab689f05542785bbe94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca4414abd44e00e733ddbaae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d599d9e6f359c5d379e8c418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-328394a86a3ae9478b4af5b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4123cde08d7215830c475750",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7ae995bf492f86a549345b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cd3794a56b5bb88120d330f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac076f2346391004b686c29e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4226b8ca2a4b8dce28f61eb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-151e744bdf16bb23774dcd2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68a1bc1ff81acf5fdabf13a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8ec13402d2675427262e47e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4605cce88ad3ee651a3ec062",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15e98588c3fcef1e9b8f0fda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63318b3a00eec1fbd1b23616",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdf04d67218e38d0a9377643",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6f0ff5b4d0f53e88c0f72a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04f192827b5759a767bad39a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8663481c0926d7a1f5c35eba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c3723f0d83080f73482911a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4a58f715d789a081de4b71c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d832065191867d7d9993b566",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-341cfb54b8a62127c6573d6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-099f1005484ad9b5a1718916",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e0078011b25912abfd88bcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bea7f67a54af61edaa9fa887",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94a0dd1733abe485aebb82e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12d0667663bae88f93a24b65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e272379ab8be5c3c3ec53da1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b23947bba14cfd5a81936e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97b370dea0edd7267137080f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-160e4420d8f4ab4e68a49326",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0d0aaaf4afae404c69d6a0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cecef2ba15bc42409d3b7211",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f6bf02d128c6d1fbd1d1c1d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 31 July 2023 amending art. 275/1 (numac 2023044881, not archived)",
+        "Act of 24 July 2008 ratifying the royal decree of 3 June 2007 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "eb1157c03728eab5026759f4a9f1005d1e46c0cb75e090cb3366601e518c6b6e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers (category 1 workers, construction joint committee overtime under RD 213) and road/rail contractors claim this withholding exemption.",
+        "blind": true
+      },
+      "notes": "Art. 275/1 income-2026 text (beneficiaries, 24.75 %, 180/280/360 hours, registration and all-hours conditions, proof, 29°/1 and 30° exclusion) and art. 95/1 KB/WIB 92 rates match; the 2025-overtime-paid-in-2026 point is kept open. The bundle excerpt of p-6e409bb31c9deec5af3084c8 shows unrelated Chamber text, but art. 48 of the Act of 15 July 2026 was confirmed in the archived HTML and check --blind passes. Compound but each part is labelled by authority."
+    },
+    {
+      "propositionId": "lk-306fd548-f8eb-45cf-b1f5-a1d56cb071d9",
+      "inputSha256": "e97e0e49135796790617708906da1d649aee752138223d094f6407479ac98975",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The generic limitation says many provisions may be derogated from in the contract documents under art. 9, which could suggest art. 78/1 is derogable. Art. 9, § 1, 2° of the archived decree lists art. 78/1 among the provisions from which the contract documents may not derogate (as far as applicable under arts. 5, 6 §§ 1 to 3 and 7).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the limitations, with a quote from art. 9, § 1, 2° (passage of art. 9 in procurement-execution-rules-2013): 'Art. 9, § 1, 2° lists art. 78/1 among the provisions the contract documents may not derogate from.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce581678b0f3378542596c53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-923296e35a741f9d43760a8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd7b29189fe7b1fd1a325b20",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e97e0e49135796790617708906da1d649aee752138223d094f6407479ac98975",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Subcontractors in public works chains must hold the recognition proportionate to their share.",
+        "blind": true
+      },
+      "notes": "Art. 78/1 is stated correctly, including the optional public-company case and art. 12, § 1 liability."
+    },
+    {
+      "propositionId": "lk-3d25d48a-318e-47d3-a89c-49d79960ad74",
+      "inputSha256": "b1dc0da6ef5baea1dd7d85270a13f9f2fb24ea5eb6ba4816c14cc5f4eb484810",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f9ccf6a71aa8d888c875406b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1b6929cb1ba59b36bcc07eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce581678b0f3378542596c53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-923296e35a741f9d43760a8d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b1dc0da6ef5baea1dd7d85270a13f9f2fb24ea5eb6ba4816c14cc5f4eb484810",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors on public works contracts may have to hand hourly wage data to the authority.",
+        "blind": true
+      },
+      "notes": "Art. 78, § 3/1 is quoted exactly with its condition and the 2017 annotation."
+    },
+    {
+      "propositionId": "lk-776ed999-ba25-43ab-b7b9-a6d778c8dcf4",
+      "inputSha256": "ba4a7512b954e458432f4340187990eb27a3772e62c2d887ac0a3fb02937688c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f9ccf6a71aa8d888c875406b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1b6929cb1ba59b36bcc07eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce581678b0f3378542596c53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-923296e35a741f9d43760a8d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ba4a7512b954e458432f4340187990eb27a3772e62c2d887ac0a3fb02937688c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors on public works sites below the presence-registration scope keep a daily personnel list.",
+        "blind": true
+      },
+      "notes": "Art. 78, § 3 list duty, minimum content and the § 3-only exclusion for mandatory art. 31ter registration are stated correctly."
+    },
+    {
+      "propositionId": "lk-7f2bad77-de8d-4342-a81e-86e96bd855eb",
+      "inputSha256": "88f252717e1a71d4a5eb1d6fbfa7d80183898bcb890b85226f0887f311cdc2cb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f9ccf6a71aa8d888c875406b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1b6929cb1ba59b36bcc07eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce581678b0f3378542596c53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-923296e35a741f9d43760a8d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "88f252717e1a71d4a5eb1d6fbfa7d80183898bcb890b85226f0887f311cdc2cb",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors, subcontractors and personnel providers on public works pay statutory and CAO wages.",
+        "blind": true
+      },
+      "notes": "Art. 78, § 2 wage duty and its actors are stated correctly."
+    },
+    {
+      "propositionId": "lk-a3900025-c79f-48e7-abed-dbadaf915769",
+      "inputSha256": "60868ac422e73f72827feba596a06f78fd805cd5ca54baf77e83b71d343dfdb7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f9ccf6a71aa8d888c875406b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1b6929cb1ba59b36bcc07eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce581678b0f3378542596c53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-923296e35a741f9d43760a8d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "60868ac422e73f72827feba596a06f78fd805cd5ca54baf77e83b71d343dfdb7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors on public works must give a Belgian address for payroll documents.",
+        "blind": true
+      },
+      "notes": "Art. 78, § 5 is stated correctly; the ambiguity on who gives the address for subcontractors is recorded as unsettled."
+    },
+    {
+      "propositionId": "lk-aaa4f021-a3a7-46bd-b35e-2bcca42cc1b4",
+      "inputSha256": "56a6380a19f7dba49a0388c227244be8821ac24062418cdf3a501dd8c6eaf55e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f9ccf6a71aa8d888c875406b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1b6929cb1ba59b36bcc07eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce581678b0f3378542596c53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-923296e35a741f9d43760a8d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "56a6380a19f7dba49a0388c227244be8821ac24062418cdf3a501dd8c6eaf55e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to all personnel on public works sites and to the contractor's duty to make CAO texts consultable.",
+        "blind": true
+      },
+      "notes": "Art. 78, § 1 is stated correctly, distinguishing the applicability sentence from the contractor's consultation measure."
+    },
+    {
+      "propositionId": "lk-ba821dc2-aa20-4153-8035-0d0b9ff91999",
+      "inputSha256": "ec669c3e3d136d5018beea8a0e7572cc2a56ab9944a6459b14fb8335cd8c5701",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f9ccf6a71aa8d888c875406b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1b6929cb1ba59b36bcc07eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce581678b0f3378542596c53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-923296e35a741f9d43760a8d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ec669c3e3d136d5018beea8a0e7572cc2a56ab9944a6459b14fb8335cd8c5701",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors and subcontractors on public works sites keep daily personnel lists.",
+        "blind": true
+      },
+      "notes": "Art. 78, § 4 is stated correctly; the reach of the § 3 exclusion is correctly recorded as not stated rather than treated as an exemption."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

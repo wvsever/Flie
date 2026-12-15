@@ -1,0 +1,525 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-58bfb14c4c70edf0a9a185d5",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-dsp-opus-58bf-c",
+    "assignedBy": "run-dsp-orchestrator"
+  },
+  "baseCommit": "1daef002e90aa9a1ef17651eb0f030adfa76152b",
+  "startedAt": "2026-12-10T22:21:15Z",
+  "completedAt": "2026-12-10T22:24:51Z",
+  "assigned": [
+    "lk-92eeb115-b4e7-4a1d-93b5-89c77cdeeab7",
+    "lk-e111bca8-51d5-480d-8487-3f92342bf663",
+    "lk-f77f992a-00de-4954-9c34-d1fced6402c0",
+    "lk-8693455c-f216-411c-9362-330f6889ca1c",
+    "lk-7eced298-a7ee-4563-9c9b-90737e9a874b",
+    "lk-18d6ecc4-a4b1-46d6-88ed-4e20bac44ab5",
+    "lk-3c374592-bc38-49e6-9eae-af017b6f48fb",
+    "lk-8498a857-c309-4ebe-b2f5-ce053465220c",
+    "lk-e64aaa5c-f639-4112-95ba-3dfbb6b00583",
+    "lk-25478b45-b3e3-40ce-863f-ba4dc70600d4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-92eeb115-b4e7-4a1d-93b5-89c77cdeeab7",
+      "inputSha256": "e73e883ee47c98f68d92f38b5820fca62c2295624ba5a3087455dfd35cf055e8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "OVERGENERALISED",
+          "explanation": "The improvement added an absolute claim to the title and conditions: an interim order, 'like any order', can be enforced only after service (art. 1495, first paragraph). Art. 1041, second paragraph, in the same title on kort geding (saved, p-b2dc31030d8d320192a31b17) lets the interim-relief judge or the court order enforcement 'op de minuut' in case of extreme necessity. The saved text does not say how enforcement on the minute relates to art. 1495; the common reading (not saved and not verified here) is that it allows enforcement without prior service of an engrossed copy. The proposition names art. 1041 only as a related article and still states the service requirement without reserve, in exactly the urgent case (for example a stop-of-works order) where a company would rely on 'not yet served'. Art. 1495 also speaks of a 'veroordelende beslissing', not of every order.",
+          "proposedCorrection": "Title: replace 'like any order it can be enforced only after service (art. 1495)' by 'as a rule it can be enforced only after service of the order (art. 1495), subject to art. 1041 (enforcement on the minute)'. Condition 2: add 'unless the judge ordered enforcement on the minute under art. 1041, second paragraph, whose relation to the service requirement is not settled by the saved text'. Quote art. 1041, second paragraph (p-b2dc31030d8d320192a31b17) as evidence, and add a limitation that whether enforcement on the minute dispenses with prior service was not researched; Flie must not treat an unserved interim order as unenforceable."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0cba1bbc06cd0444b7e0cd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3f2f576f6a10b407806a76b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72fb32cb4cedcd9a28f229d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35b17bfc1c9be05b33a5379c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9424ef0a75257137f8a9cea2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcc8f9f8288d49ff2b24193f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2dc31030d8d320192a31b17",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Judicial Code Part III (art. 584: competence and urgency in kort geding) - not saved",
+        "Case law and doctrine on art. 1041 enforcement on the minute - not saved"
+      ],
+      "notes": "Earlier MAJOR (immediate vs provisional enforceability) resolved. New MAJOR opened on the service claim added by the improvement."
+    },
+    {
+      "propositionId": "lk-e111bca8-51d5-480d-8487-3f92342bf663",
+      "inputSha256": "00cab761077737cfa063116b8eacbf0ebb1e5e205d77ef4f7fd8cf25703f4c57",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bfa2eb848fbf54e4845afb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eed58f508e168f256ecbd6a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-585fdd5438c74dcc9be491ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5005dfeeb5f4cd44d3bc4ee4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Judicial Code Part I (arts. 32, 52 et seq., 55: service, computation of periods) - not saved"
+      ],
+      "attestation": {
+        "propositionSha256": "00cab761077737cfa063116b8eacbf0ebb1e5e205d77ef4f7fd8cf25703f4c57",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article has no sector, actor-type or jurisdictional restriction beyond Belgian civil proceedings, so it governs a Belgian construction company's civil dispute (for example with a client, subcontractor or neighbour) in the way stated.",
+        "blind": false
+      },
+      "notes": "Title and all claims match arts. 1035-1036; art. 55 extension now quoted (e4). Not covered, not material: art. 1037, second paragraph (since 1 September 2020 a kort geding summons states every claimant's elected domicile in Belgium)."
+    },
+    {
+      "propositionId": "lk-f77f992a-00de-4954-9c34-d1fced6402c0",
+      "inputSha256": "bf0a7f0cd888a267767846727ba68992df1490a3c12e1cb81ff8c1174b3c352c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-072bd34ae6a6f344e5782bc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84038bcf1f0316606954abf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbcaab14f5e4102dae60f90c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bf0a7f0cd888a267767846727ba68992df1490a3c12e1cb81ff8c1174b3c352c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 962 is the general rule on court-ordered expertise in civil proceedings with no sector restriction, so it applies to a Belgian construction company's defect or delay dispute as stated.",
+        "blind": false
+      },
+      "notes": "All four title claims entailed by art. 962 as amended 2007 and 2010; conviction wording now matches."
+    },
+    {
+      "propositionId": "lk-8693455c-f216-411c-9362-330f6889ca1c",
+      "inputSha256": "0771cdd8d469236d8c0b854fc08b83a97b27cd2a027d6040a24cb382ac7ef2e4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-650382d9c8dcdd892f8e90f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deb3f66fd3085c148f3391c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-996e6e73c6afcb1c18c1b4c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Benelux Convention on penalty payments and Benelux Court case law - not saved (marked as unverified background)"
+      ],
+      "attestation": {
+        "propositionSha256": "0771cdd8d469236d8c0b854fc08b83a97b27cd2a027d6040a24cb382ac7ef2e4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1385bis applies to any civil order other than money and employment-contract claims, so a construction company's non-money orders (complete, stop or repair works) fall within it as stated.",
+        "blind": false
+      },
+      "notes": "871bis ground (in force 24 August 2018) and party-claim requirement correctly stated; Benelux statement bounded."
+    },
+    {
+      "propositionId": "lk-7eced298-a7ee-4563-9c9b-90737e9a874b",
+      "inputSha256": "84fa7eb818aa5026271a91ed076e86744b514c45080c058fada228f71a818b85",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "rootCause": "OVERGENERALISED",
+          "explanation": "The limitation says art. 1495 'likewise bars enforcing any order before service'. Art. 1495 speaks of a 'veroordelende beslissing', and art. 1041 (enforcement on the minute of interim orders) is not considered. Not material here: the penalty-payment rule itself (art. 1385bis, third paragraph, e1) makes service an express precondition of forfeiture.",
+          "proposedCorrection": "Write 'Part V art. 1495 (e3) bars enforcing a condemnatory decision before service as a rule' and keep e1 as the source of the forfeiture rule."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-650382d9c8dcdd892f8e90f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3f2f576f6a10b407806a76b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deb3f66fd3085c148f3391c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-996e6e73c6afcb1c18c1b4c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9424ef0a75257137f8a9cea2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcc8f9f8288d49ff2b24193f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Judicial Code Part I (arts. 32, 52 et seq., 55: service, computation of periods) - not saved"
+      ],
+      "attestation": {
+        "propositionSha256": "84fa7eb818aa5026271a91ed076e86744b514c45080c058fada228f71a818b85",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article has no sector, actor-type or jurisdictional restriction beyond Belgian civil proceedings, so it governs a Belgian construction company's civil dispute (for example with a client, subcontractor or neighbour) in the way stated.",
+        "blind": false
+      },
+      "notes": "Earlier MAJOR (service and grace period as alternatives) resolved: timing now states them as cumulative."
+    },
+    {
+      "propositionId": "lk-18d6ecc4-a4b1-46d6-88ed-4e20bac44ab5",
+      "inputSha256": "0aae12882b46dee074169f2afc01bde6bbc51bb9814f6a74796f552d3cf64d39",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "rootCause": "COMPOUND",
+          "explanation": "The third paragraph (increase on persistent non-compliance, Act of 31 July 2020, in force 17 August 2020) has a different actor, trigger and consequence from the relief rule and is independently amended. The improver deferred the split; the content is correct and dated, so this is not material.",
+          "proposedCorrection": "Split the third paragraph into its own proposition in the next DSP-L02 batch."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-216a2d55024eb536949cb6d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3af61ceb2e9036af203fc84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92455d35ab4fd34475e5cdae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Act of 31 July 2020 transitional provisions - not saved"],
+      "attestation": {
+        "propositionSha256": "0aae12882b46dee074169f2afc01bde6bbc51bb9814f6a74796f552d3cf64d39",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article has no sector, actor-type or jurisdictional restriction beyond Belgian civil proceedings, so it governs a Belgian construction company's civil dispute (for example with a client, subcontractor or neighbour) in the way stated.",
+        "blind": false
+      },
+      "notes": "Permissive wording now matches; forfeited-before-impossibility bar correctly limited to cancel/reduce."
+    },
+    {
+      "propositionId": "lk-3c374592-bc38-49e6-9eae-af017b6f48fb",
+      "inputSha256": "516a5c8ab36af45466161b72de0d98a13ed71cbc3bd3941fd71fa0621ee700b4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-92455d35ab4fd34475e5cdae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216a2d55024eb536949cb6d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be72bf2adcb9fa1ff446e2c5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "516a5c8ab36af45466161b72de0d98a13ed71cbc3bd3941fd71fa0621ee700b4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1385sexies applies to any party ordered under a penalty that is declared bankrupt, including a construction company or its client or subcontractor, as stated.",
+        "blind": false
+      },
+      "notes": "Book XX date 1 May 2018 confirmed against the saved Code of Economic Law annotation (W 2017-08-11/14, Inwerkingtreding 01-05-2018)."
+    },
+    {
+      "propositionId": "lk-8498a857-c309-4ebe-b2f5-ce053465220c",
+      "inputSha256": "f83a444a2f91be992b7b2fdbc7037eacf2616295c065e8f8b2c3417a0811d2b5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-17b4119259f1307a527ab065",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be72bf2adcb9fa1ff446e2c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cad7c1b9119b0afd15bdd14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Old Civil Code arts. 2242 et seq. (interruption of limitation) - not saved"
+      ],
+      "attestation": {
+        "propositionSha256": "f83a444a2f91be992b7b2fdbc7037eacf2616295c065e8f8b2c3417a0811d2b5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article has no sector, actor-type or jurisdictional restriction beyond Belgian civil proceedings, so it governs a Belgian construction company's civil dispute (for example with a client, subcontractor or neighbour) in the way stated.",
+        "blind": false
+      },
+      "notes": "Six months, both suspension grounds and the per-forfeiture start (marked as a reading) are correct."
+    },
+    {
+      "propositionId": "lk-e64aaa5c-f639-4112-95ba-3dfbb6b00583",
+      "inputSha256": "56c90774a359eb75b94e1f9a0c46f85dc7bd1aeb302826778888f6802e1c1294",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "rootCause": "OVERGENERALISED",
+          "explanation": "The title now ends 'enforcement always requires prior service (art. 1495)' and the action says 'Any enforcement requires prior service'. Art. 1495, first paragraph, concerns a 'veroordelende beslissing'; the proposition applies it to every judgment it covers, including 'vonnissen alvorens recht te doen, waartoe alle voorlopige maatregelen behoren' (e3). The saved Part IV art. 1041, second paragraph (p-b2dc31030d8d320192a31b17) lets the interim-relief judge order enforcement on the minute in extreme necessity, and its relation to art. 1495 is not settled by the saved text (commonly read, unverified, as allowing enforcement without prior service). 'Always' is therefore an unbounded absolute that the archive does not support, on the point Flie relies on to decide whether an order already binds the company.",
+          "proposedCorrection": "Title: replace 'enforcement always requires prior service (art. 1495)' by 'a condemnatory decision can as a rule be enforced only after service (art. 1495)'. Action: 'Enforcement of a condemnatory decision requires prior service as a rule'. Add a limitation naming art. 1041, second paragraph (enforcement on the minute of interim orders in extreme necessity) as a possible derogation not researched."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd35d0e7eedc01aa60075ad3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3f2f576f6a10b407806a76b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1eb0f267d70411c7d882e5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f794589b30d03c3556a46ae1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a129f637d0360debb59a1f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0750e28bedc8f7845fbf4c77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9424ef0a75257137f8a9cea2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcc8f9f8288d49ff2b24193f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-463b0519daa0b7ca9334cc71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e1c027bb7b3b09ff0d68e6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e3c2e05d131dcf582987127",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c3dadc76bc22c473a16ad51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2dc31030d8d320192a31b17",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Acts of 19 October 2015 (art. 50) and 6 July 2017 transitional provisions - not saved",
+        "Art. 1066, second paragraph, 6° (Part IV, saved but not read for this item)"
+      ],
+      "notes": "Earlier MAJORs (only/always at once; statutory exceptions) resolved. New MAJOR opened on the 'always requires prior service' claim added by the improvement. Minor, not raised: art. 1401, second paragraph (judgment becomes provisionally enforceable if the appellant's role fee is unpaid within three months) is not mentioned."
+    },
+    {
+      "propositionId": "lk-25478b45-b3e3-40ce-863f-ba4dc70600d4",
+      "inputSha256": "724be4ddcec3ed669d75c1d18ecf51a2022f2bd4269d7a213b9f4d175b551b51",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER",
+          "explanation": "The Flie note shows recoveries as possibly repayable 'until the judgment can no longer be challenged by ordinary appeal'. Art. 1398 puts the risk on the enforcing party without that limit; a judgment set aside in cassation can also lead to restitution. Not material: product note only, no legal claim.",
+          "proposedCorrection": "Write 'until the judgment is final (no ordinary or extraordinary remedy pending or open), as confirmed by the company's lawyer'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0750e28bedc8f7845fbf4c77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd35d0e7eedc01aa60075ad3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a45b286686901b8780d87c5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e1c027bb7b3b09ff0d68e6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e8abaf6ebf1175378d4f49d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fbd8aac170c83874931c372",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef939e2e0044bde4408b3515",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad5288107d55b2e7960f7f45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Act of 19 October 2015, art. 50 (transitional) - not saved"],
+      "attestation": {
+        "propositionSha256": "724be4ddcec3ed669d75c1d18ecf51a2022f2bd4269d7a213b9f4d175b551b51",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The article has no sector, actor-type or jurisdictional restriction beyond Belgian civil proceedings, so it governs a Belgian construction company's civil dispute (for example with a client, subcontractor or neighbour) in the way stated.",
+        "blind": false
+      },
+      "notes": "Consignment chapter range 1403-1407bis verified (art. 1408 opens Hoofdstuk V); arts. 1404 and 1406 described correctly."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ea182fa7720ee4ca12c48227",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w3p24-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "612580d355c70007d8a7f6ca9d0ea61421a2e601",
+  "startedAt": "2026-12-11T23:26:48Z",
+  "completedAt": "2026-12-11T23:30:11Z",
+  "assigned": ["lk-70c8b821-a27d-49c7-8788-86fe44aad10c"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  },
+  "items": [
+    {
+      "propositionId": "lk-70c8b821-a27d-49c7-8788-86fe44aad10c",
+      "inputSha256": "263cf6fd312c632c426e364a5de038426adb766ec51e2b219ae34b563383af28",
+      "outputSha256": "6f07c3600cad5bb28bc8d5c9aed697b014061c1fd935ad4f0f870300b0e113e4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The record presents the 8 h/day and 40 h/week limit as absolute save for a royal decree. The same section changes the rule: art. 30, 2° defines overtime for young workers as work above the hours set by or under art. 31, and art. 32, § 1, second paragraph, allows young workers to perform overtime in the cases of art. 26 (occurred or threatening accident, urgent work on machines or equipment, unforeseen necessity), with written notice to the designated official within three days (art. 32, § 1, third paragraph) and catch-up rest under art. 33. Art. 34bis, § 1 likewise ties the night-work derogation to art. 26 cases. A rule built on this record would treat lawful art. 26 overtime as a breach and would miss the notification and catch-up-rest consequences.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add an exception: in the cases of art. 26 young workers may work overtime beyond the art. 31 limits (art. 32, § 1, second paragraph; overtime defined in art. 30, 2°), subject to written notice to the designated official within three days and catch-up rest under art. 33; cite passage p-267d9e455235e379c9137f5f and p-fdb0b025ce4eb15762f41169 and link the existing art. 32/33 records.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 32, § 1 lets young workers do overtime 'in de gevallen ... bedoeld in de artikelen 12, 3° en 4°, en 26' with written notice to the designated official within three days; art. 30, 2° defines overtime as work above the art. 31 hours; art. 33, § 1 gives catch-up rest equal to the overtime. Added two exceptions citing e3-e5, e8, e11 and naming lk-06622683 and lk-9159858f; no upper limit is asserted beyond art. 31, second sentence.",
+          "resolutionEvidence": [
+            "e3",
+            "e4",
+            "e5",
+            "e8",
+            "e11",
+            "p-267d9e455235e379c9137f5f",
+            "p-d4ab5a3e7943bd6840216d67"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] Art. 30, 3° defines working time for this section as the time the young worker is at the disposal of one or more employers, so the 8/40-hour limits apply to hours with all employers combined. The record has no condition on this and a company would check only its own hours, under-counting against the limit (e.g. a student also working elsewhere).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: for this section 'arbeidsduur' is the time at the disposal of one or more employers (art. 30, 3°), so hours worked for other employers count toward the limits; quote it from p-fdb0b025ce4eb15762f41169.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 30, 3°: 'Arbeidsduur : de tijd gedurende welke de jeugdige werknemer ter beschikking is van één of meer werkgevers.' Added a condition that hours with all employers count toward the 8 h/40 h limits (e6, e7).",
+          "resolutionEvidence": ["e6", "e7", "p-fdb0b025ce4eb15762f41169"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f3] The limitation says the definition of 'jeugdige werknemer' was not read. Art. 2 defines it as minor employees aged 15 or over who are no longer in full-time compulsory schooling (the King may extend the rules to 18-21-year-olds); art. 3 excludes only sections 1, 2 and 4 to 7, so section 3 (arts. 30-34ter) also covers categories such as managerial staff.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the limitation with the art. 2 definition (p-d0b525ae0915dfbbda2ec0e4) and note that the art. 3 exclusions do not reach section 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Replaced the stale limitation; art. 2 definition added as a condition (e9) and a condition that art. 3, §§ 1 and 3 exclusions do not reach section 3 (e10).",
+          "resolutionEvidence": ["e9", "e10"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f1] The limitation says the definition of 'jeugdige werknemer' (art. 6 or elsewhere) was not read. It is in art. 2 (minor workers aged 15 or older no longer in full-time compulsory schooling; the King may extend to 18-21). Art. 6 defines 'kinderen', not young workers. In addition art. 30, 3° defines working time for this section as the time at the disposal of one or more employers, so the 8 h/40 h limits count hours with all employers together.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the limitation with the art. 2 definition (p-d0b525ae0915dfbbda2ec0e4) and add a condition that under art. 30, 3° (p-fdb0b025ce4eb15762f41169) hours with several employers are counted together; note that 15-year-olds still in full-time compulsory schooling fall under art. 7.15 instead.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 2 definition added as condition (e9) with the art. 6 'kinderen' boundary; art. 30, 3° multi-employer counting added as condition (e6, e7); stale limitation replaced.",
+          "resolutionEvidence": ["e6", "e7", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5159e3ed5a47f964ed97d39d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdb0b025ce4eb15762f41169",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-267d9e455235e379c9137f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4ab5a3e7943bd6840216d67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0edf69d42f51f0d2803f1d5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e1182be0002e35ce54b3fa4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending act W 1995-03-21/32 (not archived)",
+        "Any royal decree under art. 31, second sentence, or art. 2 extension to 18-21 (not archived)"
+      ],
+      "notes": "Added art. 2 definition, art. 30, 3° multi-employer counting, art. 3 non-exclusion, art. 32 overtime exception in art. 26 cases with three-day notice and art. 33 catch-up rest; title widened; review set to null."
+    }
+  ]
+}

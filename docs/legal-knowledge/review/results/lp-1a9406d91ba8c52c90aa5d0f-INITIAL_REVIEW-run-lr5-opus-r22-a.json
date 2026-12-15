@@ -1,0 +1,685 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-1a9406d91ba8c52c90aa5d0f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r22-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0309d534c109434f55d77dba671919c9a5d4946f",
+  "startedAt": "2026-12-10T23:25:15Z",
+  "completedAt": "2026-12-10T23:27:32Z",
+  "assigned": [
+    "lk-703937d2-a775-46f2-aa61-334dafdd7dab",
+    "lk-b6fbd989-bdd3-4cb9-b7eb-818cbad1d7ac",
+    "lk-e43c62b9-0e40-4c9a-86ab-810506fca10b",
+    "lk-3efcbd27-046d-4ef6-a470-6639d8fc0ebe",
+    "lk-7914444d-08c2-42bc-9745-c5131d69cde4",
+    "lk-af28442c-efe7-45ce-b7b3-15ea6f595905",
+    "lk-395ebcfb-170c-4284-b31e-ea557031a86b",
+    "lk-4d60d02c-ea56-4d10-9be1-272747582804"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-703937d2-a775-46f2-aa61-334dafdd7dab",
+      "inputSha256": "a58d9a3d8fbbb5f3661f85b6b41f1bd1d0a30da25e7c177e703e0ea262c149d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8d20b50cacc897b59edaa19f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74576ec6720b900045a6828d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb683b4f81c4023ebf6ee731",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1e112499b5cb78b3bdeef2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be9a75684acc2399f2128642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d30da88df3cd0277dbb441b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4500cac5b5f4a47e21e163d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e67ee0e9ea68f8ac2f18d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5df3128b5bbbadbb8420ed5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ee59ea2849ecd2a10535bf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-672fc47719ba69b5ba8196ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f063f58156e46bcdaf8b45b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5125036e2e6fad014319bce3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a58d9a3d8fbbb5f3661f85b6b41f1bd1d0a30da25e7c177e703e0ea262c149d5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer withholding payroll tax under art. 270, first paragraph, 1° WIB 92 whose employees do team works in immovable property on site falls within art. 275/5, § 5 WIB 92.",
+        "blind": true
+      },
+      "notes": "Statutory bar (§ 5 last paragraph, Act 28.03.2022 art. 10, 9°, art. 11: from 1 April 2022) and the circulars' per-employee reading are correctly separated and labelled; the 2018 and 2019 acts contain no such bar, so the pre-2022 timing statement holds."
+    },
+    {
+      "propositionId": "lk-b6fbd989-bdd3-4cb9-b7eb-818cbad1d7ac",
+      "inputSha256": "47c68b2bc2de9a68341eb075a5a56ec8a5077747c5c5b6f0d00df5adf0f5ba6b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The historical condition says that before 10 December 2022 the numerator, per circular 2020/C/38, included all paid suspensions of the contract. That was the administration's reading only until circular 2021/C/99 (in force on its publication in FisconetPlus, 16 November 2021; only its FAQ 3 on the hour basis was deferred to 1 January 2022). FAQ 9.2 and note 13 of 2021/C/99 count paid suspension hours in the numerator only where the worker, under the work arrangement, would have done team works in immovable property on location, and only if team work on location in fact took place. In addition, from 1 April 2022 § 1 (to which the then § 5 referred as 'de vrijstelling bedoeld in paragraaf 1') was replaced by the Act of 28 March 2022, art. 10, 1°, with a numerator that also limits paid suspension hours to those where the worker would have done the qualifying work. Limitation 5 calls FAQ 9.2 'consistent with e3', which is wrong: e3 counts all paid suspensions. A Flie calculation for months from 16 November 2021 to 9 December 2022 following condition 1 would overstate the numerator.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Limit the historical condition to periods before 16 November 2021 (circular 2020/C/38, guidance), add that from 16 November 2021 circular 2021/C/99, FAQ 9.2 and note 13 (guidance; cite p-38d72679daca25c9a48854c3) counts paid suspension hours only where team work on location would have been done, and note that § 1 as replaced from 1 April 2022 (Act of 28 March 2022, art. 10, 1°, p-943f579cb25197a054d3a7a0) already used that narrower numerator; correct limitation 5 so it no longer calls FAQ 9.2 consistent with e3.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47ba75e2fcb0b5b5a7c9aba1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3283763616e650de594f425d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d20b50cacc897b59edaa19f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0fe7b2ba960b90ab893cc41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74576ec6720b900045a6828d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4500cac5b5f4a47e21e163d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e67ee0e9ea68f8ac2f18d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5df3128b5bbbadbb8420ed5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1a37b2a7564d7994f7fa4e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fc6eecc39d4fc0066e4fe66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-301df47b394214f008612653",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5faa41b7d15c0bd78de7ff1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0aa0eaf49c8a3796dbdc04f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-039fb0b7577a7852610495b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "47c68b2bc2de9a68341eb075a5a56ec8a5077747c5c5b6f0d00df5adf0f5ba6b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer withholding payroll tax under art. 270, first paragraph, 1° WIB 92 whose employees do team works in immovable property on site falls within art. 275/5, § 5 WIB 92.",
+        "blind": true
+      },
+      "notes": "Statutory norm, counting rule and 10 December 2022 start verified (Act 20.11.2022 art. 50, 4°; art. 53 gives no specific date for art. 50, so the general entry into force applies). The historical condition misstates the administration's reading after 16 November 2021."
+    },
+    {
+      "propositionId": "lk-e43c62b9-0e40-4c9a-86ab-810506fca10b",
+      "inputSha256": "9fabbb48b255b9f99c71e009d95f0dd5bd07fc712ccc1b725bf4b145c2ac88a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-12fd33bf1777988e6fd3f9db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4529c306344d95b0fb5d1df8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3caac336d74bbadc9ab94ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8792875c46fbe584f8ba55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-650cfa7ff621856bf6509bde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0fe7b2ba960b90ab893cc41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4500cac5b5f4a47e21e163d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e67ee0e9ea68f8ac2f18d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5df3128b5bbbadbb8420ed5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e99ee0d9dc452a2e83c011f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c4da57482dac34c321a12f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4bf7784f5dbe85ee5e355b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-943f579cb25197a054d3a7a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ee59ea2849ecd2a10535bf0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-672fc47719ba69b5ba8196ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f063f58156e46bcdaf8b45b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5125036e2e6fad014319bce3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9fabbb48b255b9f99c71e009d95f0dd5bd07fc712ccc1b725bf4b145c2ac88a2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer withholding payroll tax under art. 270, first paragraph, 1° WIB 92 whose employees do team works in immovable property on site falls within art. 275/5, § 5 WIB 92.",
+        "blind": true
+      },
+      "notes": "Conditions match consolidated § 5 first paragraph (as amended by Act 28.03.2022 art. 10, 7°, and Act 20.11.2022 art. 50, 1°) and are correctly split from the one-third norm, wage amount and location restriction."
+    },
+    {
+      "propositionId": "lk-3efcbd27-046d-4ef6-a470-6639d8fc0ebe",
+      "inputSha256": "2fe44a66e8d7316868082a824881e4dbed27d3c02cef49e5e9023479e0c13c98",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-12fd33bf1777988e6fd3f9db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4529c306344d95b0fb5d1df8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3caac336d74bbadc9ab94ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38eced12d8a2de3ca2992734",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-639b638ae2c4040d7b96f04c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ce906f3f5101a4ee59ad8fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8792875c46fbe584f8ba55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-650cfa7ff621856bf6509bde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b67d898f4f815b63f2a0f7e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e99ee0d9dc452a2e83c011f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c4da57482dac34c321a12f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4bf7784f5dbe85ee5e355b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5882015f21569746d2604e0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af18d544520f525f1e235e0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4500cac5b5f4a47e21e163d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e67ee0e9ea68f8ac2f18d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5df3128b5bbbadbb8420ed5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8e185b8e10a58ba4ad6e96a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2fe44a66e8d7316868082a824881e4dbed27d3c02cef49e5e9023479e0c13c98",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer withholding payroll tax under art. 270, first paragraph, 1° WIB 92 whose employees do team works in immovable property on site falls within art. 275/5, § 5 WIB 92.",
+        "blind": true
+      },
+      "notes": "Base EUR 13.75, indexation rule, King's 10 pct. increase power, EUR 17.64 for income 2026 and the 2019 act's retroactive application from 1 January 2018 match the sources; 2027 indexed amount correctly stated as unknown."
+    },
+    {
+      "propositionId": "lk-7914444d-08c2-42bc-9745-c5131d69cde4",
+      "inputSha256": "cb266046ae874c6f3dda588924697b42f6f5b8de65ed07c6168c6dd562d523b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4529c306344d95b0fb5d1df8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3caac336d74bbadc9ab94ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d113a8a680a544027efd127c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f331ef9ded151e3365c2e05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89d32cf1a1c6ec516fdee619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a93c42ba04f64b9e369ae16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8792875c46fbe584f8ba55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-650cfa7ff621856bf6509bde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afb838c4f27f3aca14778f9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4500cac5b5f4a47e21e163d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e67ee0e9ea68f8ac2f18d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5df3128b5bbbadbb8420ed5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-943f579cb25197a054d3a7a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ee59ea2849ecd2a10535bf0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-672fc47719ba69b5ba8196ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f063f58156e46bcdaf8b45b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5125036e2e6fad014319bce3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cb266046ae874c6f3dda588924697b42f6f5b8de65ed07c6168c6dd562d523b9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer withholding payroll tax under art. 270, first paragraph, 1° WIB 92 whose employees do team works in immovable property on site falls within art. 275/5, § 5 WIB 92.",
+        "blind": true
+      },
+      "notes": "Definition follows the circulars with the statutory RSZ declaration condition from 1 April 2022 (Act 28.03.2022 art. 10, 7°, art. 11) added; students/learners and hourly wage held in separate propositions."
+    },
+    {
+      "propositionId": "lk-af28442c-efe7-45ce-b7b3-15ea6f595905",
+      "inputSha256": "a60346dfac707b4374e702cdf237943d729d0539ba7329d263ced13a9505bf8b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d113a8a680a544027efd127c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32c278e0d843876193942920",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909115e5d634a1c6f3e64552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f331ef9ded151e3365c2e05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89d32cf1a1c6ec516fdee619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a93c42ba04f64b9e369ae16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50068e189c17fd06c144ced6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb6c49377876ce144a0ee430",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1e112499b5cb78b3bdeef2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be9a75684acc2399f2128642",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a60346dfac707b4374e702cdf237943d729d0539ba7329d263ced13a9505bf8b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer withholding payroll tax under art. 270, first paragraph, 1° WIB 92 whose employees do team works in immovable property on site falls within art. 275/5, § 5 WIB 92.",
+        "blind": true
+      },
+      "notes": "Base under art. 31, second paragraph, 1° and 2°, shift premium included, statutory exclusions and circular-only items correctly labelled. The statutory cap and correction-factor reduction from 1 January 2027 sit in limitations only; acceptable here."
+    },
+    {
+      "propositionId": "lk-395ebcfb-170c-4284-b31e-ea557031a86b",
+      "inputSha256": "318c4d38ca06367bbc4325007a8434db323dffe79262f52c0d6dfa696bf4bf5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-650cfa7ff621856bf6509bde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afb838c4f27f3aca14778f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce097341ea082053a3bf2941",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02e85e75801debc8b585ae98",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "318c4d38ca06367bbc4325007a8434db323dffe79262f52c0d6dfa696bf4bf5a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer withholding payroll tax under art. 270, first paragraph, 1° WIB 92 whose employees do team works in immovable property on site falls within art. 275/5, § 5 WIB 92.",
+        "blind": true
+      },
+      "notes": "Circular FAQ 3/4 interpretation, consistent with the statute's 'personen' for team size and 'werknemers' for the base; labelled as guidance."
+    },
+    {
+      "propositionId": "lk-4d60d02c-ea56-4d10-9be1-272747582804",
+      "inputSha256": "aa84768e7508396e2ee9debffe16d2197f0f4ded25adb67854d7dd8a60aea550",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e3caac336d74bbadc9ab94ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d113a8a680a544027efd127c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32c278e0d843876193942920",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce097341ea082053a3bf2941",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02e85e75801debc8b585ae98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b67d898f4f815b63f2a0f7e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e99ee0d9dc452a2e83c011f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "art. 19, § 2, VAT Code (not archived)",
+        "art. 400 WIB 92 and its administrative commentary (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "aa84768e7508396e2ee9debffe16d2197f0f4ded25adb67854d7dd8a60aea550",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer withholding payroll tax under art. 270, first paragraph, 1° WIB 92 whose employees do team works in immovable property on site falls within art. 275/5, § 5 WIB 92.",
+        "blind": true
+      },
+      "notes": "Art. 20, § 2 VAT RD no. 1 list matches the circular quotation and the archived current text; FAQ 6 exclusion labelled as guidance. Art. 19, § 2 VAT Code and art. 400 WIB 92 not archived."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

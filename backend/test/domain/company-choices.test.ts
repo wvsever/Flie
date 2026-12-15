@@ -100,8 +100,15 @@ describe('company choices', () => {
     ]);
   });
 
-  it('keeps an invoice seven years from 1 January after its date', () => {
-    expect(invoiceArchiveUntil('2026-01-01')).toBe('2033-12-31');
-    expect(invoiceArchiveUntil('2026-12-31')).toBe('2033-12-31');
+  // D-470ba215-7ab8-42d4-859a-212bd28412c4: VAT Code art. 60 § 3 counts from the invoice's date,
+  // which Flie does not record, so the later of the year paid and the year sent in counts.
+  it('keeps an invoice seven years from 1 January after the later of paid and sent in', () => {
+    expect(invoiceArchiveUntil('2026-01-01', '2026-01-02T08:00:00.000Z')).toBe('2033-12-31');
+    expect(invoiceArchiveUntil('2026-12-31', '2026-12-31T09:00:00.000Z')).toBe('2033-12-31');
+    expect(invoiceArchiveUntil('2026-12-30', '2027-01-04T09:00:00.000Z')).toBe('2034-12-31');
+    // Sent in on 1 January in a time zone ahead of UTC counts as that year.
+    expect(invoiceArchiveUntil('2026-12-30', '2026-12-31T23:30:00.000Z')).toBe('2034-12-31');
+    // A payment date in a later year than the upload (a typing error) still counts.
+    expect(invoiceArchiveUntil('2028-03-01', '2027-02-01T09:00:00.000Z')).toBe('2035-12-31');
   });
 });

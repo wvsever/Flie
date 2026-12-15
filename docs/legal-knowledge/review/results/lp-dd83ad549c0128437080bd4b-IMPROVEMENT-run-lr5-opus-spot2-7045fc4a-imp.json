@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dd83ad549c0128437080bd4b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-spot2-7045fc4a-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e21e2f628bc7660545e52edaea4a1bd12fe6be8f",
+  "startedAt": "2026-12-11T22:20:31Z",
+  "completedAt": "2026-12-11T22:22:33Z",
+  "assigned": ["lk-9cf39851-dd75-45ad-a20b-92193a11f351"],
+  "items": [
+    {
+      "propositionId": "lk-9cf39851-dd75-45ad-a20b-92193a11f351",
+      "inputSha256": "954aaae1dab3cedc173b3ee5a753ca5692c8d79658de88553a41524daa2f1b51",
+      "outputSha256": "2f4185f4b7a6ee44c72506a37c13ea74cb011e7b8712fd1cb1dbb7cff2ffb1c6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus a f1] The third condition states as the rule of the sectoral agreements that 'only the minimum wages are indexed', taken from the FOD WASO page (e5, instruction). The binding text says otherwise: art. 6, fourth paragraph, of the PC 124 wage-scale agreement of 12 June 2014 (123027/CO/124, generally binding by royal decree of 10 April 2015, passage p-e2b8c5b88e47eeee9a034075 of pc124-wage-scales-cao-binding-2015-04-10) requires an employer paying higher wages to add the agreed increases, 'inclusief de kwartaalaanpassingen ten gevolge van de koppeling van de minimumlonen aan het gezondheidsindexcijfer', to all wages actually paid. The archived amendments of 2016, 2017, 2019, 2021, 2023 and 2026 (binding decrees of 12 December 2016, 31 January 2018, 3 December 2019, 26 June 2022, 8 January 2024, 15 September 2026) change arts. 4, 8/1 and 10 only, not art. 6. A company relying on the condition would not pass the quarterly index adjustment on to workers paid above the minimum.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Replace the last sentence of the third condition by: 'The minimum wages of art. 4 are adjusted quarterly to the health index (art. 5 of the wage-scale agreement of 12 June 2014); an employer paying higher wages must add the agreed increases, including the quarterly index adjustments, to all wages actually paid when the change takes effect (art. 6, fourth paragraph).' Cite p-e2b8c5b88e47eeee9a034075 (and p-5872aa79f2686d24bb20b939 for art. 5), and record the page's statement 'enkel de minimumlonen geïndexeerd' only as a guidance statement that the binding text contradicts.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified in the archived wage-scale agreement (royal decree of 10 April 2015): art. 6 requires an employer paying higher wages to add the agreed increases, including the quarterly index adjustments, to all wages actually paid; the six archived amending decrees (2016-2026) amend arts. 4, 8/1 and 10 only. Condition 3 now states arts. 5 and 6 (e39-e42) and keeps the page's sentence (e5) only as guidance contradicted by the binding text, with a cross-reference to lk-1d03b9ac.",
+          "resolutionEvidence": [
+            "e39",
+            "e40",
+            "e41",
+            "e42",
+            "p-e2b8c5b88e47eeee9a034075",
+            "p-5872aa79f2686d24bb20b939"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f05d945692af1c368dbca72d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f82e345e1b904a316887d7eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2b8c5b88e47eeee9a034075",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5872aa79f2686d24bb20b939",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Only the indexation condition changed; reviewer b raised no findings. Amending decrees 2016-2026 checked: art. 6 unchanged. Category amounts, arts. 13-14 floors and student rule left as they were."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 6345 propositions; no error, no warning for this record"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "6345 records, 268 edges: 0 errors, 3 warnings (other records), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 20
+  }
+}

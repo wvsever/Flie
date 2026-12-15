@@ -1,0 +1,411 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f476699d2ebda04f8dee0ec9",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w1-f476-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f580540eb453535fd69d898932ead0bb788b072e",
+  "startedAt": "2026-12-11T22:15:38Z",
+  "completedAt": "2026-12-11T22:20:53Z",
+  "assigned": [
+    "lk-1613e42d-8905-475c-8a15-abc902afe187",
+    "lk-7628c901-a4fc-45d2-9b44-5be09e802fd4",
+    "lk-85eaf370-389b-474a-8ec2-2b7c8c49e016",
+    "lk-a03b657e-f5d2-48c1-8c1d-d0e2ab2b22cf"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1613e42d-8905-475c-8a15-abc902afe187",
+      "inputSha256": "6ccbf751b51da145448346e80f58f28f6fde7f5201eb2e4df29d9ac3d8f9eba0",
+      "outputSha256": "5c3462c7ad90797899d4ae5f075386d61fcfc0f93f47ed30b895caafc7566856",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Art. 10 is phrased impersonally (access 'is verboden', areas 'worden afgeschermd'); it names no responsible manager. The actor is an inference.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e44", "e45"],
+          "proposedCorrection": "State that art. 10 names no addressee and that the manager/applicator is an inferred actor.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Actor now states art. 10 names no addressee and that the owner/manager or applicator is an inference.",
+          "resolutionEvidence": ["e44", "e45"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] Omits that notices and markings must stay in place until the public access ban ends (art. 10, § 2, third sentence), and that the art. 6, § 2 transitional route expired on 31 December 2018, so only art. 9, § 1 uses still trigger it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e16", "e17"],
+          "proposedCorrection": "Add 'notices and markings remain until the access ban expires' and note that art. 6, § 2 uses ended 31 December 2018.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Action adds that notices and markings stay until the access ban ends; conditions[0] marks the art. 6, § 2 trigger as expired on 31 December 2018.",
+          "resolutionEvidence": ["e61", "e60"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Art. 10 is stated as triggered only by uses under art. 6, § 2 or art. 9, § 1. The art. 6, § 2 transitional regime ended on 31 December 2018 (art. 6, § 2, read in p-a6209e93d625d5422b09899d), so that trigger is historical and should be marked so. More importantly, art. 4 of the Brussels government decree of 6 June 2024 (brussels-plant-protection-low-risk-decree-2024-06-06; arts. 2 to 4 in force on the first day of the thirteenth month after publication on 17 July 2024) makes the art. 10 conditions apply to every use, in any 'publiekelijk toegankelijke ruimte' (defined in its art. 1, 9°, including private areas regularly open to the public), of non-low-risk plant protection products permitted under decree art. 2, § 2 or art. 3, §§ 1 and 3. The record thus understates the current scope of the closing and 24-hour notice duty, and has no edge to the record covering that decree (lk-cb2e1073-29db-4f17-a645-f226e914ad10).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e44", "e45"],
+          "proposedCorrection": "Mark the art. 6, § 2 trigger as expired on 31 December 2018; add a condition (citing the 2024 decree, art. 1, 9° and art. 4) that from the decree's application date the art. 10 conditions also apply to any permitted use of non-low-risk products in a publicly accessible space; add a relationship to lk-cb2e1073-29db-4f17-a645-f226e914ad10.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified in the archived decree of 6 June 2024: art. 4 applies art. 10 conditions to any permitted non-low-risk use in a publicly accessible space (art. 1, 9°), arts. 2-4 in force on the first day of the 13th month after publication on 17 July 2024. Added conditions[0] (art. 6, § 2 expired) and conditions[1] (2024 extension) and a DEPENDS_ON edge to lk-cb2e1073.",
+          "resolutionEvidence": [
+            "e60",
+            "e62",
+            "e63",
+            "e64",
+            "e65",
+            "e66",
+            "p-54c6428dcc29edf62d96a294",
+            "p-3b9b9a2d18feb320c241ce6e",
+            "p-180df51dda5bcc5f252becfe"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] Art. 10 is drafted impersonally ('is de toegang ... verboden', 'worden ... afgeschermd'); it names no responsible manager. The actor is an inference and should be labelled as such (the art. 9, § 4 and art. 11 actors are the owner/manager of the treated area).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e44"],
+          "proposedCorrection": "State that art. 10 names no actor and that attributing it to the owner/manager of the treated area or the applicator is an inference.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Actor marked as inferred; art. 10 wording is impersonal.",
+          "resolutionEvidence": ["e44", "e45"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e02b8e1a163ac751fedb2a9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6209e93d625d5422b09899d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54c6428dcc29edf62d96a294",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b9b9a2d18feb320c241ce6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-180df51dda5bcc5f252becfe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a92553b65c94b748fa7e75e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-530588b0b53446604caf5345",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00b2259bb0e695f92572d6c4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-cb2e1073-29db-4f17-a645-f226e914ad10": "37db6fe1ec75472b553fa161f7a486f3b9df0d1959fc04d769e792bcc0aaa5aa"
+      },
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: actor inferred; notices stay until ban ends; art. 6, § 2 trigger expired 2018; 2024 decree art. 4 extension added with DEPENDS_ON lk-cb2e1073.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7628c901-a4fc-45d2-9b44-5be09e802fd4",
+      "inputSha256": "53aace9d5abd8bee9907e63226fa8d6c9237d35488f332dcc11a5834db24a1f1",
+      "outputSha256": "6436d2a3bb89e539e46503d9660f96a8381f2303464ecac1776d57f15770fc72",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The definition of public spaces (art. 3, 14°) is reproduced incompletely: it omits b) goods under the Forest Code regardless of area and d) banks of watercourses, ponds, marshes and other public-domain waters; omits 'opstalhouder' among authority titles and 'or belonging to a building used for public purposes'; and omits the exclusions in e) (tree nurseries and horticultural installations exclusively for public services, agricultural/horticultural production, research and teaching institutions, and the places and buildings of annex IV, which art. 7 governs instead). As the scope of a prohibition this is material in both directions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "Reproduce art. 3, 14° a) to e) in full, including the exclusions in e), citing p-0a1f19539edb0305a8de14f4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. 3, 14°: conditions now reproduce points a) to e) in full (Forest Code goods, banks of public waters, opstalhouder, building used for public purposes) and a separate condition gives the point e) exclusions with annex IV governed by art. 7.",
+          "resolutionEvidence": [
+            "e5",
+            "e60",
+            "e6",
+            "e61",
+            "e7",
+            "e62",
+            "p-0a1f19539edb0305a8de14f4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] Manager of public spaces (art. 3, 13°) includes any natural or legal person performing maintenance on behalf of public services, i.e. contractors; worth stating explicitly for construction and landscaping contractors.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "State that contractors maintaining public-space plants for public services are managers of public spaces.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Actor states that persons performing maintenance on behalf of public services are managers of public spaces (art. 3, 13°).",
+          "resolutionEvidence": ["e4"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The definition of public spaces (art. 3, 14°) is reproduced without its exclusions: point e) excludes nurseries and horticultural installations exclusively for public services, public-domain institutions for agricultural/horticultural production, research and teaching, and the places and buildings listed in annex IV (which are governed by art. 7 instead). Quote e7 stops just before 'met uitzondering van'. Points b) (forest-code property regardless of size) and d) (banks of public waters) and the superficiary/'belonging to a building used for public purposes' limbs are also omitted. As written, every authority-held land used for public purposes appears covered by art. 6.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Give the full art. 3, 14° list a) to e), including the e) exclusions (nurseries/horticultural installations exclusively for public services, agricultural production/research/teaching institutions in the public domain, annex IV places), with a quote covering 'met uitzondering van ... bijlage IV'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Same correction as Opus a f1: full art. 3, 14° a) to e) with the e) exclusions quoted from met uitzondering van to bijlage IV.",
+          "resolutionEvidence": ["e60", "e61", "e62", "p-0a1f19539edb0305a8de14f4"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] The art. 9 derogation is summarised from § 1 only; it also requires the art. 9, § 4 conditions and, since 27 July 2024, prior notice to Leefmilieu Brussel (decree of 6 June 2024, art. 5).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e33"],
+          "proposedCorrection": "Point to lk-85eaf370-389b-474a-8ec2-2b7c8c49e016 for the cumulative art. 9, § 4 and decree art. 5 conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exception text now points to the cumulative art. 9, § 4 conditions and the 2024 decree art. 5 notice in lk-85eaf370.",
+          "resolutionEvidence": ["e33"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6209e93d625d5422b09899d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1f19539edb0305a8de14f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-530588b0b53446604caf5345",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Ordinance annex IV (not reviewed)"],
+      "notes": "LR5 improvement 2026-12-11: full art. 3, 14° definition with point e) exclusions; contractors as managers; art. 9 pointer.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-85eaf370-389b-474a-8ec2-2b7c8c49e016",
+      "inputSha256": "ab56df1ddcaa6206bbb349acb3132fb1443144a8fc306624b93e3ee3c4b361aa",
+      "outputSha256": "66ae42dc3d55ede7013083b9c18195d8566aca8019491915aff5c6e051a828c6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] 'Seeking an art. 9 derogation' suggests an application procedure; art. 9, § 1 is a direct statutory derogation. Art. 6, § 2, 1° mentions a Government-set derogation request procedure, but no implementing decree was read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e14", "e33"],
+          "proposedCorrection": "Say 'relying on' the art. 9 derogation and note that any request procedure in implementing decrees was not reviewed.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Actor now says relying on the art. 9, § 1 derogation; limitation notes any request procedure in implementing decrees was not reviewed.",
+          "resolutionEvidence": ["e14", "e33"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus a f2] Uses under art. 9, § 1 trigger the art. 10 access ban/notice and the art. 11 register; no links to those records.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Link lk-1613e42d-8905-475c-8a15-abc902afe187 and lk-b732cdf1-5d71-4ab1-ad75-2731b24f7e0f.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Art. 10 and art. 11 records are consequences of an art. 9 use, not prerequisites; no edge type fits, so they are named in a limitation instead of a typed edge.",
+          "resolutionEvidence": ["e11"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The record says the applicator must meet 'all of the following' seven art. 9, § 4 conditions. Art. 5 of the Brussels government decree of 6 June 2024 (in force 27 July 2024; art. 8 delays only arts. 2 to 4) supplements art. 9, § 4: the owner and/or manager ensures the user reports the exceptional use to Leefmilieu Brussel by e-mail (date, enterprise number, art. 9, § 1 reason, product name) at least 2 working days before. The list is therefore stale and presented as complete. The limitation mentions lk-cb2e1073 only as a 'low-risk product requirement', and there is no relationship edge.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Add the decree art. 5 notice as an eighth cumulative condition (cite brussels-plant-protection-low-risk-decree-2024-06-06, in force 27 July 2024), and add a relationship to lk-cb2e1073-29db-4f17-a645-f226e914ad10 noting that from its application date decree art. 2, § 2 also makes art. 9, §§ 1 and 4 the condition for any non-low-risk use in the Region.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified decree of 6 June 2024 art. 5 (supplements art. 9, § 4; Justel in force 27 July 2024; art. 8 delays only arts. 2-4). Added it as a cumulative condition owned by lk-4d4a3ce7 with a DEPENDS_ON edge, marked the § 4 list as the 2014 wording, and added a scope note on decree art. 2, § 2 pointing to lk-cb2e1073.",
+          "resolutionEvidence": [
+            "e60",
+            "e61",
+            "e62",
+            "e63",
+            "e64",
+            "e65",
+            "e66",
+            "p-f8472ad5ad8e3b9464339b53",
+            "p-a5c55e3ec9739a6bf12c034b"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] The record combines the art. 9, § 1 permission (any user), the owner/manager's art. 9, § 4 duty to make sure of the applicator's conditions, and the art. 9, § 2 referral to the nature-conservation ordinance. The parts are closely linked (§ 4 applies 'in de gevallen bedoeld in § 1'), so a split is not essential, but the actor should separate the owner/manager's duty from the applicator's conditions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Name the owner/manager as the party who must make sure of the § 4 conditions and the applicator as the party who meets them.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Actor separates the owner/manager (makes sure) from the applicator (meets the conditions); not split because § 4 applies only in the cases of § 1.",
+          "resolutionEvidence": ["e14", "e61"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-530588b0b53446604caf5345",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8472ad5ad8e3b9464339b53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5c55e3ec9739a6bf12c034b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-180df51dda5bcc5f252becfe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a92553b65c94b748fa7e75e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e02b8e1a163ac751fedb2a9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-4d4a3ce7-a6df-4837-8799-10fb30a52b11": "f7d588f8f01bacf143c69564c842423789b7178da6443861c9b7251e9579fbbf"
+      },
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: 2024 decree art. 5 notice condition and DEPENDS_ON lk-4d4a3ce7; decree art. 2, § 2 scope note; actor split into owner/manager and applicator.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-a03b657e-f5d2-48c1-8c1d-d0e2ab2b22cf",
+      "inputSha256": "5b5bcb20570edb38431b798017e5a33f070e935071afa3dd0ee9f66af2795268",
+      "outputSha256": "48e6653faab098e9373fdc980c510e5ca3a40dabbdcd5f4c9846d8b60e8fd7ea",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] Condition 0 carries a different rule with a different trigger and legal basis: FAQ guidance that hermetic-zone removal must be entrusted to a recognised undertaking (art. 6bis Well-being Act, not archived/read). It is labelled guidance but is placed in 'conditions' of the VI.4-21, 9° subcontracting duty, where it reads as a condition of this obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e22", "e23"],
+          "proposedCorrection": "Move the FAQ answer to limitations (or a separate guidance-backed record linked to art. 6bis once archived); keep conditions empty or limited to binding text.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "FAQ answer removed from conditions and kept as a guidance-only limitation (art. 6bis not archived); conditions now hold only the binding-text relationship note.",
+          "resolutionEvidence": ["e22", "e23"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f2] The conflict note relies on art. VI.4-4, 11°, but cites only VI.4-21. Art. 43 of the same archived decree inserts VI.4-4, 11°: 'indien de erkende onderneming een beroep doet op onderaanneming, moeten alle onderaannemers eveneens erkende ondernemingen zijn', which conflicts with VI.4-21, 9° for a recognised undertaking subcontracting simple handling to a listed-only undertaking. Preserving the conflict as unresolved is right; it should be quoted and registered.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e10", "e24"],
+          "proposedCorrection": "Quote art. 43 (VI.4-4, 11°) as evidence and record the conflict in the open-question register per D-047877e9.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. VI.4-4, 11° (decree art. 43) now quoted as e60 in the unresolved-relationship condition; the open-question register entry is outside this record-scoped improvement and remains to be made.",
+          "resolutionEvidence": ["e60", "p-e64752d0d4feb172021e1518"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The FAQ answer concerns subcontracting hermetic-zone removal, which falls under recognition (art. VI.4-4, 11° as amended by art. 43 of the decree: all subcontractors of a recognised undertaking must be recognised) and art. 6bis of the Act, not under art. VI.4-21, 9°. It is correctly labelled as guidance, but filed as a 'condition' of the simple-handling rule it is not a prerequisite of that rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e22", "e23"],
+          "proposedCorrection": "Move the FAQ statement to limitations or a separate guidance note and cite art. VI.4-4, 11° (decree art. 43) as the binding text on recognised undertakings' subcontractors.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "FAQ moved to limitations; art. VI.4-4, 11° cited as binding text on recognised undertakings subcontractors.",
+          "resolutionEvidence": ["e60", "e22", "e23"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f16021452b9061c6423efdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce2aa2877a995d2315826527",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e64752d0d4feb172021e1518",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Welfare Act art. 6bis (not archived)"],
+      "notes": "LR5 improvement 2026-12-11: FAQ moved from conditions to guidance limitation; art. VI.4-4, 11° quoted.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

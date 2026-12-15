@@ -1,0 +1,766 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-d4fcb6484154f763d4d51cd2",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-i62",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1af0aed78b2c175b520918d30335995f746aea92",
+  "startedAt": "2026-12-11T06:21:02Z",
+  "completedAt": "2026-12-11T06:29:30Z",
+  "assigned": [
+    "lk-125e7a3c-5b54-40f5-9177-6df828745f37",
+    "lk-20ece2fd-dda6-4d7a-bf4a-b2c020a80dca",
+    "lk-373f9a2c-9771-44ae-ae41-87b60fc6f60c",
+    "lk-47b5a245-85d7-4b93-bd9f-6cc4c5332ea0",
+    "lk-55bab137-79b8-4951-8d4d-8d053fce4ad9",
+    "lk-6700902e-a79d-45b2-b2df-d7b454b2a85b",
+    "lk-6d677893-398b-49d7-bfc4-69ba690ffaf4",
+    "lk-77124784-cc81-4f00-9b92-220cc02f7285",
+    "lk-8141b1c7-7adf-4832-88bc-77251c81cc7a",
+    "lk-85759b59-f961-4a32-afc8-8ff7c0abd0ab"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-125e7a3c-5b54-40f5-9177-6df828745f37",
+      "inputSha256": "f0b16007c163bf012ef932b036059d901f0aba35f2dd6000b0810f2232404d1d",
+      "outputSha256": "f37bd55d2969029d4baeb7165b24ba12c31c14ad9cb7a01ec0c0a123baab89d1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f1] The limitation summarises paras. 3 to 5 as special cases (public bodies, equity decisions, 2009 quarters, vehicle contribution) but omits para. 3/1 (KB 2013-12-04, in force 1 October 2013), a general, current rule: the 50% reduction of surcharges and of the art. 54bis fixed indemnity can be raised to 100% for an employer that does not habitually pay late, paid the contributions of quarter K before the end of the third month after that quarter and paid quarter K+1 on time. The title also omits the art. 54bis fixed indemnity that para. 1 lets RSZ waive under the same conditions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Name para. 3/1 in the limitation (or in quantities) as a 100% route for non-habitual late payers, and add the art. 54bis fixed indemnity to the waivable items.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Para. 3/1 summarised under quantities (100% route for an employer that is not a habitual late payer) and the art. 54bis fixed indemnity added to title, action and condition 1.",
+          "resolutionEvidence": ["e10", "e11"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f1] The limitation lists paras. 3 to 5 as claims on public bodies, management-committee equity decisions, 2009 quarters and the vehicle solidarity contribution, but omits para. 3/1 (inserted by KB 2013-12-04/06, in force 1 October 2013): RSZ may raise the 50% reduction of surcharges and the art. 54bis fixed indemnity to 100% for an employer who does not habitually pay late, paid quarter K before the end of the third month after the quarter and paid K+1 on time. Condition 1 also omits that the management committee's conditions are approved by the Minister.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Name para. 3/1 in the limitation as a further, current route to a 100% reduction (not detailed), and add 'approved by the Minister of Social Affairs' to condition 1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same fix as review A for para. 3/1; 'approved by the Minister' added to condition 1.",
+          "resolutionEvidence": ["e9", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-06b84144933b9151e3ec49ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f18c1c947fd3f764a3caf647",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcd5fba816247e35e85bd6a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Para. 3/1, art. 54bis indemnity and Minister's approval added."
+    },
+    {
+      "propositionId": "lk-20ece2fd-dda6-4d7a-bf4a-b2c020a80dca",
+      "inputSha256": "61bf6e1eeb89bc455edb9665f9068419183f439fbb2122f8373c70f4f238c628",
+      "outputSha256": "1a1dbbb55736b560aba5b8217e74fedcca9d88ba0d817b6bb28ea1baebe1b368",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record presents the 240-hour and 360-hour net-pay exemptions side by side without scope. Art. 31/1 of the Act of 16 November 2015 (archived flexi-job-act-2015-11-16, wording of W 2026-05-18 in force 1 April 2026) raises the art. 25bis Labour Act ceiling from 360 to 450 hours only for employers (or users of temporary workers) in PC 302 (hotel industry) that use a registered cash system. Overtime 'in application of art. 31/1' therefore exists only in horeca; a Belgian construction employer can rely only on the 240 hours of Labour Act art. 25bis (archived labour-act-1971, art. 25bis para. 3: 240 of the 360 voluntary hours carry no overtime premium). Read as written, the title suggests a 360-hour exemption that a construction company does not have.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in the title, actor and quantities that the 360 hours apply only to PC 302 employers with a registered cash system (Act of 16 November 2015 art. 31/1) and that for other employers, including PC 124, the exemption covers the net pay of at most 240 voluntary overtime hours per calendar year under Labour Act art. 25bis.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed from the archived art. 31/1 of the Act of 16 November 2015 (W 2026-05-18 wording, in force 1 April 2026): it raises the art. 25bis 360 hours to 450 only for PC 302 employers or users with a registered cash system. Title, actor, action, a new condition and quantities now limit the 360-hour exemption to that regime; other employers, including construction employers outside PC 302, have the 240 hours of Labour Act art. 25bis. Art. 31 and art. 14 para. 3bis of the Act of 27 June 1969 confirm the horeca scope of the deduction condition.",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "p-df8bf2bbf90f3a6131585f5e",
+            "p-51ce779de9f4a93954cf8def"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus a f2] The limitation says the per-year basis was not checked. Labour Act art. 25bis para. 1 (archived, in force 1 April 2026) sets 360 voluntary hours per calendar year at the worker's initiative and with the employer's wish, under a prior written one-year agreement (para. 2), with part-time restrictions (para. 4); para. 3 exempts 240 of them from overtime pay.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the 'not checked' limitation with the calendar-year basis and the art. 25bis prerequisites, citing the archived Labour Act.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The 'not checked' limitation was replaced; the calendar-year basis, prior written one-year agreement, 240-of-360 rule and part-time restrictions of Labour Act art. 25bis were added as a condition with quotes.",
+          "resolutionEvidence": ["e6", "e7", "e8", "e9", "e10"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b f1] The limitation says the per-worker per-calendar-year basis is not checked, but the archived Labour Act (labour-act-1971, p-51ce779de9f4a93954cf8def, art. 25bis as amended by the Act of 18 May 2026, in force 1 April 2026) states 360 voluntary overtime hours per calendar year, of which 240 without overtime pay (para. 3), and excludes some part-time workers (para. 4). The 240 hours in 29deg match that para. 3.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the limitation with the archived Labour Act art. 25bis paras. 1, 3 and 4 context (calendar year; 240 of 360 hours without overtime pay; part-time restrictions) and cite it as context evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Applied with review A f2. Review B's PASS on the scope point is not followed: art. 25bis settles the calendar year but not the scope of art. 31/1, which the archived 2015 Act limits to PC 302.",
+          "resolutionEvidence": ["e6", "e8", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bc2c13f68cc4a54755c32192",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-507ce632e278c8bd3e3a9d41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8363fba96cb38cd32bd592c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99e3eef37f1c437e07ceb8fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d34f6e5d72c90a30c98b5148",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51ce779de9f4a93954cf8def",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df8bf2bbf90f3a6131585f5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1c160fcdf42a9afa201be99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8376d1754d4c32ad1275def3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 31 July 2023 implementing the 2023-2024 interprofessional framework, art. 2 (not archived; the archived act of that date is a different fiscal act): content of the 2023 scheme unknown."
+      ],
+      "notes": "360-hour exemption limited to the PC 302 regime of art. 31/1 (archived); Labour Act art. 25bis context added."
+    },
+    {
+      "propositionId": "lk-373f9a2c-9771-44ae-ae41-87b60fc6f60c",
+      "inputSha256": "6672bff2d35477218989ab2bf6574e80ee8ae2c4cb70aad470f652274e017e95",
+      "outputSha256": "f5a9eadc690cba5b84adf41496b441a3cc5ed02cc17a53e18704ad2b739dcd22",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 19ter para. 1, second sentence, provides that para. 2 does not apply when a sport/culture cheque is granted to replace or convert wage, premiums, benefits in kind or any other advantage: such cheques are wage even if every para. 2 condition is met. The record's exceptions array is empty, so a reader of this threshold record would treat cheques meeting the listed conditions as excluded from wage.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the anti-substitution rule of art. 19ter para. 1, second sentence, as an exception, with its own quote.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Para. 1, second paragraph, added as an exception with its own quote; title and action now require that the cheque does not replace or convert wage.",
+          "resolutionEvidence": ["e7"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] The cumulative para. 2 conditions are incomplete: 3deg also limits acceptance to recognised cultural operators and sports associations and requires the validity mention on paper cheques; 5deg forbids exchange for cash; para. 3 adds conditions for electronic cheques (credit to a cheque account, gross amount on the pay slip, balance check, choice of the electronic form in the agreement, recognised issuer, no cost to the worker). The 15-month validity runs from the date the cheque is made available (defined by reference to the end of the month of issue).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "List 5deg and the operator restriction as conditions and mention para. 3 for electronic cheques, or narrow the title to the conditions covered.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the acceptance limit of 3deg (paper and electronic), the start of the 15-month validity, 4deg as a condition, 5deg (no exchange for money) and para. 3 for electronic cheques.",
+          "resolutionEvidence": ["e8", "e9", "e10", "e11", "e12", "e14"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 19ter para. 1, second paragraph: when a sport/culture cheque is granted to replace or convert wage, premiums, benefits in kind or any other advantage, para. 2 does not apply, so the cheque is wage whatever the other conditions. The proposition's exceptions are empty and the title states the conditions as sufficient ('not wage only if ...'), so a converted cheque would read as exempt.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception quoting art. 19ter para. 1, second paragraph ('Indien een sport/cultuurcheque werd of wordt verleend ter vervanging of ter omzetting van loon ... is § 2 niet van toepassing'), and say in the title that the cheque must not replace or convert wage.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same fix as review A f1.",
+          "resolutionEvidence": ["e7"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] Cumulative para. 2 conditions are incomplete: 5deg (cheques cannot be exchanged for money in whole or part), 3deg (a paper cheque must state the 15-month validity and that only recognised cultural operators and sport clubs may accept it; the electronic cheque has the same acceptance limit) and para. 3 (electronic-cheque conditions) are missing. The current para. 2 wording dates from KB 2024-06-02/05 (in force 1 July 2024), not only from the 2006 insertion stated in timing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e6"],
+          "proposedCorrection": "Add conditions 3deg (acceptance limits and paper-cheque statement) and 5deg (no exchange for money), mention para. 3 as further conditions for electronic cheques, and add to timing that para. 2 was rewritten by KB 2024-06-02/05 in force 1 July 2024.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same fix as review A f2; the 1 July 2024 amendment (KB 2024-06-02/05) added to timing.",
+          "resolutionEvidence": ["e8", "e9", "e10", "e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-97ef76e6d7bee5e8980722f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-086894168c50d100063a6252",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baae330effe622dcc1d59cd0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Anti-substitution exception, 3deg/5deg conditions, para. 3 and 2024 amendment added."
+    },
+    {
+      "propositionId": "lk-47b5a245-85d7-4b93-bd9f-6cc4c5332ea0",
+      "inputSha256": "5f01e9ed0f5f73b96b7708513acb36574e27c94cddc73fecef8044c56bf02930",
+      "outputSha256": "9f0a3b6bd26952d63ecdda473de51e576306dabcd7634592fa6cb04255e88415",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Art. 43octies says RSZ 'kan' grant a payment plan on request: a discretionary power of RSZ, not an employer entitlement. The action 'May obtain an amicable payment plan' reads as a right. The request must also concern the total overdue debt on the date of the request or a future debt whose contribution amount RSZ knows.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Rephrase the action as 'may apply to RSZ, which may grant ...' and add the total-debt condition.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Action rephrased as a request to a discretionary RSZ power; total-debt condition added.",
+          "resolutionEvidence": ["e1", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Art. 43octies allows a plan only where the request covers the total overdue debt on the date of the request (or a future debt whose contribution amount RSZ knows); the conditions list only the 24-instalment case. Art. 43decies para. 3 (plan sent by registered letter, effective the third working day after sending) is also not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition that the request concerns the total overdue debt at the request date or a known future debt, and a timing note on art. 43decies para. 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Total-debt condition added; art. 43decies para. 3 (registered letter, effect on the third working day) added to timing.",
+          "resolutionEvidence": ["e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a31a584f4573ce60e450b40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a03987f0fcd1779cbad0fe0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61fa96a73ab94f3a3e1a2c40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb6fb816db3882f98639f59a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a97b94481197ca328fd9bbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-924ca065a71c2eff464a7f86",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Discretionary framing, total-debt condition and art. 43decies para. 3 added; art. 40bis in force 'onbepaald' noted."
+    },
+    {
+      "propositionId": "lk-55bab137-79b8-4951-8d4d-8d053fce4ad9",
+      "inputSha256": "369e948ff69ab209dbb21161501ce6ee6f971ac797d5a60d0641d32eac70bdd2",
+      "outputSha256": "c898d15ac6b28a771051f3f41d1c496f1993e912cbffc96106707a1fd59bc103",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 19bis para. 1 holds two rules that make vouchers wage whatever para. 2 says: (a) vouchers granted to replace or convert wage, premiums, benefits in kind or any other advantage fall outside para. 2 (except vouchers replacing contribution-free eco-cheques); (b) vouchers for days on which the worker enjoys the art. 19 para. 2, 11deg benefit (meals below cost in the company restaurant) are wage unless used wholly to acquire that benefit. Only the non-cumulation rule is recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e12"],
+          "proposedCorrection": "Add both para. 1 rules as exceptions with their own quotes.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both para. 1 rules added as exceptions with their own quotes: wage replacement or conversion (save non-contributory eco-cheques) and company-restaurant meal days (art. 19 para. 2, 11deg read); title and action qualified.",
+          "resolutionEvidence": ["e13", "e14", "e15", "e16", "e17"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f2] An individual agreement is allowed only where a collective agreement cannot be concluded for lack of a union delegation or for a staff category not customarily covered, and its voucher may not exceed the highest voucher set by collective agreement in the same company. Conditions 4deg (use only for a meal or ready-to-eat food) and 7deg-10deg (pay-slip mention, balance check, recognised issuer, no cost save theft or loss) are not listed although the action says 'all' para. 2 conditions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "State the two grounds for an individual agreement and its amount cap, and list or explicitly bound conditions 4deg (use) and 7deg-10deg.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Condition 1 now states the two grounds for an individual agreement and its value cap; 4deg use restriction and conditions 7deg-10deg added.",
+          "resolutionEvidence": ["e18", "e19", "e20", "e21", "e22", "e23", "e24"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Two cross-cutting rules of art. 19bis para. 1 are missing: (a) second paragraph - a meal voucher granted to replace or convert wage, premiums, benefits in kind or any other advantage falls outside para. 2 and is wage (except conversion of non-contributory eco-cheques); (b) third paragraph - vouchers for days on which the worker gets meals below cost in the company restaurant (art. 19 para. 2, 11deg) are wage unless used in full to buy that meal. Both change the wage status of vouchers that meet every listed condition, and the title presents the listed conditions as sufficient.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add both para. 1 rules as exceptions with quotes from p-d34f6e5d72c90a30c98b5148 ('Indien een maaltijdcheque werd of wordt verleend ter vervanging of ter omzetting van loon ...' and 'Onverminderd § 2 worden de maaltijdcheques voor dagen waarvoor de werknemer het voordeel van artikel 19, § 2, 11° geniet, als loon beschouwd ...'), and qualify the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same fix as review A f1.",
+          "resolutionEvidence": ["e13", "e14", "e15", "e16", "e17"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] Cumulative para. 2 conditions 7deg-10deg (payslip mention, balance check, recognised issuer, no cost to the worker), the 4deg use restriction (meal or ready-to-eat food) and the cap on an individual agreement's voucher value (not above the highest company collective-agreement value) are not listed, although the title reads as a complete 'only if' list.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e9"],
+          "proposedCorrection": "Either list 4deg (use), 7deg-10deg and the individual-agreement value cap, or state in the title and a limitation that further cumulative conditions in 7deg-10deg apply.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same fix as review A f2; conditions listed rather than bounded.",
+          "resolutionEvidence": ["e19", "e20", "e21", "e22", "e23", "e24"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-99e3eef37f1c437e07ceb8fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d34f6e5d72c90a30c98b5148",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97ef76e6d7bee5e8980722f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-086894168c50d100063a6252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d841aa0e232cf1ca917ff7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-140429cdeb48216b26b267fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45c406120bd821f8a5a285e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Both para. 1 exceptions, individual-agreement limits, 4deg use and 7deg-10deg added."
+    },
+    {
+      "propositionId": "lk-6700902e-a79d-45b2-b2df-d7b454b2a85b",
+      "inputSha256": "9f4f33b1ba57ccca460c27f8a5478a3ece13fdf9844f57b9fb6f591af1e5b13d",
+      "outputSha256": "10b6765e01340ad7e96e7f5d98d20e2d0e3ceb0c4f8946ae7854900388692159",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] 'Rest days other than construction rest days' renders 'dagen inhaalrust, andere dan inhaalrust bouwbedrijf' (compensatory rest days). The record also omits that the A/B x C formula does not apply to art. 17bis and that manual workers' holiday days count only up to the number of days of ordinary activity.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Use 'compensatory rest days (inhaalrust) other than construction rest days' and add the art. 17bis carve-out and the holiday-day limit.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Title now says compensatory rest days (inhaalrust) other than construction compensatory rest days; the holiday-day limit and the art. 17bis carve-out added as exceptions.",
+          "resolutionEvidence": ["e12", "e13"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. 24, 1deg, c) counts 'dagen inhaalrust' (compensatory rest days) other than construction compensatory rest days; the title says 'rest days other than construction rest days', which could be read as ordinary weekly rest days. The title and action also omit that manual workers' legal-holiday days count only up to the number of days of ordinary activity, and that the A/B x C formula does not apply to art. 17bis.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Title: 'compensatory rest days (inhaalrust) other than construction compensatory rest days'; add the 'ten belope van het aantal dagen van gewone activiteit' limit and the art. 17bis carve-out.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Same fix as review A.",
+          "resolutionEvidence": ["e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b4052f233f16758b1d6c0ecc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89ccd63258b6fef933823e7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34489f698b34797ddbda425a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Title translation fixed; holiday-day limit and art. 17bis carve-out added."
+    },
+    {
+      "propositionId": "lk-6d677893-398b-49d7-bfc4-69ba690ffaf4",
+      "inputSha256": "f692cdb3272cfcc94a9a5e715fa8393eab2a460911e552a1cc7ab11a94974f2a",
+      "outputSha256": "42a08e0b244eb9daf25ac53c09afb38a1afc0d5eeab021107a986b90ae3365bc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] Condition 5deg is stated as 'one contract covering both parts', but art. 1bis 5deg also allows several successive contracts when the minimum school hours are reached and the whole track is guaranteed and monitored by the training operator. Lesson hours may be counted pro rata to the training's duration and exempted hours count; the 20-hour average ignores public holidays and holidays.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add the successive-contracts alternative and the pro-rata and exemption rules to the condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Condition now includes the successive-contracts alternative, pro-rata counting, exempted lesson hours and the exclusion of public holidays and holidays from the 20-hour average.",
+          "resolutionEvidence": ["e9", "e10", "e11", "e12", "e13"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The action calls the carve-out 'an industrial apprenticeship contract under art. 3, 6deg'. Art. 1bis refers to 'de leerovereenkomst, bedoeld in artikel 3, 6deg', but art. 3, 6deg of this decree is shown as repealed ('6deg [1 ...]1') in the consolidated text, and 'industrial' does not appear in the archived wording.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say 'the apprenticeship contract referred to in art. 3, 6deg (that point is repealed in the consolidated text)' and drop 'industrial' unless a source is cited.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "'industrial' dropped; the action now says 'the apprenticeship contract referred to in art. 3, 6deg' and notes that this point shows as removed ('[1 ...]1', footnote KB 2017-10-15/01, in force 1 October 2017) in the consolidated art. 3.",
+          "resolutionEvidence": ["e14", "e15", "p-3436fe5c8bfbd526be0c314a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d55a6c89da9a5d2e403de7b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6185e1d8e3c6196925cadc90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c424468e1643dea8a25f1f9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb61bc59121d1554434762b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a267ed9c0bc49212df1983b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec942b7da81af09616be6777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-897f308689ee7fc211a79bdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3436fe5c8bfbd526be0c314a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 29 June 2014 (KB 2014-06-29/21) art. 3, transitional provision ('Zie ook art. 3'), not archived"
+      ],
+      "notes": "Successive contracts, pro-rata and exemptions added; 'industrial' dropped, art. 3, 6deg removal noted."
+    },
+    {
+      "propositionId": "lk-77124784-cc81-4f00-9b92-220cc02f7285",
+      "inputSha256": "3f9a6b5cee22b902ab2736dfd3cd31b5a45b236fd00b2ca1664ac5f3b0ee0c85",
+      "outputSha256": "3f9a6b5cee22b902ab2736dfd3cd31b5a45b236fd00b2ca1664ac5f3b0ee0c85",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c6c2126877ad1e46e68d0f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Collective agreements nos. 12bis and 13bis of the National Labour Council (not archived; not needed for the claim)"
+      ],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-8141b1c7-7adf-4832-88bc-77251c81cc7a",
+      "inputSha256": "1c8a8629ac567738b5a779d647a00816525072c0ecbb442f4693164502d7bd0d",
+      "outputSha256": "08536f64ce5285decc7a2232c1e99291482ec2d1267b6f7676e3d6731bb34c3d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] The timing entry gives only the future-period branch for termination indemnities; it omits the alternative in para. 1 (indemnities covering a period wholly or partly past: in the month after the right was recognised by the employer or a final decision), which the title does mention. It also omits that the 14 and 6 working-day terms of recognised social secretariats run from the expiry of these deadlines.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add the past-period branch to timing and a note on the social-secretariat terms (para. 1, second paragraph; para. 2, second paragraph).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Past-period branch added to the timing entry; a second timing entry records that the social-secretariat terms run from the expiry of the art. 35bis deadlines.",
+          "resolutionEvidence": ["e7", "e8", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d79049d3254b2f748d06979",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-105cdcc27d1557d8fa0ea296",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a038692009c04d63cc8e40c1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Past-period branch and social-secretariat terms added to timing."
+    },
+    {
+      "propositionId": "lk-85759b59-f961-4a32-afc8-8ff7c0abd0ab",
+      "inputSha256": "7b0184a78ce7312750affc32529cd3b6f7a92cad14d5be9109ca2910dd4c7ca9",
+      "outputSha256": "3f8890472bb48572c44e084c626525f321bcc31f5fb6e0c4872ac894c93e28aa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus a f1] EUR 0.178/km and EUR 1,795/year in art. 19 para. 2, 16deg are base amounts that the text itself indexes with the coefficient of WIB 92 art. 178 para. 3. The archived Fisconet indexation tables (fisconet-automatic-indexation-aj-2026 and -aj-2027) show the same base amounts for the bicycle allowance (WIB 92 art. 38 para. 1, 14deg) indexed to EUR 0.36/km and EUR 3,610 (assessment year 2026) and EUR 0.37/km and EUR 3,700 (assessment year 2027). The limitation's statement that the PC 124 rate of EUR 0.32/km 'exceeds this ceiling' is therefore unsupported and probably wrong, and the title presents base amounts as operative caps. The exact indexed RSZ amounts were not confirmed against an RSZ source; the Fisconet tables are administrative publications used here only to show the base amounts are not the operative values.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Call EUR 0.178 and EUR 1,795 base amounts in the title and quantities, state that the applicable amount is the indexed one (not computed here, or cite an authoritative indexed value), and delete or correct the claim that EUR 0.32/km exceeds the ceiling.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Confirmed: 16deg itself indexes EUR 0.178 and EUR 1,795 with the coefficient of Income Tax Code art. 178 para. 3, first paragraph, 2deg (archived, e14). The archived FPS Finance notices give coefficients 2.0096 (assessment year 2026) and 2.0592 (2027) and indexed tax-exemption amounts EUR 0.36/km and EUR 3,610 (AJ 2026, tax base 0.177/km) and EUR 0.37/km and EUR 3,700 (AJ 2027, base 0.178/km). Title, action and quantities now call 0.178 and 1,795 base amounts; the claim that EUR 0.32 exceeds the ceiling was removed. The Fisconet amounts are recorded as tax guidance context only; no archived RSZ source states the indexed social-security amounts or which assessment year's coefficient applies, so they stay unknown.",
+          "resolutionEvidence": ["e9", "e10", "e14", "e15", "e17", "e18", "e19", "e20", "e21"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus a f2] The mobility-allowance (Act of 30 March 2018) and mobility-budget (Act of 17 March 2019) exceptions apply to the 16deg kilometre allowance too (it is wage for such workers save the cases of art. 9 para. 3 and art. 10 para. 3), not only to the 23deg company-bicycle benefit. '16deg covers a means of transport under WIB 92 art. 38 para. 1, 14deg a)', which the indexation table describes as bicycle, motorised bicycle or speed pedelec, not only a bicycle.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Attach the mobility allowance and budget exceptions to 16deg as well, and describe the vehicles by reference to WIB 92 art. 38 para. 1, 14deg a).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Mobility-allowance and mobility-budget carve-outs of 16deg added as an exception; the vehicle is described by reference to Income Tax Code art. 38 para. 1, first paragraph, 14deg a), with the notices' description as context (the Code's art. 38 is not archived).",
+          "resolutionEvidence": ["e11", "e12", "e13", "e16"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus b f1] EUR 0.178 per km and EUR 1,795 a year are base amounts that 16deg itself adjusts with the coefficient of Income Tax Code art. 178 para. 3, first paragraph, 2deg. The limitation compares them with the PC 124 rate of EUR 0.32/km and says that rate 'exceeds this ceiling'; that compares an applied sector rate with an unindexed base. The archived FPS Finance indexation notices (fisconet-automatic-indexation-aj-2026, -aj-2027; guidance applying the statutory coefficient 2.0096 and 2.0592) give the indexed tax-exemption amounts as 0.36 and 0.37 per km and 3,610 and 3,700 a year for the same base amounts, i.e. above EUR 0.32. The wording invites treating part of the sector allowance as wage, a financial error. Title and action ('up to EUR 0.178 per km (indexed)') are also ambiguous on whether 0.178 is the indexed value.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "State that 0.178 and 1,795 are base amounts indexed with the art. 178 para. 3, first paragraph, 2deg coefficient (rounded to the cent and to EUR 10); give the indexed value as not set in this text (the FPS Finance notices are guidance, not the RSZ amount); delete the claim that EUR 0.32 exceeds the ceiling and add relationship edges to the CAO 164 and PC 124 bicycle-allowance propositions.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Same fix as review A f1, including rounding rules (cent; EUR 10) and the FPS Finance amounts as guidance only. Relationship edges to the CAO 164 and PC 124 propositions were not added: the decree does not refer to them, so no text supports a typed edge; they stay named in limitation 4.",
+          "resolutionEvidence": ["e9", "e10", "e14", "e15", "e19"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus b f2] The mobility-allowance and mobility-budget carve-outs (allowance treated as wage, except art. 9 para. 3 of the 2018 Act and art. 10 para. 3 of the 2019 Act) are attached to 16deg's kilometre allowance too, not only to the 23deg benefit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception for 16deg: the kilometre allowance paid to a worker with a mobility allowance or mobility budget is wage, except in the cases of those Acts.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same fix as review A f2.",
+          "resolutionEvidence": ["e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c6c2126877ad1e46e68d0f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc2c13f68cc4a54755c32192",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-507ce632e278c8bd3e3a9d41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8363fba96cb38cd32bd592c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99e3eef37f1c437e07ceb8fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d34f6e5d72c90a30c98b5148",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25a8179ba551549e9cd8cd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0199aad19163c6614d95807b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a29e578759fe9b9f38cadd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3beb6097257dd149d3c9ea06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12bb1b8457a9f93db05595e8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Income Tax Code 1992 art. 38 para. 1, 14deg (not archived; vehicles described only from FPS Finance notices)",
+        "No archived RSZ source gives the indexed social-security amounts of 16deg or the assessment year whose coefficient applies: unknown."
+      ],
+      "notes": "0.178/1,795 now base amounts; wrong 0.32 comparison removed; Fisconet indexed amounts as guidance only; 16deg mobility carve-outs added."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 62
+  }
+}

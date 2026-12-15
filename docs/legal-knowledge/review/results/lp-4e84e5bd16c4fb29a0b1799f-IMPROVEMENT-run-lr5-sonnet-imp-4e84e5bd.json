@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-4e84e5bd16c4fb29a0b1799f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Sonnet",
+    "sessionId": "run-lr5-sonnet-imp-4e84e5bd",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fb783000f67d41954b52d59dceb5e06dd88c85d0",
+  "startedAt": "2026-12-10T19:23:32Z",
+  "completedAt": "2026-12-10T19:28:00Z",
+  "assigned": [
+    "lk-67bbe499-47ca-4496-aae6-fbfbfd282967",
+    "lk-7016b71a-2f4a-42a2-af92-000000000108",
+    "lk-d47495fe-b508-4f65-9416-4c7abe7e7631",
+    "lk-5c0e2bc1-055e-4280-9c14-292e8f242ea4",
+    "lk-f682adab-6315-450e-861c-cbc032975fc4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-67bbe499-47ca-4496-aae6-fbfbfd282967",
+      "inputSha256": "6422c5283dbabc82e524a0059f0d1929cbbeec55ad8fdb367d62404c74bfe838",
+      "outputSha256": "e5cea9f77b5a29f7bf10129250fd42177304320f9ab141d2f364ab86d3b66e52",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Title and actor limited the RSVZ withholding to 'immovable works' (INASTI/Embuild guidance; RSZ FAQ reading). Art. 15/1, par. 1, 1 of royal decree no. 38 defines the works as those of art. 30bis, par. 1, 1, a) of the Act, which also include ready-mix concrete delivery; lk-222ce3e8 uses the law reading as default and records the guidance reading.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title and actor now use the works of art. 30bis par. 1 1 a) (law reading, default) and note the guidance wording; added e9 (art. 15/1 definition, same passage as lk-222ce3e8 e17); added a dated limitation naming Q-e694eb3e row 62. Stale formal review removed (digest changed).",
+          "resolutionEvidence": ["e9"],
+          "evidenceIds": ["e9"],
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b2d92eb8db6204468f5daa9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Review field set to null (formal review recorded against the old digest is stale); it must be re-recorded."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000108",
+      "inputSha256": "241eecc4d13920ef404fe6b50122e6522cc6b63b26bd3788010a628e1fa27465",
+      "outputSha256": "fc27003f73f507f9f0199a0f6005f7029cf74e6b28c609ba1bda68d504a724b6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Rubric 2.4.4 was stated without the art. 21 VLAREBO scope conditions and exclusions that the corrected sibling ...0109 carries (exploitation before 1 June 2015, column 8 for later ones, excluded establishments, annex legend and footnotes).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added evidence e2-e11 copied verbatim from the same archived passages as ...0109, conditions, exceptions, timing, a narrower title and actor, and a dated limitation. Establishments started after 31 May 2015 stay unknown.",
+          "resolutionEvidence": ["e5", "e6", "e7", "e8"],
+          "evidenceIds": ["e5", "e6", "e7", "e8"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "No formal review existed (review null)."
+    },
+    {
+      "propositionId": "lk-d47495fe-b508-4f65-9416-4c7abe7e7631",
+      "inputSha256": "595090ec835a9ec6bfb01f1cf6f3dc12258ec4e1fb0cf5f04d14cf951f6f2634",
+      "outputSha256": "7ea3ac2bb045c932d83c8f9423b569993d1a2e6741afd0c8e9413864ec314a03",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "STALE_LIMITATION",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "Follow-up note said lk-d82a33bc renders the reduction as 'up to 50 percent'; that record was corrected on 2026-12-10 to 'by 50%' (French text) and the two now agree.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Stale difference removed and a dated LR5 limitation added. Claims already read 'by 50%'; no claim changed.",
+          "resolutionEvidence": ["e9"],
+          "evidenceIds": ["e9"],
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7092b0b16fc1422e3b900667",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Review field set to null because the digest changed; the formal review must be re-recorded. Register links not changed."
+    },
+    {
+      "propositionId": "lk-5c0e2bc1-055e-4280-9c14-292e8f242ea4",
+      "inputSha256": "94a9fde359d843c911a35e5f35a8a7f3d5aca723ed8e095955633936724b4be4",
+      "outputSha256": "3ad7d7b48e1849ccf7d511d325c7392ad8d4c7d34489d1cd9bbef61192322b61",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/regulatoryIds",
+          "explanation": "REG-8bdcdf61 is about the RSZ declaration of works and Catena (art. 30bis); this record is Walloon coordination of works on roads and watercourses, which fits REG-21d350fa (regional permits, public-domain occupation, Wallonia).",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Removed REG-8bdcdf61-234c-4ec6-9741-8523cefe7819; kept REG-21d350fa. The formal review named REG-21d350fa, but its digest was stale after the change, so review was set to null.",
+          "evidenceIds": [],
+          "rootCause": "OTHER"
+        }
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "passages": [],
+      "notes": "Formal review must be re-recorded."
+    },
+    {
+      "propositionId": "lk-f682adab-6315-450e-861c-cbc032975fc4",
+      "inputSha256": "3e7c2920cf02bc78b4a721420510f7ef21ae12853523378a712d77f4acea1e64",
+      "outputSha256": "1a9ee2f50d013ab36ae0a8b651330eab272fb1cf904d7123bcb40808d3b127d8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/regulatoryIds",
+          "explanation": "REG-f8914123 (employment, PC 124, mobility) does not cover directors' liability for unpaid withholding tax or VAT; REG-d2071c64 (withholding and joint liability, reads circular 2024/C/88 with the Recovery Code) fits better. No clearly better register entry exists.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Removed REG-f8914123; kept REG-d2071c64 with a dated limitation noting the fit is partial. Review set to null because the digest changed.",
+          "evidenceIds": [],
+          "rootCause": "OTHER"
+        }
+      ],
+      "registerLinks": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+      "passages": [],
+      "notes": "Formal review must be re-recorded."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    }
+  ],
+  "notes": "Timestamps set by the orchestrator from the measured run (268 s, finished before the commit that added this file); the session had written invented times."
+}

@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1ca7bd5224883d32c499a086",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1013-20261213-1922"
+  },
+  "baseCommit": "8d4bf7ceb477def10f9fd0f92bc538183344b9a5",
+  "startedAt": "2026-12-14T11:03:00Z",
+  "completedAt": "2026-12-14T11:06:36Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a"
+    }
+  ],
+  "assigned": [
+    "lk-10f2d89c-e244-4685-9ea2-f9e727bb246d",
+    "lk-146e1294-d361-4c8e-b2f7-29b0214de26d",
+    "lk-9a881bc3-2435-42e8-9771-b639af403985",
+    "lk-d64b0423-acfd-40ea-831e-8f641577cd55"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-10f2d89c-e244-4685-9ea2-f9e727bb246d",
+      "inputSha256": "388fd197d054d3f5e417db53b65342e449ac9a7490eeb4a75a701da24916620c",
+      "outputSha256": "8aec04e716e33141e64ea0dfc3b7215b0e3ffc5a4594d1fe861bb6812a22a1dc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "rootCause": "MISSING_CONTEXT",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The original payment-process actor did not distinguish project credit-line administration from contractor payee.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Specified the interest-free project credit-line scope, delivery and invoice-check trigger, contractor as recipient, and avoided guessing the payer from passive language.",
+          "resolutionEvidence": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-effa814110725614d92b5dd0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Exact archived evidence used in corrected record; whole-article context examined."
+        }
+      ],
+      "unreadSources": [
+        "Project-specific payment administration arrangements and separate authentic amending publications not established; payer not inferred."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Correction under merged PR #260 follow-up; independent final review still required."
+    },
+    {
+      "propositionId": "lk-146e1294-d361-4c8e-b2f7-29b0214de26d",
+      "inputSha256": "f5056552139eff7e9e2752e2046b9f8d95d39e4919601d245c34ea316f8ac127",
+      "outputSha256": "ffec42d601c8d327e48f5137f06a9d758559b2d4fc8bace66a3e5d2421d88a1a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "rootCause": "MISSING_CONTEXT",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Six months runs from the date of admissible network notification, not physical completion; the prior proof and separate absolute payout cutoffs were omitted.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Added statutory commissioning definition, prior notification proof and separate 30-day and six-month time limits, and absolute 36/42-month solar/wind payout cutoffs. The record remains a deadline rule, not a sufficient eligibility decision.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b5f49dfadf0fa5609b2a157",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Exact archived evidence used in corrected record; whole-article context examined."
+        },
+        {
+          "passageId": "p-76c460d044b3095ff0fe23f4",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Exact archived evidence used in corrected record; whole-article context examined."
+        }
+      ],
+      "unreadSources": [
+        "All separate amending publications, cross-referenced grant eligibility and environmental permit provisions not exhaustively verified."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Correction under merged PR #260 follow-up; independent final review still required."
+    },
+    {
+      "propositionId": "lk-9a881bc3-2435-42e8-9771-b639af403985",
+      "inputSha256": "161f147fd66cea34d71498cc7e6a6a994a20e98e93feb79fa2824c93319f47e0",
+      "outputSha256": "2470374ee263c67a12e46721949d44c78b26113dfe4b9285570ddea66cc7cf6f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "rootCause": "MISSING_CONTEXT",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annual application must not be interpreted as a direct borrower debt-forgiveness entitlement; the regional loan/cooperation agreement and supporting evidence were omitted.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Added the qualifying energy-house/region relationship and reasoned evidence-backed annual application. Kept the distinct default, termination, franchise and securities conditions explicit as separate applicability context; the minister's 31 March date is not a filing cutoff.",
+          "resolutionEvidence": ["e1", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d2f452e1c888b94acbdb2224",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Exact archived evidence used in corrected record; whole-article context examined."
+        },
+        {
+          "passageId": "p-c0c51eff8096def971976610",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Exact archived evidence used in corrected record; whole-article context examined."
+        }
+      ],
+      "unreadSources": [
+        "Full cross-referenced cooperation agreement regime, loan-level eligibility and separate amending publications not exhaustively verified; no borrower entitlement."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Correction under merged PR #260 follow-up; independent final review still required."
+    },
+    {
+      "propositionId": "lk-d64b0423-acfd-40ea-831e-8f641577cd55",
+      "inputSha256": "eff70f734bc52e34fa2e42e0d86af7e2920abd52a5b7da386dc4493d7161bff6",
+      "outputSha256": "b2a6d20a6cfecfd147f6093c2d319915e10d723e6271d2af1a0d4ed182492ddb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "rootCause": "MISSING_CONTEXT",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Three-year gross value added average is a reference-period rule within the qualifying relocation-risk support-cost limitation; the original new-business clause was not supported by its quotation.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Corrected the title and actor, tied calculation to the specific sector and eligibility framework, and quoted the full new-establishment rules. Kept other eligibility, Annex IV/1 and separate minimum-charge and electricity-calculation rules explicitly outside this narrow record; no individual eligibility finding.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36820576ea170b3643b8cb3e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Exact archived evidence used in corrected record; whole-article context examined."
+        },
+        {
+          "passageId": "p-f87b2d4684429a8584d3ed2e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Exact archived evidence used in corrected record; whole-article context examined."
+        },
+        {
+          "passageId": "p-ae91113d6c8c4e644e2676bc",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Exact archived evidence used in corrected record; whole-article context examined."
+        },
+        {
+          "passageId": "p-cc13cf36c1570ce8cb21973c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Exact archived evidence used in corrected record; whole-article context examined."
+        }
+      ],
+      "unreadSources": [
+        "Full Annex IV/1 sector-by-sector classification and all separate amending publications not exhaustively independently verified; no entitlement determination."
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Correction under merged PR #260 follow-up; independent final review still required."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "kind": "SCHEMA",
+      "command": "Factory validate.proposition fr-a67cda2b-773c-4d33-9441-2432680051cc",
+      "result": "PASS",
+      "detail": "4/4 candidate records valid"
+    },
+    {
+      "kind": "EVIDENCE",
+      "command": "Factory validate.proposition fr-a67cda2b-773c-4d33-9441-2432680051cc",
+      "result": "PASS",
+      "detail": "15/15 exact archived evidence references valid"
+    },
+    {
+      "kind": "GRAPH",
+      "command": "Factory validate.proposition fr-a67cda2b-773c-4d33-9441-2432680051cc",
+      "result": "PASS",
+      "detail": "No graph errors on candidate records"
+    },
+    {
+      "kind": "OTHER",
+      "command": "Factory validate.history fr-d881efcf-4ba2-4c06-904a-aad12ad87728",
+      "result": "PASS",
+      "detail": "4/4 inline history validation; publication guard remains required"
+    }
+  ],
+  "notes": "Remediation of four merged contextual-review findings in PR #260. Archived full articles and official Codex consolidation checked; current-law eligibility and all cross-instrument conditions not certified. No independent review attestation or factory-ready claim. Final-digest review must be by separate qualifying session(s)."
+}

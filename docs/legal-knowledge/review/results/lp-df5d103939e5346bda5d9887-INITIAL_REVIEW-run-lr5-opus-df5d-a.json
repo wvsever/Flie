@@ -1,0 +1,664 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-df5d103939e5346bda5d9887",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-df5d-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c95cb909a0634e43e7a16a3b5afb7b26dc36f47a",
+  "startedAt": "2026-12-10T22:26:02Z",
+  "completedAt": "2026-12-10T22:30:02Z",
+  "assigned": [
+    "lk-16d499d2-4079-479a-91ae-ea4de0a2357f",
+    "lk-2f04c432-546c-4041-abd5-fb5e0024858a",
+    "lk-49633d77-569c-4937-a61a-472a4634161d",
+    "lk-4fe35e85-5cc6-4fdd-a3bf-647f1edc83e7",
+    "lk-6c89c928-accb-4fef-8f1e-c7f42facb0a5",
+    "lk-b916c4ee-7cab-41c8-958e-2950d84803c7",
+    "lk-bb6f566c-0992-4b97-9f09-6ac11cac0d32",
+    "lk-d51aaf86-8ee3-4e4d-b162-8b300497703b",
+    "lk-d5241150-ce73-4f07-b1fd-9ae20c43fbaf",
+    "lk-d759add6-e4a3-47ae-84c4-dc734262c09b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-16d499d2-4079-479a-91ae-ea4de0a2357f",
+      "inputSha256": "10804372613d91d1a6ee7bad45f8701852a2e3539a6eb05f540b8277e6d4dbc2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The 'reasonable degree of certainty' standard of art. 8.5 is itself qualified by art. 8.6 (context passage p-6f50164dcb7ceb3e13715c05): the party bearing the burden of a negative fact, or of a positive fact for which certain proof cannot reasonably be required, may suffice with showing its likelihood. Art. 8.3 also exempts generally known facts and the law from proof. The proposition does not mention these and its exceptions array covers only the judge's reallocation under art. 8.4.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Add an exception citing art. 8.6 (proof by likelihood for negative facts and facts that cannot reasonably be proven with certainty) and, optionally, the art. 8.3 exemptions for generally known facts and the law.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12617943993343293eab3349",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9dd8357cd6a28774e986e303",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da5d6f0620b82076d7217f0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1eb723362e18243764bf2a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f50164dcb7ceb3e13715c05",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 13 April 2019 introducing Book 8, transitional provisions: not archived/not read; amendments after 29 March 2024 not checked",
+        "Special labour-law evidence rules (working-time records): not read"
+      ],
+      "attestation": {
+        "propositionSha256": "10804372613d91d1a6ee7bad45f8701852a2e3539a6eb05f540b8277e6d4dbc2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 8 of the Civil Code is general Belgian evidence law that governs civil disputes of a construction company with customers, subcontractors or workers over hours or work done.",
+        "blind": true
+      },
+      "notes": "Arts. 8.3-8.5 read with arts. 8.2 and 8.6; quotes, actor, modality and the art. 8.4 reallocation exception are accurate. Archived header confirms entry into force 1 November 2020 (text updated to 29 March 2024)."
+    },
+    {
+      "propositionId": "lk-2f04c432-546c-4041-abd5-fb5e0024858a",
+      "inputSha256": "f0965e0330567b466076601bc5a779d5d44528ab484eefbb9f8c9529ba538a00",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The proposition bundles three independently amendable articles with different actors and triggers: art. 16 (contractor staffing and replacement on the authority's written designation), art. 17 (separate performance of contracts and lots, binding contractor and authority) and art. 18 (confidentiality duties of both parties and flow-down to subcontractors). Each has its own consequence and amendment footnote, so one amendment would change the digest of an unrelated claim and the actor field has to straddle contractor and authority.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into three propositions: (1) art. 16 staffing and replacement (actor: contractor; trigger: written designation by the authority for incompetence, ill will or generally known misconduct); (2) art. 17 separate performance of contracts and lots (actors: contractor and authority, including the authority's bar on suspending payments for another contract and the reservation of legal set-off); (3) art. 18 confidentiality (actors: contractor and authority; §§ 1-3 including the § 2 duty about drawings, models, know-how, methods and inventions). Keep the scope limitation (arts. 5, 6, 9) on each.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 17 § 1 opens with 'Behoudens de eventuele toepassing van de wettelijke compensatieregels' and adds that the authority likewise cannot rely on difficulties with one contract to suspend payments due under another; art. 18 § 2 adds a non-disclosure duty for drawings, models, know-how, methods and inventions. These are omitted, so the 'separate contracts' and 'confidentiality' claims are one-sided.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "In the split art. 17 and art. 18 propositions, add the set-off reservation, the authority's reciprocal bar on suspending payments and the art. 18 § 2 duty.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d01e2ec2d3a5e6ade5bffef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe3a368e6f1b061079d04b62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86d335975f20a00cea1ccdf0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4477ef7fd71466da1de0d397",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72f858379ebd54c048069198",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "procurement-execution-rules-2013 art. 5: scope threshold EUR 30,000 confirmed"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6 exclusions"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 9 derogation rules"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 9 footnotes"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amendments to the royal decree of 14 January 2013 after the archived update of 16 September 2024: not available"
+      ],
+      "attestation": {
+        "propositionSha256": "f0965e0330567b466076601bc5a779d5d44528ab484eefbb9f8c9529ba538a00",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 16-18 of the royal decree of 14 January 2013 bind a construction contractor performing a public works contract within the decree's scope (art. 5: estimated amount of at least EUR 30,000; art. 6 exclusions; art. 9 derogations).",
+        "blind": true
+      },
+      "notes": "Quotes and wording of arts. 16-18 are accurate; the scope limitation (arts. 5, 6, 9) was verified against the archived text. Primary issue is atomicity."
+    },
+    {
+      "propositionId": "lk-49633d77-569c-4937-a61a-472a4634161d",
+      "inputSha256": "53dde0d845d441d487499d263bf171670145e6f5a5415901fb6a46cf60ae75b8",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "CRITICAL",
+          "path": "/action/text",
+          "explanation": "The obligation is stated as current (kind obligation, no versionEnd, present-tense title and action) but is taken from the 2007 Gazette text only. In the archived consolidated text (royal-decree-2007-12-27, passage p-c965d1374b1549b8d5246d64, footnote (1) KB 2013-07-17/22 art. 4, in force 1 September 2013, passage p-043dc82d3e2cb88de31fdf2c) the third paragraph of art. 23 now reads only that, where applicable, the principal, contractor or subcontractor gives RSZ, simultaneously with the payment, all information needed to allocate it. The separate letter, the signed RSZ form, the works identification number, the stage of works and the copy of the invoice no longer exist. The proposition's own limitations say so, but the claims still represent a repealed P0 duty as current.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Do not keep this as a current obligation. Mark it historical (versionStart 2008-01-01 as published, versionEnd 2013-08-31) or reject it, and point to the successors already recorded in the limitations: lk-0f5d6242-89f2-4bc3-b80d-c0f433a14b56 (current art. 23), lk-0701aa37-7621-499d-ac87-b74a2fa0608f (RSZ may ask for more) and lk-9f9b860f-684f-4c3c-a814-8a698180cfdf (art. 24 allocation). Any remaining current claim (third-party payer, RSZ request) should cite the consolidated text, which now also covers art. 30ter § 4.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-61861b5da819039e74010f41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12b6669db38da66f7694134d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b47df2dcaa3b614d76a4cdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ab6dde8bc0e861022327044",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c965d1374b1549b8d5246d64",
+          "outcome": "CONTEXT_ONLY",
+          "note": "royal-decree-2007-12-27 (consolidated) current art. 23"
+        },
+        {
+          "passageId": "p-043dc82d3e2cb88de31fdf2c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "royal-decree-2007-12-27 art. 23 footnotes: KB 2013-07-17/22 art. 4, in force 1 September 2013"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "53dde0d845d441d487499d263bf171670145e6f5a5415901fb6a46cf60ae75b8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 23 of the royal decree of 27 December 2007 governs how a construction principal or contractor pays the art. 30bis § 4 withholding to RSZ.",
+        "blind": true
+      },
+      "notes": "Quotes match the 2007 Gazette text, but the rule they state was replaced on 1 September 2013; successors exist.",
+      "successorIds": [
+        "lk-0f5d6242-89f2-4bc3-b80d-c0f433a14b56",
+        "lk-0701aa37-7621-499d-ac87-b74a2fa0608f"
+      ]
+    },
+    {
+      "propositionId": "lk-4fe35e85-5cc6-4fdd-a3bf-647f1edc83e7",
+      "inputSha256": "18509fb946ed1cb700f14e4d848bdcc1547e8d0e5d55b4a52b2c05a0418db5cc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Art. XX.56 § 2, second paragraph (the co-contracting party's claim for damages caused by the debtor's suspension is itself subject to the stay) is not stated. Not material to the claims made.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c62ed7c9ac296db32c19b01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5c134bc65df7d67ced5e3f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c5da374ee980171a78bd886",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Code of Economic Law art. XX.49 notice procedure and Book XX transitional rules: not read"
+      ],
+      "attestation": {
+        "propositionSha256": "18509fb946ed1cb700f14e4d848bdcc1547e8d0e5d55b4a52b2c05a0418db5cc",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. XX.56 of the Code of Economic Law applies to any Belgian enterprise in judicial reorganisation or transfer under judicial authority, including a construction company and its clients, subcontractors and employees.",
+        "blind": true
+      },
+      "notes": "§§ 1-3 of art. XX.56 read in full with arts. XX.55 and XX.57; actor, the 'necessarily requires' condition, the employment-contract exclusion, the 15-day cure rule and the flat-rate damages rule are accurately stated. Footnotes (2017, 2022, 2023) match."
+    },
+    {
+      "propositionId": "lk-6c89c928-accb-4fef-8f1e-c7f42facb0a5",
+      "inputSha256": "f0a37c8aa13507cb741d06a5b6366527c2b45260d91753ae3a5d1088ffd339dc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c50b6145b1048f05bb01948d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6ff24808159ae86777dbf21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8899f3390ee9a107ba7d658a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["VAT Code art. 19 § 2 (work on immovable property): not read"],
+      "attestation": {
+        "propositionSha256": "f0a37c8aa13507cb741d06a5b6366527c2b45260d91753ae3a5d1088ffd339dc",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The art. 30bis § 1 definitions of works, principal, contractor and subcontractor determine whether a Belgian construction company's jobs fall under chain liability, withholding and the declaration of works.",
+        "blind": true
+      },
+      "notes": "Definitions in § 1, 1° to 4° match the current and the future-law versions word for word; the § 1, 1°, b) extension is correctly limited to §§ 7-9. The § 10 private-principal exclusion is covered by lk-d759add6. VAT royal decree no. 1 and the PC 124 decree were not reopened; the proposition records reading them."
+    },
+    {
+      "propositionId": "lk-b916c4ee-7cab-41c8-958e-2950d84803c7",
+      "inputSha256": "1a0c33bd03389dec1380a27d5b9356e76342e4125a59950bc9d99eb97c680a27",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "INFO",
+          "path": "/limitations/3",
+          "explanation": "The limitation says the amounts set by the King were not verified. The archived consolidated royal decree of 27 December 2007 (royal-decree-2007-12-27, art. 31, passage p-2846003fe10ab52a8ea7e457, KB 2013-12-21/07, in force 1 January 2014) confirms § 7 does not apply below EUR 30,000 excl. VAT without a subcontractor and below EUR 5,000 excl. VAT with a single subcontractor ('lager is dan', so the boundary is exclusive of the amount). The limitation could cite this, but it is outside the claim.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af1069c8c6ad47cdba6ebd46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cb6eaeb3ed75a7ea7fd01ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b2cc2930a5bc682b64a5828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "CONTEXT_ONLY",
+          "note": "royal-decree-2007-12-27 art. 31 thresholds"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1a0c33bd03389dec1380a27d5b9356e76342e4125a59950bc9d99eb97c680a27",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis § 9 sets the scope of the declaration of works that a Belgian construction contractor must make, and the thresholds set under it.",
+        "blind": true
+      },
+      "notes": "Current § 9 and the future-law § 9 read with footnotes; the undetermined entry into force of the Programme Act of 26 December 2022 art. 49 sentence and the separate 1 January 2027 date for § 7/1 are correctly distinguished."
+    },
+    {
+      "propositionId": "lk-bb6f566c-0992-4b97-9f09-6ac11cac0d32",
+      "inputSha256": "5e245894b67d6157bf8d0e0fcb113175cc772bee05795af8db9ec5fd8ee0fcee",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "One proposition carries three articles with different actors, triggers and consequences: art. 42 (prior inspection: the authority's approval periods of thirty or sixty days and later rejection; the contractor's duty not to use unapproved products), art. 44 (default, report, remedy, fifteen-day defence and its shortening to five or two working days) and art. 45 (general penalty amounts 0.07 %/0.02 % with floors and caps and the start date). Each is independently amendable (separate footnotes from 2014, 2017 and 2018), and the actor field has to cover both the contractor and the authority.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e7", "e9", "e10", "e14"],
+          "proposedCorrection": "Split into three propositions: (1) art. 42 prior inspection (contractor: no use before approval and immediate replacement of later-rejected products under § 2; authority: approval or refusal within thirty/sixty days from receipt of the request, shorter terms possible, overrun extends the performance period without damages); (2) art. 44 default and report (contractor's remedy and defence; authority's report by registered or equivalent electronic mail; shortened defence period); (3) art. 45 general penalty (amounts, floors and caps on the original contract amount, from the third day after handing in the registered mail, applicable only if no justification was accepted or given in time). Keep the scope limitation on each.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 42 § 2 obliges the contractor to replace previously approved products immediately when they are later rejected; the proposition records only the authority's power to reject. Art. 44 § 3 (exposure to the further measures of arts. 45 to 49, 85 to 88, 123, 124, 154 and 155) and art. 46 (delay penalties independent of art. 45) are not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "In the split art. 42 proposition add the contractor's immediate replacement duty; in the art. 44 proposition mention § 3; note art. 46 as context in the art. 45 proposition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-99a72111c44daa4a54ba7bd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ea08666f7360bded75ee32b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1d37975438d494a64903b0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc37f398313443a9e9d179f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5344b71735999c5cb7bc0646",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79ed2856a266ed4661965719",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amendments to the royal decree of 14 January 2013 after the archived update of 16 September 2024: not available",
+        "Social Penal Code art. 49/1 (wage-failure notice) not read"
+      ],
+      "attestation": {
+        "propositionSha256": "5e245894b67d6157bf8d0e0fcb113175cc772bee05795af8db9ec5fd8ee0fcee",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 42, 44 and 45 of the royal decree of 14 January 2013 bind a construction contractor performing a public works contract within the decree's scope, subject to art. 9 derogations in the contract documents.",
+        "blind": true
+      },
+      "notes": "All quoted wording, periods, percentages, floors and caps match the archived text; the substantive claims are correct. Primary issue is atomicity."
+    },
+    {
+      "propositionId": "lk-d51aaf86-8ee3-4e4d-b162-8b300497703b",
+      "inputSha256": "ca075c81dc26bfb2fc55ef2df403b5e68216241b38d3d0bf9c7b0aa1db89e6b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The title covers §§ 7-11, but the subcontractor's own duties are omitted: § 7, second paragraph (a subcontractor engaging another subcontractor must first inform the contractor in writing) and § 8, second paragraph (that subcontractor owes 5 % of the amount it subcontracted). Also omitted: the last sentence of § 7, first paragraph (where the King has assimilated the contractor to the principal under § 1, 2°, the duty rests on that contractor, which is the case in the meat sector under art. 3 of the royal decree of 27 December 2007) and the § 9 power to reduce or waive the § 8 sum with a three-month appeal period.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Add the subcontractor's notice and 5 % duties, the assimilated-contractor rule and the § 9 reduction/waiver with its appeal period, or narrow the title to the contractor's duty.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-81c700faff01c9b309822f48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b93fb53b5a53c168e799bf4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c9f78a1be2ed37592eeb856",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01d0268de2b5560e05ca3ee9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "royal-decree-2007-12-27 art. 2 meat sector designation"
+        },
+        {
+          "passageId": "p-5e7b6fdc69fb80c7804dd495",
+          "outcome": "CONTEXT_ONLY",
+          "note": "royal-decree-2007-12-27 art. 3: meat-sector contractor assimilated to principal"
+        },
+        {
+          "passageId": "p-209820b78b043e864cdc7609",
+          "outcome": "CONTEXT_ONLY",
+          "note": "royal-decree-2007-12-27 art. 4 repealed"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ca075c81dc26bfb2fc55ef2df403b5e68216241b38d3d0bf9c7b0aa1db89e6b9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 30ter § 7 applies only to sectors designated by the King; the archived royal decree of 27 December 2007 designates the security services (PC 317) and meat sectors, not construction, which falls under art. 30bis.",
+        "blind": true
+      },
+      "notes": "Contractor duty, 5 % sum, § 9 limit, § 10 exclusion and § 11 (including judicial reorganisation, unlike art. 30bis § 11) are accurately stated. Not applicable to construction; the proposition's limitation says so."
+    },
+    {
+      "propositionId": "lk-d5241150-ce73-4f07-b1fd-9ae20c43fbaf",
+      "inputSha256": "8ce6b4f51046b91323e7c10c6d37f23fcbaccd47569ef50a34b07cf7d0384694",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The condition 'Works referred to in art. 1 (activities of art. 20 §2 of VAT royal decree no. 1)' and the action's reference to art. 30bis § 7 only reflect the 2007 Gazette text. The archived consolidated art. 30 § 1 (royal-decree-2007-12-27, passage p-9e18ba031018c4a426eeaef5; footnotes in passage p-247e9e1eca6f3df6fc129252: KB 2013-10-22/01 art. 3, in force 1 November 2013, and KB 2013-12-21/07 art. 2, in force 1 January 2014) is triggered by works or services of art. 30bis § 1, 1°, or art. 30ter § 1, 1°, and requires the information of art. 30bis § 7 and of the decrees executing art. 6ter of the Welfare Act, or of art. 30ter § 7. Art. 1 of the decree now concerns the security sector. The electronic channel and the identification number are unchanged, so the core duty survives but the stated trigger and content are stale.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Mark this proposition historical (2007 text) and rely on the successor named in its limitations, lk-03df5a3f-6303-4628-8b26-47e441be332f, which cites the consolidated text; or rewrite the condition and action from passage p-9e18ba031018c4a426eeaef5 of royal-decree-2007-12-27.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-022b0220d004bc4ce915502a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d00096320c87b5e785840f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2700ad5265b9272c50cc0d99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e18ba031018c4a426eeaef5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "royal-decree-2007-12-27 (consolidated) current art. 30 § 1"
+        },
+        {
+          "passageId": "p-247e9e1eca6f3df6fc129252",
+          "outcome": "CONTEXT_ONLY",
+          "note": "royal-decree-2007-12-27 art. 30 § 2 and footnotes (2013 amendments)"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees of 22 October 2013 and 21 December 2013 as published: dates taken from the consolidated text and the proposition's follow-up"
+      ],
+      "attestation": {
+        "propositionSha256": "8ce6b4f51046b91323e7c10c6d37f23fcbaccd47569ef50a34b07cf7d0384694",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30 § 1 of the royal decree of 27 December 2007 sets the electronic channel for a construction contractor's declaration of works to RSZ.",
+        "blind": true
+      },
+      "notes": "Quotes match the 2007 Gazette text; the trigger and content changed in 2013-2014. A successor citing the consolidated text exists.",
+      "successorIds": ["lk-03df5a3f-6303-4628-8b26-47e441be332f"]
+    },
+    {
+      "propositionId": "lk-d759add6-e4a3-47ae-84c4-dc734262c09b",
+      "inputSha256": "82a073461935484a897e537943f655784c3c0c039164e029db871eabb2e1e7ef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af1069c8c6ad47cdba6ebd46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cb6eaeb3ed75a7ea7fd01ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "82a073461935484a897e537943f655784c3c0c039164e029db871eabb2e1e7ef",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis §§ 10-11 decide when chain liability, withholding and the declaration of works apply to a construction company's private customers and survive the insolvency of a party.",
+        "blind": true
+      },
+      "notes": "§ 10 and § 11 match the current and future-law texts; the condition correctly omits judicial reorganisation, which the 2013 amendment removed from art. 30bis § 11 (it remains in art. 30ter § 11)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16,
+      "detail": "exit 0; no errors; propositionCount 6202; no warnings for the assigned IDs"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6202 records, 105 edges: 0 error(s), 0 warning(s), 0 dependency cycle(s), 0 unresolved dependenc(ies); register errors 0, warnings 0"
+    }
+  ],
+  "effort": {
+    "toolCalls": 28
+  }
+}

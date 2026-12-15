@@ -1,0 +1,875 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fadf328b40ff8357b53d4b73",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w4-fadf-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "aa9030330c71e8966f6b1b95f1488229e4437e41",
+  "startedAt": "2026-12-12T01:33:50Z",
+  "completedAt": "2026-12-12T01:44:11Z",
+  "assigned": [
+    "lk-7ad136b6-121c-47f0-b4af-8f47782e0f1e",
+    "lk-7d0b4ce8-11dc-4634-b29f-2ae203f8b02f",
+    "lk-7d647220-d1c3-4233-95f3-c6326ee716e3",
+    "lk-7d6c8fe9-ad65-469b-b760-423c6e96039b",
+    "lk-81dd7a7e-9c75-4f12-9dc1-6c2a786dcb44",
+    "lk-84a845ab-0bb4-4cf9-b7cc-9412954faf70"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7ad136b6-121c-47f0-b4af-8f47782e0f1e",
+      "inputSha256": "a825e139f4917d0292f9255c240630c1bd2926094b6a094df6eb23f2a0135a6a",
+      "outputSha256": "757f7f49dbc56abbc8dabb30d3be34358949ba4da075ff057e7f71aceb5cf356",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-1bb2fa5c-2f94-410c-a9ce-1fffc7fb7953",
+        "lk-2f603b9a-a1c0-4433-a6b2-1cb84584b0f1"
+      ],
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "id": "f1",
+          "explanation": "[Opus a f1] The record bundles two independently amendable duties in two articles: art. IV.5-8 (have the manufacturer's instructions with a calculation note, fallback calculation by a knowledgeable person, hand the calculation note to a different user employer) and art. IV.5-10 (have the IV.5-7 second-paragraph competent person draw up an instruction note, hand it to a different user employer).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into one record for art. IV.5-8 and one for art. IV.5-10, each with its own handover condition; keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-1bb2fa5c-2f94-410c-a9ce-1fffc7fb7953 (art. IV.5-8, incl. its handover of the calculation note) and lk-2f603b9a-a1c0-4433-a6b2-1cb84584b0f1 (art. IV.5-10, incl. its handover of the instruction note); original kept as SPLIT.",
+          "resolutionEvidence": ["p-87eb08544fd6f4cef8ca932c", "p-504b8df9f35876ab7eac7f76"]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "id": "f2",
+          "explanation": "[Opus a f2] The title says a 'competent person' makes the calculation; art. IV.5-8 requires 'a person who can show he has the necessary knowledge', not the defined competent person (art. I.1-4, 14°; art. IV.5-7). Only the instruction note of art. IV.5-10 is drawn up by the competent person. The instruction note also covers the risks of assembly, dismantling or alteration, not only use.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Use 'a person able to show the necessary knowledge' for the calculation and describe the instruction note as covering assembly, dismantling, alteration or use risks.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Fallback calculation now by 'a person who can show the knowledge needed to make it' (not the art. IV.5-7 competent person); instruction note covers assembly, dismantling or alteration, or use risks.",
+          "resolutionEvidence": ["p-87eb08544fd6f4cef8ca932c", "p-504b8df9f35876ab7eac7f76"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "id": "f3",
+          "explanation": "[Opus a f3] Art. IV.5-13 third paragraph makes a user employer who alters the scaffold's assembly bear the erecting employer's duties, and art. IV.5-15 obliges workers to follow the instruction note; neither is linked. The purpose clause of art. IV.5-8 (assembly according to the manufacturer's prescriptions) is also dropped.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Link arts. IV.5-13 and IV.5-15 and keep the purpose clause in the IV.5-8 successor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. IV.5-13 third paragraph added to both successors' actor with evidence; art. IV.5-15 linked in a limitation of the IV.5-10 successor; the IV.5-8 purpose clause is quoted and stated in its action.",
+          "resolutionEvidence": [
+            "p-140c45c132eaf9bd965d16f9",
+            "p-09b6008e51af2a9473e64f65",
+            "p-87eb08544fd6f4cef8ca932c"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "id": "f4",
+          "explanation": "[Opus b f1] The record bundles independently amendable duties from two articles: (a) art. IV.5-8 have the manufacturer's instructions with a calculation note, or have a strength/stability calculation made; (b) art. IV.5-10 have the competent person draw up an instruction note on use (with its content requirement); (c) hand-over of the calculation note (IV.5-8 fourth paragraph) and (d) of the instruction note (IV.5-10 third paragraph) to a different user employer. Each has its own trigger.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into one record for art. IV.5-8 (instructions, calculation note, fallback calculation, hand-over of the note) and one for art. IV.5-10 (instruction note, its content, hand-over), linking art. IV.5-7 second paragraph for the competent person.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split by article as proposed; competent person of art. IV.5-7, second paragraph, quoted in the IV.5-10 successor.",
+          "resolutionEvidence": [
+            "p-87eb08544fd6f4cef8ca932c",
+            "p-504b8df9f35876ab7eac7f76",
+            "p-5fa6e7ffbe2af97975b15b63"
+          ]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/title",
+          "id": "f5",
+          "explanation": "[Opus b f2] The title says a 'competent person' makes the fallback calculation; art. IV.5-8 requires 'a person who can show he has the necessary knowledge', not the 'bevoegde persoon' of art. IV.5-7, a defined term (art. I.1-4, 14°) used only for the instruction note.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Say 'a person able to show the knowledge needed to make the calculation'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Corrected as for reviewer a f2.",
+          "resolutionEvidence": ["p-87eb08544fd6f4cef8ca932c"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "id": "f6",
+          "explanation": "[Opus b f3] Art. IV.5-13 third paragraph makes a user employer who modifies the assembly, dismantling or alteration of the scaffold subject to the erecting employer's duties; the actor statement should say so.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add to actor/limitations that a user employer modifying the scaffold takes on these duties (art. IV.5-13, third paragraph).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Actor of both successors states that a user employer modifying assembly, dismantling or alteration bears the erecting employer's obligations (art. IV.5-13, third paragraph).",
+          "resolutionEvidence": ["p-140c45c132eaf9bd965d16f9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-87eb08544fd6f4cef8ca932c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-504b8df9f35876ab7eac7f76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140c45c132eaf9bd965d16f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fa6e7ffbe2af97975b15b63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09b6008e51af2a9473e64f65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddef1be87e07caf93a9531d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Split into IV.5-8 and IV.5-10 successors; competent-person wording and IV.5-13 user-employer extension corrected."
+    },
+    {
+      "propositionId": "lk-7d0b4ce8-11dc-4634-b29f-2ae203f8b02f",
+      "inputSha256": "7042be5a3d78ae5447b6d78704da8522c9c620dc91698e344347b4523d1b9978",
+      "outputSha256": "09c660fa7bddf0bd7b0b293130b0a7d92ecd34cfac52d49ce6ac19e28a7e93c6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-40ef80d0-ae92-4709-bfe9-c18e7812c895",
+        "lk-f301b9b2-633c-497a-a59f-9a337125e851",
+        "lk-f8f3598a-e868-42e6-aafa-08382798e889"
+      ],
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "id": "f1",
+          "explanation": "[Opus a f1] Three articles with different triggers and consultation rules are bundled: art. I.5-2 § 2 (the § 1 measures can reach contractors and others), art. I.5-3 (measures set with the prevention service after the Committee's prior advice, evaluated and adapted) and art. I.5-4 (basic means decided on the advice of the occupational physician and the Committee, checked regularly). The I.5-4 duty is recorded as a 'condition'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e6", "e7", "e8", "e9", "e13"],
+          "proposedCorrection": "Split into records for art. I.5-2 (incl. § 2), art. I.5-3 and art. I.5-4; keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into three successors: art. I.5-2 (§ 1 measures and § 2 extension), art. I.5-3 (measures with the service after the Committee's advice; evaluation) and art. I.5-4 (basic means as the action, not a condition).",
+          "resolutionEvidence": [
+            "p-ddb6969417bd8f0cd764342b",
+            "p-5c60cee35a1f30e03402d540",
+            "p-7bd6530f429564240768df94"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "id": "f2",
+          "explanation": "[Opus a f2] 'Where applicable a care room' omits art. I.5-5 § 1: for employers in group A, B or C the basic means include a care room unless the risk analysis shows it is not necessary, set up after the occupational physician's and Committee's advice with stated requirements. This sets the default for many construction employers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add art. I.5-5 § 1 as a condition or linked record on when a care room is required.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. I.5-5, § 1, first paragraph (group A, B or C: care room unless the risk analysis shows it unnecessary) added as a condition of the I.5-4 successor with evidence; the further care-room requirements are listed in its limitations.",
+          "resolutionEvidence": ["p-d024e38846f954497fdfdead"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "id": "f3",
+          "explanation": "[Opus a f3] Art. I.5-3 § 1 second paragraph (take into account the nature of activities, risk analysis results, number of workers and any particularly sensitive risk group) and § 2's technological evolution are omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Add the factors to the I.5-3 successor.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Art. I.5-3 § 1 second-paragraph factors and § 2 technological evolution added to the I.5-3 successor.",
+          "resolutionEvidence": ["p-5c60cee35a1f30e03402d540"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "id": "f4",
+          "explanation": "[Opus a f4] The title says 'measures must also reach contractors' after listing the I.5-3 and I.5-4 measures; art. I.5-2 § 2 concerns the § 1 measures (first aid, alerting emergency services, transport, contacts with emergency services).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Tie the contractor extension to the art. I.5-2 § 1 measures only.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "The contractor extension is now tied only to the art. I.5-2 § 1 measures, stated in the I.5-2 successor.",
+          "resolutionEvidence": ["p-ddb6969417bd8f0cd764342b"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "id": "f5",
+          "explanation": "[Opus b f1] Three articles with separate duties are bundled: art. I.5-3 (set and evaluate first-aid measures with the prevention service after the Committee's advice), art. I.5-4 (basic means, material and kit content on the occupational physician's and Committee's advice, regular checks) and art. I.5-2 § 2 (ensure the § 1 measures can apply to contractors and others). Art. I.5-4 duties are presented as 'conditions' although they are independent obligations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e6", "e7", "e13"],
+          "proposedCorrection": "Split into records for art. I.5-2 (with § 1 and § 2), art. I.5-3 and art. I.5-4.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as for reviewer a f1.",
+          "resolutionEvidence": [
+            "p-ddb6969417bd8f0cd764342b",
+            "p-5c60cee35a1f30e03402d540",
+            "p-7bd6530f429564240768df94"
+          ]
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "id": "f6",
+          "explanation": "[Opus b f2] The title says 'measures must also reach contractors and others' after listing the I.5-3/I.5-4 measures; art. I.5-2 § 2 refers only to the § 1 measures (first aid, alerting and transport, contacts with emergency services), and the record does not state the § 1 duties themselves.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Limit the contractor extension to the art. I.5-2 § 1 measures and state those measures in the art. I.5-2 record.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "The I.5-2 successor states the § 1 measures (first aid, alerting, transport, contacts) and limits the § 2 extension to them.",
+          "resolutionEvidence": ["p-ddb6969417bd8f0cd764342b"]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "id": "f7",
+          "explanation": "[Opus b f3] Art. I.5-3 § 1 second paragraph requires the employer to take account of the nature of activities, risk analysis results, number of workers and particularly sensitive risk groups; art. I.5-3 § 2 also mentions technological evolution. Not recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e12"],
+          "proposedCorrection": "Add these factors to the art. I.5-3 record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Factors added as for reviewer a f3.",
+          "resolutionEvidence": ["p-5c60cee35a1f30e03402d540"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/title",
+          "id": "f8",
+          "explanation": "[Opus b f4] 'where needed a care room' omits art. I.5-5 § 1: in group A, B or C undertakings the basic means include a care room unless the risk analysis shows it is not necessary.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Link art. I.5-5 (group A/B/C default care room) in the art. I.5-4 record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. I.5-5 § 1 care-room default added as for reviewer a f2.",
+          "resolutionEvidence": ["p-d024e38846f954497fdfdead"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ddb6969417bd8f0cd764342b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c60cee35a1f30e03402d540",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bd6530f429564240768df94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d024e38846f954497fdfdead",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73b1ec21f7e7314ecf4c0d33",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Split into I.5-2, I.5-3 and I.5-4 successors; I.5-5 § 1 care-room default added."
+    },
+    {
+      "propositionId": "lk-7d647220-d1c3-4233-95f3-c6326ee716e3",
+      "inputSha256": "552dd65a54b919745634a2f46809b5830907dff8715b19881122d935471a6213",
+      "outputSha256": "b3279f4a9cf2f7b4922aab46003f48f6c08e48d1260a698f1f3fb2e15b1b42a8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-fafcd64e-1833-4595-80dc-8669317ad1c7",
+        "lk-5280906f-3a9b-4df6-a9f2-8d2c3ce911f2",
+        "lk-844b35cb-62e2-4b0a-b4d7-c299ffac10b8",
+        "lk-3faf089c-bc16-4817-aef3-66dd36251cd5",
+        "lk-42cfd7de-d425-4e62-b624-c0819d10e835",
+        "lk-5cbe0d28-a075-47a9-986c-3bdcf10d06a9"
+      ],
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "id": "f1",
+          "explanation": "[Opus a f1] Art. III.1-1 limits Book III title 1 to places in the undertaking's buildings and its grounds and excludes temporary or mobile construction sites (2°). The record's claims and title state no scope; only a limitation mentions sites. For a construction company this is the decisive scope rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. III.1-1 scope and the exclusion of temporary or mobile construction sites as an exception, and state in the title that it concerns the company's fixed premises.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Every successor states the art. III.1-1 scope and the exclusion of temporary or mobile construction sites as an exception, in its title, and with a DEPENDS_ON edge to the scope record lk-b2553af0-3f68-4794-866f-93dfe1c73d4d.",
+          "resolutionEvidence": ["p-aa0e03bae59da47b0a11d80b"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "id": "f2",
+          "explanation": "[Opus a f2] Two actors (employer; workers under art. III.1-55) and several independently amendable rules (changing room or clothes place, separate lockable rooms, tap ratio with Committee derogation, hot water and soap, washbasins near the post, use duty) are bundled.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e9"],
+          "proposedCorrection": "Split at least into: employer changing-room duty (III.1-47, III.1-44), washbasin duties and tap ratio (III.1-50 to III.1-52), and the workers' use duty (III.1-55); keep the composite as SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into six successors: III.1-47 changing room, III.1-44 separate lockable rooms, III.1-50 tap ratio, III.1-51 water and soap, III.1-52 washbasins near the post, and the workers' use duty III.1-55.",
+          "resolutionEvidence": [
+            "p-7a1b3ab0f14bc80c377c9fcc",
+            "p-379ea871bfbbda742d30cc9a",
+            "p-76dc9af0430a2a16c1d32005",
+            "p-124d70b933267cd6bef50073",
+            "p-d0d42ed35cb8e0ed414fa396",
+            "p-0cc428d46f5d5b6b68f55d2c"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "id": "f3",
+          "explanation": "[Opus a f3] Related derogations and rules not recorded: art. III.1-46 (facilities in the employer's home may replace them for at most five workers under conditions; shared facilities), art. III.1-40 (annex minimum requirements do not apply under sector rules or an equivalent risk-analysis result), art. III.1-45 (separate facilities for men and women) and art. III.1-49 (washbasins in toilets with Committee agreement).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add these as exceptions or links in the successors.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. III.1-46 §§ 1 and 2 added as exceptions to the employer successors; art. III.1-49 second paragraph as an exception in the III.1-44 successor; arts. III.1-40 and III.1-45 linked in limitations.",
+          "resolutionEvidence": [
+            "p-75a904cafe8e8d0d928d838d",
+            "p-bd589482bedeace155a5b3ac",
+            "p-ef86947d74fde23782eb21a6",
+            "p-8c9ed949bab88deffd214006"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "id": "f4",
+          "explanation": "[Opus b f1] Art. III.1-1 (title-wide scope) excludes temporary or mobile construction sites and transport means used outside the undertaking. The record neither cites nor states this exclusion; the title and actor read as general. The limitation's remark about sites rests on a different decree, not on the scope article.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State in title/actor that Book III title 1 applies to workplaces in buildings and grounds of the undertaking and not to temporary or mobile construction sites (art. III.1-1, 2°).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Scope added as for reviewer a f1.",
+          "resolutionEvidence": ["p-aa0e03bae59da47b0a11d80b"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "id": "f5",
+          "explanation": "[Opus b f2] Two actors (employer providing facilities; workers obliged to use them under art. III.1-55) and six articles with distinct triggers (changing room, room separation and locking, tap ratio, water/soap choice, washbasins near the post, use duty) are bundled.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e9"],
+          "proposedCorrection": "Split at least the worker duty (art. III.1-55) from the employer duties, and the changing-room (III.1-44/47) from the washbasin (III.1-50 to III.1-52) duties.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as for reviewer a f2; the worker duty is a separate record.",
+          "resolutionEvidence": ["p-0cc428d46f5d5b6b68f55d2c"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "id": "f6",
+          "explanation": "[Opus b f3] Art. III.1-46 § 1 lets facilities in the employer's dwelling replace the social facilities when no more than five workers use them, with no specific soiling/contamination risk, adjacency, favourable adviser opinion and inspector access; § 2 allows shared facilities for several employers in one building. Art. III.1-49 lets washbasins be placed in toilets with Committee agreement. None is recorded; only the 1-per-5 tap ratio is.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add arts. III.1-46 and III.1-49 as exceptions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Arts. III.1-46 and III.1-49 added as exceptions as for reviewer a f3.",
+          "resolutionEvidence": ["p-75a904cafe8e8d0d928d838d", "p-bd589482bedeace155a5b3ac"]
+        },
+        {
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "id": "f7",
+          "explanation": "[Opus b f4] The 1-per-5 ratio requires both that the nature of the work and its risks justify it and that the Committee agrees; the text says so but should be kept as an explicit AND in the split record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e11"],
+          "resolutionNote": "The III.1-50 successor states that both conditions (justified by the work and its risks, and Committee agreement) are required.",
+          "resolutionEvidence": ["p-76dc9af0430a2a16c1d32005"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a1b3ab0f14bc80c377c9fcc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-379ea871bfbbda742d30cc9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76dc9af0430a2a16c1d32005",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-124d70b933267cd6bef50073",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0d42ed35cb8e0ed414fa396",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cc428d46f5d5b6b68f55d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75a904cafe8e8d0d928d838d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd589482bedeace155a5b3ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35d7c8bc2703d7cb0b12bcc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef86947d74fde23782eb21a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c9ed949bab88deffd214006",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5330a608cb942dfdd84474b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Split into six successors, each with the III.1-1 scope (construction sites excluded) and the III.1-46 exceptions."
+    },
+    {
+      "propositionId": "lk-7d6c8fe9-ad65-469b-b760-423c6e96039b",
+      "inputSha256": "640db0de07291dc16bce522b692b3d818b35068cfe282cd1b66ee571ad14f885",
+      "outputSha256": "cd3812d56f1138d9f9b551c6bcf09ffe34eb71be38aa30691a72f5e82092ef98",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": ["lk-943f9b75-a7fa-4831-a465-2c9797f136e6"],
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "id": "f1",
+          "explanation": "[Opus a f1] Art. VI.3-24 makes art. VI.3-25 apply exclusively (1) when workers carry out the permitted work of art. VI.3-13, second paragraph, in which asbestos is handled, or (2) when demolition or removal is done near a place where workers of the employer in whose establishment the removal takes place work. The record states the designation of sampling workstations without this scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e8"],
+          "proposedCorrection": "Add the art. VI.3-24 scope as a condition of the VI.3-25 claims.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The successor states the art. VI.3-24 scope (permitted treatment and dumping under art. VI.3-13, second paragraph; removal near the host employer's workers) as a condition, with evidence.",
+          "resolutionEvidence": ["p-50ea2a874770e9a07610d44a", "p-f7374c7f111037c04ec86788"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "id": "f2",
+          "explanation": "[Opus a f2] Art. VI.3-19 (measurement method, sampling duration, NBN T96-102 derogation) and art. VI.3-25 (occupational physician designates workstations and durations after consulting the safety adviser and with Committee agreement; inspector decides otherwise) have different actors, triggers and scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into a VI.3-19 method record and a VI.3-25 designation record; keep the composite as SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The art. VI.3-25 part is now lk-943f9b75-a7fa-4831-a465-2c9797f136e6. The art. VI.3-19 method part is already stated atomically in lk-d6c72927-5930-4b4f-b2dc-adca9f1383ef, so no duplicate was created; the original is SUPERSEDED (the graph requires two successors for SPLIT).",
+          "resolutionEvidence": ["p-dbd7061ed63736628af1fedc", "p-02b0afdd69b184871f300396"]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "id": "f3",
+          "explanation": "[Opus a f3] Not recorded: art. VI.3-25 second and fourth paragraphs (individual sampling duration from optimal filter loading under point 7.2 of NBN ISO 14966:2021, or point 4.4 of NBN T96-102 during the derogation), the derogation's 'or any other method giving equivalent results', that 20 December 2027 is included ('tot en met'), art. VI.3-18 (recognised laboratories, NBN EN ISO/IEC 17025 accreditation by 20 December 2029, sampling strategy under NBN EN 689) and art. VI.3-20 (representative of an eight-hour reference period).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add these details or links in the successors and state the derogation end date as inclusive.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Paragraphs 2 and 4 of art. VI.3-25 (filter loading, point 7.2 of NBN ISO 14966:2021 or point 4.4 of NBN T96-102) added; the derogation end is stated as inclusive ('tot en met') with the repeal from 21 December 2027; arts. VI.3-18 and VI.3-20 linked in limitations.",
+          "resolutionEvidence": [
+            "p-dbd7061ed63736628af1fedc",
+            "p-2e65a4932c593fd34a3007b8",
+            "p-dcb1b02ce6ba6a63f1aae238"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "id": "f4",
+          "explanation": "[Opus b f1] Art. VI.3-24 limits art. VI.3-25 (and VI.3-26) to two cases: workers doing the permitted asbestos work of art. VI.3-13 second paragraph, and demolition/removal near a place where the employer's own workers work. The record presents the designation of sampling workstations as general.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e8"],
+          "proposedCorrection": "Add art. VI.3-24 as the scope condition of the art. VI.3-25 part.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Scope added as for reviewer a f1.",
+          "resolutionEvidence": ["p-50ea2a874770e9a07610d44a"]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "id": "f5",
+          "explanation": "[Opus b f2] Art. VI.3-19 (measurement method, sampling duration; applies to all airborne asbestos measurement, by the approved laboratory of art. VI.3-18) and art. VI.3-25 (occupational physician designates workstations and durations after consulting the safety adviser and with Committee agreement; inspector fallback) have different actors, scope and triggers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Split into a method record (VI.3-19, with VI.3-18 laboratory link) and a designation record (VI.3-24/VI.3-25).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "As for reviewer a f2.",
+          "resolutionEvidence": ["p-dbd7061ed63736628af1fedc"]
+        },
+        {
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "id": "f6",
+          "explanation": "[Opus b f3] 'bepaalbaarheidsgrens' is a limit of quantification (determinability), not a detection limit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Write 'limit of quantification of 1,000 fibres/m3'.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "The successor no longer states the VI.3-19 quantities; its limitation calls the 1,000 fibres/m3 value a limit of quantification, as does lk-d6c72927-5930-4b4f-b2dc-adca9f1383ef.",
+          "resolutionEvidence": ["p-02b0afdd69b184871f300396"]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "id": "f7",
+          "explanation": "[Opus b f4] Art. VI.3-25 second and fourth paragraphs (individual sample duration from optimal filter loading under point 7.2 of NBN ISO 14966:2021, or point 4.4 of NBN T96-102 during the transition) are omitted.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the filter-loading rule and its transitional variant.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added as for reviewer a f3.",
+          "resolutionEvidence": ["p-dbd7061ed63736628af1fedc"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dbd7061ed63736628af1fedc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50ea2a874770e9a07610d44a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7374c7f111037c04ec86788",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02b0afdd69b184871f300396",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-2e65a4932c593fd34a3007b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcb1b02ce6ba6a63f1aae238",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "NBN ISO 14966:2021, NBN T96-102, NBN EN 689 and NBN EN ISO/IEC 17025 (standards not archived)"
+      ],
+      "notes": "Superseded by one VI.3-25 successor with the VI.3-24 scope; VI.3-19 already in lk-d6c72927 (that record also mentions VI.3-25 points 7.2 and 4.4; overlap noted, not edited)."
+    },
+    {
+      "propositionId": "lk-81dd7a7e-9c75-4f12-9dc1-6c2a786dcb44",
+      "inputSha256": "0406c7384adfb1a1c32db315d05d94b06f5b303bba587f0497ed4c825daf4c98",
+      "outputSha256": "0455877d4160f24082c5d0a8857c94e0011a3d773cb094aeaffe3c3e7f7dec8b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-3decd883-ec04-42b5-b8a8-be9977ab92aa",
+        "lk-94b872ef-90f7-4312-be57-7121047dbb28",
+        "lk-996766fc-1b55-4de0-8e17-2d7020d5c245",
+        "lk-aaa8a4f0-d3ca-4367-9039-8da11a324224",
+        "lk-e30222d4-33bb-4aa9-93f9-07096228d8bc",
+        "lk-77e68c32-b617-4229-94a0-cadf003779e9"
+      ],
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "id": "f1",
+          "explanation": "[Opus a f1] Six articles with different triggers are bundled: equipment carrying workers (IV.3-1, IV.3-4), power-transmission elements (IV.3-2, IV.3-3), forklifts with riders (IV.3-5) and self-propelled equipment whose movement creates risks (IV.3-6).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e9", "e13"],
+          "proposedCorrection": "Split by trigger (at least IV.3-1/IV.3-4, IV.3-2/IV.3-3, IV.3-5, IV.3-6); keep the composite as SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into six successors, one per article IV.3-1 to IV.3-6; IV.3-6 is kept whole as one list under one trigger, with each sub-trigger stated as its own condition.",
+          "resolutionEvidence": [
+            "p-ffe7d147ee3d03bdcc690d55",
+            "p-e02ccad9b86a75ce8f9db447",
+            "p-dbf8352c7436b875a79f393b",
+            "p-9172eb1756e2307550c10b98",
+            "p-8b5e0e63aeb48d914ee31761",
+            "p-29fca285325490240506693a"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "id": "f2",
+          "explanation": "[Opus a f2] Under art. IV.2-12 the specific minimum requirements of title 3 chapter I apply to equipment only insofar as the rules implementing EU product directives do not or only partly apply, and under the preliminary note of annex IV.2-2 they apply only where the corresponding hazard exists and, for equipment in use, need not require the same measures as the essential requirements for new equipment. The record states the requirements unconditionally; the limitation only says machinery rules were not read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Add art. IV.2-12 and the annex IV.2-2 preliminary note as conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Each successor carries art. IV.2-12, second paragraph, and the annex IV.2-2 preliminary note as conditions with evidence, and a DEPENDS_ON edge to lk-51872c98-8b8b-46a9-9c52-7069f811f4d7.",
+          "resolutionEvidence": ["p-9e4c19e5733ef047dccdbf49", "p-a0dbedf713bfc60f880283a6"]
+        },
+        {
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "id": "f3",
+          "explanation": "[Opus a f3] The title lists '(ROPS, enough clearance or restraint)' as alternatives; under art. IV.3-4 the alternatives are a protective structure, enough clearance or another equivalent device, and the restraint system is an additional requirement where a rider could be crushed. Also omitted: IV.3-1 second paragraph (contact with or trapping between wheels or tracks), IV.3-2 second paragraph (all possible measures when blocking cannot be prevented), IV.3-6 b) and h).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e12"],
+          "proposedCorrection": "Correct the title logic and add the omitted paragraphs to the successors.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "IV.3-4 successor: the three alternatives are protective structure, clearance or equivalent device, and the restraint is an additional requirement; IV.3-1 second paragraph, IV.3-2 second paragraph and IV.3-6 b) and h) added.",
+          "resolutionEvidence": [
+            "p-9172eb1756e2307550c10b98",
+            "p-ffe7d147ee3d03bdcc690d55",
+            "p-e02ccad9b86a75ce8f9db447",
+            "p-29fca285325490240506693a"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "id": "f4",
+          "explanation": "[Opus b f1] Six articles with distinct triggers are bundled: IV.3-1 (workers carried), IV.3-2 (power-transmission jamming), IV.3-3 (supports), IV.3-4 (roll-over protection with its own exception and restraint rule), IV.3-5 (forklifts) and IV.3-6 (self-propelled equipment, eight items).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e9", "e13"],
+          "proposedCorrection": "Split at least IV.3-4, IV.3-5 and IV.3-6 into separate records; keep IV.3-1 to IV.3-3 together only if justified.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as for reviewer a f1 (IV.3-1 to IV.3-3 also separated).",
+          "resolutionEvidence": ["p-ffe7d147ee3d03bdcc690d55", "p-dbf8352c7436b875a79f393b"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "id": "f5",
+          "explanation": "[Opus b f2] Art. IV.2-12 makes the title 3 chapter I requirements apply only insofar as the decrees transposing the product directives (machinery rules) do not apply or apply only partly, and annex IV.2-2 point 1 says they apply only where the corresponding hazard exists and need not equal the essential requirements for new equipment. The record states them as unconditional equipment requirements.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Add art. IV.2-12 and annex IV.2-2 point 1 as scope conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Conditions added as for reviewer a f2.",
+          "resolutionEvidence": ["p-9e4c19e5733ef047dccdbf49", "p-a0dbedf713bfc60f880283a6"]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "id": "f6",
+          "explanation": "[Opus b f3] Art. IV.3-1 second paragraph (risk of contact with or trapping between wheels or tracks) and art. IV.3-6 b) and h) are omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add them in the split records.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Omitted paragraphs added as for reviewer a f3.",
+          "resolutionEvidence": ["p-ffe7d147ee3d03bdcc690d55", "p-29fca285325490240506693a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffe7d147ee3d03bdcc690d55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e02ccad9b86a75ce8f9db447",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbf8352c7436b875a79f393b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9172eb1756e2307550c10b98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b5e0e63aeb48d914ee31761",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29fca285325490240506693a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e4c19e5733ef047dccdbf49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0dbedf713bfc60f880283a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-685153e1a2e4d346c18054c9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": ["Directive-implementing product rules (machinery) and ARAB, not read"],
+      "notes": "Split into six successors (IV.3-1 to IV.3-6), each conditioned on IV.2-12 and the annex IV.2-2 preliminary note."
+    },
+    {
+      "propositionId": "lk-84a845ab-0bb4-4cf9-b7cc-9412954faf70",
+      "inputSha256": "2a63c556f6f4142e4fb96b92d89bf21597f682b5b054512a00e445d5f96fa479",
+      "outputSha256": "ce0de27dcd07c6bab6d7ed069086da93f7df4e67def0f100ec13a515c6066dd0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-4dc2b44c-5a0f-4068-8b86-c3ec41ca2407",
+        "lk-eaa8aebf-461e-4416-8e65-b8557f9aefe6",
+        "lk-95c8a943-6636-4856-a1e1-ba1f51490358"
+      ],
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "id": "f1",
+          "explanation": "[Opus a f1] Three independent prohibitions in three articles with unrelated subjects (white-phosphorus matches, art. VI.1-32; carbon disulphide in glue solvents, art. VI.1-33; beryllium in lamp and tube manufacture, art. VI.1-34) are bundled; each is independently amendable and only the glue rule is plausibly relevant to construction.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into three prohibition records; keep the composite as SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into one prohibition record per article VI.1-32, VI.1-33 and VI.1-34.",
+          "resolutionEvidence": [
+            "p-2bc10ead59aab953bb2db727",
+            "p-bc3bc507f3b3517f96362a78",
+            "p-79646b20a768223b3f102023"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "id": "f2",
+          "explanation": "[Opus b f1] Three independent prohibitions in three articles (VI.1-32 white-phosphorus matches; VI.1-33 glue solvents above 1 % by volume carbon disulphide; VI.1-34 beryllium compounds in lamp and tube manufacture) with different objects and triggers are bundled.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into one record per article; the glue rule is the only one likely to matter for construction.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split as for reviewer a f1.",
+          "resolutionEvidence": [
+            "p-2bc10ead59aab953bb2db727",
+            "p-bc3bc507f3b3517f96362a78",
+            "p-79646b20a768223b3f102023"
+          ]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "id": "f3",
+          "explanation": "[Opus b f2] The prohibitions are impersonal; 'every employer' rests on the Code's general scope, not on e1, which names no actor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say the actor follows from the Code's scope (employers and their workers) and cite the scope basis.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Each successor's actor says the prohibition is impersonal and cites the Book VI title 1 scope (art. VI.1-1) with evidence.",
+          "resolutionEvidence": ["p-47958023bd3d7e37e64a6fc3"]
+        },
+        {
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "id": "f4",
+          "explanation": "[Opus b f3] Boundary: 'meer dan 1 volumeprocent' is exclusive; exactly 1 % is not prohibited. Keep that explicit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "resolutionNote": "The VI.1-33 successor states 'meer dan' as exclusive: exactly 1 % is not covered.",
+          "resolutionEvidence": ["p-bc3bc507f3b3517f96362a78"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2bc10ead59aab953bb2db727",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc3bc507f3b3517f96362a78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79646b20a768223b3f102023",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47958023bd3d7e37e64a6fc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-549a28a96db16f0ad9222642",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c67734b92a2295b1995341e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Split into three prohibition records with the VI.1-1 scope."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "0 errors, 7 warnings (pre-existing, none on this package)"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

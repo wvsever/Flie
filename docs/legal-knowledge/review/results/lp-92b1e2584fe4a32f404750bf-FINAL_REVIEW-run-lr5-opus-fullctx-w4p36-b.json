@@ -1,0 +1,355 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-92b1e2584fe4a32f404750bf",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w4p36-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "40d2a9621b3593f594e6bd67d9a93f218571c4d6",
+  "startedAt": "2026-12-11T23:48:12Z",
+  "completedAt": "2026-12-11T23:50:11Z",
+  "assigned": [
+    "lk-ce83c28d-5293-42c2-acc3-f4278fcfb23c",
+    "lk-dc69134c-7ddd-4499-a07d-0bf5ae5fcc5e",
+    "lk-26e23584-94ec-4cf6-a04c-af585374b4ab",
+    "lk-b7fcb44c-2bfe-42f8-92e6-85f94377c19b",
+    "lk-c0b84be1-b3ef-4655-a6e8-f338ff45fb2d",
+    "lk-ef4f5403-e1af-454e-9e3e-3148464036c2",
+    "lk-737b051b-8de5-4804-84c8-c66cc06bf473",
+    "lk-e5e17a16-fb69-4a32-9547-d3ce53bc262a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-ce83c28d-5293-42c2-acc3-f4278fcfb23c",
+      "inputSha256": "495325c56ec628093bd63859b09eae66c10c77bed7269a636198330ad2d870ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3ee22c1f441bc55334569a5b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "495325c56ec628093bd63859b09eae66c10c77bed7269a636198330ad2d870ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to PC 124 employers and their blue-collar workers (art. 1), the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Art. 3 of 156421/CO/124 verified in the archived PDF. Amending agreements 181686/CO/124 (arts. 3-5: art. 5 § 4 table, art. 6, art. 10 al. 1) and 198496/CO/124 (arts. 3-5: art. 1 al. 4, art. 6, art. 10 al. 1) leave art. 3 unchanged; art. 9 preserves existing company-level methods, consistent with the record."
+    },
+    {
+      "propositionId": "lk-dc69134c-7ddd-4499-a07d-0bf5ae5fcc5e",
+      "inputSha256": "b1e7d76961cf9ed6ec42e8b8b02aec811e8f3569092595faf6f0ca846fa6b555",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1afff080f2d15a104b222dca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5851a9e49adc33f11df431f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b1e7d76961cf9ed6ec42e8b8b02aec811e8f3569092595faf6f0ca846fa6b555",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 blue-collar workers receiving the mobility allowance; historical rule for 2019-2023 payroll history.",
+        "blind": true
+      },
+      "notes": "Art. 10 (43,000 km, normal wage per RD 18 April 1974, 31 March deadline, no pay if not taken) and art. 12 § 3 (effect from 1 January 2019) verified; replacement of art. 10 al. 1 by 181686/CO/124 art. 5 (30,000 km, in force 1 September 2023, art. 6) and by 198496/CO/124 art. 5 (28,500 km from 1 January 2026) verified; historical scope correctly bounded."
+    },
+    {
+      "propositionId": "lk-26e23584-94ec-4cf6-a04c-af585374b4ab",
+      "inputSha256": "07ebef536c34a47c2c3dfbec20d0969a57c7ddbe9e4509e25184e4af6df72906",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "SELF_CONTAINED probe: the title says 'EUR 700 premium to the young person after one year' as if every BIB young worker receives it; art. 28 grants it only to a young person who followed and successfully completed a recognised alternating training before being hired on the BIB contract (correctly stated in quantities).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14", "e15"],
+          "proposedCorrection": "Title: '... EUR 700 premium from Constructiv after one year to a young person hired after a recognised alternating training'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b681dc62ee6d4de741d1815",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b9e124ac837140486b62231",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-231dfe8a48c62a2a560c95d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc15dd9001cfcc88ad9f7d7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81de14b4343547a1d5163fa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d64f5e0a3db32280761db97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72f270dfdf7203208cea3a5e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "07ebef536c34a47c2c3dfbec20d0969a57c7ddbe9e4509e25184e4af6df72906",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical PC 124 growth-job scheme for contracts concluded 2021-2022; affects construction employers' contract history.",
+        "blind": true
+      },
+      "notes": "Arts. 12, 13, 18-19, 27-29 and 34 of 169183/CO/124 and the Gazette annex of the royal decree of 1 May 2022 verified; art. 29 language difference correctly recorded. Title condenses the EUR 700 premium without its prior-alternating-training condition (stated in the body)."
+    },
+    {
+      "propositionId": "lk-b7fcb44c-2bfe-42f8-92e6-85f94377c19b",
+      "inputSha256": "ee1ac3f688eb94b2bced25bf1af8a78c1b5d6e060fe51dfb97c8446abdc5ee8e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7352adf1053ac28ec40082b1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ee1ac3f688eb94b2bced25bf1af8a78c1b5d6e060fe51dfb97c8446abdc5ee8e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 employers giving notice to blue-collar workers in 2023-2026.",
+        "blind": true
+      },
+      "notes": "Art. 8 periods verified. The 2025 amendment 196413/CO/124 replaces only art. 2 last paragraph and inserts arts. 2/1, 2/2 and art. 5 § 5; art. 8 is not amended, so the 21-31 December 2026 period stands and the April 2026 regime A/B days are correctly flagged as unverified."
+    },
+    {
+      "propositionId": "lk-c0b84be1-b3ef-4655-a6e8-f338ff45fb2d",
+      "inputSha256": "0250a06f6e8318985be9875cd8bb0a114e45f85027eea209259ce3bebbe0c12f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5b148db204f41c7b1443fd94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f393ad6fdbfe1edc9a604d4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0250a06f6e8318985be9875cd8bb0a114e45f85027eea209259ce3bebbe0c12f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 employers and agency workers placed with them during 2023-2026 rest days.",
+        "blind": true
+      },
+      "notes": "Art. 3 prohibition and its three exceptions verified; art. 1 third paragraph (agency workers and agencies) verified; 196413/CO/124 does not amend art. 3."
+    },
+    {
+      "propositionId": "lk-ef4f5403-e1af-454e-9e3e-3148464036c2",
+      "inputSha256": "a4ec352525ceb517652225a3eb6ea03e01345c055bc20d62161f0a2428020f1b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bd68af8a082ff3d07fece8fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fa9430cf8d5eb6e09a6ade9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-055670c3c6fffe4e4de0a93b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a4ec352525ceb517652225a3eb6ea03e01345c055bc20d62161f0a2428020f1b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 blue-collar and agency workers; directly affects scheduling of collective rest days.",
+        "blind": true
+      },
+      "notes": "Arts. 1, 2 and the 2023-2026 dates verified in the archived PDF; replacement of the 2026 dates by regimes A/B (196413/CO/124 art. 3, in force 1 January to 31 December 2026) verified; follow-up agreement 200903/CO/124 for 2027-2028 confirmed archived."
+    },
+    {
+      "propositionId": "lk-737b051b-8de5-4804-84c8-c66cc06bf473",
+      "inputSha256": "9f3542959acf9f3d01d523cd77a2a9dd71f54bded702bbad167ac2f274536980",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0f3eed337f04bd3aa4ff9d02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43ad716e96479a11d93bdd36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24b23a8c81657e7e781024c6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9f3542959acf9f3d01d523cd77a2a9dd71f54bded702bbad167ac2f274536980",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Premium paid by Constructiv to young workers of PC 124 employers on growth-job contracts; context for construction HR records.",
+        "blind": true
+      },
+      "notes": "Training CAO art. 14, risk-groups CAO arts. 27-29 and art. 34 as replaced by 194542/CO/124 art. 9 and 195667/CO/124 art. 3 verified; neither extension amends the art. 27 contract window. Art. 32 of the 1968 Act verified in the archived Justel text ('nooit meer dan een jaar voor de bekendmaking ervan terugwerken'). Identification of art. 28 as the art. 14 premium is correctly labelled a reading."
+    },
+    {
+      "propositionId": "lk-e5e17a16-fb69-4a32-9547-d3ce53bc262a",
+      "inputSha256": "9186f2238f21ea06e983d20d8d2c8fa14d4f55fbe25d56b0966dd49fc52ac978",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cf39f09ed427c49b601cdcd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c56e65ae6cf9d2cbfbdb2c0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7d4bc7190bf0c91070f635d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-283e85980cab99394e63c678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80a14d2850dd43e079fe9cd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24b23a8c81657e7e781024c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d52b6dec0c4696a11a3c567a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7895989651c844a32b896aa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c7805e72dcf562ed0f384d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b214824d56bee09f12edd1bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-caa7f428c03d0b47c716371a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3d68839f36f579d443862a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ce2cba87c5ff006130c095f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9186f2238f21ea06e983d20d8d2c8fa14d4f55fbe25d56b0966dd49fc52ac978",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Premium paid by Constructiv to young persons hired by PC 124 employers on growth-job contracts.",
+        "blind": true
+      },
+      "notes": "Training CAO arts. 11, 12 § 2, 13 § 3 and 15 verified; the agreement of 5 February 2026, annexed to the royal decree of 27 August 2026 (art. 4 § 2), replaces art. 82 § 1 to 31 December 2026 and adds only art. 42/1, leaving arts. 11-15 unchanged. Risk-groups arts. 12-13 verified; age-reading guidance correctly labelled as guidance, not law."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

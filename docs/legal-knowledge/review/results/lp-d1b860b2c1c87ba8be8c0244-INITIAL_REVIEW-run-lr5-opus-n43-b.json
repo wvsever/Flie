@@ -1,0 +1,565 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-d1b860b2c1c87ba8be8c0244",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n43-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "528874d832bfacbfbf148253e62b82732eeda14a",
+  "startedAt": "2026-12-11T04:04:38Z",
+  "completedAt": "2026-12-11T04:08:59Z",
+  "assigned": [
+    "lk-110377b1-8485-4e3d-a7bd-856be708a419",
+    "lk-2b2dca7a-afa3-4341-a868-e4bc8458612b",
+    "lk-4c0758e1-a6d5-407f-b86e-24cff272902b",
+    "lk-4da50b71-aa03-4c62-a61d-d3dfbc2ae778",
+    "lk-9292201f-6ad0-475f-b1c2-eee0cf0b99a3",
+    "lk-940116fc-c2fe-44fd-b947-c654e43af560",
+    "lk-9747ec07-467f-4889-8ef5-66d5a5dcd787",
+    "lk-9a4b9d71-d7be-4442-a816-9feda8d5a654",
+    "lk-bb5b8562-4c48-40a0-ac89-33f9eb0268a4",
+    "lk-ece96708-d8c6-4371-9e52-e46475574612"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-110377b1-8485-4e3d-a7bd-856be708a419",
+      "inputSha256": "2302778885cd3868a7d38a72aa0bac827d07dad51e10bc44ee829f3a376d93e9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4819a2ab68bd4209906f1bc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43f9ce0dcb244d3b48eab490",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64e5cffe60d8112a01a355a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-614438400750d4ea88618e54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-264f6e03578ba20b36661db6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad7d129ea825d1542ad3d7ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50b5ec290cac86673e76c17a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a910bceff0f4254eb4fbd28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8dbfdef2d688257b87aea9eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc1636ff40310e1a9f2150de",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any PC 124 travel amendment not in the archive (only the 2023 and 2026 amendments are archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2302778885cd3868a7d38a72aa0bac827d07dad51e10bc44ee829f3a376d93e9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers under PC 124 and their blue-collar workers (art. 1 of the CAO), made generally binding by the archived royal decree of 6 September 2020.",
+        "blind": true
+      },
+      "notes": "Art. 5 §§ 1-3 and the § 3 table match the 2019 PDF. The archived 2023 (181686) and 2026 (198496) amendments change art. 5 § 4, art. 6, art. 10 and art. 1, not §§ 1-3, and art. 5 has no indexation clause; the 2019 base amounts therefore remain the archived current wording. The bicycle exception still holds under the replaced art. 6 (2023, 2026)."
+    },
+    {
+      "propositionId": "lk-2b2dca7a-afa3-4341-a868-e4bc8458612b",
+      "inputSha256": "6a778adef9dee768ec22fd843678b34be6ef636ce3a503ea97641ff21c9739db",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The action applies the 280-hour limit unconditionally 'under Labour Act art. 26bis § 1bis', but the archived consolidated Labour Act (labour-act-1971, art. 26bis § 1bis) sets the internal limit at 143 hours and allows only 'een collectieve arbeidsovereenkomst die door de Koning algemeen verbindend verklaard is' to raise it. The raise to 280 hours therefore has legal effect only through a royal decree declaring CAO 155213/CO/124 generally binding, which is not archived (legal-sources.md gives a decree of 6 March 2020 from search metadata only, unverified). The limitation also says the statutory limit 'as in force in 2019 was not read' and points to the 2014 CAO's 91/143-hour accession frame, although the archived Labour Act states the 143-hour statutory limit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e7"],
+          "proposedCorrection": "Add a condition: the raise to 280 hours requires the CAO to be declared generally binding by royal decree (Labour Act art. 26bis § 1bis, second sentence; cite labour-act-1971); state that the binding decree is not archived, so the effective date and binding force are unverified, and that otherwise the statutory 143-hour internal limit applies. Replace the 91/143 accession remark with the statutory 143-hour limit from the archived Labour Act.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35148df82e9733aa26c683c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-983c4adb0deff4873e4f408f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b598563343eeff8ddeafc83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc7f4071dd1e6ed5a2da3d6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05bc3b6005ea6dae6bf31998",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree making CAO 155213/CO/124 generally binding (6 March 2020 per register metadata; not archived)",
+        "PC 124 CAO of 29 September 2005 (77062/CO/124), art. 5"
+      ],
+      "attestation": {
+        "propositionSha256": "6a778adef9dee768ec22fd843678b34be6ef636ce3a503ea97641ff21c9739db",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to PC 124 construction employers that mainly do road works imposed at weekends, holidays or night, subject to the unverified binding decree.",
+        "blind": true
+      },
+      "notes": "Scope (road works imposed at weekends, public holidays or night; excluding underground pipes and cables), 280 hours and the 1 July 2019 start match the text. The reference-period inconsistency (art. 5 of the 2005 CAO repealed by art. 14 § 3 of the 2014 CAO; 2014 CAO art. 6 sets 1 April-31 March) is correctly disclosed as unresolved."
+    },
+    {
+      "propositionId": "lk-4c0758e1-a6d5-407f-b86e-24cff272902b",
+      "inputSha256": "1ceb6c9831713f3ca5dff3e0075f7b6f6c55718e909f1ce4e138f3a0ff133b51",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says whether and when the RSZ ceiling reached EUR 0.1579 was not verified, so the applicable amount is unknown. The archived consolidated royal decree of 28 November 1969 (rsz-royal-decree-1969, art. 19, § 2, 4°, second paragraph, c)) sets the ceiling of the flat-rate mobility allowance at EUR 0.1929 per km, inserted by the royal decree of 18 May 2024 (KB 2024-05-18/04, art. 1), in force 1 July 2024. The art. 12 § 4 trigger ('minimaal verhoogd tot € 0,1579') is therefore met at the latest from 1 July 2024: art. 5 § 5 (EUR 0.1579) has taken effect and the EUR 0.1316 transitional regime no longer applies currently. Only the earlier date on which the ceiling first reached EUR 0.1579 is not in an archived text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Cite rsz-royal-decree-1969 art. 19 § 2, 4°, c) (EUR 0.1929, royal decree of 18 May 2024, in force 1 July 2024) and state that art. 5 § 5 applies at the latest from 1 July 2024; keep the EUR 0.1316 regime as historical, with the exact earlier switch date recorded as unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3c723f2d0ab71b83977b92d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e70e0e4e2753fab4c9855d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7fa09f1af2612c418597140",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree that first raised the art. 19 § 2, 4°, c) ceiling to EUR 0.1579 (earlier wording not in the archived consolidation)"
+      ],
+      "attestation": {
+        "propositionSha256": "1ceb6c9831713f3ca5dff3e0075f7b6f6c55718e909f1ce4e138f3a0ff133b51",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers under PC 124 and their blue-collar workers (art. 1 of the CAO), made generally binding by the archived royal decree of 6 September 2020.",
+        "blind": true
+      },
+      "notes": "The deferred-effect rule and the transitional EUR 0.1316 / two-driver / whole-trip provisions match art. 12 § 4 of the 2019 PDF; the defect is the stale 'unknown' trigger status."
+    },
+    {
+      "propositionId": "lk-4da50b71-aa03-4c62-a61d-d3dfbc2ae778",
+      "inputSha256": "d6cd12026e0f1ddfc294b49ec57f3cf99f4cd296b23807b76057d5317716c1e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'If the travel time per trip exceeds 2 hours, there are two drivers' is a separate staffing requirement in art. 5 § 5, not a prerequisite of the corrected mobility allowance; listing it under conditions suggests the allowance depends on it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move the two-driver rule out of conditions (e.g. into the action or a separate note) and keep conditions for the allowance's own prerequisites.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad7d129ea825d1542ad3d7ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a910bceff0f4254eb4fbd28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-264f6e03578ba20b36661db6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50b5ec290cac86673e76c17a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d6cd12026e0f1ddfc294b49ec57f3cf99f4cd296b23807b76057d5317716c1e7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers under PC 124 and their blue-collar workers (art. 1 of the CAO), made generally binding by the archived royal decree of 6 September 2020.",
+        "blind": true
+      },
+      "notes": "Text matches art. 5 §§ 5-6. Art. 5 § 5 was not amended by the archived 2023/2026 agreements. The deferred effect is handled by lk-4c0758e1; per the archived RSZ decree (ceiling EUR 0.1929 from 1 July 2024) the EUR 0.1579 amount applies at least from then."
+    },
+    {
+      "propositionId": "lk-9292201f-6ad0-475f-b1c2-eee0cf0b99a3",
+      "inputSha256": "afeaf907b8f535f295f5a5896243f357e77c6702e56d1f307285be9eb1365aea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c723f2d0ab71b83977b92d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "afeaf907b8f535f295f5a5896243f357e77c6702e56d1f307285be9eb1365aea",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers under PC 124 and their blue-collar workers (art. 1 of the CAO), made generally binding by the archived royal decree of 6 September 2020.",
+        "blind": true
+      },
+      "notes": "Art. 12 §§ 1-3 match the PDF. The archived royal decree of 6 September 2020 (art. 1) declares the 2019 agreement generally binding; the 2023 and 2026 amendments keep its duration and termination terms."
+    },
+    {
+      "propositionId": "lk-940116fc-c2fe-44fd-b947-c654e43af560",
+      "inputSha256": "9589a0b35f549ac5a4af6f065dcd2ae78cfb9433c29488c77d2029419df3c2ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 3 of the archived PC 124 agreement of 5 February 2026 (198496/CO/124, in force 1 January 2026) adds a fourth paragraph to art. 1: travel to and from planned winter trainings gives rise to travel-cost reimbursement and mobility allowance under the agreement. The proposition cites art. 1 for its scope but does not mention this extension.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add that, from 1 January 2026, travel to planned winter trainings is also covered (2026 agreement art. 3; binding decree not archived).",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ecb9ec4a302af2a5bdaebec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-046873c5553234bdf81b9b70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52cfe2e7cc6b5001e5b36441",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8262e0ee12922336ba6a91dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1da68a93dc586a20c53ab09c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2ba45ddbf2eeb0f0158a3b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ee22c1f441bc55334569a5b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree making the 2026 travel amendment (198496/CO/124) generally binding (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "9589a0b35f549ac5a4af6f065dcd2ae78cfb9433c29488c77d2029419df3c2ec",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers under PC 124 and their blue-collar workers (art. 1 of the CAO), made generally binding by the archived royal decree of 6 September 2020.",
+        "blind": true
+      },
+      "notes": "Art. 2 obligation, pick-up point and bicycle substitution match the 2019 PDF; art. 2 itself was not amended by the archived 2023/2026 agreements."
+    },
+    {
+      "propositionId": "lk-9747ec07-467f-4889-8ef5-66d5a5dcd787",
+      "inputSha256": "7d6b717dcaf1bee6ee08eaf170732322f9e097f8f2bb13d9cdb6628bf4ab38fe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-222b8229f807b0af64a20df2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc1636ff40310e1a9f2150de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ee22c1f441bc55334569a5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4819a2ab68bd4209906f1bc3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7d6b717dcaf1bee6ee08eaf170732322f9e097f8f2bb13d9cdb6628bf4ab38fe",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers under PC 124 and their blue-collar workers (art. 1 of the CAO), made generally binding by the archived royal decree of 6 September 2020.",
+        "blind": true
+      },
+      "notes": "Art. 4 matches the PDF and was not amended by the archived 2023/2026 agreements; the scale amounts are rightly left to the separately deposited scales."
+    },
+    {
+      "propositionId": "lk-9a4b9d71-d7be-4442-a816-9feda8d5a654",
+      "inputSha256": "60acbd4bcaf87a638478fc765d47293f6f90d77e8c1e3dc8f1fb0a1e473a010e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7501ccc4566278d7b99bb676",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737caa05983cc18140f14dab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85244ef82725765788e7f837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c04d81409493c53a50f6ece7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-140dbe4cb05ef28e3466cd5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-189c3f2443bd948b13928702",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5a96c0153c34f6189fde5f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05855a55006c11c994b3134c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree making CAO 123592/CO/124 generally binding (10 April 2015 per register metadata; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "60acbd4bcaf87a638478fc765d47293f6f90d77e8c1e3dc8f1fb0a1e473a010e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to PC 124 construction employers wishing to employ students on Saturdays (deposited CAO 123592/CO/124; binding decree not archived).",
+        "blind": true
+      },
+      "notes": "Art. 4 matches. Checked: art. 4, 2° (Saturday ban) of the Act of 6 April 1960 is still in force in the archived consolidation; the Act of 18 May 2026 repealed only art. 4, 1° and art. 4bis. The 2023 agreement (181723) replaced art. 53bis (dropping 'bouwonderwijs') and added art. 8bis to the 2014 student agreement, as the limitation states."
+    },
+    {
+      "propositionId": "lk-bb5b8562-4c48-40a0-ac89-33f9eb0268a4",
+      "inputSha256": "80c7e383c08272324ae342ca6d4a67f8bb3909cfbb452f83f5463010ccd3c528",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e5851a9e49adc33f11df431f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b408f177a0c7fc3829e14a26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1afff080f2d15a104b222dca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0402e8414bda4cacbce3074",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8aa833bce7307c9268be136",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63d2a114ab4a458129ee08e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3de8125b7bcca19d74ec9788",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b58ae6a35eb29b7e06bee24b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c88d93ec392b712f2f892b8f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree making the 2026 travel amendment (198496/CO/124) generally binding (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "80c7e383c08272324ae342ca6d4a67f8bb3909cfbb452f83f5463010ccd3c528",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction employers under PC 124 and their blue-collar workers (art. 1 of the CAO), made generally binding by the archived royal decree of 6 September 2020.",
+        "blind": true
+      },
+      "notes": "43,000 -> 30,000 km (2023 art. 5, from 1 September 2023, made binding by the archived royal decree of 1 September 2024) -> 28,500 km (2026 art. 5, from 1 January 2026); only art. 10, first paragraph was replaced, so the wage and 31 March rules remain. Transition for calendar year 2023 rightly left unresolved."
+    },
+    {
+      "propositionId": "lk-ece96708-d8c6-4371-9e52-e46475574612",
+      "inputSha256": "cb27d7ad720c97bbd9d1557b9ba31f5ec58ad94aa3df10122f731058205bd568",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9df649aa6ff5733ce7b86891",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12060ed289e63dd6dec66a61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a4e6bb684fc0f9040f26060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1182da4cc16037ac6cd8124c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee793ac7622b9a3c29ff5127",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree making CAO 123050/CO/124 generally binding (10 April 2015 per register metadata; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "cb27d7ad720c97bbd9d1557b9ba31f5ec58ad94aa3df10122f731058205bd568",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to PC 124 construction employers adhering under the 2014 working-time agreement (binding decree not archived).",
+        "blind": true
+      },
+      "notes": "The three validity options and the 6-month notice before the end of the art. 6 reference year (1 April-31 March; 1 July-30 June for HVAC and sanitary) match the form and art. 6; art. 14 § 1 gives 1 January 2014. The archived 2023 working-time agreement does not amend the 2014 agreement's arts. 6-7. Observation: the current Labour Act art. 26bis § 1bis sets 143 hours by statute, so the form's 91-to-143 § 1bis raise is now redundant; this does not affect the validity rules."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 42
+  }
+}

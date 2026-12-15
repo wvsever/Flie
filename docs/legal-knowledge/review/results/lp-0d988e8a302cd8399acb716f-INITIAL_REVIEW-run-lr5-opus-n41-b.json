@@ -1,0 +1,848 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-0d988e8a302cd8399acb716f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n41-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "bd3fc79ee88ab4433bbc53b85c178f8b2d6308e8",
+  "startedAt": "2026-12-11T03:49:54Z",
+  "completedAt": "2026-12-11T03:53:46Z",
+  "assigned": [
+    "lk-37729e04-d652-4635-9d60-c67f5b99ee87",
+    "lk-4cdca7b6-f3cc-464e-8882-cf817b56965f",
+    "lk-510c865b-c1e9-480f-b076-0cf8d9f5900f",
+    "lk-70ad6a97-ecfc-4846-b228-2d2211d54eed",
+    "lk-8a076b7d-fc35-44fe-b4c8-4b2a8387ecc9",
+    "lk-97bd6450-8ae7-420f-bd35-e9bff2754e74",
+    "lk-b5cfa4a8-c35e-4b9b-ae41-b2d39c0fd043",
+    "lk-d27f29c3-54d8-4b9d-846a-ef7621b5d3dd",
+    "lk-eb70b8c0-8ef3-4953-86a7-10193728baf3",
+    "lk-ec262ecf-1e1b-43e0-a0b6-aebccd539101"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-37729e04-d652-4635-9d60-c67f5b99ee87",
+      "inputSha256": "081ec6fcf7a988e2e06e94c07f5c423cfd1af41504ab0fa6aec3143e41cdd73c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Stale limitation: the first limitation says no royal decree making the 2014 travel-cost agreement (123377/CO/124) generally binding is among the archived sources. It is archived: pc124-travel-cao-binding-2015-04-10 (royal decree of 10 April 2015, Belgian Official Gazette of 6 May 2015, Ed. 2, p. 24712), whose art. 1 makes the agreement of 12 June 2014 on travel costs generally binding and whose annex reproduces it (registered 16 September 2014 under 123377/CO/124). Under art. 32 of the Act of 5 December 1968 the decree takes effect from the agreement's entry into force (1 July 2014), less than one year before publication, so the agreement bound all PC 124 employers and manual workers for its whole life (1 July 2014 - 30 November 2019). No claim changes, but the binding status is the legal status of this historical rule.",
+          "resolution": "OPEN",
+          "missingSource": "pc124-travel-cao-binding-2015-04-10 (art. 1, passage p-4746db85f08f33c27ef4746f; Gazette header p-3dd5dc2ffa780e7d52e631c4)",
+          "proposedCorrection": "Replace the sentence 'No royal decree making the 2014 agreement generally binding is among the archived sources, so its binding status ... was not verified' by: 'It was made generally binding by the royal decree of 10 April 2015 (Belgian Official Gazette of 6 May 2015), archived as pc124-travel-cao-binding-2015-04-10; under art. 32 of the Act of 5 December 1968 that decree has effect from 1 July 2014.' Optionally cite the decree's art. 1 passage p-4746db85f08f33c27ef4746f. Also update limitation 2: the archived amending agreement of 11 February 2016 (pc124-cao-2016-02-11-travel-baremas, 132620/CO/124, from 1 February 2016) only replaces art. 3, second paragraph (Mappy replaced by Google Maps from 1 February 2016) and annexes new scales A and B; its annexed mobility amounts are unchanged (EUR 0.0516 passenger and EUR 0.1316 driver at 1 km, EUR 18.7980 and EUR 34.2160 at 260 km, i.e. EUR 0.0723 and EUR 0.1316 per km; train 39 km EUR 3.3930 = 39 x EUR 0.0870). Later 2014-2019 scale documents are not archived.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c0feb78f18b845b6f432a69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bec3c5dc9ce277027d7cfd9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1a9757e52a3e8c61431a4ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c31e6888f673350d891241db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f91e917284f34772f988015d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "081ec6fcf7a988e2e06e94c07f5c423cfd1af41504ab0fa6aec3143e41cdd73c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The source agreements apply to employers under Joint Committee 124 (construction) and the manual workers they employ (art. 1), so they reach a Belgian construction company in PC 124 for the historical period 1 July 2014 - 30 November 2019 stated in the proposition.",
+        "blind": true
+      },
+      "notes": "Art. 5 of the 2014 travel CAO read in full (pdftotext of the archived PDF): 10 km threshold for all kilometres, train EUR 0.0870/km, eight distance bands EUR 0.0516-0.0723, driver EUR 0.1316 from the first km, two drivers over 2 hours, driver without passengers gets the passenger rate, at-least-equivalent existing arrangements kept; all claims entailed. Replacement by the 2019 CAO (art. 12 §§1-2) from 1 December 2019 confirmed; §3 retroactivity concerns only arts. 1 and 10 of the 2019 CAO. One MINOR stale limitation (binding decree archived)."
+    },
+    {
+      "propositionId": "lk-4cdca7b6-f3cc-464e-8882-cf817b56965f",
+      "inputSha256": "9772a692ff93664c547b3d326da72cc0e6bf4a7678d1da3c1c336e16248e03e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Stale limitation: the first limitation says no royal decree making the 2014 travel-cost agreement (123377/CO/124) generally binding is among the archived sources. It is archived: pc124-travel-cao-binding-2015-04-10 (royal decree of 10 April 2015, Belgian Official Gazette of 6 May 2015, Ed. 2, p. 24712), whose art. 1 makes the agreement of 12 June 2014 on travel costs generally binding and whose annex reproduces it (registered 16 September 2014 under 123377/CO/124). Under art. 32 of the Act of 5 December 1968 the decree takes effect from the agreement's entry into force (1 July 2014), less than one year before publication, so the agreement bound all PC 124 employers and manual workers for its whole life (1 July 2014 - 30 November 2019). No claim changes, but the binding status is the legal status of this historical rule.",
+          "resolution": "OPEN",
+          "missingSource": "pc124-travel-cao-binding-2015-04-10 (art. 1, passage p-4746db85f08f33c27ef4746f; Gazette header p-3dd5dc2ffa780e7d52e631c4)",
+          "proposedCorrection": "Replace the sentence 'No royal decree making the 2014 agreement generally binding is among the archived sources, so its binding status ... was not verified' by: 'It was made generally binding by the royal decree of 10 April 2015 (Belgian Official Gazette of 6 May 2015), archived as pc124-travel-cao-binding-2015-04-10; under art. 32 of the Act of 5 December 1968 that decree has effect from 1 July 2014.' Optionally cite the decree's art. 1 passage p-4746db85f08f33c27ef4746f. Also update limitation 2: art. 9 of the replacing agreement of 30 September 2019 (pc124-cao-2019-09-30-travel) keeps the pay-slip statement, the monthly written detail per day and the individual or collective waiver, without the 30 September 2014 reconfirmation clause; the 2023 and 2026 amendments were not checked for art. 9.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-190af72816ebb5acbf75e08b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aafdf4872ab8939051bf44ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34b15f19e5fb6ddd3504e932",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9772a692ff93664c547b3d326da72cc0e6bf4a7678d1da3c1c336e16248e03e6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The source agreements apply to employers under Joint Committee 124 (construction) and the manual workers they employ (art. 1), so they reach a Belgian construction company in PC 124 for the historical period 1 July 2014 - 30 November 2019 stated in the proposition.",
+        "blind": true
+      },
+      "notes": "Art. 9 of the 2014 travel CAO entails every claim (pay slip, monthly written detail per day by the art. 3 method with amount granted, first for July 2014, waiver individually or by the union delegation, reconfirmation by 30 September 2014). Replacement from 1 December 2019 confirmed. One MINOR stale limitation (binding decree archived; 2019 CAO keeps the duty)."
+    },
+    {
+      "propositionId": "lk-510c865b-c1e9-480f-b076-0cf8d9f5900f",
+      "inputSha256": "adfe676b6cc33aaa265537f74a2bb3871cdb065f29a2c29237fad56e2769d21c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "explanation": "The French posting sheet gives 1 January 2009 for agreement 123570, against art. 15 of the agreement, its binding decree's annex and the EN/NL sheets (1 July 2014). The proposition correctly takes the instrument's date. This guidance error is not recorded in the open-question register Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d, where comparable posting-sheet date errors (row 59) are kept as documentation only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e12", "e27"],
+          "proposedCorrection": "Optionally add a documentation-only row to Q-e694eb3e (FR posting sheet 1 January 2009 vs. art. 15 of 123570: 1 July 2014). No proposition change needed."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-477c493de4364d36d50e2b60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b42c5c5e1624312c1f06590e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5667e278739321fae39d34b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3e6aa8505422bb9cbdec621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9465024ee3ca76d85f4b172c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96fb8e07d1421538dc84a3f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a870c1b45e7d3a0799c769cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7e1aa2f4aacb1961feeb337",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f121f79560c13055d43ef34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5de34b6f9f8ab9ab550d87ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4450e199c96195c8fbfb7918",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-217e707b42c30b48cca0c5cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb71579dab24306c596eab3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7c24ccf32523a0794b6c081",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b3f3f55c4cf977d0fece055",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4962b864d41cbe12267d8ccc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8c1742789f3c973337305d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3ae467862c992d21a3236fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7887b7561a443442f336a316",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "adfe676b6cc33aaa265537f74a2bb3871cdb065f29a2c29237fad56e2769d21c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The source agreements apply to employers under Joint Committee 124 (construction) and the manual workers they employ (art. 1), so they reach a Belgian construction company in PC 124; arts. 13-14 of agreement 123570 are unchanged by the archived 2019, 2020 and 2022 amendments, which touch only arts. 5, 6 and add 11bis (asbestos waste).",
+        "blind": true
+      },
+      "notes": "Team-leader rule (art. 14, both 10% rules and the definition) and foreman 20% above category IV (art. 13) entailed by the deposited agreement and the Gazette annex of the binding decree of 10 April 2015 (Gazette 29 April 2015); art. 32 application correct (effect 1 July 2014, within one year of publication). Hourly amounts come from FPS guidance and are labelled as such. Checked the 2022 amendment text (art. 11bis on asbestos waste only)."
+    },
+    {
+      "propositionId": "lk-70ad6a97-ecfc-4846-b228-2d2211d54eed",
+      "inputSha256": "327a2a7a117d8ff526002d2346d509a4838ac223feda230a1c83e78fbf30d252",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Stale limitation: the first limitation says no royal decree making the 2014 travel-cost agreement (123377/CO/124) generally binding is among the archived sources. It is archived: pc124-travel-cao-binding-2015-04-10 (royal decree of 10 April 2015, Belgian Official Gazette of 6 May 2015, Ed. 2, p. 24712), whose art. 1 makes the agreement of 12 June 2014 on travel costs generally binding and whose annex reproduces it (registered 16 September 2014 under 123377/CO/124). Under art. 32 of the Act of 5 December 1968 the decree takes effect from the agreement's entry into force (1 July 2014), less than one year before publication, so the agreement bound all PC 124 employers and manual workers for its whole life (1 July 2014 - 30 November 2019). No claim changes, but the binding status is the legal status of this historical rule.",
+          "resolution": "OPEN",
+          "missingSource": "pc124-travel-cao-binding-2015-04-10 (art. 1, passage p-4746db85f08f33c27ef4746f; Gazette header p-3dd5dc2ffa780e7d52e631c4)",
+          "proposedCorrection": "Replace the sentence 'No royal decree making the 2014 agreement generally binding is among the archived sources, so its binding status ... was not verified' by: 'It was made generally binding by the royal decree of 10 April 2015 (Belgian Official Gazette of 6 May 2015), archived as pc124-travel-cao-binding-2015-04-10; under art. 32 of the Act of 5 December 1968 that decree has effect from 1 July 2014.' Optionally cite the decree's art. 1 passage p-4746db85f08f33c27ef4746f. Optionally add that the archived amending agreement of 11 February 2016 (pc124-cao-2016-02-11-travel-baremas) is an instance of the art. 4 rail-tariff adaptation: new scales A and B from 1 February 2016, and art. 3, second paragraph, replaced (Google Maps instead of Mappy from 1 February 2016).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0597d7b5821035a50f7fed70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2ddd8d42ba98806af9fdeb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c0feb78f18b845b6f432a69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bec3c5dc9ce277027d7cfd9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "327a2a7a117d8ff526002d2346d509a4838ac223feda230a1c83e78fbf30d252",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The source agreements apply to employers under Joint Committee 124 (construction) and the manual workers they employ (art. 1), so they reach a Belgian construction company in PC 124 for the historical period 1 July 2014 - 30 November 2019 stated in the proposition.",
+        "blind": true
+      },
+      "notes": "Art. 4 of the 2014 travel CAO (reimbursement from the first km, weekly scale A by rail-card distance, weekly scale B by actual total daily distance, adaptation at each rail-tariff change, separate calculation and addition for combined modes) entails all claims. One MINOR stale limitation (binding decree archived)."
+    },
+    {
+      "propositionId": "lk-8a076b7d-fc35-44fe-b4c8-4b2a8387ecc9",
+      "inputSha256": "8635c38b58bd8c2d6deb88d784dd00e942f73dfbc0c786896446079510372827",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Stale limitation: the first limitation says no royal decree making the 2014 travel-cost agreement (123377/CO/124) generally binding is among the archived sources. It is archived: pc124-travel-cao-binding-2015-04-10 (royal decree of 10 April 2015, Belgian Official Gazette of 6 May 2015, Ed. 2, p. 24712), whose art. 1 makes the agreement of 12 June 2014 on travel costs generally binding and whose annex reproduces it (registered 16 September 2014 under 123377/CO/124). Under art. 32 of the Act of 5 December 1968 the decree takes effect from the agreement's entry into force (1 July 2014), less than one year before publication, so the agreement bound all PC 124 employers and manual workers for its whole life (1 July 2014 - 30 November 2019). No claim changes, but the binding status is the legal status of this historical rule.",
+          "resolution": "OPEN",
+          "missingSource": "pc124-travel-cao-binding-2015-04-10 (art. 1, passage p-4746db85f08f33c27ef4746f; Gazette header p-3dd5dc2ffa780e7d52e631c4)",
+          "proposedCorrection": "Replace the sentence 'No royal decree making the 2014 agreement generally binding is among the archived sources, so its binding status ... was not verified' by: 'It was made generally binding by the royal decree of 10 April 2015 (Belgian Official Gazette of 6 May 2015), archived as pc124-travel-cao-binding-2015-04-10; under art. 32 of the Act of 5 December 1968 that decree has effect from 1 July 2014.' Optionally cite the decree's art. 1 passage p-4746db85f08f33c27ef4746f.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7b48f22c0e61087a1fe0bf73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75dc61cd48a8faeac3eb6436",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e3e1c4b4a839d5e46623338",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d16d0918e065840649fb6f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0597d7b5821035a50f7fed70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c31e6888f673350d891241db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f91e917284f34772f988015d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48a2d0387d149e449c02f16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8635c38b58bd8c2d6deb88d784dd00e942f73dfbc0c786896446079510372827",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The source agreements apply to employers under Joint Committee 124 (construction) and the manual workers they employ (art. 1), so they reach a Belgian construction company in PC 124 for the historical period 1 July 2014 - 30 November 2019 stated in the proposition.",
+        "blind": true
+      },
+      "notes": "Art. 2 §§ 1-2 and art. 6 of the 2014 travel CAO entail all claims (own means unless an employer vehicle; rail-tariff reimbursement plus mobility allowance; employer vehicle: reimbursement home-to-pick-up point and mobility allowance for the whole trip; bicycle allowance EUR 0.22/km instead of both). One MINOR stale limitation (binding decree archived)."
+    },
+    {
+      "propositionId": "lk-97bd6450-8ae7-420f-bd35-e9bff2754e74",
+      "inputSha256": "fb0642b6f6fd807768a4b6a52a3cbaaa795280b5ef7c9f1e09e9560ad72ee23b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "Stale limitation: the update of 9 December says the royal decree binding the amendment of 30 September 2019 (155214) is not archived. It is archived as pc124-cao-binding-2020-03-06-worker-categories-155214 (royal decree of 6 March 2020, Gazette of 13 May 2020), and proposition lk-510c865b already records that it only adds an indent to art. 5 (category IA). No claim changes.",
+          "resolution": "OPEN",
+          "missingSource": "pc124-cao-binding-2020-03-06-worker-categories-155214",
+          "proposedCorrection": "Replace 'Still open: the royal decree binding the amendment of 30 September 2019 (155214 ...) is not archived' by a note that it is archived as pc124-cao-binding-2020-03-06-worker-categories-155214 (Gazette of 13 May 2020) and touches only art. 5; keep 'amendments after 2022 were not searched for'.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4450e199c96195c8fbfb7918",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-217e707b42c30b48cca0c5cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b64a89200ca7adeb71294a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29428bb129ef0b7681e39688",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d88f10bd1a5b74549c3e4950",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7207cce3b408a1f752c3ca3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-329bf2281c057d8c08e6b249",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2141938c9f7229aa9628aa59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7c24ccf32523a0794b6c081",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b3f3f55c4cf977d0fece055",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb71579dab24306c596eab3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fb0642b6f6fd807768a4b6a52a3cbaaa795280b5ef7c9f1e09e9560ad72ee23b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The source agreements apply to employers under Joint Committee 124 (construction) and the manual workers they employ (art. 1), so they reach a Belgian construction company in PC 124; arts. 7, 9 and 13 of agreement 123570 are not touched by the archived 2019, 2020 and 2022 amendments (arts. 5, 6 and new 11bis only).",
+        "blind": true
+      },
+      "notes": "Art. 15 (entry into force 1 July 2014, replacing chapters 3, 4 and 9 of the 2011 CAO), art. 7 (drivers of commercial vehicles under 18 t payload: II A), art. 9 (listed machines of at least 50 hp, two years' practice: category IV wage) and art. 13 (foreman +20% over IV) entail the claims; binding decree of 10 April 2015 and art. 32 application correct. One MINOR stale limitation."
+    },
+    {
+      "propositionId": "lk-b5cfa4a8-c35e-4b9b-ae41-b2d39c0fd043",
+      "inputSha256": "edeeabc6788d559f038ff1b74129c4f5082ae2d95be9308ee358acce37b1f7e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The limitation leaves open whether later wage-scale agreements replaced these provisions. The archived amending agreements of 10 December 2015, 29 June 2017, 9 July 2019, 1 December 2021, 26 June 2023 and 19 March 2026 (binding decrees pc124-wage-scales-cao-binding-2016-12-12, -2018-01-31, -2019-12-03, -2022-06-26, -2024-01-08, -2026-09-15) amend only art. 4 (wage increases) and art. 10 (students) and add art. 8/1 (health surveillance during working time, travel costs on the employer, from 1 April 2026). Art. 8 and art. 12 are unchanged, so the rule is current in the archived wording.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally replace 'Later PC 124 wage-scale agreements are archived and may restate or replace these provisions; not verified' by the list above, and mention the related new art. 8/1 (from 1 April 2026)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4201cf4db5d745f8b6a5a51d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a8d8c40e2c3d3fe193063c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c849da16ffff2bbb9d632a5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50d1d36c23e06542a67624c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d14c4c85f2294f2cc4aa42de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16d766f080b81116eb48f38d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a880f9acbe212a7b0502709e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80e995ec7a4cae6e572a3589",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "edeeabc6788d559f038ff1b74129c4f5082ae2d95be9308ee358acce37b1f7e7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The source agreements apply to employers under Joint Committee 124 (construction) and the manual workers they employ (art. 1), so they reach a Belgian construction company in PC 124; art. 8 of agreement 123027 is unchanged by the archived amending agreements up to 19 March 2026.",
+        "blind": true
+      },
+      "notes": "Art. 8 of the 2014 wage-scales CAO entails the cost and paid-time rule and the loading exception (at most 5 minutes); art. 12 suspends the exception until a royal decree under art. 19 of the Labour Act, stated correctly and left open in the limitation. Whether that decree exists is unverified (not archived as such)."
+    },
+    {
+      "propositionId": "lk-d27f29c3-54d8-4b9d-846a-ef7621b5d3dd",
+      "inputSha256": "ce27547a5ca8b1e842771a032aa4c4f0cfccb814f6a635fe45a1d1c11f37399e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "Art. 6 of agreement 123027 (index rule for pay periods not starting on the first of the month) is not touched by any of the archived amending agreements (2015, 2017, 2019, 2021, 2023, 2026), which amend only arts. 4 and 10 and add art. 8/1; the FPS posting sheet (Last modification 13/10/2026) still cites it. The 2011 art. 15 evidence is the replaced predecessor (chapter 6 replaced from 1 July 2014); the timing entry does not distinguish the two periods.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally state in the timing entry that the rule appears in art. 15 of the 2011 agreement until 30 June 2014 and in art. 6 of agreement 123027 from 1 July 2014, unchanged by the archived amendments up to 19 March 2026."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e55107a8ab6cbc72fc33d770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e29c0be8b5c788a4b5cd25a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d48ef158b3134fc1a7f694a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa88866bd7cee8dae0482d51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64a517a5a4a1f6a076f1cd83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d115634e2d313f82fcc5d572",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ce27547a5ca8b1e842771a032aa4c4f0cfccb814f6a635fe45a1d1c11f37399e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The source agreements apply to employers under Joint Committee 124 (construction) and the manual workers they employ (art. 1), so they reach a Belgian construction company in PC 124; the rule is in art. 6 of agreement 123027, generally binding by the royal decree of 10 April 2015 and unchanged by the archived amendments.",
+        "blind": true
+      },
+      "notes": "Art. 15 (2011) and art. 6 (2014) read; actor, action and condition entailed. Current wording confirmed against the archived amending agreements."
+    },
+    {
+      "propositionId": "lk-eb70b8c0-8ef3-4953-86a7-10193728baf3",
+      "inputSha256": "2e00ef58e163182e93ed99846cc822b21777efad503dc94fd767c67764530744",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Stale limitation: the first limitation says no royal decree making the 2014 travel-cost agreement (123377/CO/124) generally binding is among the archived sources. It is archived: pc124-travel-cao-binding-2015-04-10 (royal decree of 10 April 2015, Belgian Official Gazette of 6 May 2015, Ed. 2, p. 24712), whose art. 1 makes the agreement of 12 June 2014 on travel costs generally binding and whose annex reproduces it (registered 16 September 2014 under 123377/CO/124). Under art. 32 of the Act of 5 December 1968 the decree takes effect from the agreement's entry into force (1 July 2014), less than one year before publication, so the agreement bound all PC 124 employers and manual workers for its whole life (1 July 2014 - 30 November 2019). No claim changes, but the binding status is the legal status of this historical rule.",
+          "resolution": "OPEN",
+          "missingSource": "pc124-travel-cao-binding-2015-04-10 (art. 1, passage p-4746db85f08f33c27ef4746f; Gazette header p-3dd5dc2ffa780e7d52e631c4)",
+          "proposedCorrection": "Replace the sentence 'No royal decree making the 2014 agreement generally binding is among the archived sources, so its binding status ... was not verified' by: 'It was made generally binding by the royal decree of 10 April 2015 (Belgian Official Gazette of 6 May 2015), archived as pc124-travel-cao-binding-2015-04-10; under art. 32 of the Act of 5 December 1968 that decree has effect from 1 July 2014.' Optionally cite the decree's art. 1 passage p-4746db85f08f33c27ef4746f. Also mention the archived amending agreement of 11 February 2016 (132620/CO/124, pc124-cao-2016-02-11-travel-baremas), which amended art. 3 and the scales during the agreement's life.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5f1435077f86f1b3a1164769",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b48f22c0e61087a1fe0bf73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2915084e2999628771dc720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-898cb4f327f3aeec17cd45a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb953e0223bae1ca12747afc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2e00ef58e163182e93ed99846cc822b21777efad503dc94fd767c67764530744",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The source agreements apply to employers under Joint Committee 124 (construction) and the manual workers they employ (art. 1), so they reach a Belgian construction company in PC 124 for the historical period 1 July 2014 - 30 November 2019 stated in the proposition.",
+        "blind": true
+      },
+      "notes": "Art. 11 of the 2014 travel CAO (1 July 2014, replaces chapter 15 of the 2011 CAO, indefinite, six months' notice by registered letter to the chair) and art. 12 §§ 1-2 of the 2019 CAO (in force 1 December 2019, replaces the 2014 CAO) entail all claims. One MINOR stale limitation (binding decree archived)."
+    },
+    {
+      "propositionId": "lk-ec262ecf-1e1b-43e0-a0b6-aebccd539101",
+      "inputSha256": "acdc08b3beceb7dfffb58f41700c5e13705d59c931c37bd62ac87151f5f871ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-80e995ec7a4cae6e572a3589",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50d1d36c23e06542a67624c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d14c4c85f2294f2cc4aa42de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d115634e2d313f82fcc5d572",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46c606233bc1c5a34143a3b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4201cf4db5d745f8b6a5a51d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "acdc08b3beceb7dfffb58f41700c5e13705d59c931c37bd62ac87151f5f871ec",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The source agreements apply to employers under Joint Committee 124 (construction) and the manual workers they employ (art. 1), so they reach a Belgian construction company in PC 124; the restated card and equal-pay paragraphs are not touched by the archived amending agreements up to 19 March 2026.",
+        "blind": true
+      },
+      "notes": "Art. 11 (entry into force 1 July 2014, replacing chapters 2, 5, 6, 7 and 8 of the 2011 CAO, six months' notice) and the stamp-card and equal-pay paragraphs entail the claims; binding decree of 10 April 2015 recorded. The archived amending agreements change only arts. 4 and 10 and add art. 8/1."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17,
+      "detail": "exit 0; no error or warning for the 10 assigned propositions (only version-window warnings for unrelated records)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6233 records, 151 edges: 0 errors, 2 warnings (unrelated records), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  },
+  "notes": "Blind initial review. All 10 PASS; open MINOR stale-limitation findings on the five 2014 travel-cost propositions (binding royal decree of 10 April 2015 is archived as pc124-travel-cao-binding-2015-04-10) and on lk-97bd6450 (binding decree of 155214 archived); INFO notes on current wording. Full source texts were read with pdftotext/HTML stripping in a private scratch directory."
+}

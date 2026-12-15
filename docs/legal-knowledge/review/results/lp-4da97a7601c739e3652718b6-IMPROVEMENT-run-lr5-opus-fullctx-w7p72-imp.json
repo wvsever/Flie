@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4da97a7601c739e3652718b6",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w7p72-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "25f59cdc337f825e57c7359b942228813fdefcee",
+  "startedAt": "2026-12-12T01:21:08Z",
+  "completedAt": "2026-12-12T01:22:30Z",
+  "assigned": ["lk-f838fc1a-9be7-4798-aa47-1a8415c9ec61"],
+  "items": [
+    {
+      "propositionId": "lk-f838fc1a-9be7-4798-aa47-1a8415c9ec61",
+      "inputSha256": "6581d86755f699a2ac9ea651fe75a6e088ef77a437fdc8007a937f692c9fe0ec",
+      "outputSha256": "ba479e5ef88643cf27aaf82c6b61ad0f43ea923c6b8ad250a15891ac298777c3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The actor and action present art. 26, § 3 as the definition of an employer's own social debts in the withholding and joint-liability scheme, although §§ 1, 2 and 2/1 that it served are repealed (W 2018-12-21/49, art. 47, in force 1 April 2019) and art. 30bis, § 3, of the Act of 27 June 1969 defines own social debts itself, including sums due to a Fonds voor bestaanszekerheid; the decree list covers only RSZ items.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Reframe the title and actor as a residual decree list whose referring paragraphs are repealed; state that art. 30bis, § 3 governs for the scheme and includes subsistence-fund debts; link the record stating art. 30bis, § 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: passage p-145561728582102427be2593 shows §§ 1, 2 and 2/1 as '[3 ...]3' with note (3) W 2018-12-21/49, art. 47, in force 01-04-2019; the Act's art. 30bis (p-2e81f493b150b2b7a3791242) reads 'Men verstaat onder eigen sociale schulden, de sommen die verschuldigd kunnen zijn aan de Rijksdienst voor de Sociale Zekerheid of aan een Fonds voor bestaanszekerheid ... in zijn hoedanigheid van werkgever'. Title, actor and action reframed as a residual decree list that is not the art. 30bis definition; limitation added pointing to lk-779d3696-bfdc-4084-9c84-e2ecd192aafc and warning not to use the list for (sub)contractor checks; review set to null.",
+          "resolutionEvidence": ["e1", "p-145561728582102427be2593", "p-2e81f493b150b2b7a3791242"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The list cites art. 29bis of the Act of 27 June 1969, repealed by L 2015-07-20/13, art. 5 (in force 1 September 2015); the record does not note that the reference is spent.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation that art. 29bis is repealed from 1 September 2015 and the reference is spent.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in social-security-act-1969-fr art. 29bis (p-5a18c123b674269dd345d29d: 'Abrogé par L 2015-07-20/13, art. 5; En vigueur : 01-09-2015'); limitation added.",
+          "resolutionEvidence": ["e2", "p-5a18c123b674269dd345d29d"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The list cites fixed indemnities under art. 29bis of the Act of 27 June 1969, which is repealed (L 2015-07-20/13, art. 5, in force 1 September 2015).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation that art. 29bis of the Act was repealed from 1 September 2015, so that reference is spent.",
+          "resolutionNote": "Same correction as f2: limitation added citing p-5a18c123b674269dd345d29d.",
+          "resolutionEvidence": ["e2", "p-5a18c123b674269dd345d29d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-145561728582102427be2593",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a18c123b674269dd345d29d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 21 December 2018 (W 2018-12-21/49) repealing art. 26, §§ 1 to 2/1 (not archived)"
+      ],
+      "notes": "Reframed as a residual decree list, not the art. 30bis definition; repeal of §§ 1-2/1 and of art. 29bis recorded; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 12
+  }
+}

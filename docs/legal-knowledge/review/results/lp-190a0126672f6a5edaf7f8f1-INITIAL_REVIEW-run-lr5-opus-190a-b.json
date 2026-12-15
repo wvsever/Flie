@@ -1,0 +1,608 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-190a0126672f6a5edaf7f8f1",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-190a-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "22ad07c502e794f31a6ae049391c67b82c444e42",
+  "startedAt": "2026-12-10T20:58:29Z",
+  "completedAt": "2026-12-10T21:03:05Z",
+  "assigned": [
+    "lk-142d8f47-64ae-4bfb-ba61-ba39c15c7cc7",
+    "lk-1bd810b9-2e18-4806-bb5e-09238ad94274",
+    "lk-24408323-d8ea-4863-bf50-2b201af34679",
+    "lk-25d1425c-41a5-43fd-b946-44c12c8365d3",
+    "lk-2f6e6e02-cf40-4c6f-8db2-2b7d4a361f63",
+    "lk-3207f2db-aa03-433b-9a2d-46a343529e03",
+    "lk-32193c22-fd30-45be-a27c-93517e34b6f8",
+    "lk-3809a75d-2e02-474e-baf9-ac8efc4d44db",
+    "lk-3a9f5bf7-5c62-4c8e-a45d-c83e8abadd98",
+    "lk-44b7be03-a5a8-4183-abfb-8233d92cfc95"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-142d8f47-64ae-4bfb-ba61-ba39c15c7cc7",
+      "inputSha256": "68bae1da0e199abe6c2b524ecaf7c4190cb8403687b54425070e3a1e7ae9b8e8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. X.2-11 § 2, first paragraph, makes the person charged with the reception perform the tasks of art. I.2-11, second paragraph, 9°. That archived provision (p-3fc67eed0a3aa60eeebd906a) requires organising the reception of each new worker, designating an experienced worker to accompany him, and having the designated line member sign under his name a document showing that the necessary information and instructions were given. The proposition omits this duty, cites only the second paragraph of § 2 (the workstation sheet or register may serve as that document) and states in its limitations that art. I.2-11 was not read although it is archived. A reader, or a Flie onboarding checklist built on it, would miss the mentor designation and the signed reception document, which are the core of the agency-worker reception record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add an evidence quote from X.2-11 § 2 first paragraph ('De persoon belast met het onthaal bedoeld in § 1, oefent de taken uit bedoeld in artikel I.2-11, tweede lid, 9') and from art. I.2-11, second paragraph, 9° (p-3fc67eed0a3aa60eeebd906a); add to the action and title that the reception person organises the reception, designates an experienced worker to accompany the agency worker and signs under his name a document showing the information and instructions were given, for which the workstation sheet or a register with its identification number may serve; drop the 'I.2-11 not read' limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The workstation-sheet clause is an alternative means of meeting the signed-document duty, not a condition of the reception obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Move the clause into the action as the permitted form of the reception document once that document duty is stated."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f40b2c7d1a27abe42b5ffefe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04fca2c22aca0347d32e240c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. X.2-10, prior measures before each new activity; separate obligation."
+        },
+        {
+          "passageId": "p-96abc1599e236e48d373ee35",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. X.2-12, tasks of the internal or external service."
+        },
+        {
+          "passageId": "p-3fc67eed0a3aa60eeebd906a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. I.2-11, second paragraph, 9°: content of the reception task referred to by X.2-11 § 2; read in the archived text and omitted by the proposition."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "68bae1da0e199abe6c2b524ecaf7c4190cb8403687b54425070e3a1e7ae9b8e8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that takes agency workers is a user within Title X.2 (arts. X.2-1 and X.2-2, 2°), so the reception duties apply to it.",
+        "blind": true
+      },
+      "notes": "Section 1 and 3 claims are entailed; the reception-document and mentor duty of § 2 is missing."
+    },
+    {
+      "propositionId": "lk-1bd810b9-2e18-4806-bb5e-09238ad94274",
+      "inputSha256": "34130ff9baeec00fab552040b3632cf7cab89c75c8aac3079721f0e4ff4e3a6e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-09b6008e51af2a9473e64f65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-690dc0e78e656e6b099b5ee3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. IV.5-14, training content referred to by IV.5-15."
+        },
+        {
+          "passageId": "p-82f621a833e856a9a8297de7",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. IV.5-16, rope techniques; different subject."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "34130ff9baeec00fab552040b3632cf7cab89c75c8aac3079721f0e4ff4e3a6e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies erect, alter and work on scaffolds, and Book IV title 5 applies to every employer providing work equipment for temporary work at height.",
+        "blind": true
+      },
+      "notes": "Both sentences of art. IV.5-15 are rendered faithfully; IV.5-9 and IV.5-10 (scheme and instruction note drawn up by the competent person) confirmed in the archive."
+    },
+    {
+      "propositionId": "lk-24408323-d8ea-4863-bf50-2b201af34679",
+      "inputSha256": "8909ecf8f6e22f7b83aa3650054a253cb26b04e161824234d347ff6e1e2f6966",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The protected class 'jongeren op het werk' is defined in art. X.3-2, 1° (p-71df9f8316b0b7b1d33e37b7): a) persons aged 15 to 18 no longer subject to full-time compulsory schooling, but also, without an age limit, b) apprentices under a learning contract, c) persons in a training pathway, d) pupils or students whose programme includes work in the educational institution and e) student workers under a student employment contract. The proposition never states this definition; its title and the limitation ('a worker flagged as young') read as an age-under-18 test, while the ban applies to apprentices, trainees and student workers of any age unless the X.3-10 or X.3-11 conditions are met. For a construction company employing apprentices and summer student workers this changes who the prohibition covers.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite art. X.3-2, 1°, a) to e) and state in the actor/scope that 'young workers' means those five categories (only category a) is age-bounded, 15 to 18); adjust the Flie limitation so a warning keys on the category (apprentice, training pathway, pupil, student worker, or 15-18) rather than age alone.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception summary omits that X.3-10 § 1 also requires specific training, effective and supervised prevention measures and presence of an experienced worker, and that X.3-11 requires a matching field of study and prior advice of the Committee and the prevention adviser; it says 'under conditions' and defers to a separate proposition, which is acceptable but the cumulative nature (all conditions) should be stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14", "e15", "e16"],
+          "proposedCorrection": "State that each derogation requires all conditions of the article cumulatively and link the separate proposition with an EXCEPTION_TO edge."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-99eee061294d1ca3cbfbc025",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-756750023d19028d94712db4",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Derogation for categories a) to d)."
+        },
+        {
+          "passageId": "p-62176f84d4d93e814357c1a1",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Derogation for student workers aged 18 or more."
+        },
+        {
+          "passageId": "p-c802d3517209b09f3bb7fae9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. X.3-7, information and reception of young workers."
+        },
+        {
+          "passageId": "p-fa4e8f1464556d357cdbae32",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. X.3-9 repealed with effect from 30 June 2019."
+        },
+        {
+          "passageId": "p-016aa41f3613553dd0a09e31",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. X.3-11/1, separate ban on motorised handling equipment for student workers."
+        },
+        {
+          "passageId": "p-71df9f8316b0b7b1d33e37b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. X.3-2 definitions read in the archive; not cited by the proposition."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Codex annex X.3-1 (lists A, B and C): the Justel consolidation shows only 'Beeld niet opgenomen', see Belgian Official Gazette 2 June 2017 p. 61209, amended by royal decrees of 22 May 2019 and 2 July 2023; which construction tasks are listed could not be checked."
+      ],
+      "attestation": {
+        "propositionSha256": "8909ecf8f6e22f7b83aa3650054a253cb26b04e161824234d347ff6e1e2f6966",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies employ apprentices, trainees and student workers who fall within art. X.3-2, and annex X.3-1 covers dangerous agents, processes and places common on sites.",
+        "blind": true
+      },
+      "notes": "Prohibition text and amendment (2019) correctly rendered; definition of the protected class missing."
+    },
+    {
+      "propositionId": "lk-25d1425c-41a5-43fd-b946-44c12c8365d3",
+      "inputSha256": "bd82f52b062b730d5313959e70f949c7debc153c81a4ededd53c9f22626a097c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The occupational physician's power to set other rest or seated-work times is a derogation from the § 3 minimum and timing, not a condition of the obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Move it to exceptions, qualified as applying to the § 3 times and based on the worker's risks or health-surveillance results."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9bdfe54b7477dce46f54f860",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b3efcbca2017300606e02d5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Title 4 heading renamed by royal decree of 19 March 2024 (in force 25 May 2024)."
+        },
+        {
+          "passageId": "p-42ac1e244335c3fd1f87d323",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. VIII.4-2, seated workplaces for seated-compatible work; separate duty."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bd82f52b062b730d5313959e70f949c7debc153c81a4ededd53c9f22626a097c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VIII title 4 applies to every employer with activities performed standing, including a construction company, with the measures triggered only where its risk analysis shows a risk.",
+        "blind": true
+      },
+      "notes": "Quantities and the 1.5 to 2.5 hour window match § 3; the 2024 amendment listed for VIII.4-1 in the Justel change list shows no marker in the article text."
+    },
+    {
+      "propositionId": "lk-2f6e6e02-cf40-4c6f-8db2-2b7d4a361f63",
+      "inputSha256": "bd41ac9a286786a12f5dc95d57d78ce12b7aac47f5942691288b7f4f576bd935",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The last paragraph of II.1-2 § 1 says that where a technical business unit (art. 35 § 3 of the Act) must be classified, the activity of that unit is taken into account; this affects which sector reduction applies to a mixed group and is not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a condition: where a technical business unit is classified, its own activity determines the sector reduction."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6f652a7a51d176f772a0374",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42c791a6c365cf8cddaeafe4",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Groups B to D and headcount formula."
+        },
+        {
+          "passageId": "p-3efe93665db50b16e59e7454",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. II.1-1 definition of prevention adviser."
+        },
+        {
+          "passageId": "p-08684a2605397fb155124b6a",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Chapter heading only."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bd41ac9a286786a12f5dc95d57d78ce12b7aac47f5942691288b7f4f576bd935",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "'De bouwnijverheid' is listed in art. II.1-2 § 1, third paragraph, 2°, k), so the 200 and 50 thresholds apply to construction employers.",
+        "blind": true
+      },
+      "notes": "Thresholds, the 365 and 1,750 divisors and the halving rule are entailed; boundary ambiguity at exactly 50 or 200 is correctly flagged as unverified."
+    },
+    {
+      "propositionId": "lk-3207f2db-aa03-433b-9a2d-46a343529e03",
+      "inputSha256": "7f596bc18e721f99340764318cfa71b86e994e2f9a860a58d287cfa6c056d32a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action applies arts. X.3-4, X.3-8, X.3-9 and X.3-10 § 2 as listed in X.4-3, but art. X.3-9 was repealed by royal decree of 22 May 2019 (in force 30 June 2019; p-fa4e8f1464556d357cdbae32). The cross-reference in X.4-3 was left unchanged in the consolidation, so the proposition presents a repealed article as applicable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Keep the quotation but note that art. X.3-9, referred to in X.4-3, has been repealed since 30 June 2019 and has no content to apply."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Art. X.4-4 (employer informs the educational institution of the risk-analysis results, including the type of health surveillance and vaccinations) and X.4-6 (health surveillance of trainees) are adjacent obligations not covered here; the title does not claim them.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56cafdfa486867570ea6d84a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a285b3ee1871242eaedecc3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b22f32fe7feb1573585ff89a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-697c2f04c62733f0f55cd0c8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. X.4-1 scope: employers, trainees and educational institutions."
+        },
+        {
+          "passageId": "p-edfe05816aedea4d060a41fa",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. X.4-4, separate information duty towards the school."
+        },
+        {
+          "passageId": "p-358d534f264d2e6bf245f868",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. X.4-6, health surveillance of trainees."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 4 August 1996 on well-being at work, art. 2 § 1, second paragraph, 1°, b) (vocational-training exclusion from 'educational institution'); not read, as the proposition already states."
+      ],
+      "attestation": {
+        "propositionSha256": "7f596bc18e721f99340764318cfa71b86e994e2f9a860a58d287cfa6c056d32a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies host pupils and students on school placements, who are trainees within art. X.4-2, 1°.",
+        "blind": true
+      },
+      "notes": "Definitions, risk-analysis duty and the X.4-5 document contents are entailed."
+    },
+    {
+      "propositionId": "lk-32193c22-fd30-45be-a27c-93517e34b6f8",
+      "inputSha256": "a285c20667e024e4413c3a1a1f1805682a37b5511533982a1429dbb1d0c37c1e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/evidenceIds",
+          "explanation": "The action's second limb (give each worker training specific to his workstation or function) is supported by e1, which is cited only under the actor; the action cites only e2.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add e1 to the action's evidenceIds."
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. I.2-21 says the training is given during working time ('wordt gegeven tijdens de werktijd') and its cost is not borne by workers; the limitation turns this into 'counts as working time', which is close but not the text and says nothing on pay.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Write: 'the training is given during working time and at no cost to workers (art. I.2-21); how Flie records it is for the company'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f85bf077645efb1a5210a7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78371a851de590b83746f40c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b97827b282790da8b81e5c70",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. I.2-20, access to zones with serious risks."
+        },
+        {
+          "passageId": "p-de486a62cdf95d388347d609",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. I.2-22, annual report of the internal service."
+        },
+        {
+          "passageId": "p-e090d76653949122e4e0272e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. I.2-17, information on prevention services."
+        },
+        {
+          "passageId": "p-9c1ca3ae335d66a9dd86f76b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. I.2-19, competence when assigning tasks."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a285c20667e024e4413c3a1a1f1805682a37b5511533982a1429dbb1d0c37c1e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. I.2-18 and I.2-21 bind every employer within the Codex, including a construction company.",
+        "blind": true
+      },
+      "notes": "Triggers, periodic repetition, cost and working-time rule are entailed."
+    },
+    {
+      "propositionId": "lk-3809a75d-2e02-474e-baf9-ac8efc4d44db",
+      "inputSha256": "5a047026a66d128cf3bc04a58388e8695bfbcac8be8a67f86cb297096b854a07",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-56a7bd86069e25e6b3262b4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba6e255f775875324446db50",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. II.7-29, confidentiality of Committee members."
+        },
+        {
+          "passageId": "p-2a9fed3271e0d7cd79c67a88",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. II.7-31, rules of procedure."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 4 August 1996 on well-being at work and the social-elections rules that set when a Committee exists; not needed for the content of art. II.7-30 but they decide whether the company has worker representatives in a Committee."
+      ],
+      "attestation": {
+        "propositionSha256": "5a047026a66d128cf3bc04a58388e8695bfbcac8be8a67f86cb297096b854a07",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company that has a Committee for prevention and protection at work; the right is framed for its worker representatives and the cost rule binds the employer.",
+        "blind": true
+      },
+      "notes": "Entitlement, no-cost rule and timing alternatives (working time, collective agreements or statutory rules) match the text; the employer actor is a fair reading of who bears the cost."
+    },
+    {
+      "propositionId": "lk-3a9f5bf7-5c62-4c8e-a45d-c83e8abadd98",
+      "inputSha256": "587e8d0e342802ec15fde046c306effe5b3d839f2aba106d5bdbf14aa64c7dd0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-420c1171c6e51b8783b725d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2a0708a07465d43696a1539",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-734670898330594a72b68665",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. IX.2-26, inspection of fall-protection PPE."
+        },
+        {
+          "passageId": "p-d00fbcc373fc1768252c4a41",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. IX.3-2, technical requirements used as choice criteria in IX.3-3."
+        },
+        {
+          "passageId": "p-164ac1f41e2e040aee5046e2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. IX.3-4, cleaning and maintenance; separate obligation."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 collective agreements on work clothing or allowances; not checked, as the proposition states."
+      ],
+      "attestation": {
+        "propositionSha256": "587e8d0e342802ec15fde046c306effe5b3d839f2aba106d5bdbf14aa64c7dd0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book IX title 3 applies to every employer whose workers do soiling work, which covers most construction trades.",
+        "blind": true
+      },
+      "notes": "Text of IX.3-1 and IX.3-3 as replaced in 2023 and amended in 2024 correctly rendered, with amendment dates labelled as annotations."
+    },
+    {
+      "propositionId": "lk-44b7be03-a5a8-4183-abfb-8233d92cfc95",
+      "inputSha256": "6440e997e76bdd6c63bfcdde420fcafbfdeeee7cd6fc0f154ac03fe9f3773534",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. III.1-1 (p-aa0e03bae59da47b0a11d80b) limits Title III.1 to workplaces in the buildings of the undertaking and other places on its premises, and its second paragraph, 2°, excludes temporary or mobile construction sites. The title states the rest-room duty without this limit; the actor 'for its own premises' and the relevance note hint at it but no evidence supports them and the construction-site exclusion is never stated. For a construction company this is the decisive scope point: arts. III.1-60 and III.1-61 cover its offices, depots and workshops, not its sites, whose welfare facilities fall under the royal decree of 25 January 2001.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite art. III.1-1 (both paragraphs) as evidence; state in title and scope that the duty applies to workplaces in the employer's buildings and on its premises and does not apply to temporary or mobile construction sites; point to the construction-sites royal decree for site facilities as unread.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title's list omits the seventh case, where the competent prevention adviser and the Committee consider a rest room necessary (in the conditions as e9).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add 'or the prevention adviser and the Committee consider it necessary' to the title."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa1f56790a630683192bb86e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baca40cafc8fd46cd00d1c54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73bd2121d39f9470dea8614f",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. III.1-59, hygiene before entering the canteen."
+        },
+        {
+          "passageId": "p-a3373b0c25772573d32fb690",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. III.1-62, room for pregnant and breastfeeding workers; separate obligation."
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. III.1-1 scope, excluding temporary or mobile construction sites; read in the archive, not cited by the proposition."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 25 January 2001 on temporary or mobile construction sites (welfare facilities on sites); not archived, so the site-level rest-facility rule could not be checked."
+      ],
+      "attestation": {
+        "propositionSha256": "6440e997e76bdd6c63bfcdde420fcafbfdeeee7cd6fc0f154ac03fe9f3773534",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company's own buildings and premises (offices, depots, workshops); art. III.1-1 excludes temporary or mobile construction sites.",
+        "blind": true
+      },
+      "notes": "Triggers and furnishing rules are entailed; the construction-site exclusion is missing."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 42
+  }
+}

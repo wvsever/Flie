@@ -1,0 +1,692 @@
+{
+  "schemaVersion": "1.0.0",
+  "protocolVersion": "1.0.0",
+  "packageId": "lp-556c62e83fec1d0bc0707601",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-3470794c-8480-4837-a81a-2843aaf464bc",
+    "assignedBy": "orchestrator-session_01J1edSHpbsmeEQRfwcwy69y"
+  },
+  "baseCommit": "722200c400466da4dfb0e74e53050550120808ce",
+  "startedAt": "2026-12-10T14:56:37Z",
+  "completedAt": "2026-12-10T15:01:17Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e"
+    },
+    {
+      "sourceId": "brugel-decision-259-2024-electricity-technical-regulation",
+      "sourceSha256": "a2171bd1df67e7dcc787dc0f5671501ca4d794a8fe2df9fda6c38da8ed4b2f6a"
+    },
+    {
+      "sourceId": "brussels-waste-ordinance-2012",
+      "sourceSha256": "8ec39a948fc85142d19e0aa7c97954afba8ef933ea2c1586dc160f01d11e2d78"
+    },
+    {
+      "sourceId": "brussels-brudalex-2016",
+      "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463"
+    },
+    {
+      "sourceId": "flemish-permit-decree-2014",
+      "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118"
+    },
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    },
+    {
+      "sourceId": "flemish-vlarel-2010",
+      "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f"
+    }
+  ],
+  "assigned": [
+    "lk-0f34bbf3-aa94-463e-917d-c49eef4ef87d",
+    "lk-4300f234-9b3e-4c10-9c26-86d400424d95",
+    "lk-961e32ba-885d-4f41-9116-372707b2af12",
+    "lk-c0f6f808-56e7-46fb-bf63-0cfbacaea587",
+    "lk-0d2b2153-c0ec-4cf3-87a7-b9bc65cc0bd4",
+    "lk-16f9c461-c017-4f9c-95de-f48eee389a6e",
+    "lk-7016b71a-2f4a-42a2-af92-000000000109",
+    "lk-6de98690-ea02-4954-a1c8-38b1cb9ae41f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0f34bbf3-aa94-463e-917d-c49eef4ef87d",
+      "inputSha256": "de29b5899e8c707a0b2077556b53105dfa2bd20c2edeaca9037a8890d0a8ca3c",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "CRITICAL",
+          "path": "/title",
+          "missingSource": "Text of the Sibelga electricity technical regulation approved by Brugel decision 259 of 21 February 2024 (not in the archive; docs/legal-sources.md says it was not found)",
+          "explanation": "The cited text is annex A of Brugel decision 80 (2018). The archived Brugel decision 259 of 21 February 2024 (brugel-decision-259-2024-electricity-technical-regulation, SHA-256 a2171bd1...), section 6, art. 2, decides 'D'abroger toutes les précédentes versions des règlements techniques et de les remplacer par celui-ci dès son entrée en vigueur' and art. 3 sets entry into force on 1 April 2024; later amendments followed (decisions 305/2024, in force 1 January 2025, and 380/2026, in force 1 April 2026, also archived). Art. 173 in the 2018 wording is therefore repealed for electricity distribution since 1 April 2024. The proposition presents it as a current suspension rule (title in present tense, kind obligation) and only says currency 'was not verified', although the archive holds the repealing decision. The legal status of the whole proposition changes.",
+          "proposedCorrection": "Mark the proposition as historical (2018 regulation, applicable 1 January 2019 to 31 March 2024), cite decision 259 art. 2-3 as the repeal, and create a successor only from the text of the 2024 regulation (with decisions 305 and 380) once archived; until then record the current suspension rules as unknown. Decision 259's legal-basis section (item 15° of its list) shows the 2024 regulation must again set the cases of suspension, but its content is not in the archive.",
+          "rootCause": "STALE_VERSION",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Art. 173 § 1 gives the DSO a power ('peut ... suspendre'); it is not an obligation of the actor. Kind 'obligation' mislabels the modality (the title itself says 'may').",
+          "proposedCorrection": "Use a permission/power kind, or describe the consequence for the network user explicitly.",
+          "rootCause": "MISREAD_TEXT",
+          "id": "f2",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "evidenceIds": ["e3"],
+          "explanation": "§ 4 (costs of suspension and reconnection borne by the network user or supplier when the suspension is due to its own act, otherwise by the DSO) is directly relevant to a company with a site connection and is neither claimed nor listed as context; ground 7° also requires the DSO to invite the user to regularise, which the quote e3 cuts off.",
+          "proposedCorrection": "Add § 4 to the limitations or as a separate claim, and note the regularisation invitation in 7°.",
+          "rootCause": "OTHER",
+          "id": "f3",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/title",
+          "evidenceIds": ["e3"],
+          "explanation": "Ground 5° covers non-payment by the user or its supplier after a formal notice fixing a reasonable regularisation period; the title's 'unpaid debts after formal notice' omits the supplier and the reasonable period. Not material once the proposition is historical.",
+          "id": "f4",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e25375e004eb50018665e06d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce6fea47393e9fe05d9f22bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-826f2faf2eceef8c752e557d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b333bc3109d0bc249028e4db",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2 justification, mentioned in limitations"
+        },
+        {
+          "passageId": "p-20fc80c2a4d805fd1a6630a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 4 costs, not covered"
+        },
+        {
+          "passageId": "p-b94dbd7469a0f6a64f3b3e9b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 172 and section heading"
+        }
+      ],
+      "unreadSources": [
+        "Sibelga electricity technical regulation approved by Brugel decision 259 (2024) and its amendments by decisions 305/2024 and 380/2026: the consolidated regulation text is not archived (decision documents only); decisions 305 and 380 were not read in full",
+        "Brussels ordinances on protection of household customers referred to in grounds 5° and 6°: not read"
+      ],
+      "notes": "Read the archived decision 259 PDF (pdftotext) section 6, arts. 1-4. Earlier second opinion (p1-091-095-review) corrected this file but did not address the 2024 replacement."
+    },
+    {
+      "propositionId": "lk-4300f234-9b3e-4c10-9c26-86d400424d95",
+      "inputSha256": "39e5696b1980b8be6d39ac71b883b89fff3c4d61147c4b3decdd1cee7ab9c2c6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "evidenceIds": ["e7", "e8"],
+          "explanation": "The condition says Brudalex chapter 9 'uses this power'. Chapter 9 was inserted by the government decree of 24 October 2024, which was adopted before art. 9/1 was inserted by the ordinance of 13 February 2025 (in force 18 February 2025); the archived consolidation does not show the decree's legal basis. That chapter 9 implements art. 9/1 is plausible in substance but not established by the cited text.",
+          "proposedCorrection": "Say that Brudalex chapter 9 sets up registered soil management organisations with the tasks art. 9/1 § 3 lists, and that its legal basis was not verified.",
+          "rootCause": "OTHER",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation links the technical-report exceptions of Brudalex art. 4.9.11 § 1 to whether a contractor's transport needs enrolment. Art. 4.9.12 § 1 requires enrolment of the principal for the transport and the transporter for earthworks and for transporting soils or aggregates intended for use in or on the soil; the art. 4.9.11 § 1 exceptions only remove the technical report. Scope depends instead on art. 4.9.1 § 3 and the definition of 'use in or on the soil' (art. 4.9.1 § 1, 2°, which excludes applications forming part of a construction).",
+          "proposedCorrection": "Replace the reasoning with the art. 4.9.1 scope (use in or on the soil, not part of a construction) as the fact Flie does not hold.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions/2",
+          "explanation": "Art. 9/1 § 5 also says the Government sets the conditions for the organisations' activities and registration and that title IVbis of the ordinance of 5 June 1997 on environmental permits applies; not mentioned. Not material for the claims made.",
+          "id": "f3",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/conditions",
+          "explanation": "The 'conditions' array holds task lists and implementing rules rather than prerequisites; acceptable for a kind 'reference' proposition but the implementing Brudalex obligations (enrolment, technical report to the organisation) are obligations in their own right and could be separate propositions.",
+          "id": "f4",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8581e6faa303a044cb509c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-152c6e95ceb199406b9a64af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5b24b84b838b0f9c136b737",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-672298096b2c5ae3b0be74e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e80ec4e86ee9adcb7f7f60b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e804fc308c8c5d7b7fc2482e",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 10 waste list"
+        },
+        {
+          "passageId": "p-d613bd655a356f87a7effdec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4.9.13 receipt declaration"
+        },
+        {
+          "passageId": "p-b5301b70fd07695cfff023f8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4.9.10 technical report"
+        },
+        {
+          "passageId": "p-894a6a635a0a14272fb854e2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4.9.14 soil management report"
+        },
+        {
+          "passageId": "p-d4d66be1c7c3a4a29f8f397c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4.9.16 applicant conditions"
+        }
+      ],
+      "registerLinks": ["REG-c7c04735-ee42-4472-93d3-adda0b5d6c4a"],
+      "notes": "Also read Brudalex art. 4.9.1 (definitions and scope) and 4.9.23 in the archived HTML. Quotes, modality ('kan'), and entry into force match."
+    },
+    {
+      "propositionId": "lk-961e32ba-885d-4f41-9116-372707b2af12",
+      "inputSha256": "4b439a70d9af0f95b3a9e47ac184e1eb3855153037fb4a73cca37e84f9ce25d0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e2"],
+          "explanation": "§ 2 (soils or aggregates may undergo physical, chemical or biological treatment to meet the chapter's conditions) is a separate permission, not stated as a derogation from the § 1 mixing prohibition. Recording it as an exception suggests that treatment involving mixing with other materials (for example lime or cement stabilisation) is exempt from § 1, which the text does not say.",
+          "proposedCorrection": "Move § 2 to a separate note or claim ('treatment is allowed') and state that its relation to the § 1 prohibition is not set by the text.",
+          "rootCause": "MISREAD_TEXT",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Chapter 9 applies to the use of soils and of recycled aggregates used in or on the soil (art. 4.9.1 § 3), and 'use in or on the soil' excludes applications that form part of a construction (art. 4.9.1 § 1, 2°). The actor text ('anyone handling batches ... in the Brussels-Capital Region') does not carry this scope.",
+          "proposedCorrection": "Add the chapter 9 scope from art. 4.9.1 § 3 to the actor or a condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Title combines the prohibition (§ 1) and the treatment permission (§ 2); acceptable if § 2 is kept as context.",
+          "id": "f3",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ef5ecd1f1d70991cfc21d3e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bac1a1bcb0ae9756961a79f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "headings only"
+        },
+        {
+          "passageId": "p-ef9d29db7e7167192a2b30fb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 4.9.3 irregularity reporting"
+        }
+      ],
+      "registerLinks": ["REG-c7c04735-ee42-4472-93d3-adda0b5d6c4a"],
+      "notes": "Verified art. 1.1, 50° (partij, max 5,000 tonnes) and art. 4.9.1 in the archived HTML."
+    },
+    {
+      "propositionId": "lk-c0f6f808-56e7-46fb-bf63-0cfbacaea587",
+      "inputSha256": "99e71e31c31c77447af35bfd85462cca7a16d013dc9ed208d9c86dba516706a1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e3", "e4"],
+          "explanation": "The title says holders of waste from building and demolition sites that need no declaration or permit 'only have to sort hazardous waste'. § 3 only exempts them from § 1 (except hazardous waste); it does not exclude § 2, which obliges the holder to sort chapter 17 (construction and demolition) waste or carry it to a permitted sorting installation. The proposition's own limitation recognises this, so the title contradicts the body and overstates the exemption for exactly the small construction sites concerned.",
+          "proposedCorrection": "Title: '... holders of waste from building and demolition sites not subject to declaration or permit are exempt from § 1 except for sorting hazardous waste; § 3 does not mention § 2 (chapter 17 waste)'.",
+          "rootCause": "OVERGENERALISED",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "Related: art. 3.7.2 (version in force 1 August 2025) allows the § 1 streams to be collected in one container or vehicle if kept in separate receptacles, and art. 3.2.7 § 4 requires sorted streams to be transported separately; Brussels waste ordinance art. 19 is covered by lk-42fec2de-ed96-4293-afd9-a796190dd23a.",
+          "id": "f2",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e7cb22a324b8c7f6f9c008c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a8c23d6a792ded19845b76e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da344e4a8db687faaa2292fa",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 3.6.2 end-of-waste, future version 2027"
+        },
+        {
+          "passageId": "p-8965177a059f3d222a656328",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 3.7.2 shared container"
+        }
+      ],
+      "registerLinks": ["REG-c7c04735-ee42-4472-93d3-adda0b5d6c4a"],
+      "notes": "The sixteen streams, PMD 8 litre limit, and 8 August 2022 date match. Checked art. 3.2.7 in the archived HTML; the waste list (chapter 17) was not read."
+    },
+    {
+      "propositionId": "lk-0d2b2153-c0ec-4cf3-87a7-b9bc65cc0bd4",
+      "inputSha256": "36540ab6e03feb653e3a3c58c47ce67f658ebc63c935d54b2ab7f015d585514e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Art. 68 sets the default duration and an authority power to grant fixed-period permits; it is not a definition. Kind 'definition' is mislabelled.",
+          "proposedCorrection": "Use kind 'rule' or a permission/power kind.",
+          "rootCause": "OTHER",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "Compared the future version (Codex 1513513, start 3000-01-01, date to be set by the Flemish Government) with version 1548804: it renumbers and adds cases (landfills, quarries, waste incineration; temporary and reversible land use; advertising installations; waste-water discharge; motor-vehicle circuits). The four cases claimed are unchanged. The limitation's 'not compared' can be updated.",
+          "id": "f2",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/limitations/3",
+          "explanation": "The Flie note treats dewatering as covered by case 3° ('grondwaterwinning'); whether temporary site dewatering is a groundwater extraction in this sense depends on VLAREM classification, not read. Fine as an example of company-entered data.",
+          "id": "f3",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-355db5c0208954f5d64d9c19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2156ff1f34c5d3e91cabf44",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 2 definitions"
+        },
+        {
+          "passageId": "p-0d668a44a3a4449ea9e6ff1a",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 75 charges"
+        }
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+      "notes": "Title citation 'DABM art. 5.2.1, § 2' is the second paragraph (tweede lid) of that section; trivial."
+    },
+    {
+      "propositionId": "lk-16f9c461-c017-4f9c-95de-f48eee389a6e",
+      "inputSha256": "f04d858a8e4912d59e72ec51ef3722363d945b3dc4978674f29d7ab2b582ca78",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The third paragraph of art. 79 (the permit decision is adapted by the competent authority following the notification, under rules set by the Flemish Government) is omitted; it is part of the transfer mechanism.",
+          "proposedCorrection": "Add it as a consequence or note.",
+          "rootCause": "OTHER",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "Compared the future version (Codex 1513519, start 3000-01-01, date to be set): it replaces 'prior notification' by notification by secured consignment with timing set by the Government and allows a partial transfer after splitting under DABM art. 5.1.1, 12°. Not yet in force; the current claims are correct for version 1548807.",
+          "id": "f2",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "QUANTITY",
+          "severity": "INFO",
+          "path": "/conditions/0",
+          "explanation": "Art. 77 § 1 (version from 20 August 2026) limits the financial guarantee to in-kind charges of art. 75 § 3, 1° to 3°, covering the full estimated cost but reducible to not less than half; the 'equal guarantee' in the transfer rule refers to that amount.",
+          "id": "f3",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ce8346120a56edda0c347f40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-260c36db8dde7ea98da82e37",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 77 § 6"
+        },
+        {
+          "passageId": "p-55513b53ab62c2a15c33d338",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "art. 82 condition changes"
+        }
+      ],
+      "registerLinks": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"]
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000109",
+      "inputSha256": "0c4c4ca99dd35c06d0a94782997124ddfdfc7acfa073d3a4e0b509a7ca9336f6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The actor field describes an activity, not a responsible party. Under the annex legend the category creates soil-investigation duties under the Bodemdecreet and VLAREBO for the operator and transferor of the risk establishment (the legend speaks of 'overdracht, sluiting en faillissement'; footnote (1) names 'exploitant en overdrager').",
+          "proposedCorrection": "Actor: operator (exploitant) of, or transferor of land with, an establishment classified under rubric 2.4.5.",
+          "rootCause": "EXTRACTION",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "missingSource": "Legend of the same VLAREBO annex (Codex version 1540429, block before rubric 2): category symbols O, A, B",
+          "explanation": "'Archived category B for the specified capacity' states no legal consequence. The annex legend defines B as an establishment for which an orienting soil investigation is required at transfer, closure and bankruptcy, and every ten years. Without that, the proposition carries no checkable claim and kind 'threshold' has no consequence attached.",
+          "proposedCorrection": "Quote the legend for B and state the consequence: orienting soil investigation at transfer, closure, bankruptcy and every ten years, for temporary storage of hazardous waste (not under 2.4.4) awaiting the treatments of 2.4.1, 2.4.2, 2.4.4 and 2.4.6 with total capacity above 50 tonnes, excluding temporary storage at the place of production before collection.",
+          "rootCause": "EXTRACTION",
+          "id": "f2",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "evidenceIds": ["e1"],
+          "explanation": "The title ('archived'), action and limitation ('Classification labels are historical') present the category as historical. The archived Codex version 1540429 runs from 1 February 2016 with no end date, so the risk-establishment list is current VLAREBO law; only the rubric numbering is indicative and refers to the VLAREM I classification list as in force on 31 May 2015 (footnotes 1-3). Calling the category historical could lead to ignoring a current soil-investigation duty.",
+          "proposedCorrection": "Say the list is in force from 1 February 2016 (no end date in the archive) and that rubric numbers and referenced legislation are those of 31 May 2015 per footnotes 1-3.",
+          "rootCause": "MISREAD_TEXT",
+          "id": "f3",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "missingSource": "VLAREM I annex 1 classification list as in force on 31 May 2015",
+          "explanation": "Footnote (4) of the annex makes the remarks, explanations and exceptions of the corresponding VLAREM I rubric (as of 31 May 2015) applicable; they were not read and are not recorded as unknown.",
+          "proposedCorrection": "Add a limitation naming footnote (4) and the unread 2015 VLAREM I rubric.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Construction companies rarely operate >50 t temporary hazardous-waste storage for treatment; the exclusion of storage at the place of production before collection removes typical site storage. Low product relevance.",
+          "id": "f5",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ed03268162a6e284f069ec81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-864ee21f1c7656767cdd93b1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "rubrics 2.3.x and 2.4.1"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "CONTEXT_ONLY",
+          "note": "footnotes 1-4 on numbering and referenced legislation"
+        }
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "notes": "Read the annex legend (O/A/B) and version metadata (StartDatum 2016-02-01, EindDatum null) in legal-sources/flemish-vlarebo-2007.json, ArtikelVersies[320]. Sibling lk-7016b71a-...-000000000108 (2.4.4) likely shares the same defects; not reviewed here."
+    },
+    {
+      "propositionId": "lk-6de98690-ea02-4954-a1c8-38b1cb9ae41f",
+      "inputSha256": "e2e2df45a60339573b2df12575ef33af59df12064540cc8831d960a9408ad1e5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e12"],
+          "explanation": "Art. 32 § 2, second paragraph (same passage family, text line 3357), says the recognition by right takes effect on the date its use is notified to the competent department with the annex 19 identification data; persons under 8° b), 9° b) and 10° b) (foreign certificates) must also hold a translation into Dutch, French, German or English where needed and present the certificate when notifying. The proposition says holders of the certificate 'are recognised by right' without this start condition. The sibling proposition lk-951e3238-8357-4e29-9c60-4abca79371c0 (liquid-fuel technician) records it.",
+          "proposedCorrection": "Add a condition/timing claim quoting art. 32 § 2, second paragraph: the recognition starts on notification of its use with annex 19 data; foreign certificates need a translation and are presented on notification.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f1",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "missingSource": "Not quoted: VLAREL art. 32 § 3 (version 2025-03-02 to 2026-12-31, text line ~3362) and art. 8",
+          "explanation": "Art. 32 § 3 excludes recognition by right for persons who do not meet the general recognition conditions of art. 8 (no criminal conviction for environmental offences linked to the recognition in the preceding three years in the EEA; no recognition with the same object revoked under art. 54 § 1, 2° in the preceding two years). The exceptions array is empty.",
+          "proposedCorrection": "Add art. 32 § 3 with art. 8 as an exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f2",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says a valid certificate 'under the EU regulation named', but only the switchgear route (art. 3 of Regulation 2015/2066, e6) is quoted. Fire-protection uses art. 5 of Regulation 304/2008 (8° b)) and solvents art. 3 of Regulation 306/2008 (10° b)); neither is quoted or named.",
+          "proposedCorrection": "Quote 8° b) and 10° b) and name each regulation.",
+          "rootCause": "EXTRACTION",
+          "id": "f3",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "One proposition bundles three technician categories, their recognition conditions (arts. 17/2-17/4, 32) and their operating duties (arts. 40/2, 40/3), with different regulations and amendment histories. These are independently amendable; consider splitting recognition from duties, or per category, consistent with the sibling propositions for other technicians.",
+          "rootCause": "COMPOUND",
+          "id": "f4",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 40/2, 5° and art. 40/3 § 1, 4° (hold a translation of a foreign-language certificate) and art. 40/3 § 1, 3° for switchgear and solvent technicians (recycling, reclamation or destruction when a cylinder is removed) are omitted from the conditions, though the title attributes recycling duties to all three.",
+          "proposedCorrection": "Add 3° and 4° of art. 40/3 § 1 to the first condition and 5° of art. 40/2 to the second.",
+          "rootCause": "OTHER",
+          "id": "f5",
+          "resolution": "OPEN"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title gives wording dates '1 January 2020, 5 September 2016 and 8 April 2024' but the cited art. 6 version runs 1 January to 10 December 2026 and art. 32 and art. 4 versions 2 March 2025 to 31 December 2026; these dates are only in the evidence and limitations.",
+          "proposedCorrection": "List all version dates in the title or drop the partial list.",
+          "rootCause": "STALE_NOTE",
+          "id": "f6",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-249bc6a48b44d16b96006a10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90ed5adcd2b760ecbca9e441",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a944176a2535dd71eb3528f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f211c5d52e491c7e34ca322",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc930ebbf9c2aa058e2e4f90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0de7ca454ae0497acd691a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7afd02cc5767da062bf55672",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a25f128679f322b5e3df4a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc6019a34d12a819c34a36c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526068b0af03f07f67f4407e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 32 § 2 tail with notification paragraph: omitted condition"
+        },
+        {
+          "passageId": "p-45e8a7f3f8ff9be486288012",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 32 § 1"
+        },
+        {
+          "passageId": "p-f6c6164ef053fcbf5348a2cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-418a79f396dce43d026840f9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 6, 4°, i)-k) training centres"
+        },
+        {
+          "passageId": "p-d5411360676eb7e3cdffc8b9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a416a80903a40d303982eaa3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "heading"
+        },
+        {
+          "passageId": "p-9fda19d21d510fa9ec05260a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 40/3 § 2 vehicle air-con refresher"
+        },
+        {
+          "passageId": "p-0cff77ad372bbf0b887db626",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-efaba3f47c17a52d8a6294cc",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f517ae79632f44ea03a2198b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 17/5"
+        },
+        {
+          "passageId": "p-f74e9e4c95cd430f64135d4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22bcfafe5ee0b32b7c9ec273",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "unreadSources": [
+        "VLAREM II arts. 4.4.8.1-4.4.8.3 and 6.8.2.1-6.8.4.1 and Regulations 304/2008, 306/2008, 2015/2066: not read (scope of who needs these technicians)"
+      ],
+      "notes": "Read VLAREL art. 32 (both versions, lines 3323 ff. and 5051 ff.) and art. 8 in legal-sources/flemish-vlarel-2010.txt; the notification paragraph and § 3 are repeated in the version from 1 January 2027."
+    }
+  ],
+  "blocked": [],
+  "checks": [],
+  "notes": "Single Opus reviewer for this P2 package. Escalation candidates: P1 (repeal of the 2018 Brussels electricity technical regulation by Brugel decision 259 from 1 April 2024; current wording not archived). No NEEDS_HUMAN interpretation dispute found; the P4 § 2/§ 3 question is a scope overstatement in the title, not an unresolvable ambiguity.",
+  "effort": {
+    "wallSeconds": 280.0
+  }
+}

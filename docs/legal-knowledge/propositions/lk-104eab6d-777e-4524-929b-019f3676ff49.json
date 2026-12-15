@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-104eab6d-777e-4524-929b-019f3676ff49",
+  "kind": "deadline",
+  "title": "Incomplete work authorisation application: the authority tells the applicant in writing which documents are missing",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c",
+      "passageId": "p-007a431490b0917c363ee817",
+      "versionId": "1532213",
+      "versionStart": "2025-10-01",
+      "versionEnd": "",
+      "quote": "Als de aanvrager niet alle documenten voorlegt die vereist zijn om de aanvraag te staven, of als ze onvolledig zijn, deelt de bevoegde overheid hem schriftelijk mee welke aanvullende inlichtingen of documenten hij moet voorleggen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c",
+      "passageId": "p-007a431490b0917c363ee817",
+      "versionId": "1532213",
+      "versionStart": "2025-10-01",
+      "versionEnd": "",
+      "quote": "Ze doet dat binnen vijftien dagen na de betekening van de brief waarin die documenten gevraagd worden."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-foreign-workers-government-decree-2018",
+      "sourceSha256": "d66c5ad560558905db7e1eb00bf87e96fc94367b7ae06b8e33586e7df8a6472c",
+      "passageId": "p-680366d20f5ce4d7527eef2b",
+      "versionId": "1532213",
+      "versionStart": "2025-10-01",
+      "versionEnd": "",
+      "quote": "Als de aanvullende documenten of inlichtingen niet binnen de termijn, vermeld in paragraaf 2, geleverd werden"
+    }
+  ],
+  "actor": {
+    "text": "The competent Flemish authority handling a work authorisation application.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Informs the applicant in writing which additional information or documents must be provided when documents are missing or incomplete.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The text says \"within fifteen days after service of the letter in which those documents are requested\". Read alone the sentence is ambiguous (\"Ze\" points to the authority), but §3 treats the period of §2 as the period within which the additional documents or information must be delivered; if they are not, the application is declared inadmissible.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-a222e851e38b9ee0c3ab1e38a87cf88b; Flemish government decree of 7 December 2018 implementing the Act of 30 April 1999 on the employment of foreign workers (Codex Vlaanderen consolidated), art. 72, §2 (version 1532213 from 1 October 2025).",
+    "Current applicability and effective period are unverified beyond the publisher's version metadata cited here; the authentic publication (Belgisch Staatsblad) was not read.",
+    "Second-reader check 2026-12-08: art. 72, §1 and §3 (same version 1532213) were read. §3 was added as evidence e3 and the timing claim now says that §3 reads the fifteen days as the period for delivering the missing documents, with inadmissibility as the consequence. The wording of §2 itself stays ambiguous, so confirm with official guidance before any reminder is built. §1 (completeness check within ten days of receipt) is not turned into a claim here.",
+    "No executable rule; empty collections do not imply absence of conditions, exceptions or timing."
+  ],
+  "review": null,
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-031-035-check.md#second-reader-check-foreign-workers-act-1999-flemish-foreign-workers-government-decree-2018-and-its-amendments-flemish-social-supervision-amendment-2023"
+    }
+  ]
+}

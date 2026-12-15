@@ -1,0 +1,237 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6807bfe39e5b91a65a62b256",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w4p41-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ffbf311a022d47042f0a1434718587b1894e7848",
+  "startedAt": "2026-12-11T23:55:20Z",
+  "completedAt": "2026-12-11T23:56:49Z",
+  "assigned": [
+    "lk-6bdd8e3c-27f9-44c0-ad87-e300bbbbca05",
+    "lk-99e809c7-50ea-43eb-aaf9-82afb0a0f830"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6bdd8e3c-27f9-44c0-ad87-e300bbbbca05",
+      "inputSha256": "1e0907edd06c600a661a9bcdebf157c4aac779c993798e2fb6e8079722ff4012",
+      "outputSha256": "13b95952a1272e8ff2c179984963e6b881dd2f5ba76c21d7e5236930f988dec6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f1] The source limitation states that the annexed 2009-2010 agreement (106850/CO/124) was 'made generally binding' and the timing says it applied from 1 January 2009 to 31 December 2010, without the binding-status qualification that the sibling records of the same package (lk-2a2135ab, lk-3444686b, lk-6ec025e0, lk-849c8580) now carry. The decree of 20 September 2012 was published with the Gazette of 16 October 2012 (p-8c6138092bfe9397c4fe90dc); under art. 32 of the Act of 5 December 1968 it could not take effect before 16 October 2011 and under art. 33 the binding decree of this fixed-term agreement (art. 35) ceased at the end of its term on 31 December 2010, so it gave no general binding effect for 2009-2010; for that period the agreement bound only the signatory organisations, their member employers and their workers (art. 19). Not MAJOR because the record is historical only and no current obligation turns on it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the same binding-status timing entry as lk-2a2135ab (citing p-8c6138092bfe9397c4fe90dc, art. 32 p-0bdd4ed71d11f396d4bbc92d, art. 33 p-6f9801d9ef90a1d85a94b6e4, art. 35 p-37b83310721b7986d222f4a6 and art. 19 p-384076158ee5caffb9ca3388) and qualify 'made generally binding' in the source limitation; keep the effect on non-member employers (art. 26 or earlier agreements) unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: Gazette table of contents of 16 October 2012 (p-8c6138092bfe9397c4fe90dc), art. 32 (p-0bdd4ed71d11f396d4bbc92d) and art. 33 (p-6f9801d9ef90a1d85a94b6e4) of the Act of 5 December 1968, art. 35 of the agreement (fixed term to 31 December 2010) and art. 19. Added the binding-status timing entry in the same wording and evidence as lk-2a2135ab, qualified 'made generally binding' in the source limitation, kept reach to other PC 124 employers (art. 26, replaced 2007/2009 agreements) unknown, added a dated LR5 limitation and set review to null.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-8c6138092bfe9397c4fe90dc",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-6f9801d9ef90a1d85a94b6e4",
+            "p-37b83310721b7986d222f4a6",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus a f1] The 2009-2010 agreement (106850/CO/124) is fixed-term (art. 35: in force 1 January 2009, ceases 31 December 2010). Its binding royal decree of 20 September 2012 was published in the Gazette of 16 October 2012 (archived HTML: sum_date 2012-10-16, 'Inhoudstafel van 16 oktober 2012', p-8c6138092bfe9397c4fe90dc). Under art. 32 of the Act of 5 December 1968 (p-0bdd4ed71d11f396d4bbc92d) the decree cannot reach back more than one year before publication (so not before 16 October 2011), and under art. 33 (p-6f9801d9ef90a1d85a94b6e4) the decree for a fixed-term agreement ceases on expiry of the term. The decree therefore gave this agreement no general binding effect for any day of its term; it bound only the signatories and their member employers (art. 19, p-384076158ee5caffb9ca3388), and any reach to other PC 124 employers (art. 26 supplementary effect, or the replaced 2007/2009 agreements) is unverified. This record's source limitation still calls the annexed text 'a sectoral collective agreement made generally binding' with no qualification, and its timing gives no binding status, unlike the sibling records of the same package (lk-2a2135ab, lk-3444686b, lk-6ec025e0, lk-849c8580), which were corrected on exactly this point. Here the record states an employer deadline (final wages within four days after the notice period) as a binding CAO rule for all PC 124 employers, which the decree never made binding for 2009-2010.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Add the binding-status timing entry used in lk-2a2135ab (art. 32 and 33 of the Act of 5 December 1968, Gazette of 16 October 2012, art. 35; no general binding effect for 1 January 2009 to 31 December 2010; bound signatories and member employers under art. 19; reach to other PC 124 employers unknown) with the same evidence (p-8c6138092bfe9397c4fe90dc, p-0bdd4ed71d11f396d4bbc92d, p-6f9801d9ef90a1d85a94b6e4, p-37b83310721b7986d222f4a6, p-384076158ee5caffb9ca3388), and qualify 'made generally binding' in the source limitation accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: Gazette table of contents of 16 October 2012 (p-8c6138092bfe9397c4fe90dc), art. 32 (p-0bdd4ed71d11f396d4bbc92d) and art. 33 (p-6f9801d9ef90a1d85a94b6e4) of the Act of 5 December 1968, art. 35 of the agreement (fixed term to 31 December 2010) and art. 19. Added the binding-status timing entry in the same wording and evidence as lk-2a2135ab, qualified 'made generally binding' in the source limitation, kept reach to other PC 124 employers (art. 26, replaced 2007/2009 agreements) unknown, added a dated LR5 limitation and set review to null.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-8c6138092bfe9397c4fe90dc",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-6f9801d9ef90a1d85a94b6e4",
+            "p-37b83310721b7986d222f4a6",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b9219f38e369a079b7d443f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c6138092bfe9397c4fe90dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Gazette notice under art. 25 of the Act of 5 December 1968 for agreement 106850/CO/124 (not archived)"
+      ],
+      "notes": "Binding-status timing entry added as in lk-2a2135ab (no general binding effect for 2009-2010 under arts. 32-33; art. 19 members bound; other employers unknown); source limitation qualified; review set to null."
+    },
+    {
+      "propositionId": "lk-99e809c7-50ea-43eb-aaf9-82afb0a0f830",
+      "inputSha256": "a85948d381205602bcb69fcc3eae9c0351ee39064d543d0f8bff48efd8465b37",
+      "outputSha256": "fa2a682d267b2740dbb4a92c51c7caa2935628da9998e0a5af49507d79ea09bc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f1] The source limitation states that the annexed 2009-2010 agreement (106850/CO/124) was 'made generally binding' and the timing says it applied from 1 January 2009 to 31 December 2010, without the binding-status qualification that the sibling records of the same package (lk-2a2135ab, lk-3444686b, lk-6ec025e0, lk-849c8580) now carry. The decree of 20 September 2012 was published with the Gazette of 16 October 2012 (p-8c6138092bfe9397c4fe90dc); under art. 32 of the Act of 5 December 1968 it could not take effect before 16 October 2011 and under art. 33 the binding decree of this fixed-term agreement (art. 35) ceased at the end of its term on 31 December 2010, so it gave no general binding effect for 2009-2010; for that period the agreement bound only the signatory organisations, their member employers and their workers (art. 19). Not MAJOR because the record is historical only and no current obligation turns on it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the same binding-status timing entry as lk-2a2135ab (citing p-8c6138092bfe9397c4fe90dc, art. 32 p-0bdd4ed71d11f396d4bbc92d, art. 33 p-6f9801d9ef90a1d85a94b6e4, art. 35 p-37b83310721b7986d222f4a6 and art. 19 p-384076158ee5caffb9ca3388) and qualify 'made generally binding' in the source limitation; keep the effect on non-member employers (art. 26 or earlier agreements) unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: Gazette table of contents of 16 October 2012 (p-8c6138092bfe9397c4fe90dc), art. 32 (p-0bdd4ed71d11f396d4bbc92d) and art. 33 (p-6f9801d9ef90a1d85a94b6e4) of the Act of 5 December 1968, art. 35 of the agreement (fixed term to 31 December 2010) and art. 19. Added the binding-status timing entry in the same wording and evidence as lk-2a2135ab, qualified 'made generally binding' in the source limitation, kept reach to other PC 124 employers (art. 26, replaced 2007/2009 agreements) unknown, added a dated LR5 limitation and set review to null.",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "p-8c6138092bfe9397c4fe90dc",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-6f9801d9ef90a1d85a94b6e4",
+            "p-37b83310721b7986d222f4a6",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus a f1] The 2009-2010 agreement (106850/CO/124) is fixed-term (art. 35: in force 1 January 2009, ceases 31 December 2010). Its binding royal decree of 20 September 2012 was published in the Gazette of 16 October 2012 (archived HTML: sum_date 2012-10-16, 'Inhoudstafel van 16 oktober 2012', p-8c6138092bfe9397c4fe90dc). Under art. 32 of the Act of 5 December 1968 (p-0bdd4ed71d11f396d4bbc92d) the decree cannot reach back more than one year before publication (so not before 16 October 2011), and under art. 33 (p-6f9801d9ef90a1d85a94b6e4) the decree for a fixed-term agreement ceases on expiry of the term. The decree therefore gave this agreement no general binding effect for any day of its term; it bound only the signatories and their member employers (art. 19, p-384076158ee5caffb9ca3388), and any reach to other PC 124 employers (art. 26 supplementary effect, or the replaced 2007/2009 agreements) is unverified. This record's source limitation still calls the annexed text 'a sectoral collective agreement made generally binding' with no qualification, and its timing gives no binding status, unlike the sibling records of the same package (lk-2a2135ab, lk-3444686b, lk-6ec025e0, lk-849c8580), which were corrected on exactly this point. Here the record states amounts (EUR 11.55 lodging, EUR 23.81 board, quarterly indexation) as binding on PC 124 employers through a generally binding agreement, which on arts. 32 and 33 it was not for any day of 2009-2010; a company recomputing historical allowances would treat them as owed by every PC 124 employer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Add the binding-status timing entry used in lk-2a2135ab (art. 32 and 33 of the Act of 5 December 1968, Gazette of 16 October 2012, art. 35; no general binding effect for 1 January 2009 to 31 December 2010; bound signatories and member employers under art. 19; reach to other PC 124 employers unknown) with the same evidence (p-8c6138092bfe9397c4fe90dc, p-0bdd4ed71d11f396d4bbc92d, p-6f9801d9ef90a1d85a94b6e4, p-37b83310721b7986d222f4a6, p-384076158ee5caffb9ca3388), and qualify 'made generally binding' in the source limitation accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: Gazette table of contents of 16 October 2012 (p-8c6138092bfe9397c4fe90dc), art. 32 (p-0bdd4ed71d11f396d4bbc92d) and art. 33 (p-6f9801d9ef90a1d85a94b6e4) of the Act of 5 December 1968, art. 35 of the agreement (fixed term to 31 December 2010) and art. 19. Added the binding-status timing entry in the same wording and evidence as lk-2a2135ab, qualified 'made generally binding' in the source limitation, kept reach to other PC 124 employers (art. 26, replaced 2007/2009 agreements) unknown, added a dated LR5 limitation and set review to null.",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "p-8c6138092bfe9397c4fe90dc",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-6f9801d9ef90a1d85a94b6e4",
+            "p-37b83310721b7986d222f4a6",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d2263afde0ba370210ec1a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a4a821b7c6a9c30383e7bf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c6138092bfe9397c4fe90dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Gazette notice under art. 25 of the Act of 5 December 1968 for agreement 106850/CO/124 (not archived)"
+      ],
+      "notes": "Binding-status timing entry added as in lk-2a2135ab (no general binding effect for 2009-2010 under arts. 32-33; art. 19 members bound; other employers unknown); source limitation qualified; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 13
+  }
+}

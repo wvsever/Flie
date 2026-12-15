@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-058db9fe-0956-4c07-ac48-2d51d3fc5964",
+  "kind": "definition",
+  "title": "Basic Dimona entry data every employer communicates to the collecting institution",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "dimona-royal-decree-2002",
+      "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+      "passageId": "p-637d76a352a16fd09b16a8c4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever deelt aan de instelling, die belast is met de inning van de socialezekerheidsbijdragen, hierna de instelling genoemd, de volgende gegevens mee :"
+    },
+    {
+      "id": "e2",
+      "sourceId": "dimona-royal-decree-2002",
+      "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+      "passageId": "p-637d76a352a16fd09b16a8c4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "4� de datum van indiensttreding van de werknemer;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "dimona-royal-decree-2002",
+      "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+      "passageId": "p-637d76a352a16fd09b16a8c4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "5� in voorkomend geval, het nummer van het Paritair Comit� waaronder de werknemer ressorteert;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "dimona-royal-decree-2002",
+      "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+      "passageId": "p-207bd2b3a680052df7190ed8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 4 bevat de basisgegevens die op elke onmiddellijke aangifte van indiensttreding moeten voorkomen."
+    },
+    {
+      "id": "e5",
+      "sourceId": "dimona-royal-decree-2002",
+      "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+      "passageId": "p-207bd2b3a680052df7190ed8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De formulering van het artikel laat het toekomstige gebruik van het uniek ondernemingsnummer toe voor de identificatie van een werkgever."
+    }
+  ],
+  "actor": {
+    "text": "Every employer within the decree's scope.",
+    "evidenceIds": ["e1", "e4"]
+  },
+  "action": {
+    "text": "Must communicate to the institution collecting social security contributions the basic data: employer registration number (or identification), employee's social security identification number, social identity card number, date of entry into service, where applicable the joint committee number, where applicable the exit date, and where applicable proof of electronic reading of the social identity card.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "The 2002 report notes the wording allows future identification of the employer by the unique enterprise number.",
+      "evidenceIds": ["e5"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-6b5c606274ed5de6547b0a3a45d368a5; reading of the archived Justel consolidated text of the royal decree of 5 November 2002 introducing an immediate declaration of employment (Dimona), text updated to 31 March 2022 (royal decree).",
+    "Amendments after 31 March 2022, current applicability and effective period are unverified; RSZ/ONSS Dimona instructions and the current technical contract were not checked. The archived HTML renders legacy-encoded characters as U+FFFD; quotes keep them.",
+    "Evidence includes the Report to the King accompanying the original 2002 decree: explanatory text, not operative law, describing the decree as originally adopted; later amendments may have changed what it describes.",
+    "Operative art. 4 (passage p-637d76a352a16fd09b16a8c4, neighbouring) read to resolve the Report to the King passage p-207bd2b3a680052df7190ed8. Whether the social identity card items remain current is not verified. For Flie: Dimona data are personal data; collect only what the official contract requires.",
+    "No executable rule; empty collections do not imply absence. Never report a Dimona as accepted without the institution's positive confirmation."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
+    "propositionSha256": "fe1524d72fefc7d7eb8540548bff57f15c4abf3cbbbff44596abf9f45734728e",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: Art. 4 of the Dimona royal decree and the 2002 report passage read; the listed data are in art. 4 and the report is marked as explanation. It applies to every employer that runs Flie."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-031-035-check.md#second-reader-check-annual-holiday-actdecrees-2023-and-the-dimona-royal-decree-2002"
+    }
+  ]
+}

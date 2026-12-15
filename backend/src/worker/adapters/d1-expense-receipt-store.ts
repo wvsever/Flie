@@ -1,4 +1,4 @@
-import { INVOICE_ARCHIVE_YEARS } from '../../domain/company-choices';
+import { INVOICE_ARCHIVE_YEARS, invoiceArchiveUntilSql } from '../../domain/company-choices';
 import type {
   ExpenseReceipt,
   ExpenseReceiptRow,
@@ -359,11 +359,12 @@ export class D1ExpenseReceiptStore implements ExpenseReceiptStore {
              supplier_name = CASE WHEN ?8 THEN ?9 ELSE supplier_name END,
              invoice_number = CASE WHEN ?10 THEN ?11 ELSE invoice_number END,
              -- Approved while the company keeps its invoice archive in Flie (ADR 0045): kept until
-             -- 31 December of the seventh year after the year it was spent.
+             -- 31 December of the seventh year after the later of the year it was paid and the
+             -- year it was sent in (ADR 0037, D-470ba215-7ab8-42d4-859a-212bd28412c4).
              archive_until = CASE
                WHEN ?1 = 'approved' AND object_key IS NOT NULL
                  AND EXISTS (SELECT 1 FROM company_choices WHERE id = 1 AND invoice_archive = 1)
-               THEN printf('%04d-12-31', CAST(substr(spent_on, 1, 4) AS INTEGER) + ?7)
+               THEN ${invoiceArchiveUntilSql('?7')}
                ELSE archive_until END
            WHERE id = ?5 AND state = 'submitted' AND version = ?6`,
         )

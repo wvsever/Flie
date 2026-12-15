@@ -1,0 +1,513 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-bd58f7c034f297dda4c8be79",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-bd58-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b3403218319f7c37393cf7124e5bb1c1ddc65f6f",
+  "startedAt": "2026-12-10T23:36:30Z",
+  "completedAt": "2026-12-10T23:40:41Z",
+  "assigned": [
+    "lk-00bcae2c-e7cf-4897-965a-70b77a2994c7",
+    "lk-1464e0eb-4c75-4ca8-b62c-7a565d880988",
+    "lk-1bfd87fe-7b67-436b-8c60-d93733da988d",
+    "lk-2079be4f-4276-4e2a-a97b-8ff8db7d1b94",
+    "lk-21ef4884-eaf7-4b89-9d66-393c4a9d0651",
+    "lk-58c14b78-0579-4f36-a872-db8c61c46fba",
+    "lk-5a27ac73-89f6-4065-a9b9-3269b7f57ae7",
+    "lk-61b93e1b-7163-406b-92c0-852892a1e742",
+    "lk-77865804-b4f7-419b-9ea1-da49ddfb6b77",
+    "lk-f9606072-baa0-40f5-bc8b-616f45a5b745"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "seconds": 1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  },
+  "items": [
+    {
+      "propositionId": "lk-00bcae2c-e7cf-4897-965a-70b77a2994c7",
+      "inputSha256": "beb5fa079e748be6bd89aebc97ba5a6eb566085e370160f63ada2a250909e1a3",
+      "outputSha256": "f6f59d63b079ae4664dd99eb67c81958fec603e15e15a9ad4268dea7b7f24e62",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-c6941ea32d7abbe0d6bbf18b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-10: usufruct, receiver's measures until expiry and certificate refusal grounds added from the cited passage.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The action joins two consequences with different subjects: temporary non-opposability of the transfer to the receiver (during which the receiver may take security or enforcement measures on the transferred assets, per the same passage) and the transferee's joint liability up to the price already paid. Both stay correctly stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Optionally state the non-opposability consequence (receiver may still seize the transferred assets during the period) separately from the transferee's liability.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Kept as one record (the two consequences share one trigger and one exception); the action now states that the receiver may take security or enforcement measures on the transferred assets until the period expires, which makes the non-opposability consequence explicit.",
+          "resolutionEvidence": ["e6", "p-c6941ea32d7abbe0d6bbf18b"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f2] The passage also covers the establishment of a usufruct on the same assets, and says the receiver refuses the certificate where the transferor still owes amounts or applies after announcement of or during a tax audit or after an information request. These qualify the certificate exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add that the measure also covers the creation of a usufruct and that the certificate is refused when debts remain or after a tax audit or information request has started.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Actor now covers a usufruct on the same assets; the certificate exception now states when the certificate is refused.",
+          "resolutionEvidence": ["e7", "e8", "p-c6941ea32d7abbe0d6bbf18b"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The cited passage also says that until the period expires the receiver may take all security or enforcement measures on the transferred assets despite the transfer, and that the certificate is refused where the transferor still owes amounts or a tax investigation is announced or under way. The proposition omits both; the effect of non-opposability is therefore only implicit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Add to the action: until the period expires the receiver may take security or enforcement measures on the transferred assets; add to the certificate exception that the certificate is refused where the transferor still owes fiscal or non-fiscal claims on the request date or the request follows the announcement of, or is made during, a tax investigation or after a request for information.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added both: the receiver's security or enforcement measures until expiry (action) and the certificate refusal grounds (exception).",
+          "resolutionEvidence": ["e6", "e7", "p-c6941ea32d7abbe0d6bbf18b"]
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-1464e0eb-4c75-4ca8-b62c-7a565d880988",
+      "inputSha256": "b2a6ea174e5225b6843460a070b914a7d0608ff3f5958b0f0594d63de803fcb0",
+      "outputSha256": "b2a6ea174e5225b6843460a070b914a7d0608ff3f5958b0f0594d63de803fcb0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "passages": [],
+      "dependencyDigests": {},
+      "notes": "No open finding from either reviewer; assessed, unchanged.",
+      "findings": []
+    },
+    {
+      "propositionId": "lk-1bfd87fe-7b67-436b-8c60-d93733da988d",
+      "inputSha256": "b23d1c3bcad9e43a8408922e87e80ec8d899b9a0e7ac9f0370ce0a64d6fe50f1",
+      "outputSha256": "8bc926c9cfa51833ff3166d07655d30c4227deb8542ca7641b79153a1e0c3e83",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-6dec674ddf54dd15530b4453",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-10: exception reworded to the four listed grounds, one-month bailiff period and continued conservatory effect; review null.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] The passage lists as obstacles to payment over: the debtor's opposition, the garnishee's dispute of its debt, an earlier opposition or garnishment by another creditor, and items that must be realised. 'Other attachments exist' broadens the third ground and omits the fourth. The passage also says that in that case the simplified garnishment keeps its conservatory effect and the sums stay unavailable, and the receiver must act by bailiff within one month; the proposition omits that the garnishee must keep holding the sums.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Reword the exception to the four listed grounds and add that the garnishment keeps its conservatory effect, the sums remain unavailable, and the bailiff garnishment follows within one month.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Exception reworded to the circular's four grounds, with the one-month bailiff garnishment period and the continued conservatory effect and unavailability of the sums.",
+          "resolutionEvidence": ["e8", "e9", "e10", "p-6dec674ddf54dd15530b4453"]
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-2079be4f-4276-4e2a-a97b-8ff8db7d1b94",
+      "inputSha256": "ae117d2765fe9185f3df137e7f4046f61dd3b7deb2c2ae8b075fbc0b3de8e068",
+      "outputSha256": "b74cbe68974db6aa24221c87d7232ca2b80d5d1f3421bbc91d6cc9110e72d314",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-6afe10fcc525d7badef074a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03aa96cf37bb88803858ec92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3c0a44aaca7ee89734ef938",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-10: ten-day waiver added as an exception; action qualified to enforcement measures; review null.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f1] The ten-day wait before the reminder may be sent does not apply where the Treasury's rights are at risk (same passage). This is noted only in the limitations, not as an exception to the ten-day timing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the exceptions that the ten-day wait does not apply where the Treasury's rights are at risk; the reminder may then be sent from the expiry of the statutory payment term.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added an exception: the ten-day wait does not apply where the Treasury's rights are at risk; the reminder may then be sent from expiry of the statutory payment term.",
+          "resolutionEvidence": ["e9", "p-6afe10fcc525d7badef074a6"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] 'Must start recovery with an amicable phase' quotes the circular, but the context passage (p-b3c0a44aaca7ee89734ef938) says the reminder is required only before enforcement measures; against the debtor, conservatory measures and non-enforcement recovery measures need no prior reminder.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Qualify the action: a reminder is required before the first enforcement measure; conservatory measures and (for the debtor) non-enforcement measures need no prior reminder.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Action now says the reminder is required only before enforcement measures; no prior reminder for conservatory or security measures or non-enforcement recovery measures (for a co-debtor these only from the reminder's effective date).",
+          "resolutionEvidence": ["e10", "e7", "p-b3c0a44aaca7ee89734ef938"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] Art. 13, §§ 1 and 2 WMGI and the circular both exempt the ten-day wait before sending the reminder where the Treasury's rights are at risk (the reminder may then be sent from expiry of the legal payment term). The exceptions entry only covers the one-month wait and the debtor's effective date; the ten-day exception appears only in the limitations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Extend the exception: where the Treasury's rights are at risk, the ten-day wait also does not apply and the reminder may be sent from expiry of the legal payment term (circular p-6afe10fcc525d7badef074a6; recovery-code-art-13 § 1 and § 2).",
+          "rootCause": "OTHER",
+          "resolutionNote": "Same as reviewer A f1: ten-day waiver added as an exception.",
+          "resolutionEvidence": ["e9", "p-6afe10fcc525d7badef074a6"]
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-21ef4884-eaf7-4b89-9d66-393c4a9d0651",
+      "inputSha256": "f6eb9aaedd2eaf5c95d0c687475d769f8e072fe08586d6fd98e87c82f2577bb9",
+      "outputSha256": "f6eb9aaedd2eaf5c95d0c687475d769f8e072fe08586d6fd98e87c82f2577bb9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "passages": [],
+      "dependencyDigests": {},
+      "notes": "No open finding from either reviewer; assessed, unchanged.",
+      "findings": []
+    },
+    {
+      "propositionId": "lk-58c14b78-0579-4f36-a872-db8c61c46fba",
+      "inputSha256": "934801164d4d6ee24f928aff1c196506a3a0edb1b97bc0410f4b40a1a9e82cb8",
+      "outputSha256": "062e465f21081380e6689aef0be5ebabb3870dae031132c186c50d9cd6e423a9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-2d3fe1afccd2b7157a348e03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a695e5d8a0fb85475bd896d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e89e9c6ca7c708e2a610d93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f39d30424f9eaacd8f03d30",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-10: repeat-offence condition corrected to RD 20.12.2019 arts. 12 and 13 (disregard test over four calendar years; earlier fine notified before the new infringement), remission/reduction moved to the action as a procedure; review null.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] Repetition needs two cumulative conditions: a fine within the four preceding calendar years AND notice of that earlier fine to the offender when the new infringement was committed. The structured condition gives only the first; the second appears only in the limitations (royal decree arts. 12-13).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the second cumulative condition: the earlier fine had been notified to the offender when the new infringement was committed.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the second cumulative condition: the earlier fine had been notified when the new infringement was committed (circular second indent; RD art. 13).",
+          "resolutionEvidence": [
+            "e9",
+            "e10",
+            "p-2d3fe1afccd2b7157a348e03",
+            "p-6f39d30424f9eaacd8f03d30"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus a f2] Remission or reduction requests decided by the fiscal mediation service are a procedure, not an exception to the fine.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Move the fiscal mediation service item to the limitations or a procedural note.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The remission/reduction statement left the exceptions; it is now a procedural note in the action, keeping its quotation.",
+          "resolutionEvidence": ["e7", "p-5a695e5d8a0fb85475bd896d"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The condition says repetition 'counts only prior fines within the 4 calendar years before the year of the new sanction'. The circular (e3 and the following indent) and royal-decree-2019-12-20 art. 12 say something different: earlier infringements are disregarded only when no infringement at all was sanctioned in the last four calendar years before the year of the new sanction; if one was, earlier infringements are not limited to that window. The circular and RD art. 13 add a second cumulative requirement: at the time the new infringement was committed, the fine for the earlier infringement had been notified to the offender. Omitting it and narrowing the window can give the wrong rank (2nd, 3rd, 4th...) and thus the wrong fine amount.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Replace the condition with two cumulative conditions: (1) earlier infringements count only if at least one infringement was sanctioned in the four calendar years preceding the year in which the new infringement is sanctioned (RD 20.12.2019 art. 12); (2) an infringement counts as second or later only if, when it was committed, the fine for the earlier infringement had already been notified to the offender (RD art. 13; circular p-2d3fe1afccd2b7157a348e03). Add the second indent of the circular as evidence.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified: RD 20.12.2019 art. 12 disregards earlier infringements only when none was sanctioned in the four calendar years before the year of the new sanction; the old condition ('counts only prior fines within the 4 years') misread this. Condition 1 now states the art. 12 test with the RD quote, and condition 2 adds the cumulative notification requirement of art. 13 and the circular's second indent.",
+          "resolutionEvidence": [
+            "e3",
+            "e8",
+            "e9",
+            "e10",
+            "p-8e89e9c6ca7c708e2a610d93",
+            "p-6f39d30424f9eaacd8f03d30",
+            "p-2d3fe1afccd2b7157a348e03"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus b f2] 'Requests for remission or reduction are decided by the fiscal mediation service' is a procedural competence, not an exception to the fine.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Move the remission/reduction statement to limitations or a procedural note.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Moved out of the exceptions into the action as a procedural note.",
+          "resolutionEvidence": ["e7"]
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-5a27ac73-89f6-4065-a9b9-3269b7f57ae7",
+      "inputSha256": "f5b32c8c94efbce1a61a264ebd8d2d27ba2514baa0f6aa35e2d9d6072723411a",
+      "outputSha256": "20f203e3007e6c31bb11c74f83f9707f79371751f8026bf2b30a241f349c62a0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-0e84475b42870701e04c209e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fa542fcaaa259e6c97bcb17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68d3ce98d33e035a5ebb2501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89207f8ef0750ee1e1cf35",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-10: non-fiscal claims qualified; criminal-matters exclusion added.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The action names 'non-fiscal claims' without the circular's limits: only those the AAII recovers (or for which no other authority is competent), plus maintenance-fund sums, and the WMGI does not currently apply to sums owed to the State in criminal matters (p-1b89207f8ef0750ee1e1cf35).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Qualify non-fiscal claims as those whose recovery is entrusted to the AAII, and note the exclusion of sums owed in criminal matters.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Action now limits non-fiscal claims to those whose recovery is entrusted to the AAII (or no other authority competent) plus DAVO maintenance sums; exception added for sums owed to the State in criminal matters.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "p-68d3ce98d33e035a5ebb2501",
+            "p-1b89207f8ef0750ee1e1cf35"
+          ]
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-61b93e1b-7163-406b-92c0-852892a1e742",
+      "inputSha256": "22f151d61ca856590dcb60217c8f4a1eff8ab2282b20e96fb9f1809eabf1ad5f",
+      "outputSha256": "22f151d61ca856590dcb60217c8f4a1eff8ab2282b20e96fb9f1809eabf1ad5f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "passages": [],
+      "dependencyDigests": {},
+      "notes": "No open finding from either reviewer; assessed, unchanged.",
+      "findings": []
+    },
+    {
+      "propositionId": "lk-77865804-b4f7-419b-9ea1-da49ddfb6b77",
+      "inputSha256": "5d9dd39a8f9ca37d43e2823cb57e0e4fe42e6c5b68f9937a50f226b0e6b3b0c2",
+      "outputSha256": "13d572f20c9e481da7cbc96026667b132985c550e7026f64a28aeb1453940a3d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-6e3d77bd0e34d342f6fbe6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08230f7577f315106dd1df5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bce7cf4f3abf43d13f95723",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db38d9a6a5ee242177fc6071",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-10: added the art. 53, second paragraph exclusion (correct payment plan, judicial-reorganisation suspension) and the art. 55 § 4 deduction; art. 54 § 8 cascade noted in limitations for a separate record; review null.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Omitted exclusion: amounts for which a correctly observed payment plan exists, and debts under suspension during the judicial reorganisation suspension period, are not 'debts' for the joint liability (circular footnote 103 in the cited passage p-6e3d77bd0e34d342f6fbe6e4; binding text: recovery-code-art-53, second paragraph). Neither the exceptions nor the limitations mention it, so the proposition overstates when a principal is liable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add an exception: sums covered by a correctly observed payment plan and debts suspended during the judicial reorganisation suspension period (Code of Economic Law book XX, title V) do not count as debts for arts. 54 to 59 (art. 53, second paragraph WMGI; circular footnote 103).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in recovery-code-art-53, second paragraph (binding): sums under a correctly observed payment plan and debts in suspension during judicial reorganisation are not debts for arts. 54 to 59. Added as an exception with the statutory quote and circular footnote 103 as guidance.",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "p-8bce7cf4f3abf43d13f95723",
+            "p-6e3d77bd0e34d342f6fbe6e4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "[Opus a f2] Where withholding was not done correctly at every payment, amounts already paid over are deducted from the liability (recovery-code-art-55 § 4, second paragraph). The cascaded subsidiary liability of art. 54 § 8 (context passage p-08230f7577f315106dd1df5a) is also not mentioned; it may belong in a separate proposition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add the deduction of amounts paid over; reference the cascaded liability of art. 54 § 8 in the limitations or a separate proposition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the art. 55 § 4, second paragraph deduction of amounts paid over to the correct-withholding exception; the art. 54 § 8 cascade is described in a dated limitation as belonging in a separate proposition.",
+          "resolutionEvidence": [
+            "e8",
+            "e12",
+            "p-bb3b7b39b51fa15c5cb201df",
+            "p-db38d9a6a5ee242177fc6071"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Circular footnote 103 (cited passage p-6e3d77bd0e34d342f6fbe6e4) says debts covered by a correctly respected payment plan and debts suspended during judicial reorganisation are not taken into account; this narrowing of the debts that trigger liability is missing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add an exception, citing footnote 103 of the circular (guidance): debts under a correctly respected payment plan and debts in suspension during judicial reorganisation are not taken into account; verify against WMGI art. 53.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as reviewer A f1: exception added from recovery-code-art-53, second paragraph, with circular footnote 103 as guidance.",
+          "resolutionEvidence": ["e10", "e11", "p-8bce7cf4f3abf43d13f95723"]
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-f9606072-baa0-40f5-bc8b-616f45a5b745",
+      "inputSha256": "5f259c9cff11c63df5abf4215c9560a5994ebfac119a75a618b10c9c9fafd998",
+      "outputSha256": "568e45f7b31d72bab5a98f5847ec10abf6f4832c16acfd884ea8b94a10561c90",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-42491392f68060728172f5e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02caee5fd1a4a2f5bfa30278",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-10: 1 January 2027 cap and correction-factor quantity added from the income 2027 consolidated text; review null.",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f1] The quantity gives only the percentages. The limitations record that the amount not paid over may not exceed the withholding tax withheld on the workers concerned and, from 1 January 2027, is reduced by the art. 275/0/2 correction factor. The return rule has used the lower of 18 pct. and the tax withheld since 1 April 2022. These caps change the amount, not the percentage.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add to the quantities: the amount not paid over is capped at the withholding tax withheld, and from 1 January 2027 is reduced by the correction factor (income 2027 version of art. 275/5 § 5).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a quantity from art. 275/5 § 5, twelfth paragraph (FisconetPlus income 2027 version, in force 1 January 2027 per its note): the amount not paid over may not exceed the tax withheld and is reduced by the art. 275/0/2 correction factor. The archived income 2026 version has no such cap; the 2022 return rule stays in the limitations.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "p-42491392f68060728172f5e4",
+            "p-02caee5fd1a4a2f5bfa30278"
+          ]
+        }
+      ]
+    }
+  ]
+}

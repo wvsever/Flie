@@ -1,0 +1,697 @@
+{
+  "schemaVersion": "1.0.0",
+  "protocolVersion": "1.0.0",
+  "packageId": "lp-f55e01ffe610a87aff9707df",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-95f0adc3-ec9e-4848-a258-c6bfee8e2719",
+    "assignedBy": "orchestrator-session_01J1edSHpbsmeEQRfwcwy69y"
+  },
+  "baseCommit": "722200c400466da4dfb0e74e53050550120808ce",
+  "startedAt": "2026-12-10T14:56:36Z",
+  "completedAt": "2026-12-10T15:00:47Z",
+  "assigned": [
+    "lk-74bd296f-1606-40b8-a761-b8ea6e159d91",
+    "lk-a564cb0a-ddb8-45c1-983d-27af42d81de4",
+    "lk-5c5bf903-4ee9-42c9-ba61-f61923d586b0",
+    "lk-9bfe4e7e-988e-4fe4-8000-67202c2b2d08",
+    "lk-547a7035-8a74-4c24-99f4-63b7b0c75603",
+    "lk-8241c809-f724-46f0-8a9a-80570440fb41",
+    "lk-77734de2-92af-49e6-aedd-deb219a641f5",
+    "lk-a75aba77-319d-4fbe-bd6f-14595d6b7cde"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-74bd296f-1606-40b8-a761-b8ea6e159d91",
+      "inputSha256": "12e77dbb5de6c716de7c556005d0aef1d17b3983019367231ed7a2839dea9559",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Five independently amendable architect exemptions (arts. 10/1, 11, 13/1, 15 and 19), each with its own trigger and conditions, are bundled in one proposition. The shared consequence (no architect) and the conditions array keep each article separate, so the meaning is not distorted, but an amendment of one article will invalidate the whole record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e10", "e11", "e14"],
+          "proposedCorrection": "Optionally split per article or per chapter (interior works arts. 10/1 and 11; changes of use arts. 13/1 and 15; demolition art. 19).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title compresses art. 13/1 to \"changes on a floor area below 200 m2 that need no works requiring a permit\", omitting that the change must deviate from no plan, regulation or allotment permit and may be subject to the consultation committee or public inquiry only under a planning regulation or plan. /conditions/4 states these correctly. Practical effect is small because art. 15 already exempts from an architect any permit-requiring change of use or destination for which no works are needed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12", "e13"],
+          "proposedCorrection": "Add \"without deviation from a plan, regulation or allotment permit\" to the art. 13/1 phrase in the title, or refer to the conditions.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "Title II contains further architect exemptions not covered here (art. 23, exterior fittings and alterations; art. 27, advertising and signs). The proposition does not claim completeness, but a reader may take the listed articles as the full Title II set.",
+          "resolution": "OPEN",
+          "missingSource": "Arts. 23 and 27 of the decree of 13 November 2008 were located in the archived text but not analysed for this proposition.",
+          "proposedCorrection": "Add a limitation naming arts. 23 and 27 as other Title II architect exemptions not covered.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "The Justel header says \"tekstbijwerking tot 10-08-2026\" but the consolidation already carries amendments by BESL 2026-07-09/28 in force 20-08-2026 (art. 1 definitions, arts. 32-33 and Title III). None of the cited articles carries a marker of that amendment in the archived text, so the reading is unaffected as far as the saved copy shows.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-74ac8d96c29d746356e25aa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2adae1cee1cda323e11772a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee2bd35eac5e8123a6e5eb77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4b57a028a72d89856fcbd56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec5fa4e20c2c23dc599c0837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a4499a667118a09effc51e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87b72179196eebe833f76f04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88ea535575bf5d8228de593e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-843086a326e43747f3127256",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Justel page navigation only."
+        },
+        {
+          "passageId": "p-26926864abd3fbeadcc0d0cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db0bb2f1749e89875efc5ab2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e95b367331f279d2ec168fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33993cc7479d1abd9722e332",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e67e56ba7978d259f4a842d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d795a82bbeae99ce20d3a557",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f548c591b81d7d17d55a829b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d342304ce20278832ba6c5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56025e1d84d6d47b7375571a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a8ed2f96ff3b8f7b7c3e7b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c889e7848d8e8dcddba54c8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-caf8e26458cf33da772f752f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02691b0302e8e5dcaddd0edb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Title III of the decree (arts. 34 ff., protected property) not analysed beyond headings; out of scope per the proposition.",
+        "BWRO annexes A and B (referenced by art. 2/4) not read; the \"impact assessment\" gloss on them is not verified from those annexes.",
+        "Law of 20 February 1939 on the architect profession (art. 4) not read."
+      ],
+      "notes": "Independent reading of arts. 2/4, 10/1, 11, 13/1, 15 and 19 (Title II) with arts. 1, 2, 2/3, 9, 10, 12, 13, 14/1, 18 and 20 as context. Every condition matches the Dutch text; art. 15 is correctly stated without the volume/appearance condition that art. 11 has. Actor (applicant or owner) is an inference: the decree names no actor; acceptable as worded."
+    },
+    {
+      "propositionId": "lk-a564cb0a-ddb8-45c1-983d-27af42d81de4",
+      "inputSha256": "bb7f0772513c1a8be7ca19d3738f18799dd6277efc83308ea144c378daf4b755",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-89cd8eee66d8e67c2e4c631a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72728d0e8223896f87a22158",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bccd2fee97f000bf05ac91b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Arts. 5.3, 5.225 of Book 5 and art. 64 of the Act of 28 April 2022 and the Act of 22 July 2026 were not reread by this reviewer; relied on the limitations and the absence of amendment markers in the cited passage."
+      ],
+      "notes": "Art. 5.72 read in full with arts. 5.71 and 5.73. Both definitions, the burden of proof under an obligation of means and the presumption of fault rebuttable by force majeure under an obligation of result are stated correctly; the transitional rule (art. 64 of the Act of 28 April 2022) and supplementary character (art. 5.3) are correctly bounded in limitations."
+    },
+    {
+      "propositionId": "lk-5c5bf903-4ee9-42c9-ba61-f61923d586b0",
+      "inputSha256": "62e011bfb3fb0d29c99698ab76119f9bd9e73362ca7560f896ce151f2edaff7a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 6(1)(b)(ii) excludes a product damaged by a defective component that was integrated into \"or inter-connected with\" that product by its manufacturer or within its control. The exception text and title mention only integration.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Read: \"a product damaged by a defective component integrated into or inter-connected with it by, or within the control of, that product's manufacturer\".",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 6(1) is limitative (\"is alleen van toepassing op de volgende soorten schade\"), and recital 24 confirms that other kinds of damage (pure economic loss, privacy infringement, discrimination) do not as such give rise to liability under the directive. The action reads as a coverage list without saying it is exhaustive.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Add \"only\" to the action (\"compensation applies only to ...\") and note recital 24.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The timing array is empty although the title makes a dated claim (no transposing act found on 9 December 2026) and the directive applies only to products placed on the market or put into service after 9 December 2026 (art. 2(1), verified in the archived text). These are only in limitations.",
+          "resolution": "OPEN",
+          "missingSource": "Art. 2(1) and art. 22(1) are not quoted in the proposition (read by this reviewer in legal-sources/product-liability-directive-2024-2853.txt).",
+          "proposedCorrection": "Add a timing claim citing art. 2(1) and art. 22(1).",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "\"No Belgian transposing act was found on 9 December 2026\" is a negative, dated search result (source EXISTENCE_UNCONFIRMED). Transposition was due on that date; the claim must be rechecked before reuse.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Art. 5(2) also lets subrogated persons and persons acting on behalf of injured persons bring the claim. The actor is correctly the injured natural person; the claimant set is wider.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-df108af6a6ffbd33ab3cd4a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13052edc7f6d4ffe3ba76572",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15319f30cad0af0277761bae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-081a4372b3bb2dd5305f326c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac0cc1a9efb4bac3e329aa69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a63b19bdbf9d52a16c33f876",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6e93f3d5f8561298f37b40a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ca09e490bf8b98fc3470fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf37b46b3bc6f262ce0cfb77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ed3ac0901401908de8200c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition source belgian-product-liability-transposition-2024-2853 not consulted (marked EXISTENCE_UNCONFIRMED in the proposition)."
+      ],
+      "notes": "Arts. 5 and 6 and recitals 20-26 read in the archived Dutch text; art. 2(1) and art. 3 located. Quotes e6-e8 are correctly attributed to recitals 22, 20 and 25. The comparison with Civil Code art. 6.51 (EUR 500 deductible, mainly-private-use goods) matches the archived art. 6.51. The \"no deductible\" reading is an inference from the silence of art. 6 and is labelled as such."
+    },
+    {
+      "propositionId": "lk-9bfe4e7e-988e-4fe4-8000-67202c2b2d08",
+      "inputSha256": "a6af1be993bea729ee8124406ec8b68ae6da4e58d0e95886185022984d989a3b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The conditions array is empty. The trigger is cumulative: the person is an employee within art. 2 § 1 of the Welfare Act of 4 August 1996 AND performs the function or tasks of an architect, surveyor-expert, safety and health coordinator or other construction service provider (art. 2 definitions limit these to intellectual services for immovable works in Belgium). The actor text only says \"one of the specified professional functions\".",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the two conditions and name the four functions in the actor or conditions, citing e1 and art. 2.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "\"Article 9 cases\" is not explained. Art. 9 exempts a professional acting as a civil servant of a public authority (or a dependent body) whose liability is covered by that authority; the authority is then liable like an insurer. Art. 8, second paragraph, allows the cover to form part of a global policy for all insured parties on a site.",
+          "resolution": "OPEN",
+          "missingSource": "Arts. 8 and 9 are not quoted (read by this reviewer in the archived act).",
+          "proposedCorrection": "Spell out the art. 9 civil-servant exception and the art. 8 global-site policy, quoting arts. 8 and 9.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Timing is empty. The act entered into force on 1 July 2019 and art. 32 applies its provisions to insurance contracts concluded from the entry into force of the act and its implementing decrees. The consolidation date of the archived text is not recorded.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add entry into force and art. 32; record the consolidation currency.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Limitations still read as an unfinished draft (\"Verify article 2 definitions, current consolidation...\", \"Partial package research\", \"Consult the readable original before review\") while the review block says the original was checked. No secondOpinions entry is recorded.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace with what was actually read and what remains unverified.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f5",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/review/notes",
+          "explanation": "The review note says the rule \"applies to a company that employs a safety coordinator or similar professional\". For \"other construction service providers\", art. 2, 4° excludes services performed for the company itself or its group when that company itself carries out the works, so an execution contractor's in-house staff are not automatically within scope; the safety and health coordinator definition (art. 2, 3°) has no such carve-out. The limitations already warn about execution contractors.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Qualify the applicability note accordingly.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c893744171e5782bdb819d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70697d083d4a9c116082506a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f7017abbd18c125a0c5a22c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Welfare Act of 4 August 1996, art. 2 § 1 (employee definition) not read.",
+        "Implementing royal decrees of the 2019 act not read."
+      ],
+      "notes": "Art. 3, third paragraph, read with arts. 2, 4, 6-9 and 32. The employer is the party that must subscribe the civil-liability insurance for an employee performing these functions; the proposition states this correctly. Minimum cover amounts (art. 4) apply to the art. 3 insurance and are not in this proposition; related propositions lk-0e7bd236 and lk-ee26f0d0 cover art. 3 paragraphs 1 and 2."
+    },
+    {
+      "propositionId": "lk-547a7035-8a74-4c24-99f4-63b7b0c75603",
+      "inputSha256": "76780d831afcf4686265c1a432442045f4caf301c254b18092ae1392efb44268",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The simplified-declaration example appears on the Fedris page under the Social Security Portal channel, which the same page says disappears from 1 January 2027 (declarations then go directly to the insurer). The proposition omits this context, so it is unknown whether the simplified declaration remains available after that date.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add the channel context and the 1 January 2027 change, and mark the post-2027 availability of a simplified declaration as unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The proposition assumes an insured employer declaring to its insurer. The same page says an uninsured employer must declare every accident to Fedris, and that a serious accident must also be reported immediately to the labour inspectorate. Neither is mentioned or excluded.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that uninsured employers and serious accidents follow additional rules (neighbouring passages p-f7af1b31dcb0f4cb9c2a3575 and p-f011e9bb235d13734e7a55be).",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title bundles the 8-day deadline, late declaration up to 3 years, the declarant, the medical certificate, the simplified declaration and criminal exposure. Each rests on different statutory provisions and may change separately.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "explanation": "\"At the latest within the 3-year limitation period\" is the Fedris reading; the statutory limitation (art. 69 of the Accidents at Work Act) concerns claims, and the source of a 3-year outer limit for the employer's declaration was not read. Already bounded in limitations as guidance.",
+          "resolution": "OPEN",
+          "missingSource": "Accidents at Work Act of 10 April 1971, art. 69; Social Criminal Code penalties.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89462a497601aba8de3ce736",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8044d196ab679571fb9bacfc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f88fc3e846304d80000368a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b3a080f485cfc8395a35c0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c19af3920a3d10845507490",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f011e9bb235d13734e7a55be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7af1b31dcb0f4cb9c2a3575",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17e4a3def8aefa87c5284b95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cea09297cc232dcbe555c8ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e0e48d8dbf6615c63c654f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84e2fe409d74b8956425b2c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b968e8130aa7036b1a0e423b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 12 March 2003 and Accidents at Work Act not reread by this reviewer."
+      ],
+      "notes": "Guidance-only proposition, correctly labelled. All quotes match the archived Fedris page; \"kan\" (prosecution, simplified declaration) is kept as possibility. The light-accident counterpart (8 days from the day the employer is informed of worsening) is present."
+    },
+    {
+      "propositionId": "lk-8241c809-f724-46f0-8a9a-80570440fb41",
+      "inputSha256": "d7eb46fe1a9a85cc11ec27acbca7967becf0f0b560a2d2dd19de6b8390d1098e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "explanation": "Art. 31 says \"In afwijking van artikel 15, §7, in fine, gebeurt de melding voor het eerst vanaf 1 september 2023\". Whether this means activities performed from that date or reports made from that date is not settled by the wording; the proposition keeps the literal reading, which is acceptable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "explanation": "Art. 15 § 7 places the reporting on the person who performed the activity or his appointee, while DABM art. 9.5.1 (lk-77734de2-92af-49e6-aedd-deb219a641f5, from 11 December 2026) fines the recognised technician for breach of these duties. A link between the two records would help.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a relationship to lk-77734de2-92af-49e6-aedd-deb219a641f5.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4349d07046d77e070535bf8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef8d1be09c7566dd253abf29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd6a71735b1c71e642d60cd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4b98a74258fdbd527757179",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f5ca7d2af33a96900233515",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9bec3a37834d84cdc3003e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f5340122ad94406b7018ebc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-106972f6665d7c325021f19f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad58c1b1539a112debaa0b2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e4b80101451184c3d1708af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a0c67c4c5a4da5de35f8ea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Energy Decree of 8 May 2009, art. 12.5.1 not read (also stated by the proposition)."
+      ],
+      "notes": "Art. 15 § 7, art. 31 and art. 2, 20° read; the \"TOEKOMSTIGE ARTIKELVERSIES\" marker after § 7 introduces the future art. 2 (from 11 December 2026), not a future art. 15, as the limitations say. \"Keuring\" is the first-use inspection per art. 2, 34° and art. 7. The thirty-day period, VEKA format and appointee wording match."
+    },
+    {
+      "propositionId": "lk-77734de2-92af-49e6-aedd-deb219a641f5",
+      "inputSha256": "8222d2a209edff2e2672217ff30f46b537f41af5d5c70f09e9f5a380a86ac46c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action states that the technician \"must comply with the notification duties\" and cites art. 9.5.1. Art. 9.5.1 does not create those duties; it sanctions their breach. The duties are in art. 15 § 7 of the central heating decree (lk-8241c809-f724-46f0-8a9a-80570440fb41).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Reword: \"VEKA imposes an administrative fine of EUR 500 to 10,000 on a recognised technician who breaches the notification duties (set elsewhere, e.g. art. 15 § 7 of the heating decree).\"",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the notification duties were not read and points to lk-a4c49678; the direct source of the duty is lk-8241c809 (art. 15 § 7 and art. 31). Note that art. 15 § 7 lets the \"appointee\" file, whereas the fine targets the recognised technician.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Link lk-8241c809-f724-46f0-8a9a-80570440fb41.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8b01becaf2553d9287108a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d7c8baa63ed9f7ada6a20f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fbb0d354857f43ed9384a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Title XVI of the DABM (general administrative-fine procedure) not read, as the proposition also states."
+      ],
+      "notes": "Art. 9.5.1 (version from 11 December 2026) read with art. 9.4.1 and the title IX table of contents; VEKA is defined in art. 8.1.2, 18°/1 (agency of title II of the Energy Decision of 19 November 2010). The fine range EUR 500-10,000, the derogation from title XVI and the start date match. \"Legt ... op\" is present-tense legislative wording; whether VEKA has discretion over imposing the fine is not addressed and is not claimed."
+    },
+    {
+      "propositionId": "lk-a75aba77-319d-4fbe-bd6f-14595d6b7cde",
+      "inputSha256": "7cdfc8566cbcd96078efba4cf1a8c410b7b9e229ccbd92ebed1e198cc696b1da",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The quantity reads \"Five years for works; three years for main supplies or services\" while art. 68 § 4, 1°, a) and b) say \"maximaal\" (at most). The authority may ask for a shorter period. The title and e4 say \"at most\", so the error is local.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "proposedCorrection": "Read: \"At most five years for works; at most three years for main supplies or services.\"",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action is phrased as a duty of the company (\"Provide references ...\"). Art. 68 § 4 lists means of proof the contracting authority may choose; the company provides the list only if the tender requires it. The older-works extension applies only if the authority so indicates and only \"if necessary to ensure a sufficient level of competition\".",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Reword the action as: \"Where the contracting authority asks for it, the operator provides a list of works of at most the last five years with certificates; older relevant works count only where the authority has said so, if needed for sufficient competition.\"",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence/0",
+          "explanation": "e1-e3 come from the Report to the King (explanatory, not binding) inside a Gazette issue that is registered as source flemish-lez-annex-gazette-2017-05-09 with authority LEGISLATION and named after the Flemish LEZ annex. The binding claims rest on e4/e5 from the consolidated decree, so the conclusion is unaffected, but the source register entry is misleading.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Keep e4/e5 as the primary evidence; source-register correction for the Gazette issue is for the source maintainer.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f4",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/",
+          "explanation": "Overlaps lk-16c0c153-cbda-4a83-9c57-65cd1dba6df6 (art. 68 § 4 list from the 2017 original text). Not a duplicate: lk-16c0c153 does not state the older-works flexibility. Mark as related rather than merge.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d33c716e7a6b571ae506250",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aec265eeedadec7d6e0ca1bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0850912b460762ad60d89ead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-885753b2a1bbf384cc00d011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92d13c4c80ce6eb8e79bd5c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f9d89cebf05e9cd6d1ed1c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Applicability per contract value and procedure (law of 17 June 2016, art. 92 and thresholds) not checked; bounded in limitations."
+      ],
+      "notes": "Art. 68 §§ 1-4 of the consolidated royal decree of 18 April 2017 and the Report to the King on art. 68 read. Five-year limit, certificates of good execution and the older-works option match the binding text."
+    }
+  ],
+  "blocked": [],
+  "checks": [],
+  "effort": {
+    "wallSeconds": 251.0
+  },
+  "notes": "Single Opus reviewer for this P1 package. All 8 propositions PASS with MINOR/INFO findings only; no CRITICAL or MAJOR finding and no material interpretation dispute requiring NEEDS_HUMAN. Earlier Fable/Opus reports were read only after forming this reading; no disagreement with their conclusions, though several MINOR gaps they did not flag are recorded here."
+}

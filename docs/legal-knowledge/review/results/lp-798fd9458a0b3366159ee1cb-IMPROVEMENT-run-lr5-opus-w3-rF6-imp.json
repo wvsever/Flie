@@ -1,0 +1,257 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-798fd9458a0b3366159ee1cb",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-rF6-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "340d4a77192aad24f09cda60d1ca127d90a1415f",
+  "startedAt": "2026-12-12T00:38:15Z",
+  "completedAt": "2026-12-12T00:43:07Z",
+  "assigned": [
+    "lk-35414f01-3fa6-4b7e-bb67-710d2a7fde95",
+    "lk-bda83d2d-2ded-40e2-b2a8-f73f30daf295"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-35414f01-3fa6-4b7e-bb67-710d2a7fde95",
+      "inputSha256": "799d41f6f9a1766a767571481a1cdbdc461516da9960d65c7c38508c200418c0",
+      "outputSha256": "d48ca5ace5a549187a34eeea0b1607d2c19f998d17b2f5474ad92a57e97b4de0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The record joins the location rule and basement ban of art. III.5-6 with independent, separately amendable duties of arts. III.5-7 (cabinet equipment), III.5-8 (outward-opening, fire-closing doors; ARAB art. 52), III.5-9 (bunded impermeable non-combustible floors), III.5-11 (ventilation of all stores), III.5-12 (closed containers, protection from sun and heat) and III.5-14 (annex III.5-1), and records them as conditions of the art. III.5-6 prohibition. They are not conditions of where storage may take place: storing in an open store that lacks ventilation breaches art. III.5-11, not art. III.5-6, and art. III.5-12 binds the liquids wherever kept. This is the same defect (independent duties recorded as conditions) that caused the split of lk-3c89cc9a and lk-36891c3e; no justification for the non-split is given.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6", "e7", "e9", "e10", "e11", "e14"],
+          "proposedCorrection": "Keep this record as SPLIT with successor edges: (1) prohibition of art. III.5-6 (only open stores, closed stores or safety cabinets; no stores in basements) with the title 5 scope and exceptions; (2) cabinet equipment, art. III.5-7; (3) rooms and doors, art. III.5-8 incl. the operational derogation and ARAB art. 52 unknown; (4) bunded floors, art. III.5-9 and annex III.5-1 point 1; (5) ventilation, art. III.5-11; (6) closed containers protected from sun and heat, art. III.5-12; (7) annex III.5-1, art. III.5-14 (annex unread). Each keeps the DEPENDS_ON edge to lk-6dde8eeb.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against arts. III.5-6 to III.5-14 in the archive: each article is a separate duty with its own object. Split into eight atomic successors, each with a SPLIT_FROM edge, the DEPENDS_ON edge to lk-6dde8eeb and the title 5 scope (art. III.5-1, 50 l and 500 l thresholds), the 24-hour storage definition (art. III.5-2), the exclusions (art. III.5-1), the transport rule (art. III.5-3) and the ministerial derogation (art. III.5-5) kept as conditions and exceptions: lk-2f4371d6-7eae-4dab-bb2f-c76cdb30d6ff (art. III.5-6), lk-883107ff-6519-48c8-8b74-ef01f49d9b18 (III.5-7), lk-9648e2a7-bd43-4644-aa7e-8cd5f9b3a71a (III.5-8, ARAB art. 52 unknown, temporary-open derogation as exception), lk-fc79dc9a-2ae3-4044-a16d-e2e212827cd4 (III.5-9), lk-3cdb1912-d08a-4ff3-bba8-39d4353ee7f9 (III.5-10), lk-34ae1bbc-35c5-4294-a854-6131b33dbe9b (III.5-11), lk-27a5aa20-34d8-45ad-b1d3-3f4ad985b6c8 (III.5-12), lk-623e6be9-8e8a-4a83-9662-a10caeb5a360 (III.5-14, annex unread). Whether arts. III.5-9 to III.5-11 reach combustible-liquid stores is stated as unknown in those successors.",
+          "resolutionEvidence": [
+            "p-740fd908ee1308e9663732a4",
+            "p-64660f9f1d31de2401c3984c",
+            "p-4f11c4744fc8a013e256e654",
+            "p-f458fdfc6a825c0309e84f4c",
+            "p-bbd37e80b00af98a8922414a",
+            "p-bfd59bfd155f475687292246",
+            "p-fa5050a705ffa9b1818c9f2d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] Art. III.5-13 (containers handled with due care) sits in the same chapter; the context lists lk-c0bb03ff as covering it, while the limitation names only art. III.5-10 as uncovered. Art. III.5-10 (electric lighting only; AREI) remains without a record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "When splitting, add a record for art. III.5-10 or state its coverage explicitly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. III.5-10 (only electric lighting; AREI, explosive atmospheres, book III title 4) recorded as lk-3cdb1912-d08a-4ff3-bba8-39d4353ee7f9. Art. III.5-13 is covered by lk-c0bb03ff-abac-488a-af0a-1bb9cc094fdd (not changed).",
+          "resolutionEvidence": ["p-d6cec0089aedf9f6867cad53", "p-00b51a50e9885de6360a4a30"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The scope defects are fixed, but the record still joins seven separately amendable articles (III.5-6 location and basement ban, III.5-7 safety-cabinet equipment, III.5-8 door rules with ARAB art. 52, III.5-9 bunded floors, III.5-11 ventilation, III.5-12 closed containers and heat protection, III.5-14 annex III.5-1) under one 'prohibition'. The independent design and handling duties are recorded as 'conditions', so they read as prerequisites of the location rule rather than as their own obligations: the same pattern for which lk-3c89cc9a was split. Distinct objects and triggers (cabinets, rooms, containers, all stores) make each independently amendable. Art. III.5-11 applies to 'alle opslagplaatsen' and art. III.5-9 is not textually limited to the three liquid categories, so the record's actor and title may also understate scope for those duties.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6", "e8", "e9", "e10", "e12"],
+          "proposedCorrection": "Keep this record for art. III.5-6 only (permitted places and basement ban, with the title 5 scope, thresholds and exclusions already recorded) and create atomic successors with SPLIT_FROM edges for: art. III.5-7 (safety cabinet drip tray, self-closing doors, annex III.5-1 point 1.1); art. III.5-8 (rooms meet ARAB art. 52; doors open outward, may stay open temporarily for operational reasons, close automatically in fire); art. III.5-9 (bunded, non-combustible, impermeable, resistant floors; annex III.5-1 point 1); art. III.5-11 (ventilation of all stores, checking whether it reaches combustible liquids); art. III.5-12 (closed containers, protection from sun and heat); art. III.5-14 (annex III.5-1). Each keeps the DEPENDS_ON edge to lk-6dde8eeb.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against arts. III.5-6 to III.5-14 in the archive: each article is a separate duty with its own object. Split into eight atomic successors, each with a SPLIT_FROM edge, the DEPENDS_ON edge to lk-6dde8eeb and the title 5 scope (art. III.5-1, 50 l and 500 l thresholds), the 24-hour storage definition (art. III.5-2), the exclusions (art. III.5-1), the transport rule (art. III.5-3) and the ministerial derogation (art. III.5-5) kept as conditions and exceptions: lk-2f4371d6-7eae-4dab-bb2f-c76cdb30d6ff (art. III.5-6), lk-883107ff-6519-48c8-8b74-ef01f49d9b18 (III.5-7), lk-9648e2a7-bd43-4644-aa7e-8cd5f9b3a71a (III.5-8, ARAB art. 52 unknown, temporary-open derogation as exception), lk-fc79dc9a-2ae3-4044-a16d-e2e212827cd4 (III.5-9), lk-3cdb1912-d08a-4ff3-bba8-39d4353ee7f9 (III.5-10), lk-34ae1bbc-35c5-4294-a854-6131b33dbe9b (III.5-11), lk-27a5aa20-34d8-45ad-b1d3-3f4ad985b6c8 (III.5-12), lk-623e6be9-8e8a-4a83-9662-a10caeb5a360 (III.5-14, annex unread). Whether arts. III.5-9 to III.5-11 reach combustible-liquid stores is stated as unknown in those successors.",
+          "resolutionEvidence": [
+            "p-740fd908ee1308e9663732a4",
+            "p-64660f9f1d31de2401c3984c",
+            "p-4f11c4744fc8a013e256e654",
+            "p-f458fdfc6a825c0309e84f4c",
+            "p-bbd37e80b00af98a8922414a",
+            "p-bfd59bfd155f475687292246",
+            "p-fa5050a705ffa9b1818c9f2d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-740fd908ee1308e9663732a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64660f9f1d31de2401c3984c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f11c4744fc8a013e256e654",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f458fdfc6a825c0309e84f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbd37e80b00af98a8922414a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfd59bfd155f475687292246",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5050a705ffa9b1818c9f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c80e0fb8c3669fbb3e15756",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a18a43ea1a76253fcfa803f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6cec0089aedf9f6867cad53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00b51a50e9885de6360a4a30",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-2f4371d6-7eae-4dab-bb2f-c76cdb30d6ff",
+        "lk-883107ff-6519-48c8-8b74-ef01f49d9b18",
+        "lk-9648e2a7-bd43-4644-aa7e-8cd5f9b3a71a",
+        "lk-fc79dc9a-2ae3-4044-a16d-e2e212827cd4",
+        "lk-3cdb1912-d08a-4ff3-bba8-39d4353ee7f9",
+        "lk-34ae1bbc-35c5-4294-a854-6131b33dbe9b",
+        "lk-27a5aa20-34d8-45ad-b1d3-3f4ad985b6c8",
+        "lk-623e6be9-8e8a-4a83-9662-a10caeb5a360"
+      ],
+      "unreadSources": [
+        "Code annex III.5-1 (not in the archived consolidation)",
+        "ARAB art. 52",
+        "AREI (referred to by art. III.5-10; not read for this split)"
+      ],
+      "dependencyDigests": {
+        "lk-6dde8eeb-6caf-4846-8bd0-7d4082b60493": "30f4a329158d7ae6c9ff5872e18c331bf9e0dae9d0d573204d3c9cb2732506dc"
+      },
+      "notes": "LR5 improvement 2026-12-12: findings of final reviews finF6-a and finF6-b verified against the archived Code and resolved by an atomic split; original kept with lifecycle SPLIT."
+    },
+    {
+      "propositionId": "lk-bda83d2d-2ded-40e2-b2a8-f73f30daf295",
+      "inputSha256": "e28a1f1286925e245e826c51eabf11db728a422116cd5fa6a7d631cd17b5ec4c",
+      "outputSha256": "2536497af4c2af7dc7ff1f11d1857feca71c35ccb3c6479655ee0e605f940ddf",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] Art. IV.4-2, third paragraph (visible signage on work equipment not intended for lifting workers where confusion is possible) is an independent duty with its own trigger, but it is recorded as a condition of the stability, positioning and marking duties; read as a condition it would wrongly make those duties depend on possible confusion. The record also joins three articles with different scopes (arts. IV.4-1 and IV.4-3 only fixed-installed equipment; art. IV.4-2 all load-lifting machines and accessories) under one action. This repeats the defect that caused the split of lk-36891c3e.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e6", "e7", "e8"],
+          "proposedCorrection": "Keep as SPLIT with successor edges: (1) fixed-installed load-lifting equipment: stability (art. IV.4-1) and positioning against load hazards (art. IV.4-3); (2) marking of rated load on machines and of lifting accessories (art. IV.4-2, first and second paragraphs); (3) signage on equipment not intended for lifting workers where confusion is possible (art. IV.4-2, third paragraph), with that trigger as its condition. At minimum move the signage duty from conditions to the action.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against arts. IV.4-1 to IV.4-3: three triggers (fixed-installed equipment; load-lifting machines and accessories; equipment not intended for lifting workers where confusion is possible). Split into five successors with SPLIT_FROM edges: lk-0e6ad764-6242-4598-99ea-52cab5addb45 (art. IV.4-1 stability, fixed-installed only), lk-e2fbf50c-97d8-438b-8f35-73eee00d4a39 (art. IV.4-3 positioning, fixed-installed only), lk-1bcca27b-c539-4382-abd5-55c080ea3a58 (art. IV.4-2, first paragraph, rated load), lk-41477823-264a-4eca-8359-669d1c59ce65 (second paragraph, accessories marking) and lk-703ad8fb-ac2d-4051-a4b4-e3b8c690ef14 (third paragraph, signage, with the confusion trigger as its condition). Arts. IV.4-1 and IV.4-3 share a trigger but are separate duties, so they were also separated.",
+          "resolutionEvidence": [
+            "p-ad10a47392abdb9656cf827e",
+            "p-b01dbc72466e0215c7e63b2a",
+            "p-9bc6cfc7b20c43fa6aaeb7b7"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] The record still combines three articles with different triggers: fixed-installed load-lifting equipment (arts. IV.4-1 stability and IV.4-3 positioning), load-lifting machines and lifting accessories (art. IV.4-2, first and second paragraphs, marking) and equipment not intended for lifting workers where confusion is possible (art. IV.4-2, third paragraph, signage). The signage duty is recorded as a 'condition' although it is an independent conditional obligation, the same defect for which lk-36891c3e was split. Each is independently amendable; the marking duties of art. IV.4-2 are not limited to fixed-installed equipment, which the combined title makes easy to misread.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e6", "e7", "e8"],
+          "proposedCorrection": "Keep this record for the fixed-installed equipment duties (arts. IV.4-1 and IV.4-3, same trigger) and create SPLIT_FROM successors for art. IV.4-2: (a) rated load visibly marked on load-lifting machines, per configuration on a plate where relevant, and lifting accessories marked with their essential safe-use characteristics; (b) where equipment is not intended for lifting workers and confusion is possible, suitable visible signs, recorded as action with that trigger, not as a condition. If arts. IV.4-1 and IV.4-3 are also separated, explain any justified non-split.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against arts. IV.4-1 to IV.4-3: three triggers (fixed-installed equipment; load-lifting machines and accessories; equipment not intended for lifting workers where confusion is possible). Split into five successors with SPLIT_FROM edges: lk-0e6ad764-6242-4598-99ea-52cab5addb45 (art. IV.4-1 stability, fixed-installed only), lk-e2fbf50c-97d8-438b-8f35-73eee00d4a39 (art. IV.4-3 positioning, fixed-installed only), lk-1bcca27b-c539-4382-abd5-55c080ea3a58 (art. IV.4-2, first paragraph, rated load), lk-41477823-264a-4eca-8359-669d1c59ce65 (second paragraph, accessories marking) and lk-703ad8fb-ac2d-4051-a4b4-e3b8c690ef14 (third paragraph, signage, with the confusion trigger as its condition). Arts. IV.4-1 and IV.4-3 share a trigger but are separate duties, so they were also separated.",
+          "resolutionEvidence": [
+            "p-ad10a47392abdb9656cf827e",
+            "p-b01dbc72466e0215c7e63b2a",
+            "p-9bc6cfc7b20c43fa6aaeb7b7"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad10a47392abdb9656cf827e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b01dbc72466e0215c7e63b2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc6cfc7b20c43fa6aaeb7b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aad9c0bd7ff91b616aba2927",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32b2b19009bb24d4edb37aae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-0e6ad764-6242-4598-99ea-52cab5addb45",
+        "lk-e2fbf50c-97d8-438b-8f35-73eee00d4a39",
+        "lk-1bcca27b-c539-4382-abd5-55c080ea3a58",
+        "lk-41477823-264a-4eca-8359-669d1c59ce65",
+        "lk-703ad8fb-ac2d-4051-a4b4-e3b8c690ef14"
+      ],
+      "unreadSources": [],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-12: findings of final reviews finF6-a and finF6-b verified against the archived Code and resolved by an atomic split; original kept with lifecycle SPLIT."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 22,
+      "detail": "exit 0; 6514 propositions; version-status warnings only, none for the assigned propositions or the 13 new successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6514 records, 498 edges: 0 errors, 4 warnings (none on assigned or new propositions), 0 cycles; register 0 errors, 0 warnings"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  },
+  "notes": "New successors (schema 1.2.0, review null, same regulatoryIds): of lk-35414f01: lk-2f4371d6-7eae-4dab-bb2f-c76cdb30d6ff, lk-883107ff-6519-48c8-8b74-ef01f49d9b18, lk-9648e2a7-bd43-4644-aa7e-8cd5f9b3a71a, lk-fc79dc9a-2ae3-4044-a16d-e2e212827cd4, lk-3cdb1912-d08a-4ff3-bba8-39d4353ee7f9, lk-34ae1bbc-35c5-4294-a854-6131b33dbe9b, lk-27a5aa20-34d8-45ad-b1d3-3f4ad985b6c8, lk-623e6be9-8e8a-4a83-9662-a10caeb5a360; of lk-bda83d2d: lk-0e6ad764-6242-4598-99ea-52cab5addb45, lk-e2fbf50c-97d8-438b-8f35-73eee00d4a39, lk-1bcca27b-c539-4382-abd5-55c080ea3a58, lk-41477823-264a-4eca-8359-669d1c59ce65, lk-703ad8fb-ac2d-4051-a4b4-e3b8c690ef14. No typed edge elsewhere targeted the two originals; the DEPENDS_ON to lk-6dde8eeb is carried by each flammable-liquid successor. Propositions README regenerated with navindex."
+}

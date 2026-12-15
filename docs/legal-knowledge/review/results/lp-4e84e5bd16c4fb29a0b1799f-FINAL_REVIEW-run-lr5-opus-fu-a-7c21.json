@@ -1,0 +1,253 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-4e84e5bd16c4fb29a0b1799f",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fu-a-7c21",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "16217d0872bd5a1b16c6f09392586bab7915202d",
+  "startedAt": "2026-12-10T19:29:46Z",
+  "completedAt": "2026-12-10T19:35:05Z",
+  "assigned": [
+    "lk-67bbe499-47ca-4496-aae6-fbfbfd282967",
+    "lk-7016b71a-2f4a-42a2-af92-000000000108",
+    "lk-d47495fe-b508-4f65-9416-4c7abe7e7631",
+    "lk-5c0e2bc1-055e-4280-9c14-292e8f242ea4",
+    "lk-f682adab-6315-450e-861c-cbc032975fc4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-67bbe499-47ca-4496-aae6-fbfbfd282967",
+      "inputSha256": "e5cea9f77b5a29f7bf10129250fd42177304320f9ab141d2f364ab86d3b66e52",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing claim 'From 30 October 2026, at the moment of payment' cites only guidance (e1 INASTI, e6 Embuild). The title marks the date as RSVZ guidance and the limitations give both readings, but the timing text itself does not, and it does not link conflict row 4 of Q-e694eb3e, which records the start as a company value with default unknown (Justel annotation: art. 15/1 in force 1 July 2024; no archived instrument sets 30 October 2026). The duty in art. 15/1, § 6 arises at each payment to a payee listed in the public database (p-b318df032fa7a5a808cf9e5c, p-128cadafd96d426933a3f9ca), so behaviour keyed on the official status is unaffected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Timing: 'At each payment to a (sub)contractor that the public database lists as a debtor at that moment (art. 15/1, § 6). Start: RSVZ guidance says 30 October 2026; Justel gives art. 15/1 an entry into force of 1 July 2024 and no archived instrument sets 30 October 2026; default unknown, company value (Q-e694eb3e row 4).' Cite p-b318df032fa7a5a808cf9e5c.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Action and quantity give the base as '15% of the invoice amount excluding VAT' from INASTI's summary (e2). The law (art. 15/1, § 6, p-b318df032fa7a5a808cf9e5c) takes 15% 'van het door hem verschuldigde bedrag, exclusief de belasting over de toegevoegde waarde', withheld 'bij die betaling' when paying part or all of the price; INASTI's own service page says '15% du montant dont vous lui êtes redevable' (p-69dc0b3e271b7290618c9d68) and Embuild (e8) says 'verschuldigde bedrag'. The wordings coincide for a full payment of one invoice but can differ for partial payments.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e8"],
+          "proposedCorrection": "Quantity and action: '15% of the amount owed for that payment (part or all of the price), excluding VAT (art. 15/1, § 6; guidance calls it the invoice amount excluding VAT)', and add royal-decree-38-1967 p-b318df032fa7a5a808cf9e5c as evidence.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception is cited only to INASTI guidance (e5). The binding text, art. 15/1, § 7 (p-d12402609870d65fa559f543: 'opdrachtgever-natuurlijke persoon die de in § 1 vermelde werken uitsluitend voor privédoeleinden laat uitvoeren'), is named in the limitations but not used as evidence; it also makes clear that only a natural person is excluded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Exception: 'A principal who is a natural person having the works done exclusively for private purposes (art. 15/1, § 7)', citing royal-decree-38-1967 p-d12402609870d65fa559f543 next to e5.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        { "passageId": "p-f853cdefd53d9341df4379cc", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-9b2d92eb8db6204468f5daa9", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-5b021e0f261028693e46417c", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-2568cc1f49a6be9966f4b97e", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-551d6bcd68fa861ccea22f46", "outcome": "NO_RELEVANT_CLAIM" },
+        { "passageId": "p-c5e4c61d79903ff517799f08", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-80441ba2c5f1825b1d9f9567", "outcome": "NO_RELEVANT_CLAIM" },
+        { "passageId": "p-c3d029fc6cad0cc67570d7b6", "outcome": "NO_RELEVANT_CLAIM" },
+        { "passageId": "p-692043f80134e76e962c7885", "outcome": "NO_RELEVANT_CLAIM" },
+        { "passageId": "p-598ed73ca5f65638c93131da", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-128cadafd96d426933a3f9ca", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-a8382f1f93e77579d87b517e", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-b318df032fa7a5a808cf9e5c", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-d12402609870d65fa559f543", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-d1fd1bc5f33efbce48d7361d", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-da59a65ec7d705ede3776479", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-b42e1df68b467648f98073f6", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-79932ee0d71129741260fe12", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-e912ae67d2080c9e4ec2ce1c", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-69dc0b3e271b7290618c9d68", "outcome": "CONTEXT_ONLY" }
+      ],
+      "unreadSources": ["rsvz-withholding-start-2026-10-30 (NO_COPY, existence unconfirmed)"],
+      "attestation": {
+        "propositionSha256": "e5cea9f77b5a29f7bf10129250fd42177304320f9ab141d2f364ab86d3b66e52",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company as professional principal or as contractor paying a (sub)contractor for art. 30bis, § 1, 1°, a) works, which include ready-mix concrete delivery (checked in social-security-act-1969 p-e912ae67d2080c9e4ec2ce1c).",
+        "blind": true
+      },
+      "notes": "Law reading of the works (art. 15/1, § 1, 1° -> art. 30bis, § 1, 1°, a), incl. 'levering van stortklaar beton') verified; Q-e694eb3e row 62 matches. Art. 15/1 §§ 4-6 were renumbered by the Programme Act of 30 May 2026 art. 142 (in force 11 June 2026); wording only, no change of substance against the 2023 text. 30 October 2026 is indeed the Friday after Thursday 29 October. Guidance sources cited only in limitations (Liantis, OECCBB, DLPA, Securex, RSZ) were not re-read. Minor edits only."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000108",
+      "inputSha256": "fc27003f73f507f9f0199a0f6005f7029cf74e6b28c609ba1bda68d504a724b6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        { "passageId": "p-ed03268162a6e284f069ec81", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-69d966f71da0e8828495b495", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-4b62adab5e717eb82d53e244", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-b564b7b32e629bfb1133cd69", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-864ee21f1c7656767cdd93b1", "outcome": "NO_RELEVANT_CLAIM" },
+        { "passageId": "p-3a3cdf867b23d11a83f77919", "outcome": "DUPLICATE" },
+        { "passageId": "p-2a3db7343f2b9138aa331d20", "outcome": "NO_RELEVANT_CLAIM" },
+        { "passageId": "p-6eb8cbd8867e4d5b38d788c1", "outcome": "NO_RELEVANT_CLAIM" },
+        { "passageId": "p-2627fa28e7bc94282fd9996d", "outcome": "NO_RELEVANT_CLAIM" },
+        { "passageId": "p-ce9a0cd053a5a723b2a4cfb2", "outcome": "NO_RELEVANT_CLAIM" }
+      ],
+      "unreadSources": [
+        "VLAREM I annex 1 as in force on 31 May 2015 (not archived; footnote 4 of the annex makes its remarks and exceptions apply)"
+      ],
+      "attestation": {
+        "propositionSha256": "fc27003f73f507f9f0199a0f6005f7029cf74e6b28c609ba1bda68d504a724b6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company in Flanders only if it operates, or transfers land with, a non-inert landfill begun before 1 June 2015; temporary and mobile site establishments are excluded by art. 21, as the record states.",
+        "blind": true
+      },
+      "notes": "Rubric 2.4.4 text, OR-threshold (>10 t/day or >25,000 t), category B meaning and art. 21 scope and exclusions match the archived Codex versions (annex 1540429 from 2016-02-01, art. 21 1494946 from 2024-02-12, both open-ended; only one art. 21 version archived). Unread VLAREM I annex is declared as a limitation."
+    },
+    {
+      "propositionId": "lk-d47495fe-b508-4f65-9416-4c7abe7e7631",
+      "inputSha256": "7ea3ac2bb045c932d83c8f9423b569993d1a2e6741afd0c8e9413864ec314a03",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 29 gives two alternative exemption grounds (force majeure; or, 'ook', a first offence without a linked infringement) and a separate ground for a 50% reduction. The conditions array does not say they are alternatives leading to different consequences, so a reader applying the usual cumulative reading of the array could combine them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e9"],
+          "proposedCorrection": "Prefix the conditions: 'Exemption, ground 1 of 2 (alternative)…', 'Exemption, ground 2 of 2 (alternative)…', 'Reduction by 50% (separate ground, not cumulative with the exemption grounds)…'.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "lk-d82a33bc-7b72-448f-a085-2f9567c19907 states the same art. 29 from the consolidated text (current wording, extended to art. 30ter, §§ 7-8 by the royal decree of 17 July 2013, art. 8, in force 1 September 2013, checked in royal-decree-2007-12-27 p-6f180d02a8a4d740c76cd78a). Two undated records of one rule are linked only in prose, and this one carries no version dates although it is the 2008-2013 first-publication wording.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Either record a relationship to lk-d82a33bc-7b72-448f-a085-2f9567c19907 (same rule, first publication versus consolidated text) or merge this record into it; keep the French 'de 50 p.c.' evidence in whichever survives.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        { "passageId": "p-7092b0b16fc1422e3b900667", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-4c965ae89185548123f35deb", "outcome": "NO_RELEVANT_CLAIM" },
+        { "passageId": "p-022b0220d004bc4ce915502a", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-6f180d02a8a4d740c76cd78a", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-f9d1a16d1e12ded46b5395e2", "outcome": "CONTEXT_ONLY" }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7ea3ac2bb045c932d83c8f9423b569993d1a2e6741afd0c8e9413864ec314a03",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction contractors and subcontractors charged the 5% sum of art. 30bis, § 8 for undeclared works.",
+        "blind": true
+      },
+      "notes": "French 'peut être diminuée de 50 p.c.' and Dutch 'kan tot 50 pct. worden verminderd' both give a 50% reduction; the record states no range, correctly. Consolidated art. 29 still has the same three grounds. Legal basis art. 30bis, § 9 and its three-month appeal deadline are covered by other records (e.g. lk-b449c4a0-a018-4cc3-b7f0-d8dd674f34f1). Minor edits only."
+    },
+    {
+      "propositionId": "lk-5c0e2bc1-055e-4280-9c14-292e8f242ea4",
+      "inputSha256": "3ad7d7b48e1849ccf7d511d325c7392ad8d4c7d34489d1cd9bbef61192322b61",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        { "passageId": "p-389a2403576c4c06cd5d571e", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-4cb6e6d579029b9c49049193", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-1f5e202213309991187fe091", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-4b3b0a137c1d49ce64da3cef", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-877545d8c479ece2b5b89a66", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-dbc1e8970bf3f3f996c1e4f2", "outcome": "NO_RELEVANT_CLAIM" },
+        { "passageId": "p-347a9f9b5ef5a0062ec31dfe", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-1cbd260c92c66eeb64556dff", "outcome": "CONTEXT_ONLY" }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3ad7d7b48e1849ccf7d511d325c7392ad8d4c7d34489d1cd9bbef61192322b61",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Wallonia to a construction company only where it is itself an art. 8 person (art. 8, 6°: anyone entitled to use the road or watercourse for works), checked in walloon-road-works-decree-2009 p-1cbd260c92c66eeb64556dff.",
+        "blind": true
+      },
+      "notes": "Three alternative grounds and the a)-f) items match art. 2; reading c) as outside all three zone types and d) as inside any one is consistent with the paired wording. Boundaries ('moins de' exclusive, 'longueur maximale' inclusive) and the dense-zone definition are right. Register link REG-21d350fa fits (regional permits, public domain, Wallonia). Later amendment or replacement of the 2015 regulation remains unverified, as the record says."
+    },
+    {
+      "propositionId": "lk-f682adab-6315-450e-861c-cbc032975fc4",
+      "inputSha256": "1a9ee2f50d013ab36ae0a8b651330eab272fb1cf904d7123bcb40808d3b127d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        { "passageId": "p-950077a29a96b647d6073019", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-1b89207f8ef0750ee1e1cf35", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-c6941ea32d7abbe0d6bbf18b", "outcome": "NO_RELEVANT_CLAIM" },
+        { "passageId": "p-f4bd4c416454a698eb72b4e2", "outcome": "NO_RELEVANT_CLAIM" },
+        { "passageId": "p-68d3ce98d33e035a5ebb2501", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-7f63c4180d63457e5a650094", "outcome": "NO_RELEVANT_CLAIM" }
+      ],
+      "unreadSources": [
+        "Code of amicable and forced recovery (WMGI) art. 51, as amended by the law of 20 December 2021 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1a9ee2f50d013ab36ae0a8b651330eab272fb1cf904d7123bcb40808d3b127d8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the day-to-day-management directors of a construction company organised as a company or covered legal person that owes payroll withholding tax or VAT.",
+        "blind": true
+      },
+      "notes": "Every claim matches circular 2024/C/88 (presumption after 2 quarters or 3 months in a year; no presumption after reorganisation, bankruptcy or judicial dissolution; registered notice and one-month wait). The record is titled and limited as administrative guidance; the statutory art. 51 WMGI is unread, so the claims stand only as the circular's paraphrase, as the limitations already state."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17,
+      "detail": "exit 0; 98 currency warnings (ENDED, ENDS_SOON, NOT_YET_IN_FORCE), none for the assigned propositions; run on a working tree with uncommitted tooling changes, propositions unchanged from baseCommit"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py metrics (graph.errors)",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "graph.errors 0, recordsWithErrors 0, dependencyCycles 0, warnings 0"
+    }
+  ],
+  "effort": { "toolCalls": 34 }
+}

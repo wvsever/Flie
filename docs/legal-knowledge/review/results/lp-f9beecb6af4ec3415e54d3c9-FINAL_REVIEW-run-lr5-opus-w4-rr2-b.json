@@ -1,0 +1,740 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f9beecb6af4ec3415e54d3c9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w4-rr2-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e605e8dc4b434c1ed60c6371ededaeb7cb87f597",
+  "startedAt": "2026-12-12T02:09:26Z",
+  "completedAt": "2026-12-12T02:10:47Z",
+  "assigned": [
+    "lk-04f27c3b-4b90-4374-8b07-d0b418bef9c9",
+    "lk-27a5aa20-34d8-45ad-b1d3-3f4ad985b6c8",
+    "lk-2ac28e7c-fe2d-45fd-9047-4907f94ac1dd",
+    "lk-2f4371d6-7eae-4dab-bb2f-c76cdb30d6ff",
+    "lk-34ae1bbc-35c5-4294-a854-6131b33dbe9b",
+    "lk-3cdb1912-d08a-4ff3-bba8-39d4353ee7f9",
+    "lk-623e6be9-8e8a-4a83-9662-a10caeb5a360",
+    "lk-7e10e968-976c-47c5-b6af-1cc8f2fc4d9d",
+    "lk-883107ff-6519-48c8-8b74-ef01f49d9b18",
+    "lk-9648e2a7-bd43-4644-aa7e-8cd5f9b3a71a",
+    "lk-fc79dc9a-2ae3-4044-a16d-e2e212827cd4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-04f27c3b-4b90-4374-8b07-d0b418bef9c9",
+      "inputSha256": "405cc595bc202d0e3d7c1c496ed5af1af6b18f5fcd5ac23f6933bc10c3f2480e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The scope condition lists only the thresholds and exclusions of art. III.5-1 and the definition of art. III.5-2; it omits the art. III.5-3 exclusion of short-term storage linked to transport (with its counter-exception for ports, quays and rail yards used for regular short-term storage), now carried by the corrected scope record lk-6dde8eeb. The DEPENDS_ON note likewise names only arts. III.5-1 and III.5-2. Not misleading in effect because the condition says 'within the scope of title 5' and the dependency carries the exclusion, but inconsistent with the sibling title 5 records.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add 'and the exclusion of short-term storage linked to transport in art. III.5-3' to the condition and change the DEPENDS_ON note to 'arts. III.5-1 to III.5-3'.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-74ec4a586110076767277c7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7438188123880ecdfee8a591",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8844868fe344cd7d92deda77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14b90b72250d85a6888a348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6dde8eeb-6caf-4846-8bd0-7d4082b60493": "95f58b96b4d93bd2bec58027f1fd923b35dbd9c00e779da500a95b74871b49aa"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "405cc595bc202d0e3d7c1c496ed5af1af6b18f5fcd5ac23f6933bc10c3f2480e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction employer only where it stores the listed liquids (for example fuel or solvents in a depot) above the title 5 thresholds and outside the exclusions of arts. III.5-1 and III.5-3.",
+        "blind": true
+      },
+      "notes": "Art. III.5-63 maintenance and prompt remedy of defects matches the text; one duty; scope via dependency. Only the III.5-3 enumeration gap (minor)."
+    },
+    {
+      "propositionId": "lk-27a5aa20-34d8-45ad-b1d3-3f4ad985b6c8",
+      "inputSha256": "eb52e9e7c5fa7d5fc1ff74095f23aae78b706a80dbcb50082a27c9377685cd8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bbd37e80b00af98a8922414a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfd59bfd155f475687292246",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00b51a50e9885de6360a4a30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14b90b72250d85a6888a348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c80e0fb8c3669fbb3e15756",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8cac0daa86b1d1e5e3eeb0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a18a43ea1a76253fcfa803f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-740fd908ee1308e9663732a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6dde8eeb-6caf-4846-8bd0-7d4082b60493": "95f58b96b4d93bd2bec58027f1fd923b35dbd9c00e779da500a95b74871b49aa"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "eb52e9e7c5fa7d5fc1ff74095f23aae78b706a80dbcb50082a27c9377685cd8d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction employer only where it stores the listed liquids (for example fuel or solvents in a depot) above the title 5 thresholds and outside the exclusions of arts. III.5-1 and III.5-3.",
+        "blind": true
+      },
+      "notes": "Art. III.5-12 matches; liquid categories correct (combustible excluded); III.5-1, -2, -3 and -5 exceptions present and accurate."
+    },
+    {
+      "propositionId": "lk-2ac28e7c-fe2d-45fd-9047-4907f94ac1dd",
+      "inputSha256": "30f5666f14d95cfb838803099d7a1fa5b91f31c8e51bc113510ef25b7fc757c6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The scope condition lists only the thresholds and exclusions of art. III.5-1 and the definition of art. III.5-2; it omits the art. III.5-3 exclusion of short-term storage linked to transport (with its counter-exception for ports, quays and rail yards used for regular short-term storage), now carried by the corrected scope record lk-6dde8eeb. The DEPENDS_ON note likewise names only arts. III.5-1 and III.5-2. Not misleading in effect because the condition says 'within the scope of title 5' and the dependency carries the exclusion, but inconsistent with the sibling title 5 records.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add 'and the exclusion of short-term storage linked to transport in art. III.5-3' to the condition and change the DEPENDS_ON note to 'arts. III.5-1 to III.5-3'.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8844868fe344cd7d92deda77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5a08be3da453993f01f47ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fde3b7c5b91ab73e5915e2cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14b90b72250d85a6888a348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6dde8eeb-6caf-4846-8bd0-7d4082b60493": "95f58b96b4d93bd2bec58027f1fd923b35dbd9c00e779da500a95b74871b49aa"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "30f5666f14d95cfb838803099d7a1fa5b91f31c8e51bc113510ef25b7fc757c6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction employer only where it stores the listed liquids (for example fuel or solvents in a depot) above the title 5 thresholds and outside the exclusions of arts. III.5-1 and III.5-3.",
+        "blind": true
+      },
+      "notes": "Art. III.5-65 second sentence matches; employer as actor is a flagged reading of a passive sentence; missing-Committee case bounded as unknown."
+    },
+    {
+      "propositionId": "lk-2f4371d6-7eae-4dab-bb2f-c76cdb30d6ff",
+      "inputSha256": "661e209cbe604c61d9fb0869656c2520bcf8e3d33d0f484f9a619357d494af57",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a18a43ea1a76253fcfa803f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-740fd908ee1308e9663732a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64660f9f1d31de2401c3984c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14b90b72250d85a6888a348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c80e0fb8c3669fbb3e15756",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8cac0daa86b1d1e5e3eeb0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6dde8eeb-6caf-4846-8bd0-7d4082b60493": "95f58b96b4d93bd2bec58027f1fd923b35dbd9c00e779da500a95b74871b49aa"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "661e209cbe604c61d9fb0869656c2520bcf8e3d33d0f484f9a619357d494af57",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction employer only where it stores the listed liquids (for example fuel or solvents in a depot) above the title 5 thresholds and outside the exclusions of arts. III.5-1 and III.5-3.",
+        "blind": true
+      },
+      "notes": "Art. III.5-6 permitted places and basement ban match; one rule; scope exceptions complete and accurate."
+    },
+    {
+      "propositionId": "lk-34ae1bbc-35c5-4294-a854-6131b33dbe9b",
+      "inputSha256": "7b14183be92dac1e37db294a84d926f19051df3e1a29f4a8c2b54b7b4b167145",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d6cec0089aedf9f6867cad53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bbd37e80b00af98a8922414a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfd59bfd155f475687292246",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14b90b72250d85a6888a348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c80e0fb8c3669fbb3e15756",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8cac0daa86b1d1e5e3eeb0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a18a43ea1a76253fcfa803f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-740fd908ee1308e9663732a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6dde8eeb-6caf-4846-8bd0-7d4082b60493": "95f58b96b4d93bd2bec58027f1fd923b35dbd9c00e779da500a95b74871b49aa"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7b14183be92dac1e37db294a84d926f19051df3e1a29f4a8c2b54b7b4b167145",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction employer only where it stores the listed liquids (for example fuel or solvents in a depot) above the title 5 thresholds and outside the exclusions of arts. III.5-1 and III.5-3.",
+        "blind": true
+      },
+      "notes": "Art. III.5-11 matches; 'adequate' not quantified and reach to combustible liquids bounded as a reading."
+    },
+    {
+      "propositionId": "lk-3cdb1912-d08a-4ff3-bba8-39d4353ee7f9",
+      "inputSha256": "08e19c5f8c93e39ea4ffc837a7f625d58343e9e761ed2806f2789ff62d36590d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f458fdfc6a825c0309e84f4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6cec0089aedf9f6867cad53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbd37e80b00af98a8922414a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14b90b72250d85a6888a348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c80e0fb8c3669fbb3e15756",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8cac0daa86b1d1e5e3eeb0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a18a43ea1a76253fcfa803f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-740fd908ee1308e9663732a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6dde8eeb-6caf-4846-8bd0-7d4082b60493": "95f58b96b4d93bd2bec58027f1fd923b35dbd9c00e779da500a95b74871b49aa"
+      },
+      "unreadSources": [
+        "AREI (Algemeen Reglement op de Elektrische Installaties), referred to by art. III.5-10; Code book III title 4 not re-read for this record"
+      ],
+      "attestation": {
+        "propositionSha256": "08e19c5f8c93e39ea4ffc837a7f625d58343e9e761ed2806f2789ff62d36590d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction employer only where it stores the listed liquids (for example fuel or solvents in a depot) above the title 5 thresholds and outside the exclusions of arts. III.5-1 and III.5-3.",
+        "blind": true
+      },
+      "notes": "Art. III.5-10 matches; referenced AREI and title 4 content not claimed."
+    },
+    {
+      "propositionId": "lk-623e6be9-8e8a-4a83-9662-a10caeb5a360",
+      "inputSha256": "9b154f9778fa2aebe6c43a0fd8606b68f3520b962d9b70bde5f1dd4f04dc8377",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-00b51a50e9885de6360a4a30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa5050a705ffa9b1818c9f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11326da907d3f3a403d3c045",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14b90b72250d85a6888a348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c80e0fb8c3669fbb3e15756",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8cac0daa86b1d1e5e3eeb0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a18a43ea1a76253fcfa803f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-740fd908ee1308e9663732a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6dde8eeb-6caf-4846-8bd0-7d4082b60493": "95f58b96b4d93bd2bec58027f1fd923b35dbd9c00e779da500a95b74871b49aa"
+      },
+      "unreadSources": [
+        "Annex III.5-1 to the Code on well-being at work (not reproduced in the archived consolidation)"
+      ],
+      "attestation": {
+        "propositionSha256": "9b154f9778fa2aebe6c43a0fd8606b68f3520b962d9b70bde5f1dd4f04dc8377",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction employer only where it stores the listed liquids (for example fuel or solvents in a depot) above the title 5 thresholds and outside the exclusions of arts. III.5-1 and III.5-3.",
+        "blind": true
+      },
+      "notes": "Art. III.5-14 matches; annex content stated as unknown."
+    },
+    {
+      "propositionId": "lk-7e10e968-976c-47c5-b6af-1cc8f2fc4d9d",
+      "inputSha256": "722b1b5161b343cc7e0d3180739b8691062766f53f5ee7c6bc88cb40a1a99540",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The scope condition lists only the thresholds and exclusions of art. III.5-1 and the definition of art. III.5-2; it omits the art. III.5-3 exclusion of short-term storage linked to transport (with its counter-exception for ports, quays and rail yards used for regular short-term storage), now carried by the corrected scope record lk-6dde8eeb. The DEPENDS_ON note likewise names only arts. III.5-1 and III.5-2. Not misleading in effect because the condition says 'within the scope of title 5' and the dependency carries the exclusion, but inconsistent with the sibling title 5 records.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add 'and the exclusion of short-term storage linked to transport in art. III.5-3' to the condition and change the DEPENDS_ON note to 'arts. III.5-1 to III.5-3'.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8844868fe344cd7d92deda77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5a08be3da453993f01f47ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fde3b7c5b91ab73e5915e2cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14b90b72250d85a6888a348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6dde8eeb-6caf-4846-8bd0-7d4082b60493": "95f58b96b4d93bd2bec58027f1fd923b35dbd9c00e779da500a95b74871b49aa"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "722b1b5161b343cc7e0d3180739b8691062766f53f5ee7c6bc88cb40a1a99540",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction employer only where it stores the listed liquids (for example fuel or solvents in a depot) above the title 5 thresholds and outside the exclusions of arts. III.5-1 and III.5-3.",
+        "blind": true
+      },
+      "notes": "Art. III.5-65 first sentence matches, including 'onverminderd art. I.2-21'; one duty."
+    },
+    {
+      "propositionId": "lk-883107ff-6519-48c8-8b74-ef01f49d9b18",
+      "inputSha256": "72b1611a914bc67e45cd1a312f1a9d601731b25c4c7cf0598012a73badd15b17",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-740fd908ee1308e9663732a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64660f9f1d31de2401c3984c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f11c4744fc8a013e256e654",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14b90b72250d85a6888a348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c80e0fb8c3669fbb3e15756",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8cac0daa86b1d1e5e3eeb0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a18a43ea1a76253fcfa803f4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6dde8eeb-6caf-4846-8bd0-7d4082b60493": "95f58b96b4d93bd2bec58027f1fd923b35dbd9c00e779da500a95b74871b49aa"
+      },
+      "unreadSources": [
+        "Annex III.5-1 to the Code on well-being at work (not reproduced in the archived consolidation)"
+      ],
+      "attestation": {
+        "propositionSha256": "72b1611a914bc67e45cd1a312f1a9d601731b25c4c7cf0598012a73badd15b17",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction employer only where it stores the listed liquids (for example fuel or solvents in a depot) above the title 5 thresholds and outside the exclusions of arts. III.5-1 and III.5-3.",
+        "blind": true
+      },
+      "notes": "Art. III.5-7 matches (drip tray, fire self-closing doors, annex point 1.1); annex unknown."
+    },
+    {
+      "propositionId": "lk-9648e2a7-bd43-4644-aa7e-8cd5f9b3a71a",
+      "inputSha256": "10497a6c53af5c6eb638239607132838d9da2b528f3d51c4836b9e7846e17657",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Condition 0 ('ARAB art. 52 is not archived and its content is unknown here') is not a prerequisite of the duty but a note on an unread source; it duplicates the limitation on ARAB art. 52 and could be read as a trigger.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Remove condition 0 and keep the unread-source statement in limitations only.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-64660f9f1d31de2401c3984c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f11c4744fc8a013e256e654",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f458fdfc6a825c0309e84f4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14b90b72250d85a6888a348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c80e0fb8c3669fbb3e15756",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8cac0daa86b1d1e5e3eeb0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a18a43ea1a76253fcfa803f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-740fd908ee1308e9663732a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6dde8eeb-6caf-4846-8bd0-7d4082b60493": "95f58b96b4d93bd2bec58027f1fd923b35dbd9c00e779da500a95b74871b49aa"
+      },
+      "unreadSources": ["ARAB art. 52 (referred to by Code art. III.5-8; not archived)"],
+      "attestation": {
+        "propositionSha256": "10497a6c53af5c6eb638239607132838d9da2b528f3d51c4836b9e7846e17657",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction employer only where it stores the listed liquids (for example fuel or solvents in a depot) above the title 5 thresholds and outside the exclusions of arts. III.5-1 and III.5-3.",
+        "blind": true
+      },
+      "notes": "Art. III.5-8 matches, including the operational derogation for open doors as an exception; ARAB art. 52 unread and bounded."
+    },
+    {
+      "propositionId": "lk-fc79dc9a-2ae3-4044-a16d-e2e212827cd4",
+      "inputSha256": "1c9ffe224b4e36d7564f1bef8f5bf49cc81a5b716f33dcfe7b71f336eeabe5b0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4f11c4744fc8a013e256e654",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f458fdfc6a825c0309e84f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6cec0089aedf9f6867cad53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14b90b72250d85a6888a348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c80e0fb8c3669fbb3e15756",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8cac0daa86b1d1e5e3eeb0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a18a43ea1a76253fcfa803f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-740fd908ee1308e9663732a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6dde8eeb-6caf-4846-8bd0-7d4082b60493": "95f58b96b4d93bd2bec58027f1fd923b35dbd9c00e779da500a95b74871b49aa"
+      },
+      "unreadSources": [
+        "Annex III.5-1 to the Code on well-being at work (not reproduced in the archived consolidation)"
+      ],
+      "attestation": {
+        "propositionSha256": "1c9ffe224b4e36d7564f1bef8f5bf49cc81a5b716f33dcfe7b71f336eeabe5b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction employer only where it stores the listed liquids (for example fuel or solvents in a depot) above the title 5 thresholds and outside the exclusions of arts. III.5-1 and III.5-3.",
+        "blind": true
+      },
+      "notes": "Art. III.5-9 matches (bunded, non-combustible, impermeable, resistant, annex point 1); annex unknown."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.4,
+      "detail": "run once by the orchestrator at e605e8dc4b434c1ed60c6371ededaeb7cb87f597 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.3,
+      "detail": "run once by the orchestrator at e605e8dc4b434c1ed60c6371ededaeb7cb87f597 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 14
+  }
+}

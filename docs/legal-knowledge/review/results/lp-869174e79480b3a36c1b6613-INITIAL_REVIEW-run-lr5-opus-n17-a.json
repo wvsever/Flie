@@ -1,0 +1,460 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-869174e79480b3a36c1b6613",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n17-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "390417fa2223b4eca51fb48c0b7c4af87cadcb24",
+  "startedAt": "2026-12-11T01:34:05Z",
+  "completedAt": "2026-12-11T01:36:12Z",
+  "assigned": [
+    "lk-4a87503f-a2c6-45c5-a806-049693287cd9",
+    "lk-4d073ff5-da6b-4c99-aa0b-4e2d1675767e",
+    "lk-4e5334ab-3fe6-4d9b-9f5a-209252f9260a",
+    "lk-504ab0db-b3cd-4992-a3ab-babb82100402",
+    "lk-5a9b2e15-d768-4124-95d3-d6ce682831ea",
+    "lk-60c39269-9105-4655-8fa2-7c9115176ab7",
+    "lk-62bd095c-85dd-47b5-8420-9925fd0d1aea",
+    "lk-66fc0ac5-4368-4838-9533-0a2cf8de4f7b",
+    "lk-692207fa-08c8-4c5a-810c-3b04242065c2",
+    "lk-69882296-4808-4c03-b807-b7f99ead3b8d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4a87503f-a2c6-45c5-a806-049693287cd9",
+      "inputSha256": "55d43585de9d1fcbae4006354d01ce73ca3decb3007ef8cfbc461d04999d899a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 11ter sections 2 and 3 extend the regime to replacing a person under statutory public status and an incapacitated worker on adapted work under art. 31/1; art. 11quater (in force 8 May 2023, in the neighbouring passage) separately caps a chain of fixed-term and replacement contracts at two years (three years once for one replacement contract following justified fixed-term contracts). Neither is mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation naming art. 11ter sections 2-3 and the art. 11quater combined-chain cap as related provisions not covered by this proposition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b909ef42984111f801179c22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39e2e9df92a433190e7978c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f77167a08001748b66b18ced",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "55d43585de9d1fcbae4006354d01ce73ca3decb3007ef8cfbc461d04999d899a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General employment-contract rule applicable to any Belgian employer, including construction; the text itself excludes bad-weather suspensions, which are frequent in construction.",
+        "blind": true
+      },
+      "notes": "All claims entailed by art. 11ter section 1; exception list, writing deadline and two-year caps match the text."
+    },
+    {
+      "propositionId": "lk-4d073ff5-da6b-4c99-aa0b-4e2d1675767e",
+      "inputSha256": "0114ce44c1aa9b12969f80f5aa4b059feb04b0f715388df6f2a7497dc86f3def",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says art. 10 is not in the package and not read, but art. 10 is the neighbouring passage p-444497f8c536a59fe5c208af and confirms the paraphrase. The procedure for the official's approval is left to the King (art. 10bis section 3, second subparagraph) and is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Replace the art. 10 limitation with: art. 10 (neighbouring passage) read; the approval procedure set by royal decree under art. 10bis section 3 was not read.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ecfef1dc816c5105dbcf78a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-444497f8c536a59fe5c208af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01e2236eda6aa43a6844a5cb",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree setting the procedure for the official's prior approval under art. 10bis section 3 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "0114ce44c1aa9b12969f80f5aa4b059feb04b0f715388df6f2a7497dc86f3def",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General rule on successive fixed-term contracts applicable to any Belgian employer, including construction.",
+        "blind": true
+      },
+      "notes": "Numbers (4 contracts, >=3 months, <=2 years; with approval >=6 months, <=3 years) exactly as in art. 10bis."
+    },
+    {
+      "propositionId": "lk-4e5334ab-3fe6-4d9b-9f5a-209252f9260a",
+      "inputSha256": "615557faf04d4da8f0b899ecf6142d25387a918b312867bbec262737e34bb0d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4588adc6f6c492c1cfe8cb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e40b69505aba3fa2f9381171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b501366fff4b81727ff0aaee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2f23e22860dc770fe9c88976",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Coordinated health insurance law of 14 July 1994, art. 100 section 2 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "615557faf04d4da8f0b899ecf6142d25387a918b312867bbec262737e34bb0d5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Guaranteed-wage rule for manual workers and employees of any Belgian employer, including construction.",
+        "blind": true
+      },
+      "notes": "Art. 52 section 5 and art. 73/1 support the claim; the parallel 'tijdens de periode van uitvoering' wording in art. 52 section 5 carries footnote 8 (W 2025-12-19 art. 40, in force 1 January 2026). 'With the authorisation' paraphrases 'met toepassing van' art. 100 section 2, which was not read."
+    },
+    {
+      "propositionId": "lk-504ab0db-b3cd-4992-a3ab-babb82100402",
+      "inputSha256": "e2dc0162735f666a79c4a11faa6ad90cb96f8c295bf9622d6192d828a22418e8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-79d7e5f02b18b8787d0530d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fbf286b61b3b41a9aec17d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bc7b51d1c3b2a050cdc2cdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd994e92c6b8e4c23f983959",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8d00c6820f4e740a4088899",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0046eb510e0efb9291f79a08",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annual indexation notices of the art. 104 amount after 2016 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e2dc0162735f666a79c4a11faa6ad90cb96f8c295bf9622d6192d828a22418e8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only if it employs commercial representatives; low construction relevance.",
+        "blind": true
+      },
+      "notes": "'niet te boven gaat' correctly rendered as at or below the threshold; 33,221 EUR is the last indexation note in the archive and the current amount is correctly marked unverified."
+    },
+    {
+      "propositionId": "lk-5a9b2e15-d768-4124-95d3-d6ce682831ea",
+      "inputSha256": "823749dae936819714ee6e76d5fa73d5ef02775a92b31f924b83c403b479c5b8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "Three qualifiers in art. 31 are dropped: the two-working-day certificate term applies 'behoudens in geval van overmacht'; the 4-hour control window between 07:00 and 20:00 exists only if a collective agreement or the work rules set it (a maximum, not a default); the under-50 derogation is measured on 1 January of the calendar year of the incapacity. The section 2/1 duty to report the first-day address is also omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4", "e9"],
+          "proposedCorrection": "Add 'save force majeure' to the two-day timing; say the control window applies only if set by collective agreement or work rules; add 'on 1 January of the year of the incapacity' to the under-50 derogation; mention the address notice on a certificate-free first day.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2400fd446a6de41f5c360b48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f8478b4d71842e23bc0c19b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e84e365305c5a137ed37b5f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b94c2313351d6a3e81d08133",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "823749dae936819714ee6e76d5fa73d5ef02775a92b31f924b83c403b479c5b8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Absence-notification rule for all Belgian employees, including construction workers.",
+        "blind": true
+      },
+      "notes": "Core duties, two-day term, twice-a-year first-day exemption (W 2025-12-19 art. 33, in force 1 January 2026) and the wage-loss sanction of section 3/1 are entailed by the text."
+    },
+    {
+      "propositionId": "lk-60c39269-9105-4655-8fa2-7c9115176ab7",
+      "inputSha256": "1d4cb33d1a68fb5750c6a93f497cbefb6f36419267c6a00caa0eb674e8ef4228",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-35f0a8a41e4a3be370ccacd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-716c1f815dffb732a083133e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a851ebcda6c7c46f0e521e57",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1d4cb33d1a68fb5750c6a93f497cbefb6f36419267c6a00caa0eb674e8ef4228",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General end-of-contract right of any employee of a Belgian employer, including construction.",
+        "blind": true
+      },
+      "notes": "Art. 21/1 fully supports the claim; in force 1 January 2024."
+    },
+    {
+      "propositionId": "lk-62bd095c-85dd-47b5-8420-9925fd0d1aea",
+      "inputSha256": "be03bfc100c4a44cf6b3b31129a7b5cac9e6d2491f220aee72f96cd8d263301d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e03c260d8c67bd2376e3bd1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e40b69505aba3fa2f9381171",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-69fcc97c862d58a29ee90970",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c14a7f48a2970b475137b222",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "be03bfc100c4a44cf6b3b31129a7b5cac9e6d2491f220aee72f96cd8d263301d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manual-worker guaranteed-wage rules apply to construction employers of blue-collar workers.",
+        "blind": true
+      },
+      "notes": "Art. 52 section 4 (accident only) and art. 54 section 4 (accident or disease) support the right of action; scope correctly limited to manual workers."
+    },
+    {
+      "propositionId": "lk-66fc0ac5-4368-4838-9533-0a2cf8de4f7b",
+      "inputSha256": "d03ec0bcdd9fe87008a4dc3b8a308cd5bb88ff1c6fe6c09a48b6f28b93277a19",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7624e41109c28d34f01f6afb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45afdad22fd4bd8305d241e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f347f80fa509adfc5c59ed7e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d03ec0bcdd9fe87008a4dc3b8a308cd5bb88ff1c6fe6c09a48b6f28b93277a19",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Metadata of the Act on which the employment propositions for Belgian employers, including construction, rest.",
+        "blind": true
+      },
+      "notes": "Title, publication 22 August 1978, entry into force 1 September 1978, consolidation to 15-06-2026 and the undetermined-date note all match the header."
+    },
+    {
+      "propositionId": "lk-692207fa-08c8-4c5a-810c-3b04242065c2",
+      "inputSha256": "9d84defa2496129ab8fefdf3041cc888a463677e2066f62670e0e73d3823b356",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e40b69505aba3fa2f9381171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Royal decree of 28 November 1969, art. 17 (not archived)"],
+      "attestation": {
+        "propositionSha256": "9d84defa2496129ab8fefdf3041cc888a463677e2066f62670e0e73d3823b356",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Manual-worker guaranteed wage applies to construction; the art. 17 RD 1969 exclusion likely rarely applies in construction but this is correctly left unverified.",
+        "blind": true
+      },
+      "notes": "Section 3 exclusions and section 7 (W 2022-03-17, in force 1 January 2022) match the text, including the generally-binding-CAO proviso."
+    },
+    {
+      "propositionId": "lk-69882296-4808-4c03-b807-b7f99ead3b8d",
+      "inputSha256": "7f0db2cd39e65baf926ad370fe853ae3742d614ea7e1f135cde964ed8f8ca085",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-856f01a076de808c8f0e307c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dc2df2af5f63adea9f49d6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-204db68025dc91e7fa88a320",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7f0db2cd39e65baf926ad370fe853ae3742d614ea7e1f135cde964ed8f8ca085",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General termination rule for fixed-term contracts of any Belgian employer, including construction.",
+        "blind": true
+      },
+      "notes": "Art. 37/10 supports the six-month trigger, the at-least-three-month scope (term or defined work) and the capped, net indemnity."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 16
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cd9630a823af206683f1cb07",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w1-fin3-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d8e9daef78ba8b7515bba51836885a72acfa622a",
+  "startedAt": "2026-12-11T22:47:20Z",
+  "completedAt": "2026-12-11T22:47:58Z",
+  "assigned": ["lk-31d35d32-4684-4c76-8581-3f4028fef066"],
+  "items": [
+    {
+      "propositionId": "lk-31d35d32-4684-4c76-8581-3f4028fef066",
+      "inputSha256": "c93eea62104f58fcae61a4ea25375fff5bbb03747debe762af70e9d8d5dfffc5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-22363f1786abe4bff8dd9257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2243daaf7e88c9c65cd0a3bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f70783c406067329513b0c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd81e7cb0cc54ad417413b47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9728f7c33e98572df6beb095",
+          "outcome": "CONTEXT_ONLY"
+        },
+        { "passageId": "p-13520a31e0b7068cdf33235a", "outcome": "CONTEXT_ONLY" }
+      ],
+      "dependencyDigests": {
+        "lk-b2b5fbfc-6d33-428e-90ed-eb32c5e4c580": "673b92efcc6de93ddb9fb0a597ae03745e1e52301ce29551716919eac88d46ae"
+      },
+      "unreadSources": [
+        "KB 2017-06-22/01 (amending act for art. 4 and art. 66, not archived; consolidated text read instead)",
+        "French text of the royal decree of 14 January 2013 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "c93eea62104f58fcae61a4ea25375fff5bbb03747debe762af70e9d8d5dfffc5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company acting as contractor on a public works contract of at least EUR 30,000 within arts. 5 and 6 of the decree is the entitled contractor, subject to derogation under art. 9 (art. 66 is not among the non-derogable provisions of art. 9, para. 1).",
+        "blind": true
+      },
+      "notes": "Corrections verified against the consolidated Dutch text: 'door toedoen van de aanbesteder' correctly rendered as caused by the authority without a fault requirement; calendar days correctly derived from art. 4 (art. 66, para. 2 uses no working days); the explanatory report on art. 66 confirms the reading. Checked art. 5, art. 6 paras 1-5, art. 7 and art. 9 para. 1: art. 66 is derogable, which the limitations already state generally. No errors introduced by the correction."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.5,
+      "detail": "run once by the orchestrator at d8e9daef78ba8b7515bba51836885a72acfa622a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.3,
+      "detail": "run once by the orchestrator at d8e9daef78ba8b7515bba51836885a72acfa622a for the wave"
+    }
+  ],
+  "effort": { "toolCalls": 11 }
+}

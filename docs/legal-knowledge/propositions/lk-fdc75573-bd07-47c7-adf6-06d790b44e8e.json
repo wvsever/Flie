@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-fdc75573-bd07-47c7-adf6-06d790b44e8e",
+  "kind": "financial",
+  "title": "Direct-line levy indexation for specified customers",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-56f2839887e9011e3d142b90",
+      "versionId": "1507434",
+      "versionStart": "2025-01-01",
+      "versionEnd": "",
+      "quote": "§ 2. In afwijking van paragraaf 1 wordt het tarief voor een directe lijn die de grenzen van de eigen site overschrijdt en waar de afnemer aangesloten is op hoogspanning of in eilandwerking is als vermeld in artikel 14.3.2, 3°, geïndexeerd aan de hand van het gewogen gemiddelde van het gedeelte van het elektriciteitsdistributienettarief per kilowattuur voor afname dat is toegewezen voor de financiering van de openbaredienstverplichtingen dat van toepassing is op zij die rechtstreeks aangesloten zijn op de transformatoren tussen het hoogspanningsnet en het middenspanningsnet."
+    }
+  ],
+  "actor": {
+    "text": "Authority applying specified direct-line tariff",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Index tariff using weighted average of per-kWh electricity distribution withdrawal tariff component allocated to financing public-service obligations applicable to customers directly connected to high-to-medium-voltage transformers.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Direct line crosses own-site boundary; customer connected at high voltage or in island operation.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Article 14.3.3. assigned blocks 2–2. Verify cross-referenced provisions, actual implementing rules, operative version and actor classification. Historical dates and monetary amounts are not verified current entitlements or sanctions. Delegated authority is not automatic permission.",
+    "Archived wording only; independent legal review required. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule."
+  ],
+  "review": {
+    "decision": "REJECTED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-4819b631-7f3c-4896-8dbc-69b6f477665c",
+    "propositionSha256": "8990500d4f1d10e3d5e1fff430e43583a4fa6a60866e01b9fdc34f663ce56623",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: art. 14.3.3, § 2 of the Energy Decree was read and the quote is exact, but it sets how the levy rate for certain direct lines is indexed and imposes nothing on a contractor. Rejected as of no use to a company running Flie."
+  }
+}

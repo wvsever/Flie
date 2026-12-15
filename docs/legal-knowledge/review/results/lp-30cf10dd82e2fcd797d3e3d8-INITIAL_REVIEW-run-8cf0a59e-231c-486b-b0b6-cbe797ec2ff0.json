@@ -1,0 +1,866 @@
+{
+  "schemaVersion": "1.0.0",
+  "protocolVersion": "1.0.0",
+  "packageId": "lp-30cf10dd82e2fcd797d3e3d8",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Fable",
+    "sessionId": "run-8cf0a59e-231c-486b-b0b6-cbe797ec2ff0",
+    "assignedBy": "orchestrator-session_01J1edSHpbsmeEQRfwcwy69y"
+  },
+  "baseCommit": "722200c400466da4dfb0e74e53050550120808ce",
+  "startedAt": "2026-12-10T14:53:04Z",
+  "completedAt": "2026-12-10T14:57:10Z",
+  "assigned": [
+    "lk-cac3c222-329a-44f3-9796-ba332ae18595",
+    "lk-80e0eba0-01d0-41d6-871e-47eb74b488ea",
+    "lk-b9fead0b-a2de-416c-b2d2-c74fd023fe64",
+    "lk-5d027672-41b9-46a9-bd9a-e68d07721508",
+    "lk-19c1db3b-6189-4221-94b5-e61f5046f56e",
+    "lk-95942fdc-06ba-48f3-825e-056b16107724",
+    "lk-05eeba3d-7f20-4ad9-8703-a5d491127a00",
+    "lk-3d1e5e0a-e48b-4dbd-bf2b-07c8f33c3a47",
+    "lk-73e1b533-c34c-4485-aa7c-d700c24a3066",
+    "lk-09f4cb19-8b34-4711-95a8-30fc9262e2cb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-cac3c222-329a-44f3-9796-ba332ae18595",
+      "inputSha256": "8cc495625783b7499310d472f86878e93e2dd354233217769ba8222cbd3f8204",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 26bis § 1, seventh paragraph counts as working time the rest days under the Public Holidays Act of 4 January 1974 'alsmede door of krachtens een collectieve arbeidsovereenkomst' (rest days set by or under a collective agreement), the suspension periods under the Act of 3 July 1978 and the rest days under art. 29 § 4. The condition names only 'public holidays', omitting the rest days granted by or under a collective agreement (relevant for PC 124 rest days).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Write: 'Rest days under the Public Holidays Act of 4 January 1974 and rest days set by or under a collective agreement, contract suspensions under the Act of 3 July 1978 and rest days under art. 29, § 4 count as working time for the average.'",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/limitations/4",
+          "explanation": "The limitation on § 3 (65 hours with catch-up rest within three months) omits the text's proviso 'voor zover er niet gelijktijdig gebruik wordt gemaakt van de afwijking bedoeld bij artikel 20bis' and that the King may set a higher number of hours or a longer period. Not material because the limitation only points the reader to § 3.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add 'unless art. 20bis is used at the same time; the King may set a higher number or a longer period'.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/evidence/0",
+          "explanation": "The archived consolidation shows § 1bis third paragraph repealed by the Act of 18 May 2026 (in force 1 April 2026) and § 1 eighth paragraph repealed in 2013; neither affects the claims made. Version fields are empty; the limitation correctly says current wording is not independently verified.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 26bis §§ 1-3 read in full."
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 26: confirms which grounds § 1, 3° and § 2 cover and that § 1, 1°-2° are the excluded ones."
+        },
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Rest of art. 26bis § 3 and amendment footnotes."
+        }
+      ],
+      "unreadSources": [
+        "Labour Act arts. 20bis, 22-25bis and 29 § 4 (cross-referenced; not re-read in this review, not needed to check the wording of art. 26bis § 1)",
+        "PC 124 sector agreements and royal decree no. 213 on working time (named in limitations as not cited; not read)"
+      ],
+      "notes": "The 40-hour quarterly average, the listed grounds, the extension routes (night workers restricted), the excluded exceedances (arts. 25bis and 26 § 1, 1°-2°) and the quarter definition match the text. Meaning is right; minor omission in the counted days."
+    },
+    {
+      "propositionId": "lk-80e0eba0-01d0-41d6-871e-47eb74b488ea",
+      "inputSha256": "f1c9f5b8ff2e9aa7cce39f0a737be1510211e66914062ad124ff5cd45cecaa5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The claim that the original rule entered into force together with art. 19quater of the RSZ royal decree rests on art. 9 of the annexed agreement (2009 Gazette text, passage p-09e8d20d1e90c7302fe01e7d), which is not cited; the attached e7 only shows the generally binding declaration.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add an evidence item quoting art. 9 ('Zij treedt in werking op dezelfde dag als de bepalingen van het koninklijk besluit tot invoeging van een artikel 19quater ...').",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Title says 'as amended by 98bis from 1 January 2011'. Art. 6 of 98bis: the agreement enters into force on 1 January 2011 except arts. 2 and 3 (the two changes to art. 6), which apply to eco-cheques issued (afgegeven) from 1 January 2011. The timing field states this correctly; the title shortens it to an entry-into-force date.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Title: '(as amended by 98bis for eco-cheques issued from 1 January 2011)'.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "The record bundles art. 6 § 1 (pro rata for joiners and leavers), § 2 (category change) and § 3 (suspension days and assimilated days). They share one actor and one consequence (calculation floor) and were amended together by 98bis, so a split is not required; noted only.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/conditions/2",
+          "explanation": "The inclusion of youth and senior holiday allowance periods comes from the commentary attached to the agreement, not from the article text; the condition says 'per the commentary', which is correct labelling.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b89479c0846d006c68adc35c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-645a626208329011953d9970",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca01f3724b1f31c26668eb19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9967b8fb2f8602d2ba767ce0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Binding declaration."
+        },
+        {
+          "passageId": "p-09e8d20d1e90c7302fe01e7d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 9: duration and entry into force tied to art. 19quater; supports timing but is not cited."
+        },
+        {
+          "passageId": "p-7a34097b7b3ca0860d51fd29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c645a61b5706043d231463a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f064015c3def3e5ce308fdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43b41a0812ed56aa7fc19e24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a01a0aaed1e574c4e1986115",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Coordinated art. 6 § 1."
+        },
+        {
+          "passageId": "p-cc293823a1f946e1ed1a76ab",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Coordinated art. 6 § 3."
+        },
+        {
+          "passageId": "p-d25e2e943f07592df04ef24c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Commentary and footnotes attributing the changes to 98bis arts. 2-3."
+        },
+        {
+          "passageId": "p-361107f8289966be5798355a",
+          "outcome": "DUPLICATE",
+          "note": "Coordinated § 2, same as Gazette § 2."
+        }
+      ],
+      "unreadSources": [
+        "CAO 98ter to 98/11 binding decrees: not read individually; relied on the NAR coordinated text up to 98/11, whose footnotes show only 98bis changing art. 6",
+        "Act of 3 July 1978 art. 28, 1° and national CAOs 12bis/13bis (cross-referenced; not read)",
+        "RSZ royal decree art. 19quater (not read in this review)"
+      ],
+      "notes": "Checked nar-cao-98-12-eco-cheques.pdf: it has only two articles (list replacement), so the statement that art. 6 was not changed up to 98/12 holds on the archived texts. The floor ('op zijn minst'), the triggers, the suspension rule after 98bis and the three assimilated day types match the text."
+    },
+    {
+      "propositionId": "lk-b9fead0b-a2de-416c-b2d2-c74fd023fe64",
+      "inputSha256": "adb1237a3d00ce02be5eb88aa953673e99fe2dafe3698b6faf59f0e3c8667847",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The cited deposited PDF gives bare numbers under 'Toe te kennen loonbijslag' with no unit in the extracted table; the percent reading is not shown by e2-e7. I checked the Gazette annex of the binding decree (pc124-conditions-cao-2011-binding-2012-09-20-a), whose header reads 'Toe te kennen loonbijslag (pct.)', so the percentages are right, but the base of the percentage (hourly wage of the worker) is not stated in art. 23 itself; art. 24 speaks of 'het normale loon' only for the cap.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e6", "e7"],
+          "proposedCorrection": "Add an evidence item from the Gazette annex header '(pct.)' and say in a limitation that art. 23 does not state the base of the percentage.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "'For the time spent on those works' is correct (art. 23 first paragraph: 'alleen maar verschuldigd voor de tijd waarin bedoelde werken worden uitgevoerd'; repeated in art. 24 third paragraph) but no cited quote carries it.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite the art. 23 opening sentence (deposited PDF page 18) or the art. 24 third paragraph.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'Not within the same article' is exact, and it has a consequence the record leaves implicit: list B items (all in art. 23) cannot be cumulated with each other or with list A items of art. 23; cumulation is only between an art. 22 and an art. 23 supplement, 'in bepaalde gevallen', up to 50% of the normal wage in total.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Say: 'Two art. 23 supplements (lists A and B) cannot be cumulated; an art. 23 supplement can in some cases be cumulated with an art. 22 supplement, the total not exceeding 50% of the normal wage.'",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "No later archived text on these works was found (searched all archived PC 124 PDFs and HTML for 'thermische lans' / 'hinderlijke of lastige': only the 2011 agreement and its two Gazette copies). Currency after 2014 therefore remains unverified, as the limitation says.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-059ff60975efac927b35cc80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-673ecefdd10aa02f08382ee5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c4296cc60e5c5d07cb8d749",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 24 cumulation and time-spent rule."
+        },
+        {
+          "passageId": "p-4edf397b2ed8c413f5ac613b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "List A rows."
+        },
+        {
+          "passageId": "p-3f85f47c66c24b91a7a0b6b2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Compressed-air rows and heading of part III."
+        },
+        {
+          "passageId": "p-277fe6d490c8b20243106362",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 25 protective clothing."
+        }
+      ],
+      "unreadSources": [
+        "Any PC 124 agreement after 2014 replacing or amending chapter 10 of the 2011 working-conditions agreement: none found in the archive; not verified outside it"
+      ],
+      "notes": "Also read arts. 22-23 opening text from the PDF (pdftotext) and the list B rows in the Gazette annex of the royal decree of 20 September 2012. All five rows and their figures (5, 10, 10, 10, 25/50) match both texts."
+    },
+    {
+      "propositionId": "lk-5d027672-41b9-46a9-bd9a-e68d07721508",
+      "inputSha256": "58576f617ddb70d1d26c6bb59b5c3d0132a604e0ecb56c1940be28232d4fdfbd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "Limitation says 'PROPOSED, review null' while the record carries review.decision RESEARCH_REVIEWED.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace with the current status wording.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Says lk-df7970ae-cc93-4ff3-b7e8-aa0c6708e87c marks the generally binding decree as not verified. That proposition now records the royal decree of 23 June 2019 as read (its limitations and review notes), so this proposition's added value is the erratum only; the binding status is duplicated between the two records.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Update the note; consider reducing this record to the erratum (title already leads with it).",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Actor claims 'in particular foreign employers posting workers' with e7/e8, which only show the binding declaration and the agreement's title. The scope (PC 124 employers and workers) is in art. 1 of the 2019 agreement (p-3394423aebe19728bd0da889) and the foreign-employer focus in art. 1 third paragraph and art. 2; neither is cited for the actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Attach e9 or a quote from art. 1 to the actor.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "What the erratum changed relative to the deposited text: the French fourth paragraph gains 'prime de Noël' (deposited French column reads 'prime de fin d'année ou 13e mois'); for the Dutch fifth paragraph I did not read the uncorrected deposited wording (page 3 continuation not in the packet), so I cannot say what changed there. The paraphrase of both corrected paragraphs matches the erratum text.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd6aae74a481e7fe38faf00b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Erratum, French correction."
+        },
+        {
+          "passageId": "p-a566f78a4df8425b3790f178",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Erratum, Dutch correction; registration date."
+        },
+        {
+          "passageId": "p-c2837441aa5b614180ada3f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09f29ea23ef097b3738792f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66e26472dc0a3b144dce0a0c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Deposited art. 2 second and third paragraphs of new § 2 (uncorrected French)."
+        },
+        {
+          "passageId": "p-3394423aebe19728bd0da889",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 1 scope and purpose."
+        },
+        {
+          "passageId": "p-b79ebf84e532b80336f139ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12025d501fb8151fe7cfe714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f46e3b0039289c694e3cc7de",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Annex header with registration 22 March 2019, 151099/CO/124."
+        }
+      ],
+      "unreadSources": [
+        "French Gazette text of the royal decree of 23 June 2019 (not archived)",
+        "Remainder of deposited art. 2 (Dutch fifth paragraph before correction) and arts. 3-4 of the 2019 agreement: not in the packet and not opened",
+        "Stamps agreements after 2019 amending the 2013 agreement (not searched)"
+      ],
+      "notes": "Related record read after forming my view: lk-df7970ae-cc93-4ff3-b7e8-aa0c6708e87c (substance of the posted-worker rules). Not a full duplicate because of the erratum, so no MERGE."
+    },
+    {
+      "propositionId": "lk-19c1db3b-6189-4221-94b5-e61f5046f56e",
+      "inputSha256": "1b2c31be30f6118bc3374ba4391387992b49ed1f141c8cdf449dfa2b13ddd5c7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Quantity (and title and action) state only the Dutch reading 'six weeks of continuous absence'. The French text, deposited and Gazette, says 'plus de six semaines' (more than six weeks) and adds 'absent de l'entreprise'. Both official language versions of the generally binding text stand, so the boundary (at six weeks vs after six weeks) is open; timing/0 and the limitations record this well, but the three headline fields read as if the threshold were settled.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e14", "e16"],
+          "proposedCorrection": "Quantity: 'Six weeks of continuous absence (Dutch) / more than six weeks (French); unresolved'. Title: '... absent for (more than) six continuous weeks'.",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Art. 41 holds two duties of the same employer (same workplace; replace and inform Constructiv). One article, one actor; a split is not needed for a historical record.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "'(historical, 2021-2022)' is shorthand: art. 75 second paragraph keeps the agreement's effects for the duration of agreements concluded under Title II and Chapter 5 of Title III during that period, so art. 41 could still govern a mentor track started before 2023. The limitation says so.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/review",
+          "explanation": "review is null: the record has no formal review; the last limitation says so and is consistent.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-054a5e0c9242b579be43934f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 75 term and survival clause."
+        },
+        {
+          "passageId": "p-9e70c505d1ebf27a9aeb4366",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Erratum to the 2023 successor, art. 48 § 2."
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Gazette date 30 January 2023."
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-296626c037ed8c1874779e40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a0fc4c9de80002889a0f837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31ae32217acf978e6150811a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da070d52527e8f0f112e3eb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cabef91df7cc445049761c0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56375bf9e2c1c74657e012ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Scope: PC 124 employers and their blue-collar workers."
+        }
+      ],
+      "unreadSources": [
+        "Art. 37 and the rest of chapter 5 of Title III of the 2021 agreement (definition and scope of the master-mentor track): not read",
+        "2023 successor agreement art. 48 body text (only its erratum read) and lk-980b24a1-2a8e-4202-8cee-cfe65f348610 (not opened)"
+      ],
+      "notes": "Verified in the Gazette HTML that annex 2 is the agreement of 12 May 2022 registered under 174205/CO/124 and that its chapter II replaces art. 37 only. The language conflict is documentation only for a historical text and is already registered (Q-e694eb3e row 32 per the record); I do not raise it to CONFLICT."
+    },
+    {
+      "propositionId": "lk-95942fdc-06ba-48f3-825e-056b16107724",
+      "inputSha256": "1fd02ddde339755252eebd455cf50b45028f8bdf57565c2655760d2ae43f13f7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "Limitation says 'PROPOSED, review null' while review.decision is RESEARCH_REVIEWED.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace with the current status wording.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Dutch 'dienen een veiligheidsopleiding te kunnen volgen' / French 'doivent pouvoir suivre': an opportunity that must exist, with no named debtor. The record keeps this modality and the limitation says no employer duty is stated; correct. Dutch 'voorziet in een gefaseerde invulling' is firmer than the French 'prévoir la possibilité d'être complété de manière échelonnée'; the record follows the French ('can be completed in phases'), a harmless difference.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "French column says 'ouvriers entrant dans le secteur'; 'blue-collar' is supported by the French text and by the agreement's scope, not by the Dutch 'sectorintreders' alone.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-25e088715bef206eaaddba10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Extension to 31 December 2026."
+        },
+        {
+          "passageId": "p-177ed527e5742e84cee5e772",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 25: separate 16-hour safety training for workers under 5 years' seniority."
+        },
+        {
+          "passageId": "p-e87364401f58e911993b397b",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 27 digital training."
+        },
+        {
+          "passageId": "p-b5198522dfd29a11290768f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d5f9851b9e9c4b65444fe68",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 12 August 2024 making the 2023 agreement generally binding (not archived)",
+        "Art. 82 of the 2023 agreement as deposited (read only as replaced by art. 4 § 2 of the 5 February 2026 agreement)",
+        "PC 124 basic safety training agreement of 12 May 2022 art. 8 (relation not analysed, as the record says)"
+      ],
+      "notes": "Read chapter II of the 5 February 2026 extension agreement in the Gazette HTML: it adds art. 42/1 and replaces art. 82 § 1 (expiry 31 December 2026) and does not touch art. 26."
+    },
+    {
+      "propositionId": "lk-05eeba3d-7f20-4ad9-8703-a5d491127a00",
+      "inputSha256": "f7b4784bea1fb180676ac007609e3480867432d41138c6ae846029424ca1b19f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Title says 'before 1 and 15 December 2025' for both routes. With a union delegation the text says 'tegen 1 december 2025' / 'pour le 1er décembre 2025' (by 1 December, date included on the ordinary reading); only the no-delegation route says 'voor' / 'avant' (before) 1 December, with posting before 15 December. The conditions state the difference correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7", "e10", "e12"],
+          "proposedCorrection": "Title: '... by 1 December 2025 (written union agreement) or employer decision before 1 December posted before 15 December 2025 ...'.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Art. 2/1 applies only where regime A or B applies by region under art. 2 (Flemish or Walloon establishment units, as far as read); Brussels units choose under art. 2/2 with different dates (decision before 15 December 2025). The actor text is limited correctly; the Brussels route is not covered here.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/1",
+          "explanation": "The amending agreement enters into force on 1 January 2026 (art. 7) while the deadlines it sets lie in December 2025, and it was made generally binding only on 5 March 2026 per the limitation. The record reports both dates faithfully; what binds a non-signatory employer for a December 2025 step is not analysed.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07eb2cd67a2076f555a9aba0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-614668f932fd2b12c3858033",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59b4db834bf4e76cc18fd38e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0219c10de99ece440716d7c0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 7 term."
+        },
+        {
+          "passageId": "p-727c9d178eacf98d951a0113",
+          "outcome": "CONTEXT_ONLY",
+          "note": "End of new art. 2: regime B for Walloon units, Brussels by art. 2/2."
+        },
+        {
+          "passageId": "p-88fe8ae9543b0cd815d1dcf4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 2/2 Brussels route."
+        }
+      ],
+      "unreadSources": [
+        "Start of new art. 2 (regime A scope) on PDF page 2 before the packet's first passage: not read",
+        "Royal decree of 5 March 2026 (pc124-rest-days-cao-binding-2026-03-05): existence in the archive checked by file name only, text not read",
+        "Constructiv management committee modalities for the notification (not archived as far as I know; not read)",
+        "PC 124 agreement of 2 July 2026 on rest days 2027-2028 (archived, not read)"
+      ]
+    },
+    {
+      "propositionId": "lk-3d1e5e0a-e48b-4dbd-bf2b-07c8f33c3a47",
+      "inputSha256": "08eefce29ed8c06fdbb6b1960ca7ff7624ec2386d4caceeb8fd1ef3d1fbb921e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The 'condition' is not a prerequisite of the travel rule: it is a separate rule of another agreement (supplementary unemployment allowances, art. 5 § 2: construction allowances paid during scheduled winter training are not deducted from the 60 credit days), with its own source and binding decree. It is labelled 'Context' but sits in conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Move it to limitations as a cross-reference, or record it as its own proposition.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The inserted paragraph is passive ('geven aanleiding tot tussenkomsten ... overeenkomstig de regels en voorwaarden zoals bepaald in deze collectieve arbeidsovereenkomst') and names no debtor. That the employer pays follows from the 2019 agreement's arts. 4-5, which are not cited here; the limitation already says who bears the final cost was not checked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add 'under the 2019 agreement's rules (employer as debtor per its arts. 4-5, not cited here)' or cite those articles.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "explanation": "Art. 6 second paragraph delays only art. 4 (bicycle allowance) to 1 October 2026; art. 3, the subject here, is in force from 1 January 2026 as stated.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/limitations/3",
+          "explanation": "Confirmed on the archive: no royal decree making 198496/CO/124 generally binding is archived (the number appears only in pc124-deposit-notice-2026-04-01.html). The limitation is accurate.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b1e1b74edfb9dc667719693",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8aa833bce7307c9268be136",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e6e0c103d353545e4f57ec3",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Context claim only."
+        },
+        {
+          "passageId": "p-a371ed733b548acf050c5e94",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Scope."
+        },
+        {
+          "passageId": "p-06bbf511c15d67ac256e6d15",
+          "outcome": "CONTEXT_ONLY",
+          "note": "End of the inserted paragraph; art. 4 bicycle allowance."
+        },
+        {
+          "passageId": "p-b408f177a0c7fc3829e14a26",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 5 mobility day."
+        },
+        {
+          "passageId": "p-d16a56faadbf462865fda424",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2123e2b07c0ed312e63e7fd6",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "PC 124 travel-cost agreement of 30 September 2019 (156421/CO/124) arts. 1, 4 and 5 as amended: not read; needed to confirm the debtor and the conditions the new paragraph refers to",
+        "Definition of 'geprogrammeerde winteropleidingen' in the training agreement (chapter III of Title III of the 2023 agreement): not read"
+      ]
+    },
+    {
+      "propositionId": "lk-73e1b533-c34c-4485-aa7c-d700c24a3066",
+      "inputSha256": "a5b418ea2845b159b43ff6c9bc024ddf7a4dd992ec18ed47692ccaa302d54544",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation attributes § 1/1 to an 'Act of 28 February 2014' and says the footnotes are outside the extracted passage and unverified. The footnotes are in the next passage of the same article (p-0bd94333ce3284fcebfb48f2): marker [1 ...]1 is <W 2014-03-28/21, art. 2; in force 01-09-2014>, i.e. the Act of 28 March 2014, and marker [2 ...]2 ('het bevoegde rechtscollege') is the Act of 7 April 2023, in force 1 June 2023. 28 February 2014 is the Act that amended art. 32nonies.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write: '§ 1/1 was inserted by the Act of 28 March 2014, in force 1 September 2014 (footnote 1 in the following passage); the words \"het bevoegde rechtscollege\" by the Act of 7 April 2023, in force 1 June 2023.'",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The cessation order by the president of the labour court (§ 2) and the measures against the employer (§ 3) are separate remedies, not conditions of the damages claim of § 1/1. § 2 also names who may apply (the person claiming to be the victim, or the organisations of art. 32duodecies), which is left out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e13"],
+          "proposedCorrection": "Move to limitations as related remedies or to a separate proposition.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions/0",
+          "explanation": "The exception follows the Dutch sentence word for word and keeps its ambiguity. Its sense: persons other than those of art. 2 § 1 (third parties in contact with workers) cannot be awarded the flat amount when they act outside their professional activity, i.e. the exclusion concerns such third parties as claimants. The review note reads it that way; a plainer wording would help.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Title omits that damages cover material and moral damage and that the six-month cases are alternative (a, b or c); conditions/0 has the alternatives right.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7dbe508e45f3314c9c6a2f61",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 32decies §§ 1-3 read in full."
+        },
+        {
+          "passageId": "p-0bd94333ce3284fcebfb48f2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Rest of § 3 and the amendment footnotes."
+        },
+        {
+          "passageId": "p-a6ad5b1a05a36a780ab74d84",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 32nonies."
+        }
+      ],
+      "unreadSources": [
+        "Work Accidents Act of 10 April 1971 art. 39 (the ceiling amount; not read)",
+        "Welfare Act art. 2 § 1 and arts. 32bis-32ter (personal scope and definitions; not re-read in this review)"
+      ],
+      "notes": "The existing formal review is by Fable (9 December 2026, another session); this is a different session, so no SELF_REVIEW finding, but a same-family second look is not the cross-family check."
+    },
+    {
+      "propositionId": "lk-09f4cb19-8b34-4711-95a8-30fc9262e2cb",
+      "inputSha256": "a0f371547815d7fad07d89f3c01ffdfd7baaefefbe49c3121ae0defa80e3f664",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The record joins two articles with different actors and triggers: art. I.2-25 (employer ensures the worker can take measures when the hierarchy or internal service cannot be reached; protection unless rash or gross fault) and art. I.2-26 (worker who leaves in an unavoidable danger is protected; worker must notify at once). Each field does keep the two apart and the exception is expressly limited to art. I.2-25, so the meaning is right, but the two are independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Split into one proposition per article, or keep and state in the actor field which duty belongs to whom (employer: enable; worker: notify).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Title frames art. I.2-25 as a worker's permission ('may take appropriate measures'); the text imposes a duty on the employer to make sure the worker is able to ('De werkgever zorgt ervoor dat elke werknemer ... kan nemen'), within the worker's technical knowledge and means. The action field has it right.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Title: 'Employer ensures that a worker who cannot reach ... can take appropriate measures, within his knowledge and means, without disadvantage unless ...'.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "explanation": "'Supervisor' stands for 'het bevoegde lid van de hiërarchische lijn' (competent member of the hierarchical line); acceptable shorthand. The notification is to both that person and the internal service (cumulative), as stated.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9431969197b7494dcf29eb47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63ef3bb4b25786522038ba19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-252f175dc37249be3e81a82a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. I.2-24: employer's own duties in serious and immediate danger (inform, allow stopping, not ask to resume)."
+        },
+        {
+          "passageId": "p-a2ffa2118c7b2dfe71e0d9e0",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. I.2-27 epidemic measures."
+        }
+      ],
+      "unreadSources": [
+        "Welfare Act and Code Book I title 1 (scope and definitions of worker, hierarchical line, internal service): not re-read in this review",
+        "Official Gazette check of force on the review date: not done (Justel consolidation to 3 June 2026 only)"
+      ],
+      "notes": "The existing formal review is by Fable (9 December 2026, another session); same family, different session."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "pdftotext -layout legal-sources/pc124-cao-2011-10-13-conditions.pdf (read arts. 22-24)",
+      "result": "PASS",
+      "detail": "Text extracted and read; no unit in the deposited table header."
+    },
+    {
+      "command": "grep/pdftotext search of legal-sources/pc124-* for 'thermische lans' and 'hinderlijke of lastige'",
+      "result": "PASS",
+      "detail": "Only the 2011 agreement and its two Gazette copies match."
+    },
+    {
+      "command": "python3 protocol.validate_result on this file",
+      "result": "PASS"
+    }
+  ],
+  "notes": "Independent initial review from the packets and the archived sources. Formed before reading any other reviewer's result or second-opinion report; none of those were opened. Not legal advice or certification.",
+  "effort": {
+    "wallSeconds": 246.0
+  }
+}

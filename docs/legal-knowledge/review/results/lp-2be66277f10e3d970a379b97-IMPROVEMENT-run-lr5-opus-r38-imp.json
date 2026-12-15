@@ -1,0 +1,255 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-2be66277f10e3d970a379b97",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r38-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "8047f2e6743b45aa6f0070d3e3d5f0d8062f5b2d",
+  "startedAt": "2026-12-11T02:11:07Z",
+  "completedAt": "2026-12-11T02:12:54Z",
+  "assigned": ["lk-21f41c43-76ff-4ee5-8a24-c0c1b420383d"],
+  "items": [
+    {
+      "propositionId": "lk-21f41c43-76ff-4ee5-8a24-c0c1b420383d",
+      "inputSha256": "daa2d2499e5984c4cbcd4158c96761da42876ec7b34538a3673525be49ce5d79",
+      "outputSha256": "4cf78d6fb2d4a9bcffa7a6bd8c8f32ec1a30edbc55364736f1b67a05d5ef3a34",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/3",
+          "explanation": "[Opus a f1] The staff-driver quantity says whether the royal decree raising the mobility-allowance ceiling of art. 19 of the royal decree of 28 November 1969 to at least EUR 0.1579 has entered into force is 'unknown from the archived texts (not archived)' and sets the default to unknown. That decree is archived as mobility-allowance-ceiling-royal-decree-2020-03-26 (LEGISLATION, VERIFIED): royal decree of 26 March 2020, art. 1 replaces '0,1316 euro' by '0,1579 euro' in art. 19, para 2, 4, second subparagraph, c), Gazette 6 April 2020, in force 1 May 2020 (art. 2 and Justel header). The royal decree of 18 May 2024 (archived, in force 1 July 2024) then raised the ceiling to EUR 0.1929, naming the 2020 decree as the last amendment. The condition of art. 12 para 4 of the 2019 agreement is therefore met from 1 May 2020, so art. 5 para 5 (EUR 0.1579 per km from the first km) has effect from that date and the transitional EUR 0.1316 rule applied only before it. The default under D-047877e9 is the binding instrument in force: EUR 0.1579, not unknown. This changes the staff-driver amount Flie would show.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e17", "e18"],
+          "proposedCorrection": "Cite mobility-allowance-ceiling-royal-decree-2020-03-26 (art. 1 and art. 2, in force 1 May 2020) and state: under art. 12 para 4 the staff-driver allowance of art. 5 para 5 is EUR 0.1579 per km actually driven from the first km from 1 May 2020; before that date EUR 0.1316 applied. Remove 'not archived' and the unknown default from the quantity, the timing and the LR5 limitation; the posting sheet's unconditional EUR 0.1579 then agrees with the binding texts. Note that the open-question register progress notes of 6 December 2026 (round 2 and fifth reading) still say the 2020 decree is not saved.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived decree: art. 1 replaces '0,1316 euro' by '0,1579 euro' in art. 19 of the royal decree of 28 November 1969; Gazette 6 April 2020; art. 2 (first day of the month after ten days from the day after publication) and Justel give entry into force 1 May 2020. The art. 12 § 4 condition is met: staff-driver rate EUR 0.1579/km from 1 May 2020, EUR 0.1316 only from 1 December 2019 to 30 April 2020. Added evidence e28-e31, rewrote /quantities/3 (old reading kept and marked withdrawn), added a timing entry, marked the stale limitation sentence withdrawn and added a dated LR5 limitation.",
+          "resolutionEvidence": [
+            "e17",
+            "e18",
+            "e28",
+            "e29",
+            "e30",
+            "e31",
+            "p-36155f2ea8f1a982378f3444",
+            "p-25408edea8ff105577f955e5",
+            "p-16f7f6eeb8ab2ca0a992744a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/3",
+          "explanation": "[Opus b f1] The proposition says it is unknown whether the royal decree raising the social-security ceiling of the mobility allowance (art. 19, § 2, 4°, c, of the royal decree of 28 November 1969) to at least EUR 0.1579 has entered into force, and that it is 'not archived', so it leaves the staff-driver rate (EUR 0.1579 or EUR 0.1316) unknown. The archive holds that decree: mobility-allowance-ceiling-royal-decree-2020-03-26 (royal decree of 26 March 2020, Gazette 6 April 2020, art. 1 replaces '0,1316 euro' by '0,1579 euro' in art. 19, § 2, 4°, second paragraph, c; Justel: in force 1 May 2020). That is exactly the condition of art. 12, § 4, of the agreement of 30 September 2019, so art. 5, § 5 (EUR 0.1579 per km from the first km) took effect on 1 May 2020, and the EUR 0.1316 transitional rate applied only from 1 December 2019 to 30 April 2020. The later royal decree of 18 May 2024 (in force 1 July 2024, also archived) raised the ceiling further to EUR 0.1929 and does not change the CLA rate. The default for the staff-driver rate is therefore the binding EUR 0.1579 from 1 May 2020, not unknown; the same 'not archived' statement in the limitations is wrong.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e17", "e18", "e27"],
+          "proposedCorrection": "Cite mobility-allowance-ceiling-royal-decree-2020-03-26 (art. 1 and Justel entry-into-force 1 May 2020) as evidence and restate: staff driver EUR 0.1579 per km from the first km from 1 May 2020 (art. 5 § 5 took effect when the ceiling was raised to EUR 0.1579 by the royal decree of 26 March 2020); EUR 0.1316 applied from 1 December 2019 to 30 April 2020 under art. 12 § 4. Remove 'Default: unknown' and the 'not archived' statement from quantities and limitations; optionally note the 2024 ceiling of EUR 0.1929 (royal decree of 18 May 2024, in force 1 July 2024) as context only.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived decree: art. 1 replaces '0,1316 euro' by '0,1579 euro' in art. 19 of the royal decree of 28 November 1969; Gazette 6 April 2020; art. 2 (first day of the month after ten days from the day after publication) and Justel give entry into force 1 May 2020. The art. 12 § 4 condition is met: staff-driver rate EUR 0.1579/km from 1 May 2020, EUR 0.1316 only from 1 December 2019 to 30 April 2020. Added evidence e28-e31, rewrote /quantities/3 (old reading kept and marked withdrawn), added a timing entry, marked the stale limitation sentence withdrawn and added a dated LR5 limitation.",
+          "resolutionEvidence": [
+            "e17",
+            "e18",
+            "e28",
+            "e29",
+            "e30",
+            "e31",
+            "p-36155f2ea8f1a982378f3444",
+            "p-25408edea8ff105577f955e5",
+            "p-16f7f6eeb8ab2ca0a992744a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73b71d22e5786f312ac47f5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b32d54becb6ec94b15037052",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-534c6f8dde347c1aa9361eed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5329d98c176b1761ba1f84a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46c8763cc0c3b461962e8f6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ebbe87a3f17046b8c70091a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1717f8aa7ed5e577ebda13dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d0869da185ecb95fbb67f2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd9ff3f7b8a7be2851dc4f47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4819fc22911347f3652fb298",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e44829585be2fbef060941d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4aea565dda6372420894a8dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c40548867028329640005dea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cced9b5fcab7ed9996a0ea7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6891b8ffff0f71a68f016629",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9161992e2d90cd627b15edb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-764f2e088b03c8b93b717d9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aa3cbef3ac35284d294b7b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b89727b6d49ff2e7e3191202",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07202676326dc00d245a7580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b840e083428d4c78d360f4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47a0d51bd5e07fe4c6e6d87e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e2cfa2094d9c720769c7c00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49dfe9b21cff230147645817",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f225974f6fee2172acb7043b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0ca026f5264d89acb617943",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-954001785c527da755c820e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7f0a0db5d684e3ca911dec5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64c733c503a868bb4f127292",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f10d37be0057b8e753a4cd24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec08af7588c73f51f927e13e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c35d901a488c4c48d9861cb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae0ba3728bb8fcf49808664c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36155f2ea8f1a982378f3444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25408edea8ff105577f955e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16f7f6eeb8ab2ca0a992744a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Staff-driver default set to EUR 0.1579/km from 1 May 2020 from the archived ceiling decree. Out of scope (register not edited): the open-question register progress notes of 6 December 2026 still say the 2020 decree is not saved."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "FAIL",
+      "kind": "EVIDENCE",
+      "seconds": 14,
+      "detail": "first error in lk-8e2f3c9f (another improver's in-progress record, unused evidence); lk-21f41c43 validates on its own (PROPOSED)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "6222 records, 133 edges: 0 errors, 1 unrelated warning, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "321 valid result files, 0 invalid"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "FAIL",
+      "kind": "OTHER",
+      "detail": "4 problems, all on the other improver's in-progress records (lk-4d22b522, lk-5c6e3d64, lk-861765ba, lk-9408cb62); none for lk-21f41c43"
+    }
+  ],
+  "effort": {
+    "toolCalls": 20
+  }
+}

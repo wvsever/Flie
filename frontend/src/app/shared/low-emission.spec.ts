@@ -296,6 +296,9 @@ describe('a Euro standard estimated from the first registration date', () => {
     expect(estimateEuro(facts('n1', '2020-10-01', 'ii'), 'wallonia')?.standard).toBe(
       'euro-6d-temp',
     );
+    // In doubt through 31 December 2021; from 1 January 2022 only the Euro 6d row applies.
+    expect(estimateEuro(facts('n1', '2021-12-31', 'iii'), 'wallonia')).toBeNull();
+    expect(estimateEuro(facts('n1', '2022-01-01', 'iii'), 'wallonia')?.standard).toBe('euro-6d');
     // A van without a class cannot be read.
     expect(estimateEuro(facts('n1', '2013-05-12'), 'flanders')).toBeNull();
   });

@@ -1,0 +1,928 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-f81bf31a3c3471a1617eaa29",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n23-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6de8c90cc16980849358a2b541e5a29a1a8fcbe7",
+  "startedAt": "2026-12-11T01:57:51Z",
+  "completedAt": "2026-12-11T02:04:22Z",
+  "assigned": [
+    "lk-449a4d14-898d-4750-8797-4e1ee749b6b7",
+    "lk-4d22b522-2a7a-45d4-8a9f-dbdce2109910",
+    "lk-5c6e3d64-05e7-47b7-a494-1af97f74784c",
+    "lk-80446ba7-47fb-4f5b-8dea-d57a375f5a8e",
+    "lk-861765ba-dbb9-4dc0-b7be-3bb51ffb5079",
+    "lk-8c17c6ec-6ecd-452f-be3b-7c299b071967",
+    "lk-9408cb62-ece6-4817-b360-74149f2fa0da",
+    "lk-96069362-7d1c-4c7a-9d15-ae70c24b5855",
+    "lk-a781b8a8-0acb-4a8c-8d11-03890337b73b",
+    "lk-b18f1288-1abf-4994-9411-b8616a268719"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-449a4d14-898d-4750-8797-4e1ee749b6b7",
+      "inputSha256": "ecb04c6a4130abaf42dcf86a53ce43e82b1a9f13a226fc9b190dbc0baa951a10",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "The proposition rests on the posting sheet only and its limitation says to check the underlying CLA. The binding text is archived and confirms the reading: royal decree of 10 April 2015 binding CLA 123570, art. 2 (p-2064c8990f5f888ef1f485aa) and art. 3 (p-58984f4370748d1aac169c9d, 'ouvriers occupés à la déverse après confection des digues' / 'op het stort'), and the deposited CLA (pc124-cao-2014-06-12-worker-categories p-2ecfcfdbc0f61a3e6a642827). The 'check the underlying CLA' limitation is stale for the job-classification CLA.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Add evidence from pc124-worker-categories-cao-binding-2015-04-10 (p-2064c8990f5f888ef1f485aa, p-58984f4370748d1aac169c9d) and narrow the limitation to the special-work CLA and the unread supplementary agreements.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1451bf3bdfa57e2783cc87ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dea1eff90987b8f87f8804f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-891bdc520601501374b692d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-595a7b41c5c81f32cfa38146",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8cb2c3db9302475c07b874e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e32b843d513904262b4b26ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d35665891145d7241389b6c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a40cd4404e0e2c0dcee2f48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ecfcfdbc0f61a3e6a642827",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58984f4370748d1aac169c9d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 supplementary agreements for dredging-equipment and ready-mixed-concrete plant workers (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "ecb04c6a4130abaf42dcf86a53ce43e82b1a9f13a226fc9b190dbc0baa951a10",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 instrument for manual workers of Belgian construction employers; applies to a Belgian construction company in PC 124.",
+        "blind": true
+      },
+      "notes": "Reading of art. 3 (dumping-site group with exclusion; ready-mix plants supplying third parties; general CLA for uncovered cases) matches the binding text of CLA 123570 and the parallel art. 2/3 of special-work CLA 106851 on the sheet."
+    },
+    {
+      "propositionId": "lk-4d22b522-2a7a-45d4-8a9f-dbdce2109910",
+      "inputSha256": "357b48bca12a16465b1ba711ae00f2fbab9063db407bf5ae0edd803e0d5ca1ad",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The proposition joins two independently amendable provisions of CLA 123050: art. 5 § 2 (hours under RD no. 213 art. 7 outside the 91/143-hour opt-out quota; 180-hour combined cap) and art. 6 (one-year catch-up period 1 April-31 March, 1 July-30 June for HVAC and sanitary firms). The catch-up period is the reference period for recovering exceedances of working time under Labour Act art. 26bis, not a timing element of the opt-out exception, so recording it as the 'timing' of an 'exception' misstates its scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Split: keep art. 5 § 2 (exclusion of RD 213 art. 7 hours and 180-hour cap, worker's free choice) here; move art. 6 §§ 1-2 (catch-up period and HVAC/sanitary derogation) to its own proposition citing pc124-cao-2014-06-12-working-time-organisation p-d447cf6b7daa9813f1402742 and p-806bca6eb584aedca571d9e1.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "The deposited CLA 123050 is archived (pc124-cao-2014-06-12-working-time-organisation) and confirms art. 5 § 2 (p-5bedb022b48629b69219fe68) and art. 6; it also adds that the union delegation may intervene when the worker's free choice is not respected (p-3ba6f49fd6a07bba27b9ac7d), which the sheet omits. Labour Act art. 26bis § 2bis (labour-act-1971 p-121770d601780853e9c32a7a) counts the 91 hours per calendar year and only at the worker's request.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Cite the deposited CLA passages and Labour Act art. 26bis § 2bis; add the union-delegation intervention; replace the stale 'check the underlying CLA' limitation. No binding royal decree for 123050 was found in the archive; say so.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-afc637afbf97262feb9da9a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-090af73db45f2aab30209eb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c1e7e265e534f349cc5da8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7f00053dcf7bc9ceb56b3ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1017e5ec3e182a13291f2a7",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-5ea19936b25cfbdd08cf810b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bedb022b48629b69219fe68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ba6f49fd6a07bba27b9ac7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d447cf6b7daa9813f1402742",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-806bca6eb584aedca571d9e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree declaring CLA 123050 of 12 June 2014 generally binding (not found in the archive)",
+        "royal-decree-213-1983 art. 7 not read in full"
+      ],
+      "attestation": {
+        "propositionSha256": "357b48bca12a16465b1ba711ae00f2fbab9063db407bf5ae0edd803e0d5ca1ad",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 instrument for manual workers of Belgian construction employers; applies to a Belgian construction company in PC 124.",
+        "blind": true
+      },
+      "notes": "Content of each claim matches the deposited CLA; the defect is the compound of art. 5 § 2 and art. 6."
+    },
+    {
+      "propositionId": "lk-5c6e3d64-05e7-47b7-a494-1af97f74784c",
+      "inputSha256": "0729c7eda01101f73e61de1b2c54071fe4dbda317413f8fd083068758870c796",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "'If travel time per trip exceeds 2 hours there must be two drivers' is recorded as a condition of the driver allowance. In art. 5 § 5 of travel CLA 156421 (pc124-cao-2019-09-30-travel p-ad7d129ea825d1542ad3d7ff) it is a separate organisational sentence; the entitlement to EUR 0.1579/km does not depend on it. As a condition it would let a rule deny or reduce the allowance on a long trip with one driver.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e7"],
+          "proposedCorrection": "Remove the two-driver rule from conditions; keep it as a separate note or proposition (employer's organisational obligation), not a prerequisite of payment.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The binding text makes EUR 0.1579 conditional: CLA 156421 art. 13 § 4 (p-3c723f2d0ab71b83977b92d4, p-1e70e0e4e2753fab4c9855d0) gives § 5 effect only when the RD 28 November 1969 mobility-allowance ceiling reaches 0.1579; until then 0.1316 applied. The royal decree of 26 March 2020 (mobility-allowance-ceiling-royal-decree-2020-03-26, in force 1 May 2020) met that condition, so 0.1579 is the current value, but the proposition records no effective date. The later ceiling of 0.1929 (RD 18 May 2024, from 1 July 2024) does not change the CLA amount.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add timing: EUR 0.1579 from 1 May 2020 (art. 13 § 4 CLA 156421 with RD 26 March 2020); EUR 0.1316 before. Cite pc124-cao-2019-09-30-travel and its binding decree pc124-travel-cao-2019-binding-2020-09-06 instead of relying on the sheet alone.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7ebbe87a3f17046b8c70091a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfd84dab69d816a1898a07fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae0ba3728bb8fcf49808664c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46c8763cc0c3b461962e8f6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f4b942733390d437ec934c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36105d66673461f938e279f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48e27f37cbe03af5d42046f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad7d129ea825d1542ad3d7ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c723f2d0ab71b83977b92d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e70e0e4e2753fab4c9855d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "CLA of 5 February 2026 (198496) only searched for driver-allowance changes (none found), not read in full"
+      ],
+      "attestation": {
+        "propositionSha256": "0729c7eda01101f73e61de1b2c54071fe4dbda317413f8fd083068758870c796",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 instrument for manual workers of Belgian construction employers; applies to a Belgian construction company in PC 124.",
+        "blind": true
+      },
+      "notes": "Amount, from-first-km and whole-journey rule match CLA 156421 art. 5 § 5; the 2023 and 2026 amendments do not touch § 5 on a search."
+    },
+    {
+      "propositionId": "lk-80446ba7-47fb-4f5b-8dea-d57a375f5a8e",
+      "inputSha256": "b279abb23c29bfcfa0d5445a5bc2ff87231e42ce6f3cbc49835dfb1cfac7e79b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "The binding scope text is archived: royal decree of 4 March 1975, art. 1 (joint-committee-pc124-royal-decree-1975 p-5091a6aa3e0cc6d2116837ba) has b) wooden objects becoming immovable by destination, the occasional-builder clause (inserted by RD 1 October 1987, in force 26 October 1987) and the seagoing-dredging exclusion (inserted by RD 4 August 2014, in force 1 July 2014). The proposition cites only the sheet and keeps a 'check the underlying text' limitation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Cite RD 4 March 1975 art. 1 p-5091a6aa3e0cc6d2116837ba and record the in-force dates of the two inserted clauses.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d3e6aa8505422bb9cbdec621",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-caed7390d27660204b112ef4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9465024ee3ca76d85f4b172c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-714fdb1e8832d7c4d0ae4e2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-477c493de4364d36d50e2b60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5cc1292d12090ac7c9a2b58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b279abb23c29bfcfa0d5445a5bc2ff87231e42ce6f3cbc49835dfb1cfac7e79b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope of the Belgian construction joint committee; decides whether a construction company's manual workers fall under PC 124.",
+        "blind": true
+      },
+      "notes": "Matches the binding RD 1975 art. 1 wording."
+    },
+    {
+      "propositionId": "lk-861765ba-dbb9-4dc0-b7be-3bb51ffb5079",
+      "inputSha256": "7c4052b3742f145e876cf30497bc61d90493d705690c5b276ddc174d9f742fac",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Two alternative procedures with different actors are joined: art. 8 (act of accession, firms without union delegation and under 50 RSZ-declared workers: copy to each worker, 8-day register, employer signs and sends) and art. 9 (joint accession agreement for other firms, signed by the employer and union representatives). Art. 9 is recorded as a 'condition' of the art. 8 obligation, which inverts the Boolean structure: the procedures are alternatives selected by art. 7 §§ 2-3, not cumulative conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e9", "e10", "e11"],
+          "proposedCorrection": "Split into one proposition for the act of accession (art. 8) and one for the joint accession agreement (art. 9), each linked to the art. 7 selection rule (lk-c95c3716-090a-4efb-ac3f-c7b6f0e69bf2). Record the worker's right to send observations to the inspectorate as a worker entitlement, not an employer condition.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the deposited agreement 123050 was not read; it is archived (pc124-cao-2014-06-12-working-time-organisation arts. 7-9, p-45152e490aad215039e3c6a2 to p-36d2b6d503811a773a397f8c) and matches the sheet, including 'kan' (may) for observations to the inspectorate. The procedure also continues with approval by the Restricted Committee (arts. 10-11, p-39e6e5878da28573cb26b6a5, p-2a7cc5943fd7a93f7153881a): decision within six weeks (extendable by two), deemed approved without a decision, invalid after a reasoned refusal; the proposition does not mention or link it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e11"],
+          "proposedCorrection": "Cite the deposited CLA passages, drop the stale limitation and add or link the approval step (arts. 10-11).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6db550060d42657aa20adf7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8795f01178adfceef4543460",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-301c3bbbf3dc6d6510838935",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60c430b8dc87572d80e72ae3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ae3f9f9a390be9435344e29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fa258ca2f8430313c06eef5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-218ce7c8a39657b788575a02",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-14733e0436cc99b12374fb3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-468099ae48adba3c5ff7690e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9312d0f34d49e3d22f6016d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e81c238806e675d1f7dace39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2e822c27d997031aa10b6de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e531cf2d67ec3bc7c84428b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22bff2fb6029b164e38a19ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39e6e5878da28573cb26b6a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a7cc5943fd7a93f7153881a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Form specimens annexed to CLA 123050 (not archived)",
+        "Royal decree declaring CLA 123050 generally binding (not found in the archive)"
+      ],
+      "attestation": {
+        "propositionSha256": "7c4052b3742f145e876cf30497bc61d90493d705690c5b276ddc174d9f742fac",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 instrument for manual workers of Belgian construction employers; applies to a Belgian construction company in PC 124.",
+        "blind": true
+      },
+      "notes": "Each step is correctly read; defect is the compound of two alternative procedures."
+    },
+    {
+      "propositionId": "lk-8c17c6ec-6ecd-452f-be3b-7c299b071967",
+      "inputSha256": "df7a386a8b2a707b6fb026f95885115f8972532c78c0bfbd173c69b49c540bf7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-96761786145ddd590996d53a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95cd9b9b689649b799717308",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6c651850356167400f464b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0178bdc94528152dbf02c0da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f56deffafe90406ae35edb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f966896ab3450af27f52254d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcf32a6264ab20ddcd18d31a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-627ec4fcdbb885d3c86f02c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba8afcf862e55dadc8dc80f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97e942f67aa2d19acfc56197",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fea81d1ee1ffa7ef86d4108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5eb778782f9f6537dd20f24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a6513328c3023e00887e720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7947a0d752725f55200be318",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "df7a386a8b2a707b6fb026f95885115f8972532c78c0bfbd173c69b49c540bf7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 instrument for manual workers of Belgian construction employers; applies to a Belgian construction company in PC 124.",
+        "blind": true
+      },
+      "notes": "Art. 5 of 123570 (RD 10 April 2015) and art. 3 of 155214/157427 read as stated; art. 32 Act 5 December 1968 arithmetic checked (1 Sept 2019 within one year before 13 May 2020 and 3 Aug 2020). The 2022 amendment (RD 14 October 2022) was searched and does not touch art. 5."
+    },
+    {
+      "propositionId": "lk-9408cb62-ece6-4817-b360-74149f2fa0da",
+      "inputSha256": "0e8f001e6afccc21dde88540d52d6edbc12b9fcba76e565fe3956b55ca6d98d8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The title and action state a normal week over Monday-Friday 'with compulsory rest on Saturday and Sunday' with no exceptions, but the same CLA of 22 December 2005 derogates from art. 8: art. 53 lets the week be spread over six days by agreement with the union delegation (or the worker) for tidal work, work with interruptions of varying duration and maintenance teams (pc124-cao-2005-12-22-working-time p-1cb175964a2c8a4ba378d5e7; also on the sheet, p-aa030808effcd61b2fe65905); art. 54 (as amended by CLAs 96322 and 181723) allows Saturday work for customer service in building-materials trade with the worker's agreement and Joint Committee authorisation (p-6a4a6acde2616fc0174c6872); art. 53bis allows students on Saturday; the 9-hour (art. 9, RD 213 art. 7), flexible-week and 10-hour regimes also alter the normal day. A Saturday-rest rule taken without these would flag lawful work.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add exceptions (or EXCEPTION_TO links) for arts. 53, 53bis and 54 and the alternative regimes of chapters 3 onward; state that art. 8 is the normal regime 'unless another regime of this CLA applies'.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 6 (employer may adapt production time and schedules) is an employer permission, not a condition of the CLA's application; art. 7 ties it to the Work Rules Act of 8 April 1965 and a notice period of at least 24 hours (p-849202d769a2bd0bd21c1405, p-5e30c0204028d7a496562ce2).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move art. 6 to a permission (or limitation) and add the art. 7 procedure and 24-hour notice; cite the deposited CLA (pc124-cao-2005-12-22-working-time p-4cbccd595557cf3aa1728443, p-5b4bec81a6f29b54a9e07fb5) and its binding decree.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-453e541c5ea228bed0a9d6d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f83f5e647cffb7f5041aec3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-583fee2be53e569af42e5c0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0e8a44a011b49a422cf011f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfd9a2b9f2ed8378dd703d34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cbccd595557cf3aa1728443",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b4bec81a6f29b54a9e07fb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cb175964a2c8a4ba378d5e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a4a6acde2616fc0174c6872",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 24 September 2006 binding CLA 78810 (not located in the archive by this reviewer)"
+      ],
+      "attestation": {
+        "propositionSha256": "0e8f001e6afccc21dde88540d52d6edbc12b9fcba76e565fe3956b55ca6d98d8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 instrument for manual workers of Belgian construction employers; applies to a Belgian construction company in PC 124.",
+        "blind": true
+      },
+      "notes": "Arts. 5, 6 and 8 read correctly against the deposited CLA; the missing derogations are the defect."
+    },
+    {
+      "propositionId": "lk-96069362-7d1c-4c7a-9d15-ae70c24b5855",
+      "inputSha256": "a76abefe4064a0aebae4f2d087bcf6c482a46a9f3342f3a58c6d5e8031dc38dc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "In the binding RD of 4 March 1975 art. 1 (joint-committee-pc124-royal-decree-1975 p-129ba479b0bc458ff2ed14b8) 'real estate companies' and 'marine and river investigation enterprises (unless under another committee)' are enterprise categories under a), not works; the sheet lists them among the works and the action follows it ('Classes as construction works ... real estate companies'). Marine and river investigation enterprises are omitted. The result (in PC 124 scope) is the same, so the defect is not material. The binding RD is archived but not cited; the limitation 'check the scope decree' is stale.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e19"],
+          "proposedCorrection": "Cite RD 4 March 1975 art. 1 (p-129ba479b0bc458ff2ed14b8, p-16d4ad7389f19fed11c98005, p-5091a6aa3e0cc6d2116837ba); move real estate and marine/river investigation enterprises to the list of enterprise categories with the logistics carve-out.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47c957955013400e8f33dcfa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b16c88961bad4436d0d111c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ec4478a6156c0dbeff9c03f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-714fdb1e8832d7c4d0ae4e2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dff8a330b9fe75ac23da43ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-830578ca4e5ccb6833532ecc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-caed7390d27660204b112ef4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbc2ebb03757a58b682b095e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5cc1292d12090ac7c9a2b58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04da8b3d83423cf8d15a45d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-129ba479b0bc458ff2ed14b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "a76abefe4064a0aebae4f2d087bcf6c482a46a9f3342f3a58c6d5e8031dc38dc",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Scope of the Belgian construction joint committee; decides whether a construction company's manual workers fall under PC 124.",
+        "blind": true
+      },
+      "notes": "Works list and carve-outs (chemical products, wood covering, steel structures, horticulture, quarrying) match the binding RD 1975 art. 1 as amended."
+    },
+    {
+      "propositionId": "lk-a781b8a8-0acb-4a8c-8d11-03890337b73b",
+      "inputSha256": "f1cf46b99dac57eaad3721e546352483611a1b0fd367568f0769da3b42c792e3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The summarised task list omits eligibility limits stated in the same text: the factory-chimney allowances (40% building, 50% repair) go only to workers specialised in that work, not to those working on the ground (EN p-a8658bb3b52b325ce5f9e703, FR p-d6131614100eced0f8c37f81, NL p-131ff526bc2f37fdd94c22c3); several 10%/25%/50% items (gallery boring, rock-rip operators, rock combers, spire coating repairs and renewals) are not listed. The limitation warns that the list is summarised, so this is not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Add the specialist-only restriction for the chimney allowances and the omitted items, or state that the full list is in the cited passages.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab2d696b6c32661e6a9302ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8658bb3b52b325ce5f9e703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3efeb48d26eea251dd724289",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba26a39cd2bad151751ca144",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce7cd897d75a9acef860a983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6131614100eced0f8c37f81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deae41a2d0d4ff9a29aada56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0865510d3a91bc31d6fbe19a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbdbf67a4dc461a13f79b000",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2ad57b0bf83df9a11db3621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26408cc76ead80c6c0ca28d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54741bc3473ecff206aaf3a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-603d29b491623098dd2334a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d789a9db4cc7ab79bd51a0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efbf655ea85b73a369b7dbd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-131ff526bc2f37fdd94c22c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-260fefe7b37975f05dfcb867",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e7c493c57440a8a6299238d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "CLA of 12 June 2014 (123049) and its binding decree of 10 April 2015, under which the sheet places the special-work list (not archived); the percentages agree with deposited CLA 106851 of 13 October 2011"
+      ],
+      "attestation": {
+        "propositionSha256": "f1cf46b99dac57eaad3721e546352483611a1b0fd367568f0769da3b42c792e3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 instrument for manual workers of Belgian construction employers; applies to a Belgian construction company in PC 124.",
+        "blind": true
+      },
+      "notes": "Percentages, hours-only rule, conventional-wage basis, 15-25% refinery band and roofer exclusion read consistently in EN, FR, NL and CLA 106851. Limited by 123049 being unread."
+    },
+    {
+      "propositionId": "lk-b18f1288-1abf-4994-9411-b8616a268719",
+      "inputSha256": "b0d29eb317a57fa6f4ba9d8bf9c6972a5e22460dfefa78d35a8a41ec3c7e10b8",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "conditions is empty although the deposited CLA of 22 December 2005 sets material conditions for the sectoral flexible week: art. 15 (using it waives the general art. 20bis regime for the period); art. 17 § 2 (one rest day per 8 additional hours, granted within the 12-month period of art. 48 when bad-weather or economic-unemployment days would otherwise arise) and § 3 (other times only when the internal limit is reached or the remaining days cannot absorb the balance); art. 18 (rest on a normal working day); art. 47 (schedules added to the work rules and posted beforehand); art. 48 (40-hour average over 12 continuous months, default 1 April-31 March); art. 50 (pay for unrecovered hours at contract end); plus the accession and approval procedure (arts. 45-46). Without these, 'offset by full paid rest days' is open-ended and the payment timing rule cannot be applied.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Add conditions and timing from pc124-cao-2005-12-22-working-time p-63d3123d63bc90c984f5ded3, p-7926c6e52eb96b8d735a488d, p-b699af3c3138ed6b484961c7, p-e6c928bee848122efab82903, p-a3dc2c4bcb7313d4faed831d, p-e5361f062f926b56d3ab0dac, p-ac96c6fd42bc4b2bc5562810, p-5c90e93e41e1fa77bf18743b, or link propositions that hold them; check art. 17 § 3's '65 hours' internal limit against later amendments (CLA 123050) and Labour Act art. 26bis § 1bis.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "The kind is 'obligation' but the action is an employer permission (may raise the week by up to 5 hours); the obligations are to grant the rest days and pay the hours at the normal rate when the rest is granted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "State the permission and the employer obligations separately, or change the kind to match.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f994aea36f0b3fb7f786498",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3dbf7067a2ca7d7b5ae579",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-719be04aa876464aca2df40d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f3516436078da9655d7fa8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f688e26c6ad8890ce8c5ea4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44440f33bf8ec0b7fe32e8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa030808effcd61b2fe65905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dac06528176c6ee3041c7ed8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48b823c28ee12ee5dd86147b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7926c6e52eb96b8d735a488d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b699af3c3138ed6b484961c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac96c6fd42bc4b2bc5562810",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c32737637b3f1b2b4519b300",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 24 September 2006 binding CLA 78810 (not located in the archive by this reviewer)"
+      ],
+      "attestation": {
+        "propositionSha256": "b0d29eb317a57fa6f4ba9d8bf9c6972a5e22460dfefa78d35a8a41ec3c7e10b8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 instrument for manual workers of Belgian construction employers; applies to a Belgian construction company in PC 124.",
+        "blind": true
+      },
+      "notes": "Arts. 14, 16, 17 § 1 and 49 read correctly against the deposited CLA; the conditions of use are missing."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17,
+      "detail": "exit 0; 6217 propositions; warnings only, none for the assigned propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6217 records, 128 edges: 0 errors, 1 warning (unrelated lk-65cd6283), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  }
+}

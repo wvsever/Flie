@@ -1,0 +1,286 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-47e8b52d672ad8f96b319e15",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r37-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d68086925b106d5c2c45fe581d6a695aa5b92a7e",
+  "startedAt": "2026-12-11T01:34:04Z",
+  "completedAt": "2026-12-11T01:36:25Z",
+  "assigned": [
+    "lk-042f87eb-a061-40cf-b0d0-143c00d0d6e0",
+    "lk-1632c950-82b8-460c-a6ee-a6130e87be84",
+    "lk-e4957e58-817e-4dd6-b01e-abfd13b62785"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-042f87eb-a061-40cf-b0d0-143c00d0d6e0",
+      "inputSha256": "fd3de3402f307a15bb74f72d9fbda6ad2c2a5df50858079da81a252e14c81cd6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation lists the PC 124 agreement of 19 March 2026 as an unverified later amendment, but it is archived (constructiv-statutes-cao-2026): its art. 2 states the statutes were last amended and coordinated by the agreement of 30 June 2016 (134501/CO/124), and its annex only adds a point 16 to art. 4 § 1 (end-of-career allowance), in force 1 January 2026. Art. 27 § 2 is therefore not changed by it. Whether the 2016 agreement was declared generally binding remains unread.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace 'later amendments (e.g. the agreement of 19 March 2026 ...) ... are unverified' with a note that the archived agreement of 19 March 2026 amends only art. 4 § 1 of the statutes from 1 January 2026 and leaves art. 27 § 2 unchanged; other amendments and generally-binding status stay unverified.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4b23c9f0177075da41d696ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-684fa00386efa7d123d2bdda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffd5b64ded0b67d5c52ca873",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5294988411f1501e59beb78a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-323d5df780bff8dff53baf94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aca5d929bebbade52331efd4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree (if any) declaring the PC 124 agreement of 30 June 2016 (134501/CO/124) generally binding",
+        "Agency-sector subsistence-fund rules (PC 322) defining benefits already granted, relevant to the art. 12, second paragraph exception"
+      ],
+      "attestation": {
+        "propositionSha256": "fd3de3402f307a15bb74f72d9fbda6ad2c2a5df50858079da81a252e14c81cd6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company using agency workers is the user under PC 124 whose fund contributions art. 12 of the 1987 Act and art. 27 § 2 of the statutes place on the agency.",
+        "blind": true
+      },
+      "notes": "Actor, action, art. 12 condition (a PC agreement extending the fund; general binding not required by art. 12) and second-paragraph exception all match the Justel text (consolidated to 1 June 2026) and the 2016 statutes. Checked the archived 2026 statutes agreement: it does not touch art. 27."
+    },
+    {
+      "propositionId": "lk-1632c950-82b8-460c-a6ee-a6130e87be84",
+      "inputSha256": "74ec7b77e48883cfc0fd8034722ca7d9a9f5ca332fb51325815276133afca6e3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-41a4f362b8056ac07e725614",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b501366fff4b81727ff0aaee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4588adc6f6c492c1cfe8cb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9caaca4f9d198e00dbe85e2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-4d23906ceec946edee0900ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1bb079d828144efa40a1912",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f23e22860dc770fe9c88976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 19 December 2025 (W 2025-12-19/20), including any transitional rules for the eight-week relapse window"
+      ],
+      "attestation": {
+        "propositionSha256": "74ec7b77e48883cfc0fd8034722ca7d9a9f5ca332fb51325815276133afca6e3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies employ white-collar staff (bedienden) to whom art. 70 of the 1978 Act applies.",
+        "blind": true
+      },
+      "notes": "Art. 70 first and third paragraphs, art. 73 §§ 1-2 and art. 73/1 are rendered accurately from the Justel text consolidated to 15 June 2026, with the 2025 amendment footnotes; the unknown transitional rule is stated as a limitation. Art. 74 (work-accident wage via art. 54 § 2) and the bereavement counting are outside this proposition and not needed for its claim."
+    },
+    {
+      "propositionId": "lk-e4957e58-817e-4dd6-b01e-abfd13b62785",
+      "inputSha256": "eb40c495ef0554855b46979c057865cb613e918c91c6f37364c7e4a3daa872ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 5 1° (card numbers, whose referent art. 137 § 4 of the 1991 decree was repealed from 1 January 2025 with an unknown Dimona effect) and art. 5 2° (apprentice indication, current referent in art. 4 of the 1969 decree) now have different currency statuses but share one proposition, so a consumer cannot treat 2° as a current data item without carrying the unknown status of 1°. The proposition states both statuses explicitly, so this is not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e9"],
+          "proposedCorrection": "At a later improvement, consider splitting into one proposition for art. 5 1° (status unknown since 1 January 2025) and one for art. 5 2° (apprentice indication).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9da2fa795c9dced0061bb348",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cd62201e494caf667eca4e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57d9ed6000c604059b6d5265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9751d0a51633fe1f252ccadd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad82bdd618fcca0120e2e2fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a267ed9c0bc49212df1983b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31eb33aa4714c070f7f2c9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-207bd2b3a680052df7190ed8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98327094f52e4ba9f19b720b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-637d76a352a16fd09b16a8c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05e73db9aed7743d13a7601d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cd4076fd47c97fcff5be809",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-6189440733cb90049faa1a93",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-6022aee4de900ae6d242bb4b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a207500da48dcebe32b0579d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88dc21c9f1afd68c8a069119",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f02a2257cbb6323fe11f64db",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-1bb61bc59121d1554434762b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ec942b7da81af09616be6777",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e5b4ea8013efe96c543edc68",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-eaa01d816f871706b590a854",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Dimona royal decree of 5 November 2002 consolidated after 31 March 2022 (archive stops at 31-03-2022)",
+        "Former wording of art. 137 § 4 of the royal decree of 25 November 1991 before 1 January 2025",
+        "Current RSZ/ONSS Dimona technical instructions for PC 124"
+      ],
+      "attestation": {
+        "propositionSha256": "eb40c495ef0554855b46979c057865cb613e918c91c6f37364c7e4a3daa872ae",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5 of the Dimona decree applies to employers under the Joint Committee for construction (PC 124).",
+        "blind": true
+      },
+      "notes": "Repeal of art. 137 § 4 (KB 9 July 2024 art. 3, 4°, in force 1 January 2025) and the art. 7 §§ 2-4 paper-card transition up to 30 June 2025 (ministerial extension to at most 31 December 2025) are correctly read; item 1° is properly left unknown rather than stated as ended or continuing, consistent with the company-value rule (no guidance used as default). Report to the King correctly labelled as explanatory only."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

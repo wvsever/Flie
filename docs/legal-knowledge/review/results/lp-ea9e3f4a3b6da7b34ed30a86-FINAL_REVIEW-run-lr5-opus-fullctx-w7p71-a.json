@@ -1,0 +1,456 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ea9e3f4a3b6da7b34ed30a86",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w7p71-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ab70bb7bd3ef2cba9c137c07b66bef472591f205",
+  "startedAt": "2026-12-12T01:12:01Z",
+  "completedAt": "2026-12-12T01:14:39Z",
+  "assigned": [
+    "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+    "lk-72747e17-681b-444b-afae-a33dd8e23edc",
+    "lk-9de34325-7eaf-4a0b-8af3-506b18cb2e9f",
+    "lk-ad315efe-6d5d-4c45-8f11-c0b0ccc73672",
+    "lk-abd95904-7ee4-47cf-905d-4169aba39be0",
+    "lk-0701aa37-7621-499d-ac87-b74a2fa0608f",
+    "lk-0f5d6242-89f2-4bc3-b80d-c0f433a14b56",
+    "lk-43246147-c5d2-4f78-bd91-ed50c6db27ca",
+    "lk-4954f3a4-6923-4429-90c3-ab96391da3b5",
+    "lk-4f516d9d-fa95-46a2-809a-b8ec56cba63a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+      "inputSha256": "09c1a4a0457bb9a98b6a57572b35a369678a1637b66588bddb390fad02b0dc5b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The record says the royal decree fixing the certificate validity is not archived and labels the 20-day validity as RSZ guidance only (title, timing[0], limitations[0], [3], [5]). The archived royal-decree-2019-12-20, art. 5, states: 'Het attest bedoeld in artikel 55, § 5, tweede lid van het Wetboek ... is geldig gedurende twintig dagen volgend op de uitreiking ervan door de bevoegde ontvanger.' The value is binding law, not only guidance; the sister record lk-72747e17 already cites it (p-dbdfa269947dca0a504f4077). The number is unchanged, so no company would act differently.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e11"],
+          "proposedCorrection": "Cite royal-decree-2019-12-20 art. 5 (p-dbdfa269947dca0a504f4077) for the 20-day validity, counted from issue by the competent receiver; drop 'not archived' and '(guidance)' for that value; keep the two-branch comparison labelled as RSZ guidance.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15bee4ef2a912785b70b9baa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-950a1d0cbbf0d17303d83c3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07125259ff11e2a43ec71a65",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09cd636441a49a7fcd17daae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0efd8e5d3aecc5d521db4e14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "09c1a4a0457bb9a98b6a57572b35a369678a1637b66588bddb390fad02b0dc5b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "This research record concerns withholding duties of a principal or contractor paying a (sub)contractor for art. 53 works, which a Belgian construction company meets as payer and payee.",
+        "blind": true
+      },
+      "notes": "Quotes verified against art. 55 and the RSZ FAQ. Threshold conflict (>= vs >, VAT basis) correctly shown with law as default. Only the authority of the 20-day validity is understated (minor)."
+    },
+    {
+      "propositionId": "lk-72747e17-681b-444b-afae-a33dd8e23edc",
+      "inputSha256": "ae0f17a4acd96abcc5d449acf45f8a9f647d9a324b95f2034a26477041814379",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ae0f17a4acd96abcc5d449acf45f8a9f647d9a324b95f2034a26477041814379",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "This research record concerns withholding duties of a principal or contractor paying a (sub)contractor for art. 53 works, which a Belgian construction company meets as payer and payee.",
+        "blind": true
+      },
+      "notes": "Matches art. 55, § 5 verbatim; >= 7,143 boundary, one-month fallback and King-set validity correct; RD 2019-12-20 art. 5 (20 days) verified. Art. 53 definitions and art. 58 exclusion are in separate records."
+    },
+    {
+      "propositionId": "lk-9de34325-7eaf-4a0b-8af3-506b18cb2e9f",
+      "inputSha256": "3686b0b31f7e472d8f952adb2e2acc091c892c8a4729551fcdef49974bbca114",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition rests on the defined term 'fiscale en niet-fiscale schulden' of recovery-code-art-53, 5°, whose second paragraph excludes sums under a correctly respected payment plan and debts suspended during judicial reorganisation, and art. 58 excludes a natural-person principal acting for purely private purposes. Neither is linked or mentioned, and the title says 'tax debts', narrower than 'fiscal and non-fiscal debts'. Separate records exist (lk-bf226084-6a40-4352-97fa-36af425ea03b for art. 53; lk-abd95904-7ee4-47cf-905d-4169aba39be0 for art. 58), so the rule is captured in the corpus; read alone this record could suggest withholding where the debt is under a respected payment plan.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add DEPENDS_ON/DEFINES to lk-bf226084 and EXCEPTION_TO from lk-abd95904 (or a limitation naming both carve-outs); change the title's 'tax debts' to 'fiscal and non-fiscal debts'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09cd636441a49a7fcd17daae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0efd8e5d3aecc5d521db4e14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3686b0b31f7e472d8f952adb2e2acc091c892c8a4729551fcdef49974bbca114",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "This research record concerns withholding duties of a principal or contractor paying a (sub)contractor for art. 53 works, which a Belgian construction company meets as payer and payee.",
+        "blind": true
+      },
+      "notes": "Operative text of art. 55, §§ 1-3 correctly stated. The defined term 'fiscal and non-fiscal debts' (art. 53, 5°) carries carve-outs and art. 58 excludes private natural-person principals; both exist as separate records but are not linked here (minor)."
+    },
+    {
+      "propositionId": "lk-ad315efe-6d5d-4c45-8f11-c0b0ccc73672",
+      "inputSha256": "9d0ab784912e65fe316a887738187018eabbce14e31f1b8a446893928179734f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09cd636441a49a7fcd17daae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0efd8e5d3aecc5d521db4e14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9d0ab784912e65fe316a887738187018eabbce14e31f1b8a446893928179734f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "This research record concerns withholding duties of a principal or contractor paying a (sub)contractor for art. 53 works, which a Belgian construction company meets as payer and payee.",
+        "blind": true
+      },
+      "notes": "Both sentences of art. 55, § 4 correctly stated; art. 54 (amended 2026 only for Civil Code references, art. 35 of the Act of 10 February 2026) does not change the release."
+    },
+    {
+      "propositionId": "lk-abd95904-7ee4-47cf-905d-4169aba39be0",
+      "inputSha256": "e0436c47fe2952471b7bf9633c4b23274e1339f4cf518c49ad018e15d907ed07",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-82386ce7af8b966824855dbc",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-54dfe4105857b24085801843",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e0436c47fe2952471b7bf9633c4b23274e1339f4cf518c49ad018e15d907ed07",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company working for a private natural-person client needs to know that the client itself withholds nothing and bears no art. 54 liability, while the company's own duties remain.",
+        "blind": true
+      },
+      "notes": "Art. 58 quoted verbatim; 'in de mate dat' limitation and contractor duties toward subcontractors correctly preserved; no amendment found."
+    },
+    {
+      "propositionId": "lk-0701aa37-7621-499d-ac87-b74a2fa0608f",
+      "inputSha256": "37d6da7073bccb7fd389edee0c6619b6b48c3ccf6de8c778b503ab26db31b115",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-39545a52db508118056192e9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c965d1374b1549b8d5246d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-043dc82d3e2cb88de31fdf2c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "37d6da7073bccb7fd389edee0c6619b6b48c3ccf6de8c778b503ab26db31b115",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "This RSZ rule governs the social-security withholding a Belgian construction company pays or receives under arts. 30bis/30ter of the Act of 27 June 1969.",
+        "blind": true
+      },
+      "notes": "Last paragraph of art. 23 correctly stated as an RSZ power; keep-records inference correctly labelled. 30bis/30ter § 4 references checked against the archived Act of 1969."
+    },
+    {
+      "propositionId": "lk-0f5d6242-89f2-4bc3-b80d-c0f433a14b56",
+      "inputSha256": "68c64b0e08f5731e3cf545f6f75837370487cd31b07d267b92b3b4d9eb531d72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-39545a52db508118056192e9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c965d1374b1549b8d5246d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-043dc82d3e2cb88de31fdf2c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "68c64b0e08f5731e3cf545f6f75837370487cd31b07d267b92b3b4d9eb531d72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "This RSZ rule governs the social-security withholding a Belgian construction company pays or receives under arts. 30bis/30ter of the Act of 27 June 1969.",
+        "blind": true
+      },
+      "notes": "Art. 23 payment rule, mentions and 20-day certificate validity match the consolidated text (amendments 2013 and 2026 footnoted). 30bis § 4 sixth paragraph confirmed as the certificate paragraph; RSZ structured-communication practice is labelled guidance."
+    },
+    {
+      "propositionId": "lk-43246147-c5d2-4f78-bd91-ed50c6db27ca",
+      "inputSha256": "db43a5f072827069f981790a0dba9b62858f984d45fb260e8ffbffc5a180e829",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c239040729e2b95b2c9be4ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-367d1b5ba568b7eb4d93d588",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08b87a9e9be09a817c70876d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "db43a5f072827069f981790a0dba9b62858f984d45fb260e8ffbffc5a180e829",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "This RSZ rule governs the social-security withholding a Belgian construction company pays or receives under arts. 30bis/30ter of the Act of 27 June 1969.",
+        "blind": true
+      },
+      "notes": "Art. 25, § 2 correctly stated; no amendment footnote in the consolidated text."
+    },
+    {
+      "propositionId": "lk-4954f3a4-6923-4429-90c3-ab96391da3b5",
+      "inputSha256": "c4065132ac6b66b642115d634d3efd2aedde79b297d2f8899c5ad1d2896452d7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-afa8aedf26663a8db348c936",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d07bbd445e2ccfcaf7eae58f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91cc5fa85dbcef46cd323464",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a58ee9a241d0e336461f9c4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eba5bf61355d7d25f421031b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39545a52db508118056192e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c4065132ac6b66b642115d634d3efd2aedde79b297d2f8899c5ad1d2896452d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Historical amending provisions for KB/WIB 92 arts. 207-209, repealed from 1 January 2020 by royal-decree-2019-12-20 art. 18; not a current obligation.",
+        "blind": true
+      },
+      "notes": "Historical status and the 2019 replacement (RD 2019-12-20 arts. 4-6, verified) correctly stated; warns not to use as current law."
+    },
+    {
+      "propositionId": "lk-4f516d9d-fa95-46a2-809a-b8ec56cba63a",
+      "inputSha256": "41d2c4b799c830c49e7fe02aae2dc141bb4985f877f587c69b28cc0f38d7dc39",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a54ee50b6b3feac572865b74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c239040729e2b95b2c9be4ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-367d1b5ba568b7eb4d93d588",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "41d2c4b799c830c49e7fe02aae2dc141bb4985f877f587c69b28cc0f38d7dc39",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "This RSZ rule governs the social-security withholding a Belgian construction company pays or receives under arts. 30bis/30ter of the Act of 27 June 1969.",
+        "blind": true
+      },
+      "notes": "Art. 25, § 1 refund, start-of-term limits and suspensions correctly stated; consistent with 30bis § 4 delegation to the King."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

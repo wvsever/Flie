@@ -1,0 +1,557 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a8a60c24e3d87aceb1fb08ff",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-finF7-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2083614e8b80ac263553a05a9a6ad876e07152b5",
+  "startedAt": "2026-12-11T23:23:09Z",
+  "completedAt": "2026-12-11T23:26:18Z",
+  "assigned": [
+    "lk-656adefd-04f1-472c-b156-3cbf7e990400",
+    "lk-affd0ddf-82ab-4b17-9f36-d52f90636785",
+    "lk-b3abddd1-7d2e-4d94-9039-8a706817e531",
+    "lk-c19b80a5-e68e-4cbc-a7e7-029b1a4847e8",
+    "lk-d756ee0c-d4ec-4833-bbdc-447092947c15",
+    "lk-df3eb193-1062-4d05-a58a-60b12efc2ff6",
+    "lk-e8f9dd34-f0d8-4f76-ace5-f0f40340886d",
+    "lk-f9fe26b9-3e07-4475-a3d3-9d41704b7209"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-656adefd-04f1-472c-b156-3cbf7e990400",
+      "inputSha256": "1e6e4cfb9fd47bfc2fad35ceef22baf33592a6f8bb7abc8a06eeb6ec1e250512",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 36 § 2, 5° (bundle passage p-5284658070b2ae87342e7430) lets a grant or renewal of a 'Specifiek professioneel gebruik' (P2s) licence be limited to 'een bepaalde duur'. The record states six years per grant or renewal for every licence (art. 37) and mentions only the historical art. 50 derogation, so a P2s licence limited to a shorter duration is not flagged.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add to exceptions or limitations: a P2s grant or renewal may be limited to a certain duration (art. 36 § 2, 5°), so the licence's own end date governs the renewal deadline; cite p-5284658070b2ae87342e7430.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5284658070b2ae87342e7430",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1745532dc5726ec5f5d50ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4775b7e2266822a4df13efab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8500c178114b0084da7cbfeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e17c5e617a4b56cb2cc30fa5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01938f4f90145db42b517a21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb9359e2d99570ebfc866f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de5b3799e99f5d5c9c4eef2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24144c6660cac53ccd44004e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56a6aec1b245f343a7d01c6d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1e6e4cfb9fd47bfc2fad35ceef22baf33592a6f8bb7abc8a06eeb6ec1e250512",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to workers of a Belgian construction or landscaping company who hold a federal phytolicence to use professional plant protection products, e.g. for weed control on sites.",
+        "blind": true
+      },
+      "notes": "Arts. 34 §§ 1, 4, 5, 37, 38 and 50 checked against the whole-article context; renewal deadline, six-year validity, art. 38 counts and the historical art. 50 derogation are accurate, and the art. 38-within-validity point is correctly stated as a reading. Only gap: the art. 36 § 2, 5° duration limit for P2s."
+    },
+    {
+      "propositionId": "lk-affd0ddf-82ab-4b17-9f36-d52f90636785",
+      "inputSha256": "d48df51021559ab5fe82f74421ca144ad310f196d04ffa13099a0b05512091d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2ac04420af2993712dc95de3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f519b86564715c10bccb4358",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce41d7961e53ed3187a6f99e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f6c5865e3cbdcb0910397dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4365d0975a5f4737185c8fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d48df51021559ab5fe82f74421ca144ad310f196d04ffa13099a0b05512091d1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex III part A applies through art. 50 to every contractor on a temporary or mobile construction site in Belgium.",
+        "blind": true
+      },
+      "notes": "Item 6 a to c quoted correctly from the archived PDF (pages 28-29); actor via art. 50 last paragraph correct; Codex III.1-1 second paragraph 2° exclusion of temporary or mobile sites verified in the archived Codex. Item 6 c is stored under conditions although it is a separate categorical rule; the record says how the two sentences relate is not explained, which is acceptable. Related part B items (B.II.10 a 3°, ventilation of excavations and underground works) are not mentioned; not material for item 6."
+    },
+    {
+      "propositionId": "lk-b3abddd1-7d2e-4d94-9039-8a706817e531",
+      "inputSha256": "6958f410f8c295c5ae633226b4243ec3098471f43b85ee646705318643af3170",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The quantity 'minimum age 21' cites e8 (holding a P2 or P3 licence) instead of e7 ('minstens eenentwintig jaar oud zijn'), which is the quote that supports it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Replace e8 by e7 in quantities[0].evidenceIds (keep e6 and e13).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7ea5fbe14f95ed6f482ec263",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34a0f060d14d5696b9b7cb32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b29656c30d8fcd8d5f76907",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8500c178114b0084da7cbfeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e17c5e617a4b56cb2cc30fa5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01938f4f90145db42b517a21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5284658070b2ae87342e7430",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1745532dc5726ec5f5d50ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4775b7e2266822a4df13efab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bb9359e2d99570ebfc866f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6958f410f8c295c5ae633226b4243ec3098471f43b85ee646705318643af3170",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to workers of a Belgian construction or landscaping company who need a federal phytolicence to buy or use professional plant protection products.",
+        "blind": true
+      },
+      "notes": "Arts. 31, 32, 34 §§ 1-3 and 36 read whole; conditions, six-year training proof, retake rule and P2s limitation are accurate. Art. 36 § 1 (granting official) sits in exceptions though it is not a derogation; harmless."
+    },
+    {
+      "propositionId": "lk-c19b80a5-e68e-4cbc-a7e7-029b1a4847e8",
+      "inputSha256": "43d17a75e392835ae4155bd4d08d40f5f6f96d48a7dacf11bb2561239e2a0337",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The successor was split out to separate actors, but it again joins the distributor's sales restriction (art. 14) with the collector's own duty to hand the products to a P1, P2 or P3 holder or store them in the art. 28 room (art. 15 § 2), a different actor's independently amendable duty, without explaining why it is not split. The neighbouring art. 16 (the distributor must make sure the buyer holds the art. 14 qualification), the same actor's verification duty, is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Either move the art. 15 § 2 collector duty to its own record (or state in limitations why it is kept as a modality of the sale), and add to limitations that art. 16 requires the distributor to verify the buyer's art. 14 qualification (p-cf148bb367c8797c8e17a3fd).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-939c7717cd1fed9448c3b63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cd44caf423fc9b4fbfdab3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d65c939148b93528db4d4065",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf148bb367c8797c8e17a3fd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "43d17a75e392835ae4155bd4d08d40f5f6f96d48a7dacf11bb2561239e2a0337",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds sellers of professional plant protection products and, through collection, a construction company that buys them for use on sites.",
+        "blind": true
+      },
+      "notes": "Arts. 14 and 15 quoted and rendered correctly, including the § 2 derogation for P2s-reserved products and the limitation of collection to art. 14 § 1 products."
+    },
+    {
+      "propositionId": "lk-d756ee0c-d4ec-4833-bbdc-447092947c15",
+      "inputSha256": "33e7dc5bb21a58232edafbb53f30e58b471e0aa6de94624af60df3311f6fd59a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "The record says the temporary agency work CAO of 4 December 2014 (125614/CO/124) 'was not read', but it is archived as pc124-agency-work-cao-2014-12-04. Its art. 3 makes the user ensure in any case that an agency worker can show an attestation (safety pass) of at least 16 hours of safety training issued by Constructiv, unless the worker holds a Constructiv attestation from the end of apprenticeship, has 5 years' construction experience in the last 15 years, or proves a 'construction' safety training. That is the content art. 8, last paragraph, preserves: for agency workers the attestation is needed at assignment, not within a month.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e18", "e19"],
+          "proposedCorrection": "Replace 'that CAO was not read' with a short statement of art. 3 of pc124-agency-work-cao-2014-12-04 (user's duty, 16-hour safety pass, its three alternatives), quoted from the archived source.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-99c5c84c755036d3a3a3e8ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed1ad95963db515084fc936c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2726273ffb67ef35f507dc50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e9883341f0130ad1473d921",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5333735d7b5b1e64ac8aee04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7442816d555ebd4f062826e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e145d9c047ccaa6c8c68ecc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3992c388a5891f083792ca6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a99ee7ae640a11384c9d707",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50257cbc9555c43d957381b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fdb61c5a1b7c6be3241d7f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39892f31937d369241507dfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b14f8248f188cd10de314836",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-069cab15d631b3b09edfecee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96e3f835cf084d42042268c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-919cede66e6cf5a677f21423",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c991d05c6ff8dd53b9f60246",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d9f59110285e28a51b491d7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "33e7dc5bb21a58232edafbb53f30e58b471e0aa6de94624af60df3311f6fd59a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to PC 124 construction employers and the manual workers who enter the sector.",
+        "blind": true
+      },
+      "notes": "Art. 5 of the 2023 CAO replaces art. 8 second paragraph and lapses the first (so the July-August derogation is gone); arts. 6 and 7 of the 2022 CAO and art. 4 § 1 of the 2023 CAO correctly added; Dutch/French divergence and art. 50bis §§ 2-3 accurately stated as unsettled relation. Checked that the 2026 refresher CAO does not amend arts. 6 or 8 and that art. 8bis (Saturday students, 5 working days) exists in the archived CAO of 26 June 2023 (art. 7). Binding royal decrees match sources.jsonl titles."
+    },
+    {
+      "propositionId": "lk-df3eb193-1062-4d05-a58a-60b12efc2ff6",
+      "inputSha256": "a0d079642701e2167944dd019e3f7d3960e8944ccb2504ccb6aff8714c171a71",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-112e958d123bfbf6fdbf20b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dac543f03a668e62a3d844b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ff4f1b7f73bf156b0f06d4a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 13 March 2011 on the compulsory inspection of sprayers: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "a0d079642701e2167944dd019e3f7d3960e8944ccb2504ccb6aff8714c171a71",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction or landscaping company whose workers apply professional plant protection products with application equipment.",
+        "blind": true
+      },
+      "notes": "Art. 25 quoted exactly; no interval; the reference to the royal decree of 13 March 2011 in art. 40 § 1, 5° verified in the archived text (also in future art. 2, 24°). Art. 40 § 1, 1° makes breaches of arts. 9 to 31 grounds for licence withdrawal or warning; not needed here."
+    },
+    {
+      "propositionId": "lk-e8f9dd34-f0d8-4f76-ace5-f0f40340886d",
+      "inputSha256": "e3296074c3c2e3601869f369a90595f5b8dd630c5ed787d801b7c2bfbbb22db1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Annex III part B contains further ventilation rules for the same sites: B section I item 3 (climate or mechanical ventilation in rooms on site must not expose workers to annoying draughts; dumps of dirt polluting the air removed quickly) and B section II item 10 a 3° (sufficient ventilation at all workplaces in excavations, wells, underground works and tunnels). The record does not mention them, so a reader may take item A.5 as the whole ventilation rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation naming annex III part B section I item 3 and section II item 10 a 3° as related, not analysed ventilation rules.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The negative scenario says the third sentence (a control system signals faults) applies only where a ventilation installation is used. The text puts it in a separate sentence; tying it to the installation is a contextual reading (plausible from the item's structure and the directive), not the wording.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Say that tying the fault-signal sentence to a ventilation installation is a reading of the item's structure, not stated in the text.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ac04420af2993712dc95de3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f519b86564715c10bccb4358",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce41d7961e53ed3187a6f99e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4365d0975a5f4737185c8fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e3296074c3c2e3601869f369a90595f5b8dd630c5ed787d801b7c2bfbbb22db1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex III part A applies through art. 50 to every contractor on a temporary or mobile construction site in Belgium.",
+        "blind": true
+      },
+      "notes": "Item 5 quoted correctly; actor and Codex III.1-1 exclusion verified."
+    },
+    {
+      "propositionId": "lk-f9fe26b9-3e07-4475-a3d3-9d41704b7209",
+      "inputSha256": "b3114db4b5d821bdf8fe7e5ecab65b0b781a166ddf34284bc9099f7260b5c4b3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c9c1dbb72ed187b97a391bc1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38c8db9108822a7fc4463fa5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb5fee3748cd0d2f04168e9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5493d6dd668d969204b44ab9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e1d23ab0625e152f92765f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a46e497f255a8a6d76c7e5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0de4de82c43787c4fa7cfe2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0456e8ae4afacef362f6435f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5de3a6555acf30cc909a9f7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08c5b326d37ea8a81584a5f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91124188e214001beb8fd084",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b3114db4b5d821bdf8fe7e5ecab65b0b781a166ddf34284bc9099f7260b5c4b3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to PC 124 construction employers and their manual workers from 1 April 2026.",
+        "blind": true
+      },
+      "notes": "Art. 11/1 §§ 1-4, 11/2, 11/3 and art. 5 checked against the archived PDF; the § 4 new-VCA alternative, posted-worker open point, art. 50bis § 3 repetition duty and binding royal decree of 3 September 2026 (title verified in sources.jsonl) are correct. The unsettled-transition note for old attestations is cautious but harmless."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19.0,
+      "detail": "run once by the orchestrator at 2083614e8b80ac263553a05a9a6ad876e07152b5 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 2083614e8b80ac263553a05a9a6ad876e07152b5 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 44
+  }
+}

@@ -1,0 +1,688 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-830c134b183acdbaf8a10cbe",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-finF2-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2083614e8b80ac263553a05a9a6ad876e07152b5",
+  "startedAt": "2026-12-11T23:23:09Z",
+  "completedAt": "2026-12-11T23:27:45Z",
+  "assigned": [
+    "lk-07e85093-fcf1-4d76-a40d-89dca013610e",
+    "lk-0be9b39d-674b-415a-b72e-474885f7e037",
+    "lk-43dce3bf-977b-4631-8f50-42727891c458",
+    "lk-5bef1205-50f6-460c-bd8b-165c627945cf",
+    "lk-82a5feaa-b63f-4c3a-83a9-e346446c93e9",
+    "lk-9677e5d8-b1e2-4856-bcd3-2777ec136f2e",
+    "lk-aeff7a80-dfea-4eb9-a160-d3ec40a6aa22",
+    "lk-c287f070-7a7e-4a7d-9013-24f6ed77944c",
+    "lk-f0c31c35-c34d-4ff5-b559-e647bb1abc12"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-07e85093-fcf1-4d76-a40d-89dca013610e",
+      "inputSha256": "167d4fe174bdd7e2a2f6fd6c241fcb2bb89bb9064dbd126ce3198d85f6452a7a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fb79ae6eddbc42fb278404ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13934a10d437cce0182d8590",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7996d6411f0e7e7d78bcc1bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81393696afd9cdaa8ab3ff8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-690f0c25662182ebc683aafa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3e364380466709d3a8f8caf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c382cb9ff13a4bfe59dbd07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8ea87726c4f20cd0f5d49b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "167d4fe174bdd7e2a2f6fd6c241fcb2bb89bb9064dbd126ce3198d85f6452a7a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 52 sits in section VI subsection IV (contractors' duties on all sites, art. 44: one or more contractors), so it binds a Belgian construction company acting as contractor on any temporary or mobile site within art. 2.",
+        "blind": true
+      },
+      "notes": "Whole art. 52 §§ 1-2 (1° to 6°) and art. 44 re-read in the archived PDF; claims entailed, no two-contractor condition, 'Daartoe' items correctly kept as content of the § 1 duty. Neighbouring art. 53 (self-employed and working employers: use, maintain and check work and protective equipment under the listed decrees) is a separate duty, not required here."
+    },
+    {
+      "propositionId": "lk-0be9b39d-674b-415a-b72e-474885f7e037",
+      "inputSha256": "a844b72e465531042c71c14c78bc42d674015b00a9b17dbd66eb2ad98d3db56e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The third sentence of art. 51 (employer-contractors inform their workers and representatives of the risks and prevention measures) is a separate duty of a narrower actor, but is stored as a 'condition' of the cooperation duty, the same structural pattern the split was meant to remove. The non-split itself is justified (same trigger, same risks), so only the placement is affected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move the information duty out of conditions into the action text (or a clearly labelled second consequence for employer-contractors), keeping the only real condition: at least two contractors, self-employed included, present simultaneously or successively."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-690f0c25662182ebc683aafa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7aa60028a47ea8f1f503c0e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13934a10d437cce0182d8590",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a844b72e465531042c71c14c78bc42d674015b00a9b17dbd66eb2ad98d3db56e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 51 sits in section VI (all sites) and binds a Belgian construction company whenever it and at least one other contractor are present on the same site at the same time or one after another.",
+        "blind": true
+      },
+      "notes": "Art. 51 read whole; trigger, cooperation, coordination and employer information duty correctly stated; negative scenario present."
+    },
+    {
+      "propositionId": "lk-43dce3bf-977b-4631-8f50-42727891c458",
+      "inputSha256": "d06f5dcae42770a6de5f13952ee600cc79de278860675e341dd8dcfa1b46d23c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "'algemeen preventieve maatregelen' is rendered 'general preventive measures'. Item 14 transposes Directive 92/57/EEC annex IV part B section II item 14, which in the reviewer's understanding speaks of collective preventive measures; whether the Dutch text means collective (rather than any general) measures matters for whether individual fall protection alone suffices. The French text and the directive are not archived, so this could not be checked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Quote the Dutch term in the title or action and add a limitation that the corresponding French text and Directive 92/57/EEC annex IV were not read and may read 'collective' preventive measures; do not settle the meaning.",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception says the Codex was not read, but the Codex (wellbeing-at-work-code-2017) is archived and contains Book IV title 5 (arts. IV.5-1 ff., work equipment for temporary work at height, with collective fall protection rules), a specific provision adopted under the Welfare Act that art. 50 last paragraph may let prevail for roof work.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name Codex Book IV title 5 as an archived specific regime for work at height that may apply alongside or instead of item 14 under art. 50, without stating which prevails."
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Item 14.b (work on or near fragile surfaces) is an independent obligation with its own trigger, stored as a condition of 14.a. The title states both correctly, so this is a structure issue only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "proposedCorrection": "Either split 14.b into its own record or restate the action as two consequences with their own triggers; keep 14.a's alternative triggers as conditions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-026431281fa996001641d1cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54fa26480bc66b50e7469755",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4365d0975a5f4737185c8fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-458f8b9a502300f9070207db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a604ce46ec271b73e270238",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "ARAB arts. 462, 434.7.1 and 434.9.1 (thresholds referenced by item 14.a)",
+        "French text of the royal decree of 25 January 2001 annex III",
+        "Directive 92/57/EEC annex IV"
+      ],
+      "attestation": {
+        "propositionSha256": "d06f5dcae42770a6de5f13952ee600cc79de278860675e341dd8dcfa1b46d23c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex III applies through art. 50 to contractors on Belgian temporary or mobile construction sites, which includes roof work by a construction company.",
+        "blind": true
+      },
+      "notes": "Annex III part B section II (outdoor workplaces; the introductory remark makes the two-section split non-binding where circumstances require) item 14 read in the archived PDF; alternative triggers in 14.a correctly read as OR; unknown ARAB values preserved as unknown."
+    },
+    {
+      "propositionId": "lk-5bef1205-50f6-460c-bd8b-165c627945cf",
+      "inputSha256": "e84b46a55ab403ef75e922aa964449b89a332275959d3aa069f179527da7396b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation (and the LR5 note) says the number of adjuncts and how they are appointed must be stated only for a section III realisation coordinator (art. 21 § 3, 1°). Art. 10 § 3, 1° imposes the same item for the section III design coordinator's employee document.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "State that for a section III coordinator who is an employee, whether design (art. 10 § 3, 1°) or realisation (art. 21 § 3, 1°), the document also states, where applicable, the number of adjuncts and how they are appointed.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Arts. 4quinquies § 2, 4quaterdecies § 2, 10 § 1 and 21 § 1 first paragraphs also require every agreement or document to set the rules for carrying out the coordinator's tasks and the means made available to the coordinator; this general content requirement is not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the content condition: the agreement or document sets the rules for carrying out the coordinator's tasks and the means made available to the coordinator."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d9deb5d2b9167ced6f4fabe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8493796faffcaae0e8f763a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eaf550efa0bcad7d1a9c70b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c7495e63ffd951cda64e124",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f9e4f0e979d8de52f1c6fef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efa76d54780fc12191356bef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2123fc282e3a900100481a2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-553046f311c35a134f0e642f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0102eba4f9d7fe3dbc01bd11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c102da4addf8965aeeecc3d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2201e6977a23f43f07854e84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a260e41219a0e34fb0d1b4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb6ed46ec60bf4617e7304fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62d4945510b937926acd899c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54b92f14938a5472b095cb5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05a42618471562fa5f10d74c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-471abab28fdb1cc188d0a930",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63c7c0348ca4aa4489acd35d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e84b46a55ab403ef75e922aa964449b89a332275959d3aa069f179527da7396b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company may appoint a coordinator as principal (section III), as execution management under art. 4decies § 2, or act or employ one as coordinator, so the form and content rules can bind it.",
+        "blind": true
+      },
+      "notes": "Arts. 4quinquies, 4quaterdecies, 9, 10, 20 and 21 re-read whole; the multi-principal employee case, the no-transfer clause and the minimum content are correct. Non-split across sections accepted: the articles repeat the same consequence with only the appointing party differing, as the actor says."
+    },
+    {
+      "propositionId": "lk-82a5feaa-b63f-4c3a-83a9-e346446c93e9",
+      "inputSha256": "ec23a8e1b73dc140ff028a8f1ca1ce925441defb7800846d6e164ba3369a7931",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-026431281fa996001641d1cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4365d0975a5f4737185c8fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-458f8b9a502300f9070207db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54fa26480bc66b50e7469755",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ec23a8e1b73dc140ff028a8f1ca1ce925441defb7800846d6e164ba3369a7931",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex III applies through art. 50 to contractors on Belgian temporary or mobile construction sites, including structural, formwork and propping work by a construction company.",
+        "blind": true
+      },
+      "notes": "Item 12 a-c read whole; claims entailed; 'spanning' rendered as loads is acceptable; competent person left undefined, as in the text."
+    },
+    {
+      "propositionId": "lk-9677e5d8-b1e2-4856-bcd3-2777ec136f2e",
+      "inputSha256": "cc95366bc2eb0390613fd27f456060568dac4ca5fd858094fc7f263f81450445",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception says the Codex was not read, but the archived Codex contains Book V title 4 chapter IV (arts. V.4-26 to V.4-35), specific rules for work in compressed-air (hyperbaric) caissons that form a temporary or mobile construction site under art. 2 § 1 of this decree. For such caissons these specific provisions apply in addition to, and possibly in place of, item 13 under art. 50 last paragraph.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name Codex Book V title 4 chapter IV as an archived specific regime for compressed-air caissons, without stating which prevails; keep the unknown otherwise."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-026431281fa996001641d1cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4365d0975a5f4737185c8fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-458f8b9a502300f9070207db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54fa26480bc66b50e7469755",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cc95366bc2eb0390613fd27f456060568dac4ca5fd858094fc7f263f81450445",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex III applies through art. 50 to contractors on Belgian temporary or mobile construction sites, including cofferdam and caisson work by a construction company.",
+        "blind": true
+      },
+      "notes": "Item 13 a-c read whole; claims entailed; 'regularly' and competent person left undefined, as in the text."
+    },
+    {
+      "propositionId": "lk-aeff7a80-dfea-4eb9-a160-d3ec40a6aa22",
+      "inputSha256": "41136fba6c1b2f31e2c4063c100aa2486c44797b632415537a59f4078c38588c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The correction states the scope as a closed list: subsection I sites (art. 55) and, through art. 65ter § 1, smaller architect-required sites. But art. 65quater § 1 (sites without a legally required architect where art. 26 § 1 works are carried out or the art. 26 § 2 size is reached) and art. 65quinquies 1° also let 'the persons referred to in art. 65ter § 1' act as coordinator, so the § 2 route to the coordinator function through adjunct experience also reaches those sites. The title and actor therefore understate where the route counts, which affects who may act as coordinator. The reach is a reading through cross-references and should not be stated as settled.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11", "e12", "e13"],
+          "proposedCorrection": "Replace the parenthetical scope with: art. 62 is in section VII subsection I (art. 55: sites of 500 m² or more); the subsection I conditions also apply through art. 65ter § 1 (architect-required sites under 500 m², certification excepted) and, by reference to the art. 65ter § 1 persons, through art. 65quater § 1 and art. 65quinquies 1°. Mark this reach as a reading of the cross-references, cite those articles, and keep the remaining conditions (art. 65 certification where it applies, art. 65septies) unchanged.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "Art. 62 § 1 states that it derogates from arts. 8 second paragraph and 19 second paragraph (adjuncts are otherwise subject to the same provisions as the coordinator), and § 2 derogates from art. 56 § 1 (lk-e6ceefdf-35d3-486c-952b-56b2733a9568). The record is of kind exception but does not name the § 1 base rule and has no EXCEPTION_TO edge, so its dependency digests cannot be bound.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e9"],
+          "proposedCorrection": "State that § 1 derogates from arts. 8 second paragraph and 19 second paragraph, and add an EXCEPTION_TO edge to lk-e6ceefdf-35d3-486c-952b-56b2733a9568 (art. 56 § 1), and to an arts. 8/19 record if one exists."
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says it was not verified whether the Act of 9 May 2019 sets further conditions such as insurance. The act is archived (construction-liability-insurance-act-2019): its art. 21 repeals art. 65sexies and its art. 3 makes professional liability insurance compulsory for safety and health coordinators.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Replace 'not verified' with a pointer to the archived Act of 9 May 2019, art. 3 (compulsory professional liability insurance of safety and health coordinators), as one of the other conditions that still apply."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d6b91f0492a224ec7ee81bcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f4606835126f87e9d3f74f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e1b8eddbbce43ae1fb570d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d2aebdffb36deb7682291fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26bab6f7ae781f263688144a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3229828eb06091a7070d25c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8dc5a8e266dad7e6fb41da6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36c7df92215318a0b2340204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-913872b327d5a9814302c3ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7092f955a5290a0809fe068b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "41136fba6c1b2f31e2c4063c100aa2486c44797b632415537a59f4078c38588c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The rule governs who may assist or act as safety and health coordinator on Belgian temporary or mobile sites, which concerns construction companies that employ or provide coordinators (for example under art. 65quater § 2).",
+        "blind": true
+      },
+      "notes": "Arts. 55-65septies re-read in the archived PDF; the § 1 conditions, the level A/first-level restriction, the 2/5/10-year durations and the limited derogation from art. 56 § 1 are correct. The scope statement added by the correction is incomplete."
+    },
+    {
+      "propositionId": "lk-c287f070-7a7e-4a7d-9013-24f6ed77944c",
+      "inputSha256": "5c6444e5f372b2d6f3acfa32d8c0a3ae165b4a23efa466befc71055386a18416",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles independently amendable rules with different triggers and modalities: the design coordinator appointment during the design study (art. 5, with its own single-contractor-certainty exception), the realisation coordinator appointment before execution (art. 15), a permission with a condition on calls for candidates (art. 16 § 1), a prohibition on starting or continuing works (art. 16 § 2), and, added by this correction, the art. 14 trigger. The section II equivalents are already separate records (lk-e5d9eab7-449f-447f-a8af-c59e57b88337 design, lk-1e5f8344-2b89-45f2-8b2d-b4e8cf6056e9 realisation), and art. 14 already has its own atomic record, lk-4dfd8f8a-eb70-4246-91cc-f3a10763a277, which DEPENDS_ON this record. Adding art. 14 here duplicated it and widened the compound.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e8", "e10", "e12"],
+          "proposedCorrection": "Keep this record as the composite with SPLIT successors: (a) art. 5, section III design coordinator appointed by the principal(s) during the design study unless it is certain only one contractor will work, joint coordinator by written agreement for several principals; (b) art. 15, realisation coordinator appointed before execution, joint one for several principals, with the art. 16 § 2 start/continue prohibition except force majeure; (c) art. 16 § 1 as a permission with its separate-item condition. Leave the art. 14 trigger to lk-4dfd8f8a-eb70-4246-91cc-f3a10763a277 and point to it instead of repeating it.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation points to lk-3d4f208d-5311-4db1-9b92-c062b30c9ee4 for arts. 13 and 14, but art. 14 now has the atomic successor lk-4dfd8f8a-eb70-4246-91cc-f3a10763a277 (SPLIT_FROM lk-3d4f208d). The pointer goes to the compound original.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Point to lk-4dfd8f8a-eb70-4246-91cc-f3a10763a277 for art. 14 (and to the art. 13 successor if one exists)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b4b9f45ce052e83bdbb972fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69a981be0443adcdc99245c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d373101465cbb81e6d192977",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a30cb54e8f99c90d521a8185",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ab875aa13c34c85a6763737",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12054195befbcb4ab8dd20e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6b12989051b9871e14a1cd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea095dfc416ed0905b5a8a78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3175e5f543a43c55c290c75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac8fda2df48d5831f9ca8471",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e092bcd5a8b9b7e89490e66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-781bba62f5b59b4d5e0842c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e6afc9f2d309c35ccf3c8ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-342aad87f9d2493660fbeae6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fda5297d4e5befc15e6e61c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5c6444e5f372b2d6f3acfa32d8c0a3ae165b4a23efa466befc71055386a18416",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company may be the principal of a section III site, or bid for the coordination task, so these appointment rules can bind or concern it.",
+        "blind": true
+      },
+      "notes": "Arts. 4septiesdecies, 5, 13-16 and annex V re-read in the archived PDF; each stated rule is entailed by the text, including the art. 14 trigger and the force majeure exceptions. The defect is bundling and duplication, not content."
+    },
+    {
+      "propositionId": "lk-f0c31c35-c34d-4ff5-b559-e647bb1abc12",
+      "inputSha256": "4ee599ca2e50fe5538552e818cb5f28fc132afcac2559d20d87ba28bec0b1866",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-026431281fa996001641d1cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4365d0975a5f4737185c8fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-458f8b9a502300f9070207db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54fa26480bc66b50e7469755",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4ee599ca2e50fe5538552e818cb5f28fc132afcac2559d20d87ba28bec0b1866",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex III applies through art. 50 to contractors on Belgian temporary or mobile construction sites, including demolition by a construction company.",
+        "blind": true
+      },
+      "notes": "Item 11 read whole; trigger ('may present a danger') and both consequences correctly stated; negative scenario present."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19.0,
+      "detail": "run once by the orchestrator at 2083614e8b80ac263553a05a9a6ad876e07152b5 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 2083614e8b80ac263553a05a9a6ad876e07152b5 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

@@ -1,0 +1,584 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-d4fcb6484154f763d4d51cd2",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n62-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "975d033704b8a4c9cd4345408d3cb6ef9e2a065d",
+  "startedAt": "2026-12-11T06:14:40Z",
+  "completedAt": "2026-12-11T06:19:41Z",
+  "assigned": [
+    "lk-125e7a3c-5b54-40f5-9177-6df828745f37",
+    "lk-20ece2fd-dda6-4d7a-bf4a-b2c020a80dca",
+    "lk-373f9a2c-9771-44ae-ae41-87b60fc6f60c",
+    "lk-47b5a245-85d7-4b93-bd9f-6cc4c5332ea0",
+    "lk-55bab137-79b8-4951-8d4d-8d053fce4ad9",
+    "lk-6700902e-a79d-45b2-b2df-d7b454b2a85b",
+    "lk-6d677893-398b-49d7-bfc4-69ba690ffaf4",
+    "lk-77124784-cc81-4f00-9b92-220cc02f7285",
+    "lk-8141b1c7-7adf-4832-88bc-77251c81cc7a",
+    "lk-85759b59-f961-4a32-afc8-8ff7c0abd0ab"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-125e7a3c-5b54-40f5-9177-6df828745f37",
+      "inputSha256": "f0b16007c163bf012ef932b036059d901f0aba35f2dd6000b0810f2232404d1d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation lists paras. 3 to 5 as claims on public bodies, management-committee equity decisions, 2009 quarters and the vehicle solidarity contribution, but omits para. 3/1 (inserted by KB 2013-12-04/06, in force 1 October 2013): RSZ may raise the 50% reduction of surcharges and the art. 54bis fixed indemnity to 100% for an employer who does not habitually pay late, paid quarter K before the end of the third month after the quarter and paid K+1 on time. Condition 1 also omits that the management committee's conditions are approved by the Minister.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Name para. 3/1 in the limitation as a further, current route to a 100% reduction (not detailed), and add 'approved by the Minister of Social Affairs' to condition 1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f18c1c947fd3f764a3caf647",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06b84144933b9151e3ec49ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcd5fba816247e35e85bd6a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f0b16007c163bf012ef932b036059d901f0aba35f2dd6000b0810f2232404d1d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal RSZ royal decree binding on every private-sector employer in Belgium, including a Belgian construction company (PC 124).",
+        "blind": true
+      },
+      "notes": "Art. 55 paras. 1-2 read in the full archived passage; amendment markers up to KB 2013-12-04/06 checked; discretionary RSZ power correctly framed."
+    },
+    {
+      "propositionId": "lk-20ece2fd-dda6-4d7a-bf4a-b2c020a80dca",
+      "inputSha256": "61bf6e1eeb89bc455edb9665f9068419183f439fbb2122f8373c70f4f238c628",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the per-worker per-calendar-year basis is not checked, but the archived Labour Act (labour-act-1971, p-51ce779de9f4a93954cf8def, art. 25bis as amended by the Act of 18 May 2026, in force 1 April 2026) states 360 voluntary overtime hours per calendar year, of which 240 without overtime pay (para. 3), and excludes some part-time workers (para. 4). The 240 hours in 29deg match that para. 3.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the limitation with the archived Labour Act art. 25bis paras. 1, 3 and 4 context (calendar year; 240 of 360 hours without overtime pay; part-time restrictions) and cite it as context evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-507ce632e278c8bd3e3a9d41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e3eef37f1c437e07ceb8fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc2c13f68cc4a54755c32192",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8363fba96cb38cd32bd592c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d34f6e5d72c90a30c98b5148",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 16 November 2015 on various social provisions, arts. 31 and 31/1 (only the flexi-job chapter is archived; not read)",
+        "Act of 31 July 2023, art. 2 (120 extra overtime hours; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "61bf6e1eeb89bc455edb9665f9068419183f439fbb2122f8373c70f4f238c628",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal RSZ royal decree binding on every private-sector employer in Belgium, including a Belgian construction company (PC 124). Voluntary overtime under Labour Act art. 25bis is available to construction workers.",
+        "blind": true
+      },
+      "notes": "29deg wording and footnote 33 (KB 2026-07-09/06, in force 1 April 2026) verified; Labour Act art. 25bis read for context."
+    },
+    {
+      "propositionId": "lk-373f9a2c-9771-44ae-ae41-87b60fc6f60c",
+      "inputSha256": "6672bff2d35477218989ab2bf6574e80ee8ae2c4cb70aad470f652274e017e95",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 19ter para. 1, second paragraph: when a sport/culture cheque is granted to replace or convert wage, premiums, benefits in kind or any other advantage, para. 2 does not apply, so the cheque is wage whatever the other conditions. The proposition's exceptions are empty and the title states the conditions as sufficient ('not wage only if ...'), so a converted cheque would read as exempt.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception quoting art. 19ter para. 1, second paragraph ('Indien een sport/cultuurcheque werd of wordt verleend ter vervanging of ter omzetting van loon ... is § 2 niet van toepassing'), and say in the title that the cheque must not replace or convert wage.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Cumulative para. 2 conditions are incomplete: 5deg (cheques cannot be exchanged for money in whole or part), 3deg (a paper cheque must state the 15-month validity and that only recognised cultural operators and sport clubs may accept it; the electronic cheque has the same acceptance limit) and para. 3 (electronic-cheque conditions) are missing. The current para. 2 wording dates from KB 2024-06-02/05 (in force 1 July 2024), not only from the 2006 insertion stated in timing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e6"],
+          "proposedCorrection": "Add conditions 3deg (acceptance limits and paper-cheque statement) and 5deg (no exchange for money), mention para. 3 as further conditions for electronic cheques, and add to timing that para. 2 was rewritten by KB 2024-06-02/05 in force 1 July 2024.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-086894168c50d100063a6252",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97ef76e6d7bee5e8980722f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-baae330effe622dcc1d59cd0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6672bff2d35477218989ab2bf6574e80ee8ae2c4cb70aad470f652274e017e95",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal RSZ royal decree binding on every private-sector employer in Belgium, including a Belgian construction company (PC 124).",
+        "blind": true
+      },
+      "notes": "EUR 100 per worker per year and 15-month validity verified against the consolidated text up to 17 July 2026."
+    },
+    {
+      "propositionId": "lk-47b5a245-85d7-4b93-bd9f-6cc4c5332ea0",
+      "inputSha256": "5f01e9ed0f5f73b96b7708513acb36574e27c94cddc73fecef8044c56bf02930",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 43octies allows a plan only where the request covers the total overdue debt on the date of the request (or a future debt whose contribution amount RSZ knows); the conditions list only the 24-instalment case. Art. 43decies para. 3 (plan sent by registered letter, effective the third working day after sending) is also not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition that the request concerns the total overdue debt at the request date or a known future debt, and a timing note on art. 43decies para. 3.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a03987f0fcd1779cbad0fe0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb6fb816db3882f98639f59a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a31a584f4573ce60e450b40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61fa96a73ab94f3a3e1a2c40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a97b94481197ca328fd9bbf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5f01e9ed0f5f73b96b7708513acb36574e27c94cddc73fecef8044c56bf02930",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal RSZ royal decree binding on every private-sector employer in Belgium, including a Belgian construction company (PC 124).",
+        "blind": true
+      },
+      "notes": "Arts. 43octies-43decies in force since 1 November 2016 (KB 2016-12-01/28); art. 43nonies repealed; no later amendment marker."
+    },
+    {
+      "propositionId": "lk-55bab137-79b8-4951-8d4d-8d053fce4ad9",
+      "inputSha256": "369e948ff69ab209dbb21161501ce6ee6f971ac797d5a60d0641d32eac70bdd2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Two cross-cutting rules of art. 19bis para. 1 are missing: (a) second paragraph - a meal voucher granted to replace or convert wage, premiums, benefits in kind or any other advantage falls outside para. 2 and is wage (except conversion of non-contributory eco-cheques); (b) third paragraph - vouchers for days on which the worker gets meals below cost in the company restaurant (art. 19 para. 2, 11deg) are wage unless used in full to buy that meal. Both change the wage status of vouchers that meet every listed condition, and the title presents the listed conditions as sufficient.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add both para. 1 rules as exceptions with quotes from p-d34f6e5d72c90a30c98b5148 ('Indien een maaltijdcheque werd of wordt verleend ter vervanging of ter omzetting van loon ...' and 'Onverminderd § 2 worden de maaltijdcheques voor dagen waarvoor de werknemer het voordeel van artikel 19, § 2, 11° geniet, als loon beschouwd ...'), and qualify the title.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Cumulative para. 2 conditions 7deg-10deg (payslip mention, balance check, recognised issuer, no cost to the worker), the 4deg use restriction (meal or ready-to-eat food) and the cap on an individual agreement's voucher value (not above the highest company collective-agreement value) are not listed, although the title reads as a complete 'only if' list.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e9"],
+          "proposedCorrection": "Either list 4deg (use), 7deg-10deg and the individual-agreement value cap, or state in the title and a limitation that further cumulative conditions in 7deg-10deg apply.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d34f6e5d72c90a30c98b5148",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97ef76e6d7bee5e8980722f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140429cdeb48216b26b267fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e3eef37f1c437e07ceb8fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-086894168c50d100063a6252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d841aa0e232cf1ca917ff7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45c406120bd821f8a5a285e7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "369e948ff69ab209dbb21161501ce6ee6f971ac797d5a60d0641d32eac70bdd2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal RSZ royal decree binding on every private-sector employer in Belgium, including a Belgian construction company (PC 124).",
+        "blind": true
+      },
+      "notes": "EUR 8.91 cap (KB 2025-11-10/01, in force 1 January 2026), 12-month validity, reconciliation deadline and EUR 1.09 second-meal value verified; art. 19 para. 2, 11deg read."
+    },
+    {
+      "propositionId": "lk-6700902e-a79d-45b2-b2df-d7b454b2a85b",
+      "inputSha256": "9f4f33b1ba57ccca460c27f8a5478a3ece13fdf9844f57b9fb6f591af1e5b13d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 24, 1deg, c) counts 'dagen inhaalrust' (compensatory rest days) other than construction compensatory rest days; the title says 'rest days other than construction rest days', which could be read as ordinary weekly rest days. The title and action also omit that manual workers' legal-holiday days count only up to the number of days of ordinary activity, and that the A/B x C formula does not apply to art. 17bis.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Title: 'compensatory rest days (inhaalrust) other than construction compensatory rest days'; add the 'ten belope van het aantal dagen van gewone activiteit' limit and the art. 17bis carve-out.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89ccd63258b6fef933823e7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4052f233f16758b1d6c0ecc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34489f698b34797ddbda425a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9f4f33b1ba57ccca460c27f8a5478a3ece13fdf9844f57b9fb6f591af1e5b13d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal RSZ royal decree binding on every private-sector employer in Belgium, including a Belgian construction company (PC 124). Art. 24 excludes construction compensatory rest days, specific to PC 124.",
+        "blind": true
+      },
+      "notes": "Art. 24 in force since 1 January 2003; quarter definition and 4th-quarter derogation verified."
+    },
+    {
+      "propositionId": "lk-6d677893-398b-49d7-bfc4-69ba690ffaf4",
+      "inputSha256": "f692cdb3272cfcc94a9a5e715fa8393eab2a460911e552a1cc7ab11a94974f2a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action calls the carve-out 'an industrial apprenticeship contract under art. 3, 6deg'. Art. 1bis refers to 'de leerovereenkomst, bedoeld in artikel 3, 6deg', but art. 3, 6deg of this decree is shown as repealed ('6deg [1 ...]1') in the consolidated text, and 'industrial' does not appear in the archived wording.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say 'the apprenticeship contract referred to in art. 3, 6deg (that point is repealed in the consolidated text)' and drop 'industrial' unless a source is cited.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6185e1d8e3c6196925cadc90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a267ed9c0bc49212df1983b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d55a6c89da9a5d2e403de7b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c424468e1643dea8a25f1f9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb61bc59121d1554434762b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec942b7da81af09616be6777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-897f308689ee7fc211a79bdb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 29 June 1983 on compulsory education (defines part-time compulsory education; not archived, not material)"
+      ],
+      "attestation": {
+        "propositionSha256": "f692cdb3272cfcc94a9a5e715fa8393eab2a460911e552a1cc7ab11a94974f2a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal RSZ royal decree binding on every private-sector employer in Belgium, including a Belgian construction company (PC 124). Construction companies train apprentices in alternating training.",
+        "blind": true
+      },
+      "notes": "Six cumulative alternating-training criteria and art. 4 (KB 2014-06-29/21, in force 1 July 2015) verified."
+    },
+    {
+      "propositionId": "lk-77124784-cc81-4f00-9b92-220cc02f7285",
+      "inputSha256": "3f9a6b5cee22b902ab2736dfd3cd31b5a45b236fd00b2ca1664ac5f3b0ee0c85",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c6c2126877ad1e46e68d0f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Collective agreements nos. 12bis and 13bis (National Labour Council; not archived, not needed for the claim)"
+      ],
+      "attestation": {
+        "propositionSha256": "3f9a6b5cee22b902ab2736dfd3cd31b5a45b236fd00b2ca1664ac5f3b0ee0c85",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal RSZ royal decree binding on every private-sector employer in Belgium, including a Belgian construction company (PC 124). 12deg concerns the construction subsistence fund (PC 124) directly.",
+        "blind": true
+      },
+      "notes": "10deg, 12deg and 13deg wording and their 1 January 2003 insertion verified; no later amendment markers."
+    },
+    {
+      "propositionId": "lk-8141b1c7-7adf-4832-88bc-77251c81cc7a",
+      "inputSha256": "1c8a8629ac567738b5a779d647a00816525072c0ecbb442f4693164502d7bd0d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing entry gives only the future-period branch for termination indemnities; it omits the alternative in para. 1 (indemnities covering a period wholly or partly past: in the month after the right was recognised by the employer or a final decision), which the title does mention. It also omits that the 14 and 6 working-day terms of recognised social secretariats run from the expiry of these deadlines.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add the past-period branch to timing and a note on the social-secretariat terms (para. 1, second paragraph; para. 2, second paragraph).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-105cdcc27d1557d8fa0ea296",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d79049d3254b2f748d06979",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a038692009c04d63cc8e40c1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1c8a8629ac567738b5a779d647a00816525072c0ecbb442f4693164502d7bd0d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal RSZ royal decree binding on every private-sector employer in Belgium, including a Belgian construction company (PC 124).",
+        "blind": true
+      },
+      "notes": "Art. 35bis cross-references amended by KB 2026-04-14/05 (in force 2 May 2026) checked; rates and ceilings rules verified."
+    },
+    {
+      "propositionId": "lk-85759b59-f961-4a32-afc8-8ff7c0abd0ab",
+      "inputSha256": "7b0184a78ce7312750affc32529cd3b6f7a92cad14d5be9109ca2910dd4c7ca9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "explanation": "EUR 0.178 per km and EUR 1,795 a year are base amounts that 16deg itself adjusts with the coefficient of Income Tax Code art. 178 para. 3, first paragraph, 2deg. The limitation compares them with the PC 124 rate of EUR 0.32/km and says that rate 'exceeds this ceiling'; that compares an applied sector rate with an unindexed base. The archived FPS Finance indexation notices (fisconet-automatic-indexation-aj-2026, -aj-2027; guidance applying the statutory coefficient 2.0096 and 2.0592) give the indexed tax-exemption amounts as 0.36 and 0.37 per km and 3,610 and 3,700 a year for the same base amounts, i.e. above EUR 0.32. The wording invites treating part of the sector allowance as wage, a financial error. Title and action ('up to EUR 0.178 per km (indexed)') are also ambiguous on whether 0.178 is the indexed value.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "State that 0.178 and 1,795 are base amounts indexed with the art. 178 para. 3, first paragraph, 2deg coefficient (rounded to the cent and to EUR 10); give the indexed value as not set in this text (the FPS Finance notices are guidance, not the RSZ amount); delete the claim that EUR 0.32 exceeds the ceiling and add relationship edges to the CAO 164 and PC 124 bicycle-allowance propositions.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The mobility-allowance and mobility-budget carve-outs (allowance treated as wage, except art. 9 para. 3 of the 2018 Act and art. 10 para. 3 of the 2019 Act) are attached to 16deg's kilometre allowance too, not only to the 23deg benefit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception for 16deg: the kilometre allowance paid to a worker with a mobility allowance or mobility budget is wage, except in the cases of those Acts.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7c6c2126877ad1e46e68d0f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc2c13f68cc4a54755c32192",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e3eef37f1c437e07ceb8fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Income Tax Code 1992 art. 38 para. 1, 14deg (definition of the vehicles and the bicycle benefit; not archived)",
+        "Income Tax Code 1992 art. 178 para. 3 coefficient as applied to social security (only FPS Finance tax notices archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7b0184a78ce7312750affc32529cd3b6f7a92cad14d5be9109ca2910dd4c7ca9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal RSZ royal decree binding on every private-sector employer in Belgium, including a Belgian construction company (PC 124).",
+        "blind": true
+      },
+      "notes": "Base amounts and the 1 January 2024 annual cap (KB 2024-01-31/06, KB 2024-03-21/19) verified; indexation misapplied in the limitation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16,
+      "detail": "First run (18 s) failed on lk-d993ccb1-e6a9-4b31-9bed-ed0703845710.json (unused evidence), a proposition outside this package being edited by another session; the rerun passed on 6240 propositions. All ten package digests matched the bundle."
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6240 records, 162 edges: 0 errors, 4 warnings (none on this package), 0 cycles."
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  },
+  "notes": "Blind initial review. Open-question registers: none of the ten propositions cites an entry and no source conflict arises. None of the propositions carries relationships, lifecycle or legalValidity fields."
+}

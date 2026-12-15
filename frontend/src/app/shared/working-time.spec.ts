@@ -149,6 +149,26 @@ describe('working-time notes', () => {
     });
   });
 
+  it('a replaced holiday states no rest as owed (Public Holidays Act, art. 6; Fable review)', () => {
+    const holidays = new Map([['2027-01-10', 'Synthetic holiday on a Sunday']]);
+    const result = weekNotes({
+      monday,
+      entries: shift('2027-01-10', '08:00', '12:00'),
+      before: [],
+      timeZone: zone,
+      holidays,
+      replacedHolidays: new Set(['2027-01-10']),
+    });
+    expect(result).toContainEqual(
+      expect.objectContaining({ kind: 'public-holiday', date: '2027-01-10', replaced: true }),
+    );
+    // The Sunday rest of the Labour Act, art. 16, stays.
+    expect(result.map((n) => n.kind)).toContain('sunday');
+    expect(
+      totalsNotes(monday, [0, 0, 0, 0, 0, 0, 4 * 3_600_000], holidays, [], new Set(['2027-01-10'])),
+    ).toContainEqual(expect.objectContaining({ kind: 'public-holiday', replaced: true }));
+  });
+
   it('names an open session and does not count its unfinished time', () => {
     const result = notes([{ type: 'start', occurredAt: '2027-01-05T06:00:00Z' }]);
     expect(result).toEqual([{ kind: 'open-session', date: '2027-01-05' }]);
@@ -328,6 +348,19 @@ describe('catch-up rest ledger', () => {
       ['2027-01-05', '2027-02-16', 'granted', '2027-02-01'],
     ]);
   });
+
+  it('shows work on a replaced holiday as not settled and counts no rest day for it', () => {
+    const result = catchUpLedger({
+      weeks: [week(monday, 'w-a', [0, 8 * h, 0, 0, 0, 0, 0])],
+      holidays: new Map([['2027-01-05', 'Synthetic holiday']]),
+      replacedHolidays: new Set(['2027-01-05']),
+      restDays: [{ workerId: 'w-a', date: '2027-01-20' }],
+      today: '2027-03-01',
+    });
+    expect(result.map((r) => [r.kind, r.date, r.state, r.grantedOn])).toEqual([
+      ['public-holiday', '2027-01-05', 'unsettled', null],
+    ]);
+  });
 });
 
 describe('yearly counts (royal decree no. 213, art. 7)', () => {
@@ -360,6 +393,11 @@ describe('yearly counts (royal decree no. 213, art. 7)', () => {
         extraMs: 8 * h,
         countedMs: 8 * h,
         longDays: ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07'],
+        fromEight: {
+          extraMs: 8 * h,
+          countedMs: 8 * h,
+          longDays: ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07'],
+        },
       },
     ]);
     // 8 h Monday to Friday and 4 h Sunday: no day over, 44 - 40 = 4 h above the week.
@@ -389,11 +427,31 @@ describe('yearly counts (royal decree no. 213, art. 7)', () => {
     expect(yearlyCounts({ year: 2027, weeks, arrangements: [nine] })[0]).toMatchObject({
       extraMs: 4 * h,
       longDays: [],
+      // The stricter count from 8 hours (art. 7 § 1 names art. 19 only; D-470ba215-7ab8-42d4-
+      // 859a-212bd28412c4): 4 x 2 h, and 10 h is above 9h30 on each day.
+      fromEight: {
+        extraMs: 8 * h,
+        countedMs: 8 * h,
+        longDays: ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07'],
+      },
     });
     expect(yearlyCounts({ year: 2027, weeks, arrangements: [] })[0]).toMatchObject({
       extraMs: 8 * h,
       longDays: ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07'],
     });
+  });
+
+  it('lists a worker whose time is above 8 but not 9 hours on a 9-hour day in the count from 8', () => {
+    // 9 h Monday on a recorded 9-hour day: 1 h above 8 h, none above 9 h.
+    const weeks = [{ monday, rows: [row('w-a', 'Ann', [9 * h, 0, 0, 0, 0, 0, 0])] }];
+    expect(yearlyCounts({ year: 2027, weeks, arrangements: [nine] })).toEqual([
+      expect.objectContaining({
+        extraMs: 0,
+        countedMs: 0,
+        longDays: [],
+        fromEight: { extraMs: 1 * h, countedMs: 1 * h, longDays: [] },
+      }),
+    ]);
   });
 
   it('counts a week across New Year in the year of its Thursday, its Saturday by its own date', () => {
@@ -412,6 +470,7 @@ describe('yearly counts (royal decree no. 213, art. 7)', () => {
         extraMs: 4 * h,
         countedMs: 4 * h,
         longDays: ['2026-12-28'],
+        fromEight: { extraMs: 4 * h, countedMs: 4 * h, longDays: ['2026-12-28'] },
       },
     ]);
     expect(yearlyCounts({ year: 2027, weeks, arrangements: [] })).toEqual([
@@ -422,6 +481,7 @@ describe('yearly counts (royal decree no. 213, art. 7)', () => {
         extraMs: 0,
         countedMs: 5 * h,
         longDays: ['2027-01-01'],
+        fromEight: { extraMs: 0, countedMs: 5 * h, longDays: ['2027-01-01'] },
       },
     ]);
   });
@@ -449,5 +509,100 @@ describe('yearly counts (royal decree no. 213, art. 7)', () => {
       ['Bo', 0, 4, 4],
       ['Ann B.', 1, 2, 3],
     ]);
+  });
+});
+
+// Rule check, 6 December 2026: the boundaries of each limit as the saved texts word them.
+// Labour Act (`labour-act-1971`, text updated to 1 June 2026): art. 19 "niet meer belopen dan acht
+// uren per dag of 40 uren per week", art. 27 § 1 "nooit meer dan elf uren ... vijftig uren",
+// art. 38quater § 1 "niet zonder onderbreking ... meer dan zes uren", art. 35 § 1 "tussen 20 en 6
+// uur" (Act of 18 May 2026, art. 12), art. 16 "in de loop van de zes dagen die op de bewuste zondag
+// volgen", "langer dan vier uren"; Public Holidays Act (`public-holidays-act-1974`), art. 11
+// "binnen de zes weken welke op de feestdag volgen"; royal decree no. 213 (`royal-decree-213-1983`),
+// art. 7 § 1 "maximum één uur en dertig minuten per dag".
+describe('legal boundaries (rule check of 6 December 2026)', () => {
+  const h = 3_600_000;
+
+  it('exactly 8, 11 and 6 hours reach no note; a minute more does', () => {
+    const exact = notes([
+      ...shift('2027-01-04', '07:00', '15:30', ['13:00', '13:30']),
+      ...shift('2027-01-05', '06:00', '17:00', ['12:00', '12:00']),
+      ...shift('2027-01-06', '07:00', '13:00'),
+    ]);
+    expect(exact.find((n) => n.kind === 'day-ceiling')).toBeUndefined();
+    expect(exact).toContainEqual({ kind: 'day-normal', dates: ['2027-01-05'] });
+    // A break at 12:00 splits the 11-hour day into 6 and 5 hours: neither is above six.
+    expect(exact.find((n) => n.kind === 'no-break')).toBeUndefined();
+    const over = notes([
+      ...shift('2027-01-05', '06:00', '17:01', ['12:00', '12:00']),
+      ...shift('2027-01-06', '07:00', '13:01'),
+    ]);
+    expect(over).toContainEqual({ kind: 'day-ceiling', date: '2027-01-05', ms: 11 * h + 60_000 });
+    expect(over.filter((n) => n.kind === 'no-break').map((n) => n.date)).toEqual(['2027-01-06']);
+  });
+
+  it('night work starts at 20:00 and ends at 06:00', () => {
+    const none = notes([
+      ...shift('2027-01-04', '12:00', '20:00', ['16:00', '16:30']),
+      ...shift('2027-01-06', '06:00', '12:00'),
+    ]);
+    expect(none.find((n) => n.kind === 'night')).toBeUndefined();
+    const both = notes([
+      ...shift('2027-01-04', '12:01', '20:01', ['16:00', '16:30']),
+      ...shift('2027-01-06', '05:59', '11:59'),
+    ]);
+    expect(both).toContainEqual({ kind: 'night', dates: ['2027-01-04', '2027-01-06'] });
+  });
+
+  it('four hours of Sunday work owe half a day; rest counts from Monday to the sixth day', () => {
+    const week = {
+      monday,
+      rows: [{ workerId: 'w-a', workerName: 'Ann', dailyMs: [0, 0, 0, 0, 0, 0, 4 * h] }],
+    };
+    const ledger = (date: string) =>
+      catchUpLedger({
+        weeks: [week],
+        holidays: new Map(),
+        restDays: [{ workerId: 'w-a', date }],
+        today: '2027-01-20',
+      })[0];
+    expect(ledger('2027-01-16')).toMatchObject({
+      fullDay: false,
+      dueBy: '2027-01-16',
+      state: 'granted',
+    });
+    expect(ledger('2027-01-17')).toMatchObject({ grantedOn: null, state: 'overdue' });
+  });
+
+  it('rest for holiday work counts up to the 42nd day after the holiday', () => {
+    const week = {
+      monday,
+      rows: [{ workerId: 'w-a', workerName: 'Ann', dailyMs: [0, 0, 5 * h, 0, 0, 0, 0] }],
+    };
+    const holidays = new Map([['2027-01-06', 'Synthetic holiday']]);
+    const ledger = (date: string, today: string) =>
+      catchUpLedger({ weeks: [week], holidays, restDays: [{ workerId: 'w-a', date }], today })[0];
+    expect(ledger('2027-02-17', '2027-02-17')).toMatchObject({
+      dueBy: '2027-02-17',
+      state: 'granted',
+    });
+    expect(ledger('2027-02-18', '2027-02-18')).toMatchObject({ grantedOn: null, state: 'overdue' });
+    expect(ledger('2027-02-18', '2027-02-17')).toMatchObject({ grantedOn: null, state: 'open' });
+  });
+
+  it('a day exactly 1h30 above the limit is not a long day; a minute more is', () => {
+    const counts = (ms: number) =>
+      yearlyCounts({
+        year: 2027,
+        weeks: [
+          {
+            monday,
+            rows: [{ workerId: 'w-a', workerName: 'Ann', dailyMs: [ms, 0, 0, 0, 0, 0, 0] }],
+          },
+        ],
+        arrangements: [],
+      })[0]?.longDays;
+    expect(counts(9.5 * h)).toEqual([]);
+    expect(counts(9.5 * h + 60_000)).toEqual(['2027-01-04']);
   });
 });

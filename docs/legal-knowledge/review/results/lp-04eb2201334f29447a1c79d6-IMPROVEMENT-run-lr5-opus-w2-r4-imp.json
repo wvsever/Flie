@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-04eb2201334f29447a1c79d6",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-r4-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ab32c69bcb536492464b6c2f59f975e42bb0d25b",
+  "startedAt": "2026-12-11T23:52:41Z",
+  "completedAt": "2026-12-11T23:56:31Z",
+  "assigned": ["lk-665d13f9-75c6-4b88-9208-f98b4789adad"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  },
+  "items": [
+    {
+      "propositionId": "lk-665d13f9-75c6-4b88-9208-f98b4789adad",
+      "inputSha256": "7c01f2fa5fc183d3d8bed3aaec773573d5a4fe5df008e4613a888ed393e24395",
+      "outputSha256": "3d0e909cf64c31228baf7e814058eac132645e9f6752152fa5fc1bf1c9708a4a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w2-fin3-b] The record covers applications 'up to 28 February 2026' and presents the ministerial decree of 26 June 2025 as the binding default for the cooling condition, but art. 7 of that decree (bundle passage p-366ffa492b817df8c66ea865) keeps the ministerial decree of 20 May 2022 (as amended 29 June 2022 and 15 April 2024) applicable to applications made before 1 July 2025. The archived last version of the 2022 decree (flemish-energy-premiums-ministerial-decree-2022-05-20-last-version, art. 3, 2°, d)) allows active cooling, for final invoices from 1 July 2022, only if on the application date a photovoltaic installation is registered with Fluvius AND the new heat pump is the sole central heating. The 2025 decree dropped the PV condition. For pre-1 July 2025 applications the record therefore omits a cumulative eligibility condition and names the wrong instrument as default. The annex 2 efficiency values in the 2022 last version match the 2025 annex 2, so the efficiency condition is unaffected in substance but its instrument is likewise period-limited. Impact is historical (non-residential applications closed since 1 March 2026).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e29", "e33"],
+          "proposedCorrection": "State that the 26 June 2025 decree governs applications made from 1 July 2025 to 28 February 2026 (art. 7 and 8 of that decree; art. 8 of the decree of 25 February 2026 keeps it for applications before 1 March 2026), and that applications before 1 July 2025 remain under the ministerial decree of 20 May 2022 as amended, whose art. 3, 2°, d) additionally required a photovoltaic installation registered with Fluvius on the application date for the active-cooling derogation; quote art. 7 (p-366ffa492b817df8c66ea865) and the 2022 text as evidence, or narrow the title to applications from 1 July 2025 and mark the earlier period as not covered. Replace the limitation 'Whether the decree of 25 February 2026 changed annex 2 for applications up to 28 February 2026 was not checked' with the finding that its art. 8 keeps the 2025 decree for applications before 1 March 2026.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed against the archive: art. 7 of the decree of 26 June 2025 keeps the decree of 20 May 2022 (amended 29 June 2022 and 15 April 2024) for applications made before 1 July 2025, and art. 3, 2°, d) of the 2022 last version requires a PV installation registered with Fluvius for the cooling derogation. The record is narrowed to applications from 1 July 2025 to 28 February 2026 (title, timing, conditions 1 and 3) and points to lk-b9b3730c for the earlier regime; the PV condition is stated as the only 2022 difference read. Arts. 7 and 8 of the decree of 25 February 2026 are quoted for the end date and the stale 'not checked' limitation sentence is replaced.",
+          "resolutionEvidence": [
+            "e36",
+            "e37",
+            "e38",
+            "e39",
+            "e40",
+            "p-366ffa492b817df8c66ea865",
+            "p-785b981678b3fbf508619d1c",
+            "p-2e5aac4d47f95483a12904da"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w2-fin3-b] The actor names a 'RESCERT-certified installer' only from the form, and limitation 3 says RESCERT certification was not read, but the archived 2025 decree, art. 3, 1°, h) and i), 10) and 16) (bundle passages p-d745bfdae347ea85bedc3c90 and p-4a8be6dfb13e8b591321e4e4), sets the binding requirement: the person validating the installation holds the certificate of competence of Energiebesluit art. 8.5.1, § 1, 6° or 7°, whose number and a declaration are in the file.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the 2025 decree art. 3, 1°, h) and i), 10) and 16) as the legal basis of the certification requirement (certificate of competence under Energiebesluit art. 8.5.1, § 1, 6° or 7°) and narrow limitation 3 to the RESCERT scheme itself.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Actor and action now state the decree of 26 June 2025, art. 3, 1°, h) and i), 10) and 16) (certificate of competence under Energy Decree art. 8.5.1, § 1, 6° or 7°; its number and a declaration in the file); limitation 3 is narrowed to the RESCERT scheme itself and notes that Energy Decree art. 8.5.1 was not read.",
+          "resolutionEvidence": [
+            "e42",
+            "e43",
+            "e47",
+            "p-d745bfdae347ea85bedc3c90",
+            "p-4a8be6dfb13e8b591321e4e4"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w2-fin3-a] The cited decree of 26 June 2025, art. 3, 1°, also binds the installer certificate (h): certificate of competence of Energiebesluit art. 8.5.1, § 1, 6° or 7°; i) 10) and 16) number and declaration), the 55°C emission limit (g) and i) 13)) and the no-gas-grid declaration (i) 15)), yet the record states these only as form wording ('RESCERT installer', the 55°C declaration, the gas-grid question). The end date for non-residential applications rests on the category page, while the archived decree of 25 February 2026, arts. 7-8, repeals the 2025 decree and keeps it applicable to applications filed before 1 March 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e1", "e15", "e29"],
+          "proposedCorrection": "Add art. 3, 1°, g), h) and i) 10), 13), 15), 16) of the decree of 26 June 2025 as legislative basis for the certificate, 55°C and gas-grid items, and cite arts. 7-8 of the decree of 25 February 2026 for the 28 February 2026 application cut-off.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added art. 3, 1°, g) and i), 13) as the legal basis of the 55°C limit, i), 15) (where applicable, a declaration of installation in an area without a natural gas distribution network) beside the form's gas-grid question, h), i) 10) and 16) for the certificate, and arts. 7 and 8 of the decree of 25 February 2026 for the 28 February 2026 cut-off; the category page remains cited only for the non-residential exclusion from 1 March 2026.",
+          "resolutionEvidence": ["e41", "e44", "e45", "e46", "e37", "e38"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b092572db96f23784b2c0091",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfaff2a37f76a6460d4616f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a99b168a2919a52ecd8190b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4450aeb3965c931ea249e7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87a40191172b92bfbd487d15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fecca6130abf4b5716ed4c9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c89aff7b2fd61f0b81d33df1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a368c615cde2faa6a35632cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b03c2375566a5d3c82f5fb81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcebdeac8779e3b4ee6eb8d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa56dc47560e88587ecd0d80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33fd99c215c92a09ee43d368",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d745bfdae347ea85bedc3c90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a8be6dfb13e8b591321e4e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac4ba102efbf7ce21290d173",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-057d70cc8161df5b2bdd5efd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-209096728ac1d75584593ac1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-366ffa492b817df8c66ea865",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7adb0045d6fd0fea99bb4fd1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e5aac4d47f95483a12904da",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: time scope narrowed to applications from 1 July 2025 to 28 February 2026 (2025 decree art. 7; 2026 decree arts. 7-8), earlier regime pointed to lk-b9b3730c with the 2022 PV cooling condition; legal basis added for the validator certificate, 55°C and gas-grid declarations.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-deca7c41-a81c-4364-8a62-6d92a942a210",
+  "kind": "deadline",
+  "title": "Dimona exit declaration due by the first working day after employment ends, unless the exit date was already declared; electronic filing",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "dimona-royal-decree-2002",
+      "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+      "passageId": "p-d3c39f5d951b9639cf9a23fe",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Uiterlijk de eerste werkdag die volgt op de be�indiging van de aangegeven tewerkstelling deelt de werkgever aan de instelling de volgende gegevens mee :"
+    },
+    {
+      "id": "e2",
+      "sourceId": "dimona-royal-decree-2002",
+      "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+      "passageId": "p-f73e2a1eea659b4830be85f8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Artikel 9 bepaalt dat de aangifte dient te gebeuren ten laatste op de werkdag die volgt op deze waarop de werknemer uit dienst treedt."
+    },
+    {
+      "id": "e3",
+      "sourceId": "dimona-royal-decree-2002",
+      "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+      "passageId": "p-f73e2a1eea659b4830be85f8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De aangifte van uitdiensttreding dient echter niet te worden verricht indien de werkgever de datum van de uitdiensttreding reeds heeft medegedeeld naar aanleiding van de aangifte van indiensttreding."
+    },
+    {
+      "id": "e4",
+      "sourceId": "dimona-royal-decree-2002",
+      "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+      "passageId": "p-f73e2a1eea659b4830be85f8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De Dimona-aangifte moet verricht worden langs elektronische weg."
+    }
+  ],
+  "actor": {
+    "text": "Employer whose declared employment ends.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Must communicate the Dimona number of the entry declaration (or identification data) and the exit date to the institution; the declaration is made electronically.",
+    "evidenceIds": ["e1", "e2", "e4"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "No exit declaration where the exit date does not differ from the date already declared with the entry.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "At the latest on the first working day after the end of the declared employment.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-6b5c606274ed5de6547b0a3a45d368a5; reading of the archived Justel consolidated text of the royal decree of 5 November 2002 introducing an immediate declaration of employment (Dimona), text updated to 31 March 2022 (royal decree).",
+    "Amendments after 31 March 2022, current applicability and effective period are unverified; RSZ/ONSS Dimona instructions and the current technical contract were not checked. The archived HTML renders legacy-encoded characters as U+FFFD; quotes keep them.",
+    "Evidence includes the Report to the King accompanying the original 2002 decree: explanatory text, not operative law, describing the decree as originally adopted; later amendments may have changed what it describes.",
+    "Operative art. 9 (passage p-d3c39f5d951b9639cf9a23fe, neighbouring) read with the report passage. Whether 'working day' excludes Saturdays for this purpose is not verified.",
+    "No executable rule; empty collections do not imply absence. Never report a Dimona as accepted without the institution's positive confirmation."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
+    "propositionSha256": "4707766686823b6030ef3108f6d76c980d9872d38eead3c41e5816ebcb8d4b7d",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: Art. 9 and the 2002 report passage read; the deadline and the exception are in the operative text. It applies to every employer whose worker leaves."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-031-035-check.md#second-reader-check-annual-holiday-actdecrees-2023-and-the-dimona-royal-decree-2002"
+    }
+  ]
+}

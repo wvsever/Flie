@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-5176bc70-3b01-4696-9d8e-68c44f03f09b",
+  "kind": "obligation",
+  "title": "Start prevention when people occupy danger zones",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-f1cf743e40b136bc2d0e9af5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bediener moet zich er vanaf iedere bedieningspost van kunnen vergewissen dat er zich geen personen in de gevarenzones bevinden of het bedieningssysteem moet zodanig zijn ontworpen en uitgevoerd dat het inschakelen van de machine wordt verhinderd zolang er zich iemand in de gevarenzone bevindt."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-machinery-regulation-2023-1230",
+      "sourceSha256": "9863999deb477eb3c809fced86d99d1065fc6ca8387dfb51daef6ad468bbbf4d",
+      "passageId": "p-f1cf743e40b136bc2d0e9af5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer geen van deze mogelijkheden kan worden toegepast, moet vóór het inschakelen van de machine of het verwante product een geluids- en/of lichtsignaal worden gegeven. Blootgestelde personen moeten voldoende tijd hebben om de gevarenzone te verlaten of het inschakelen van de machine te verhinderen."
+    }
+  ],
+  "actor": {
+    "text": "Manufacturer of machinery or related product within the scope of the cited provision",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Ensure operator can verify absence of persons from every control station or inhibit starting while anyone occupies the danger zone.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Where neither possibility can be applied, an acoustic and/or visual warning signal must be given before the machinery starts, and exposed persons must have time to leave the danger zone or prevent the start.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+    "General application of Regulation (EU) 2023/1230 is 20 January 2027, subject to exceptions and transitional provisions. Manufacturer duties are not automatically site employer duties. No executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-8e5fec06-2c21-4866-a437-72607cea98c9",
+    "propositionSha256": "0697f3f05cda6f3aa36eec6c36878730891550f82b85aa0ccac84cfe543ab9ff",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: Annex III point 1.2.2 of Regulation (EU) 2023/1230 was read in full; the missing warning-signal fallback was added with its quote, and the rule applies to machines the company buys or substantially modifies (Art. 18)."
+  }
+}

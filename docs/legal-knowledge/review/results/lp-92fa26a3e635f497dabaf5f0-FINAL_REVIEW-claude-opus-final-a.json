@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-92fa26a3e635f497dabaf5f0",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-opus-final-a"
+  },
+  "baseCommit": "c8bba6e7b6b05b370e1c55b9157bfb8b1fa1b499",
+  "startedAt": "2026-12-12T06:43:33Z",
+  "completedAt": "2026-12-12T06:47:10Z",
+  "assigned": ["lk-ad49bad6-2270-4b3b-b268-50cc670ed884"],
+  "items": [
+    {
+      "propositionId": "lk-ad49bad6-2270-4b3b-b268-50cc670ed884",
+      "inputSha256": "6b164442e39451d13f0f10e4fa146341787cc2febee2c3bfa650d4948614e6c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "evidenceIds": ["e5", "e6", "e8"],
+          "explanation": "The statement that article 4 of the royal decree of 8 July 2025 never applied is a correct inference from art. 33, second paragraph, of the royal decree of 17 December 2025 (e5), the publication date (e6) and art. 6 of the decree of 8 July 2025 (e8), but the archived report to the King on art. 33 (passage p-58b4d3b92841bde9a7607a14) states it expressly ('zodat de wijziging aangebracht bij artikel 4 van voormeld koninklijk besluit van 8 juli 2025 in geen geval in werking kan treden') and is not cited. Not a defect in the conclusion; citing it would make the claim directly evidenced.",
+          "proposedCorrection": "Optionally add the quoted sentence from p-58b4d3b92841bde9a7607a14 as evidence for the action and first timing entry.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "evidenceIds": ["e6", "e2"],
+          "explanation": "The publication date 31 December 2025 (e6) comes from the Justel title metadata, not from the decree's own text; this is the normal source for a Gazette publication date and is consistent with the Council of State's advice that the decree be published by 31 December 2025 (passage on art. 5 context, advice 78.498/3) and with circular 2026/C/65 (guidance). The same Justel header also shows a general 'Inwerkingtreding: 10 januari 2026', which does not govern art. 11 or chapter 4 because art. 33 fixes their own dates. The proposition correctly prefers art. 33 over the Justel annotation 1 January 2026 (e2), and correctly notes the difference changes no behaviour.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "'Royal decree no. 8, art. 1, fourth paragraph' is an inference: art. 10 adds 'een lid' after the first to third paragraphs, and article 4 of 8 July 2025 never entered into force, so the new paragraph is the fourth. No consolidated text of royal decree no. 8 is archived, as the limitations already state. Chapter 4 (arts 8 to 11) placement of art. 10 is supported by the report to the King heading and the 'HOOFDSTUK 5' heading following art. 11.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b3ca8a9011ff5ff7bdc8e2a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4867f58bde16a3b16bc21d9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71399a57e858cec7c46288aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8327c79033a12f2ce2455064",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1818cdd815e78e481c157441",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d92e9d8e6bb36917069d1f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-764c6c3b3c9ace797186c718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58b4d3b92841bde9a7607a14",
+          "outcome": "CONTEXT_ONLY",
+          "note": "report to the King on art. 33: art. 4 of 8 July 2025 'in geen geval in werking kan treden'"
+        },
+        {
+          "passageId": "p-706534472942a08b3606bbbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ad713955179c29b278b6615",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24ec53ddf59c1b9fb1ea6d14",
+          "outcome": "CONTEXT_ONLY",
+          "note": "circular 2026/C/65 (guidance): art. 11 in force 31.12.2025"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6b164442e39451d13f0f10e4fa146341787cc2febee2c3bfa650d4948614e6c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian VAT royal decrees; actor scope taken from art. 1, new paragraph, of royal decree no. 8 as added by art. 10 of the royal decree of 17 December 2025 (invoices issued under VAT Code art. 53, para. 2bis); commencement read from art. 33 (chapter 4 on 1 January 2026, art. 11 on publication day) and art. 6 of the royal decree of 8 July 2025 (1 January 2026). The proposition is a reference record and claims no executable rule.",
+        "blind": true
+      },
+      "notes": "Blind final review at digest 6b164442. All eight quotations match the archived passages verbatim. Actor, action and timing are supported. Repeal timing: art. 11 of the royal decree of 17 December 2025 entered into force on publication day (art. 33, second paragraph), 31 December 2025, before art. 6 of the royal decree of 8 July 2025 brought that decree into force on 1 January 2026, so article 4 never applied; the report to the King on art. 33 confirms this expressly. The Justel annotation date (1 January 2026) is correctly treated as secondary to the decree's text. Chapter 4 (incl. art. 10) commences 1 January 2026. Rounding rules within EN 16931/Peppol BIS were not read (not archived), as the limitations say. Research review only, not legal validation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 63.3,
+      "detail": "run by the remote factory executor at c8bba6e7b6b05b370e1c55b9157bfb8b1fa1b499"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.4,
+      "detail": "run by the remote factory executor at c8bba6e7b6b05b370e1c55b9157bfb8b1fa1b499"
+    }
+  ]
+}

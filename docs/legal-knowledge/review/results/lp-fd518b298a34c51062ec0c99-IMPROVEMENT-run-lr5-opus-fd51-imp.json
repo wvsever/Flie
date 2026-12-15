@@ -1,0 +1,745 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-fd518b298a34c51062ec0c99",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fd51-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4c61deef79659a6357ebaf64dbf1365c85150823",
+  "startedAt": "2026-12-10T22:59:36Z",
+  "completedAt": "2026-12-10T23:05:30Z",
+  "assigned": [
+    "lk-0ba184ee-a28e-4e2f-9bfa-3fde7490b8e8",
+    "lk-24c097ce-f8f5-459b-89f9-4ef67ae4ddd2",
+    "lk-25bda454-18c2-4455-a18d-485647e79381",
+    "lk-75efdd4b-0fdb-4355-930b-32f15deacb75",
+    "lk-91adaa61-07cf-4029-bf50-627f393d7fb1",
+    "lk-c81f3777-2fd5-4ad2-abf4-b8a314c5380a",
+    "lk-e6fb65d1-cea3-4e25-b85b-c5ceb66195aa",
+    "lk-e7ed4772-a29d-407a-ae39-c8f847ed3db5",
+    "lk-eef1b6a2-aa2a-42b0-817a-8fcd1d2f4895",
+    "lk-f329de0c-158e-4dcb-a9f9-54d317772965"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0ba184ee-a28e-4e2f-9bfa-3fde7490b8e8",
+      "inputSha256": "616743ee20cae38657484bc68cf5a4947c9315c7d41bdf1f7966f9253227f22c",
+      "outputSha256": "986f20d7c16c1bbb811407512d29be2d17051a5b875c308a3800ee54f4954b65",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f1] The limitation says general binding force and full content of 199118 are unverified, but the archive now holds pc124-frost-allowance-cao-binding-2026-10-22 (royal decree of 22 October 2026 making the PC 124 agreement of 5 February 2026 on the Constructiv special supplementary frost allowance generally binding; annex registered 7 April 2026 as 199118/CO/124; art. 7: 1 October 2025 to 30 September 2027, repeals 181716/CO/124). The notice-based claims remain correct; the note is stale.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Update the limitation to record that the agreement is generally binding by royal decree of 22 October 2026 (pc124-frost-allowance-cao-binding-2026-10-22) and point to that source for conditions and amount, or leave the content to a separate proposition.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Limitation 1 rewritten: the agreement and the royal decree of 22 October 2026 (Gazette 12 November 2026) are archived and confirm the notice; content pointed to lk-86a0cd96 and lk-fb4a76d0.",
+          "resolutionEvidence": ["p-e1b317f43f114b740cfd560b", "p-ce04b1587e2c6c7ba1095a3a"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f1] The limitation says that whether agreement 199118 is generally binding and its content are unverified, but both are archived: pc124-cao-2026-02-05-special-frost-allowance (the agreement) and pc124-frost-allowance-cao-binding-2026-10-22 (royal decree of 22 October 2026, Gazette of 12 November 2026, numac 2026202561, declaring it generally binding with the text annexed). The annex confirms the notice: art. 7 in force 1 October 2025 to 30 September 2027 and repeal of 181716/CO/124 from 1 October 2025; art. 2 grants the allowance for days of temporary unemployment for bad weather (weerverlet) with frost allowances received in 1 October 2024 to 30 April 2025 and 1 October 2025 to 30 April 2026; art. 3 sets EUR 6.00 gross a day (6-day week); art. 4 payment in June 2026 and June 2027, only when at least EUR 15. The art. 26 note also simplifies the 1968 Act: art. 26 binds the individual-relationship clauses on non-signatory employers and workers within the committee's remit unless a contrary written clause is in the individual contract, from 15 days after the art. 25 notice.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "missingSource": "pc124-frost-allowance-cao-binding-2026-10-22 (archived, not cited)",
+          "proposedCorrection": "Replace the 'unverified' limitation by a pointer to the archived agreement and its royal decree of 22 October 2026 (Gazette 12 November 2026); keep this record as the deposit-notice reference and leave amounts to a proposition citing the agreement. State art. 26 with its contrary-individual-clause reservation or drop it now that the RD makes the agreement erga omnes.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Same stale limitation replaced; art. 26 now states the contrary-individual-clause reservation and the 15-day delay after the art. 25 notice, and notes that the royal decree makes the agreement generally binding.",
+          "resolutionEvidence": [
+            "p-e1b317f43f114b740cfd560b",
+            "p-ce04b1587e2c6c7ba1095a3a",
+            "p-a697d61c3b1144682431b98f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9320b1da518dc0c7b8915b98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-664e6f1c5e1c55e1c0fab0b9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a231cf63d9211762fbeb98bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-10: Stale limitation replaced: agreement 199118 and its binding royal decree of 22 October 2026 are archived; art. 26 reservation stated.",
+      "changeKind": "STALE_LIMITATION"
+    },
+    {
+      "propositionId": "lk-24c097ce-f8f5-459b-89f9-4ef67ae4ddd2",
+      "inputSha256": "41fe8aab50e51b766aa2f6e16f43be25ee7889b066209233471c9184993adfe4",
+      "outputSha256": "74bce683c13bf30394c810f2e13fc60c357df9e0a51307b037d31dd27098ab10",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus a f1] Art. 30quinquies does not forbid outsourcing as such: it states that lack of work is not independent of the employer's will where he outsources the work the suspended workers would normally do, and that on non-compliance the employer owes the normal wage for the days outsourced. 'May not outsource' and kind 'prohibition' slightly overstate the modality; the stated consequence is correct.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Reword: 'Economic lack of work must be independent of the employer's will, which it is not where the employer outsources to third parties the work the suspended workers would normally do; in that case the employer owes the worker his normal wage for the days the work was outsourced.'",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Action and title reworded along art. 30quinquies, second and third paragraphs; kind changed from prohibition to obligation.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus b f1] Art. 30quinquies, second paragraph, does not itself forbid outsourcing: it states that the lack of work must be independent of the employer's will and that this is not the case when the employer outsources to third parties the work the suspended workers would normally have done; the third paragraph then makes the employer pay the normal wage to the worker for the days on which work normally done by that worker was outsourced. 'May not outsource' slightly overstates the modality; the consequence (normal wage per worker for those days) is correct.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Reword the action: 'Lack of work is not independent of the employer's will where the employer outsources to third parties the work the suspended workers would normally have done; in that case the employer owes each worker his normal wage for the days on which his normal work was outsourced.'",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "As for reviewer A's finding: no outright prohibition; normal wage per worker for the days his normal work was outsourced.",
+          "resolutionEvidence": ["e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a219d4181e6e7494907924a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feb3ba863fa5dda3151d40d2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0106a7dc2c31f62a0b3d9246",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-10: Modality corrected: art. 30quinquies sets a consequence, not a ban; kind obligation.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-25bda454-18c2-4455-a18d-485647e79381",
+      "inputSha256": "b209f4616223418d69a9985eea380d944025c18f3f3e51033222a9637bed8844",
+      "outputSha256": "4a326fca0f2bd849766a8294dc0ed35bb3d7b4510fc95acb6e0d982cb56fa4af",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f1] The archived agreement of 19 March 2026 (constructiv-statutes-cao-2026, 199672/CO/124) supplements art. 4, § 1 of the statutes with a 16°: a supplementary allowance for workers in a landing job (landingsbaan), in force 1 January 2026 (annex art. 1; arts. 3-4). The action list says 'among them', so it is not wrong, but the limitation still calls that amendment unverified.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Record in the action or limitations that from 1 January 2026 art. 4, § 1 also includes 16° (supplementary allowance for workers in a landing job), citing constructiv-statutes-cao-2026, and drop 'unverified' for that amendment.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Point 16° (supplementary allowance for workers in a landing job, from 1 January 2026, indefinite) recorded with evidence in successor lk-ec312325-5286-43a0-9acd-a050c8392c22; the original's limitation is superseded by the split note.",
+          "resolutionEvidence": ["p-3adbf0d6f58c941ae1175b00", "p-e53d50018896b94ece0d9a27"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f2] The proposition combines the indefinite statutory task list (2016 statutes) with the amount and conditions of one fixed-term benefit (agreement 199121, ending 31 December 2026). They are independently amendable and expire differently; the art. 3, § 2 assimilation (fewer than 6 months' full unemployment after dismissal by a construction employer) and the art. 5, § 2 pro rata rule also qualify the summary.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e15", "e16"],
+          "proposedCorrection": "Consider splitting the invalid workers' holiday pay (EUR 575, art. 3 conditions incl. § 2 assimilation, art. 5 non-cumulation with pro rata 1/12 per uncovered month, term 2025-2026) into its own proposition; keep this one as the art. 4, § 1 task list.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-ec312325-5286-43a0-9acd-a050c8392c22 (statutes art. 4, § 1 task list) and lk-09a5383a-cda6-4f87-96c4-98c2b6022850 (agreement 199121 with art. 3 §§ 1-2, art. 5 §§ 1-3 and term 2025-2026).",
+          "resolutionEvidence": [
+            "p-a3a25d81ac922d3254b88499",
+            "p-708f9934a4edeb086fc78dea",
+            "p-6477131cab1e194be7592552",
+            "p-fc53e4b0f6106c1533d1fda7",
+            "p-50307ab60366fc6d3866802e"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f1] The record combines two independently amendable instruments: the Constructiv statutes art. 4, § 1 mission list (CAO 30 June 2016, indefinite) and a complete entitlement from agreement 199121/CO/124 (invalid workers' holiday pay: own trigger, five cumulative conditions, EUR 575 amount, non-cumulation rule, fixed term 1 January 2025 to 31 December 2026, generally binding by RD of 15 September 2026). The entitlement's conditions sit inside the quantities text while conditions[] is empty, and art. 3, § 2 is omitted: workers fully unemployed for less than 6 months after dismissal by a construction employer when the incapacity preceding invalidity began are assimilated to workers whose last employer was a construction employer, which widens condition 2°. The pro rata cumulation rule (art. 5, §§ 2-3: 1/12 per month not covered; periods starting before the 16th count as a full month, after the 15th are neutralised) is only noted as not summarised. The agreement ends on 31 December 2026, so the combined record will go stale independently of the statutes.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11", "e12", "e13", "e14", "e15", "e16"],
+          "proposedCorrection": "Split: keep this record for statutes art. 4, § 1 (mission list only). Create a successor for agreement 199121/CO/124 with actor Constructiv, the art. 3, § 1 conditions as cumulative conditions[], art. 3, § 2 assimilation (p-708f9934a4edeb086fc78dea), EUR 575 (art. 4), non-cumulation and pro rata (art. 5, §§ 1-3), payment in the holiday year by Constructiv or the signatory unions (arts. 6, 9), and term 1 January 2025 to 31 December 2026 (art. 12).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split verified against the archived texts. Successor lk-ec312325-5286-43a0-9acd-a050c8392c22 keeps the statutes' art. 4, § 1 task list (indefinite, with 16° from 1 January 2026). Successor lk-09a5383a-cda6-4f87-96c4-98c2b6022850 holds agreement 199121/CO/124: actor Constructiv, the five cumulative art. 3, § 1 conditions in conditions[], the art. 3, § 2 assimilation (fully unemployed for less than 6 months after dismissal by a construction employer), EUR 575 (art. 4), non-cumulation and the 1/12 pro rata rule with the 16th-of-month boundary (art. 5, §§ 1-3), payment in the holiday year via Constructiv or the signatory unions (arts. 6, 7, 9), term 1 January 2025 to 31 December 2026 with legalValidity (art. 12). Both carry SPLIT_FROM edges; the original has lifecycle SPLIT with both successors, keeps its text and evidence, and its review is set to null.",
+          "resolutionEvidence": [
+            "p-0e5842af7e91bad561e7ad69",
+            "p-a3a25d81ac922d3254b88499",
+            "p-708f9934a4edeb086fc78dea",
+            "p-6875ce6d5b0546ae9b91f339",
+            "p-9eebbf8771a50c39db7902eb",
+            "p-6477131cab1e194be7592552",
+            "p-fc53e4b0f6106c1533d1fda7",
+            "p-4c0661168b724d9eacde93cf",
+            "p-ea2515e9b638a86f4b9f995c",
+            "p-50307ab60366fc6d3866802e",
+            "p-20b82b7effd9930b440e4b17"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f2] The limitation calls the agreement of 19 March 2026 (constructiv-statutes-cao-2026) unverified, but it is archived and short: 199672/CO/124 adds to art. 4, § 1 a point 16° 'een aanvullende vergoeding ten voordele van de arbeiders in een landingsbaan', in force 1 January 2026. The action list ('among them') ends at 15° and omits it.",
+          "resolution": "RESOLVED",
+          "missingSource": "constructiv-statutes-cao-2026 (archived, not cited)",
+          "proposedCorrection": "Add 16° (supplementary allowance for workers in a landing job, from 1 January 2026, CAO 19 March 2026, 199672/CO/124) with evidence from constructiv-statutes-cao-2026, and update the limitation; general binding force of that CAO remains unverified.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "16° added in successor lk-ec312325-5286-43a0-9acd-a050c8392c22 with evidence from constructiv-statutes-cao-2026 (annex art. 1, arts. 3-4); general binding force of that agreement is stated as unverified.",
+          "resolutionEvidence": ["p-3adbf0d6f58c941ae1175b00", "p-e53d50018896b94ece0d9a27"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43b434b72fb90858804ee1b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20b82b7effd9930b440e4b17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40dffca648e5aec42a633ed7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0476b09bcd8887ddf5b60c39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51d60088d98d9d0342e5ea7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bfe6097ad1695dd5a987014",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31551748cd5ace0d612bc6b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd080b2eed45f1f54902d447",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-014e424a152be7e1714dbce4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e5842af7e91bad561e7ad69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f07f4008c97c320c4d33046",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3a25d81ac922d3254b88499",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-708f9934a4edeb086fc78dea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6875ce6d5b0546ae9b91f339",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9eebbf8771a50c39db7902eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6477131cab1e194be7592552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49c90a58d45f93fba4441370",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50307ab60366fc6d3866802e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4862bddeb1a6fb5f70dbcc4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-fc53e4b0f6106c1533d1fda7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5, § 3 pro rata month rule (finding f1)."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-10: Split into lk-ec312325-5286-43a0-9acd-a050c8392c22 (statutes art. 4, § 1, incl. 16° from 2026) and lk-09a5383a-cda6-4f87-96c4-98c2b6022850 (agreement 199121, 2025-2026).",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-ec312325-5286-43a0-9acd-a050c8392c22",
+        "lk-09a5383a-cda6-4f87-96c4-98c2b6022850"
+      ]
+    },
+    {
+      "propositionId": "lk-75efdd4b-0fdb-4355-930b-32f15deacb75",
+      "inputSha256": "1cb92fe2d4d9885358ccb87bdd44717be5d137b4ee6aa6feb5d78300cf285473",
+      "outputSha256": "b93fc9caaa66bfdd859e1b4284d103299f3c0d62959f436a855cc6de001440a9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The scope of arts. 49-51 is attributed to 'Flie's legal-sources notes'. The archived employment-contracts-act-1978 states it directly: art. 49 technical disruption (technische stoornis), art. 50 bad weather (slecht weder), art. 51 lack of work for economic reasons. The reading is correct but should rest on the Act, and art. 49 is omitted.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace the parenthetical with: 'arts. 49 (technical disruption), 50 (bad weather) and 51 (lack of work for economic reasons) of the Act of 3 July 1978', citing employment-contracts-act-1978.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Condition now rests on the Act of 3 July 1978 itself, with art. 49 (technical disruption), art. 50 (bad weather) and art. 51 (economic lack of work) quoted as e7-e9; the stale limitation 3 was updated.",
+          "resolutionEvidence": [
+            "p-8be670a9a4bfd16086a6af7f",
+            "p-14098c14dd502a9c0e98ccc2",
+            "p-00f7f97073566f20f03da580"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3d97215a073559b56563ca16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbf832bc071a218a617506dc",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-6ee590dbec949f5451d6fd3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-291e9791249c92294d6d7a17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0e6e0096930af045ef0dd1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0235f0f23670132d46003379",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-911527d279f57b8f0526d099",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85792fabfe9e0b05cd28b9e9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0e4c9a2b1142a11778d82be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c88970572d1529d423dabb79",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-10: Scope of arts. 49-51 now cited from the Act of 3 July 1978.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-91adaa61-07cf-4029-bf50-627f393d7fb1",
+      "inputSha256": "e3d66c8661e67691e094dd37ff82a34bc9070f200b5baeff2eec4db60c14b91d",
+      "outputSha256": "42dc289e862dad5f876b5da5d73ba679c6ddc92a3c6cfa1d7a4ea5735ad62681",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f1] The agreement of 28 October 2025 (pc124-cao-2025-10-28-rest-days-2026, art. 3) replaced only the 2026 day list of art. 2: regime A or B, with the year-end rest days now 28 to 31 December 2026. It did not amend art. 5, § 3, which still names 21 December 2026 as the start of the main period (and art. 8 still names 21-31 December 2026). The quote is correct, but for 2026 the 60-day window and 'first rest day of the main period' no longer line up with the replaced days. The added § 5 leaves special cases to the Constructiv management committee.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add a limitation: for 2026 art. 5, § 3 still states 21 December 2026, while the 2026 rest days (art. 2 as replaced by 196413/CO/124) are 28-31 December 2026 in both regimes; how Constructiv applies the 60-day window for 2026 is not verified.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Settled from the text: 196413/CO/124 replaced only the art. 2 day list and added § 5; art. 5, § 3 still starts the 2026 main period on 21 December 2026, which is the first year-end rest day under the royal decree of 19 December 2025 (21-24 December 2026), and the original 2022 text already started the main period before the first art. 2 day (2025: 22 December vs 23 December; 2026: 21 December vs 23 December). No date conflict; a limitation records this, and which days in 21-31 December are paid under § 3 and how § 5 applies stay unknown.",
+          "resolutionEvidence": [
+            "p-a798e20fd2ec14b4e5764a0f",
+            "p-dad0d0d609ca2e400bb7eab3",
+            "p-055670c3c6fffe4e4de0a93b",
+            "p-3d7cc53f22a05f2740c3ed79",
+            "p-ac57612adb7813d35421d999",
+            "p-c89af1ce21c86c717ef93d59"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a798e20fd2ec14b4e5764a0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b26ccb2af59379de39b8cf6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ddbba8c9dcac8203a633a84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d59cb5de6df8a6254eb1877",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb1097c0c76ef58b59118a57",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2f66355efddd9498a0c17cc4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "pc124-rest-days-cao-binding-2023-01-08 (binding RD of the 2022 agreement) not re-read; the claims rest on the deposited agreement text.",
+        "pc124-rest-days-cao-binding-2023-01-08 not re-read (generally binding status taken from the proposition's own limitation)"
+      ],
+      "notes": "LR5 improvement 2026-12-10: No conflict in the 2026 start date; unknowns recorded in a limitation.",
+      "changeKind": "NON_MATERIAL"
+    },
+    {
+      "propositionId": "lk-c81f3777-2fd5-4ad2-abf4-b8a314c5380a",
+      "inputSha256": "60c4656720603b1fac638e289abc777dbac4560335f63b9291ec037217bb3673",
+      "outputSha256": "fdd4200e40f2a64998a9af0cc4cbdeb8ab94c2ba70974d4516db54ddf3ef12f0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f1] Timing is empty although the rule exists only under the fixed-term agreement (art. 15: 1 January 2023 to 31 December 2026); the term is only in limitations. The art. 12 employer recovery (EUR 60 per rest day for at least 50 days of economic unemployment) is a related, unclaimed rule.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a timing claim citing art. 15 (rest days 2023-2026 only) and note in limitations that art. 12 (employer recovery) is not covered here.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Timing claim added for art. 15 (1 January 2023 to 31 December 2026, e8-e9); limitation notes that the arts. 12-14 employer recovery is not covered.",
+          "resolutionEvidence": ["p-3fa9430cf8d5eb6e09a6ade9", "p-37bd8482f9f6cadc18362b35"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dd14893b35b332ad0ec5171a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95f9a3e85e8c48c48961aa44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36a5bf56632b515dd3724b09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41493304e4db8f4a007089c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7352adf1053ac28ec40082b1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-37bd8482f9f6cadc18362b35",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "pc124-rest-days-cao-binding-2023-01-08 (binding RD of the 2022 agreement) not re-read; the claims rest on the deposited agreement text.",
+        "pc124-rest-days-cao-binding-2023-01-08 not re-read"
+      ],
+      "notes": "LR5 improvement 2026-12-10: Art. 15 term added as timing; arts. 12-14 recovery noted as out of scope.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e6fb65d1-cea3-4e25-b85b-c5ceb66195aa",
+      "inputSha256": "3c5df87612cfd133a3069a54c4dba4b321b27067723d600c6b90283dc3292df8",
+      "outputSha256": "da2b2ad3a22cafd1acd7b88f81433c068418f57978d3ae7ce150efd517258c58",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. I.4-28 (same section) lets the occupational physician exempt the candidates and workers of art. I.4-25 from all or part of the acts of the prior assessment where they recently underwent them, if he is informed of the results and the time elapsed does not exceed the periodic-assessment interval for similar posts. This affects the practical need for a full prior assessment and is not recorded.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception or limitation citing art. I.4-28: the physician may exempt from all or part of the prior-assessment acts when they were recently performed, informed of the results and within the periodic interval for similar posts.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. I.4-28 exemption added as an exception with evidence e11-e13.",
+          "resolutionEvidence": ["p-d695d723f611a7a35a610896"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. I.4-28 (p-d695d723f611a7a35a610896) lets the occupational physician exempt the candidates and workers of art. I.4-25 from all or part of the prior health assessment if they recently underwent it, provided the physician is informed of the results and the time elapsed is not longer than the periodic-assessment interval for similar posts. This matters for agency and newly hired construction workers with a recent assessment and is not mentioned.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception: the physician may exempt from all or part of the prior assessment acts a worker who recently underwent them (art. I.4-28, conditions 1° and 2°); the decision is the physician's, so Flie should record the outcome, not infer an exemption.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same exception, stating that the exemption is the physician's decision and Flie records the outcome only.",
+          "resolutionEvidence": ["p-d695d723f611a7a35a610896"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3d60d2d9bd035017904681f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-326a95144945babc1fb4d3fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e12552061c601bb9ce167ed",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0c107c1f71e1ccd68ad25317",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d695d723f611a7a35a610896",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. I.4-28, exemption by the physician (finding f1)."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications after the Justel consolidation of the Code (text updates to 3 June 2026) not checked; no claim depends on a later change known to the reviewer."
+      ],
+      "notes": "LR5 improvement 2026-12-10: Art. I.4-28 exemption added.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e7ed4772-a29d-407a-ae39-c8f847ed3db5",
+      "inputSha256": "c2d0fdb5a5bf9d49b7ed80132696efaca9c11d41f1833a2b309291532dde2e98",
+      "outputSha256": "c2d0fdb5a5bf9d49b7ed80132696efaca9c11d41f1833a2b309291532dde2e98",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2b8997898c0febc1627f19c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-579f54dc2c108198c38953e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04fca2c22aca0347d32e240c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications after the Justel consolidation of the Code (text updates to 3 June 2026) not checked; no claim depends on a later change known to the reviewer.",
+        "labour-act-1971 art. 42 not re-read in this review (proposition's follow-up records it as read)"
+      ],
+      "notes": "LR5 improvement 2026-12-10: No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-eef1b6a2-aa2a-42b0-817a-8fcd1d2f4895",
+      "inputSha256": "68aa5464bd19ab54d2b8b7448c5406b08718b2abd4c92210fce7a7191c5a3339",
+      "outputSha256": "2108343867f0a1eb2f95999cd19a7c037684c8bde806cd798532d3560e71127b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] Art. I.4-34, second paragraph allows an examination after shorter absence at the worker's request or when the physician finds it necessary 'because of the nature of the illness, ailment or accident'; the proposition drops that qualifier. The obligation in the first paragraph is passive ('worden ... verplicht ... onderworpen'); naming the employer as actor is a reasonable reading but not express.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add 'because of the nature of the illness, ailment or accident' to the shorter-absence case and note that art. I.4-34 is worded passively.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Qualifier 'because of the nature of the illness, ailment or accident' restored with evidence e6; limitation records the passive wording.",
+          "resolutionEvidence": ["p-32946baade452e2bca4537df"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32946baade452e2bca4537df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c198baaab7a8d2f41c387fd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46c0052a3dd4d3e67ad3d1b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a198063b42da57dc35ba171e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications after the Justel consolidation of the Code (text updates to 3 June 2026) not checked; no claim depends on a later change known to the reviewer."
+      ],
+      "notes": "LR5 improvement 2026-12-10: Dropped qualifier restored; passive wording noted.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f329de0c-158e-4dcb-a9f9-54d317772965",
+      "inputSha256": "4edfbe32af95deb261b64df64bba7ddb1367401bc7760b7170577e92776f30ed",
+      "outputSha256": "5c1e7396c4e75bfae7b7a2a54d5aef5c469897d882a60035fad762ec6b11fcf5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. I.4-51 (young workers and trainees: sufficiently fit, or fit for a job whose conditions the physician sets) is another fixed outcome set on the same form and is not recorded. Art. I.4-46 (the form must not contain any indication of the diagnosis; each fitness restriction comes with art. I.4-33 measures) is directly relevant to what Flie may store and is not cited.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a condition for art. I.4-51 outcomes, and a limitation citing art. I.4-46 (no diagnosis on the form; restrictions accompanied by preventive measures).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. I.4-51 outcomes added as a condition (e16) and art. I.4-46 (no diagnosis; restrictions with I.4-33 measures) as a condition (e17-e18).",
+          "resolutionEvidence": ["p-524c59adb6dade4e373aa1a5", "p-611c88be207cac9a57b46af5"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title presents a closed set of form outcomes for the chapter (cites art. I.4-45, whose scope covers all preventive examinations) but its list omits the prior-assessment outcome 'unfit, definitively or for a period' of art. I.4-47 (only in conditions[3]) and the outcomes for young workers and trainees of art. I.4-51 (p-524c59adb6dade4e373aa1a5: fit, or fit for a job whose conditions the physician sets). A product that takes its outcome categories from this record would miss them.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add I.4-47 'unfit' and I.4-51 to the title or state in the title that the list covers arts. I.4-48 to I.4-50 only; add an I.4-51 condition or a limitation saying it is not covered.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Title now lists the art. I.4-47 'unfit' outcome and the art. I.4-51 outcomes; I.4-51 is a condition.",
+          "resolutionEvidence": ["p-20166f412ccd609056b9f018", "p-524c59adb6dade4e373aa1a5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-404d345fd16acbe23eedcf45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32c2dba80223dc266dc93fe2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72261d06cdbbe09cb7d225ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ebe801779c198d9c04c60df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47f89d724756c785e371c575",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20166f412ccd609056b9f018",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5256ed95a5ec06153b572a60",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-611c88be207cac9a57b46af5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-524c59adb6dade4e373aa1a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18efc33d23202cd45e56069e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98ad44cceb625a6f97c53e9e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications after the Justel consolidation of the Code (text updates to 3 June 2026) not checked; no claim depends on a later change known to the reviewer."
+      ],
+      "notes": "LR5 improvement 2026-12-10: Title completed (I.4-47 unfit, I.4-51); I.4-46 and I.4-51 conditions added.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

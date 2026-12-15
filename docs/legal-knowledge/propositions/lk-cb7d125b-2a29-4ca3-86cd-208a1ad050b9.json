@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-cb7d125b-2a29-4ca3-86cd-208a1ad050b9",
+  "kind": "definition",
+  "title": "Base decree transport scope and handling activities",
+  "jurisdiction": "UNKNOWN",
+  "regulatoryIds": ["REG-dc47db23-f224-4393-98da-28d731891051"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "sourceSha256": "5060502071d74e4c5d29d6c93c941d3610270c8551f9657e5fe97282ad863eab",
+      "passageId": "p-496b504088b9721cfc25943c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Tenzij uitdrukkelijk anders wordt bepaald, zijn de bepalingen van dit besluit zowel van toepassing op nationaal vervoer als op internationaal vervoer van gevaarlijke goederen over de weg of het spoor, met inbegrip van het laden en lossen, de overbrenging van of naar een andere vervoersmodaliteit en de noodzakelijke stops tijdens het vervoer."
+    },
+    {
+      "id": "e2",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "sourceSha256": "5060502071d74e4c5d29d6c93c941d3610270c8551f9657e5fe97282ad863eab",
+      "passageId": "p-496b504088b9721cfc25943c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bepalingen van dit besluit zijn niet van toepassing op het vervoer van gevaarlijke goederen :"
+    },
+    {
+      "id": "e3",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "sourceSha256": "5060502071d74e4c5d29d6c93c941d3610270c8551f9657e5fe97282ad863eab",
+      "passageId": "p-496b504088b9721cfc25943c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- door voertuigen of wagons die eigendom zijn van of onder de verantwoordelijkheid vallen van de strijdkrachten;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "dangerous-goods-royal-decree-2009",
+      "sourceSha256": "5060502071d74e4c5d29d6c93c941d3610270c8551f9657e5fe97282ad863eab",
+      "passageId": "p-496b504088b9721cfc25943c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- dat volledig binnen een afgesloten gebied plaatsvindt."
+    }
+  ],
+  "actor": {
+    "text": "National or international dangerous-goods transport by road or rail.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Includes loading, unloading, transfer between transport modes and necessary stops.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "Expressly different provisions may apply.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "The decree does not apply to transport by vehicles or wagons owned by or under the responsibility of the armed forces, or to transport that takes place wholly within an enclosed area (art. 2, second paragraph).",
+      "evidenceIds": ["e2", "e3", "e4"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived base wording only; regional replacement/repeal provisions, competence, current ADR/RID, scope and exemptions require separate verification. Do not infer nationwide current applicability.",
+    "Partial package research; empty claim arrays do not establish absence of conditions or exceptions. No executable rule.",
+    "Review 2026-12-10 (Fable, against the saved texts): added the two exclusions of art. 2, second paragraph, from the cited passage, because the scope statement left them out. What counts as an enclosed area is not defined in the passage."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-dc47db23-f224-4393-98da-28d731891051",
+    "propositionSha256": "462e82ac1f7dcca8c3aa9cdf9db211d65b63c008b51c848ab62c758d5f365c30",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: Art. 2 read in full; the scope covers loading and unloading, and the two exclusions of the second paragraph (armed forces, transport wholly within an enclosed area) were added from the same passage. It applies to a company that carries dangerous goods to sites."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
+}

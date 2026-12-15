@@ -1,0 +1,607 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-8878a43baf86dd6d92897c84",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n69-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "538f9a85d981c14a867ca54875df0b45e54fdb7d",
+  "startedAt": "2026-12-11T06:51:46Z",
+  "completedAt": "2026-12-11T06:55:45Z",
+  "assigned": [
+    "lk-0b8817b7-678b-4a9c-bb8c-24a81bdb7d03",
+    "lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3",
+    "lk-142913a9-0634-4aa3-a4e1-80164f887643",
+    "lk-177c0fcd-941d-4474-a2e8-e6d8f940dd64",
+    "lk-1d464a31-d961-4a1a-bb96-94b8707180e4",
+    "lk-30491791-cb74-4e13-a1c7-a16fa35a6506",
+    "lk-316fbc7e-33b7-4c54-9d2e-791bcb27f7be",
+    "lk-3b5aec86-84c8-4bb9-83a8-99ec21d61a3a",
+    "lk-3d34a000-80eb-40fb-ad81-cf6c2bc70905",
+    "lk-82254ddd-d871-43b6-9091-b0ea3756481f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b8817b7-678b-4a9c-bb8c-24a81bdb7d03",
+      "inputSha256": "c25c60fb0d0fc8c7c6180e4fd775967060c37e4a1c0b5120e8d7a8aa6f1ce2c7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f0545a5565edea762c1a26bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d23edd388901c431da9d016f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75a485429338605511a09961",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-696a06c294f2f991fee4aa35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1db3c3d98a6293750a5dd983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b60b0cb5a9bb563c4311a5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95c9d2c4246e69f302e6fbd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08d687e7c48e9bba1e238134",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27861bf59b3c5ef04e7b34d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c25c60fb0d0fc8c7c6180e4fd775967060c37e4a1c0b5120e8d7a8aa6f1ce2c7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Wage Protection Act and its obligations apply to every Belgian private employer, including a construction company employing blue-collar or white-collar workers.",
+        "blind": true
+      },
+      "notes": "Art. 9 frequency, the CAO/work-rules/4th-working-day fallback and RD 5 March 1986 art. 2 (item 1 deleted from 26 Nov 2026) match the archived texts. Art. 9 as worded since W 1985-06-27; Justel text updated to 14 April 2026 shows no later change. PC 124 payment-timing rule recorded separately and linked."
+    },
+    {
+      "propositionId": "lk-0cc9c0fd-92c0-4386-9b53-4b5953cd6fd3",
+      "inputSha256": "4b3ced5973f6107f2577a1eb589d2f4cd4afd70c9612d9e4d5c31c41512ff07d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The ceded debtor's further duties in the same chapter are not recorded here or elsewhere: art. 32 (on end of employment before a validated assignment is complete, send the clerk's notice to the assignee with the total withheld) and art. 33 (give the worker a statement of periodic deductions and the total when employment ends or the amount is reached). No other proposition cites those passages.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming arts. 32 and 33 (p-95214bec1a16b8573d9308c1, p-e754293551c4721f3e247df9) as uncovered employer duties, or record them in a separate proposition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ed197da2adc8ccb9e20bcd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83f398a454ce6fc766591b23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6599dbc135a0302c7ae14e29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2def108539642b26ad3b4e76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa4067b01e59c94cc7e9b746",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-888f8acfb006f03cc2aff938",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-703d214a04f4b17b473f04c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1251dd991f9396df77d8b6ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e754293551c4721f3e247df9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09b01a7dbd107609bf7238d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dd0517f45301911b01584a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4b3ced5973f6107f2577a1eb589d2f4cd4afd70c9612d9e4d5c31c41512ff07d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Wage Protection Act and its obligations apply to every Belgian private employer, including a construction company employing blue-collar or white-collar workers.",
+        "blind": true
+      },
+      "notes": "Arts. 27-31 and 34 read; 10-day opposition, 5-day notice to assignee, no withholding until validation under art. 31, art. 30 notice forms and the authentic-deed exception are correct."
+    },
+    {
+      "propositionId": "lk-142913a9-0634-4aa3-a4e1-80164f887643",
+      "inputSha256": "37f1d31536234e4c180c74bcbfcfcfd55a61bc08a225dcfe2818aa6233fed209",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 31bis, para. 3, second subparagraph obliges the ceded debtor to make the disputed increase unavailable 'behalve in geval van verzet van de overdrager op grond van artikel 29, derde lid'; the condition omits this carve-out (the 34bis variant has none). Disputes go to the justice of the peace (31bis) or the attachment judge (34bis).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to the second condition: 'except where the worker has opposed the assignment under art. 29 (then nothing is withheld at all)'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-703d214a04f4b17b473f04c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1251dd991f9396df77d8b6ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95214bec1a16b8573d9308c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09b01a7dbd107609bf7238d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9dd0517f45301911b01584a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39d0d6820583596981ad297f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e754293551c4721f3e247df9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "37f1d31536234e4c180c74bcbfcfcfd55a61bc08a225dcfe2818aa6233fed209",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Wage Protection Act and its obligations apply to every Belgian private employer, including a construction company employing blue-collar or white-collar workers.",
+        "blind": true
+      },
+      "notes": "10-working-day condition, month-after-receipt effect, honour declaration and art. 1409quater proof match arts. 31bis and 34bis."
+    },
+    {
+      "propositionId": "lk-177c0fcd-941d-4474-a2e8-e6d8f940dd64",
+      "inputSha256": "1a9a0c2050752bb07976a5fc785067419becbae087581c301bd2f5359976d965",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fb9c11f47c62cace6f69b970",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f60d41fe83b190fc6ddd74eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44e738e4a9114107d5c945fd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1a9a0c2050752bb07976a5fc785067419becbae087581c301bd2f5359976d965",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Wage Protection Act and its obligations apply to every Belgian private employer, including a construction company employing blue-collar or white-collar workers.",
+        "blind": true
+      },
+      "notes": "Art. 36 wording since 1 March 1998 confirmed; art. 1, second paragraph, 2 defines the assimilated employers excluded from the duty. Linked RD no. 5 propositions exist."
+    },
+    {
+      "propositionId": "lk-1d464a31-d961-4a1a-bb96-94b8707180e4",
+      "inputSha256": "1c91b3cd49b88dfea949a781a9e4a4d3a10dd97730dea1b47a193355ef68725c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 19 refers to 'de wet betreffende de meeteenheden, de meetstandaarden en de meetwerktuigen' (Act of 16 June 1970). That act is not archived and its current status or successor provision was not checked; the proposition does not say so. Art. 21 (operations performed by the metrology officials) is also not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation that the referenced metrology act and any successor provisions defining the legal units and calibration were not read or verified as in force.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ec43794bc4c2929648b4bcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2463e37a1f35e143bfa7c2ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18ec40f5ac68970a4e5c5856",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5064abaf3bc68fe3275e1cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60af25f9313e0b864898ba9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f69170cd77c1eb8dee69627",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 16 June 1970 on units, standards and measuring instruments (or its successor), referenced by Wage Protection Act art. 19",
+        "royal decrees under Wage Protection Act art. 20"
+      ],
+      "attestation": {
+        "propositionSha256": "1c91b3cd49b88dfea949a781a9e4a4d3a10dd97730dea1b47a193355ef68725c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Wage Protection Act and its obligations apply to every Belgian private employer, including a construction company employing blue-collar or white-collar workers.",
+        "blind": true
+      },
+      "notes": "Arts. 19, 20 and 22 accurately rendered; low product relevance unless quantity-based pay is recorded."
+    },
+    {
+      "propositionId": "lk-30491791-cb74-4e13-a1c7-a16fa35a6506",
+      "inputSha256": "4e03aeb9147b1585f12d14409275286665137bd750812b9908f5e2e19194bf8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f78b273552aebf88e0222b80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15cabdc4401969fe1d11c126",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb6bb5351a200a37b10ff0f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ec43794bc4c2929648b4bcb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4e03aeb9147b1585f12d14409275286665137bd750812b9908f5e2e19194bf8d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Wage Protection Act and its obligations apply to every Belgian private employer, including a construction company employing blue-collar or white-collar workers.",
+        "blind": true
+      },
+      "notes": "Arts. 16 and 17 accurately rendered; low relevance, correctly flagged."
+    },
+    {
+      "propositionId": "lk-316fbc7e-33b7-4c54-9d2e-791bcb27f7be",
+      "inputSha256": "ab33f955fbb01f150e737586ef1ea9fd1b6b6e5a2d37c60b50e778bd6d804cd9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The condition calls the PC 124 agreement of 12 June 2014 (123026/CO/124) a 'deposited text, its binding decree was not found'. The royal decree of 10 April 2015 making it generally binding is archived (pc124-cao-binding-2015-04-10-working-conditions-123026, Gazette 29 April 2015) and reproduces arts. 6 and 7; its scope clause covers employers under PC 124 and the blue-collar workers they employ. No later archived PC 124 agreement replacing its chapter 5 was found. The conclusion (the agreement does not authorise deduction from the wage) is unaffected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e17", "e18"],
+          "proposedCorrection": "Replace 'deposited text, its binding decree was not found' with 'made generally binding by the royal decree of 10 April 2015 (pc124-cao-binding-2015-04-10-working-conditions-123026)'.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60af25f9313e0b864898ba9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f69170cd77c1eb8dee69627",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b75928abddb5d21c000b01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2751d491bbf7b924a6bd4afb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d259e16e615a1422b00fd75e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f0bd50622b2b476eb55b328",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dbb4eea20586f59023f1f6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15646291b41d4a0fc3a6de8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59f30736457c4763b6ec06b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57d30f23caee3e38c50c9fd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bbe38192263c541a949bcf6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf93a8d426df4a629ab9b45f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-698215664c3a50b2aa2e7747",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "case law or FOD WASO guidance on the scope of the one-fifth cap (flagged in the proposition)"
+      ],
+      "attestation": {
+        "propositionSha256": "ab33f955fbb01f150e737586ef1ea9fd1b6b6e5a2d37c60b50e778bd6d804cd9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Wage Protection Act and its obligations apply to every Belgian private employer, including a construction company employing blue-collar or white-collar workers. PC 124 agreement applies to construction blue-collar workers.",
+        "blind": true
+      },
+      "notes": "Exhaustive list, one-fifth cap with its two exceptions, the 2018 in-kind contribution paragraph and Programme Act 2022 art. 53 (in force 1 January 2023, art. 56) are correctly rendered; RVA leaflet correctly labelled guidance; legal-judgment questions left open rather than resolved, which is correct. No open-question register entry needed: Flie computes no deductions."
+    },
+    {
+      "propositionId": "lk-3b5aec86-84c8-4bb9-83a8-99ec21d61a3a",
+      "inputSha256": "c1f28a2ff0495e8707a2811c424d30f045fdcd7d6465a68f9338ccc6d3351b02",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-02ad4c95f890cf73374f1ce0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-669bc7eac53eb13a42f1e380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce7a91921537576f1d789f95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c93b481944861e8ddfd25b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb7f7468de9a91c314bde179",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d63e7a5d0687b55d01687ccd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f569f5b9083047b408544d26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e52c0e755d75f1cb22e805e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f30eebd9ceed97e322bcf61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c1f28a2ff0495e8707a2811c424d30f045fdcd7d6465a68f9338ccc6d3351b02",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Belgian private employer, including a construction company, that runs qualifying shift work with category-1 workers; most construction companies will not qualify.",
+        "blind": true
+      },
+      "notes": "Art. 68 wording (§ 1/1 and § 3/1) and the end date of 31 December 2026 match the act and the archived FisconetPlus versions of art. 275/5 for income 2026 and 2027; the 2027 version adds the art. 275/0/2 correction factor only to other paragraphs and still ends § 1/1 on 31 December 2026. Omitted 15-minute interruption tolerance and temp-agency assimilation are immaterial."
+    },
+    {
+      "propositionId": "lk-3d34a000-80eb-40fb-ad81-cf6c2bc70905",
+      "inputSha256": "04f8a2b536e934491332784385fd28045679070d8f081b04071869d13ce79c33",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "'Het loon in geld' means the wage in money as opposed to in kind, whatever the payment method (art. 5: normally scriptural money). 'Cash wages' can be read as hand-to-hand cash only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use 'wages in money (as opposed to in kind)' instead of 'cash wages' in title and action.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e27a51a10b6a5abb5dfa093c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90e60a778c8216a697caccd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c4839a7bdee55a6279a9b36",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "04f8a2b536e934491332784385fd28045679070d8f081b04071869d13ce79c33",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Wage Protection Act and its obligations apply to every Belgian private employer, including a construction company employing blue-collar or white-collar workers. Relevant to workers sent to sites abroad.",
+        "blind": true
+      },
+      "notes": "Art. 4 accurately rendered otherwise."
+    },
+    {
+      "propositionId": "lk-82254ddd-d871-43b6-9091-b0ea3756481f",
+      "inputSha256": "52104c28b84f708712a81a4bdd91580898dda795c638d5fabf059d7caef2f050",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0a88afbe7a51d152f47a0e33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-586c458d4878a2334fd74dd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e30bd877c4550155cdeee4b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98820bdd8b2f43f17f993f05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7e40971f899372709f2ae74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2492181937206913f2ab9310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19c777947922027fe031bf38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c7638e7d7931eecfa89dc02",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal decree on proof under art. 60 of the Act of 12 May 2024 (not archived, flagged)"
+      ],
+      "attestation": {
+        "propositionSha256": "52104c28b84f708712a81a4bdd91580898dda795c638d5fabf059d7caef2f050",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies are employers subject to the Act of 5 December 1968 and can claim the credit for train season-ticket contributions.",
+        "blind": true
+      },
+      "notes": "Arts. 56-61 accurately rendered: 79.3% threshold, 59.57% minimum reference, 7.5-point cap, exclusions, EUR 2.50 refund floor, period 1 January 2024 to 31 December 2027; no amendment recorded in the Justel text (updated to 27 February 2026). Non-resident restriction (art. 57, § 1, fourth subparagraph, 5) omitted, immaterial."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

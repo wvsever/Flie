@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-4b8f6e24-f1d7-459e-8abf-7b1704760c0c",
+  "kind": "deadline",
+  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) arts. 215 and 264 § 2: every network user must check that the metering data on which it is invoiced match its consumption and report a manifest error in writing (or another traceable channel) to its supplier, which immediately informs the DSO; if the user or the supplier asks for a check of the meter, the DSO schedules it as soon as possible and the user is invited to have its own measuring devices checked at its own cost; a correction of metering data and invoices covers at most two annual consumption periods, extended to five where the user did not comply with art. 215 or committed fraud (to the DSO's detriment), or where the DSO's error harmed a user who complied, or repeated manifest DSO errors over at least three consecutive years billed energy never consumed",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-68018127a3c199758f384880",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 215. Tout utilisateur du réseau de distribution doit vérifier que les données de comptage\nsur la base desquelles il est facturé correspondent à sa consommation. Lorsqu’il constate une erreur\nmanifeste, l’utilisateur du réseau de distribution en informe par écrit (courrier, courrier électronique"
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-68018127a3c199758f384880",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ou tout autre mode de communication traçable organisé par le fournisseur qui permette à l’utilisateur\ndu réseau de distribution de conserver une preuve de sa demande) son fournisseur. Tout fournisseur\ninformé par un utilisateur du réseau de distribution ou qui soupçonne une erreur manifeste dans les\ndonnées de comptage d’initiative, en informe immédiatement le gestionnaire du réseau de distribution."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-68018127a3c199758f384880",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Si l’utilisateur ou le fournisseur concerné demande un contrôle de l’équipement de comptage, le\ngestionnaire du réseau de distribution prévoit un programme de contrôle dans les plus brefs délais.\nL’utilisateur du réseau de distribution est invité à faire contrôler simultanément ses propres appareils\nde mesure à ses frais."
+    },
+    {
+      "id": "e4",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-da47b3f6e079fc622d1c42c4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§2. Une éventuelle rectification des données de comptage et de la facturation qui en résulte portera\nau maximum sur deux périodes annuelles de consommation."
+    },
+    {
+      "id": "e5",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-da47b3f6e079fc622d1c42c4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le gestionnaire du réseau de distribution peut rectifier les données de comptage et la facturation qui\nen résulte sur cinq périodes annuelles de consommation :\n- Sans préjudice de l’article 225, §3, si l’utilisateur du réseau de distribution n’a pas respecté\nl’article 215 ou en cas de fraude, et ce, au préjudice du gestionnaire du réseau de distribution ;\n- Si l’erreur dans les données de comptage est imputable au gestionnaire du réseau de\ndistribution, et ce, au préjudice de l’utilisateur du réseau de distribution qui a respecté l’article 215 ;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-da47b3f6e079fc622d1c42c4",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- Si l’erreur dans les données de comptage résulte de plusieurs erreurs manifestes du\ngestionnaire du réseau de distribution et que l’utilisateur du réseau de distribution a été facturé pour\nde l’énergie qu’il n’a jamais consommée. Les erreurs manifestes du gestionnaire du réseau de\ndistribution doivent être répétées au moins trois années consécutives et ne pas avoir été induites par\nl’utilisateur du réseau de distribution."
+    }
+  ],
+  "actor": {
+    "text": "Every network user (including a company paying for site or building electricity); its supplier and the DSO.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Check invoiced metering data against consumption and report manifest errors in writing to the supplier.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "On request, the DSO schedules a meter check promptly; the user is invited to check its own devices at its own cost.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Five annual periods instead of two: user's non-compliance with art. 215 or fraud; DSO error harming a compliant user; repeated manifest DSO errors over at least three consecutive years billing energy never consumed.",
+      "evidenceIds": ["e5", "e6"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Corrections reach back at most two annual consumption periods (five in the listed cases).",
+      "evidenceIds": ["e4", "e5"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
+    "The 24-month estimate rule and the way the two annual periods are counted back from the last periodic reading are in art. 264 § 2 (not quoted); art. 264 § 1 gives the user two years to contest metering data (not recorded here). Art. 225 § 3, referred to, was not read.",
+    "A company that leaves a site connection running should check its readings; Flie can store meter readings as the company's own records, not as validated metering data.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": null
+}

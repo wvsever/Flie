@@ -1,0 +1,383 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-f066b95c3b85587355d8be83",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r68-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9f8b4be6b206f2a768d7172e4322e62af29dd773",
+  "startedAt": "2026-12-11T06:50:38Z",
+  "completedAt": "2026-12-11T06:54:29Z",
+  "assigned": [
+    "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1",
+    "lk-c262bc5d-131c-4f9a-beb4-cc456398b539",
+    "lk-bda29778-fa3e-451d-9818-d1842019ef25",
+    "lk-da21432f-bb3d-45d2-b8de-f4257d203351",
+    "lk-f94c098d-3b39-4c9e-93ba-138f5b78125b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1",
+      "inputSha256": "c4e1e429e457a207dfdef577096655b47eae72867eef9ea39d373b509d8502e4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "evidenceIds": ["e2"],
+          "explanation": "The financing base is paraphrased as 'the theoretical part of the notice exceeding two thirds of it, at least 26 weeks'. Art. 39ter, § 2 puts the minimum of 26 weeks on the two-thirds threshold ('meer bedraagt dan twee derden van de opzeggingstermijn, met een minimum evenwel van 26 weken'), so contributions are due on the part above two thirds of the notice or 26 weeks, whichever is higher. The paraphrase can be read as a part of at least 26 weeks, which would misstate an employer cost (for a 30-week notice the part is 4 weeks, not 26).",
+          "proposedCorrection": "Reword: 'employer contributions on the part of the theoretical notice that exceeds two thirds of the notice, that threshold being at least 26 weeks (or on the matching part of an indemnity in lieu of notice)'.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb1643e119db2f18ea0fb3c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-281147da8d5991ef81f293d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1deed6bd109dfc19ea25614a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20783b362f9a378287671cab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feaec25a417a101fad006eb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ae8874e7bd71226e0701f79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee8edb3763b03a3aeaf9a89a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea7c083b2db29a66dfed7fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4d34dbfd942098e8af3e421",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8625fb7fc8534d711469c8a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b11c385528a7dd98e713336d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddc45b91d0859e2734a95fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07f0e0b3e3757836f9cc3007",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette notice of the indexed art. 39ter budget amount (not archived; the current indexed amount stays unknown, as the proposition says)",
+        "Royal decree on the NEO application and reimbursement modalities of art. 39ter, § 3 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "c4e1e429e457a207dfdef577096655b47eae72867eef9ea39d373b509d8502e4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 39ter of the Employment Contracts Act applies to every Belgian employer, including construction employers of PC 124 manual workers and white-collar staff, when it dismisses an employee with a theoretical notice of at least 30 weeks.",
+        "blind": true
+      },
+      "notes": "Consolidated art. 39ter (Justel to 15 June 2026) matches the replaced text of art. 139 of the Act of 15 May 2024; the only later change (Act of 18 May 2026, art. 10) deleted 'op het loon' in § 2, second paragraph, and set the § 5 evaluation date, neither affecting the claims. Art. 143 of the 2024 Act (read in the archived HTML) confirms entry into force by 1 April 2025 for dismissals from that date. Art. 131 indexation inserted by art. 140 is in force from 1 April 2025; the guidance figure of EUR 1,840 is correctly kept out of the value and the indexed amount is unknown. The reimbursement rule (decree-law 1944, art. 7, § 1, third paragraph, zh) is still in the archived French consolidation. Lifecycle, legalValidity and relationship fields are absent (schema 1.1.0); no open-question entry is cited and none is needed, since Flie does not compute this amount."
+    },
+    {
+      "propositionId": "lk-c262bc5d-131c-4f9a-beb4-cc456398b539",
+      "inputSha256": "6365d4221318647c845949100f35f3faf06f943eb34edebc36dedb5d3f5e59f7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e6", "e10"],
+          "missingSource": "social-security-principles-act-1981 p-ad8c4ad75043c7a378639488 (art. 38, § 3, 8°, archived)",
+          "explanation": "The exception gives the yearly-paid part of the manual workers' holiday contribution only in the historical wording of the 1969 Act (8.75 pct. of 14.75 pct., art. 17, § 2, 1°, f) and art. 23, § 3), and the limitation says the current rates, including any rules in the Act of 29 June 1981, are not archived. They are archived: the consolidated Act of 29 June 1981 (Justel, updated to 1 June 2026), art. 38, § 3, 8°, sets the contribution for manual workers' statutory holidays at 16.27 pct., replaced by 15.84 pct. from the first quarter of 2018, and says a part of 10.27 pct. included in it 'wordt slechts jaarlijks gestort in de loop van het jaar dat volgt op het vakantiedienstjaar op de datum vastgesteld door de Koning'. This later instrument in force governs the rate and the yearly part; presenting the 1969 figures as the only known values and calling the 1981 rules unarchived misstates a P0 payment rule that matters to every construction employer of manual workers.",
+          "proposedCorrection": "Rewrite the exception on the basis of art. 38, § 3, 8°, of the Act of 29 June 1981 (p-ad8c4ad75043c7a378639488): holiday contribution for manual workers 15.84 pct. of their wage from Q1 2018, of which a part of 10.27 pct. is paid only yearly, in the course of the year after the holiday service year, on the date and under the modalities set by the King; keep art. 23, § 3 of the 1969 Act (8.75/14.75 pct.) as the historical wording and the legal basis of the yearly payment, keep the payment date unknown, and remove 'the current rates ... are not archived' from the limitation. Point to lk-94810186-055a-4d8a-a7c7-746f658d6a32 (annual holidays laws art. 65: part of the 10.27 pct. may be disapplied for employers paying into the construction subsistence fund).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says the annual payment date 'in the royal decree of 28 November 1969' is not archived. That royal decree is archived (rsz-royal-decree-1969); a search of its text found no provision fixing the yearly date for this part, so the date is not found rather than the decree unarchived. Its art. 34 (p-b92b94c3677ea3007097cfe9) implements the advance power named in /conditions/0 (quarterly due dates, monthly advances by the 5th from EUR 4,000 of contributions in K-2, with a PC 124 rule), already recorded in lk-00bdb5bb-4c66-4473-995d-4ae635f6144b and lk-0745d4b2-4a64-4082-a7e4-e1139f45080e.",
+          "proposedCorrection": "State that the royal decree of 28 November 1969 is archived and that no yearly payment date for this part was found in it; add pointers to lk-00bdb5bb-4c66-4473-995d-4ae635f6144b (art. 34) and lk-0745d4b2-4a64-4082-a7e4-e1139f45080e (art. 34bis, construction) for the quarterly terms and advances.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a8b14b157371f09d0516f504",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-559b6ef63bb67b0fb5541810",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0d297c1dd06f51a184825ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc097c730202681e7bde402c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5837831c730289f5e058f5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d4abcb6c44a7d59ff4c1d85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad8c4ad75043c7a378639488",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Act of 29 June 1981, art. 38, § 3, 8°: current holiday contribution 15.84 pct., yearly part 10.27 pct. (finding f1)."
+        },
+        {
+          "passageId": "p-b92b94c3677ea3007097cfe9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Royal decree of 28 November 1969, art. 34: quarterly due dates and advances (finding f2)."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree fixing the yearly payment date of the 10.27 pct. holiday-contribution part (not found in the archived royal decree of 28 November 1969; not archived elsewhere as far as checked)"
+      ],
+      "notes": "Art. 23, §§ 1 to 3, is quoted correctly from the consolidated 1969 Act (updated to 2 July 2026) and the withholding, joint debt and quarterly transfer claims are entailed. The defect is the currency of the yearly holiday-contribution exception. Applicability is general (all employers; the holiday part concerns manual workers, central to construction)."
+    },
+    {
+      "propositionId": "lk-bda29778-fa3e-451d-9818-d1842019ef25",
+      "inputSha256": "9ac93800d2b330d3f15cf32f74ca6af7111b86e1bd3a7d39133c85f120e27f98",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e5", "e6"],
+          "explanation": "The condition and limitation say the situations of art. 38, § 3octies, first paragraph, of the Act of 29 June 1981 were not read and are not archived. They are archived (social-security-principles-act-1981, p-b2cfedfe4385b85aac5c462e): among them a declaration drawn up or corrected ex officio under art. 22 of the 1969 Act, a Dimona not made in conformity, employment of non-EEA nationals without a valid residence or work permit, work conditions contrary to human dignity, work by a worker for whom contributions were not paid, and trading bans on the employer or its directors. These exclusions from a waiver are directly relevant to construction employers.",
+          "proposedCorrection": "Replace 'not archived'/'not read here' with a short summary of the § 3octies, first paragraph, situations citing p-b2cfedfe4385b85aac5c462e.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The fee amounts and waiver conditions set by royal decree are archived (royal decree of 28 November 1969, art. 54ter, p-06b84144933b9151e3ec49ff, and art. 55) and already recorded in lk-09cb3e22-78db-480e-9f33-f036186dc344 and lk-125e7a3c-5b54-40f5-9177-6df828745f37, but this proposition does not point to them, so a reader sees the fee as unquantified.",
+          "proposedCorrection": "Add a pointer (or, after migration to 1.2.0, IMPLEMENTED_BY-type relationships) to lk-09cb3e22-78db-480e-9f33-f036186dc344 (amounts) and lk-125e7a3c-5b54-40f5-9177-6df828745f37 (waiver).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35f772e8f248f90b23f82edb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b237185ca00571803517f4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce48f8bf9c2ce0e0b4b8a437",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424d09a327f43f5b968f6e03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2cfedfe4385b85aac5c462e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06b84144933b9151e3ec49ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9ac93800d2b330d3f15cf32f74ca6af7111b86e1bd3a7d39133c85f120e27f98",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 29 of the Act of 27 June 1969 applies to every employer subject to RSZ that files the art. 21 declaration, including Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "Art. 29 current text and its future-law version (arts. 21, 21/1 and 21/2 from 1 January 2028, Act of 30 May 2026, art. 117) are quoted and dated correctly; the three-month appeal is entailed. Only minor completeness points."
+    },
+    {
+      "propositionId": "lk-da21432f-bb3d-45d2-b8de-f4257d203351",
+      "inputSha256": "57866b3e301dfa2c38741ec0810eda73abdc6a83a323153977fe4b694c3843f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "evidenceIds": ["e5", "e6"],
+          "explanation": "The § 3 exception says the art. 38, § 3novies amount 'is not archived here and stays unknown'. The Act of 29 June 1981 is archived (p-bd5f5165c1b500f2e87a06f7): § 3novies sets a ceiling of EUR 3,169 per calendar year, per worker, per employer, linked to the health index of November 2012 and adjusted every 1 January by formula, and makes the benefits subject to a special employer contribution of 33 pct. and a worker solidarity contribution of 13.07 pct. up to that ceiling. The indexed amount for a given year is not in the archive, so 'unknown' remains right for the current value, but the base amount, the formula and the special contributions are known. The Justel annotations on § 3novies include a 2012 insertion with a repeal note whose exact scope was not resolved here.",
+          "proposedCorrection": "State the § 3novies base ceiling (EUR 3,169, health index November 2012, adjusted yearly on 1 January) with p-bd5f5165c1b500f2e87a06f7, keep the current indexed amount unknown, and note that the excluded benefits bear the special 33 pct./13.07 pct. contributions instead of ordinary contributions.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8376d1754d4c32ad1275def3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-810194da1ba63880aac46468",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9f25d3289a96e8c88a923d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd5f5165c1b500f2e87a06f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 12 April 1965 on the protection of wages, art. 2 (wage concept; not checked here)"
+      ],
+      "attestation": {
+        "propositionSha256": "57866b3e301dfa2c38741ec0810eda73abdc6a83a323153977fe4b694c3843f2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 14 of the Act of 27 June 1969 sets the contribution base for every RSZ employer, including Belgian construction employers; the CBA 90 bonus exclusion can apply to them, while the flexi and hospitality items are of marginal relevance.",
+        "blind": true
+      },
+      "notes": "All four exclusions (§§ 3, 3bis, 3ter, 3quater) are quoted correctly from the consolidated text updated to 2 July 2026 with their in-force annotations. The royal-decree exclusions (royal decree of 28 November 1969, art. 19) are recorded in separate propositions and are not a defect here."
+    },
+    {
+      "propositionId": "lk-f94c098d-3b39-4c9e-93ba-138f5b78125b",
+      "inputSha256": "dc056774699e6e6d4dfbcdf295b741f130e8ecd29e084e08e322da15471d95ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e3"],
+          "explanation": "The timing says only that the declaration must reach RSZ 'within the term set by royal decree', and the limitation says the implementing royal decrees were not verified. The term is archived (royal decree of 28 November 1969, art. 33, § 2: last day of the month after each calendar quarter) and recorded in lk-9d5518bd-6606-4cc6-afa6-7e339410cca4, which is not referenced.",
+          "proposedCorrection": "Add a pointer to lk-9d5518bd-6606-4cc6-afa6-7e339410cca4 for the quarterly filing term, as is done for lk-f887d4ab-8b6f-499d-8f86-9b56a3cb2d2f.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e5ec0f9518e38143ae735d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50a41960f35e6899e3c677ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31a0e28fbd07833821a9bfa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cef6b972d7891dd06e51c068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-671e9215b59ab1a41035326c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0189465e4133c72be59aba2c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dc056774699e6e6d4dfbcdf295b741f130e8ecd29e084e08e322da15471d95ca",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 21 of the Act of 27 June 1969 obliges every employer subject to social security, including Belgian construction employers, to register with RSZ and file the quarterly declaration.",
+        "blind": true
+      },
+      "notes": "Art. 21 is current and quoted correctly; the art. 21/2 future-law pointer (optional monthly transfer from 1 January 2027, mandatory from 1 January 2028, Act of 30 May 2026, art. 115) is accurate and kept out of the claim."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 27,
+      "detail": "exit 0; 6252 propositions; warnings only for unrelated version windows; none for this package"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "exit 0; 6252 records, 162 edges, 0 errors, 4 unrelated warnings"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

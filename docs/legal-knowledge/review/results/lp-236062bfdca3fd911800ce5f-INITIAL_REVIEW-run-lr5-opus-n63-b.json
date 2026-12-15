@@ -1,0 +1,717 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-236062bfdca3fd911800ce5f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n63-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4b5382458e600dfd6fd5f9211e623398131f05a2",
+  "startedAt": "2026-12-11T06:21:00Z",
+  "completedAt": "2026-12-11T06:25:26Z",
+  "assigned": [
+    "lk-8df52547-763d-48ee-aba1-08d1ddbd4c8f",
+    "lk-9132f0da-bb03-46cb-b092-680a282d0f9b",
+    "lk-9d5518bd-6606-4cc6-afa6-7e339410cca4",
+    "lk-c26bff5b-7b49-4d24-9548-fb84f698308f",
+    "lk-c2a518e1-854c-4fdb-9f7d-4a47514c5657",
+    "lk-d3b40283-fe16-4362-945e-4a141fbf269f",
+    "lk-d6771400-87e6-4406-bcc4-d9912ae73007",
+    "lk-de47108d-97c3-4a51-9fb2-8ba31937c103",
+    "lk-e29db205-87ed-497b-b1dc-45c80714fc41",
+    "lk-efcbca33-67b6-4dd6-be8c-bef67414e55c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8df52547-763d-48ee-aba1-08d1ddbd4c8f",
+      "inputSha256": "feaf7c55bf000522d95952fc921a927d4758b5b94970c08a8471797b05c26b3c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e3eef37f1c437e07ceb8fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6af628efe49e0bbd53dfb359",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8363fba96cb38cd32bd592c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d34f6e5d72c90a30c98b5148",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-7c6c2126877ad1e46e68d0f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "feaf7c55bf000522d95952fc921a927d4758b5b94970c08a8471797b05c26b3c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 19 para. 2, 4deg applies to every employer under the 1969 Act; the not-fixed-workplace mobility allowance is the PC 124 construction case.",
+        "blind": true
+      },
+      "notes": "Art. 19 para. 2, 4deg read in the consolidated text (updated to 17-07-2026). Footnote 30 belongs to art. 19's own footnote list (KB 2024-05-18, in force 01-07-2024); footnotes 31-33 change other points, so the EUR 0.1929 cap is current. Condition a) annulled (RvS 103.050) correctly flagged. The protocol-agreement alternative in b) concerns public enterprises outside the CAO Act and is not relevant to a PC 124 employer."
+    },
+    {
+      "propositionId": "lk-9132f0da-bb03-46cb-b092-680a282d0f9b",
+      "inputSha256": "803719271c0b864247e7763278f25ef5badff7b4ebfddcdb8f9209af9042f0d3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says no article read requires notifying the dates to the social inspection and that Work Rules Act art. 15 was not analysed. Art. 15 is in the archived work-rules-act-1965 text: 'Bovendien zendt de werkgever binnen acht dagen na de inwerkingtreding van het reglement en de wijzigingen ervan, een afschrift daarvan aan de ambtenaar door de Koning aangewezen krachtens artikel 21.' Art. 14, 2deg, p only exempts a change of the collective-holiday dates from the procedure of arts. 11 to 13, not from art. 15. So the Securex step 'notify the social inspection' has a binding basis with an 8-day deadline after the change enters into force, which the proposition omits and denies. The identity of the official designated under art. 21 (social law inspection) is in an implementing decree that is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Cite Work Rules Act art. 15 (archived, paragraph starting 'Bovendien zendt de werkgever binnen acht dagen'): the employer sends a copy of the work-rules amendment that sets the collective holiday dates to the official designated under art. 21 within eight days of its entry into force. Add this as a timing item, replace the sentence 'no article read requires notifying the dates to the social inspection', and keep the designated official's identity as unverified (decree not archived).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 63 is read in annual-holidays-royal-decree-1967, whose Justel text is updated only to 18-10-2023; later changes to art. 63 cannot be excluded from the archive.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12", "e13"],
+          "proposedCorrection": "Add a limitation that the archived royal decree of 30 March 1967 is consolidated to 18 October 2023 only.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-420795f7bfbb372704281c24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d5ded66f39bfc38f0b5c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7a561e3a2ce35281ad9af54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f1af842e6b37c7c8c4e78eb",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-7a90060d276b8247efb803d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0397a79e945492870dc25f2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83fbcc521b5b16f817cf2bb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-580ccf2ae5512c0da658a840",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0fb7dea9cf960da2579317a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a6b6819cf7134e8e15dd991",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d89369029b92ffd3f9ef8ca1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbbca404931d15a887411039",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "pc124-building-holiday-2027: PC 124 decision under art. 63, EXISTENCE_UNCONFIRMED, not archived",
+        "Royal decree designating the official under Work Rules Act art. 21: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "803719271c0b864247e7763278f25ef5badff7b4ebfddcdb8f9209af9042f0d3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 employers fix collective holiday closures through the work rules; Work Rules Act and RD 1967 art. 63 apply to them.",
+        "blind": true
+      },
+      "notes": "Securex is secondary and attributed as such; the legal basis (Work Rules Act art. 6 para. 1, 10deg b and art. 14, 2deg p; art. 63 RD 30 March 1967) matches the quotes, and the 31 December point and the unknown PC 124 decision are correctly bounded. Art. 15 of the Work Rules Act (also read outside the bundle passages, in the archived HTML) supplies the binding basis and deadline for the notification step. Art. 64 RD 1967 (one-week and two/three-week blocks between 1 May and 31 October) also governs collective measures and could be linked."
+    },
+    {
+      "propositionId": "lk-9d5518bd-6606-4cc6-afa6-7e339410cca4",
+      "inputSha256": "9deb2442b9417fb6b97ca236ffe6913f0d77893248a8359f09b83d20ab953cc9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 33 para. 1 (RSZ assigns a registration number within eight days of the registered request) is an RSZ duty, not a condition of the employer's quarterly declaration deadline; listing it as a condition mixes actors.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move the registration-number sentence to limitations as context (actor RSZ) or drop it; keep the eight days only there.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0189465e4133c72be59aba2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a23de48b22f3a18cfcd429b6",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b92b94c3677ea3007097cfe9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9deb2442b9417fb6b97ca236ffe6913f0d77893248a8359f09b83d20ab953cc9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every employer liable for RSZ contributions, including construction employers, files the quarterly declaration.",
+        "blind": true
+      },
+      "notes": "Art. 33 para. 2 quotes, the 14 working days (KB 2012-07-02, in force 01-06-2012), five-year retention and no-staff notice all match the text updated to 17-07-2026. Art. 35bis derogates for indemnities and arrears (separate deadlines), outside this proposition. The monthly art. 21/2 transmission (Programme Act 2026) is a separate declaration; its interaction remains a stated limitation."
+    },
+    {
+      "propositionId": "lk-c26bff5b-7b49-4d24-9548-fb84f698308f",
+      "inputSha256": "d727988b59bbe010ea430ce7afa6b19bd68309b5bb4e155e135cfbf89630f9f3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31eb33aa4714c070f7f2c9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c6c2126877ad1e46e68d0f9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e5b4ea8013efe96c543edc68",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-eaa01d816f871706b590a854",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d727988b59bbe010ea430ce7afa6b19bd68309b5bb4e155e135cfbf89630f9f3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 19 para. 2 applies to all employers under the 1969 Act, including construction employers providing tools and work clothing.",
+        "blind": true
+      },
+      "notes": "5deg and 6deg are original wording without amendment markers, so 1 January 1970 is right; no other provision of the archived decree mentions tools, work clothing or board and lodging. Whether 'far from home' qualifies only board and lodging is as ambiguous in the text as in the proposition."
+    },
+    {
+      "propositionId": "lk-c2a518e1-854c-4fdb-9f7d-4a47514c5657",
+      "inputSha256": "6e9cab224c01fc7fe76dda0872cb5f38336f940793e1925fa8d72adcabad307e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Timing says the rule is in force since 1 January 1970, but both paragraphs were inserted later: para. 1 first sentence by KB 10-07-1973 and the flat 8% paragraph by KB 28-03-1975 (markers in the cited passage). The current wording is in force; only the historical date is wrong.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Replace 'decree in force since 1 January 1970' by: first paragraph as inserted by royal decree of 10 July 1973 and 8% paragraph as inserted by royal decree of 28 March 1975 (effective dates not shown in the consolidated text).",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31eb33aa4714c070f7f2c9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6af628efe49e0bbd53dfb359",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e5b4ea8013efe96c543edc68",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-eaa01d816f871706b590a854",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6e9cab224c01fc7fe76dda0872cb5f38336f940793e1925fa8d72adcabad307e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 manual workers' holiday pay is paid by the holiday fund, so the 8% flat rule applies to their employers.",
+        "blind": true
+      },
+      "notes": "Quotes and the 8% quantity match art. 19 para. 1; art. 21 para. 3 of the same decree confirms the percentage is added to the wage each quarter or when due. White-collar and supplementary holiday-pay rules are correctly scoped out."
+    },
+    {
+      "propositionId": "lk-d3b40283-fe16-4362-945e-4a141fbf269f",
+      "inputSha256": "14c88d0ecfa281b192e1454d52b568f26e19dd1b8335cef3f26c1c490e369089",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 19quater para. 1, second paragraph: eco-cheques granted in replacement or conversion of wage, premiums, benefits in kind or any other benefit are outside para. 2 (always wage), with the counter-exception for eco-cheques replacing non-contributory meal vouchers. The title says eco-cheques are not wage 'only if' the listed conditions are met, but the exceptions array is empty, so a substituted eco-cheque meeting every listed condition would wrongly read as exempt.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception quoting para. 1, second paragraph ('Indien een ecocheque werd of wordt verleend ter vervanging of ter omzetting van loon ... is para. 2 niet van toepassing') and its counter-exception for replaced non-contributory meal vouchers (footnote 2, KB 2012-01-20, in force 01-10-2011).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Para. 2 requires electronic eco-cheques to meet all listed conditions at the same time, and any that does not is wage. The proposition, framed as an exhaustive 'only if', omits 5deg (no exchange for cash), 7deg (gross amount on the pay slip), 8deg (balance and validity viewable), 9deg (only a jointly approved issuer) and 10deg (no cost to the worker except theft or loss, capped). It also drops the limit on the individual-agreement route in 1deg: allowed only when no CAO can be concluded for lack of a union delegation or for a staff category not usually covered by one, and not above the amount of a CAO in the same company.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e8"],
+          "proposedCorrection": "List all cumulative conditions of para. 2 (1deg to 10deg as in force), state the fallback limits of the individual agreement, and change the title from an exhaustive 'only if' list to the main conditions plus 'and the other cumulative conditions of para. 2'.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The 24-month validity has a one-time reactivation within three months of expiry giving three more months (footnote 9, KB 2022-11-22, in force 01-12-2022); not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Mention the one-time reactivation (three months) in timing.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a2eaf8e54e41145fe7ae473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07b3d2990cf0800dbe7b6f71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baae330effe622dcc1d59cd0",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-24bfc322aa12f17f5075c825",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-fa0dc80aa82c0bd75bc3888c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-390c85ab44cfae2b887dd1b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9967b8fb2f8602d2ba767ce0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ba72f00b8fe57a147ab554b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ba1728f2a5eda621a63fb89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdd8aad6fcd5f27157c0497b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-1fa3e03fc7828621cdb9f92b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72626e88560c1320dd710dba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-078bc36012699945ab3a048e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c8c41ec594c56cff3fc5e8f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1edbaaf037d1fddbc033c6c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-784379ba8348ceafc2de85bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15d3e96dc609065281927e5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba66c865b45a030a31288ab4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eb9b22483b791b64c14a430",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "14c88d0ecfa281b192e1454d52b568f26e19dd1b8335cef3f26c1c490e369089",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 19quater applies to any employer granting eco-cheques; PC 124 sector eco-cheques ended in 2026 but PC 200 staff and company schemes remain.",
+        "blind": true
+      },
+      "notes": "Quoted amounts (EUR 10, EUR 250), 24 months, name condition, footnote 8 (KB 2022-03-31, in force 01-01-2022) and the 98/12 list from 1 June 2026 (KB 22-03-2026, Gazette 01-04-2026) are correct. The defect is completeness: the title presents an exhaustive 'only if' list that omits the para. 1 substitution exception and several cumulative para. 2 conditions."
+    },
+    {
+      "propositionId": "lk-d6771400-87e6-4406-bcc4-d9912ae73007",
+      "inputSha256": "cd601557a54bc7ca663cfc8a388744ab14a0424346c2f9c390686549fcfcaa33",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The timing item cites para. 2 (added from 1 January 2014), but its content is not stated: para. 1 does not apply to the persons in art. 1bis of the Act of 27 June 1969 (art workers without authority, archived social-security-act-1969). Not relevant to construction, but the exception list should be complete.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the exception: para. 1 does not apply to persons covered by art. 1bis of the Act of 27 June 1969 (art workers), para. 2 inserted by KB 2014-03-26, in force 01-01-2014.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a038692009c04d63cc8e40c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-105cdcc27d1557d8fa0ea296",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b82033424c8310bedcc9efd9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cd601557a54bc7ca663cfc8a388744ab14a0424346c2f9c390686549fcfcaa33",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 36 applies to any third party paying part of a worker's wage, which can include construction sector funds.",
+        "blind": true
+      },
+      "notes": "Substitution, release conditions and the gross-amount fallback match art. 36 para. 1. Whether Constructiv/FBZ payments fall under art. 36 is correctly left open."
+    },
+    {
+      "propositionId": "lk-de47108d-97c3-4a51-9fb2-8ba31937c103",
+      "inputSha256": "6b528fc23abfe6f692f7465d869b0233cc46025149f022eb8d52b1adc39f6a73",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 28 applies to 'de leerlingen bedoeld bij artikel 4'. Art. 4, as replaced by KB 2014-06-29 (in force 01-07-2015, 'zie ook art. 3' of that decree), now reads: 'De toepassing van de wet wordt beperkt tot de regeling betreffende de jaarlijkse vakantie van de werknemers, wat de leerlingen betreft, en dit tot 31 december van het jaar waarin ze de leeftijd van achttien jaar bereiken.' So the art. 28 minimum daily wage now only matters for the annual-holiday contributions of apprentices up to 31 December of the year they turn 18. The proposition reads as a general apprentice contribution base and does not state the restriction.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Quote art. 4 (in force 01-07-2015) and limit the actor and action to apprentices in the art. 4 sense, covered only for the annual-holiday scheme until 31 December of the year they reach 18. State that older apprentices fall outside art. 4 and art. 28, and record the transitional art. 3 of KB 2014-06-29 as unread.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 20 now holds both the daily board-and-lodging flat amounts (EUR 0.55, 1.09, 0.84, 0.74) and yearly ICT flat amounts (para. 2, 2deg); 'total of the art. 20 flat-rate benefits in kind' as a daily minimum is ambiguous unless tied to the daily amounts of para. 2, 1deg.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note the current art. 20 para. 2, 1deg daily amounts (EUR 3.22 a day in total) and that the yearly ICT amounts of 2deg are not daily.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba18720a9350ae81bfd22f77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4eb89013d129337cb6b404b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-fa5f6c1d291586724676f374",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 29 June 2014 (KB 2014-06-29/21), art. 3 transitional provision: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "6b528fc23abfe6f692f7465d869b0233cc46025149f022eb8d52b1adc39f6a73",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies train apprentices; art. 28 applies only to the limited art. 4 group.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 28; para. 2 and 3 wording from 01-01-2003 is correct. Art. 4 and art. 20 were read in the archived consolidated text outside the bundle passages."
+    },
+    {
+      "propositionId": "lk-e29db205-87ed-497b-b1dc-45c80714fc41",
+      "inputSha256": "987c98c23da77455f0ab369cdbe7df81efae69e022185b1efc9e17015162a2b8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The proposition states without qualification that social security is extended to students under a student employment contract (art. 3, 8deg). Art. 17bis para. 1 of the same decree withdraws those students from the Act for 650 declared hours of student work per calendar year, during periods of non-compulsory attendance, provided the employer made the Dimona declaration ('Aan de toepassing van de wet worden onttrokken, de studenten ... gedurende 650 aangegeven uren studentenarbeid per kalenderjaar'). Contribution liability for a construction company hiring students is materially different.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add an exception citing art. 17bis para. 1 (650 hours, non-compulsory attendance periods, Dimona condition; the student solidarity contribution in the following articles), or narrow the title to 'subject to the restrictions of arts. 17bis ff.'.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor text names the 'enterprise that uses temporary agency workers', but art. 3, 3deg extends the Act to the persons who set the temps to work and pay them (the agency), not to the user. The action text gets this right.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Name the actors as the temp agency (3deg), the trader entrusting the work (4deg), the principal undertaking (5deg) and the student's employer (8deg); drop 'enterprise that uses temporary agency workers'.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3436fe5c8bfbd526be0c314a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31eb33aa4714c070f7f2c9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72248895191518327206ee67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c2bea17a663b6ab564b6d45",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e5b4ea8013efe96c543edc68",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-eaa01d816f871706b590a854",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "987c98c23da77455f0ab369cdbe7df81efae69e022185b1efc9e17015162a2b8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies use agency workers, students and subcontracted goods carriers, so art. 3 bears on them.",
+        "blind": true
+      },
+      "notes": "Quotes for 3deg, 4deg, 5deg and 8deg match the text; 4deg and 5deg date from KB 15-06-1970, consistent with the timing caveat. Art. 17bis read in the archived consolidated text outside the bundle passages."
+    },
+    {
+      "propositionId": "lk-efcbca33-67b6-4dd6-be8c-bef67414e55c",
+      "inputSha256": "9d40116118c9a5591d654eac672ba9938ce3c0e802a03eb70a46668440b3ae8b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Timing says footnote 9's date was not checked. Art. 19's own footnote list (p-8363fba96cb38cd32bd592c3) gives (9) KB 2018-07-03/02, in force 01-01-2017, so the current amounts apply from 1 January 2017. Footnotes 31-33 do not touch 14deg.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e8"],
+          "proposedCorrection": "State that the EUR 40/120/1,000/245 amounts were set by royal decree of 3 July 2018, in force 1 January 2017 (footnote 9 in p-8363fba96cb38cd32bd592c3), and add that passage as evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c6c2126877ad1e46e68d0f9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-6af628efe49e0bbd53dfb359",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-8363fba96cb38cd32bd592c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9d40116118c9a5591d654eac672ba9938ce3c0e802a03eb70a46668440b3ae8b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 19 para. 2, 14deg applies to every employer under the 1969 Act, including construction employers.",
+        "blind": true
+      },
+      "notes": "All amounts, occasions and the gift-voucher conditions match 14deg in the text updated to 17-07-2026; the expired 2020-2021 extensions are correctly scoped out."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17,
+      "detail": "exit 0; warnings only, none for the ten assigned propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6240 records, 162 edges: 0 errors, 4 warnings (other propositions), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  },
+  "notes": "Blind initial review (claim fence 397). Results, research-results and pilot folders not opened; no git history commands. Sources read from archived legal-sources HTML converted to text in the private scratch dir."
+}

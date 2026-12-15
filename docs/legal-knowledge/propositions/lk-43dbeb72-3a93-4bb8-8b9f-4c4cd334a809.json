@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-43dbeb72-3a93-4bb8-8b9f-4c4cd334a809",
+  "kind": "obligation",
+  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) arts. 122, 124 and 134 (placed in the low-voltage connection sections): connection works are done under the DSO's responsibility in consultation with the owner, who may do preparatory or finishing works on private land (not the branch itself) as specified in the project or offer; the DSO may require the building owner to make the wall opening and dig the trench for the connection cable following its instructions; the cable is mechanically protected over its whole length by a PVC, PE, fibre-cement or equivalent duct; the owner seals the wall passage water- and gas-tight, keeps the walls tight and the cable accessible",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-b38203e621274e5bab43b4a6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 122. Les travaux de raccordement sont réalisés sous la responsabilité du gestionnaire du\nréseau de distribution, en concertation avec le propriétaire de l'immeuble concerné.\nToutefois, tout ou partie des travaux préparatoires ou de finition en terrain privé, à l'exclusion de la\nréalisation du branchement, peuvent être réalisés par le propriétaire de l'immeuble concerné. Ces\ntravaux sont, selon qu'il s'agit d'un raccordement en haute ou en basse tension, spécifiés dans le projet\nde raccordement ou dans l'offre de raccordement."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-e63e0177c4adc251fc31c2b7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 124. Le gestionnaire du réseau de distribution peut imposer au propriétaire de l'immeuble\nconcerné de prendre en charge le percement dans le mur et le creusement de la tranchée pour\nl'installation du câble de raccordement, et ce, conformément aux indications du gestionnaire du réseau\nde distribution."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-e63e0177c4adc251fc31c2b7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le câble doit être protégé mécaniquement sur toute sa longueur au moyen d'un tuyau de protection\nen PVC, PE, fibres de ciment ou autres moyens au moins équivalents.\nLe passage dans le mur est obturé par le propriétaire de l'immeuble de manière à le rendre étanche à\nl'eau et au gaz."
+    },
+    {
+      "id": "e4",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-fdc966afadeb916f37802299",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 134. Le propriétaire du bien immeuble veille à maintenir l'étanchéité des murs concernés. Il\nveille également à maintenir dans sa propriété l'accessibilité du câble de raccordement, et prend les\nprécautions nécessaires pour éviter tout accident."
+    }
+  ],
+  "actor": {
+    "text": "Building owner and the contractor it hires for the civil works of a low-voltage connection; the DSO directs.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Make the wall opening and trench as instructed by the DSO when it so requires, protect the cable with a duct over its whole length and seal the wall passage water- and gas-tight.",
+    "evidenceIds": ["e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "Works are under the DSO's responsibility; the owner may do preparatory or finishing works on private land, but never the branch itself.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Afterwards the owner keeps the walls tight and the cable accessible on its property and takes precautions against accidents.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
+    "Arts. 122 to 124 are in section 5.3 (low-voltage connection procedure) and art. 134 in section 6.4 (use and maintenance of low-voltage connections), although art. 122 itself mentions high- and low-voltage connections; whether the duct must be placed by the owner or the DSO is not stated in the quote. Art. 123 (DSO approves the route and the position of the connection elements) is context not quoted.",
+    "These are concrete site tasks a contractor's work order could list for a connection job.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": null
+}

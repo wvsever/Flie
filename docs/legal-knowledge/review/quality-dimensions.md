@@ -1,0 +1,83 @@
+# LR7 — Belgian legal knowledge scope and proposition quality
+
+Status: specified on 12 December 2026; LR7-A inventory executed, LR7-B assessment infrastructure implemented and validated in [the execution report](lr7-b-quality-assessments.md). [LR7-C](lr7-c-reconciliation.md) and [LR7-D](lr7-d-remediation.md) are in progress. [LR7-E retrieval modes and LR7-F's remote operations](lr7-e-retrieval.md), including remote submission of assessments, are implemented; LR7-G remains planned. [ADR 0061](../../adr/0061-belgian-legal-knowledge-quality.md) · [Factory](README.md) · [Protocol](review-protocol.md) · [Delivery plan](implementation-plan.md).
+
+## Scope and invariants
+
+Belgium is permanent; construction is the first product domain, not the boundary of the legal corpus. Later Belgian domains (for example cleaning, maintenance, logistics, employment agencies or manufacturing) are candidates only. Preserve reusable legal context without proactively researching entire future industries. LR5 stabilization continues: no routine proposition growth, no weakened gates, no unsupported legal claims, no runtime compliance changes.
+
+## Assessment contract
+
+Implement a versioned quality assessment extension to the existing review-result protocol, or a separately schema-validated assessment record linked to a review result if necessary for compatibility. Prefer the latter if a protocol change would invalidate existing remote requests. Store assessments on the reviewed digest, not as freely editable flags in proposition JSON. A generated quality projection is for retrieval and metrics, never authoritative over source evidence or review results. CamelCase keys; enum values below; unknown is explicit. Do not silently reinterpret legacy statuses or digest algorithms.
+
+| Dimension | Values / authoritative input |
+|---|---|
+| correctness | CORRECT, INCORRECT, PARTIALLY_CORRECT, UNVERIFIED, DISPUTED |
+| contextCompleteness | COMPLETE, PARTIAL, MISSING, UNKNOWN; use existing coverage and verified full-context review |
+| evidenceCompleteness | COMPLETE, PARTIAL, MISSING, CONTRADICTORY, UNKNOWN; exact quotation validation is necessary but not sufficient |
+| legalForce | IN_FORCE, FUTURE, REPEALED, EXPIRED, ANNULLED, UNKNOWN; derive from evidence-backed legalValidity and explicit assessment date, not publisher version dates |
+| applicability | VERIFIED, PARTIAL, UNKNOWN, NOT_APPLICABLE; reuse existing applicability, assessed for named facts, actor and jurisdiction |
+| atomicity | ATOMIC, COMPOUND, UNKNOWN |
+| uniqueness | UNIQUE, DUPLICATE, OVERLAPPING, UNKNOWN; duplicates require semantic review and canonical ID |
+| logicalCompleteness | COMPLETE, PARTIAL, AMBIGUOUS, UNKNOWN; use existing semanticClaims when supported |
+| productRelevance | per domain: DIRECT, CONDITIONAL, INDIRECT, CONTEXTUAL, IRRELEVANT, UNKNOWN |
+| reviewStatus | computed PENDING, IN_REVIEW, PASSED, FAILED, STALE, BLOCKED from existing policy, ledger and results; do not store as editable claim |
+
+Every assessed dimension includes a rationale, evidence/passage IDs or explicit missing-source references, reviewer session and result reference, proposition digest, dependency digests, policy/schema versions and as-of date. Distinguish machine-derived facts from independent semantic judgments. COMPLETE is only for a stated reviewed scope; do not claim exhaustive law coverage. A material unresolved exception prevents an unqualified correctness assessment of the whole rule. Keep disagreements visible and prevent optimistic last-writer-wins; unresolved conflicts stay disputed/unknown. A changed relevant digest invalidates the affected semantic assessment.
+
+Separate legal sector applicability from product relevance. Reuse applicability's supported legal predicates; optional sector classifications should carry versioned NACE-BEL codes, joint committee IDs, activities and actor types, with evidence or unknown status. NACE and PC/CP codes are not standalone legal triggers. Use a stable product-domain registry with construction as current, future domains as uncommitted; absence means UNKNOWN, not irrelevant. Keep phase/priority operational, never weaken policy by lowering priority. No new core schema version unless new substantive fields are necessary; preserve old digests or define a new documented version and require new review.
+
+## Findings and remediation
+
+Reuse existing severity, affected path, evidence, disposition and resolution fields. Add optional structured subcodes through a versioned schema; map to existing primary codes so older results stay valid.
+
+| Existing code | Proposed subcodes |
+|---|---|
+| EVIDENCE | MISSING_SOURCE, INSUFFICIENT_EVIDENCE, EXTRACTION_ERROR |
+| COVERAGE | MISSING_CONTEXT, MISSING_DEFINITION |
+| EXCEPTIONS | MISSING_EXCEPTION |
+| CONDITIONS | MISSING_CONDITION |
+| MODALITY | INCORRECT_INTERPRETATION |
+| CURRENCY | OUTDATED_LEGISLATION, INCORRECT_LEGAL_FORCE |
+| ACTOR / SCOPE | INCORRECT_ACTOR / INCORRECT_SCOPE |
+| QUANTITY / TIME | INCORRECT_QUANTITY / INCORRECT_TIMING |
+| LOGIC | AMBIGUOUS_LOGIC |
+| AUTHORITY | AUTHORITY_MISMATCH |
+| ATOMICITY | NON_ATOMIC |
+| GRAPH | DUPLICATE, MISSING_DEPENDENCY |
+| RELEVANCE | OUTSIDE_PRODUCT_SCOPE |
+| EVIDENCE / AUTHORITY | CONTRADICTORY_SOURCES, with existing CONFLICT disposition |
+
+STALE_REVIEW is a computed state/reason rather than a legal finding. Allow multiple findings per record. Relevance-only findings are not legal correctness defects; if a proposition falsely claims construction applicability, that is a separate SCOPE defect. Preserve open material findings, evidence and resolution history.
+
+Route incorrect/incomplete claims to correction/full-context review; missing sources to acquisition; outdated claims to historical/successor verification; duplicates to semantic merge; valid context/future-sector records to explicit classification; genuinely irrelevant or non-substantive content to excluded retrieval. Missing evidence is not a reason to fabricate a claim. Use claims/fences and independent final-digest reviews; no fabricated attestations, no bypass of existing policy 2.1.0 or subsequent stricter policy.
+
+## Legacy rejection reconciliation
+
+First generate a read-only inventory pinned to main, including full ID, current digest, priority, lifecycle, formal status, decision notes/report, candidate reasons and unresolved evidence. The 12 December snapshot had 1,209 rejected records, including 96 P0/P1; these are reference counts only, recompute at execution. Mechanical classification of notes is a triage suggestion, never a legal finding or approval. Keep unmatched/ambiguous reasons UNKNOWN; report them. Review P0/P1 rejected records first, then remaining records by material construction relevance. Do not force irrelevance into actionable claims. Preserve original REJECTED decisions as immutable history; only an authorized independent reviewer may record a new formal decision through the existing process. No blanket reset or bulk promotion. A migration or status-only change must not make a record factory-ready. A legal correction requires new digest and independent review, with existing graph/evidence checks. Retain historical or replacement relationships and source versions.
+
+## Agent retrieval and metrics
+
+Generate compact, deterministic, searchable proposition metadata rather than loading the full corpus. Include ID, title, legal actor, authority, jurisdiction, applicable dates, per-domain relevance, quality/readiness, restrictions, dependencies and pointers to original JSON/evidence. Follow graph edges and source references on demand; use the full-context bundle for review. Avoid replicating the source archive or embedding private data. Do not infer applicability from search rank or relevance.
+
+Define separate computed retrieval modes: actionable research (active, factory-ready, legal applicability confirmed for the scenario, in force as of query date, evidence/context adequate); contextual research (verified legal content with explicit actor/sector limits; not a duty of the user); historical research (explicit past period and successors); restricted research (unverified, disputed, stale, blocked or rejected; reviewer-only/diagnostic, never affirmative advice); excluded irrelevant/non-substantive. Under the existing gate REJECTED stays restricted; contextual release requires independent reassessment and a versioned policy decision, not a bypass. No mode is a compliance certification or permission to create an executable rule; ADR 0025 still applies. Unknown facts cannot yield a compliance pass or fail.
+
+Report counts/denominators per dimension, explicit unknowns, rejected-reason coverage, verified vs suggested classifications, open material findings, stale assessments, evidence/graph checks, restricted reasons, duplicate dispositions, readiness by domain/priority, and residual major defects in independent audits with sample size and uncertainty. Distinguish correctness assessment coverage from measured accuracy. Raw proposition count and reduced rejection count are not performance targets.
+
+## Ordered implementation tickets and acceptance
+
+| Ticket | Deliverable | Acceptance |
+|---|---|---|
+| LR7-A | Read-only inventory and assessment schema/version decision | Pin baseline; reconcile every rejected ID; legacy schema/results and digest fixtures unchanged; no mutations |
+| LR7-B | Versioned assessments, subcodes and quality projection | Multi-dimensional fixtures; missing/unknown preserved; scope-only rejection not incorrect; conflict and stale dependency detection; policy unchanged |
+| LR7-C | Rejected P0/P1 triage and pilot | Recompute population; inspect primary evidence and context; independent assessments; no auto-promotions; account for every selected ID |
+| LR7-D | Remediation and remaining rejected inventory | Prioritize material construction defects, missing sources and stale reviews; explicit deferral of future domains; preserve history and graph; independent final review |
+| LR7-E | Compact retrieval index and query filters | Deterministic output; domain/date/actor filtering; test that incorrect, stale, rejected and disputed records cannot support affirmative answers; valid contextual and historical records labelled |
+| LR7-F | Factory metrics, local/remote interface and CI | Reuse existing allowlisted remote operations or versioned additions; schema validation, fenced requests, append-only results, deterministic reports and lightweight synthetic tests; no model calls in CI |
+| LR7-G | Independent scenario audits and rollout | Test positive/negative/unknown facts, cross-industry relevance, missing context, future/repealed versions and conflicts; report residual defect rates; aim below 1% in representative P0 audits, not a guaranteed accuracy claim |
+
+Start LR7-A now without interrupting LR5. Each ticket has an isolated PR, exact baseline and actual validation report; update this status only for completed work. Before release of a new retrieval mode, reconcile the policy and historical review compatibility. No future-sector feature work or bulk source acquisition is authorized.
+
+## Temporal validity of immutable assessments
+
+The quality projection includes `temporalValidity` for each validated sidecar: legal applicability date, linked review completion date, source verification date (unknown/null unless separately attested), bound proposition legal-validity verification dates, known transition boundaries, evaluated date, status and reasons. For legacy sidecars, cross-date reuse requires explicit verified temporal coverage of the record and bound dependencies, an unchanged source/dependency/proposition/policy binding, no crossed boundary and no unresolved transitional text. An unknown date or absent end/repeal coverage is not OPEN_ENDED. A projection does not rewrite `asOf` or the review result. LR7-C/D use the same validated projection predicate; old reports without temporal metadata retain the previous exact-date behavior. This is diagnostic temporal reuse, not a new approval or authorization of actionable retrieval. A newly acquired or unlinked legislative amendment still requires indexing and independent review; this increment detects transitions already represented in bound metadata, not arbitrary undiscovered legislation.

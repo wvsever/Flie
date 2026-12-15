@@ -1,0 +1,503 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-a1b6d251a681a45fbcd46c17",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r62-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4b5382458e600dfd6fd5f9211e623398131f05a2",
+  "startedAt": "2026-12-11T06:21:15Z",
+  "completedAt": "2026-12-11T06:25:23Z",
+  "assigned": [
+    "lk-00bdb5bb-4c66-4473-995d-4ae635f6144b",
+    "lk-0745d4b2-4a64-4082-a7e4-e1139f45080e",
+    "lk-09cb3e22-78db-480e-9f33-f036186dc344",
+    "lk-14f76993-3116-4502-9c21-5377d7196ed4",
+    "lk-4e4343ec-da0a-43b9-8482-2ca93f9730ba",
+    "lk-c7e77053-8c61-4952-bbf3-1abb50ff3f39",
+    "lk-d993ccb1-e6a9-4b31-9bed-ed0703845710"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00bdb5bb-4c66-4473-995d-4ae635f6144b",
+      "inputSha256": "a5ba28137966279c092dc09685a64fca90e1a1a39f4d9375205e67563072c296",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0189465e4133c72be59aba2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b92b94c3677ea3007097cfe9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f327d75a41e1d939a376f21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 28 November 1969 consolidated text is archived only up to the update of 17 July 2026; any later amendment or ministerial adaptation of the EUR amounts was not checked",
+        "Ministerial decrees adapting the EUR 4,000 and EUR 450 amounts under art. 34, third paragraph (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a5ba28137966279c092dc09685a64fca90e1a1a39f4d9375205e67563072c296",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 34 binds every employer liable for RSZ contributions, including a Belgian PC 124 construction employer, and its PC 124 carve-out is stated.",
+        "blind": true
+      },
+      "notes": "Checked against the full art. 34 text and amendment markers (KB 2013-12-08 from 1 January 2014, KB 2016-02-22 from 1 April 2016) and against art. 34bis and Dimona decree art. 5 (construction data). Thresholds, percentages, deadlines, the 450 carve-out and the art. 54bis proviso are entailed. No later amendment of art. 34 appears in the consolidation to 17 July 2026. No open-question entry is cited or needed."
+    },
+    {
+      "propositionId": "lk-0745d4b2-4a64-4082-a7e4-e1139f45080e",
+      "inputSha256": "829ef03b1339d4c3a7e707dcbb3e42feb172f6c542469ebd335be4f838c3f47c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b92b94c3677ea3007097cfe9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f327d75a41e1d939a376f21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a4cf5427c1de6606bdf70f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 28 November 1969 consolidated text is archived only up to the update of 17 July 2026; any later amendment or ministerial adaptation of the EUR amounts was not checked",
+        "RSZ instructions on applying art. 34bis para. 1 (one amount or per worker; not archived)",
+        "Ministerial adaptations of the EUR 700 amount (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "829ef03b1339d4c3a7e707dcbb3e42feb172f6c542469ebd335be4f838c3f47c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 34bis applies only to employers under the joint committee for construction (PC 124), the first audience of Flie.",
+        "blind": true
+      },
+      "notes": "Wording of paras 1, 2, 2/1 and 3 and their amendment markers (KB 2010-01-22, KB 2013-03-20, KB 2016-02-22) checked; the proposition keeps the per-worker question of para. 1 open as the text reads. Placing the RSZ-calculation and payment-allocation rules under exceptions is a classification nicety only. Unchanged in the consolidation to 17 July 2026."
+    },
+    {
+      "propositionId": "lk-09cb3e22-78db-480e-9f33-f036186dc344",
+      "inputSha256": "c1c49113487037aa00829fb110fdcbf28d117a69f17e3e2b29a58f34b9954329",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Timing says only that the article is in force since 1 January 2006, but the actor and the habitual-fault paragraph include the curator, inserted by KB 2010-02-21 with effect from 1 April 2010, and a paragraph of § 2 was repealed by KB 2018-03-18 with effect from 1 January 2016 (markers [1] and [2] in p-06b84144933b9151e3ec49ff). The current wording therefore dates from those amendments, not from 2006.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e5"],
+          "proposedCorrection": "Add to timing: the curator was added from 1 April 2010 (KB 2010-02-21, art. 1) and a paragraph of § 2 was repealed with effect from 1 January 2016 (KB 2018-03-18, art. 7); quote the two amendment markers.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a93b8289a9fdd8bd129daeba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06b84144933b9151e3ec49ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f18c1c947fd3f764a3caf647",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 28 November 1969 consolidated text is archived only up to the update of 17 July 2026; any later amendment or ministerial adaptation of the EUR amounts was not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "c1c49113487037aa00829fb110fdcbf28d117a69f17e3e2b29a58f34b9954329",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 54ter applies to every employer filing the quarterly DmfA, including a construction employer.",
+        "blind": true
+      },
+      "notes": "Amounts, the 5% definitions of incomplete and incorrect declarations, the ex officio indemnity and both § 2 triggers are entailed by art. 54ter; art. 54bis and art. 55 read as context. Only a MINOR timing completeness point."
+    },
+    {
+      "propositionId": "lk-14f76993-3116-4502-9c21-5377d7196ed4",
+      "inputSha256": "29a06fd80e6b3e61ba2d95058673945aa944569cf074dc9f7deb329b81041af8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9841dcaecd625a5d18945c4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc9a65f625a39ac31de4d5a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0554004cb249ebe2ca916014",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc86ecf9ac0ce8338ea73792",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08a05630b6aa10605fe3f154",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49aed2f0fe685be000c06c75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bc021509c7fef497ddff53a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02c4f78611e4566afe337b19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c8233c2371651663c90b01b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c6d9c1ef4f168a90d1c2d2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-498e993ec88d8c0ed4af380d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Programme Act (I) of 24 December 2002, arts. 336 to 344 (not archived)",
+        "Act of 16 October 2023 on various social security provisions (not archived)",
+        "Royal decree on transitional rules under Programme Act 2026 art. 107 (not archived)",
+        "Royal decrees fixing the first-recruitment forfaits and durations (not archived)",
+        "DmfA glossary of blocks and reduction codes (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "29a06fd80e6b3e61ba2d95058673945aa944569cf074dc9f7deb329b81041af8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The first-recruitment reduction is open to private-sector employers of workers under the Act of 27 June 1969, which includes construction employers.",
+        "blind": true
+      },
+      "notes": "Codes, the Voor/Vanaf 2026/3 headings, the block 90109 attribution and the footnote to block 90110 match both the 2026/4 snapshot and the 2026-12-08 table rows; the proposition is labelled as RSZ guidance, not law, and keeps the block from 2026/3 as unknown."
+    },
+    {
+      "propositionId": "lk-4e4343ec-da0a-43b9-8482-2ca93f9730ba",
+      "inputSha256": "0abe32bcf0535eee5e4fc373762c8d38ef4a693d41c83b86e0c963eb7e9e615d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The A/B head count does not say which workers are counted. RSZ states that flexi-job workers and occasional hospitality workers no longer count to determine the rank or to assess additional employment (p-42094ae3fe9bbe765188d735, an assigned passage), and that for this reduction workers in the listed excluded categories are treated as if they did not exist (p-c8581a6b2f190570fb5abe80). A reader could count apprentices, young people or students in A or B.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Add a condition: per RSZ, heads in A and B exclude the categories ignored for this reduction (flexi-job workers and occasional hospitality workers explicitly, and the other listed categories; see lk-c7e77053-8c61-4952-bbf3-1abb50ff3f39), quoting p-42094ae3fe9bbe765188d735.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5a850e48d5dcf47b7a707de7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c296d8562e725d52906fce08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3f853a046224e55715f4d22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42094ae3fe9bbe765188d735",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8581a6b2f190570fb5abe80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7db3218b2ecef5924e28cb03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b8d478b836f940b5f2a1141",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75fcdde9e0566e50485630a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9841dcaecd625a5d18945c4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c17a150c55c9bf7536ce6b24",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Programme Act (I) of 24 December 2002, arts. 336 to 344 (not archived)",
+        "Act of 16 October 2023 on various social security provisions (not archived)",
+        "Royal decree on transitional rules under Programme Act 2026 art. 107 (not archived)",
+        "Royal decrees fixing the first-recruitment forfaits and durations (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "0abe32bcf0535eee5e4fc373762c8d38ef4a693d41c83b86e0c963eb7e9e615d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The TBE counting rules of the first-recruitment reduction apply to any private-sector employer under the 1969 Act, including construction companies that form a technical business unit.",
+        "blind": true
+      },
+      "notes": "A/B test, 5 tolerance days, one-month maintenance, simultaneous and historical TBE rank rules, the worked example and the pre-2022 transitional exception are all entailed by the RSZ text and correctly labelled as guidance; the statutory TBE definition (Programme Act 2002, not archived) is not checked."
+    },
+    {
+      "propositionId": "lk-c7e77053-8c61-4952-bbf3-1abb50ff3f39",
+      "inputSha256": "dab70a11ed7a9ed6bf2393cdd127ce4d9fc2e3160d605b752b967d425fa2dccb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-48c21a68a699fcd695096989",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8581a6b2f190570fb5abe80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a850e48d5dcf47b7a707de7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c296d8562e725d52906fce08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3f853a046224e55715f4d22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-821dbb1eaacf0e73a035722e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78993d62a1de8d4d364c39c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe9d09387da200dce30b8a0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e4f8b45a5558ad840c3b83c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d55dcc8a4346241fd3c2485",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17c1b122e772fb3a2ca20fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Programme Act (I) of 24 December 2002, arts. 336 to 344 (not archived)",
+        "Act of 16 October 2023 on various social security provisions (not archived)",
+        "Royal decree on transitional rules under Programme Act 2026 art. 107 (not archived)",
+        "Royal decrees fixing the first-recruitment forfaits and durations (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "dab70a11ed7a9ed6bf2393cdd127ce4d9fc2e3160d605b752b967d425fa2dccb",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The new-employer test applies to private-sector employers of workers under the 1969 Act, including construction employers hiring their first workers.",
+        "blind": true
+      },
+      "notes": "New-employer and n-1 tests, excluded categories, the 27.5% performance rule and both TBE exclusions are entailed by the RSZ text; Programme Act 2026 arts. 104 and 108 checked against the Justel consolidation (no later change) and the erratum of 19 June 2026 (unrelated). Art. 342 itself is not archived, as the proposition states."
+    },
+    {
+      "propositionId": "lk-d993ccb1-e6a9-4b31-9bed-ed0703845710",
+      "inputSha256": "a1b8bae1917e317cf1ab17526ad901bf95d92d99c02ab1eb7e2a79b978f96944",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-48c21a68a699fcd695096989",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8581a6b2f190570fb5abe80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b8d478b836f940b5f2a1141",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75fcdde9e0566e50485630a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9841dcaecd625a5d18945c4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc9a65f625a39ac31de4d5a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc86ecf9ac0ce8338ea73792",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08a05630b6aa10605fe3f154",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49aed2f0fe685be000c06c75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0554004cb249ebe2ca916014",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-827740c8739e22977acf1fae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e4f8b45a5558ad840c3b83c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d55dcc8a4346241fd3c2485",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-821dbb1eaacf0e73a035722e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78993d62a1de8d4d364c39c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe9d09387da200dce30b8a0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4988cb4e2c1ba3be62a65321",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a351f5cecdbdf5ca2ce22461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6172c50c733d31659d1f3712",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb44317884cc484316403820",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24d1a54234f232e4ce32116f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9fd4198166e307c838fa719",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf83bba60092d4496a432a02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d90a055ab17c48ffafb6043",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7511aeba68caa1e34022c685",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Programme Act (I) of 24 December 2002, arts. 336 to 344 (not archived)",
+        "Act of 16 October 2023 on various social security provisions (not archived)",
+        "Royal decree on transitional rules under Programme Act 2026 art. 107 (not archived)",
+        "Royal decrees fixing the first-recruitment forfaits and durations (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a1b8bae1917e317cf1ab17526ad901bf95d92d99c02ab1eb7e2a79b978f96944",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The reduction amounts apply to private-sector employers under the 1969 Act, including construction employers.",
+        "blind": true
+      },
+      "notes": "G21, G1 12-of-20, the pre-July-2026 and 2016 splits, the 4th-5th gap 2024 to June 2026 and the EUR 36.45 intervention match the 2026/4 snapshot and the 2026-12-08 table. The proposition correctly states that Programme Act 2026 arts. 103 and 104 only set G21 = 2000 euro and five ranks and that art. 107 leaves transitional rules to a royal decree, so the per-rank amounts and their application to running rights rest on RSZ guidance alone."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

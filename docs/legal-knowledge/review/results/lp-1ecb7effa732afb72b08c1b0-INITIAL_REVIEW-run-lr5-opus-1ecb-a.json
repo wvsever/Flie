@@ -1,0 +1,514 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-1ecb7effa732afb72b08c1b0",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-1ecb-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "166a32dbab2cb7dd955d870c92ed54650235bd35",
+  "startedAt": "2026-12-10T22:39:51Z",
+  "completedAt": "2026-12-10T22:42:29Z",
+  "assigned": [
+    "lk-2bcdce7f-c32b-4774-95c6-97d4f4f6df28",
+    "lk-52226f8a-807d-4e0d-8d62-238bcc6bdc78",
+    "lk-7e35058a-3bf9-42a4-a924-d83ea9c36d4d",
+    "lk-836508c8-f8e8-42be-8e75-9408f4a64cda",
+    "lk-8f77ec1d-2ab6-4df8-ae40-3845aa2baa86",
+    "lk-9f7af976-41e0-4eb4-ab1f-06b866938182",
+    "lk-a58aed83-7576-405c-b20f-2c0df588857d",
+    "lk-a79ae3d9-d2ed-4009-b682-a990f053fb90",
+    "lk-a8b587af-4349-4097-ada0-46fda5f3c9b3",
+    "lk-e62edb64-2df1-4ce9-b953-29f7c59c1a02"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2bcdce7f-c32b-4774-95c6-97d4f4f6df28",
+      "inputSha256": "3b2a7e239d557a607305a66514db39af899f1a8e6470eacd291e7546202cb261",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ffb802bf85cd77072b2a5626",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44f97a453a40f29a58188208",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b60f8dd16f17b835f1dc5aed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4095f4f9745bb80b9ff78af",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3b2a7e239d557a607305a66514db39af899f1a8e6470eacd291e7546202cb261",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code on well-being at work binds every Belgian employer, including construction companies; art. I.4-74 sets the employer's plan duties after decisions A and B.",
+        "blind": true
+      },
+      "notes": "Art. I.4-74 §§1-4 checked: 63 calendar days (A) and six months (B) from the day after receipt of the assessment, reasoned report within the same periods; §4 note (5) in force 1 October 2022. The report must also be kept available to inspectors (not stated, non-material). Checks: evidence check --blind exit 0 with no warning for this package; graph exit 0, 0 errors, 1 warning outside this package (lk-65cd6283 DEPENDENCY_ON_INACTIVE)."
+    },
+    {
+      "propositionId": "lk-52226f8a-807d-4e0d-8d62-238bcc6bdc78",
+      "inputSha256": "f6c46154cfff4bbb93435c5455e758f8c51b8e4579ed9f4349651497a9e1f31e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition lists workers with a disability (1°), PWA workers (6°) and domestic staff (7°) of art. I.4-41, but its evidence (e3-e6) quotes only 2° to 5°; the trainee entry also drops the qualifier 'als bedoeld in artikel 2, § 1, tweede lid, 1°, d) en e) van de wet'. The limitation says art. I.4-42 was read 'as context outside the package', although p-a222fa7e8f8f95306694e636 (art. I.4-42) is the cited passage.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Add quotes for art. I.4-41, 1°, 6° and 7° from p-1718936cf420323e0da6715f, keep the statutory qualifier for trainees, apprentices and students, and correct the limitation about which article was read as context.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a222fa7e8f8f95306694e636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1718936cf420323e0da6715f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7d50bbe2c15f55a80937e46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a27e0597a54483e246d9641e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5256ed95a5ec06153b572a60",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f6c46154cfff4bbb93435c5455e758f8c51b8e4579ed9f4349651497a9e1f31e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code on well-being at work binds every Belgian employer, including construction companies; young workers, trainees and agency workers are common on construction sites.",
+        "blind": true
+      },
+      "notes": "Arts. I.4-41 to I.4-43 checked; list and dates (KB 7 May 2023 for 7°, KB 12 May 2024 for 1°) correct. Art. I.4-44 (no refusal or dismissal solely for belonging to a category) is a related rule not stated here."
+    },
+    {
+      "propositionId": "lk-7e35058a-3bf9-42a4-a924-d83ea9c36d4d",
+      "inputSha256": "fb093c8dd4d43c55e22a9255c356dd931cd3ef7c6723d61072776f30fe871526",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record joins four independently amendable duties from two articles: the regular information duty and the optional employer request (art. I.4-71/4 §§1 and 3), travel costs (§7) and the work-rules contact procedure (art. I.4-71/2). The limitation also says art. I.4-71/2 was read 'as context outside the package', but p-efe439f7872719886b21c283 is cited evidence (e4, e6, e8-e10, e12). All claims are correctly supported, so this is non-material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Optionally split the work-rules contact procedure (art. I.4-71/2) into its own proposition, and correct the limitation stating which passages were cited.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e08f68b67891d524f4948c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efe439f7872719886b21c283",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89a6f2e29451c2c11b6f3da7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5edc8734f9585ff1761b990a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5489b82b46e1c1f2f1b16c14",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 17 December 2025 (KB 2025-12-17/05) amending the Code on reintegration: not archived; its own transitional provisions were not read"
+      ],
+      "attestation": {
+        "propositionSha256": "fb093c8dd4d43c55e22a9255c356dd931cd3ef7c6723d61072776f30fe871526",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code on well-being at work binds every Belgian employer, including construction companies; both articles apply to any employer with incapacitated workers from 1 January 2026.",
+        "blind": true
+      },
+      "notes": "Wording, modality (inform: must; request invitation: may; worker not obliged) and 1 January 2026 entry into force verified. Any deadline for adapting existing work rules is in the unarchived amending decree and stays unknown, as the limitation says."
+    },
+    {
+      "propositionId": "lk-836508c8-f8e8-42be-8e75-9408f4a64cda",
+      "inputSha256": "bd4ea293e874df9bbac7a8a02a2ef2eefed27c57849cb7669c1c10bb5d731b59",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. I.4-72, third paragraph (p-5489b82b46e1c1f2f1b16c14, shown as context in the bundle; KB 11 September 2022, in force 1 October 2022) provides that, in case of a work accident or occupational disease, the reintegration pathway of this section can start at the earliest when the temporary incapacity resulting from it has ended under the work-accident and occupational-disease legislation. The proposition states without exception that an employer of twenty or more workers asks for a pathway at the latest six months after incapacity began. For a construction company, where incapacity after a work accident is frequent, this overstates the obligation: a pathway cannot be started while that temporary incapacity lasts, so a Flie flag at six months would be wrong for those cases.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add an exception citing art. I.4-72, third paragraph (p-5489b82b46e1c1f2f1b16c14): for incapacity resulting from a work accident or occupational disease the pathway can start at the earliest when the temporary incapacity under that legislation has ended; state that how this interacts with the six-month limit of § 1/1 is not stated in the text read, and keep the six-month flag informational for such cases.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Paragraph 1/1 was inserted by KB 17 December 2025 (in force 1 January 2026). Whether it applies to incapacity that began before 1 January 2026 depends on transitional provisions of that decree, which is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add a limitation that transitional rules of the royal decree of 17 December 2025 were not read, so application to incapacity begun before 1 January 2026 is unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-59171ac552a6ae8a1925a868",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b60f8dd16f17b835f1dc5aed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5489b82b46e1c1f2f1b16c14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4095f4f9745bb80b9ff78af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffb802bf85cd77072b2a5626",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 17 December 2025 (KB 2025-12-17/05) amending the Code on reintegration: not archived; its own transitional provisions were not read"
+      ],
+      "attestation": {
+        "propositionSha256": "bd4ea293e874df9bbac7a8a02a2ef2eefed27c57849cb7669c1c10bb5d731b59",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code on well-being at work binds every Belgian employer, including construction companies; the employer duty applies to construction companies with twenty or more workers, subject to the open exception finding.",
+        "blind": true
+      },
+      "notes": "8 weeks, twenty or more workers and six months verified against art. I.4-73 § 1/1. Open MAJOR: missing work-accident / occupational-disease exception of art. I.4-72."
+    },
+    {
+      "propositionId": "lk-8f77ec1d-2ab6-4df8-ae40-3845aa2baa86",
+      "inputSha256": "f4f18007e081d2733e021d3531b0c2cb70da6f0db6a2d8d73103d3f01ca1ca05",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e4095f4f9745bb80b9ff78af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59171ac552a6ae8a1925a868",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b60f8dd16f17b835f1dc5aed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5489b82b46e1c1f2f1b16c14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f4f18007e081d2733e021d3531b0c2cb70da6f0db6a2d8d73103d3f01ca1ca05",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code on well-being at work binds every Belgian employer, including construction companies; the employer receives the assessment form within the 49-day period.",
+        "blind": true
+      },
+      "notes": "Decisions A, B, C, 49 calendar days from the day after receipt of the request, registered-mail invitation, three invitations 14 days apart and the 3-month restart rule after C verified in art. I.4-73 §§ 2, 4, 5."
+    },
+    {
+      "propositionId": "lk-9f7af976-41e0-4eb4-ab1f-06b866938182",
+      "inputSha256": "a69e56bbd19292b78d77690a369c715358b894d0578ed32c20886a138d6bc45f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5bc3fcecfdb1cde27a2d1379",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69e9b2cb1999c7f1260ef6d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fe3f8b7fa0f00e323e1c996",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8998b17a9ba5eba30a82f93c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcee25a180b50f854934d73e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46ea56786f99c24dd80e85a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0a575e8a5f6c20f5c27d089",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-59e233187030934595647d77",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a69e56bbd19292b78d77690a369c715358b894d0578ed32c20886a138d6bc45f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code on well-being at work binds every Belgian employer, including construction companies whose workers are subject to compulsory vaccination or tuberculin tests.",
+        "blind": true
+      },
+      "notes": "Art. VII.1-57 as replaced by art. 121 KB 12 May 2024 (in force 20 June 2024) matches the amending decree; art. VII.1-58 cost and unpaid-time rule verified."
+    },
+    {
+      "propositionId": "lk-a58aed83-7576-405c-b20f-2c0df588857d",
+      "inputSha256": "896338ebc8977467d3b93b0d6ac73574adf8427706318c21dfae32ffb5045c96",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The title invokes art. 34 of the Employment Contracts Act. In the archived act (employment-contracts-act-1978, art. 34 § 1) the procedure can only be started when the worker has been incapacitated for at least six months without interruption and no reintegration pathway under the Code is running; the six months are interrupted by an effective resumption unless incapacity recurs within fourteen days. The six-month figure agrees with the Code, so there is no conflict, but the 'no running pathway' prerequisite is not stated. The limitation defers art. 34 to another proposition, so this is non-material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition (with a DEPENDS_ON edge or citation to the art. 34 proposition) that the procedure requires that no reintegration pathway is running.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7653e162771f7c3918b41c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-316f0d4194ac211760e1c1a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-319475e52cbc181e01660161",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 17 December 2025 (KB 2025-12-17/05) amending the Code on reintegration: not archived; its own transitional provisions were not read"
+      ],
+      "attestation": {
+        "propositionSha256": "896338ebc8977467d3b93b0d6ac73574adf8427706318c21dfae32ffb5045c96",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code on well-being at work binds every Belgian employer, including construction companies; any employer may use the art. 34 procedure for a long-term incapacitated worker.",
+        "blind": true
+      },
+      "notes": "Art. I.4-82/1 §§ 1-3 verified: 6 months ('[2 6]2', KB 17 December 2025, in force 1 January 2026), examination at the earliest 10 calendar days after notice, finding within 3 months by registered mail, 7 and 30 calendar days. Art. 34 of the Employment Contracts Act also says six months."
+    },
+    {
+      "propositionId": "lk-a79ae3d9-d2ed-4009-b682-a990f053fb90",
+      "inputSha256": "16fac12f2b28f4f6bf3e0532f1b6180d1759feabbfd4fc445195f224a1cb9315",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9be85ce04e55ec099a8d791e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-579f54dc2c108198c38953e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37ff8f7873ca92000621fc48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b8997898c0febc1627f19c4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "16fac12f2b28f4f6bf3e0532f1b6180d1759feabbfd4fc445195f224a1cb9315",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty rests on the temporary-work agency; a Belgian construction company using agency workers is concerned as user, whose occupational physician may carry out the assessment (art. X.2-7 § 2).",
+        "blind": true
+      },
+      "notes": "Arts. X.2-7 and X.2-8 verified; actor correctly the agency, with the user's physician as alternative assessor."
+    },
+    {
+      "propositionId": "lk-a8b587af-4349-4097-ada0-46fda5f3c9b3",
+      "inputSha256": "2cee82a2ebdef4487c12ebf0ad4ef5e3f034efc6759653c7f5b8c6d94d1553fb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-358d534f264d2e6bf245f868",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95b2f096b9bad2d70f6c0a5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b22f32fe7feb1573585ff89a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3e254fba98cf7a5d521d06f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2cee82a2ebdef4487c12ebf0ad4ef5e3f034efc6759653c7f5b8c6d94d1553fb",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code on well-being at work binds every Belgian employer, including construction companies that take trainees on posts requiring health surveillance.",
+        "blind": true
+      },
+      "notes": "Arts. X.4-6 and X.4-7 verified, including the cumulative exemption (under 18 with no surveillance needed, or mainly screen work, AND a school medical supervision certificate under five years old)."
+    },
+    {
+      "propositionId": "lk-e62edb64-2df1-4ce9-b953-29f7c59c1a02",
+      "inputSha256": "57c8d3bf9a6086fb35de361206b7884b835aad741c660ea17f2a4486f856a1f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. I.4-68 sits in section 6 'Tussentijdse tewerkstelling tijdens de overleg- en beroepsprocedures' (heading in p-8d639bccfb1cee05a7823a72), and art. I.4-67 says the appeal suspends the physician's decision except for safety functions, heightened-vigilance functions, ionising radiation and pregnant or breastfeeding workers on specific-risk posts. The proposition does not mention this interim context, and the condition's clause that the worker meanwhile accepts any suitable work has no quoted evidence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "State that the rule belongs to interim employment during the consultation and appeal procedures, add a quote for the § 2 second sentence, and note the art. I.4-67 limits on the suspensive effect of the appeal.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-afafa6cbbc22e933a9517959",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d639bccfb1cee05a7823a72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcac5af17f6e4d21acf4396b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "57c8d3bf9a6086fb35de361206b7884b835aad741c660ea17f2a4486f856a1f8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code on well-being at work binds every Belgian employer, including construction companies; art. I.4-68 applies to any employer whose worker has a health assessment with recommendations.",
+        "blind": true
+      },
+      "notes": "Art. I.4-68 §§ 1-3 verified: best-efforts duty ('tracht'), justification to the medical social inspector, no wage loss during appeal."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

@@ -1,0 +1,671 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6b3b828cb8e021be762e747d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-6b3b-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4bf99e6e9b2190360af7122ed3ffb5c71af45da7",
+  "startedAt": "2026-12-11T23:04:15Z",
+  "completedAt": "2026-12-11T23:10:52Z",
+  "assigned": [
+    "lk-415d1600-f492-4df2-b5a2-ba776e5d3c64",
+    "lk-56295ff7-2ede-456e-8504-adf770c5602c",
+    "lk-6404a2e4-13fa-4376-a6f7-3fe3b407697f",
+    "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd",
+    "lk-a670ca14-5318-49a0-8a91-bf5046f3ce73"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-415d1600-f492-4df2-b5a2-ba776e5d3c64",
+      "inputSha256": "9d209af34d92eeb38e5033c76e3cd36f0dbed58ba72310e0ff44a2355d64c4ad",
+      "outputSha256": "f509c863e5a0262724c3ce4f6b656eb42364737c6eff2f5f1032d73c1d01336d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Title says the contractor declares invoices cover 'only heated spaces'; the form says 'direct of indirect verwarmde ruimtes' (directly or indirectly heated), and the category page allows a heated space or an adjacent one (protected volume). The claim is in the title only, without an evidence quote.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Title: '... invoices cover only directly or indirectly heated spaces ...' and add the quote 'o dat de isolaKefacturen alleen betrekking hebben op isolaKe van direct of indirect verwarmde ruimtes;' (p-c1bb121e812a192479522f44).",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Title now says directly or indirectly heated spaces; the declaration was added as an exception with its form quote (e17).",
+          "resolutionEvidence": ["p-c1bb121e812a192479522f44"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f2] The form's purpose line (cited passage p-e9e5e2becee7b8e4c9a432c6) says the certificate is attached to an application 'voor kelder- of vloerisolatie', an apparent drafting error on an outer-wall form; worth recording so the form text is not relied on for its scope.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add to limitations: the form's 'Waarvoor dient dit attest?' line mentions basement or floor insulation, apparently a drafting error; scope taken from the form title and sections.",
+          "rootCause": "OTHER",
+          "evidenceIds": [],
+          "resolutionNote": "Limitation added recording the purpose-line reference to basement or floor insulation as an apparent drafting error; scope taken from title and sections.",
+          "resolutionEvidence": ["p-e9e5e2becee7b8e4c9a432c6"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Title, actor and action state that for insulation on the inside of the outer wall 'the accompanying architect also fills in and signs'. The form itself offers two alternatives ('De isolatie werd geplaatst door een gecertificeerd aannemer ... BIM' OR 'De werken werden begeleid door een architect'), and the category page (e15, e16) states inside insulation is placed EITHER by a contractor with a certificate of competence (or aspirant) under Energiebesluit art. 8.5.1 § 1, 8° OR by a contractor accompanied by a registered architect, in which case the architect's attest is added. The architect therefore signs only in the second alternative; the record's condition 2 says so but the title/actor/action present it as unconditional, which is internally inconsistent and would overstate who must sign.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e8", "e15", "e16"],
+          "proposedCorrection": "Title/actor/action: 'for inside insulation, either the contractor holds a certificate of competence (BIM number) or an accompanying architect fills in and signs the certificate'. Keep the form's literal sentence (e5) only as a quote with that caveat.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified: the form offers the certified-contractor (BIM) or architect-accompanied alternative and the category page states inside insulation is placed either by a certified contractor or under a registered architect, whose attest is then added. Title, actor and action now present the architect signature only in the architect alternative; limitation 3 explains how the form sentence is read.",
+          "resolutionEvidence": [
+            "p-e9e5e2becee7b8e4c9a432c6",
+            "p-5a8c7078833d5d8bc1947762",
+            "p-c1bb121e812a192479522f44",
+            "p-1f320fce421604eae23ac2fc"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b f2] Energiebesluit art. 8.5.1 is archived (flemish-energy-decree-2010) and was not read. Its § 2 makes certificates issued under Directive (EU) 2018/2001 by another region or EU member state equivalent to the Flemish certificate of competence, and § 1 8° names 'binnenmuurisolatie' as the category; a contractor with such an equivalent certificate would not have a BIM-prefixed number.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e15"],
+          "proposedCorrection": "Add: certificates from another region or member state are equivalent (Energiebesluit art. 8.5.1 § 2); the BIM prefix describes the Flemish certificate only.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Read Energiebesluit art. 8.5.1 §§ 1-2 (version from 8 January 2026): § 2 makes certificates issued under Directive (EU) 2018/2001 by another region or member state equivalent; added as a condition with quotes e18-e19, noting the form describes only the BIM number. The stale \"not read\" limitation was corrected.",
+          "resolutionEvidence": ["p-51982e1c55cac822aa1c2207", "p-5deac2a72663e3285c32b6ec"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f3] One record bundles Rd thresholds (outside/inside), the certificate/architect alternative and several contractor declarations (invoices for heated spaces, no common walls, existing layers excluded). The title also mentions 'invoices cover only heated spaces' which appears nowhere in the body, and the form says 'direct of indirect verwarmde ruimtes'.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Either split thresholds from the signer/certificate rule, or at least add the heated-spaces declaration ('directly or indirectly heated spaces') to the body with its quote.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The heated-spaces declaration is now in the body with its quote; the record is kept as one form summary (thresholds and signer rule come from the same administrative form, not law), as reviewer a also judged.",
+          "resolutionEvidence": ["p-c1bb121e812a192479522f44"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fec7157511f2ca759a3d25ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9222545c952f7227151e35b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-263017744f54f92e05f93cdc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8c7078833d5d8bc1947762",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1bb121e812a192479522f44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c2c820fd42a39a1fa200122",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f320fce421604eae23ac2fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c5117e576ce8a48dba4beca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish single-desk decree of 4 February 2022 and technical ministerial decrees of 26 June 2025 / 25 February 2026 (legal basis of the Rd thresholds) not checked"
+      ],
+      "notes": "Architect signature limited to the architect alternative; heated-spaces declaration, Energiebesluit art. 8.5.1 § 2 equivalence and purpose-line error added."
+    },
+    {
+      "propositionId": "lk-56295ff7-2ede-456e-8504-adf770c5602c",
+      "inputSha256": "a722fcac56003235b22aa7b354e279d26aa0dd2d52d5376b41a1f161fc5872bc",
+      "outputSha256": "36beb64c1d55a5df6a4c1c491fb3d04c5441503792732279e2599da7d4e78e19",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus a f1] Interaction with the statutory regime is marked unverified, but the royal decree of 7 April 2023 is archived. Art. 50quater of the royal decree of 25 January 2001 requires contractors to ensure the basic safety training is followed with organisers applying a quality-assurance system, with no carve-out for internal training; the 2023 CAO amendment added this wording to art. 4 only, not art. 5. Art. 50bis § 3 also sets the timing (before starting if possible, in any case within one month).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace the unverified-interaction limitation with: art. 50quater of the royal decree of 25 January 2001 (in force 15 April 2023) requires the training to be followed with an organiser applying a quality-assurance system; the CAO amendment of 2023 states this only for art. 4 centres; whether internal art. 5 training meets it is not decided here.",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": [],
+          "resolutionNote": "Read RD 25 January 2001 art. 50quater (in force 15 April 2023) and the amending CAO of 14 September 2023 (art. 3 adds the quality-assurance sentence to art. 4 only). The unverified-interaction limitation was replaced by that point, left open for internal art. 5 training.",
+          "resolutionEvidence": ["p-33cb258f1f8e074dfe7b2d65", "p-e93b822744bb31839a0ecbea"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Exceptions are empty and no limitation points to them, while the same CAO exempts or defers the duty this obligation implements: art. 6 (as amended by the CAO of 14 September 2023, in force 15 April 2023) deems the duty met on proof of a valid VCA certificate, a Constructiv certificate, 5 years' construction experience in the last 10 years, a Constructiv-validated training or agency-CAO art. 3; art. 7 assimilates EU training; art. 8 (as replaced) gives sector entrants until one month after starting on a site (art. 8bis: 5 working days for Saturday students). Read alone the record suggests every worker on a non-coordinator site must receive the art. 5 training.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "Add exceptions: 'Not needed where an art. 6 equivalence (as amended 2023) or art. 7 assimilation is proven; sector entrants: if possible before starting, in any case within one month (art. 8 as amended), Saturday students within 5 working days (art. 8bis)', linking the existing art. 6/7/8 records.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived binding texts: art. 6 (workers meet the duty on proof of an equivalence), art. 7 § 3 (one month, training under art. 4 or art. 5), art. 8 as replaced from 15 April 2023 and art. 8bis (from 1 July 2023). Added an exception pointer to arts. 6 and 7 and a timing pointer to arts. 8 and 8bis, citing the passages and the existing records that hold those rules (no rules duplicated).",
+          "resolutionEvidence": [
+            "p-abb01d0f12b8298090ad777c",
+            "p-be96b5989740ebfad73651cb",
+            "p-c08b3b04c5ff1bf98a1fe0d0",
+            "p-5564e5bcf0aaf1a7edf03b8c"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] 'the internal prevention adviser being, where possible, one of the competent persons' overstates 'is de interne preventieadviseur, daar waar mogelijk en van toepassing, één van de mogelijke bevoegde personen' (one of the possible competent persons, where possible and applicable). Separately, RD 25 January 2001 art. 50quater (archived, in force 15 April 2023) requires contractors to ensure the basic safety training is followed with organisers applying a quality-assurance system; the 2023 amending CAO wrote this into art. 4 only, and whether internal art. 5 training satisfies it is open.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Say 'one of the possible competent persons, where possible and applicable'; add the art. 50quater quality-assurance point as an open interaction.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Action now says the internal prevention adviser is, where possible and applicable, one of the possible competent persons; the art. 50quater point was added as an open interaction (see reviewer a f1).",
+          "resolutionEvidence": ["p-c97fa6069e0c752861bd8cb8", "p-33cb258f1f8e074dfe7b2d65"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-abe992c504468f975cc8d216",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c97fa6069e0c752861bd8cb8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abb01d0f12b8298090ad777c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9ec1e765e8492caca75ca2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f45454e1bbba0147a397d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-073fd42fb36d3093f47ed18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43633d23f1dcaf078e8eba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ef5f5aecb9df77b3b37590c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cafe608f19836975f51d89ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08546f96345aea0ace976af8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e3e7cc14ac054ace4ce94e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e5edb304551f208e3752f96",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Constructiv statutes art. 23 and management-committee decisions on recognised centres (not archived)"
+      ],
+      "notes": "Exception and timing pointers (arts. 6, 7, 8, 8bis), prevention-adviser wording, art. 50quater open point, 2026 CAO checked."
+    },
+    {
+      "propositionId": "lk-6404a2e4-13fa-4376-a6f7-3fe3b407697f",
+      "inputSha256": "563b0b548961cb779ee6401a93aaaf24a42ced1b5d870b01b0312564eb005db2",
+      "outputSha256": "83959af35a2d1a9ea56d7d3d5c401d64e280342ac4ba5f5e11f8e1747fb92e6f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "[Opus b f1] The action says all manual workers on coordinator sites 'must have completed' the training, with no timing qualifier. Art. 8 as replaced by the CAO of 14 September 2023 (in force 15 April 2023) lets sector entrants follow it 'indien mogelijk vooraleer de werkzaamheden ... aan te vatten, en in elk geval, binnen een termijn van de maand' after starting on a site; art. 8bis (inserted by the PC 124 CAO of 26 June 2023, binding royal decree of 25 December 2023, in force 1 July 2023) sets 5 working days for Saturday students; art. 7 § 3 gives one month where foreign training fails. RD 25 January 2001 art. 50bis § 3 has the same one-month rule. The record's exceptions name arts. 6 and 7 but not these deadlines, so a new entrant would be shown non-compliant from day one.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to exceptions/timing: 'Sector entrants: if possible before starting on the site, in any case within one month after starting (art. 8 as amended from 15 April 2023); Saturday students: within 5 working days (art. 8bis, from 1 July 2023)', linking lk-a670ca14.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 8 as replaced (in force 15 April 2023), art. 8bis (5 working days for Saturday students, CAO of 26 June 2023, binding decree of 25 December 2023, in force 1 July 2023) and art. 7 § 3 (one month). Added a timing entry with quotes e9-e12 pointing to the records that hold these deadlines, so the duty does not read as immediate for entrants.",
+          "resolutionEvidence": [
+            "p-c08b3b04c5ff1bf98a1fe0d0",
+            "p-5564e5bcf0aaf1a7edf03b8c",
+            "p-19d76d8d6c7e89ed79ec3554",
+            "p-be96b5989740ebfad73651cb"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f2] The 2026 refresher CAO (archived and binding by royal decree of 3 September 2026) adds art. 11/1: from 1 April 2026 workers must refresh the basic safety training every 10 years (new VCA diploma also counts). It does not amend art. 4 but bears on whether an old art. 4 training still suffices; the limitation says it was not checked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Replace 'not checked' with a pointer to art. 11/1 (10-yearly refresher, first by 31 December 2035 for earlier entrants) and its record.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Read the 2026 CAO annexed to the binding decree of 3 September 2026: it only adds chapter IVbis (arts. 11/1-11/3) and does not amend art. 4; limitation now says so and points to lk-f9fe26b9-3e07-4475-a3d3-9d41704b7209.",
+          "resolutionEvidence": []
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42e6e062171a3b447879a82f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abe992c504468f975cc8d216",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c97fa6069e0c752861bd8cb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53446c0a1c721871eb1c1e9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e93b822744bb31839a0ecbea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3964d893c86fb56cd8f344a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dad394501340f0f18b9483f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc4991cfb8ef381c0eb2008e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fe461a171376d6f6283c0a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9ec1e765e8492caca75ca2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f45454e1bbba0147a397d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-073fd42fb36d3093f47ed18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43633d23f1dcaf078e8eba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ef5f5aecb9df77b3b37590c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cafe608f19836975f51d89ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08546f96345aea0ace976af8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e3e7cc14ac054ace4ce94e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e5edb304551f208e3752f96",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Entrant, Saturday-student and art. 7 § 3 deadlines added as timing pointers; 2026 CAO checked."
+    },
+    {
+      "propositionId": "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd",
+      "inputSha256": "9976abbcff1a2bd90e5ab08f352a0ff591af3daae57c343b016d8a898ee0f9f1",
+      "outputSha256": "38b3ed528aaa03bd122a1412d8e3aaeabc63daef68c2aced72994382e4b98eb3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The cited form passage p-4daaeb61aa2d5006eeec9837 asks 'Is de warmtepomp de enige centrale verwarming voor de hele premiewoning?' and states 'Dit is altijd van toepassing bij een lucht-waterwarmtepomp'; the category page (p-b03c2375566a5d3c82f5fb81) states the air-water heat pump is the only central heating for the building. The record omits this eligibility condition for air-water heat pumps. It also omits the alternative for air-air heat pumps that are not the sole central heating or the building is not fossil-free: the contractor declares the unit cannot actively cool by default or a permanently disabling option was bought and installed (form declaration, p-38203f32f22fc10aa9d90864), and the category page requires the cooling function to be irreversibly disabled. As written, 'active cooling allowed only if...' reads as the only route for air-air units.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add conditions: (a) an air-water heat pump must always be the only central heating for the whole dwelling (form question; category page); (b) if an air-air heat pump is not the sole central heating for the whole building or the building is not fully fossil-free, the contractor declares that the unit cannot actively cool by default or that an option was bought and installed that permanently prevents active cooling (category page: cooling irreversibly disabled). Quote the form lines and p-b03c2375566a5d3c82f5fb81.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the form and category page. Added the sole-central-heating question (always applicable to an air-water heat pump) with the category-page statement, and the air-air alternative (unit cannot actively cool by default or permanent disabling option installed; category page: irreversibly disabled). The hybrid air-water case is left unknown.",
+          "resolutionEvidence": [
+            "p-4daaeb61aa2d5006eeec9837",
+            "p-38203f32f22fc10aa9d90864",
+            "p-b03c2375566a5d3c82f5fb81"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f2] 'The minimum energy-efficiency requirement is COP divided by 2.5' misstates the form: the declaration says the requirement is calculated as COP/2.5 (the seasonal efficiency Ns is computed as COP/2.5), not that the requirement equals COP/2.5. The category page applies the minima (e.g. 123%, 137%, 150%, 160%) to non-residential buildings and air-air units without a label. Limitation 4 partly clarifies.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Rephrase: 'The form has the contractor declare that the heat pump's seasonal efficiency is calculated as COP/2.5 (COP measured at 6°C wet-bulb outdoor and 20°C indoor under EN 14511); the minimum values themselves are on the category page.'",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Condition reworded: the contractor declares that the minimum efficiency requirement is calculated as COP/2.5 (EN 14511 conditions); minimum values are not on the form.",
+          "resolutionEvidence": ["p-38203f32f22fc10aa9d90864"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f3] Title bundles installer certification, refrigerant question, electric-heating replacement, fossil-free status, active cooling, efficiency method and the hybrid package label; these are independently amendable form requirements (the cooling rule already changed for applications from 1 March 2026). Not split here because the record is explicitly a form summary, but a split along installer / cooling / efficiency would ease future updates.",
+          "resolution": "DISMISSED",
+          "proposedCorrection": "Optionally split into installer certification, air-air active cooling and energy-efficiency records.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": [],
+          "resolutionNote": "Not split: all items are declarations and questions of one administrative form (not law) that change together; the reason is recorded in the limitations.",
+          "resolutionEvidence": []
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The record lists the sole-central-heating condition only for air-air heat pumps with active cooling. The form (p-4daaeb61aa2d5006eeec9837) asks 'Is de warmtepomp de enige centrale verwarming voor de hele premiewoning?' and states 'Dit is altijd van toepassing bij een lucht-waterwarmtepomp', and the category page (p-b03c2375566a5d3c82f5fb81) states 'De lucht-waterwarmtepomp is de enige centrale verwarming voor het gebouw'. The alternative for air-air units is also missing: if the unit is not the sole central heating, the contractor declares it cannot actively cool by default or a permanent cooling-disable option was bought and installed (p-38203f32f22fc10aa9d90864; category page: 'onomkeerbaar uitgeschakeld'). Omitting these while listing the air-air condition invites the reading that an air-water unit next to other central heating qualifies.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e7"],
+          "proposedCorrection": "Add conditions: (a) an air-water heat pump must be the sole central heating of the building (the hybrid air-water type with gas boiler is the separate package-label case); (b) an air-air heat pump that is not the sole central heating or the building is not fossil-free must have active cooling permanently disabled, and the contractor declares this.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as reviewer a f1: sole-central-heating condition for air-water heat pumps and the cooling-disable alternative for air-air heat pumps added with quotes e19-e25.",
+          "resolutionEvidence": [
+            "p-4daaeb61aa2d5006eeec9837",
+            "p-38203f32f22fc10aa9d90864",
+            "p-b03c2375566a5d3c82f5fb81"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f2] Condition 2 presents 'COP divided by 2.5' as the minimum efficiency requirement generally; the category page applies it to non-residential buildings and unlabelled air-air units, and residential units are judged by product/package label (the limitation says so). Also the category page says non-residential buildings are no longer eligible for applications from 1 March 2026.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10", "e15"],
+          "proposedCorrection": "Qualify condition 2: 'declared on the form; per the category page used only where no product label applies (non-residential, ineligible from 1 March 2026; unlabelled air-air)'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Condition no longer presents COP/2.5 as a general minimum; it is the form's declared calculation, and limitation 4 already records that the category page uses it only for non-residential buildings and unlabelled air-air units. The 1 March 2026 non-residential eligibility statement was not verified here and was not added.",
+          "resolutionEvidence": ["p-38203f32f22fc10aa9d90864"]
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f3] Very long composite record (installer certification, refrigerant question, cooling rule, efficiency rules, hybrid package label) with two actors; consider splitting the installer-certification rule from the efficiency thresholds.",
+          "resolution": "DISMISSED",
+          "evidenceIds": ["e1", "e11"],
+          "proposedCorrection": "Split into installer-certification and efficiency/heating-configuration records, or justify the non-split in limitations.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Not split, for the reason recorded in the limitations (one administrative form, not law).",
+          "resolutionEvidence": []
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3edebdce9ebb881983cb75b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4daaeb61aa2d5006eeec9837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38203f32f22fc10aa9d90864",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-090ed91dbb140ed9acb081a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b51dce9c47e1c882511a81b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-542f259396ebc80ab4022127",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b03c2375566a5d3c82f5fb81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcebdeac8779e3b4ee6eb8d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa56dc47560e88587ecd0d80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a368c615cde2faa6a35632cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2928962c9debe07e05ffe779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ae78f30e0408e3636616760",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b0036df3de498e8edde146c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "EN 14511 (paid standard, not archived)",
+        "Ministerial decrees of 26 June 2025 and 25 February 2026 on Mijn VerbouwPremie technical conditions (not read)",
+        "RESCERT certification scheme (not archived)",
+        "Regulation (EU) No 626/2011 (not archived)"
+      ],
+      "notes": "Sole-central-heating condition and air-air cooling-disable alternative added; COP/2.5 reworded; non-split justified."
+    },
+    {
+      "propositionId": "lk-a670ca14-5318-49a0-8a91-bf5046f3ce73",
+      "inputSha256": "61e4cd48cf8262005a677022db0022b22b0802afe3a98d59805d4d429d8f7378",
+      "outputSha256": "f41d1cd7ea6d14395659f58fc07ef00a6d22b82391cda15bf976bbdd4b81a6a5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 7 of the PC 124 CAO of 26 June 2023 on working-time organisation, made generally binding by the royal decree of 25 December 2023 (archived, pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25, passage p-5564e5bcf0aaf1a7edf03b8c), inserts art. 8bis into chapter III (sector entrants) of the CAO of 12 May 2022: students employed on Saturdays under art. 53bis of the CAO of 22 December 2005 must follow the basic safety training within 5 working days as set by their work regime, without prejudice to the royal decree of 7 April 2023. In force 1 July 2023. This is a derogation from the one-month deadline in the same chapter; the record only mentions it in limitations as 'not read beyond its title text' although the text is archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exception: 'From 1 July 2023, students employed on Saturdays under art. 53bis of the CAO of 22 December 2005 must follow the basic safety training within 5 working days according to their work regime (art. 8bis, inserted by art. 7 of the CAO of 26 June 2023, binding royal decree of 25 December 2023), without prejudice to the royal decree of 7 April 2023.' Quote p-5564e5bcf0aaf1a7edf03b8c and drop the 'not read' limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived binding decree of 25 December 2023: art. 7 of the CAO of 26 June 2023 inserts art. 8bis into chapter III (5 working days for Saturday students under art. 53bis, without prejudice to the royal decree of 7 April 2023); in force 1 July 2023 (art. 8). Added as an exception with quotes e10-e13, pointing to lk-fafd84eb-d939-435e-84af-d1551e2fb517; the \"not read\" note was replaced, and the relation to the one-month period is left open.",
+          "resolutionEvidence": [
+            "p-5564e5bcf0aaf1a7edf03b8c",
+            "p-19d76d8d6c7e89ed79ec3554",
+            "p-9afaa515fc4c689bd0e3cc7a"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 8bis, inserted into chapter III (sector entrants) of the CAO of 12 May 2022 by art. 7 of the PC 124 CAO of 26 June 2023 (archived both as deposited CAO and as made binding by royal decree of 25 December 2023, in force 1 July 2023), is a derogation from this deadline: 'Voor de studenten die op zaterdag worden tewerkgesteld conform ... artikel 53bis ... moet de basisveiligheidsopleiding gevolgd worden binnen de 5 werkdagen zoals bepaald door het arbeidsregime van deze student, onverminderd ... het koninklijk besluit van 7 april 2023'. The record mentions it only in limitations as 'not read beyond its title text', although the text is archived; it belongs in exceptions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add exception: 'Students employed on Saturdays under art. 53bis of the CAO of 22 December 2005: training within 5 working days of their work regime (art. 8bis, in force 1 July 2023), without prejudice to the royal decree of 7 April 2023', citing pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25 art. 7.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as reviewer a f1.",
+          "resolutionEvidence": [
+            "p-5564e5bcf0aaf1a7edf03b8c",
+            "p-19d76d8d6c7e89ed79ec3554",
+            "p-9afaa515fc4c689bd0e3cc7a"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] '16-hour safety passport' is not in the cited passage e3. It is correct per art. 3 of the PC 124 agency-work CAO of 4 December 2014 (archived, binding royal decree pc124-agency-work-binding-2015-10-26: 'een attest (veiligheidspas) ... van ten minste 16 uur'), which should be cited. Art. 6 equivalences (which relieve an entrant of the training) are also not cross-referenced.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Cite the agency-work CAO art. 3 for the 16-hour safety pass; add a pointer that art. 6/7 equivalences relieve the entrant of the duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The 16-hour safety passport now cites art. 3 of the agency-work CAO as made binding in 2015 (e14); an exception pointer to the art. 6 and 7 equivalences was added (e15).",
+          "resolutionEvidence": ["p-502fe3da9537254ce449a857", "p-abb01d0f12b8298090ad777c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be96b5989740ebfad73651cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7980e7aac062f34d613907a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d66fa6fc9b939b184143b3e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a7648cdb89092beb297a46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c08b3b04c5ff1bf98a1fe0d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ee794f8fcc2a2ba34ab52df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dad394501340f0f18b9483f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc4991cfb8ef381c0eb2008e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fe461a171376d6f6283c0a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9ec1e765e8492caca75ca2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f45454e1bbba0147a397d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-073fd42fb36d3093f47ed18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08546f96345aea0ace976af8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e3e7cc14ac054ace4ce94e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e5edb304551f208e3752f96",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Art. 8bis exception added from the binding text; agency 16-hour passport cited; art. 6/7 pointer; 2026 CAO checked."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

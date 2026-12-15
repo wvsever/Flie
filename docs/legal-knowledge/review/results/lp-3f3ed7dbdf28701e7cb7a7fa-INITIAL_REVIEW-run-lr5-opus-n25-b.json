@@ -1,0 +1,488 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-3f3ed7dbdf28701e7cb7a7fa",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n25-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "244920a0ff4b3cb2cacb4cd5629614818d34606d",
+  "startedAt": "2026-12-11T02:22:51Z",
+  "completedAt": "2026-12-11T02:25:58Z",
+  "assigned": [
+    "lk-2da07e43-376d-4864-9952-ed9a291ede43",
+    "lk-4c9b464a-55ea-419a-89fe-e1bffa26a585",
+    "lk-61abf022-af54-4387-833c-667afbb277c7",
+    "lk-68bff9be-2200-4e42-b2a7-06fc1e98d246",
+    "lk-89b35b69-578b-4781-8fc3-a42e423db89c",
+    "lk-980fb672-e4d9-44be-a863-e2d8476f7a6a",
+    "lk-c95c3716-090a-4efb-ac3f-c7b6f0e69bf2",
+    "lk-cf42c986-9290-4051-91f4-b93612c09288",
+    "lk-ea93723f-b631-4a02-9264-1f6b881e83e5",
+    "lk-f6ddf51a-e53a-4013-a041-9ae7c9b16dbf"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2da07e43-376d-4864-9952-ed9a291ede43",
+      "inputSha256": "8879b9dda9e2d9bae958735484fdaa69ca6f9fb6089ab3fd35f44d41bf160044",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The fixed EUR 0.32 with the higher-of-CAO-164 rule applies only from 1 October 2026 (agreement 198496, art. 6, second paragraph; the rest of 198496 from 1 January 2026); from 1 September 2023 to 30 September 2026 agreement 181686 art. 4 set the allowance equal to the CAO 164 amount. This dating is correct but sits only in a limitation while timing is empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e6"],
+          "proposedCorrection": "Add a timing entry: 'EUR 0.32 and the higher-of rule from 1 October 2026 (agreement 198496, art. 6); before that, from 1 September 2023, the CAO 164 amount (agreement 181686, art. 4)', with evidence from pc124-cao-2026-02-05-travel and pc124-cao-2023-06-26-travel.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5051811705a77249da581e06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-274536de03295477ba07d998",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48e27f37cbe03af5d42046f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27b5c13eba752d218e1cba94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1eff2d88249700b155883a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3385c1e6d37875ec69a7f3c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree making agreement 198496 generally binding (not archived; sheet says requested)"
+      ],
+      "attestation": {
+        "propositionSha256": "8879b9dda9e2d9bae958735484fdaa69ca6f9fb6089ab3fd35f44d41bf160044",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to PC 124 construction employers and their manual workers, the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Quotes match the sheet; checked against authentic 198496 (art. 4 text identical, art. 6 in force 1 Oct 2026), 181686 and 156421 (EUR 0.24 originally). Limitations accurate."
+    },
+    {
+      "propositionId": "lk-4c9b464a-55ea-419a-89fe-e1bffa26a585",
+      "inputSha256": "0b0385e60de0642d0ba17e536371f9ecfaa5b04850be674ef8e86569f1de7292",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a5222e31f4fe5526e7c20cca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ba438682406ab48d0d7db07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4cfd73decb2241a1c13e59a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0b0385e60de0642d0ba17e536371f9ecfaa5b04850be674ef8e86569f1de7292",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to PC 124 construction employers and their manual workers, the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Authentic 78810 art. 36 (chapter 6, section 1) confirms wording; chapter 4 section 2 is the sectoral flexible week and chapter 5 the 10-hour day, as the actor says. 181723 does not amend art. 36."
+    },
+    {
+      "propositionId": "lk-61abf022-af54-4387-833c-667afbb277c7",
+      "inputSha256": "7705b9e4f7015824c689a3e60b6567e25e8d465164c91b9d30c51326479ef19f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Title and action present art. 55 as a current permission 'by derogation from art. 4 of the Act of 6 April 1960', with empty timing. Art. 4, 1° of that Act was repealed from 1 June 2026 by the Act of 18 May 2026, art. 19 (construction-works-act-1960 consolidated text; labour-act-2026-05-18 arts. 19, 20 and 27); art. 4, 2° to 4° concern only Saturdays, Sundays and public holidays. Since 1 June 2026 the derogation has no rule to derogate from for the hours of the day, and whether art. 55 still binds as a self-standing sectoral limit is not settled by any saved text. The limitation note records this but the claim itself is undated and reads as current.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing: the derogation operated against art. 4, 1° of the 1960 Act until 31 May 2026; from 1 June 2026 its effect is unknown (art. 4, 1° and 4bis repealed by the Act of 18 May 2026, arts. 19-20, in force 1 June 2026 per art. 27). Cite construction-works-act-1960 and labour-act-2026-05-18 as evidence, reword the title so it does not state a current permission, and drop or qualify the 'Flie may show a note' limitation accordingly.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5be6f579d881e0acb628296a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f7d8f191112eff5ba181e25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b32f6e9e59dd2a628dce8751",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Repealed wording of art. 4, 1° and art. 4bis of the Act of 6 April 1960 (no saved version before 1 June 2026)"
+      ],
+      "attestation": {
+        "propositionSha256": "7705b9e4f7015824c689a3e60b6567e25e8d465164c91b9d30c51326479ef19f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to PC 124 construction employers and their manual workers, the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Quote matches the sheet and authentic 78810 art. 55 (chapter 8, not amended by 96322 or 181723). Repeal of the 1960 Act art. 4, 1° verified in the archived consolidated text and amending Act."
+    },
+    {
+      "propositionId": "lk-68bff9be-2200-4e42-b2a7-06fc1e98d246",
+      "inputSha256": "2e98bb8586766b6fce97d4191c2a7801bb33ef8e65b4bb42205783a90d4011b0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition names agreement 196413 without its status; the sheet says its binding force is requested, but the archived royal decree of 5 March 2026 (pc124-rest-days-cao-binding-2026-03-05) made 196413 generally binding. The sheet is stale on this point.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to the limitations that 196413 was made binding by the royal decree of 5 March 2026 (source pc124-rest-days-cao-binding-2026-03-05), contrary to the sheet's 'force obligatoire demandée'.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-939bf664c53bf7f4c8b39508",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c6c73c43d48822e1b529a03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7f2451942dedfa47cc7a946",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2e98bb8586766b6fce97d4191c2a7801bb33ef8e65b4bb42205783a90d4011b0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to PC 124 construction employers and their manual workers, the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "38 h is consistent with 40 h (78810 art. 8) less 6 rest days under royal decree no. 213 art. 2 and 6 under 172954 art. 2 (checked in archived binding decree). 172954 ends 31 Dec 2026, flagged in limitations."
+    },
+    {
+      "propositionId": "lk-89b35b69-578b-4781-8fc3-a42e423db89c",
+      "inputSha256": "08407c58d2ba9b725e676318c431404be4dcf8b9bd7a9b7d9209453a76252de7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c4cfd73decb2241a1c13e59a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5222e31f4fe5526e7c20cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c8862c65affe5fb580432f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "08407c58d2ba9b725e676318c431404be4dcf8b9bd7a9b7d9209453a76252de7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to PC 124 construction employers and their manual workers, the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Authentic 78810 art. 48 (chapter 6, section 3, common provisions for flexible regimes) matches; default period 1 April-31 March confirmed. Distinction from 123050 art. 6 recovery year is correct."
+    },
+    {
+      "propositionId": "lk-980fb672-e4d9-44be-a863-e2d8476f7a6a",
+      "inputSha256": "f186eb0a9999082cd639a3eb6772b76327f126a0eb085eb69e7feb97a1002731",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Title, action and quantity state that the accession procedure raises the internal limit of Labour Act art. 26bis, § 1bis from 91 to 143 hours. In the archived Labour Act, § 1bis has set the internal limit at 143 hours since 1 February 2017 (Act of 5 March 2017, art. 5), and only a generally binding agreement can raise it further; the accession under arts. 4 and 5 therefore no longer changes the § 1bis limit. Only the § 2bis non-recovery quota still starts at 91 hours 'per kalenderjaar', raisable to 130 or 143 by the King's procedures. The limitation mentions this but the claim is stated as current; the instrument in force sets the default.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Restrict the current claim to the § 2bis quota (91 to at most 143 hours for overtime under Labour Act art. 25 or 26, § 1, 3°, art. 5, § 1); state that the § 1bis internal-limit part (art. 4 and the 'limite interne' in art. 5) has had no effect since 1 February 2017 because the Act itself sets 143 hours, citing labour-act-1971 art. 26bis § 1bis and § 2bis. Update the title accordingly.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says it is unknown whether 91/143 run per calendar or recovery year. For the statutory quota, Labour Act art. 26bis, § 2bis says 91 hours per calendar year; only the agreement's own 'par année' is open.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Note that § 2bis counts 91 hours per calendar year, and keep 'unknown' only for how the agreement's 143 is counted.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ecf352347b17665de72d9bad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c21055c6a4dd16c3420fcb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30ecc4881ddf991c374898d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-662eb36265fce00979bbc866",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 18 May 2026 numbered 2026-05-18/09 (art. 3, in force 1 April 2026) that removed a paragraph of art. 26bis § 1bis (not archived; content not checked)",
+        "Royal decree of 11 September 2013 on the procedures for raising the 26bis limits (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "f186eb0a9999082cd639a3eb6772b76327f126a0eb085eb69e7feb97a1002731",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to PC 124 construction employers and their manual workers, the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Quotes match the sheet and authentic 123050 arts. 4-5; Labour Act art. 26bis read in archived consolidation (annotations: Act 17 Aug 2013, Act 5 Mar 2017, and a 2026 Act in force 1 Apr 2026 removing a § 1bis paragraph)."
+    },
+    {
+      "propositionId": "lk-c95c3716-090a-4efb-ac3f-c7b6f0e69bf2",
+      "inputSha256": "035798317b9390cf0ad50e888f2fdacb6869c61c2dba3a75510a2b8b830675bb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-25dd2f3f72d0b5085867531b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-468099ae48adba3c5ff7690e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d566fbb70e0aa9732c82c820",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8795f01178adfceef4543460",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "035798317b9390cf0ad50e888f2fdacb6869c61c2dba3a75510a2b8b830675bb",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to PC 124 construction employers and their manual workers, the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Authentic 123050 art. 7, §§ 1-3 matches, including the 30 June headcount rule. Relevance now mainly to the § 2bis quota (see lk-980fb672)."
+    },
+    {
+      "propositionId": "lk-cf42c986-9290-4051-91f4-b93612c09288",
+      "inputSha256": "93605d0991e1e27ae58e51aec9aa49ab87c1fb31a3f01c3305d22d8b16318a2e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-453c3f00e7a90ff224ba7dc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-939bf664c53bf7f4c8b39508",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4905507ece6d8312ce79caa9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c6c73c43d48822e1b529a03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7f2451942dedfa47cc7a946",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "93605d0991e1e27ae58e51aec9aa49ab87c1fb31a3f01c3305d22d8b16318a2e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to PC 124 construction employers and their manual workers, the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Authentic 156421 art. 9 and art. 12 §§ 1 and 3 match; 181686 and 198496 do not amend art. 9."
+    },
+    {
+      "propositionId": "lk-ea93723f-b631-4a02-9264-1f6b881e83e5",
+      "inputSha256": "ecbbb8eb53d0393406bd71ae71b58a467c75f287b7108f4d2214ec01441a9926",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-29f947f3d4087f1f112dc06d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48b1e17ca882709eafe39897",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd602421f64c118b4668de02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-013b6b182cb3b2109b2955d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5ba5eeb681e0dfd6db0b8ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e85cc4cd1897171ba6a3cdf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbf3cc9ba37838441066c7d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["OPOC/PDOK guidelines issued under the stamps agreement (not archived)"],
+      "attestation": {
+        "propositionSha256": "ecbbb8eb53d0393406bd71ae71b58a467c75f287b7108f4d2214ec01441a9926",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to PC 124 construction employers and their manual workers, the core audience of a Belgian construction company. Includes agencies supplying agency workers to PC 124 firms.",
+        "blind": true
+      },
+      "notes": "Authentic 117345 art. 24 and validity article (numbered 24 again in the original, 26 on the sheet) match: in force 1 Sept 2013, indefinite. OPOC guidelines not archived, as limited."
+    },
+    {
+      "propositionId": "lk-f6ddf51a-e53a-4013-a041-9ae7c9b16dbf",
+      "inputSha256": "78db3383c13ba9d0beb0fb089eaac11e20413beb538a541bf59e078ad4ed64fd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-adea51e604822bf56a09f7c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c84836f975b370e365faedfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4462aed9ba9c466c0ba3f7fd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "78db3383c13ba9d0beb0fb089eaac11e20413beb538a541bf59e078ad4ed64fd",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to PC 124 construction employers and their manual workers, the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Authentic 123050 arts. 10-11 match, including six weeks from receipt of a complete file, extendable by two weeks on a member's reasoned request."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

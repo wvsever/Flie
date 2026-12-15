@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ceaca0366c157d2a99cdf36a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w3p31-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "612580d355c70007d8a7f6ca9d0ea61421a2e601",
+  "startedAt": "2026-12-11T23:26:48Z",
+  "completedAt": "2026-12-11T23:30:27Z",
+  "assigned": ["lk-5faf7137-b5ff-426c-bac2-441e2c9f157d"],
+  "items": [
+    {
+      "propositionId": "lk-5faf7137-b5ff-426c-bac2-441e2c9f157d",
+      "inputSha256": "d4262e9aaae7dc86aa1c4111ea95ac1c236e2353bf45fdccc34fbfd345b7bb6b",
+      "outputSha256": "18d9783cb123bd2fc5f956ee6ed9abb0283c265122e1327432aac6556bcbc3d9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The exception says that without a union delegation the agreement must be signed by at least two unions. Operative art. 40 para 2 of the CAO of 22 December 2005 (p-084acffcfe1b269ad170f585) makes firms with no union delegation and fewer than 50 workers declared to the ONSS on 30 June of the preceding year use the 'acte d'adhesion' instead; that form is signed and dated by the employer alone after an 8-day observation register (arts. 42 para 1 to para 3, p-01ba7b6a12d3087cc7c7d0ba, p-c53ebad1717a1858902885b9, p-b911134c2289928506339b79). Only the other firms use the collective adhesion agreement (art. 40 para 3, p-b0d2593af847ed46c9083ad6), so the two-union route applies only to firms without a delegation that employ 50 or more workers. A small firm without a delegation, most of Flie's audience, would wrongly conclude it needs two union signatures. The restricted committee checks conformity of the form used (art. 45 para 3).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "proposedCorrection": "Add a condition: the collective adhesion agreement is the form for firms that have a union delegation or employ 50 or more workers declared to the ONSS on 30 June of the preceding year (art. 40 paras 2-3). Limit the exception to firms without a delegation that employ 50 or more workers. Add a negative scenario: a firm with no delegation and under 50 workers uses the employer-signed acte d'adhesion (arts. 40 para 2, 42), and no union signature is required. Link or create a record for the art. 42 procedure.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against the archived text: art. 40 § 2 sends firms without a delegation and under 50 ONSS-declared workers to the 'acte d'adhésion', art. 40 § 3 sends the others to the collective adhesion agreement, and art. 42 § 3 has the employer alone sign the act. Title and actor now limit the record to art. 40 § 3 firms; a condition cites art. 40 §§ 2-3 (e17-e22); the two-union exception is limited to firms without a delegation that must use the agreement (50 or more workers) and cites art. 43 § 1 third paragraph (e13-e16); a negative scenario (30-worker firm without delegation: acte d'adhésion, no union signature, employer signs after the 8-day register, e23) and art. 45 § 3 (e26) were added; DEPENDS_ON lk-d445b94b (art. 40 form choice) added.",
+          "resolutionEvidence": [
+            "p-3209e39e5276e8fa2f40dc0f",
+            "p-f847a56994b44806b3cfd3c2",
+            "p-084acffcfe1b269ad170f585",
+            "p-b0d2593af847ed46c9083ad6",
+            "p-b911134c2289928506339b79",
+            "p-d4115ea9d46aa56f7158a392"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus a f2] The record quotes only footnotes of the annexed model forms. The operative rule is art. 43 para 1 (p-f847a56994b44806b3cfd3c2), which also says the employer signs and that the employer first gives the union delegation a copy. The limitation says art. 43 was read as context only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite art. 43 para 1 (and art. 43 para 2 for sending it in duplicate to the chair) as primary evidence, with the model-form footnotes as secondary evidence.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Art. 43 § 1 (e7-e16) and § 2 (e24-e25) are now cited as primary evidence; the action states that the employer gives the delegation a copy, signs with the union representatives and sends the agreement in duplicate to the Chair; the stale limitation was rewritten.",
+          "resolutionEvidence": [
+            "p-3209e39e5276e8fa2f40dc0f",
+            "p-f847a56994b44806b3cfd3c2",
+            "p-8e000a28c493bd99444e71f2"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] The footnote of the model form is read without the operative rule that decides which firms conclude a collective adhesion agreement at all. Art. 40 § 2 of the CAO of 22 December 2005 (pdf p. 10-11) requires firms that have no union delegation and employed fewer than 50 RSZ-declared workers on 30 June of the preceding year to use the 'toetredingsakte' (adhesion act), which no union signs: art. 42 instead requires a copy to every worker, an 8-day observations register (with possible remarks to the Social Law Inspectorate) and then the employer's signature and dispatch with the register. Only the other firms (art. 40 § 3: a union delegation, or 50 or more workers) use the collective adhesion agreement signed under art. 43 § 1. As written, the title and the exception ('without a union delegation, it must be signed by ... at least two unions') tell a small firm without delegation that it needs two union signatures, which is the wrong procedure and would make its file non-conforming before the restricted committee (art. 45 § 3). The same split is repeated for 26bis adhesions in arts. 7-9 of the CAO of 12 June 2014.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add a condition citing art. 40 §§ 2-3 (p. 10-11 of pc124-cao-2005-12-22-working-time): the collective adhesion agreement, and so these signature rules, applies only to firms with a union delegation or with 50 or more RSZ-declared workers on 30 June of the year before adhesion; firms without a delegation and under 50 workers use the adhesion act of arts. 40 § 2 and 42 (copy to each worker, 8-day register, employer signs and sends act and register), without union signatures. Restate the exception as 'firms of 50 or more workers without a union delegation'. Cite art. 43 § 1 (operative Dutch/French text) as primary evidence instead of the form footnote, and add a negative scenario (30-worker firm without delegation: no union signature required).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same fix as f1: scope limited to art. 40 § 3 firms in title, actor and a new condition; exception restated for firms without a delegation that use the agreement (50 or more workers); art. 43 § 1 cited as primary evidence; 30-worker negative scenario added. The 2014 CAO arts. 7-9 were checked: they repeat the split for 26bis adhesions and do not amend arts. 40-43 (limitation added).",
+          "resolutionEvidence": [
+            "p-3209e39e5276e8fa2f40dc0f",
+            "p-f847a56994b44806b3cfd3c2",
+            "p-084acffcfe1b269ad170f585",
+            "p-b0d2593af847ed46c9083ad6",
+            "p-b911134c2289928506339b79",
+            "p-d4115ea9d46aa56f7158a392"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-163b043f0fe9e6f24d81a87f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-236676603464eeadaed6b8b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f1e63e0bf614656dc1100b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd1cb24781e116e67b1232a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3209e39e5276e8fa2f40dc0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f847a56994b44806b3cfd3c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e000a28c493bd99444e71f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-084acffcfe1b269ad170f585",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0d2593af847ed46c9083ad6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b911134c2289928506339b79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4115ea9d46aa56f7158a392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15d624a7b82bc7bb327799d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01ba7b6a12d3087cc7c7d0ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c53ebad1717a1858902885b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9193ac3896d8796b5a6f5c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d445b94b-bfe1-4c69-9563-b626e44319d0": "ae8f68606f71c09fbd736873b2a57fedf857da5ef0c9787e1e11358d071377a9"
+      },
+      "unreadSources": [
+        "No royal decree making the CAO of 22 December 2005 generally binding is archived; whether the sectoral flexible-week and 10-hour regimes are still applied in this form was not verified."
+      ],
+      "notes": "Scope limited to firms using the collective adhesion agreement (art. 40 § 3); art. 43 §§ 1-2 cited as primary evidence; negative scenario for small firms without a delegation (acte d'adhésion, arts. 40 § 2, 42 § 3); DEPENDS_ON art. 40 form-choice record; schema 1.2.0; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/fc/imp/run-lr5-opus-fullctx-w3p31-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

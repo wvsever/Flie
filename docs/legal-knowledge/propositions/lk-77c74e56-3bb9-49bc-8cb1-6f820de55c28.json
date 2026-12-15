@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-77c74e56-3bb9-49bc-8cb1-6f820de55c28",
+  "kind": "obligation",
+  "title": "Automatic cutoff of gas-fired boiler room energy supply",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-2b875e301a928e0600cc0a97",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "4.5 Stooklokalen met verbrandingstoestellen met een gecumuleerd verbrandingsdebiet groter dan of gelijk aan 75 kW"
+    },
+    {
+      "id": "e2",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-2b875e301a928e0600cc0a97",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "4.5.2 Stooklokalen die gevoed worden met gasvormige brandstof"
+    },
+    {
+      "id": "e3",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-2b875e301a928e0600cc0a97",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "4.5.2.1 De energietoevoer (elektrisch en brandstof) van het stooklokaal is uitgerust met een automatische uitschakeling."
+    },
+    {
+      "id": "e4",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-2b875e301a928e0600cc0a97",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De automatische uitschakeling van de brandstoftoevoer wordt verzekerd door een magneetafsluiter die zich bevindt:"
+    },
+    {
+      "id": "e5",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-8ae280be87ceb59a7c68ba7c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor de gebouwen waarvoor de aanvraag voor de bouw werd ingediend v��r 1 juli 2022, gelden de volgende afwijkende bepalingen:"
+    },
+    {
+      "id": "e6",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-097bcd5d7ec882c4a7d2202b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "- Punten 4.5.2.1, 4.5.2.3 en 4.5.2.4: Enkel van toepassing op stooklokalen waarin ��n of meerdere verbrandingstoestellen ge�nstalleerd of gemoderniseerd werden vanaf 1 juli 2022;"
+    }
+  ],
+  "actor": {
+    "text": "Covered gas-fired boiler room installation; specific duty-holder not stated.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "action": {
+    "text": "Equip electricity and fuel supply with automatic shutdown, including solenoid cutoff of fuel supply.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "Gas-fired boiler rooms in the scope of chapter 4.5.",
+      "evidenceIds": ["e1", "e2", "e3", "e4"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "For buildings whose building application was submitted before 1 July 2022, points 4.5.2.1, 4.5.2.3 and 4.5.2.4 apply only if one or more combustion appliances were installed or modernised from 1 July 2022.",
+      "evidenceIds": ["e5", "e6"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Aggregate combustion input at least 75 kW.",
+      "evidenceIds": ["e1", "e2", "e3", "e4"]
+    }
+  ],
+  "limitations": [
+    "Chapter 4.5.2.1; verify annex scope, valve placement (at gas inlet in room or outdoors) and associated technical conditions.",
+    "Archived text only; verify authentic publication, permit date, applicable building and annex classification, derogations and amendments. Empty arrays do not establish absence of conditions or exceptions. Not an executable rule.",
+    "Point 4.9 transition explicitly recorded. The index decodes this Latin-1 HTML as UTF-8, producing U+FFFD in accented words; compare the original wording before review."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-632154b9-1590-46b5-90ea-d48b126b1246",
+    "propositionSha256": "5affcc2b3116773f029bd6bf402eded89229c47ed233dc755f01cb5aaf94b9c3",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: point 4.5.2.1 (automatic cut-off, solenoid valve) read with chapter 4 of annex 7 (points 4.1 to 4.9, including the 4.9 transition for applications before 1 July 2022) of the royal decree of 7 July 1994. The scope reference to point 5.1.2.2 of annexes 2/1, 3/1 and 4/1 is an image not in the copy and is kept as a condition; it is a fire safety design rule a contractor building or fitting out such a room must meet, which fits the fire safety entry."
+  }
+}

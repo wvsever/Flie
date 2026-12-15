@@ -1,0 +1,620 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d9629834337ced9916f504df",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w6p65-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e0a10159fd714001b83bca7036df68ad2847feb9",
+  "startedAt": "2026-12-12T00:50:29Z",
+  "completedAt": "2026-12-12T00:52:42Z",
+  "assigned": [
+    "lk-0b74a1da-3ade-4dc6-914c-f42eb924b493",
+    "lk-3ce21f96-4268-4863-bf55-ce09c433204a",
+    "lk-5f109a0e-b9df-433c-87d3-543fa10963b3",
+    "lk-8cb77b51-f524-4cae-8b51-8edd0d334942",
+    "lk-1cb57e61-3553-4a69-8fea-31acb32f27f5",
+    "lk-02af8195-9926-48d0-acc2-2a3368cb80ba",
+    "lk-1201a773-339e-4076-a8e2-0f70cb3f609b",
+    "lk-1559ffd5-a45e-4195-b03e-a346a35ea557",
+    "lk-348de22f-1c68-4f54-96cc-fb21a2683481",
+    "lk-395ebcfb-170c-4284-b31e-ea557031a86b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b74a1da-3ade-4dc6-914c-f42eb924b493",
+      "inputSha256": "11678adedf6a06987023dbe38c8c07379b41b56d06026fbbeb5d4fde87d3367b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The cross-checks against royal-decree-38-1967 art. 15/1 cover the threshold, the VAT-exclusive base and the absence of joint liability, but not the other operative limits of the enacted rule: § 1, 5° also excludes debts whose payment term has not expired, debts under a correctly observed payment plan, and debts of a debtor that already has both a 30bis/30ter debt and an art. 55 Recovery Code debt; § 6 ties the duty to what the public database (§ 4, after notice and 15 calendar days) shows at the moment of payment; § 7 excludes only a natural person having works done exclusively for private purposes; the provision is in force from 1 July 2024 per the Justel note while RSVZ guidance starts the withholding at the end of October 2026. The limitations already say the adopted act governs, so this is not a material error, but a reader could take 'debts above EUR 2,500' as the whole trigger.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Add one limitation pointing to the propositions that state the enacted rule (e.g. lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99 on the art. 15/1, § 6 duty and lk-e93bd9f2-6752-4fd0-bff9-e8e309675362 on the start date) and listing the § 1, 5° exclusions and the public-database trigger of § 6 (royal-decree-38-1967 p-598ed73ca5f65638c93131da, p-128cadafd96d426933a3f9ca, p-b318df032fa7a5a808cf9e5c).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e57f9c0d5395d24ade267b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70254f8d67756d2787036707",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20f2da8c0898cedacc334a63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13c703deb02a8b788fd7a325",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-235750abc91642c022a11f6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f074b874c5ac6b2294b36c8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5120472ffe190183744f2aba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00e8c29a2fda19eec1736da6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3883239461c3b1c952b8288",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63b169359d11cbfbcdf0eac7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["rsvz-withholding-start-2026-10-30"],
+      "attestation": {
+        "propositionSha256": "11678adedf6a06987023dbe38c8c07379b41b56d06026fbbeb5d4fde87d3367b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record describes the parliamentary account of the RSVZ invoice withholding for construction works (art. 15/1 RD 38), which applies to Belgian construction principals and contractors; it is correctly labelled as preparatory work.",
+        "blind": true
+      },
+      "notes": "Committee-report statement correctly framed as not law; threshold, base, sanction and joint-liability differences with art. 15/1 are recorded. MINOR: point to the enacted-rule records and the § 1, 5° exclusions and § 6 database trigger."
+    },
+    {
+      "propositionId": "lk-3ce21f96-4268-4863-bf55-ce09c433204a",
+      "inputSha256": "325ac95a70806ea628854cf855ae1c8012fb649f460febd7afd40e5864557c63",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0ae6a0d12dcbaf57ba7e93ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c09272bc861a80994af26ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e80713ba711c67a5f01ed69b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-235750abc91642c022a11f6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f074b874c5ac6b2294b36c8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-110ad9d1ee03692425fae3d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "325ac95a70806ea628854cf855ae1c8012fb649f460febd7afd40e5864557c63",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record describes the parliamentary account of the RSVZ invoice withholding for construction works (art. 15/1 RD 38), which applies to Belgian construction principals and contractors; it is correctly labelled as preparatory work.",
+        "blind": true
+      },
+      "notes": "Minister's statement recorded; contradiction with art. 15/1, § 7 (only natural persons for exclusively private purposes; no syndic exclusion) is stated. Verified against archived RD 38 text."
+    },
+    {
+      "propositionId": "lk-5f109a0e-b9df-433c-87d3-543fa10963b3",
+      "inputSha256": "272ed81b16bf71cd9792cb296ddb0a3924a783913a3126e3cf850a1de0898338",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4a525c0a027f76cedf81c6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-639eca220ece6a8bcc570024",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-448779aab39c9265d543089e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2038e2e8972b70182d315992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-baebafc43b30596f123e845e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "272ed81b16bf71cd9792cb296ddb0a3924a783913a3126e3cf850a1de0898338",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record describes the parliamentary account of the RSVZ invoice withholding for construction works (art. 15/1 RD 38), which applies to Belgian construction principals and contractors; it is correctly labelled as preparatory work.",
+        "blind": true
+      },
+      "notes": "Member's reading (RSZ and tax, cumulative) matches art. 15/1, § 1, 5°, last indent as archived ('30bis of 30ter ... en ... artikel 55')."
+    },
+    {
+      "propositionId": "lk-8cb77b51-f524-4cae-8b51-8edd0d334942",
+      "inputSha256": "0ed2454b0e2b877c7f15e08d4b68758fc8eba9ced4ca851ffe015d7de2c766aa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9e57f9c0d5395d24ade267b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70254f8d67756d2787036707",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20f2da8c0898cedacc334a63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18c6dd875c187d4a5d5b0724",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a62ff239e6c55974866a86b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75436baed82338201ac0123a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13c703deb02a8b788fd7a325",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["rsvz-withholding-start-2026-10-30"],
+      "attestation": {
+        "propositionSha256": "0ed2454b0e2b877c7f15e08d4b68758fc8eba9ced4ca851ffe015d7de2c766aa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record describes the parliamentary account of the RSVZ invoice withholding for construction works (art. 15/1 RD 38), which applies to Belgian construction principals and contractors; it is correctly labelled as preparatory work.",
+        "blind": true
+      },
+      "notes": "Database description is preparatory; § 4-6 as amended by the Programme Act of 30 May 2026 (in force 11 June 2026 per Justel note) checked in the archived RD 38 text; status-validity rules correctly marked as administrative practice."
+    },
+    {
+      "propositionId": "lk-1cb57e61-3553-4a69-8fea-31acb32f27f5",
+      "inputSha256": "bcff6c901fbb4ccc79d5ad1863a13cca92044e7311e417942d3ca74967077ec8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f854d32620f8b400b7069f52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5608f96bb25034fb4094671d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43ad81d481323e5d139b9915",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a16e5728627fefd6f7c21d2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b8009572e72440a953ff767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e459af163aeb9f71859a013f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13b3585f7207187395b0a03c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f44707d7d8c72904669aacc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16a53da23010c7a773799e7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ad29af2b7029023fba74246",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac74a4efb8f97b67ed5d869a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9479f47d14636fdbf65f4e8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fdd0b396b8f19ae3dcacf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3639d2f20ab1e0aa6ba0ae78",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bcff6c901fbb4ccc79d5ad1863a13cca92044e7311e417942d3ca74967077ec8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis § 4 withholding applies to principals and contractors paying for construction works in Belgium; the record is labelled as a 2013 bill annex and cross-checked against the current text.",
+        "blind": true
+      },
+      "notes": "2013 annex text; current art. 30bis § 4 still has 35% excl. VAT, the limit to the debt amount, EUR 7,143 certificate rule and the posted-worker exception (checked in social-security-act-1969). The joint liability is now § 2, not § 3, but the record states the 2013 numbering as annex text."
+    },
+    {
+      "propositionId": "lk-02af8195-9926-48d0-acc2-2a3368cb80ba",
+      "inputSha256": "d226748296b073292a0cf552b922f917d85ed406bd34804c01c9f9a1eb873bf8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4529c306344d95b0fb5d1df8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3caac336d74bbadc9ab94ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d113a8a680a544027efd127c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58148b924d12bd322ea905a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47ba75e2fcb0b5b5a7c9aba1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3283763616e650de594f425d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d226748296b073292a0cf552b922f917d85ed406bd34804c01c9f9a1eb873bf8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 275/5, § 5 WIB 92 team-work exemption targets employers whose teams carry out works in immovable property on location, i.e. Belgian construction employers; the record is labelled as administrative guidance.",
+        "blind": true
+      },
+      "notes": "'Op locatie' is undefined in § 5; the record correctly rests it on circular examples (guidance) and says so."
+    },
+    {
+      "propositionId": "lk-1201a773-339e-4076-a8e2-0f70cb3f609b",
+      "inputSha256": "3277c28276fe2b544921a41b232978ad3690b28bbaadf4ee79224ad33b9592b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Earlier limitation lines still say the 2018 and 2019 amending acts are not archived and that 'neither 2019 act is archived' and the identity of the 'wet van 2 mei 2019' is open, while later lines (2026-12-09) record both acts as archived and settle the 2 May 2019 identity. The superseded statements are left standing and contradict the later ones.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Edit or remove the superseded sentences (2018/2019 acts 'still not archived'; 'neither 2019 act is archived'; open identity of the 'wet van 2 mei 2019') so the limitations state only the current archive position; the same clean-up applies to the shared limitation text in the sibling circular records.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5567f74b938d8a9936125d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12fd33bf1777988e6fd3f9db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4529c306344d95b0fb5d1df8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a24e774e30c38694d6ac4cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3328ed2c68172130ffe9ffe3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f331ef9ded151e3365c2e05",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3277c28276fe2b544921a41b232978ad3690b28bbaadf4ee79224ad33b9592b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 275/5, § 5 WIB 92 team-work exemption targets employers whose teams carry out works in immovable property on location, i.e. Belgian construction employers; the record is labelled as administrative guidance.",
+        "blind": true
+      },
+      "notes": "Reference record; legal basis matches the archived 2018 and 2019 acts. MINOR stale limitation lines."
+    },
+    {
+      "propositionId": "lk-1559ffd5-a45e-4195-b03e-a346a35ea557",
+      "inputSha256": "16ffc72693fec80ca4bf287af0d56fea056094d5b837ab3a832cc3cfb8e201e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title states the agency assimilation without conditions. Under the current § 5 (income-tax-code-art-275-5-income-2026 p-8e67ee0e9ea68f8ac2f18d59; labour-charges-reduction-act-2022-03-28 art. 10, 8°) the agency must prove all conditions and, for pay from 1 October 2022, have the user's agreement, given since 1 January 2025 through a written procedure with a post-work declaration by the user (agency-agreement-team-work-royal-decree-2024-09-16). The action text and limitations say this, so the record is not wrong, but the title alone overstates the current rule (SELF_CONTAINED probe).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Retitle, e.g. 'Recognised temporary work agencies assimilated for the construction team-work exemption (since 2022 only with proof of the conditions and the user's agreement)'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4529c306344d95b0fb5d1df8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3caac336d74bbadc9ab94ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d113a8a680a544027efd127c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f331ef9ded151e3365c2e05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89d32cf1a1c6ec516fdee619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a93c42ba04f64b9e369ae16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74576ec6720b900045a6828d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb683b4f81c4023ebf6ee731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50068e189c17fd06c144ced6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "16ffc72693fec80ca4bf287af0d56fea056094d5b837ab3a832cc3cfb8e201e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 275/5, § 5 WIB 92 team-work exemption targets employers whose teams carry out works in immovable property on location, i.e. Belgian construction employers; the record is labelled as administrative guidance.",
+        "blind": true
+      },
+      "notes": "Action states the first form of § 5 and limitations record the 2022 proof and user-agreement conditions and the RD of 16 September 2024. MINOR: title overstates."
+    },
+    {
+      "propositionId": "lk-348de22f-1c68-4f54-96cc-fb21a2683481",
+      "inputSha256": "e9e63a52c7726f103793284bbe37e3d3556fde7d88708391134d720793a4efca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8e185b8e10a58ba4ad6e96a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58148b924d12bd322ea905a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47ba75e2fcb0b5b5a7c9aba1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38eced12d8a2de3ca2992734",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-639b638ae2c4040d7b96f04c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ce906f3f5101a4ee59ad8fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5882015f21569746d2604e0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af18d544520f525f1e235e0a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e9e63a52c7726f103793284bbe37e3d3556fde7d88708391134d720793a4efca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 275/5, § 5 WIB 92 team-work exemption targets employers whose teams carry out works in immovable property on location, i.e. Belgian construction employers; the record is labelled as administrative guidance.",
+        "blind": true
+      },
+      "notes": "Non-counting of students and learners is statutory (§ 5 first indent, checked in income-2026 text); their own entitlement is FAQ reading and labelled as such."
+    },
+    {
+      "propositionId": "lk-395ebcfb-170c-4284-b31e-ea557031a86b",
+      "inputSha256": "318c4d38ca06367bbc4325007a8434db323dffe79262f52c0d6dfa696bf4bf5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-650cfa7ff621856bf6509bde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afb838c4f27f3aca14778f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce097341ea082053a3bf2941",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02e85e75801debc8b585ae98",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "318c4d38ca06367bbc4325007a8434db323dffe79262f52c0d6dfa696bf4bf5a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 275/5, § 5 WIB 92 team-work exemption targets employers whose teams carry out works in immovable property on location, i.e. Belgian construction employers; the record is labelled as administrative guidance.",
+        "blind": true
+      },
+      "notes": "§ 5 says 'personen' for the team and limits the exemption to werknemers' pay, consistent with FAQ 3 and 4; labelled as administrative interpretation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

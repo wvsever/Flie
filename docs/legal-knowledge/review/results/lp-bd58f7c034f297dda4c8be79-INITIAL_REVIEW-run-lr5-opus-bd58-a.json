@@ -1,0 +1,603 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-bd58f7c034f297dda4c8be79",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-bd58-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c116b1f04be0f36b3d495c38c08b4c9f330b028d",
+  "startedAt": "2026-12-10T23:33:19Z",
+  "completedAt": "2026-12-10T23:35:56Z",
+  "assigned": [
+    "lk-00bcae2c-e7cf-4897-965a-70b77a2994c7",
+    "lk-1464e0eb-4c75-4ca8-b62c-7a565d880988",
+    "lk-1bfd87fe-7b67-436b-8c60-d93733da988d",
+    "lk-2079be4f-4276-4e2a-a97b-8ff8db7d1b94",
+    "lk-21ef4884-eaf7-4b89-9d66-393c4a9d0651",
+    "lk-58c14b78-0579-4f36-a872-db8c61c46fba",
+    "lk-5a27ac73-89f6-4065-a9b9-3269b7f57ae7",
+    "lk-61b93e1b-7163-406b-92c0-852892a1e742",
+    "lk-77865804-b4f7-419b-9ea1-da49ddfb6b77",
+    "lk-f9606072-baa0-40f5-bc8b-616f45a5b745"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00bcae2c-e7cf-4897-965a-70b77a2994c7",
+      "inputSha256": "beb5fa079e748be6bd89aebc97ba5a6eb566085e370160f63ada2a250909e1a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action joins two consequences with different subjects: temporary non-opposability of the transfer to the receiver (during which the receiver may take security or enforcement measures on the transferred assets, per the same passage) and the transferee's joint liability up to the price already paid. Both stay correctly stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Optionally state the non-opposability consequence (receiver may still seize the transferred assets during the period) separately from the transferee's liability.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The passage also covers the establishment of a usufruct on the same assets, and says the receiver refuses the certificate where the transferor still owes amounts or applies after announcement of or during a tax audit or after an information request. These qualify the certificate exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add that the measure also covers the creation of a usufruct and that the certificate is refused when debts remain or after a tax audit or information request has started.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ae540975b71e956bae108f94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6941ea32d7abbe0d6bbf18b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-950077a29a96b647d6073019",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["recovery-code-art-50 (WMGI art. 50, not archived)"],
+      "attestation": {
+        "propositionSha256": "beb5fa079e748be6bd89aebc97ba5a6eb566085e370160f63ada2a250909e1a3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian federal recovery procedure for fiscal and non-fiscal claims that applies to any debtor, co-debtor or third party, including a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Circular-only reading confirmed against the cited passage; WMGI art. 50 not archived, as the limitations state."
+    },
+    {
+      "propositionId": "lk-1464e0eb-4c75-4ca8-b62c-7a565d880988",
+      "inputSha256": "b2a6ea174e5225b6843460a070b914a7d0608ff3f5958b0f0594d63de803fcb0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6f3470c932ae2772115fc4e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8d93924414140e43682d836",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63a0a44cf847ecfc79ee9dd6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["recovery-code-art-23 (WMGI art. 23, not archived)"],
+      "attestation": {
+        "propositionSha256": "b2a6ea174e5225b6843460a070b914a7d0608ff3f5958b0f0594d63de803fcb0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian federal recovery procedure for fiscal and non-fiscal claims that applies to any debtor, co-debtor or third party, including a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Five-year period, starting point and the 'original limitation not yet acquired' condition match the cited passage; interruption is correctly left to other propositions."
+    },
+    {
+      "propositionId": "lk-1bfd87fe-7b67-436b-8c60-d93733da988d",
+      "inputSha256": "b23d1c3bcad9e43a8408922e87e80ec8d899b9a0e7ac9f0370ce0a64d6fe50f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The passage lists as obstacles to payment over: the debtor's opposition, the garnishee's dispute of its debt, an earlier opposition or garnishment by another creditor, and items that must be realised. 'Other attachments exist' broadens the third ground and omits the fourth. The passage also says that in that case the simplified garnishment keeps its conservatory effect and the sums stay unavailable, and the receiver must act by bailiff within one month; the proposition omits that the garnishee must keep holding the sums.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Reword the exception to the four listed grounds and add that the garnishment keeps its conservatory effect, the sums remain unavailable, and the bailiff garnishment follows within one month.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d27fdf22af37700d64270665",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dec674ddf54dd15530b4453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de8450766563a41f3df0231a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b23d1c3bcad9e43a8408922e87e80ec8d899b9a0e7ac9f0370ce0a64d6fe50f1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian federal recovery procedure for fiscal and non-fiscal claims that applies to any debtor, co-debtor or third party, including a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Garnishee duties, 15-day declaration and earliest payment-over date match the circular and the art. 21 / Judicial Code cross-check recorded in the limitations."
+    },
+    {
+      "propositionId": "lk-2079be4f-4276-4e2a-a97b-8ff8db7d1b94",
+      "inputSha256": "ae117d2765fe9185f3df137e7f4046f61dd3b7deb2c2ae8b075fbc0b3de8e068",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The ten-day wait before the reminder may be sent does not apply where the Treasury's rights are at risk (same passage). This is noted only in the limitations, not as an exception to the ten-day timing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the exceptions that the ten-day wait does not apply where the Treasury's rights are at risk; the reminder may then be sent from the expiry of the statutory payment term.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "'Must start recovery with an amicable phase' quotes the circular, but the context passage (p-b3c0a44aaca7ee89734ef938) says the reminder is required only before enforcement measures; against the debtor, conservatory measures and non-enforcement recovery measures need no prior reminder.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Qualify the action: a reminder is required before the first enforcement measure; conservatory measures and (for the debtor) non-enforcement measures need no prior reminder.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14e4749b32f76dd8f62ea128",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6afe10fcc525d7badef074a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-336549387fe876afb8565671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03aa96cf37bb88803858ec92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3c0a44aaca7ee89734ef938",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1eee37c0f5a1413954fed048",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ae117d2765fe9185f3df137e7f4046f61dd3b7deb2c2ae8b075fbc0b3de8e068",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian federal recovery procedure for fiscal and non-fiscal claims that applies to any debtor, co-debtor or third party, including a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Effective dates, one-month wait and Treasury-risk exception match the circular and the art. 13 cross-check in the limitations."
+    },
+    {
+      "propositionId": "lk-21ef4884-eaf7-4b89-9d66-393c4a9d0651",
+      "inputSha256": "f6eb9aaedd2eaf5c95d0c687475d769f8e072fe08586d6fd98e87c82f2577bb9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1e1520bfc0a05e077f34ffe4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b95d7cfe3de1a578f5f9d8fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb7effa9099701d4e6aaa6a7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "recovery-code-art-2, recovery-code-art-7 (WMGI arts. 2 and 7, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f6eb9aaedd2eaf5c95d0c687475d769f8e072fe08586d6fd98e87c82f2577bb9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian federal recovery procedure for fiscal and non-fiscal claims that applies to any debtor, co-debtor or third party, including a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Definition and enforceability against co-debtors match the cited passage; the passage also notes a court decision is enforceable only against the debtor named in it, a useful but non-material addition."
+    },
+    {
+      "propositionId": "lk-58c14b78-0579-4f36-a872-db8c61c46fba",
+      "inputSha256": "934801164d4d6ee24f928aff1c196506a3a0edb1b97bc0410f4b40a1a9e82cb8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Repetition needs two cumulative conditions: a fine within the four preceding calendar years AND notice of that earlier fine to the offender when the new infringement was committed. The structured condition gives only the first; the second appears only in the limitations (royal decree arts. 12-13).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the second cumulative condition: the earlier fine had been notified to the offender when the new infringement was committed.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Remission or reduction requests decided by the fiscal mediation service are a procedure, not an exception to the fine.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Move the fiscal mediation service item to the limitations or a procedural note.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-55f03d994f878d8f689f7b06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d3fe1afccd2b7157a348e03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a695e5d8a0fb85475bd896d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49827ef28d52ad1a05736295",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["recovery-code-art-84 (WMGI art. 84, not archived)"],
+      "attestation": {
+        "propositionSha256": "934801164d4d6ee24f928aff1c196506a3a0edb1b97bc0410f4b40a1a9e82cb8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian federal recovery procedure for fiscal and non-fiscal claims that applies to any debtor, co-debtor or third party, including a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Scale amounts match the circular and royal decree art. 11 as recorded in the limitations."
+    },
+    {
+      "propositionId": "lk-5a27ac73-89f6-4065-a9b9-3269b7f57ae7",
+      "inputSha256": "f5b32c8c94efbce1a61a264ebd8d2d27ba2514baa0f6aa35e2d9d6072723411a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action names 'non-fiscal claims' without the circular's limits: only those the AAII recovers (or for which no other authority is competent), plus maintenance-fund sums, and the WMGI does not currently apply to sums owed to the State in criminal matters (p-1b89207f8ef0750ee1e1cf35).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Qualify non-fiscal claims as those whose recovery is entrusted to the AAII, and note the exclusion of sums owed in criminal matters.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42ac4f21b72493d29665036e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e84475b42870701e04c209e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddfe67b893698da394250838",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef8131525375e21e3b25595c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fa542fcaaa259e6c97bcb17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526a66afa5ff75d12cb5fc96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5beccaa4677b2b51f7154819",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68d3ce98d33e035a5ebb2501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89207f8ef0750ee1e1cf35",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["act-2019-04-13 art. 138 (not archived)"],
+      "attestation": {
+        "propositionSha256": "f5b32c8c94efbce1a61a264ebd8d2d27ba2514baa0f6aa35e2d9d6072723411a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian federal recovery procedure for fiscal and non-fiscal claims that applies to any debtor, co-debtor or third party, including a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Entry into force, transitional rule and 1 February 2025 payment-rules exception match the circular; the unsettled transitional wording versus other FOD texts is correctly recorded."
+    },
+    {
+      "propositionId": "lk-61b93e1b-7163-406b-92c0-852892a1e742",
+      "inputSha256": "22f151d61ca856590dcb60217c8f4a1eff8ab2282b20e96fb9f1809eabf1ad5f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b3c0a44aaca7ee89734ef938",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1eee37c0f5a1413954fed048",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d16b8466e6f22d1f21a8b972",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "22f151d61ca856590dcb60217c8f4a1eff8ab2282b20e96fb9f1809eabf1ad5f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General Belgian federal recovery procedure for fiscal and non-fiscal claims that applies to any debtor, co-debtor or third party, including a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Interest trigger, base, rounding, month counting and EUR 5 floor match the circular and art. 14; I checked the archived Gazette notices give 'vier procent' for 2026 and 2027."
+    },
+    {
+      "propositionId": "lk-77865804-b4f7-419b-9ea1-da49ddfb6b77",
+      "inputSha256": "5d9dd39a8f9ca37d43e2823cb57e0e4fe42e6c5b68f9937a50f226b0e6b3b0c2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Omitted exclusion: amounts for which a correctly observed payment plan exists, and debts under suspension during the judicial reorganisation suspension period, are not 'debts' for the joint liability (circular footnote 103 in the cited passage p-6e3d77bd0e34d342f6fbe6e4; binding text: recovery-code-art-53, second paragraph). Neither the exceptions nor the limitations mention it, so the proposition overstates when a principal is liable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add an exception: sums covered by a correctly observed payment plan and debts suspended during the judicial reorganisation suspension period (Code of Economic Law book XX, title V) do not count as debts for arts. 54 to 59 (art. 53, second paragraph WMGI; circular footnote 103).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "Where withholding was not done correctly at every payment, amounts already paid over are deducted from the liability (recovery-code-art-55 § 4, second paragraph). The cascaded subsidiary liability of art. 54 § 8 (context passage p-08230f7577f315106dd1df5a) is also not mentioned; it may belong in a separate proposition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add the deduction of amounts paid over; reference the cascaded liability of art. 54 § 8 in the limitations or a separate proposition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f4bd4c416454a698eb72b4e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e3d77bd0e34d342f6fbe6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08230f7577f315106dd1df5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c1b58c2518d701fad28b1dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5d9dd39a8f9ca37d43e2823cb57e0e4fe42e6c5b68f9937a50f226b0e6b3b0c2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company as principal or contractor engaging (sub)contractors for works within art. 53 WMGI.",
+        "blind": true
+      },
+      "notes": "Cap, actors, timing of debts and social-security lapse match the circular and archived arts. 53, 54, 55 and 58; the payment-plan exclusion is missing."
+    },
+    {
+      "propositionId": "lk-f9606072-baa0-40f5-bc8b-616f45a5b745",
+      "inputSha256": "5f259c9cff11c63df5abf4215c9560a5994ebfac119a75a618b10c9c9fafd998",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The quantity gives only the percentages. The limitations record that the amount not paid over may not exceed the withholding tax withheld on the workers concerned and, from 1 January 2027, is reduced by the art. 275/0/2 correction factor. The return rule has used the lower of 18 pct. and the tax withheld since 1 April 2022. These caps change the amount, not the percentage.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add to the quantities: the amount not paid over is capped at the withholding tax withheld, and from 1 January 2027 is reduced by the correction factor (income 2027 version of art. 275/5 § 5).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32c278e0d843876193942920",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-909115e5d634a1c6f3e64552",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-351c763d0ae49de5e5ecd4ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28ef80d0ef7cd01fe4af6aeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f331ef9ded151e3365c2e05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89d32cf1a1c6ec516fdee619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a93c42ba04f64b9e369ae16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38eced12d8a2de3ca2992734",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb683b4f81c4023ebf6ee731",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50068e189c17fd06c144ced6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb6c49377876ce144a0ee430",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b48bf6f85b557ca01570ac17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32b36fa593396f42b8bf341e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5f259c9cff11c63df5abf4215c9560a5994ebfac119a75a618b10c9c9fafd998",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction employer whose teams carry out art. 20 § 2 VAT RD no. 1 works on site.",
+        "blind": true
+      },
+      "notes": "3/6/18 pct. steps are statutory (art. 275/5 § 5 as inserted by the Act of 26 March 2018, reproduced in circular 2020/C/38) and still 18 pct. in the consolidated 2026 and 2027 versions per the limitations."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

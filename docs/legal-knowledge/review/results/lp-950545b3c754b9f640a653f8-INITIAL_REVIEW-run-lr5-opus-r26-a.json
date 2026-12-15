@@ -1,0 +1,661 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-950545b3c754b9f640a653f8",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r26-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0309d534c109434f55d77dba671919c9a5d4946f",
+  "startedAt": "2026-12-10T23:47:52Z",
+  "completedAt": "2026-12-10T23:51:04Z",
+  "assigned": [
+    "lk-3a1a1a63-7bd5-411f-be27-e567c85388bf",
+    "lk-2375598e-871e-4bff-9d72-627d3a613591",
+    "lk-c5716e97-8b27-4189-a163-01d381b5eccd",
+    "lk-e98271ec-97f0-479c-a613-8a82f1a326f9",
+    "lk-1d6c1ef9-5a8c-48b7-b210-20b817ccd977",
+    "lk-61c5a639-3a72-4ed2-9449-4723255d8915",
+    "lk-a720aeae-8271-4660-a27d-9f77632bcf5e",
+    "lk-d02b083e-d338-4f40-a180-af9fa5196491"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3a1a1a63-7bd5-411f-be27-e567c85388bf",
+      "inputSha256": "db165a3c06f0ce8b3c21cc7f542fb72fe1d9de96649472aeadc80b36926c0e85",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "timing[1] states the start date of the RSVZ withholding as 'unknown' and treats the Justel annotation as the only dated evidence. The archived Programme Act of 22 December 2023, art. 77 (programme-act-2023-12-22), is a legal instrument in force: 'Dit hoofdstuk treedt in werking op een door de Koning te bepalen datum vastgesteld na overleg in de Ministerraad, en uiterlijk op 1 juli 2024', and art. 3 of the royal decree of 17 July 2024 (p-f0991cc899676379ce52ffa8) ties the decree to that chapter. Under D-047877e9 the default is the value of a legal instrument in force, and conflict 4 of Q-e694eb3e now records that default (law text: in force from 1 July 2024 at the latest; 30 October 2026 is guidance). The proposition's 'unknown', and the limitations saying the register records the start as unfound and that no legal instrument settles it, are stale. The conflict itself remains the company's to settle; the proposition should state the law-text default and the guidance reading side by side and link conflict 4.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14", "e6"],
+          "proposedCorrection": "Cite programme-act-2023-12-22 art. 77 and royal-decree-2024-07-17 art. 3 as evidence; restate timing[1] as: law-text default — chapter (incl. art. 65 inserting art. 15/1) in force on a date set by the King and at the latest 1 July 2024, no commencement decree archived; official guidance (RSVZ) gives withholding from 30 October 2026; company value under conflict 4 of Q-e694eb3e. Remove or update the stale limitations ('register still records the RSVZ start as unfound', 'no owner decision or legal instrument has settled').",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Only the first paragraph of § 6 (principal to contractor) was amended to 'de voor het publiek toegankelijke gegevensbank bedoeld in paragraaf 4'; the second paragraph (contractor to subcontractor) still reads 'een voor het publiek toegankelijke gegevensbank'. The condition attributes the § 4 wording to both.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e8"],
+          "proposedCorrection": "Note that the § 4 cross-reference is in the first paragraph of § 6; the second paragraph refers to 'a publicly accessible database'."
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The notice-and-fifteen-day listing rule of § 4 is wholly within the [2] markers of the Act of 30 May 2026 (annotated in force 11 June 2026); the condition is stated without that version qualifier, while the earlier wording is unarchived. Section 8 (art. 15/1 applies in bankruptcy, concurrence, assignment, garnishment) is also not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e15"],
+          "proposedCorrection": "Qualify conditions[1] as the wording since the amendment by the Act of 30 May 2026 (annotation: 11 June 2026); optionally add § 8 as context."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a05a4fff5edb6230f38cdfd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6103db8a5140ebf49e5a18b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5ec7d25df20e7e7089cc217",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f992c62a2b92c740ee55c643",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecee34de15814329a7994ff8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-181609fd1262ce9958ac057a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d100a31c61619d1b7775d90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-336c6516056c7f964822f266",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40118ea9112b643eccb7f27c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-672c8645bcf0dc854d00719b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f42a146fc079ef5174cdaa99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-461586df1deccabf0f24ccc9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-692043f80134e76e962c7885",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0816f0ee3c579c91e09a22ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14a69a76698aa81f86c18665",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Act of 30 May 2026 (amending art. 15/1, §§ 4 to 6); earlier wording of §§ 4 to 6 not archived",
+        "commencement royal decree for chapter 1 of title 5 of the Programme Act of 22 December 2023 (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "db165a3c06f0ce8b3c21cc7f542fb72fe1d9de96649472aeadc80b36926c0e85",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 15/1 royal decree no. 38 applies to principals and contractors paying for works of art. 30bis, § 1, 1°, a) of the Act of 27 June 1969, which a Belgian construction company commissions and performs.",
+        "blind": true
+      },
+      "notes": "Substance of § 6, § 4, § 1 exclusions and § 7 is accurate; start-date timing is stale against Programme Act art. 77 and the corrected conflict 4 default."
+    },
+    {
+      "propositionId": "lk-2375598e-871e-4bff-9d72-627d3a613591",
+      "inputSha256": "400ed4445acb13df6e1d14114a360138394441e7f52aa981927e9d9f1d7f4ab1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "quantities is empty although the cited art. 55, §§ 1 and 2 WMGI (e9, p-0092b24d6492a5a0f04cfbbd) give 15% of the amount owed excluding VAT, and § 5 (e10) gives the EUR 7,143 certificate route limiting the withholding; these appear only in limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Add a quantity: law (art. 55 WMGI) 15% of the amount owed excl. VAT, limited to the debts via the § 5 certificate route; the page itself states no rate."
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The agriculture/horticulture/forestry exclusion is sourced only to the FOD page (guidance) but is not labelled as such, unlike the action.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Label exceptions[0] as the page's statement (art. 53, first paragraph, 1°, a) WMGI is the legal basis)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7d275ac1bae4cd3b1dfdf15d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb3016ab7e89cad74bd79a03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fbf3cbd2e44a7e37db5de97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39168b501d50d68e112c51c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59fec9d82d85eaa7892ee225",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b369cdfc92fec052536787f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e68feaa3cde47573efd4cb06",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-82386ce7af8b966824855dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54dfe4105857b24085801843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09cd636441a49a7fcd17daae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0efd8e5d3aecc5d521db4e14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "400ed4445acb13df6e1d14114a360138394441e7f52aa981927e9d9f1d7f4ab1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The tax withholding of arts. 53 to 55 WMGI covers works in immovable property commissioned or subcontracted by a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Guidance correctly distinguished from art. 55 WMGI; art. 58 exception accurate."
+    },
+    {
+      "propositionId": "lk-c5716e97-8b27-4189-a163-01d381b5eccd",
+      "inputSha256": "b1a0bd75cb24203d804d039bfe32c4af8b67ad7d2bc259440fb172af7ce7d22b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The circular (footnote 103, p-6e3d77bd0e34d342f6fbe6e4) excludes debts under a correctly respected payment plan and debts suspended in judicial reorganisation from the debts counted; the condition does not mention this, and the actor is not limited to the works of art. 53, first paragraph, 1° WMGI.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the footnote-103 carve-out (as the circular's statement) and limit the actor to the works referred to (art. 53, first paragraph, 1° WMGI)."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "conditions[1] (the public database lets the payer check) is a means of verification, not a prerequisite of the duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Move conditions[1] to limitations or a note."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f4bd4c416454a698eb72b4e2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-6e3d77bd0e34d342f6fbe6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08230f7577f315106dd1df5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c1b58c2518d701fad28b1dc",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-82386ce7af8b966824855dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54dfe4105857b24085801843",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b1a0bd75cb24203d804d039bfe32c4af8b67ad7d2bc259440fb172af7ce7d22b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction principals and contractors paying for works within art. 53 WMGI.",
+        "blind": true
+      },
+      "notes": "15% excl. VAT at each payment matches circular and art. 55 WMGI; limited-to-debt quantity matches circular."
+    },
+    {
+      "propositionId": "lk-e98271ec-97f0-479c-a613-8a82f1a326f9",
+      "inputSha256": "1e9034cbf39a59f31e5b3344fbffd4e26c527f310e3928a17740453e26a0d2e5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 54, § 7 WMGI (context passage p-2972ee5f2782dd611601d0cd): 'De in dit artikel bedoelde hoofdelijke aansprakelijkheid in hoofde van de opdrachtgever of aannemer is niet van toepassing wanneer de in artikel 30bis, § 3, of in artikel 30ter, § 2, ... bedoelde hoofdelijke aansprakelijkheid reeds is toegepast in hoofde van dezelfde opdrachtgever of aannemer.' This covers the § 8 cascade ('in dit artikel') and removes the liability of a link already held liable under the social regime. The proposition lists only the art. 58 exclusion; the omitted statutory exception changes who is liable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add exception from recovery-code-art-54 § 7 (p-2972ee5f2782dd611601d0cd): the liability does not apply to a principal or contractor for whom the social joint liability of art. 30bis, § 3 or 30ter, § 2 of the Act of 27 June 1969 has already been applied.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 54, § 8 limits the last link to the principal commissioning works of art. 53, first paragraph, 1°, a (construction works) and the contractor of art. 53, first paragraph, 3°, a; the actor says 'lastly the principal' without that limit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Restrict the actor to the principal of works of art. 53, first paragraph, 1°, a WMGI and the contractors of art. 53, first paragraph, 3°, a."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e3d77bd0e34d342f6fbe6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08230f7577f315106dd1df5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c1b58c2518d701fad28b1dc",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2972ee5f2782dd611601d0cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db38d9a6a5ee242177fc6071",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82386ce7af8b966824855dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54dfe4105857b24085801843",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1e9034cbf39a59f31e5b3344fbffd4e26c527f310e3928a17740453e26a0d2e5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The cascade of art. 54, § 8 WMGI applies to chains of contractors for construction works, the typical structure of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Trigger, order and 30-day writ period match art. 54, § 8; § 7 exception missing."
+    },
+    {
+      "propositionId": "lk-1d6c1ef9-5a8c-48b7-b210-20b817ccd977",
+      "inputSha256": "54335d2d11ebffd2229c3eca882bc7079a10f51a9f36817b17f87fcb39213ca9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0c3fd352d27f06f7df8e8f8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7d838e7c02ce790e2544281",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b50ed69d921c8af6751f898",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42ac4f21b72493d29665036e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0e84475b42870701e04c209e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddfe67b893698da394250838",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": ["Act of 13 April 2019, art. 138 (transitional rule)"],
+      "attestation": {
+        "propositionSha256": "54335d2d11ebffd2229c3eca882bc7079a10f51a9f36817b17f87fcb39213ca9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical reference on the construction-sector tax withholding regime, relevant to Belgian construction companies only for pre-2020 claims.",
+        "blind": true
+      },
+      "notes": "Both guidance readings stated and labelled; transitional rule left unknown because art. 138 is unarchived. A guidance-vs-guidance difference with no current behavioural effect."
+    },
+    {
+      "propositionId": "lk-61c5a639-3a72-4ed2-9449-4723255d8915",
+      "inputSha256": "f4c2400084701972c37a95fa526d87b1803b6e6428dc99b6fafd60b261b6df17",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "conditions[1] is background from DPA advice 05/2024 (secondary), not a condition of the controller designation; timing is empty although art. 3 of the decree (p-f0991cc899676379ce52ffa8) sets entry into force with chapter 1 of title 5 of the Programme Act.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Move the DPA background to limitations; add timing from art. 3 of the royal decree of 17 July 2024."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9d6773462014da9695788aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-443122627e71cf3172e5c7c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0991cc899676379ce52ffa8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a05a4fff5edb6230f38cdfd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6103db8a5140ebf49e5a18b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5ec7d25df20e7e7089cc217",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-14ec21b06fe5f3fd655e0a8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f74c44234cc9d2c4ca5141a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a63a94b85a4fd3b9b39b2dc2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f278c9966f292b5c90a2b93c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f4c2400084701972c37a95fa526d87b1803b6e6428dc99b6fafd60b261b6df17",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Determines the controller for withholding data a Belgian construction company supplies to RSVZ; no duty on the company itself.",
+        "blind": true
+      },
+      "notes": "Art. 53bis/5 wording and article list accurately reproduced; 53bis/4 vs 53bis/5 numbering discrepancy correctly noted."
+    },
+    {
+      "propositionId": "lk-a720aeae-8271-4660-a27d-9f77632bcf5e",
+      "inputSha256": "110f61e47db322b817f2d5fb30b103d44a2099ec7fdb6aa338456168a5c9cbde",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The VAT basis and boundary of the EUR 7,143 threshold (law 'hoger dan of gelijk aan 7.143 euro' with no VAT basis; guidance 'excl. btw' and 'hoger dan') is recorded as conflict 25 of Q-e694eb3e (company value if built), but the proposition does not reference that register entry. Both readings are stated correctly and the conflict is not settled.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e5"],
+          "proposedCorrection": "Add to limitations: 'VAT basis and boundary of the threshold: conflict 25 of Q-e694eb3e; company value if built.'"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e3d77bd0e34d342f6fbe6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08230f7577f315106dd1df5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c1b58c2518d701fad28b1dc",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "110f61e47db322b817f2d5fb30b103d44a2099ec7fdb6aa338456168a5c9cbde",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Certificate route applies to Belgian construction principals and contractors paying invoices of EUR 7,143 or more to indebted co-contractors.",
+        "blind": true
+      },
+      "notes": "Circular's reading clearly separated from art. 55, § 5 WMGI; statutory trigger (co-contractor's confirmation) noted."
+    },
+    {
+      "propositionId": "lk-d02b083e-d338-4f40-a180-af9fa5196491",
+      "inputSha256": "0c589f86b5ebf9a49e7da133b25104f67a3cd5f6f575d3c370c3f867710a55fc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "conditions[0] (fine for not using the communication, EUR 50 to 1,250 under art. 84 WMGI per the circular) is a consequence, not a prerequisite, and exceptions[0] (direct debit not yet permitted on 1.02.2025) is a status note, not an exception; the limitations acknowledge this but the slots still misstate the logic.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Move the fine to a consequence note in limitations or quantities (EUR 50 to 1,250 per the circular) and the direct-debit status to timing or limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d16b8466e6f22d1f21a8b972",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf09dcbef8f6d0cbfc4c9197",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5fe00181dcba254b3b80b76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eec9e3d73822eb870615ac46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef8131525375e21e3b25595c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fa542fcaaa259e6c97bcb17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526a66afa5ff75d12cb5fc96",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-55f03d994f878d8f689f7b06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d3fe1afccd2b7157a348e03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a695e5d8a0fb85475bd896d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["WMGI arts. 15 to 15/2 and 84 (not archived)"],
+      "attestation": {
+        "propositionSha256": "0c589f86b5ebf9a49e7da133b25104f67a3cd5f6f575d3c370c3f867710a55fc",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Payment rules apply to any Belgian company paying VAT, payroll withholding tax and other claims to FOD Financiën.",
+        "blind": true
+      },
+      "notes": "Claims accurately reflect the circular and are labelled as guidance."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

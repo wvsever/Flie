@@ -327,10 +327,6 @@ test('Kevin Vermeulen sees the obligations per site on their own page', async ({
   await expect(page.getByRole('region', { name: 'Verplichtingen vandaag' })).toContainText(
     'Basisschool Leuven · 1 verplicht',
   );
-  // The missing CIaO start date is said once for the installation, with its next step.
-  await expect(page.getByRole('region', { name: 'Verplichtingen vandaag' })).toContainText(
-    'Nog niet bepaald voor de hele installatie',
-  );
   await page.goto('/obligations');
   const obligations = page.getByRole('region', { name: 'Verplichtingen', exact: true });
   // Covered cleaning at the school: CIaO is required.
@@ -351,16 +347,18 @@ test('Kevin Vermeulen sees the obligations per site on their own page', async ({
       .getByText('Verouderd', { exact: true }),
   ).toBeVisible();
   await obligations.getByRole('button', { name: 'Vandaag' }).click();
-  // Gent waits for the installation's CIaO start date, said once above the sites with its next
-  // step (ADR 0025 amendment of 4 December 2026); Mechelen has no declaration.
-  const installation = obligations.locator('.installation');
-  await expect(installation).toContainText('Voor de hele installatie');
-  await expect(installation).toContainText(
-    'De startdatum van CIaO voor de bouw is in deze installatie niet ingesteld, dus Flie',
-  );
+  // Gent follows the law's date, 1 January 2027, without a configured CIaO start (rule check of
+  // 6 December 2026): an attendance duty is required there; Mechelen has no declaration.
   await expect(
-    obligations.locator('.site').filter({ hasText: 'Appartementen Gent' }),
-  ).not.toContainText('De startdatum van CIaO');
+    obligations
+      .locator('.site')
+      .filter({ hasText: 'Appartementen Gent' })
+      .getByRole('listitem')
+      .filter({ hasText: /CIAW|CIaO/ })
+      .filter({ hasText: 'Verplicht' })
+      .first(),
+  ).toBeVisible();
+  await expect(obligations).not.toContainText('De startdatum van CIaO');
   await expect(
     obligations.locator('.site').filter({ hasText: 'Appartementen Mechelen' }),
   ).toContainText('Voor deze werf is op deze dag geen aangifte van werken vastgelegd, en');
@@ -445,6 +443,8 @@ test('Kevin Vermeulen reads the joint committee of the manual workers (BC29)', a
   const today = page.getByRole('region', { name: 'Vandaag van toepassing' });
   await expect(today.locator('li[data-group="manual"]')).toContainText('paritair comité 124');
   await expect(today.locator('li[data-group="other"]')).toContainText('niet ingevuld');
+  // The scope rules are folded away under the short introduction.
+  await page.getByText('De bevoegdheidsregels en de lijst voor slecht weer').click();
   await expect(page.getByText('Flie noemt geen comité voor ander personeel.')).toBeVisible();
 });
 

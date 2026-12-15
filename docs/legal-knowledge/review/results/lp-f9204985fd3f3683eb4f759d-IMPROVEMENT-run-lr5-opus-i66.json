@@ -1,0 +1,674 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-f9204985fd3f3683eb4f759d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-i66",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b0ee5303447e85a9b6b6a276c384a7b70af5db36",
+  "startedAt": "2026-12-11T06:39:38Z",
+  "completedAt": "2026-12-11T06:43:17Z",
+  "assigned": [
+    "lk-9132f0da-bb03-46cb-b092-680a282d0f9b",
+    "lk-9d5518bd-6606-4cc6-afa6-7e339410cca4",
+    "lk-c2a518e1-854c-4fdb-9f7d-4a47514c5657",
+    "lk-d3b40283-fe16-4362-945e-4a141fbf269f",
+    "lk-d6771400-87e6-4406-bcc4-d9912ae73007",
+    "lk-de47108d-97c3-4a51-9fb2-8ba31937c103",
+    "lk-e29db205-87ed-497b-b1dc-45c80714fc41",
+    "lk-efcbca33-67b6-4dd6-be8c-bef67414e55c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9132f0da-bb03-46cb-b092-680a282d0f9b",
+      "inputSha256": "2d534aadabc1d62d4137748726a1fd0b42380ffc5de5b4bf337a866aacac7831",
+      "outputSha256": "2d534aadabc1d62d4137748726a1fd0b42380ffc5de5b4bf337a866aacac7831",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e11", "e15"],
+          "explanation": "[Opus a f1] The record joins three independently amendable claims: Securex's reading that the regional dates are recommendations, the art. 63 order of decision-makers of the royal decree of 30 March 1967, and the binding Work Rules Act art. 15 duty to send a copy of each work-rules amendment to the official designated under art. 21 within eight days. Each is correctly bounded, but the binding art. 15 duty is hard to reuse inside a Securex-led record.",
+          "proposedCorrection": "Optionally split the art. 15 copy duty (e15, e16) into its own obligation record and link it; keep this record for the PC 124 closure reading.",
+          "resolutionNote": "Not split. The Work Rules Act art. 15 copy duty already has its own atomic record, lk-ab893221-553c-472a-8697-85318077aa24 (outside this package), so a SPLIT_FROM successor would duplicate it; here the art. 15 step is needed only to correct Securex's \"notify the social inspection\" and is clearly bounded as binding. Linking or merging with lk-ab893221 is left to a later pass that may edit that record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-420795f7bfbb372704281c24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d5ded66f39bfc38f0b5c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7a561e3a2ce35281ad9af54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0397a79e945492870dc25f2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fb7dea9cf960da2579317a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d89369029b92ffd3f9ef8ca1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fd53ed5abc9ae7491e10405",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9ff50085f0fa30dab25dcf8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9759009819ed6f980576a331",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f1af842e6b37c7c8c4e78eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a90060d276b8247efb803d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83fbcc521b5b16f817cf2bb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-580ccf2ae5512c0da658a840",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a6b6819cf7134e8e15dd991",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bbbca404931d15a887411039",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-920ef5bdbb166703e504bb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31e57246bfbaa2fb6c9b5461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59e493813569e50dae3d1eb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2eab88619d728cb8ad2b025c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91aeb853771936596915b0a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree designating the official under Work Rules Act art. 21 for art. 15 copies (not archived; recipient unknown)",
+        "pc124-building-holiday-2027: any PC 124 art. 63 decision on 2027 dates (EXISTENCE_UNCONFIRMED, no copy)",
+        "Royal decree of 30 March 1967 art. 63 after the Justel update of 18 October 2023",
+        "Royal decree designating the official under art. 21 of the Work Rules Act of 8 April 1965 (recipient of the art. 15 copy): not archived",
+        "pc124-building-holiday-2027 (any PC 124 decision under art. 63 RD 30 March 1967 on the 2027 dates): EXISTENCE_UNCONFIRMED, no copy",
+        "Royal decree of 30 March 1967 consolidated after 18 October 2023 (archive stops there; later changes to art. 63 not excluded)"
+      ],
+      "notes": "Unchanged; optional split not made (standalone art. 15 record exists), finding left OPEN."
+    },
+    {
+      "propositionId": "lk-9d5518bd-6606-4cc6-afa6-7e339410cca4",
+      "inputSha256": "eb8f2f241535aff7ad16e807714fbef4e5c07dcc962b476fd55557db077d06ca",
+      "outputSha256": "eb8f2f241535aff7ad16e807714fbef4e5c07dcc962b476fd55557db077d06ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0189465e4133c72be59aba2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cee52ea1793b1cc34be5cfd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a23de48b22f3a18cfcd429b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b92b94c3677ea3007097cfe9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b485fbe809305ad90009620b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e04c0f424e46edc771aba694",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-c2a518e1-854c-4fdb-9f7d-4a47514c5657",
+      "inputSha256": "1e1812997ae4d377e61635d9c61586dd0369165a18e90a6bb0a249c8556160ef",
+      "outputSha256": "887d354d7122d7b84fa463f9fa0f2fe33a179e64b3cc02592e1552e42ba07ca9",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e3"],
+          "explanation": "[Opus a f1] Art. 21, third paragraph, of the same royal decree (p-45c406120bd821f8a5a285e7) says the percentage of art. 19, para. 1, second sub-paragraph, is added to the wage either each quarter or at the moment the indemnity is due; the record states only 'each quarter'.",
+          "proposedCorrection": "Add to timing that art. 21, third paragraph, allows the 8% to be added either each quarter or when the indemnity is due, citing p-45c406120bd821f8a5a285e7.",
+          "resolutionNote": "Art. 21, third paragraph, added to timing: the percentage is added each quarter or when the indemnity is due (e7, e8).",
+          "resolutionEvidence": ["e7", "e8", "p-45c406120bd821f8a5a285e7"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] Art. 21, third paragraph, of the same royal decree (p-45c406120bd821f8a5a285e7) lets the art. 19, § 1, second-paragraph percentage be added either each quarter or at the moment the indemnity is due. The proposition states only 'each quarter', which is the wording of art. 19 itself but omits this alternative for indemnities.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add to timing: under art. 21, third paragraph (p-45c406120bd821f8a5a285e7), the 8% is added to the wage either each quarter or when the indemnity is due.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as Opus a f1 (e7, e8).",
+          "resolutionEvidence": ["e7", "e8", "p-45c406120bd821f8a5a285e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31eb33aa4714c070f7f2c9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6af628efe49e0bbd53dfb359",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5b4ea8013efe96c543edc68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eaa01d816f871706b590a854",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45c406120bd821f8a5a285e7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Art. 21, third paragraph, added to timing."
+    },
+    {
+      "propositionId": "lk-d3b40283-fe16-4362-945e-4a141fbf269f",
+      "inputSha256": "896275a2e198c6f57ddd1497b374ec2db33b66f62ba45cd384ad25c934bb99de",
+      "outputSha256": "896275a2e198c6f57ddd1497b374ec2db33b66f62ba45cd384ad25c934bb99de",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2a2eaf8e54e41145fe7ae473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07b3d2990cf0800dbe7b6f71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa0dc80aa82c0bd75bc3888c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9967b8fb2f8602d2ba767ce0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ba72f00b8fe57a147ab554b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa3e03fc7828621cdb9f92b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8c41ec594c56cff3fc5e8f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15d3e96dc609065281927e5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba66c865b45a030a31288ab4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baae330effe622dcc1d59cd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24bfc322aa12f17f5075c825",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-390c85ab44cfae2b887dd1b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ba1728f2a5eda621a63fb89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdd8aad6fcd5f27157c0497b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72626e88560c1320dd710dba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-078bc36012699945ab3a048e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1edbaaf037d1fddbc033c6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-784379ba8348ceafc2de85bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eb9b22483b791b64c14a430",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-d6771400-87e6-4406-bcc4-d9912ae73007",
+      "inputSha256": "ef7627289d05333039e73c1067e6e61be9d40a3df6e7fcc49c5b0dca0dfc3168",
+      "outputSha256": "ef7627289d05333039e73c1067e6e61be9d40a3df6e7fcc49c5b0dca0dfc3168",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a038692009c04d63cc8e40c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46dd4b219708563ffe8f0b0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-105cdcc27d1557d8fa0ea296",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b82033424c8310bedcc9efd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feac0d03323e0caa0d8c9ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6bd5e408c81ee62e8c45c35",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-de47108d-97c3-4a51-9fb2-8ba31937c103",
+      "inputSha256": "f9cb67f52798f8a445afe4acccd5d36a1484493043e0d0fe26bc9c4d386756db",
+      "outputSha256": "3a036ffa039d0a9dfe8afcb8f7aab9d16b0b2912e150f5f85ecb96b62ac13061",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "evidenceIds": ["e4", "e6"],
+          "missingSource": "rsz-royal-decree-1969 art. 1bis (p-6185e1d8e3c6196925cadc90), not cited",
+          "explanation": "[Opus a f1] Art. 4 and art. 28 apply to 'leerlingen', a term defined in art. 1bis of the same royal decree (inserted with art. 4 from 1 July 2015): a person bound to an employer by an agreement within an alternating training that meets six cumulative conditions (workplace and school parts under one training plan, leading to a professional qualification, on average at least 20 hours a week at work, at least 240 or 150 lesson hours a year, one agreement covering both parts, a financial remuneration borne by the employer that is wage under the Wage Protection Act), excluding employment contracts. The record calls them 'apprentices within art. 4' without this definition, so a reader would apply the reduced scope and the minimum daily wage to any apprentice or trainee, including one under an employment contract or a training form failing a condition, for whom full social security and the normal wage base apply. This changes the contribution base and coverage.",
+          "proposedCorrection": "Cite art. 1bis (p-6185e1d8e3c6196925cadc90) and add as conditions: the person is a 'leerling' under art. 1bis (alternating training meeting all six cumulative conditions; not an employment contract); otherwise art. 4 and art. 28 do not apply. Mention that the transitional art. 3 of the royal decree of 29 June 2014 also governs art. 1bis and is not archived.",
+          "resolutionNote": "Art. 1bis (p-6185e1d8e3c6196925cadc90) read and cited: \"leerling\" is a person bound to an employer by an agreement within an alternating training, excluding the apprenticeship agreement of art. 3, 6deg and the employment contract; alternating training must meet all six conditions together. Added as the first condition, in the actor and the title; art. 1bis dated from 1 July 2015 with the unarchived transitional art. 3 of the royal decree of 29 June 2014 kept unknown (e14-e24).",
+          "resolutionEvidence": [
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "p-6185e1d8e3c6196925cadc90"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba18720a9350ae81bfd22f77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a267ed9c0bc49212df1983b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140429cdeb48216b26b267fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4eb89013d129337cb6b404b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa5f6c1d291586724676f374",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb61bc59121d1554434762b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec942b7da81af09616be6777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d841aa0e232cf1ca917ff7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45c406120bd821f8a5a285e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6185e1d8e3c6196925cadc90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3436fe5c8bfbd526be0c314a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Transitional art. 3 of the royal decree of 29 June 2014 (not archived)",
+        "Transitional art. 3 of the royal decree of 29 June 2014 (referred to by the art. 4 footnote): not archived"
+      ],
+      "notes": "Scope bounded by the art. 1bis definition of leerling."
+    },
+    {
+      "propositionId": "lk-e29db205-87ed-497b-b1dc-45c80714fc41",
+      "inputSha256": "27aade57fc6b412d74041311deb45f6bf329dbdea19044d21ec12dbef81482d8",
+      "outputSha256": "9cbb327c4b71e1474a1d2eb62f01ffd2e9d4ffe19438728e7dcaf158bcb20643",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title says students are withdrawn from the Act 'for 650 declared hours a year under art. 17bis' without the two conditions of art. 17bis, § 1: the hours must fall in periods of non-compulsory attendance at educational institutions and the employer must have declared the student under art. 7 of the royal decree of 5 November 2002. The exception at /exceptions/0 states both correctly; only the title overstates.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Title: '... (who are, however, withdrawn from the Act for up to 650 declared hours a year during periods of non-compulsory attendance, if declared under art. 7 of the royal decree of 5 November 2002, art. 17bis)'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Title now states both art. 17bis, para. 1 conditions (non-compulsory attendance; declaration under art. 7 of the royal decree of 5 November 2002), matching the exception (e9).",
+          "resolutionEvidence": ["e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3436fe5c8bfbd526be0c314a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7ec5903e267bdeccab0c18c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31eb33aa4714c070f7f2c9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72248895191518327206ee67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c2bea17a663b6ab564b6d45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5b4ea8013efe96c543edc68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eaa01d816f871706b590a854",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a11574d2149afa86f0c4430f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-698cba040adab6341618b842",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Title conditions aligned with art. 17bis, para. 1."
+    },
+    {
+      "propositionId": "lk-efcbca33-67b6-4dd6-be8c-bef67414e55c",
+      "inputSha256": "34f3d348a7fc76d65efd651bb68191217003e61ce3c10985c682466198a648b5",
+      "outputSha256": "a967ebc297eaa7bce33c4cb75eb5f5bb712694142db784ab55348c3a62795043",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e3", "e4", "e5", "e6"],
+          "explanation": "[Opus a f1] Art. 19, para. 2, 14 excludes the gifts from wage 'als ze een totaal bedrag van ... niet overschrijden' (a, b, c) or 'voor zover het toegekend bedrag geen 245 EUR ... overschrijdt' (d): the exclusion is conditional on the total staying within the cap. The title ('not wage up to EUR 40') and the action ('within the per-occasion caps') read as an allowance where only the excess is wage. The text states no such split; a gift above the cap does not meet the condition and falls back under the general wage rule. This changes the contribution base.",
+          "proposedCorrection": "State that each category is excluded from wage only if the total does not exceed its cap; drop 'up to' and 'within the caps'; if a partial reading is kept, mark it as interpretation not stated in the text.",
+          "resolutionNote": "Verified in p-4df1edfe35f129b667a03ebb: a), b), c) apply \"als ze ... niet overschrijden\" and d) \"voor zover het toegekend bedrag geen 245 EUR ... overschrijdt\"; no split into an excluded part and a wage part is stated. Title, action and a new condition now say the exclusion applies only if the total stays within the cap and that gifts above it are not excluded by 14deg; quantities are labelled as caps, not allowances (e3-e6, e19).",
+          "resolutionEvidence": ["e3", "e4", "e5", "e6", "e19", "p-4df1edfe35f129b667a03ebb"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "resolution": "RESOLVED",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e2", "e4", "e5", "e6"],
+          "explanation": "[Opus a f2] The allowed form differs per category: a) gifts in kind, in cash or as gift cheques (Saint Nicholas, Christmas, New Year); b) honorary distinction and c) retirement only in cash or gift cheques ('in speci[e]n of in de vorm van geschenkcheques'); d) marriage or legal cohabitation in kind, cash or vouchers. The record says the employer gives 'gifts in kind, cash or gift vouchers' and applies all caps to them, so an in-kind gift on retirement or for a distinction would wrongly be treated as excluded.",
+          "proposedCorrection": "Add a condition per category giving the permitted forms (b and c: cash or gift cheques only; a and d: also in kind).",
+          "resolutionNote": "Verified: b) and c) list only \"in speci[e]n of in de vorm van geschenkcheques\"; a) and d) also \"in natura\". New condition gives the forms per occasion; actor no longer generalises in-kind gifts; title states the forms (new quotes e11-e18).",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "p-4df1edfe35f129b667a03ebb"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[Opus b f1] Art. 19, § 2, 14° limits the form of the exempt gift per occasion: (a) Saint Nicholas, Christmas, New Year and (d) marriage or legal cohabitation cover gifts in kind, cash or vouchers (payment vouchers), but (b) honorary distinction and (c) retirement cover only gifts in cash or gift vouchers ('in speciën of in de vorm van geschenkcheques'). The actor ('gifts in kind, cash or gift vouchers') with the action ('does not count the gifts as wage within the per-occasion caps') and the title therefore imply that a gift in kind on retirement or for an honorary distinction is exempt within the caps, which the text does not provide.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e5"],
+          "proposedCorrection": "Add a condition: the Saint Nicholas/Christmas/New Year and marriage/cohabitation gifts may be in kind, in cash or in payment vouchers; the honorary-distinction and retirement gifts only in cash or gift vouchers (art. 19, § 2, 14°, b and c); a gift outside these forms or amounts is not covered by 14°. Quote the opening words of 14°, b) and c) as evidence and adjust the title to 'gifts in the forms set per occasion'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Same correction as Opus a f2: forms per occasion stated in a condition and the title (e11-e18); in-kind gifts for an honorary distinction or retirement are not covered.",
+          "resolutionEvidence": [
+            "e11",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "p-4df1edfe35f129b667a03ebb"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8363fba96cb38cd32bd592c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c6c2126877ad1e46e68d0f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6af628efe49e0bbd53dfb359",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-507ce632e278c8bd3e3a9d41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99e3eef37f1c437e07ceb8fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Forms per occasion and the conditional cap corrected from the archived 14deg text; earlier wording read as an allowance."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0 (run with --blind); 6240 propositions; warnings only, none for this package"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "6240 records, 162 edges: 0 errors, 4 warnings, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "guard: ok; 186 changed files checked"
+    }
+  ],
+  "effort": {
+    "toolCalls": 31
+  }
+}

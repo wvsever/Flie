@@ -1,0 +1,460 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-3fdca038c04d83a0172338ce",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n20-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "8d3c4b9205a0608159d7ae8271e5253f5aac3cd3",
+  "startedAt": "2026-12-11T01:44:36Z",
+  "completedAt": "2026-12-11T01:46:47Z",
+  "assigned": [
+    "lk-bd45fcae-a818-4a8a-9c71-895ba921368c",
+    "lk-bfd5e17d-99e7-4816-8556-21715c483ad5",
+    "lk-c18c5e9e-272b-4bf7-8226-f8cbd3de1798",
+    "lk-c464def0-e706-4cdf-84d5-4f9ed4f34bc6",
+    "lk-c66770c6-cd4f-48cf-88e2-529996182bb1",
+    "lk-cb7b792b-8b19-403b-86ea-b9e0d5297994",
+    "lk-cd745702-9340-4061-a658-1e3cbeecacec",
+    "lk-d1d917fc-3001-4f3d-a944-fd0f66d54f2a",
+    "lk-d669b23c-e04d-46f2-95a1-aca2c01fd825",
+    "lk-d79e60a6-03ac-4260-92d3-dea8e7652dbf"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-bd45fcae-a818-4a8a-9c71-895ba921368c",
+      "inputSha256": "621af5aaa6d5774078e5c42bbc35d33daee074d736e194a4f65d4990babc9382",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-eb7fcbc704b29d2f528c793a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c81ac5a2bc15b9ad8c438b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fabf00aeff98e132c05b5dc8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 12 April 1965 on wage protection, art. 23 (not archived here; condition only refers to it)"
+      ],
+      "attestation": {
+        "propositionSha256": "621af5aaa6d5774078e5c42bbc35d33daee074d736e194a4f65d4990babc9382",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian employment-contracts law applies to employers and employees of a Belgian construction company (private sector, PC 124 employers included).",
+        "blind": true
+      },
+      "notes": "Art. 18 read in full: liability limits, nullity of derogation save towards the employer by generally binding CLA, deduction only under art. 23 Wage Protection Act, both whistleblower paragraphs (2023 entry into force). Claims match the text."
+    },
+    {
+      "propositionId": "lk-bfd5e17d-99e7-4816-8556-21715c483ad5",
+      "inputSha256": "4c38518ac4fc0f8c48dbef9fbfdf5b5f931ace7ca8c142a283242e7f2d7154ff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The cited passage itself contains exceptions that change whether the employer owes the guaranteed wage: para 2 (no new guaranteed wage for a relapse within eight weeks, as amended from 1 January 2026, save the listed cases), para 3 (sports competition accident; incapacity due to the worker's own serious fault), para 5 (illness during adapted work under art. 100 para 2 health-insurance law) and para 7 (art. 17 RD 28 November 1969 contracts). The exceptions array is empty; the generic 'empty collections do not imply absence' disclaimer keeps this non-material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exception entries (or a limitation pointing to separate propositions) for art. 52 paras 2, 3, 5 and 7, quoting the passage p-d9c9e135144d2300a0293d37.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39453a5761f30f3617bcca5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8c8d363a8c0105844ccae22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c4a9b47f4d1d138bbea1eca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e40b69505aba3fa2f9381171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b07e30b8233be9c6a62b4aab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad9551d7c9561edf69b8a703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-955b6564183c728412e0fa48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edf99391c00c44c565054b5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47141779587a13949be5ac3f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "National collective agreements nos. 12bis/13bis (complementary payment, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "4c38518ac4fc0f8c48dbef9fbfdf5b5f931ace7ca8c142a283242e7f2d7154ff",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian employment-contracts law applies to employers and employees of a Belgian construction company (private sector, PC 124 employers included).",
+        "blind": true
+      },
+      "notes": "Art. 52 para 1 amounts, 1-month seniority (printed unbracketed in archive updated 15 June 2026) and waiting-day repeal by art. 62 Act 26 Dec 2013 (in force 1 Jan 2014) verified. Seniority condition kept as archived; limitation already flags it for recheck."
+    },
+    {
+      "propositionId": "lk-c18c5e9e-272b-4bf7-8226-f8cbd3de1798",
+      "inputSha256": "30f464d8de27b598761cc6fa91c2ed5a81937ecb957f2ecf48ddf8cca9ff46d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-038e741e60ed092ad4665868",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a851ebcda6c7c46f0e521e57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a31121073cf382246b87969b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "30f464d8de27b598761cc6fa91c2ed5a81937ecb957f2ecf48ddf8cca9ff46d5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian employment-contracts law applies to employers and employees of a Belgian construction company (private sector, PC 124 employers included).",
+        "blind": true
+      },
+      "notes": "Art. 22bis paras 1-3 verified: written per worker by start of training on pain of nullity, open-ended contracts only, contents of para 3, CLA exclusion. Paras 3(2)-(4) are in the same passage though not separately quoted; limits/no-effect cases correctly deferred to a separate proposition."
+    },
+    {
+      "propositionId": "lk-c464def0-e706-4cdf-84d5-4f9ed4f34bc6",
+      "inputSha256": "6fe53f2f746809eedb35972b977f05696094f790f3bcb60b3cc0a287fd9ee593",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2b10fc13a6f64d1d363ca44e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32c9c58e199dddc19d845599",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 28 August 1963 on short leave (not archived; events and days unverified)"
+      ],
+      "attestation": {
+        "propositionSha256": "6fe53f2f746809eedb35972b977f05696094f790f3bcb60b3cc0a287fd9ee593",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian employment-contracts law applies to employers and employees of a Belgian construction company (private sector, PC 124 employers included).",
+        "blind": true
+      },
+      "notes": "Art. 30 para 1 verified: right with normal pay, prior notice or as soon as possible, use for purpose (same sentence as e2), events and days set by royal decree without prejudice to more favourable agreements."
+    },
+    {
+      "propositionId": "lk-c66770c6-cd4f-48cf-88e2-529996182bb1",
+      "inputSha256": "3e5ba207be7c9f9363f7efcc38e8db40d7d93dabaaf601463910ed6170a32589",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-feb3ba863fa5dda3151d40d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c0fc8ccebccaa5327cf0782",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a219d4181e6e7494907924a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Implementing royal decree on foster-parent leave (not archived)"],
+      "attestation": {
+        "propositionSha256": "3e5ba207be7c9f9363f7efcc38e8db40d7d93dabaaf601463910ed6170a32589",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian employment-contracts law applies to employers and employees of a Belgian construction company (private sector, PC 124 employers included).",
+        "blind": true
+      },
+      "notes": "Art. 30quater verified: 5 days a year in the Act, shared between two employee foster parents; King raises to max 10 per calendar year and family from 2008. Implementing decree unread and flagged."
+    },
+    {
+      "propositionId": "lk-cb7b792b-8b19-403b-86ea-b9e0d5297994",
+      "inputSha256": "a7a12ce458364c40cd042846d1deaa44d8fdd4c91060ec3e158ea563c778da08",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b7f0f1e0981122290032a7cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-978a5b95cc3e44127acf5126",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13374d765bda058856fcebb7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Codex over het welzijn op het werk, book I title 4 chapter VI section 3 (procedure referred to; not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "a7a12ce458364c40cd042846d1deaa44d8fdd4c91060ec3e158ea563c778da08",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian employment-contracts law applies to employers and employees of a Belgian construction company (private sector, PC 124 employers included).",
+        "blind": true
+      },
+      "notes": "Art. 34 read in full from the archived HTML (including the excerpt gap): six months (Act 19 Dec 2025, in force 1 Jan 2026), no running reintegration path, registered notice, termination only on final finding plus one of the three adapted-work alternatives, 5-year retention by occupational physician, para 4 saves ordinary termination."
+    },
+    {
+      "propositionId": "lk-cd745702-9340-4061-a658-1e3cbeecacec",
+      "inputSha256": "59d67bcbc2f5cb8659d4f028b448cd5f96f24a01715e51d46a293934f278f20a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b94c2313351d6a3e81d08133",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f8478b4d71842e23bc0c19b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9f49dd33ecdedb93741bc29",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Coordinated health-insurance law of 14 July 1994, art. 100 para 2 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "59d67bcbc2f5cb8659d4f028b448cd5f96f24a01715e51d46a293934f278f20a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian employment-contracts law applies to employers and employees of a Belgian construction company (private sector, PC 124 employers included).",
+        "blind": true
+      },
+      "notes": "Art. 31/1 verified: no suspension during adapted/other work with employer agreement, rebuttable presumption of maintained relationship, optional annex, annex ends when art. 100 para 2 conditions cease; inserted in force 9 January 2017."
+    },
+    {
+      "propositionId": "lk-d1d917fc-3001-4f3d-a944-fd0f66d54f2a",
+      "inputSha256": "ac37bf3790e0ce8fda1d50b17bd490a5327afd237681a2a35258c95c1d4f1f0f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The non-renewal presumption of art. 30 para 5 is an additional protection (rebuttable presumption and three months' pay lump sum), not an exception to the birth-leave right or to the dismissal protection.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Move the non-renewal presumption to conditions or a separate consequence entry, or split it into its own proposition.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b10fc13a6f64d1d363ca44e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32c9c58e199dddc19d845599",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a274f2adab4901f1697823c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ac37bf3790e0ce8fda1d50b17bd490a5327afd237681a2a35258c95c1d4f1f0f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian employment-contracts law applies to employers and employees of a Belgian construction company (private sector, PC 124 employers included).",
+        "blind": true
+      },
+      "notes": "Art. 30 paras 2, 3/1, 4, 5 verified: 15 days raised to 20 for births from 1 Jan 2023, chosen within four months, first three days paid by employer and rest by health insurance, prior notice, protection from notice until five months after birth with six months' pay lump sum, non-renewal presumption with three months' pay."
+    },
+    {
+      "propositionId": "lk-d669b23c-e04d-46f2-95a1-aca2c01fd825",
+      "inputSha256": "33b23832c349e05ee997cbcbb0e54b6a47cda5e65f1a8220361a630ac132631c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The gloss '(form and start of notice)' is incomplete: art. 37/4 paras 1-2 (read in the archived HTML) concern calculating seniority at the start of the notice period, including prior agency work, not form or start. The limitation says arts. 37-37/4 were not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Describe the cross-reference as 'form of notice (art. 37), start on the Monday after notification (art. 37/1) and seniority calculation (art. 37/4 paras 1-2)', or drop the gloss.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17175eab05756527b42e3ac6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f219dc6de6b8fd8e22efb4ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7caadc6745767241fb03ec2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "33b23832c349e05ee997cbcbb0e54b6a47cda5e65f1a8220361a630ac132631c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian employment-contracts law applies to employers and employees of a Belgian construction company (private sector, PC 124 employers included).",
+        "blind": true
+      },
+      "notes": "Art. 130 verified: 3 days employer / 1 day student for engagements of at most one month, 7 / 3 days above one month; arts. 37, 37/1 and 37/4 paras 1-2 apply (cross-reference amended by Act 26 Dec 2013)."
+    },
+    {
+      "propositionId": "lk-d79e60a6-03ac-4260-92d3-dea8e7652dbf",
+      "inputSha256": "b0517913e89f0f384ff3e45c635b7bbdcea8caf75212eb87bc332869b3678b23",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-585a254d135010a63e42cefa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a819e40f529c201ac6f7242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8f90bb5e16cc97e4971b681",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b0517913e89f0f384ff3e45c635b7bbdcea8caf75212eb87bc332869b3678b23",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Belgian employment-contracts law applies to employers and employees of a Belgian construction company (private sector, PC 124 employers included).",
+        "blind": true
+      },
+      "notes": "Art. 37 para 1 verified: start and duration on pain of nullity; employee by handing over a writing or registered letter/bailiff; employer only by registered letter (effective third working day after sending) or bailiff, nullity raised ex officio; inland-navigation exception; paras 3-4 special periods for art. 17 RD 1969 contracts."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 16
+  }
+}

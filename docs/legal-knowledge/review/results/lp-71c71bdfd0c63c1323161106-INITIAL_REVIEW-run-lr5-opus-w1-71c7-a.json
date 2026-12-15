@@ -1,0 +1,769 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-71c71bdfd0c63c1323161106",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w1-71c7-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f580540eb453535fd69d898932ead0bb788b072e",
+  "startedAt": "2026-12-11T22:06:56Z",
+  "completedAt": "2026-12-11T22:11:09Z",
+  "assigned": [
+    "lk-32225c9f-2db2-48a1-b677-5d8d2dccafc0",
+    "lk-46b2da9b-92ec-4930-9baa-4b136ed4cab9",
+    "lk-4d4a3ce7-a6df-4837-8799-10fb30a52b11",
+    "lk-92a78865-d6e4-4aaf-b176-4bbb519c9174",
+    "lk-b7107d8b-423a-4a88-afda-413f114f4967",
+    "lk-c0994462-425c-4fb4-9acf-a35178ebfde7",
+    "lk-c67d3364-b2da-433d-9f3b-5687ac700ae5",
+    "lk-c86937ce-7bd4-49d3-8f74-19bfe0d1ea6f",
+    "lk-c99d38d4-1d32-4373-9d09-4bf64e1fde32",
+    "lk-e71d8c46-fb83-4d27-a029-e9bc6920b6d7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-32225c9f-2db2-48a1-b677-5d8d2dccafc0",
+      "inputSha256": "e92321ca2df8198624f3b587913046b96bb30600fe4edf7af3e5c54a420791e4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 15, § 6, first paragraph literally applies to anyone who draws up a cleaning certificate for a gas or liquid-fuel appliance; the second paragraph restricts what a chimney sweep may certify but does not expressly exempt the sweep from the recognition. 'This decree requires no technician recognition of a chimney sweep' is a structural inference from art. 2, 37° and the second paragraphs, not stated text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e8", "e10"],
+          "proposedCorrection": "Mark the no-recognition statement as inference (the decree defines a sweep by competence only and nowhere requires a recognition of a sweep) rather than as express text.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Chapter IV (TOC: 'Verplichtingen van de persoon belast met de keuring vóór eerste ingebruikname, met de onderhoudsbeurt') contains arts. 12 to 15, and arts. 12, § 4 and 13, § 5 name the recognitions as gas or liquid-fuel technician; the cross-reference in art. 15, § 6 can therefore be read as pointing to those recognitions. The limitation calls it unresolved.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "State that chapter IV holds arts. 12-15 and that the recognitions it mentions are those of art. 12, § 4 and art. 13, § 5 (gas/liquid-fuel technician), while the recognition regime itself is VLAREL.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Two independently amendable duties with different triggers and version dates (art. 13, § 5 from 2019-10-01: recognition to maintain; art. 15, § 6 from 2024-07-01: recognition at the moment of issuing reports/certificates) are bundled, plus the chimney-sweep carve-out, without a justification of the non-split. The gas level requirement (GI/GII, GII for fan-burner boilers) of art. 8, 4° table is not mentioned although e9 cites art. 8.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e9"],
+          "proposedCorrection": "Either split art. 15, § 6 into its own record or add a note justifying the joint record; add a pointer that the required gas level (GI or GII; GII for fan-burner boilers) follows from the art. 8, 4° table.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1768a981f56d7b4162ca6d6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4d97d15bd035a72b5d970f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fecdf90e5ea11102de39a6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24437e1e456317a01ab919d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f5ca7d2af33a96900233515",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4349d07046d77e070535bf8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-216254c2b17d185f574fd3a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-910ae0620e37d8bb5f03dc27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7c3b8ad68492e012d6b0283",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad58c1b1539a112debaa0b2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd6a71735b1c71e642d60cd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e4b80101451184c3d1708af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-613e820b61420953290a7c64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa551b41682a182ef68991cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3d94733eea2e54e9ea2cb23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0690b4b4186fac732ddacc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69aadf019756ac9b460fd406",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2183b719-5e3f-4007-911a-286df4e5f530": "592151d761fbbd4184a1d7478d6c3224b8c8131c443fc3e6be57e6fa8f0d9dc1"
+      },
+      "unreadSources": [
+        "VLAREL (Flemish government decree of 19 November 2010 on environmental recognitions) — recognition categories and levels not archived/read"
+      ],
+      "attestation": {
+        "propositionSha256": "e92321ca2df8198624f3b587913046b96bb30600fe4edf7af3e5c54a420791e4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish decree on central heating appliances binds technicians, owners and users of central heating appliances in the Flemish Region, which covers Belgian construction and HVAC companies maintaining or commissioning such appliances there.",
+        "blind": true
+      },
+      "notes": "Wording, version dates and sweep carve-out verified against arts. 8, 13, 15 and 2 of the archived Codex text; dependency lk-2183b719 title read. Only minor clarity/atomicity points."
+    },
+    {
+      "propositionId": "lk-46b2da9b-92ec-4930-9baa-4b136ed4cab9",
+      "inputSha256": "41480891882721b0eb98be05519374ea59ba01e358d29c49831c32c37f091576",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 50septies of the same royal decree (inserted by KB 2023-04-07, in force 15-04-2023) disapplies the obligations of art. 50bis, §§ 1 to 3 — including the § 3 repetition duty — for employers established in another EU member state (towards their workers) who show comparable basic-safety-training conditions in that member state. The record's actor is every employer of workers on temporary or mobile sites and its exceptions omit this carve-out; art. 50ter (stricter sector or enterprise rules prevail) is also not mentioned. The carve-out is owned by lk-b7ccb7bb-01bd-439c-be10-0a6babf09d01 but no edge links it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add an exception (with an archived quote of art. 50septies) for EU-established employers showing comparable conditions, and an EXCEPTION_TO/DEPENDS_ON edge to lk-b7ccb7bb with its digest; mention art. 50ter as context. Narrow the actor to employers to whom art. 50bis applies.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Stale notes: the limitations still say 'the condition summarises [the PC 124 refresher] with the FAQ's wording' and cite e12 to e15 and pc124-cao-2026-03-19-safety-refresher p-9e1d23ab…, but the condition now only records the binding decree and those evidence items were removed. A further note says 'recheck legal-force reasoning'. The record also keeps the separate initial-training deadline (§ 3, first paragraph) in timing although lk-79448326 owns it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16", "e9", "e10", "e11"],
+          "proposedCorrection": "Remove or rewrite the stale limitation text that refers to removed evidence; move the PC 124 'condition' (it is context, not a condition of the royal-decree duty) to a limitation; drop the initial-training timing or replace it by a reference to lk-79448326.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9639a5ea357a8d096b707564",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a75b974740bac2f52a88dd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e26860c9b4d1293d1d7579e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-919cede66e6cf5a677f21423",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c991d05c6ff8dd53b9f60246",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d9f59110285e28a51b491d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-580f556e467b26436cc9acf9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ab7eb48116467c2e3840ec6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a794b47587c4b1359a0ba1e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to RD 25 January 2001 after 14 April 2023 (archived Justel consolidation is current only to that date)"
+      ],
+      "attestation": {
+        "propositionSha256": "41480891882721b0eb98be05519374ea59ba01e358d29c49831c32c37f091576",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 50bis RD 25 January 2001 binds every Belgian contractor whose workers carry out construction work on temporary or mobile sites.",
+        "blind": true
+      },
+      "notes": "Repetition duty, cumulative 'regular or continuous training and information, and practical experience' and FAQ-as-guidance labelling are correct; art. 50septies exception missing."
+    },
+    {
+      "propositionId": "lk-4d4a3ce7-a6df-4837-8799-10fb30a52b11",
+      "inputSha256": "f7d588f8f01bacf143c69564c842423789b7178da6443861c9b7251e9579fbbf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title does not say whose duty it is nor which derogation: art. 5 binds the owner and/or manager of the treated area to make sure the user notifies, and only for the derogation cases of art. 9, § 1 of the ordinance (via the § 4 conditions). The decree also lets the Minister set the format and channels of the notification, so 'by e-mail' may be superseded; this is not recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e20", "e21"],
+          "proposedCorrection": "Title: 'owner or manager ensures the pesticide user notifies Leefmilieu Brussel at least 2 working days before an exceptional use under art. 9, § 1'; add a limitation quoting 'De Minister kan het formaat en de communicatiekanalen voor deze kennisgeving bepalen' and noting that no ministerial format was checked.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54c6428dcc29edf62d96a294",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8472ad5ad8e3b9464339b53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-446ff841f1256994ff843794",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffefc435d93281376bda9034",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a92553b65c94b748fa7e75e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c5cb27cd05c03ebf250cdbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any ministerial decision setting the format or channel of the notification under art. 5 of the decree of 6 June 2024"
+      ],
+      "attestation": {
+        "propositionSha256": "f7d588f8f01bacf143c69564c842423789b7178da6443861c9b7251e9579fbbf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction or green-space contractors using non-low-risk plant protection products under an art. 9 derogation in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Quote verified in full in the archived Justel HTML ('ten minste 2 werkdagen vóór de geplande datum van gebruik'); art. 5 is not among the arts. 2-4 deferred by art. 8, consistent with Justel's 27 July 2024 entry into force."
+    },
+    {
+      "propositionId": "lk-92a78865-d6e4-4aaf-b176-4bbb519c9174",
+      "inputSha256": "ebac3a82a8939b449053b22f74326d99d51ec3649ded65243e04131f2440196a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 5 says an appliance 'wordt geacht' in good/safe working order 'als' the conditions are met (a sufficient deeming condition). The action converts this to 'only if'. Combined with the transitional lapse of control tests for pre-1 June 2007 gas appliances without a measuring opening (art. 32, § 2, owned by lk-39a4cde7-67dc-461c-bccf-da8a4c2634bb), an 'only if' reading could mark such appliances as not in good order when the CO and efficiency values cannot be measured.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Use 'is deemed to be in good working order if'; add a pointer to art. 32, § 2 / lk-39a4cde7 for appliances where the control tests lapse.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "For type B the condition lists only the -3 Pa draught, ventilation and gas tightness; art. 5, § 2, 1° also requires that the flue is placed per good practice and its proper functioning is always ensured.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add 'flue placed per the code of good practice with proper functioning always ensured' to the type B condition and title.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-270d7e5e132af13c62853f59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8765eaa4f2818f1a69373fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca79c331d570326f9127dda2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecf4a673aba3fc616b1df167",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-380b463faa57f85373f850e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90298e95a41ddebbb720ec71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fd9c3689693bf58dd2cf46b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4b98a74258fdbd527757179",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a0c67c4c5a4da5de35f8ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3dc7606d4a56c4e966936e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette text of the decree and its amending acts (Codex consolidation only)"
+      ],
+      "attestation": {
+        "propositionSha256": "ebac3a82a8939b449053b22f74326d99d51ec3649ded65243e04131f2440196a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish decree on central heating appliances binds technicians, owners and users of central heating appliances in the Flemish Region, which covers Belgian construction and HVAC companies maintaining or commissioning such appliances there.",
+        "blind": true
+      },
+      "notes": "All numbers (150 mg/kWh, 88/90 %, -3 Pa, -3 to -5 Pa remark), measurement conditions and the 'first group' remnant checked against art. 5 and art. 2, 45°."
+    },
+    {
+      "propositionId": "lk-b7107d8b-423a-4a88-afda-413f114f4967",
+      "inputSha256": "7e30150ed474e0146f4009fdaa3d41e751663a71322c9f54498aefafc0da25a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-00526488d4926a907a319a47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dff0a7c7fb70f6ad900e563d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-438ff8416e5252361bc1ca61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0244687648bdc1e30819462",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2067287e0999c06e9f27028",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2d204e1f0b70367db2d72e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2411e7969d69f2c274a99f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216254c2b17d185f574fd3a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65e7c95e296ffef41dc4b3a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59e20135c7215adfdd4f05ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403eed89bc5d4059435b4392",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef8d1be09c7566dd253abf29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-106972f6665d7c325021f19f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4b98a74258fdbd527757179",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["VLAREL (decree of 19 November 2010)"],
+      "attestation": {
+        "propositionSha256": "7e30150ed474e0146f4009fdaa3d41e751663a71322c9f54498aefafc0da25a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish decree on central heating appliances binds technicians, owners and users of central heating appliances in the Flemish Region, which covers Belgian construction and HVAC companies maintaining or commissioning such appliances there.",
+        "blind": true
+      },
+      "notes": "Art. 7, §§ 1-2, art. 12, § 4 and art. 2, 10° match the archived text; pre-1 June 2010 gas exemption and solid-fuel nuance correctly stated; art. 7, § 3 and art. 10 consequences are owned by lk-c99d38d4."
+    },
+    {
+      "propositionId": "lk-c0994462-425c-4fb4-9acf-a35178ebfde7",
+      "inputSha256": "ed46cdffdc68c5eb945a7f6939f834881ff5bccff5f8772f87810511f60a6dce",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The exceptions array is empty, but the same decree derogates from the content stated in action and conditions: (1) art. 32, § 2 (transitional, from 2014-10-04) makes the control tests lapse for gas appliances first used before 1 June 2007 where no measuring opening exists and one cannot technically be made, with a reasoned statement by the technician (owned by lk-39a4cde7-67dc-461c-bccf-da8a4c2634bb); annex I also says the tests may lapse for some existing gas appliances; (2) art. 8, 4° and art. 13, § 5 let a chimney sweep clean and check the flue, in which case the technician starts only after the cleaning certificate is shown (owned by lk-2183b719-5e3f-4007-911a-286df4e5f530). As written the record says the technician always performs the control tests and the flue cleaning.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e11", "e13"],
+          "proposedCorrection": "Add both exceptions with archived quotes (art. 32, § 2; art. 8, 4°/art. 13, § 5 second paragraph) and EXCEPTION_TO or DEPENDS_ON edges to lk-39a4cde7 and lk-2183b719 with their digests.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 13, § 1 addresses 'de erkende technicus'; for solid fuel art. 8, 4° requires a 'geschoolde vakman' (art. 2, 38°). The actor's parenthesis 'the person maintaining the appliance' is a paraphrase; name the trained professional explicitly and note that § 1 is worded for the recognised technician.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e10"],
+          "proposedCorrection": "Actor: recognised technician (liquid/gas, ≥ 20 kW) or, for solid fuel, the trained professional of art. 8, 4°.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-910ae0620e37d8bb5f03dc27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7c3b8ad68492e012d6b0283",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cb106fc57e7c4aef3e32b5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a853b55b6d8538786159099",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1768a981f56d7b4162ca6d6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4d97d15bd035a72b5d970f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-216254c2b17d185f574fd3a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef8d1be09c7566dd253abf29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-106972f6665d7c325021f19f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4b98a74258fdbd527757179",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette text of the decree and its amending acts (Codex consolidation only)"
+      ],
+      "attestation": {
+        "propositionSha256": "ed46cdffdc68c5eb945a7f6939f834881ff5bccff5f8772f87810511f60a6dce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish decree on central heating appliances binds technicians, owners and users of central heating appliances in the Flemish Region, which covers Belgian construction and HVAC companies maintaining or commissioning such appliances there.",
+        "blind": true
+      },
+      "notes": "Content of §§ 1-4 summarised correctly against the archived art. 13; omitted cross-referenced exceptions are the material issue."
+    },
+    {
+      "propositionId": "lk-c67d3364-b2da-433d-9f3b-5687ac700ae5",
+      "inputSha256": "b6232df582412318b1a91600db6ae3a0a7d4119e1d90e0f87dc45ffdad9b31e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-90298e95a41ddebbb720ec71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fd9c3689693bf58dd2cf46b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b737739bfa8abc711e08037b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65e7c95e296ffef41dc4b3a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59e20135c7215adfdd4f05ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b6232df582412318b1a91600db6ae3a0a7d4119e1d90e0f87dc45ffdad9b31e2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish decree on central heating appliances binds technicians, owners and users of central heating appliances in the Flemish Region, which covers Belgian construction and HVAC companies maintaining or commissioning such appliances there.",
+        "blind": true
+      },
+      "notes": "Art. 6, §§ 1-2 reproduced accurately with 'if' (deeming) logic; no numeric limits in this decree, as stated."
+    },
+    {
+      "propositionId": "lk-c86937ce-7bd4-49d3-8f74-19bfe0d1ea6f",
+      "inputSha256": "139dcf6b9e615f07fc98d6cdfebd17691615a1215d1f14ba599ac046f29357f0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8f5663dcacfda175572be72c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bc491fdfcd3750e8e8d9e04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0da2218c25d2ce23163c9be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2067287e0999c06e9f27028",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3642298554dd4c81331c71e9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "139dcf6b9e615f07fc98d6cdfebd17691615a1215d1f14ba599ac046f29357f0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish decree on central heating appliances binds technicians, owners and users of central heating appliances in the Flemish Region, which covers Belgian construction and HVAC companies maintaining or commissioning such appliances there.",
+        "blind": true
+      },
+      "notes": "Art. 10, § 2 trigger, actors (user and owner), three-month period from the certificate date and proof content match the archived text; the limitation on use in the meantime is fair."
+    },
+    {
+      "propositionId": "lk-c99d38d4-1d32-4373-9d09-4bf64e1fde32",
+      "inputSha256": "cd69212acd7f9ff9fe54225ca1b22319698edcb6d22c9647f8790f84daf3787a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 7, § 1, second paragraph exempts the owner of a new gas-fired central heating appliance put into use before 1 June 2010 from the first-use inspection. The record's exceptions are empty and its condition says a missing inspection report means the appliance 'is deemed not to comply ... and may not be used'; read alone it would treat such gas appliances (many still in service) as non-compliant. How § 3 interacts with the § 1 exemption is not stated in the text and should be preserved as an open point, not resolved silently. The exemption is recorded in lk-b7107d8b-423a-4a88-afda-413f114f4967 but no edge links it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 7, § 1, second-paragraph exemption (quote from p-438ff8416e5252361bc1ca61) as an exception or EXCEPTION_TO edge to lk-b7107d8b with its digest, and a limitation that the effect of § 3 on exempt pre-2010 gas appliances is not settled by the text.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c0244687648bdc1e30819462",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2067287e0999c06e9f27028",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3642298554dd4c81331c71e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f5663dcacfda175572be72c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc491fdfcd3750e8e8d9e04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00526488d4926a907a319a47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dff0a7c7fb70f6ad900e563d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-438ff8416e5252361bc1ca61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4b98a74258fdbd527757179",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a0c67c4c5a4da5de35f8ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3dc7606d4a56c4e966936e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cd69212acd7f9ff9fe54225ca1b22319698edcb6d22c9647f8790f84daf3787a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish decree on central heating appliances binds technicians, owners and users of central heating appliances in the Flemish Region, which covers Belgian construction and HVAC companies maintaining or commissioning such appliances there.",
+        "blind": true
+      },
+      "notes": "Art. 7, § 3 and art. 10, § 1 quoted correctly; actor owner/user acceptable; the omitted pre-2010 gas exemption is material for an installer workflow."
+    },
+    {
+      "propositionId": "lk-e71d8c46-fb83-4d27-a029-e9bc6920b6d7",
+      "inputSha256": "637ce9e9b50a59d2cbed6bcbda75de7bbecd35ac5a893a3bda08173d49280cb2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The art. 9, § 1 derogation is itself subject to the art. 9, § 4 use conditions (non-chemical methods ineffective, phytolicence P2, IPM, suitable equipment, label, buffer zones), supplemented since 27 July 2024 by the prior-notification condition of the decree of 6 June 2024 (lk-4d4a3ce7-a6df-4837-8799-10fb30a52b11). The exception reads as if § 1 alone suffices. The title also does not state the prohibition, and the nature-conservation ordinance of 1 March 2012 (arts. 27, 38, 47) and the groundwater decree of 19 September 2002 that define the zones and the d)-f) derogation were not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e33", "e11", "e37"],
+          "proposedCorrection": "Title: 'use of pesticides (plant protection products) prohibited in listed groundwater protection and nature areas'; add to the exception that use under art. 9, § 1 is subject to art. 9, § 4 and the 2024 notification condition, with an edge to lk-4d4a3ce7; list the unread 2012 ordinance and 2002 decree in limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a9724fa23b8b82b6541042a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-530588b0b53446604caf5345",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e02b8e1a163ac751fedb2a9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38f9e4b2d42d8eac05223ce0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels nature-conservation ordinance of 1 March 2012 (arts. 25-27, 32, 36, 38, 47)",
+        "Brussels government decree of 19 September 2002 delimiting groundwater protection zones"
+      ],
+      "attestation": {
+        "propositionSha256": "637ce9e9b50a59d2cbed6bcbda75de7bbecd35ac5a893a3bda08173d49280cb2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction or landscaping companies using plant protection products on sites in protected groundwater or nature areas in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 8, § 1 zones a)-f), the 1 January 2016 start for type III, art. 9, §§ 1-3 and the plant-protection-product scope (art. 2) verified against the archived Justel text (amendments listed there: 2014, art. 22; 2017 entry into force of arts. 13-16)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20.2,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.1,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9328a2edc459667d6818d580",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w2p20-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4db84a7f63357396b19925027a43a6a4ed102ae5",
+  "startedAt": "2026-12-11T23:07:57Z",
+  "completedAt": "2026-12-11T23:09:32Z",
+  "assigned": ["lk-069f8763-be82-40b5-8204-c5abfae8db9d"],
+  "items": [
+    {
+      "propositionId": "lk-069f8763-be82-40b5-8204-c5abfae8db9d",
+      "inputSha256": "d215c2d2fe13ec2f3a0edb14ddc85f3f872ab32b49cd5836081f868cd20ba06a",
+      "outputSha256": "716b9c83d05b5fb5d71dc9b2ed3c655be72cbbe6d881a716008614dc86920e3d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus a f1] The limitation asserts that the committee 'attaches on a normal (gewone) activity, which need not be the employer's main activity'. No archived binding text supports this inference, and it contradicts the sibling records on the same art. 1 (lk-3047e478, lk-67e95639, lk-78649ed2), which state that membership follows the undertaking's main activity.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Delete the clause 'which need not be the employer's main activity' or restate it as an unverified inference, aligned with the sibling records.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified against the archived decree text: art. 1 (p-129ba479b0bc458ff2ed14b8) says only 'de ondernemingen waarvan de gewone activiteiten bestaan in ...' (e13) and contains no rule on whether a regular secondary activity suffices or whether the main activity decides; 'bijkomstige activiteit' appears only in the horticulture carve-out. The clause 'which need not be the employer's main activity' was an unsupported conclusion and contradicted sibling records. Replaced in /limitations/2 with: art. 1 uses 'gewone activiteiten' and does not itself settle the point; the main-activity rule comes from case law and administrative practice, not archived, so unverified here; aligned with the sibling records. Dated LR5 limitation added.",
+          "resolutionEvidence": ["e13", "p-129ba479b0bc458ff2ed14b8"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b f1] The limitation says that the committee 'attaches on a \"normal\" (gewone) activity, which need not be the employer's main activity'. Art. 1 of the royal decree of 4 March 1975 says only 'ondernemingen waarvan de gewone activiteiten bestaan in ...' and does not address whether an activity that is not the employer's main activity is enough; the statement is a legal conclusion with no evidence and contradicts the sibling records (lk-3047e478-dc1b-4a4b-847f-7cc8b50f19b9, lk-67e95639-28d3-4660-bd83-c3159f4635fd, lk-78649ed2-bfa6-45ec-8e24-992c787ced06). A company could place manual workers under PC 124 because of a secondary but regular construction activity.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e13"],
+          "proposedCorrection": "Delete the clause; state that art. 1 uses 'gewone activiteiten' and does not itself settle how a secondary activity relates to the main one; say the main-activity rule comes from unarchived case law and administrative practice, so unverified; align with the sibling records.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified against the archived decree text: art. 1 (p-129ba479b0bc458ff2ed14b8) says only 'de ondernemingen waarvan de gewone activiteiten bestaan in ...' (e13) and contains no rule on whether a regular secondary activity suffices or whether the main activity decides; 'bijkomstige activiteit' appears only in the horticulture carve-out. The clause 'which need not be the employer's main activity' was an unsupported conclusion and contradicted sibling records. Replaced in /limitations/2 with: art. 1 uses 'gewone activiteiten' and does not itself settle the point; the main-activity rule comes from case law and administrative practice, not archived, so unverified here; aligned with the sibling records. Dated LR5 limitation added.",
+          "resolutionEvidence": ["e13", "p-129ba479b0bc458ff2ed14b8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-129ba479b0bc458ff2ed14b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04da8b3d83423cf8d15a45d4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Case law and FPS Employment administrative practice on attaching the joint committee to the undertaking's main activity (not archived)",
+        "French text of the royal decree of 4 March 1975 (not archived)"
+      ],
+      "notes": "Only /limitations/2 reworded and one dated LR5 limitation added; no other change. Formal review was already null. No relationships added."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 14
+  }
+}

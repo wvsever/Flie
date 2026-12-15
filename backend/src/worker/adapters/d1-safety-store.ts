@@ -1,7 +1,7 @@
 import type {
-  FirstSiteDay,
   SafetyProfile,
   SafetyStore,
+  SiteFirstDay,
   SiteRequirements,
   SiteTemporaryMobile,
 } from '../../application/safety';
@@ -310,25 +310,26 @@ export class D1SafetyStore implements SafetyStore {
     ]);
   }
 
-  async firstSiteDays(workerIds: readonly string[] | null): Promise<FirstSiteDay[]> {
+  async firstSiteDays(workerIds: readonly string[] | null): Promise<SiteFirstDay[]> {
     const workers = workerIds === null ? null : JSON.stringify(workerIds);
     const scope = '(?1 IS NULL OR worker_id IN (SELECT value FROM json_each(?1)))';
     const [planned, recorded] = await this.db.batch<{
       worker_id: string;
+      worksite_id: string;
       first: string;
       timezone: string | null;
     }>([
       this.db
         .prepare(
-          `SELECT worker_id, MIN(shift_date) AS first, NULL AS timezone FROM shifts
+          `SELECT worker_id, worksite_id, MIN(shift_date) AS first, NULL AS timezone FROM shifts
            WHERE worksite_id IN (${CONSTRUCTION_SITES}) AND ${scope}
-           GROUP BY worker_id LIMIT 5000`,
+           GROUP BY worker_id, worksite_id LIMIT 5000`,
         )
         .bind(workers),
       // A start without a site counts at the site a person later linked it to.
       this.db
         .prepare(
-          `SELECT e.worker_id, MIN(e.occurred_at) AS first, s.timezone FROM (
+          `SELECT e.worker_id, e.site AS worksite_id, MIN(e.occurred_at) AS first, s.timezone FROM (
              SELECT worker_id, occurred_at, COALESCE((SELECT c.worksite_id FROM time_corrections c
                WHERE c.event_id = time_events.id AND c.kind = 'link-site'), worksite_id) AS site
              FROM time_events WHERE event_type = 'start' AND ${scope}) e
@@ -338,15 +339,20 @@ export class D1SafetyStore implements SafetyStore {
         )
         .bind(workers),
     ]);
-    const first = new Map<string, string>();
-    const keep = (workerId: string, day: string): void => {
-      const known = first.get(workerId);
-      if (known === undefined || day < known) first.set(workerId, day);
+    // One row per worker and site, the earlier of the first planned and first recorded day.
+    const first = new Map<string, SiteFirstDay>();
+    const keep = (workerId: string, worksiteId: string, day: string): void => {
+      const key = `${workerId}/${worksiteId}`;
+      const known = first.get(key);
+      if (known === undefined || day < known.firstDay)
+        first.set(key, { workerId, worksiteId, firstDay: day });
     };
-    for (const row of planned?.results ?? []) keep(row.worker_id, row.first);
+    for (const row of planned?.results ?? []) keep(row.worker_id, row.worksite_id, row.first);
     for (const row of recorded?.results ?? [])
-      keep(row.worker_id, localDateIn(new Date(row.first), row.timezone ?? 'UTC'));
-    return [...first].map(([workerId, firstDay]) => ({ workerId, firstDay }));
+      keep(row.worker_id, row.worksite_id, localDateIn(new Date(row.first), row.timezone ?? 'UTC'));
+    return [...first.values()].sort(
+      (a, b) => a.workerId.localeCompare(b.workerId) || a.worksiteId.localeCompare(b.worksiteId),
+    );
   }
 
   async listProfiles(): Promise<SafetyProfile[]> {

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-7eced298-a7ee-4563-9c9b-90737e9a874b",
+  "kind": "deadline",
+  "title": "Judicial Code art. 1385bis, third and fourth paragraphs: a penalty payment cannot be forfeited before the decision that sets it has been served (betekend), and the judge may set a period after which only it can be forfeited",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f6500fe8-bb36-48a8-97e1-977438cf6ab9"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "judicial-code-part-4-civil-procedure-1967",
+      "sourceSha256": "db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2",
+      "passageId": "p-650382d9c8dcdd892f8e90f0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De dwangsom kan niet worden verbeurd v��r de betekening van de uitspraak waarbij zij is vastgesteld."
+    },
+    {
+      "id": "e2",
+      "sourceId": "judicial-code-part-4-civil-procedure-1967",
+      "sourceSha256": "db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2",
+      "passageId": "p-650382d9c8dcdd892f8e90f0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De rechter kan bepalen dat de veroordeelde pas na verloop van een zekere termijn de dwangsom zal kunnen verbeuren"
+    },
+    {
+      "id": "e3",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "sourceSha256": "cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9",
+      "passageId": "p-d3f2f576f6a10b407806a76b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Geen veroordelende beslissing kan worden ten uitvoer gelegd dan nadat zij aan de partij is betekend."
+    }
+  ],
+  "actor": {
+    "text": "The party ordered under a penalty payment and the party that obtained it.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "No penalty is forfeited for non-compliance before service of the decision, nor before the end of any grace period the judge set.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Service (betekening) of the decision that sets the penalty is a precondition of forfeiture.",
+      "evidenceIds": ["e1", "e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Both conditions apply together: no forfeiture before service of the decision and, where the judge set a period, also not before that period has run. When that period starts is whatever the decision says.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Source: Judicial Code Part IV, Justel consolidated text (Dutch), copy saved on 5 December 2026 (`judicial-code-part-4-civil-procedure-1967`); the copy's latest amendment annotations take effect on 1 September 2026. Amendments published after the copy was taken were not checked.",
+    "What service (betekening) is, is defined in Judicial Code Part I (art. 32), which is not saved; it is understood to mean service by a bailiff. Whether a decision has been served, on whom and when are case facts Flie cannot know and must ask for. Part V art. 1495 (e3) likewise bars enforcing any order before service.",
+    "The quotation of the third paragraph includes a broken character in the saved copy's extraction (\"vóór\" is read as \"before\").",
+    "For Flie (proposed DSP-P4, not built): the restriction record needs the service date and the operative grace period as verified inputs; without them any penalty exposure is shown as unknown, never as accruing (scenarios DSP-S02, DSP-S10, DSP-S16).",
+    "LR5 improvement 2026-12-10: timing corrected — service and the grace period are cumulative, not alternatives (reviews run-dsp-opus-58bf-a f1, run-dsp-opus-58bf-b f1, MAJOR); bailiff definition marked as from an unsaved text and art. 1495 cited (f2).",
+    "Research proposition authored on 10 December 2026 by an Opus session of the DSP workstream, not reviewed and not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/dsp-l02-review-2026-12-10.md#run-dsp-opus-58bf-d",
+      "propositionSha256": "84fa7eb818aa5026271a91ed076e86744b514c45080c058fada228f71a818b85",
+      "digestVersion": "2",
+      "sessionId": "run-dsp-opus-58bf-d",
+      "reviewedAt": "2026-12-10T22:24:15Z",
+      "result": "docs/legal-knowledge/review/results/lp-58bfb14c4c70edf0a9a185d5-FINAL_REVIEW-run-dsp-opus-58bf-d.json"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-f6500fe8-bb36-48a8-97e1-977438cf6ab9",
+    "propositionSha256": "84fa7eb818aa5026271a91ed076e86744b514c45080c058fada228f71a818b85",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Earlier MAJOR (service and grace period as alternatives) resolved: timing now states them as cumulative.",
+    "digestVersion": "2",
+    "sessionId": "run-dsp-opus-58bf-c",
+    "reviewedAt": "2026-12-10T22:24:51Z",
+    "result": "docs/legal-knowledge/review/results/lp-58bfb14c4c70edf0a9a185d5-FINAL_REVIEW-run-dsp-opus-58bf-c.json"
+  }
+}

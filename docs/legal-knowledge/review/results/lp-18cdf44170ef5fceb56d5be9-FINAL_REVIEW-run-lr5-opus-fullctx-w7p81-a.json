@@ -1,0 +1,265 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-18cdf44170ef5fceb56d5be9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w7p81-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ab70bb7bd3ef2cba9c137c07b66bef472591f205",
+  "startedAt": "2026-12-12T01:15:39Z",
+  "completedAt": "2026-12-12T01:16:59Z",
+  "assigned": [
+    "lk-11c370e7-2006-40c7-83fa-e2c76c81b333",
+    "lk-133d59f1-62ad-4916-9fea-162b34de40c2",
+    "lk-94396d73-d772-4f24-80c5-d89f938bab5a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-11c370e7-2006-40c7-83fa-e2c76c81b333",
+      "inputSha256": "5b13bc18c3d67cb5a5a9c87913c6ede5788a6cf7e54523cd4f1cf001a2556b96",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 35/6/3, para. 3 equates the liable direct contractant with the employer for arts. 3 to 6, 10, 13 to 16, 18 and 23 of the Act; via art. 10 this brings statutory interest on the wage owed. The record omits it, so a company estimating its exposure sees only the wage itself. Not material to whether the liability exists.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add a condition citing p-d547d9837a930b09b7cb8436, para. 3: for arts. 3 to 6, 10 (interest), 13 to 16, 18 and 23 the liable persons are treated as the employer.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-477ee77ee1ebe7f5952ea077",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d547d9837a930b09b7cb8436",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08cfdeda32c2e168b23f75e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eca5808de5888934ed7d9daf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-433d4c863fb9dd2bd1537b1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86e701ad5c57d198f3e831a4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree no. 1 of 29 December 1992 (VAT), art. 20, para. 2 (not archived): defines the immovable-works limb of 'activiteiten in de bouwsector' for the non-PC 124 committees",
+        "Act of 11 December 2016 preparatory works (not archived): would confirm how section 1 and section 1/1 overlap in construction"
+      ],
+      "attestation": {
+        "propositionSha256": "5b13bc18c3d67cb5a5a9c87913c6ede5788a6cf7e54523cd4f1cf001a2556b96",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Section 1/1 of the Wage Protection Act (in force 30 December 2016, no later amendment marker in the Justel text of 14 April 2026) applies to PC 124 construction works and governs the direct contractant's wage liability; a Belgian construction company that uses or acts as a contractor is covered.",
+        "blind": true
+      },
+      "notes": "Checked arts. 35/6/1 to 35/6/5 whole, art. 35/6/2 exclusivity, the private natural-person exclusion (limited to para. 1, correctly stated), section 1/2 (moving sector, 2024 Act) and section 2/3 (arts. 35/7 to 35/15) for derogations: none changes this rule. SPC art. 49/3 notice and art. 171/2 sanction for posting read in context."
+    },
+    {
+      "propositionId": "lk-133d59f1-62ad-4916-9fea-162b34de40c2",
+      "inputSha256": "db53c77f47016fd322946e30c531d8b625eed121a10f25353f631cccc343b822",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0825a276545db2d160f51212",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-120f6559aab1deded16c9559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fc8f4ce92b65fa1747b88b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-884bfd70ec0612316e6a6395",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08cfdeda32c2e168b23f75e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e34ea3dbf9bf6a18984deb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-433d4c863fb9dd2bd1537b1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-477ee77ee1ebe7f5952ea077",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d547d9837a930b09b7cb8436",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9f7cc291904d3bd1a2dce65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da27e6aa3bdbf33fe16372f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-434a30c22d22821c1eb07926",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-8aa2b635b43ec2060672ff7c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 11 December 2016 preparatory works (not archived): would confirm how section 1 and section 1/1 overlap in construction"
+      ],
+      "attestation": {
+        "propositionSha256": "db53c77f47016fd322946e30c531d8b625eed121a10f25353f631cccc343b822",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 17 August 2013 (in force 1 September 2013, no amendment shown) designates PC 124 works under art. 35/1, so an art. 49/1 notice and the art. 35/4 posting duty can concern a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Art. 35/4 recipients' duty is unconditional (unlike art. 35/6/4), correctly stated. The overlap reading with section 1/1 is labelled as a reading. SPC art. 171/2 (level 3 sanction for failing to post under arts. 35/4, 35/6/4, 35/6/12, 35/12) confirms the duty; not needed in the record."
+    },
+    {
+      "propositionId": "lk-94396d73-d772-4f24-80c5-d89f938bab5a",
+      "inputSha256": "ef18e7fef181b05134509d2aabd202127993b462c067c57e80f827bb3526bc56",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-22343d68d3e75b7ac8e3811e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e34ea3dbf9bf6a18984deb67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-884bfd70ec0612316e6a6395",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08cfdeda32c2e168b23f75e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-120f6559aab1deded16c9559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9f7cc291904d3bd1a2dce65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da27e6aa3bdbf33fe16372f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fc8f4ce92b65fa1747b88b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31e7c9571f21f9d0ae9f951d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-433d4c863fb9dd2bd1537b1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39d0d6820583596981ad297f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0825a276545db2d160f51212",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-477ee77ee1ebe7f5952ea077",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d547d9837a930b09b7cb8436",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-434a30c22d22821c1eb07926",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-8aa2b635b43ec2060672ff7c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 11 December 2016 preparatory works (not archived): would confirm how section 1 and section 1/1 overlap in construction"
+      ],
+      "attestation": {
+        "propositionSha256": "ef18e7fef181b05134509d2aabd202127993b462c067c57e80f827bb3526bc56",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Section 1 applies in construction through the royal decree of 17 August 2013 for PC 124 works, except for the direct contractant governed exclusively by section 1/1 (art. 35/6/2), which the record states.",
+        "blind": true
+      },
+      "notes": "Liability period (14 working days after notice, max. one year), worker and inspection summons scopes, RD 2013 minimum wage and reference period, and private natural-person exclusion all match the text. Section 1/2 (moving sector, art. 35/6/7) derogates from section 1 only for moving work; no 2024 amendment of arts. 35/1 to 35/6."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

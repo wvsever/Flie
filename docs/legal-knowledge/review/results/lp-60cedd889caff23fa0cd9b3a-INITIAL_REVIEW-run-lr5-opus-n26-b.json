@@ -1,0 +1,663 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-60cedd889caff23fa0cd9b3a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n26-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2b9f3a30e620532c4e60c4e97f36e3fb5ca53f3d",
+  "startedAt": "2026-12-11T02:27:33Z",
+  "completedAt": "2026-12-11T02:30:53Z",
+  "assigned": [
+    "lk-372be03f-e5c3-4e21-ae38-c7298ab860b0",
+    "lk-54fce78e-6bc2-4c37-9332-48c6ed119245",
+    "lk-6fc5fae8-b5e7-45e8-af87-c1b9d86b8a94",
+    "lk-7e293d99-5592-4fee-b8ea-f24ea75483a6",
+    "lk-86541588-24e4-4a89-8af1-bf61d911611e",
+    "lk-a05aabf4-fae8-46f0-bb33-38899d9405c4",
+    "lk-b259b0eb-17ad-41bd-8635-a1bd48450724",
+    "lk-cfdcc921-b497-4f0d-915d-88ced2d735ef",
+    "lk-d8ef46e3-9f4c-4240-9f55-51cb14b0be07",
+    "lk-ed2734d3-221d-4e7d-acb5-d4229fc4d207"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-372be03f-e5c3-4e21-ae38-c7298ab860b0",
+      "inputSha256": "07b1526757513f2f1a3d4bc6434ba1e6b73eadf918e6b8d1af7855e480d1f63c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The 90% flat deduction is only the first phase. Art. 48, fourth paragraph (and art. 46, § 2, 9°) requires a December or end-of-contract correction against the single holiday pay actually due; any overpayment is a cash advance under art. 23 of the Wage Protection Act (one-fifth limit). The proposition does not say the amount is provisional. The archived consolidated 1967 decree (art. 48, updated to 18 October 2023) has the same wording, so the currency limitation can be narrowed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add a limitation: the flat deduction is provisional; the employer corrects it in December of the holiday year or at the latest at the end of the contract (art. 48, fourth paragraph), and an overpaid amount is an advance under art. 23 of the Act of 12 April 1965. Note that the consolidated art. 48 in annual-holidays-royal-decree-1967 matches the 2023 wording.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82b9c1a9382390ce2f57f661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0404465a7ac9a9661b7e265c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c63f90f97839e0e02b7b7316",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6820c2ee390f9b19f28d8d95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd1f6f19fab35994cfa9c27f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b4ebe04115c3db58f1b9e17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26112325693922c2284629b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfcf92a98e2e2a957f464807",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ccb139501b9d650fe25c7ac1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Act of 12 April 1965 on the protection of pay, art. 23 (not archived)"],
+      "attestation": {
+        "propositionSha256": "07b1526757513f2f1a3d4bc6434ba1e6b73eadf918e6b8d1af7855e480d1f63c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Belgian employer of white-collar staff, including a construction company's office staff (bedienden); manual construction workers (PC 124) are paid by the holiday fund.",
+        "blind": true
+      },
+      "notes": "Operative arts. 1, 2 and 4 support the action, cap, employer option and effect date; e7/e8 are report text and only repeat the operative wording. Consolidated art. 48 checked."
+    },
+    {
+      "propositionId": "lk-54fce78e-6bc2-4c37-9332-48c6ed119245",
+      "inputSha256": "3b4c26c9788b814fe5ca90dc1b1416c813f3f54d05e566059959b9423a606c13",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4bdc530efbc37f0188fbceea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-455d52c16fc22e8f99cfd63a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6820c2ee390f9b19f28d8d95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd1f6f19fab35994cfa9c27f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "3b4c26c9788b814fe5ca90dc1b1416c813f3f54d05e566059959b9423a606c13",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Belgian employer of white-collar staff, including a construction company's office staff (bedienden); manual construction workers (PC 124) are paid by the holiday fund.",
+        "blind": true
+      },
+      "notes": "Reference proposition clearly labelled as preamble and report to the King; claims match the report and preamble; no rule stated as law."
+    },
+    {
+      "propositionId": "lk-6fc5fae8-b5e7-45e8-af87-c1b9d86b8a94",
+      "inputSha256": "5640be362f31066177f03fc59d711e2e0c440741dc1e699e4216c72657fc8b72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-07285b1e31ec79ee3ef1dbf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cecfbf768664ea7e02bb2cce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d039277dbb8ac7ede8c0d711",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Employment Contracts Act arts. 52, 70, 71 and 112 (archived but not read for this proposition; bounded in limitations)"
+      ],
+      "attestation": {
+        "propositionSha256": "5640be362f31066177f03fc59d711e2e0c440741dc1e699e4216c72657fc8b72",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal employment rule binding on every employer, including construction companies, for their employees.",
+        "blind": true
+      },
+      "notes": "Art. 31/2, second paragraph, read with the first; pay owed under arts. 52, 70, 71 and 112 correctly bounded as unread; in force 1 January 2024 (art. 6)."
+    },
+    {
+      "propositionId": "lk-7e293d99-5592-4fee-b8ea-f24ea75483a6",
+      "inputSha256": "3cfcc1df422bccd924a1c3091c5e6da1afc57a63d12c950911b71229119b5512",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-07285b1e31ec79ee3ef1dbf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cecfbf768664ea7e02bb2cce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d039277dbb8ac7ede8c0d711",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98fad5db12597ff6fceb89fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a11a4cc80c07e2a1b8a973d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fe06a836c213e4ab490f716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59fde3d83431dcf34e4eb767",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Employment Contracts Act art. 31, § 2 and § 2/1 (not read for this proposition)"
+      ],
+      "attestation": {
+        "propositionSha256": "3cfcc1df422bccd924a1c3091c5e6da1afc57a63d12c950911b71229119b5512",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal employment rule binding on every employer, including construction companies, for their employees.",
+        "blind": true
+      },
+      "notes": "Art. 31/2, first paragraph read in full; derogation from art. 31, § 2 and § 2/1 and the force-majeure case are correct. Art. 4 (simplified work-rules amendment procedure, art. 14, 3°) is not mentioned but changes no worker duty."
+    },
+    {
+      "propositionId": "lk-86541588-24e4-4a89-8af1-bf61d911611e",
+      "inputSha256": "507c7fc81a078d7e9d9e64e75e47e195d95a90b4ef18241acd2c6846d7361c54",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The optional certificate model the King may set (fourth paragraph of art. 31/2) is not a condition of the request deadline; listing it as a condition misstates the logic.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move the optional certificate model to limitations or drop it; leave conditions empty.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07285b1e31ec79ee3ef1dbf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cecfbf768664ea7e02bb2cce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d039277dbb8ac7ede8c0d711",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "507c7fc81a078d7e9d9e64e75e47e195d95a90b4ef18241acd2c6846d7361c54",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal employment rule binding on every employer, including construction companies, for their employees.",
+        "blind": true
+      },
+      "notes": "Third paragraph of art. 31/2 read: deadline and 'onverminderd' reservation correctly rendered; consequence of a late request correctly left open."
+    },
+    {
+      "propositionId": "lk-a05aabf4-fae8-46f0-bb33-38899d9405c4",
+      "inputSha256": "ab176adad08dce9ff448ea7f9948bdb782a7a2e142878204d26402d806f6e367",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitations say art. 67, second paragraph is not in this source and that 'causes named in English below' come from the report, but the proposition names no causes and the trigger is art. 64, 1°/1. The archived consolidated 1967 decree contains art. 67 (normal pay on the December wage, plus a 92% supplement where double holiday pay was not paid) and art. 64, 1°/1, identical to the 2023 wording.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Replace the boilerplate cause limitation with a reference to art. 64, 1°/1 (arts. 16, 1° to 4°, 15°, 18°, 19°, 22°, 24° and 41, 1° to 4°, 13°, 15°, 16°, 21°, 23°) and note that art. 67, second paragraph is in annual-holidays-royal-decree-1967.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0f4fde06ab12dc2d087da695",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7792b33dde848ab2afa314a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3639e9ff974d419d9b63640",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4edf0dc2274eff73ac02eb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51c37268078c24d8468082ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1aabfb8ddcf874cdce62ad4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ab176adad08dce9ff448ea7f9948bdb782a7a2e142878204d26402d806f6e367",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Belgian employer of white-collar staff, including a construction company's office staff (bedienden); manual construction workers (PC 124) are paid by the holiday fund.",
+        "blind": true
+      },
+      "notes": "Art. 67bis read in the amending decree and the consolidated 1967 decree; white-collar-only scope is stated in the operative text via 'de bediende' and confirmed by the report."
+    },
+    {
+      "propositionId": "lk-b259b0eb-17ad-41bd-8635-a1bd48450724",
+      "inputSha256": "4c414838854323ba3764e4eedbbf0d6c1ab515c4865dd265f0fe9e411ac9c07e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e7792b33dde848ab2afa314a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3639e9ff974d419d9b63640",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7b4c5d1b66217eff4bef0f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bcef85e0d9be6b78bd7e6e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7f5498825f7d8b505997501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1927fe4aad9b750dc8dff03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51c37268078c24d8468082ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1aabfb8ddcf874cdce62ad4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d98e549f71a8e13b9850bb08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f0e0d908d8fa23046b9e859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ab884bc9d2aba340bc2ff02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e6e9490249a872a6830db26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3b345445c098451124d5f48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1c7894082b53cdb63c9edbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1667f3c115106c9eb61dc4d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "4c414838854323ba3764e4eedbbf0d6c1ab515c4865dd265f0fe9e411ac9c07e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal employment rule binding on every employer, including construction companies, for their employees.",
+        "blind": true
+      },
+      "notes": "Art. 68, 2° a) and b) checked against arts. 16 and 41 in the consolidated 1967 decree: lists, point 10° and the 'unless during the holiday' reading of b) are correct."
+    },
+    {
+      "propositionId": "lk-cfdcc921-b497-4f0d-915d-88ced2d735ef",
+      "inputSha256": "f4d7e3eecc0c3b1862dd053e4f6d9de79d6ec8770a17f83c417e3a9fb9ce7712",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/quantities/3",
+          "explanation": "A definition proposition (art. 34bis of the 2001 working-time definitions decree) also carries the employee's entitlement and notice duty (art. 30, § 2 and § 3/1 Employment Contracts Act), the employer's three days of wage, and the health-insurance benefit (art. 223bis of the 1996 decree: seventeen days, 82%, EUR 104.1568 ceiling from 1 September 2026). These are different actors (employer, worker, insurer) and three independently amended instruments; the ceiling is indexed and was amended in 2026, so one digest would go stale whenever any part changes.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e8", "e11", "e12", "e13"],
+          "proposedCorrection": "Keep this proposition to the art. 34bis definition (ten days raised to fifteen and twenty, e1 to e5). Move art. 30, § 2 and § 3/1 (entitlement, choice within four months, prior notice, three days of employer wage) to one proposition and art. 223bis (insurer benefit for the last seventeen days at 82% up to the ceiling) to another, each with its own effective-date notes.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Actor and action say employers 'declare' the leave, but art. 34bis only defines a term for social-security working-time data; the limitations themselves say it creates no duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the action as a definition: 'paternity or birth leave' means the period of absence under art. 30, § 2 or equivalent rules, for the purposes of the decree.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c12923820620baecb1c81966",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7895a4da956eb0d46bb37ebf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37808dfc4873cf9a69efb9ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b10fc13a6f64d1d363ca44e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32c9c58e199dddc19d845599",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4f89c4cb0d06da5a79c5d96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aee04f01c77c03989f35e77e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd8cfa1b92d58275522806e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 10 June 2001 on the average daily wage (gederfd loon calculation) not read"
+      ],
+      "attestation": {
+        "propositionSha256": "f4d7e3eecc0c3b1862dd053e4f6d9de79d6ec8770a17f83c417e3a9fb9ce7712",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal employment rule binding on every employer, including construction companies, for their employees.",
+        "blind": true
+      },
+      "notes": "All quoted figures are accurate against the archived texts; the defect is granularity. Ten/fifteen difference is documentation only per Q-e694eb3e."
+    },
+    {
+      "propositionId": "lk-d8ef46e3-9f4c-4240-9f55-51cb14b0be07",
+      "inputSha256": "f802dc16a21060be64c8bae28d310cd525cde2b9597eef7c92beb8ef4e4220ad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The 24-month carry-over on medical proof is a statement of the report to the King only; arts. 64, 1°/1 and 66 b) do not list arts. 16, 16° or 41, 14°. The limitations say so, but the title reads it as part of the rule. Under D-047877e9 the operative 12-month period is the default; whether a medically unfit worker falls under the illness ground is a separate legal question.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Retitle, for example: 'Full removal from work for maternity protection keeps the 12-month carry-over (art. 66, a)); the report to the King adds a 24-month case on medical proof that the operative text does not contain'.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0bcef85e0d9be6b78bd7e6e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7f5498825f7d8b505997501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1927fe4aad9b750dc8dff03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1aa2abd54b719ffb28e93e40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f4fde06ab12dc2d087da695",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7792b33dde848ab2afa314a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3b345445c098451124d5f48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1c7894082b53cdb63c9edbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1667f3c115106c9eb61dc4d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43f4dc9d875626f8c4b75e87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e9a709e494e9fef14afc885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4001b1c613d01c71646293f3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "f802dc16a21060be64c8bae28d310cd525cde2b9597eef7c92beb8ef4e4220ad",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal employment rule binding on every employer, including construction companies, for their employees.",
+        "blind": true
+      },
+      "notes": "Operative art. 66, a) and consolidated arts. 16, 16° and 41, 14° support the 12-month rule; the report's 24-month statement is attributed, not stated as law."
+    },
+    {
+      "propositionId": "lk-ed2734d3-221d-4e7d-acb5-d4229fc4d207",
+      "inputSha256": "cfb36b6086df2c39739d5a6c8e8914bd70017075ec55e3cb942012aa94442ec6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bbabe9bb750ae5f5a3afea98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1aa2abd54b719ffb28e93e40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f4fde06ab12dc2d087da695",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7792b33dde848ab2afa314a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bcef85e0d9be6b78bd7e6e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7f5498825f7d8b505997501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1927fe4aad9b750dc8dff03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7d0cea1885509385b273f1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-886dfd97b29824576ad18c24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4edf0dc2274eff73ac02eb7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51c37268078c24d8468082ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3639e9ff974d419d9b63640",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7b4c5d1b66217eff4bef0f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-543f759d35dca2aaa04ad1dd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "cfb36b6086df2c39739d5a6c8e8914bd70017075ec55e3cb942012aa94442ec6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal employment rule binding on every employer, including construction companies, for their employees.",
+        "blind": true
+      },
+      "notes": "Arts. 64, 1°/1 and 66 checked against the consolidated 1967 decree; the report's list of causes matches the numbered points exactly; 24 months counted from the end of the holiday year is correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19,
+      "detail": "exit 0, no errors; warnings only for unrelated propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6224 records, 136 edges: 0 errors, 1 unrelated warning"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

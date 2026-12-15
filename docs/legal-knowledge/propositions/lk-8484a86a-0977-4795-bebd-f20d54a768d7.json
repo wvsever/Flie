@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-8484a86a-0977-4795-bebd-f20d54a768d7",
+  "kind": "obligation",
+  "title": "Peppol BIS Billing 3.0 (not law): an invoice should carry enough references for verification (purchase order, contract, call for tenders, buyer's reference, receipt, delivery) and for auditing (invoice identity and issue date, items with description, value and quantity, link to settlement and to contract or order, and the parties' legal names and addresses)",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-bf56631eeb6216a6c8959586",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "The invoice shall refer to an authentic commercial transaction."
+    },
+    {
+      "id": "e2",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-bf56631eeb6216a6c8959586",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "The invoice should provide sufficient information to look up relevant existing documentation, electronic or paper, for example, and as applicable:\nthe relevant purchase order\nthe contract\nthe call for tenders, that was the basis for the contract\nthe Buyer’s reference\nthe confirmed receipt of the goods or services\ndelivery information"
+    },
+    {
+      "id": "e3",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-bf56631eeb6216a6c8959586",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "An invoice should also contain sufficient information that allows the received invoice to be transferred to a responsible authority, person or department, for verification and approval."
+    },
+    {
+      "id": "e4",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-9aefab4260adfc9e232dfd57",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "These requirements are mainly related to enable verification of authenticity and integrity of the accounting transaction."
+    },
+    {
+      "id": "e5",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-3f738ceb181033986d0139dd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Identification of the invoice;\nIdentification of the date of issue of the invoice;\nIdentification of the products and services traded, including their description, value and quantity;\nInformation for relating the invoice to its settlement;\nInformation for relating the invoice to relevant documents such as a contract, a purchase order and a despatch advice;"
+    },
+    {
+      "id": "e6",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-3f738ceb181033986d0139dd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "identification of the parties that fulfil the following roles at the invoice level, including their legal name and address:\nThe Seller (including the Seller’s trade name);\nThe Buyer;\nThe Deliver to party (if different from the Buyer);\nThe Payee (if different from the Seller);\nThe Tax representative of the Supplier;"
+    }
+  ],
+  "actor": {
+    "text": "Seller issuing a Peppol BIS Billing 3.0 invoice.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Refer to an authentic commercial transaction and include, as applicable, the references and identifications that allow the buyer to verify, route, approve and audit the invoice.",
+    "evidenceIds": ["e1", "e2", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "Auditing requirement R56: identification of the invoice and its issue date, of the products and services with description, value and quantity, and information relating the invoice to its settlement and to the contract, purchase order and despatch advice.",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "Auditing requirement R57: legal name and address of the seller (with trade name), buyer, deliver-to party and payee where different, and the supplier's tax representative.",
+      "evidenceIds": ["e6"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-9c7ab163c036e1689fec1ba7a3a7836f.",
+    "Source: Peppol BIS Billing 3.0, version 3.0.22 (peppol-bis-billing-3), OpenPeppol technical specification, archived HTML. A technical specification, not law. It binds a Belgian taxable person only through art. 13ter of royal decree no. 1 (Peppol BIS in UBL as the default format for structured invoices under VAT Code art. 53, § 2bis), recorded in REG-019a5498; whether 3.0.22 is the release in force on the Peppol network on 8 December 2026 was not verified.",
+    "The index labels most of these passages 'Art. 230'; the label is a mechanical artefact, the specification has no articles. The passages have no version ID.",
+    "The requirements are qualified 'depending, as applicable, on the respective business case'; they are business requirements of EN 16931, not Belgian invoice particulars. The legal particulars are in art. 5 of royal decree no. 1 (REG-019a5498).",
+    "For Flie: a work order or site can be linked to the invoice so that the client's order number, contract and completion date are available to fill these references.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
+    "propositionSha256": "f9fc44cc7a540f357e9f6214a196d74c8466c0f8301911ed008f8366d8db3719",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: the verification and auditing requirement sections (R56, R57) of Peppol BIS Billing 3.0.22 say what the proposition says, with 'should' and 'as applicable' kept. This is a technical specification, not law; it matters to a company running Flie because art. 13ter of royal decree no. 1 (recorded in the register entry) names Peppol BIS in UBL as the default format for structured invoices."
+  }
+}

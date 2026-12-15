@@ -1,0 +1,980 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0d6dc880a59638d58bfc726c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w1-0d6d-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f580540eb453535fd69d898932ead0bb788b072e",
+  "startedAt": "2026-12-11T22:06:56Z",
+  "completedAt": "2026-12-11T22:10:57Z",
+  "assigned": [
+    "lk-253a81e8-61cd-470c-af0b-98a65d0cf544",
+    "lk-3fee5683-ec16-4cbb-ad2b-70a8efb37bea",
+    "lk-9ad43caf-ba81-43a6-a6f8-fce9bbafdb9e",
+    "lk-b27e60c0-16c5-492b-b0af-67a14edcccda",
+    "lk-c20c00dd-1d7d-450d-aab3-d25daee8a0df",
+    "lk-c4db21de-c974-4662-9163-303c64c1bd3b",
+    "lk-cc0ed7d1-9e0c-4b33-a413-0213d82625e7",
+    "lk-d585f6e6-3fb0-4973-a90c-8367aad92561",
+    "lk-f64d21e3-c05c-452a-a406-279fc0d93d6c",
+    "lk-fd5ee7e8-f6a5-4a96-9583-76923d8876f1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-253a81e8-61cd-470c-af0b-98a65d0cf544",
+      "inputSha256": "8802b87e54472c67ee087bdd186c4b3bf577749b6e9e4fb1a775eb8e52e9c5da",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "explanation": "The fee condition states only the art. 54/1, § 4, 5° exemption for extending a recognition with another category. The same article also says (§ 5, 1°) that the application fee of § 1 does not apply to persons recognised by right under art. 32, and (§ 2, 1°) that they owe the annual supervision fee of annex 18, B (koeltechnicus EUR 25, an indexed base amount under art. 54/2), payable from the year after the recognition proof, by 31 May. A reader could take the extension exemption as the only fee rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Either drop the fee condition and point to a fee proposition, or state all three: no application fee for persons recognised by right (art. 54/1, § 5, 1°); an annual supervision fee under § 2, 1° and annex 18, B, indexed under art. 54/2; and no fees when the recognition is extended with another category (§ 4, 5°).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c1c256e6620333a0ccd02fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c68374504d9888f251e54f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21e809de639142ac5015ab75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d664c85229c7e0f3cec31bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63cc7b45f86e0cae2ea3795a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e8a7f3f8ff9be486288012",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc930ebbf9c2aa058e2e4f90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526068b0af03f07f67f4407e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f74e9e4c95cd430f64135d4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fc6019a34d12a819c34a36c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22bcfafe5ee0b32b7c9ec273",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-973ef77545704b99a006f985",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2e52a9041e9e6698f0693f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d38b99ade3ee9fdcc16de03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3055dffbba9b9d5451d8814c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ffdbd49b3cf6a7806733f38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aed38ff61fc47a975f6c7f93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f18698fe15aea237113d4cd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c57a4c977ef2c4e79620047",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51b97d46d0a78c39a0e3e32e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eec6b26d15613f505dd4f0a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43c656f01510132aba3e3a4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a638b41063392e22465d023",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-396accb1a31fa2a2c575874f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8e0d81f68f9bcd790a21191",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fde56b28a1cff9f1f50d0f17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d04eb0b383c6b31cff47666",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4321230bb365cd07d0fc5d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c88c0c78b9ffa72441812fcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05f1d5c0bc796a1f9906f534",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49e856619f4aeff8f9e64d93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ec293cc9b28631d9ff0d24a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8802b87e54472c67ee087bdd186c4b3bf577749b6e9e4fb1a775eb8e52e9c5da",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish HVAC and heat-pump installers employing refrigeration technicians need this recognition (VLAREM II art. 5.16.3.3, § 1bis, and art. 6.8.1.1).",
+        "blind": true
+      },
+      "notes": "Checked art. 6, 2°, e) (version from 11 December 2026), arts. 8, 17/1 and 32, §§ 2 and 3, and art. 40/1 in the archived VLAREL, and arts. 3, 10, 11 and annex II (concordance art. 3 to art. 3) of Implementing Regulation (EU) 2024/2215. Neither VLAREL nor the 10 December 2026 VLAREM II copy refers to 2024/573 or 2024/2215, so marking the category-to-activity mapping as unknown is correct. The record bundles definition, recognition by right, start date and fees; this is acceptable because they share one actor and article."
+    },
+    {
+      "propositionId": "lk-3fee5683-ec16-4cbb-ad2b-70a8efb37bea",
+      "inputSha256": "1e2cc3248330fe62ca6d3188ce8cfd31a4f6e0cb77e63b644fdfda312001d0f7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4e30776d889927fab9d82cd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae1f52b55da279a3a17f2396",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80e0b26354211fc3aac84364",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53bfc4f6df7696101519460c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-372c0053abd539cade670461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e03ca736addc830c6cb9b60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-929aa433a5e0418aa5ada22d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a79116e49d42d1353fa1460",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-374cb3122c23187ce7b96d3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb4a33de1209b7572b17229a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f4fd8383f69e5caead85efd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1e2cc3248330fe62ca6d3188ce8cfd31a4f6e0cb77e63b644fdfda312001d0f7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the recognitions held by refrigeration, fire-protection, switchgear and solvent-equipment technicians and to refrigeration and fire-protection companies, which include Flemish HVAC contractors.",
+        "blind": true
+      },
+      "notes": "Art. 54 has one version (from 26 November 2022) in the archived copy. §§ 1 to 6 match the record; § 1, 3° and 4° concern laboratories and are rightly left out. The power is discretionary, and the limitations say so. Placing the by-right effect of § 6 under 'timing' is odd but not material."
+    },
+    {
+      "propositionId": "lk-9ad43caf-ba81-43a6-a6f8-fce9bbafdb9e",
+      "inputSha256": "50b0ff3d2b65e341eea6d76e27751e2954b79975d036802aec086bdcbf377f4f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The 500 euro application fee from annex 18, A, is a base amount: art. 54/2 indexes it every year to the health index (base October 2010) and publishes the indexed amount on the department's website. The record also leaves out the annual supervision fee of annex 18, B, for a fire-protection company (100 euro, also indexed), due under art. 54/1, § 2, 3°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Say that 500 euro is the base amount of annex 18, A, indexed yearly under art. 54/2, and add the annual 100 euro supervision fee (annex 18, B; art. 54/1, § 2), or leave fees to a separate fee proposition.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title lists the art. 53/8 use requirements as if they were complete, but it leaves out points 4° to 7° and 9°: show the material on request, make sure the technician has the necessary equipment, do everything possible to prevent leaks, arrange recycling, regeneration or destruction of the gas in a removed cylinder, and hold a translated certificate. The duties in 53/8, 2°, c) are also still framed under Regulation 517/2014, and the companies recognised by right still refer to Regulation 304/2008. Whether EU implementing acts adopted under Regulation 2024/573 replace 304/2008 was not checked and is not flagged.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Add art. 53/8, 4° to 7° and 9°, or say that the list is a selection. Add a limitation that VLAREL still refers to Regulations 517/2014 and 304/2008, and that the effect of Regulation 2024/573 and its implementing acts on those references was not checked.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-adf5222c998169ea3903e6c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0783415fc995ea87fa41d188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97f81b3139c4262e6cef0788",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44a5a9eaff3948a206206839",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ffc68ab9bf79a9f6f4888ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2027af0c9b7a886dbcdf122",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d55ec38f3f2e31a3b01215",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77599a0817932b03c4ed6fd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ca61ecdd7a34bcb013a44d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc930ebbf9c2aa058e2e4f90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-526068b0af03f07f67f4407e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3055dffbba9b9d5451d8814c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-743f7c4bdc979e7b19b4cbf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-671b168c3917a74eae75905a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf2368ed913f4ad41ded6ba7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "50b0ff3d2b65e341eea6d76e27751e2954b79975d036802aec086bdcbf377f4f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Fire-protection companies servicing stationary F-gas extinguishing systems in Flanders, including building-services contractors.",
+        "blind": true
+      },
+      "notes": "Checked arts. 25/5 and 53/8 (from 5 September 2016), art. 32, § 2, 13°, annex 18 and art. 54/2. The record joins recognition conditions (art. 25/5) and use requirements (art. 53/8) for one actor; acceptable."
+    },
+    {
+      "propositionId": "lk-b27e60c0-16c5-492b-b0af-67a14edcccda",
+      "inputSha256": "db51d44db033ee86a83b07bdb02be8919d7bcbfc7a71b967bcd60c34f56026b3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "§ 2, 4° requires the operations before commissioning to follow EN 378 'of een gelijkwaardige code van goede praktijk'. The title ('commissioning follows EN 378') and the action ('in line with EN 378') drop the equivalent-code alternative and so make EN 378 sound mandatory.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Write 'in line with EN 378 or an equivalent code of good practice' in the title and in the action.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says it was not verified whether the version from 1 January 2026 is still in force on 9 December 2026. The archived Codex copy of 10 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-10) shows ART. 5.16.3.3 (vanaf 2026-01-01) with identical text at the same position, so that note is stale.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Update the limitation: the Codex copy published on 10 December 2026 still shows the version from 1 January 2026 unchanged; the authentic Belgian Official Gazette text was not checked.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e42692225315c930593290ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e16bd475214ec7e16606597",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96c670cf8f08b43a3ea7fe58",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "db51d44db033ee86a83b07bdb02be8919d7bcbfc7a71b967bcd60c34f56026b3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Operators of classified refrigeration installations and heat pumps in Flanders; contractors that install them deliver the builder's certificate.",
+        "blind": true
+      },
+      "notes": "Thresholds, the 1.5 × p test pressure, the exemptions in 2° and 3° and the monobloc certificate match the text. The exemptions in 2° and 3° cover the certificate only and correctly leave 4° in force."
+    },
+    {
+      "propositionId": "lk-c20c00dd-1d7d-450d-aab3-d25daee8a0df",
+      "inputSha256": "820fc36094d864115616cb785521f88853ea74ebe30e971d5c96ddb5ed06d291",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "In annex 3, 5°, the MA lines are the sampling packages: they sit under the heading 'MA. monsternemingen van afvalstoffen en andere materialen en monstervoorbehandeling ter plaatse' and carry no parameters. The analysis packages follow as A.2 to A.7 with parameter lists, including A.3 'gebruik als bouwstof' (A.3.1 to A.3.5, with PFAS in building material), A.5 'storten' (A.5.1, A.5.2) and A.7 'asbest'. The record presents MA.3 as 'use as building material — solids', MA.5 as 'landfilling' and MA.7.1/MA.7.2 as asbestos packages, and omits the A packages entirely. A company that checks a laboratory's recognition for 'MA.3' to have recycled aggregates analysed would be checking for a sampling package, not the analysis.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Describe MA.1 to MA.7.2 as sampling (and on-site pre-treatment) packages for each destination, for example 'MA.3 sampling for use as building material — solids'. Add the construction-relevant analysis packages of annex 3, 5°: A.3 (use as building material, including A.3.5 PFAS), A.5 (landfilling, A.5.1 and A.5.2) and A.7 (asbestos), citing the passages that list them. Revise the title to match.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The 'MA.' line can also be read as the group heading for all sampling packages (MA.2 to MA.7.2), not as a garbled MA.1. Art. 25 shows that an MA.1 package exists, but its exact wording is not in the archived annex.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e15"],
+          "proposedCorrection": "Keep MA.1 as uncertain and say that the 'MA.' line is either the heading of the sampling packages or MA.1 with its digit lost.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0a232e8b40c2c14e9d3dc819",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4928544dceeba0615a6167bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-966d1b0d196c38925b00da98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f58611f9ed97cc3aef096b47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-931048c9a2dc51319926ef73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42191917017617e23ced8543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6214afad17e3b2bbd2f4c976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3b9d6178a4519e0beb64652",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d8ea750ee6956fe4e2b8004",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb58e943dce870477415328a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e5d78a8932a1f2b447c6bc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4190b689823f94bcacabdabe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f92605f6a45319d2a2a29260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2159a9688e74fe7b131d156",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b836f64f4ab9dda3c95104f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "820fc36094d864115616cb785521f88853ea74ebe30e971d5c96ddb5ed06d291",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies commission recognised laboratories for excavated soil, recycled aggregates and asbestos analyses in Flanders.",
+        "blind": true
+      },
+      "notes": "Read the whole of annex 3, 5° and 6° in legal-sources/flemish-vlarel-2010.txt. The B packages (analysis) are correctly named."
+    },
+    {
+      "propositionId": "lk-c4db21de-c974-4662-9163-303c64c1bd3b",
+      "inputSha256": "ab0e6ff29a72009428b403e75589c8cd55edc46f435558a25751e4d51489a4ed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-24cfebfbd101468fbfd27562",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56fac0efda639e5cc344e921",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c965c874ccd40bb41c06dcb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83f4d94814f4700d6b956fb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-380a0c6f4d2bba3ab0964a3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a6f2a5c5cb5a534b9367233",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbb7e0af0e8084dfad5670fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8bfd5b63d5d1d8617306c55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8accbbebd3b15bba74c3560",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2e461d262c23b930a855970",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39a95f95d8c2e9065d30d211",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764c6c3b3c9ace797186c718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1806d8d4486f191da8e1c44a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ab0e6ff29a72009428b403e75589c8cd55edc46f435558a25751e4d51489a4ed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies are VAT taxable persons that file periodic returns.",
+        "blind": true
+      },
+      "notes": "Art. 17, §§ 1 to 4, in the FisconetPlus coordination matches the binding amending royal decree of 17 December 2025, art. 6. Art. 6 entered into force under the general rule on 10 January 2026: art. 33 sets other dates only for chapter 4 and art. 11. Correction of material errors follows § 4. The bankruptcy-curator rule (§ 5) is irrelevant."
+    },
+    {
+      "propositionId": "lk-cc0ed7d1-9e0c-4b33-a413-0213d82625e7",
+      "inputSha256": "e32c3fea72acbd168099bf2ba522f46b89359c9dffb182f101bd85e4ff7e2c55",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The quantities give the caps of the Act as 20 percent of the reference value and 50 percent for very large prior investments, but leave out the absolute cap in art. 12/1, last subparagraph: arts. 12/1 to 12/8 never give an advance above EUR 225,000, except in the art. 12/4, § 2 cases. They also leave out the Act's default offsetting rule. Both are in the dependency lk-f95eccd4, but this record states caps as though they were complete.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e15"],
+          "proposedCorrection": "Add 'and in any case at most EUR 225,000 (art. 12/1, last subparagraph), save the art. 12/4, § 2 cases', or point the quantities to lk-f95eccd4 for the full cap and offsetting rules.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f70783c406067329513b0c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22363f1786abe4bff8dd9257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd81e7cb0cc54ad417413b47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-175120853aab21dee8450506",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-267db119de407830f8121925",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5ebcb13cda022839d37320e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60be53c0160709ea9a1751c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8f067c3a46d31395ce78984",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d88d021286a5b54d6932e241",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc8a5a275566441aed10937e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d8f0208baccd91d518ac357",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3daf9e6156ac956f2230777",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f95eccd4-d3ce-40d7-9ced-76eff72f0418": "89462d2e01ad6e564e1c469be929909484a5e871200ddcb6076863cfb76c82e3"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e32c3fea72acbd168099bf2ba522f46b89359c9dffb182f101bd85e4ff7e2c55",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies executing public works contracts of EUR 30,000 or more in Belgium.",
+        "blind": true
+      },
+      "notes": "Arts. 66 and 67 match. The interaction of art. 67 with arts. 12/1 to 12/8 of the Act is honestly left open. The dependency digest is bound."
+    },
+    {
+      "propositionId": "lk-d585f6e6-3fb0-4973-a90c-8367aad92561",
+      "inputSha256": "080fe2e9815c4297ca88eab0f40f63b1047f0eddc42bf9bdb29a3d152b295486",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The art. 5, § 3 exclusion (goods for equipping or provisioning private pleasure craft, touring aircraft and similar) belongs to section 2: goods carried by the buyer, art. 39, § 1, 2° of the Code. Art. 5, § 1 also makes section 2 subject to section 4 (travellers). The title states the exclusion generally.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Phrase it as: 'for goods taken by the buyer (art. 39, § 1, 2°), the exemption does not cover …, and it is subject to the travellers' rules of section 4 (art. 5, § 1)'.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "Art. 7 does not apply to services exempt under arts. 41 and 42 of the Code. The person liable for VAT takes on the seller's or the buyer's obligations depending on its role. When the invoice lacks the quantity and the usual description of the goods, a delivery note with those details must also be made, referred to in the export declaration and kept available. The record says only that 'the same rules apply'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add the art. 41/42 exclusion and the art. 7, second subparagraph, delivery-note requirement.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b0ec020956ed4f50f028fcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73704d7f73b7f7afd0ea514c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e65001b5711bb0a023caab04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e45624a085af6bf3ab5373d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe1cc45076a04fa2bc87bf09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5c6c6ff056dab4af6bbadce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a5fd6a0c16435c2da6ab860",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-157e2210fd59adb9c5ce4ef6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b71b7511ea9d3c0ab6b4fe71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d3d642375b976531dd7cdd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62ffd03d83b072d1c93620d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "080fe2e9815c4297ca88eab0f40f63b1047f0eddc42bf9bdb29a3d152b295486",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company exporting goods or movable work outside the EU would be the seller; this is rare, as the record notes.",
+        "blind": true
+      },
+      "notes": "Arts. 1 to 3 and 5 to 7 read in the archived PDF (Fisconet coordination, SECONDARY). The release-from-liability rule is now correctly limited to section 2."
+    },
+    {
+      "propositionId": "lk-f64d21e3-c05c-452a-a406-279fc0d93d6c",
+      "inputSha256": "09638b512e6f73bd8df3ddbcc720b365726aa182f1ad0eacbd5efebde177c4d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title states the two-year trainee exemption generally, but § 1bis grants it only 'wat stationaire koelinstallaties of warmtepompen met gefluoreerde broeikasgassen betreft' (installations with F-gases). It does not cover work on installations with ozone-depleting substances. The exception entry says this correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Title: 'a trainee enrolled for the certificate may work on F-gas installations under supervision … for at most two years from enrolment'.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The archived Codex copy of 10 December 2026 shows the same version of art. 5.16.3.3 (from 1 January 2026) unchanged, so the note that force on 9 December 2026 was not verified is stale.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Update the limitation to cite flemish-vlarem-ii-1995-codex-2026-12-10 showing the same version.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e42692225315c930593290ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e16bd475214ec7e16606597",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fde56b28a1cff9f1f50d0f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d04eb0b383c6b31cff47666",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4321230bb365cd07d0fc5d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be2384705f42b14d2152c68e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45f54d5a7b59c6f3ec13ccfa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a481ae1342531a65d2da317f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c88c0c78b9ffa72441812fcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05f1d5c0bc796a1f9906f534",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49e856619f4aeff8f9e64d93",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "09638b512e6f73bd8df3ddbcc720b365726aa182f1ad0eacbd5efebde177c4d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "HVAC and heat-pump installers working on classified F-gas installations in Flanders.",
+        "blind": true
+      },
+      "notes": "Reading the art. 3(3) exemption through the concordance in 2024/2215 (art. 3 to art. 3) is supported, and the record correctly says this was not confirmed against a Flemish amendment. Neither VLAREL nor VLAREM II, in the 10 December copy, refers to 2024/573 or 2024/2215."
+    },
+    {
+      "propositionId": "lk-fd5ee7e8-f6a5-4a96-9583-76923d8876f1",
+      "inputSha256": "399e4afe146ba492ccde39d1aa399cdbb6691a941697b98be02955be7d61ab43",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The exceptions array is empty, but art. 2, § 2 (a context passage) says the receiver can no longer ask for this expertise once an expertise request under art. 19 has been made. The title also states the cost rule without the art. 13 exception: costs stay with the Treasury if the buyer offered, before the request was notified, to pay the additional tax plus an equal fine.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e10"],
+          "proposedCorrection": "Add the art. 2, § 2 exclusion as an exception, and qualify the cost rule in the title with 'unless the buyer offered the extra tax and an equal fine beforehand'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0270f2f019ed889b412d3b61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13bdf0f603cae0d0e4e77d63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-accfc0d00c00243a76a3e286",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ef4770d559bd3226cdf2925",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-507c80a4e37284e5b8d568b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-413d1a0e22d470ab10de0eef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51d9f1e3b28e3b0cb8126f9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5a1680ec9f45b18ab3af1dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ddbf815dd976c1c9e706fd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4c00791ca0190187ba97f45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8ad223fbad5e7172fd91195",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-025f28cbc3956de3ec53443f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b19bc9e1a46a8e061e9e88a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f0afa0903e42dd7193f21b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "399e4afe146ba492ccde39d1aa399cdbb6691a941697b98be02955be7d61ab43",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant where a construction or development company sells a new building with VAT; the procedure targets the buyer.",
+        "blind": true
+      },
+      "notes": "Arts. 1 to 3, 8, 12 and 13 match the Fisconet coordination (SECONDARY). The record bundles several procedural steps under the deadline kind; acceptable for background-only research."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20.2,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.1,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

@@ -1,0 +1,1122 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-063cdec900fab02cfa6408f0",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w2p23-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c170cb73938953165a03cd68775eeb1c3c2dd2d3",
+  "startedAt": "2026-12-11T23:02:57Z",
+  "completedAt": "2026-12-11T23:05:52Z",
+  "assigned": [
+    "lk-7df35a1d-3368-4b4a-a707-5ecb639d1ac4",
+    "lk-6132bfd7-107a-4814-b28f-b4ae1d584ba7",
+    "lk-03457308-3e95-4256-86b9-7162b3060927",
+    "lk-06622683-8fe8-435f-9497-52d3f0bf22d9",
+    "lk-09806f46-470f-4bb7-a006-ce4ceb6e07c5",
+    "lk-1e61fc96-47f0-4145-9d78-6d4f291e2e8c",
+    "lk-1fc2838a-c7e0-4a48-b80e-6456fb6c3ce3",
+    "lk-20ece2fd-dda6-4d7a-bf4a-b2c020a80dca",
+    "lk-3494d022-062a-4e4d-89a4-df65c02cabec",
+    "lk-35f4a1c8-19bc-40e0-a120-f16e7dff71eb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7df35a1d-3368-4b4a-a707-5ecb639d1ac4",
+      "inputSha256": "855cbecfc699adf69f669ff76638ed2cb0d0784b0414a21b1dc368bb6f379738",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Arts. 1675/12, § 4 and 1675/13, § 5 of the same Part V (collective debt settlement) let the judge, by specially reasoned decision, derogate from arts. 1409 to 1412 when drawing up the settlement plan, provided the debtor keeps at least the integration-income amounts of art. 14 of the Act of 26 May 2002 (in 1675/12, § 4 increased by the family allowances of art. 1410, § 2, 1°). The record lists only the maintenance-debt exception of art. 1412; an employer that receives a collective-debt-settlement order may be bound to amounts other than the statutory slices.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e18"],
+          "proposedCorrection": "Add to exceptions (or limitations): in a collective debt settlement the judge may, by specially reasoned decision, depart from arts. 1409 to 1412 (arts. 1675/12, § 4 and 1675/13, § 5 Judicial Code), within the integration-income floor; the employer then follows the court's plan.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 1411, second paragraph, deducts not only tax and social-security withholdings but also withholdings under private and collective agreements on supplementary social-security benefits before the attachable part is determined; the condition stops at tax and social security.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Read: 'Amounts are counted after deduction of withholdings under the statutory provisions on tax and social security and under private and collective agreements on supplementary social-security benefits; ...'",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a382efc5f2bbe466a19fedac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-909881aa5c4c86e7ca8eabb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26e1b88d6bcb31a794dc8db1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0e12d2f86d0b78adbeaa24c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bdce872b04d149bcd8d86ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc12d8b5553c0fedae2f55b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75a003f886069aa348ad198f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2edd4ec1cadc34ff80fff5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2fb5b5be282664ca75eeae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a91bc3fc6b273bd6d843e301",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea95c8ff476fccebdfd841c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f2e0a27b7c1424efe1e5e1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af160afe01ed83fa1bec00df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc78ab7e40943ef9b729fcf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2d1848bb1cfd535734573e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4edc04c3564b786595d07ebd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd747a73894ef8ca9094cbd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3feac6f7500d37d111cf7ff5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2ed3987868894e8634e2c68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3645b60a4be4e93aa2f1beac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf088cdd027ef4c683a74bc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-428e50feede8e1189a5a54d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree defining 'kind ten laste' and the honour-declaration income limit (art. 1409 § 1, fourth paragraph; art. 1409ter § 2) — not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "855cbecfc699adf69f669ff76638ed2cb0d0784b0414a21b1dc368bb6f379738",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer paying wages is third-party debtor for wage seizures and assignments under arts. 1409-1412 Judicial Code.",
+        "blind": true
+      },
+      "notes": "Slices, 2026 amounts (RD 3 Dec 2025 arts. 1-2), § 1bis scale for art. 1410 benefits, child reduction, art. 1411 aggregation and art. 1412 maintenance exception verified against the archive. Two minor gaps: collective-debt-settlement derogation and full art. 1411 deduction list."
+    },
+    {
+      "propositionId": "lk-6132bfd7-107a-4814-b28f-b4ae1d584ba7",
+      "inputSha256": "c6a9ce62511c91291fb80b13bd61ad11b096de97e298ca5cd27e1044f44c8129",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-af2abed6f4c83e0e998ef3cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d599d9e6f359c5d379e8c418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd5564e7bd99a335b4e4526d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d5df833993fc858c5ad4607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c61dd0d642cda39f6a10ef7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7be0f569a2c820eb982d6790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-813cbf9ad5acd7fb4020ffc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e272379ab8be5c3c3ec53da1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b23947bba14cfd5a81936e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97b370dea0edd7267137080f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bea7f67a54af61edaa9fa887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94a0dd1733abe485aebb82e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12d0667663bae88f93a24b65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a00610c43514f7df964ca2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16ff33c3d635299451d6792a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8423a37abc00e5bb73bf12d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae536d830197768ff8f54646",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-242ce678ca2c1965df7c018d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55c2505d86bcd254aec52d48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aba1c70fe273a338891fde44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9504e9a4b9f985a06ec1827c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80303f4e118cef660fda1e06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c4d5b2afda4dcdb2e719987",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d62ced32e91da3e51776444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92fc22681b94d62dee593507",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-637c682ae033f739bd1e6fb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0af64248d64cfa3dad0af99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-175f4dd429b22af85842fd88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-610517e4eca67fc1add67d90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be443140378026aa6df444b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d7b85927e176037f2c721c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29fcd3891b4383075a9c614c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f85f986d4076aaa19d064ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5980bc9c551900a32d95106",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d03b8c85f28540622e675c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79f7c1877baa52218983276c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42dc782a01486f35056ebeee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c670dd090bf980ef5c383224",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-857c1b7e9234d5b6206593a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b99e8f917fc38605f4d2fff3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b6417bc15d4a5ae474b7b52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-173810881d834f68cfe38140",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a37e4cad5885b0e91d5c042",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1611ba7051076f482b65eccf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ce0492b50e592325a275b21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cf1609f412a9397b96143a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e0078011b25912abfd88bcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5073f3d39c8137716182c962",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-faecca2eecdf8f0418df3bc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f9d5854940a290722b73f65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd2b8e477ee46cb1982ab8ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2990f408795af468e62be22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ac1c333fd725d8ede375b4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75a0b750a250cbb6e7bbdde8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89ca3ce45c2150085a4c4caa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ff04951998b26b9ac6de852",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6e85c513d63b221849a88e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0350bf8662e3c271f27311c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b7b5d80202153964728944d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5412347ebbc9f46c05bab40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f22390be21bea1cf64145f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56a4618f82c0864ba65af116",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f986c661bacc0905f34e1944",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5b251a8fd65f1583262d7d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a0bcc61f5d9fffcef298d25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28ab7d1e7a3ed9bc34961445",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5529ea169779d1b50c7bd178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-962f3a7457943a2a0c50ff54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ccf23802684a7be4c84a3ce2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5640e3b5b954946ba07bab9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebcbf7daee0fc91b2655d305",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e31bb750c40eb7d219a8603",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a34c140b863be9b979d4692a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a16c453acb71f35502c13ad7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-befc98b646563e75c06092e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e401684a9c285542754ef96e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f26c6b98433a2049b5c3c717",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-761866335f2046628da10f7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99689e13f11c81c85addf485",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e676f0a62fcc60558a32385b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e85a396702bd87098fbaa91c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75fb8dfb1fa47b521ee9486a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9349892d0c5273f648db08e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24e76ee6725a21f6e208f7d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d690192518967edb3d9539f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c125e85f7d5511e372b7b872",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a12733e0d5f25a9415c364c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-784360f1e6a5e827adfc4b9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5564cdd0e6f1fb3eab3f73b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20cf1ee2b8a5ae8cbe5d8b88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8349e7ccef76bc4f31bae5d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1f630c8eeeacbd6f4a9d04d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0dec10e324c5ee0f3d997a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89d03a8a800021245061b349",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb98186d7c1ead97d14ac893",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-304e032e0a0ea1b908fcbf07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fba318b7af19f482ee8f3f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1976c874f7b01da8b2d9251",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-480168d92a0ce9bfadf8f3dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2b1a04a4e8f8b7c877f18d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e3fff57ecf47f1a6bfe2c8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84d8492b3cf133e0f92a2c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a2682b40731cf875f5c93da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e55fc98ba76a875f8f9836a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b17a40df41915706a8243194",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2169345066f1eb0670673ff1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32f154dfa87e2014bab209bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-729fb3ec0ae0378282baf923",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbf63a948ec46811e32d1169",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-752e041967060d1c7ad97de1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fb4a7ae03c4a5379f72d552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4763b365fb558cb0da1958e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8ecace01317732f1a15d249",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e163917917a9b019ec42988",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0897c7cefd32fbd04dde4cbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a254ba360536125c67365536",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7460d3ece6238f60c905f806",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d129f24acb3f24d0fe739ce5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf9322b8d0a05b9bdf47399f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56e5a75e53f9542cf971052a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27c8916ac20dee3dbaaed549",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b22df216c10b14af68241b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fb217376051adab7e16c6de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5641dc07f98f2b29c4951b0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49c4a3e44e1a56a5f4626314",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f6d88cfc18e27fd3d4be745",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d36c9ee5ee80d9d50bb73c53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-051f55f879736a7d941eebdc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2de193728b59a63ce0cbedde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69d2120bf66c50dbdc5aea26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cb9f9b17e19f2dd95ae11ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0af2d68189765ef562fd078b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8b0b9cb2c7718687cc7de22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 15 July 2026 (arts. 44-49) amending arts. 154bis and 275/1 ITC — only the FisconetPlus annotations were read"
+      ],
+      "attestation": {
+        "propositionSha256": "c6a9ce62511c91291fb80b13bd61ad11b096de97e298ca5cd27e1044f44c8129",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Overtime with a statutory premium under Labour Act art. 29 or RD no. 213 art. 7 by construction workers falls within arts. 154bis and 275/1 ITC.",
+        "blind": true
+      },
+      "notes": "Rates 66.81/57.75 and 32.19/41.25 verified against the FisconetPlus income-2026 texts and the 2007 decree; delegation paragraphs and 2026-2027 changes (29°/1 exclusion, correction factor) checked. No material defect."
+    },
+    {
+      "propositionId": "lk-03457308-3e95-4256-86b9-7162b3060927",
+      "inputSha256": "f9ef27b5c36766fc2afd329ba699f151920e2acf61bcd6c10f8f11af7640c8de",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ad623f544f59068205dde56b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3741880a08baa1469c4a2ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f9ef27b5c36766fc2afd329ba699f151920e2acf61bcd6c10f8f11af7640c8de",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to private-sector employers, including Belgian construction employers (PC 124), subject to the art. 3 exclusions.",
+        "blind": true
+      },
+      "notes": "Art. 20bis/1 wording, CAO route above 38 h, written request/agreement and art. 25bis exclusion verified; related arts. 22-24, 26bis, 29 read."
+    },
+    {
+      "propositionId": "lk-06622683-8fe8-435f-9497-52d3f0bf22d9",
+      "inputSha256": "5fe88a973ecf75732641ec08f94775b4aaf6938e65795090f39b43b0bd278d73",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5159e3ed5a47f964ed97d39d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-267d9e455235e379c9137f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4ab5a3e7943bd6840216d67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e91eee8a8c761096426c99ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7f7c64dcd1660ca97aed747",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb2041321b97f068b281ac6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a78e32927b256e29166ba5f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5fe88a973ecf75732641ec08f94775b4aaf6938e65795090f39b43b0bd278d73",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to private-sector employers, including Belgian construction employers (PC 124), subject to the art. 3 exclusions.",
+        "blind": true
+      },
+      "notes": "Art. 32 §§ 1-3 and art. 2 definition verified; arts. 3, 12, 26, 30, 31, 33 read for scope and dependencies."
+    },
+    {
+      "propositionId": "lk-09806f46-470f-4bb7-a006-ce4ceb6e07c5",
+      "inputSha256": "058c08874504eb12feb1965496837404ae1f46a27ae5d8d9843e9e807b593b31",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 29, § 4 (same cited passage) lets a collective agreement convert the premium due under § 1 into additional catch-up rest: at least half an hour per overtime hour at 50% and at least one hour per overtime hour at 100%. The record presents the 50%/100% premium as always paid in money and omits this alternative.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception: a collective agreement under the Act of 5 December 1968 may convert the overtime premium into additional catch-up rest (at least 0.5 hour per hour at 50%, at least 1 hour per hour at 100%) (art. 29, § 4).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0eee8e198ce7f5e34d6a54a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1457fc4996abf1e76d9c1b92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdb0b025ce4eb15762f41169",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aed6f064a130d2550d5d5ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51ce779de9f4a93954cf8def",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "058c08874504eb12feb1965496837404ae1f46a27ae5d8d9843e9e807b593b31",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to private-sector employers, including Belgian construction employers (PC 124), subject to the art. 3 exclusions.",
+        "blind": true
+      },
+      "notes": "Art. 29 §§ 1-3 and art. 25bis § 3 (240 of 360 hours without premium since 1 April 2026) verified; § 4 conversion to catch-up rest omitted (minor)."
+    },
+    {
+      "propositionId": "lk-1e61fc96-47f0-4145-9d78-6d4f291e2e8c",
+      "inputSha256": "fda5a696074c0ef83d67682b247eded0896d7bc96ba5b983109dc35e6ae2f472",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8cbac2e29f3698bfaeef673f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b58b64eeb717814fbde42e44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-795b506a007f075e003e403d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fda5a696074c0ef83d67682b247eded0896d7bc96ba5b983109dc35e6ae2f472",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to private-sector employers, including Belgian construction employers (PC 124), subject to the art. 3 exclusions.",
+        "blind": true
+      },
+      "notes": "Art. 21 verified; citing texts (service-voucher provisions, work rules act) do not change it."
+    },
+    {
+      "propositionId": "lk-1fc2838a-c7e0-4a48-b80e-6456fb6c3ce3",
+      "inputSha256": "9b92099f354f00d8eddf0d82565f88d85f97c3ef3483db234fe42fc7f5115a45",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a6e78a280b8b4f7b594cffef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56896541c7333c44d793c993",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30572a674f52503287340477",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9b92099f354f00d8eddf0d82565f88d85f97c3ef3483db234fe42fc7f5115a45",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to private-sector employers, including Belgian construction employers (PC 124), subject to the art. 3 exclusions.",
+        "blind": true
+      },
+      "notes": "Art. 16 verified including the 13:00 half-day rule; arts. 33, 38ter and 26bis references checked."
+    },
+    {
+      "propositionId": "lk-20ece2fd-dda6-4d7a-bf4a-b2c020a80dca",
+      "inputSha256": "1a1dbbb55736b560aba5b8217e74fedcca9d88ba0d817b6bb28ea1baebe1b368",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bc2c13f68cc4a54755c32192",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-507ce632e278c8bd3e3a9d41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8363fba96cb38cd32bd592c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99e3eef37f1c437e07ceb8fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d34f6e5d72c90a30c98b5148",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aed6f064a130d2550d5d5ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51ce779de9f4a93954cf8def",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1c160fcdf42a9afa201be99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df8bf2bbf90f3a6131585f5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-777b6cbeaf69a9d8960a0eaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-507279eb7cb6f93a361ae698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-810194da1ba63880aac46468",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8376d1754d4c32ad1275def3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9f25d3289a96e8c88a923d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 31 July 2023, art. 2 (2023 voluntary-overtime scheme) — not archived",
+        "Royal decree of 9 July 2026 inserting art. 19 § 2, 29° — only the consolidated text was read"
+      ],
+      "attestation": {
+        "propositionSha256": "1a1dbbb55736b560aba5b8217e74fedcca9d88ba0d817b6bb28ea1baebe1b368",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer can use Labour Act art. 25bis voluntary overtime and so the 240-hour exemption; the 360-hour part is PC 302 only, as stated.",
+        "blind": true
+      },
+      "notes": "Art. 19 § 2, 29° RSZ decree, Labour Act art. 25bis, 2015 Act arts. 31 and 31/1 and Act 1969 art. 14 § 3bis verified; PC 302 limitation of the 360 hours and the two deduction rules correctly stated."
+    },
+    {
+      "propositionId": "lk-3494d022-062a-4e4d-89a4-df65c02cabec",
+      "inputSha256": "1e6880ba2578c8a18c1dbfd1f7a5732ba83d9e913b3fa078d7f5433d59808931",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The second paragraph of art. 15 (cited passage) obliges the employer that has Sunday work performed under the first paragraph to notify the official designated by the King within twenty-four hours. The record does not mention it, although it is the employer-facing duty attached to the derogation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition or timing entry: an employer using a royal-decree permission under art. 15 notifies the official designated by the King within 24 hours (art. 15, second paragraph), with an exact quote of that paragraph.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fc1c4325b62d3bf7b7bdc380",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6e78a280b8b4f7b594cffef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56896541c7333c44d793c993",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Any royal decree implementing Labour Act art. 15 — none archived"],
+      "attestation": {
+        "propositionSha256": "1e6880ba2578c8a18c1dbfd1f7a5732ba83d9e913b3fa078d7f5433d59808931",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 15 applies to employers generally including open-air work, but needs a royal decree, none found for PC 124; the record says so.",
+        "blind": true
+      },
+      "notes": "Art. 15 verified; needs a royal decree, none archived for PC 124. 24-hour notice paragraph omitted (minor)."
+    },
+    {
+      "propositionId": "lk-35f4a1c8-19bc-40e0-a120-f16e7dff71eb",
+      "inputSha256": "aa1cab90d7f0418051f6d02121f071401617c7f1ab52fbdbd7ee99dec7201da0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ad623f544f59068205dde56b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3741880a08baa1469c4a2ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "aa1cab90d7f0418051f6d02121f071401617c7f1ab52fbdbd7ee99dec7201da0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to private-sector employers, including Belgian construction employers (PC 124), subject to the art. 3 exclusions.",
+        "blind": true
+      },
+      "notes": "Art. 20bis/1 retention, copy, reasoned refusal and protection duties verified against the cited passages."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

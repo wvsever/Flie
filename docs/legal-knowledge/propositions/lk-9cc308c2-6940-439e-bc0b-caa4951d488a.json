@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-9cc308c2-6940-439e-bc0b-caa4951d488a",
+  "kind": "obligation",
+  "title": "DPIA trigger: large-scale connected-sensor data analysis",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "dpa-dpia-list-2019",
+      "sourceSha256": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+      "passageId": "p-85e7f21af37880d130053f61",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De verwerkingsverantwoordelijke die een van de voormelde verwerkingen overweegt is vanaf de\ninwerkingtreding van deze beslissing verplicht een GEB uit te voeren alvorens de verwerking aan\nte vatten."
+    },
+    {
+      "id": "e2",
+      "sourceId": "dpa-dpia-list-2019",
+      "sourceSha256": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+      "passageId": "p-2bd2595cbfb4a8d325c24e23",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wanneer er sprake is van een grootschalige verwerking van gegevens die gegeneerd worden\ndoor middel van toestellen met sensoren die via het internet of via een ander medium\ngegevens versturen"
+    },
+    {
+      "id": "e3",
+      "sourceId": "dpa-dpia-list-2019",
+      "sourceSha256": "e66a530513dc138e28dfdb83b53fc295bbf3a1a7900481cead810904b4da9af0",
+      "passageId": "p-e44a31f99e795318033d2914",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "verwerking dient om de economische situatie, de gezondheid, de persoonlijke voorkeuren of\ninteresses, betrouwbaarheid of gedrag, locatie of verplaatsingen van natuurlijke personen te\nanalyseren of te voorspellen;"
+    }
+  ],
+  "actor": {
+    "text": "Controller considering one of the listed processing operations.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Carry out a data protection impact assessment.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Large-scale processing of connected-sensor data for analysing or predicting the specified personal characteristics, behaviour, location or movements.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Before starting processing.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Read archived Belgian DPA Decision 01/2019, points 6 and 8–11, and GDPR article 35; verify current list and factual processing purpose, scale, necessity and role. No automatic application to Flie or executable rule.",
+    "Original published text checked; screenshot rendering unavailable. Exact quotations reproduce archived Poppler extraction including line breaks and footnote markers. Empty exceptions does not establish absence of other rules."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd",
+    "propositionSha256": "41582e66febc35973ff558730d148fb30d17361561daae9f83bd7be1bf835d6e",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: Points 6 (item 6) and 8 of Decision 01/2019 read; the condition is quoted correctly. It matters for a company that would process data from connected devices such as vehicle or tool trackers on a large scale."
+  }
+}

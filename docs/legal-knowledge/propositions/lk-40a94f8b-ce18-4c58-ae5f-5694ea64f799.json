@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-40a94f8b-ce18-4c58-ae5f-5694ea64f799",
+  "kind": "deadline",
+  "title": "Environmental Permit Decree art. 114/8 (version from 6 April 2026): the environmental permit procedure for installing heat pumps below 50 MW lasts at most one month, for ground-source heat pumps at most three months; unless there are justified safety concerns, further grid-connection works are needed or system components are technically incompatible, a permit for connection to the transmission or distribution grid is granted within two weeks of notification to the entity concerned for heat pumps of at most 12 kW electrical power, or at most 50 kW for renewable self-consumers whose renewable generation is at least 60 % of the heat pump's power",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-permit-decree-2014",
+      "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118",
+      "passageId": "p-40ba467316b91f1ae3f55dfa",
+      "versionId": "1541289",
+      "versionStart": "2026-04-06",
+      "versionEnd": "2099-12-31",
+      "quote": "Met behoud van de toepassing van artikel 32 en 46, duurt de omgevingsvergunningsprocedure voor de installatie van warmtepompen van minder dan 50 megawatt niet langer dan één maand. In het geval van bodemwarmtepompen, duurt de omgevingsvergunningsprocedure niet langer dan drie maanden."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-permit-decree-2014",
+      "sourceSha256": "1871f4e86935bfcf1c18ad985449e0e158e087ad6bd6c6f29a1fab156ffa5118",
+      "passageId": "p-40ba467316b91f1ae3f55dfa",
+      "versionId": "1541289",
+      "versionStart": "2026-04-06",
+      "versionEnd": "2099-12-31",
+      "quote": "Tenzij er gerechtvaardigde veiligheidsoverwegingen zijn, verdere werkzaamheden nodig zijn voor netaansluitingen of sprake is van technische incompatibiliteit van de systeemonderdelen, wordt binnen twee weken na kennisgeving aan de betrokken entiteit een vergunning verleend voor aansluitingen op het transmissienet of het distributienet voor:\n1° warmtepompen met een maximaal elektrisch vermogen van 12 kilowatt;\n2° warmtepompen met een maximaal elektrisch vermogen van 50 kilowatt die zijn geïnstalleerd door zelfverbruikers van hernieuwbare energie, op voorwaarde dat het elektrisch vermogen van een opwekkingsinstallatie voor hernieuwbare elektriciteit van de zelfverbruiker van hernieuwbare energie minstens 60 procent van het elektrisch vermogen van de warmtepomp bedraagt."
+    }
+  ],
+  "actor": {
+    "text": "Applicant for an environmental permit for a heat pump (installer or building owner); the grid entity notified of a connection.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "The permit procedure for heat pumps has a maximum duration, and the grid connection of small heat pumps is permitted within two weeks of notification.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "The two-week grid-connection rule yields to justified safety concerns, further works needed for grid connections or technical incompatibility of system components.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Permit procedure: at most one month (heat pumps below 50 MW), at most three months for ground-source heat pumps.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Grid connection: permit within two weeks of notification for the listed heat pumps.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Thresholds: below 50 MW for the one-month procedure; 12 kW electrical; 50 kW for self-consumers with renewable generation of at least 60 % of the heat pump's electrical power.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of the Environmental Permit Decree of 25 April 2014 (omgevingsvergunningsdecreet, SHA-256 1871f4e8…). Art. 114/8 is shown in its version from 6 April 2026 to 31 December 2099 (Codex version 1541289). Whether these versions are still the ones in force on 9 December 2026, and any later amendment, was not verified.",
+    "The archive also holds a future version of art. 114/8 (Codex version 1541299) with start date 2100-01-01, which the source notes describe as the publisher's placeholder for a date still to be set; its text was not compared in detail and is not covered here. That version refers to art. 34 instead of arts. 32 and 46.",
+    "Whether a heat pump needs an environmental permit or notification at all (classification list, rubrics; borehole rules) and the grid operator's own connection rules were not researched. Outdoor units are often exempt from an urban-development permit under the permit-free acts decree (arts. 2.1, 8°/1 and 3.1, 7°/2; see the companion propositions).",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-111-115-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "120148349e11234c3a94b80abc68c7b5d6dd1a6c98b7c0cb7215b8a0d5eddfb4",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: art. 114/8 was read in full in its version from 6 April 2026 and its placeholder later version, and the one- and three-month maxima and the two-week grid-connection rule with its thresholds each have a quote that says it. It applies to a company installing heat pumps."
+  }
+}

@@ -25,6 +25,7 @@ The issuing authority of every entry is the National Social Security Office (RSZ
 | Accessing the protected REST API using an access token | EN | page | https://www.rest-documentation.socialsecurity.be/documentation/developer-guide/accessing-the-protected-rest-api-using-an-access-token.html | `ac13c2c98f0546cf86b2abf7455671a82d48ca435d2d85ee8189c14457d82bb8` |
 | Additional guidelines for calling REST APIs | EN | page | https://www.rest-documentation.socialsecurity.be/documentation/developer-guide/additional-guidelines-for-calling-rest-apis.html | `bdac23a14d154bcfb30364e07b3af14d95812457eb4df51516a261d2bcf8f663` |
 | API portal catalogue (lists REST-presenceRegistration v1.4 and PresenceRegistration SOAP v1.11) | EN | page | https://apiportal.socialsecurity.be/ | page, not hashed |
+| Poster: Je aanwezigheid al geregistreerd? (works in immovable property from 1 April 2027; added 8 December 2026; the leaflet is archived as `rsz-ciao-leaflet-construction`) | NL | undated | https://www.socialsecurity.be/site_nl/employer/applics/check-in-and-out-at-work/documents/pdf/ciao_poster_nl.pdf | `dfffcc59bbf509ba369d8001a6e55300dce4899fd069b95bd192a5c3e0afbff8` |
 
 The page hashes record what was read; the pages change without notice, so a later hash mismatch on a page is expected and only means it must be reread.
 
@@ -126,7 +127,7 @@ What the decree says, read directly (Dutch and French columns):
 - **Articles 3 and 7:** repeal the last sentence of article 7, 4° and article 11, 5° of the 2014 decree; the wording they repeal was not compared.
 - Article 3 of the 2014 decree, the list of registration means, is not changed.
 
-The Gazette PDF is kept as `legal-sources/royal-decree-2026-09-16.pdf`, with the same hash ([legal sources](legal-sources.md)).
+The supplied hash identifies the whole edition, which is no longer archived: the rest of it holds personal data, such as guardianship and bankruptcy notices, with no project purpose. Only the decree's pages are kept, as the excerpt `legal-sources/royal-decree-2026-09-16.pdf` (PDF pages 37 and 38) with its own hash ([legal sources](legal-sources.md), [ADR 0055](adr/0055-personal-data-in-archived-legal-sources.md)).
 
 The project owner also supplied Justel's consolidated PDF of the Welfare Act:
 

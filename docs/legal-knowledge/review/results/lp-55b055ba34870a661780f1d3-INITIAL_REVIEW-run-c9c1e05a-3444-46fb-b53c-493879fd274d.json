@@ -1,0 +1,1044 @@
+{
+  "schemaVersion": "1.0.0",
+  "protocolVersion": "1.0.0",
+  "packageId": "lp-55b055ba34870a661780f1d3",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Fable",
+    "sessionId": "run-c9c1e05a-3444-46fb-b53c-493879fd274d",
+    "assignedBy": "orchestrator-session_01J1edSHpbsmeEQRfwcwy69y"
+  },
+  "baseCommit": "722200c400466da4dfb0e74e53050550120808ce",
+  "startedAt": "2026-12-10T14:51:40Z",
+  "completedAt": "2026-12-10T14:57:26Z",
+  "assigned": [
+    "lk-967f1df8-7ac8-4563-b2f0-690eba381d53",
+    "lk-20919dea-8500-4819-9a2e-71005602170c",
+    "lk-2165a54e-e51f-460e-835f-105accf21097",
+    "lk-5654ec6f-922a-4032-b790-9da26377e845",
+    "lk-8d7baf6b-7460-4915-a0c6-1e3b01f91630",
+    "lk-cf89ab43-cf9f-41dc-9a4a-80ceeb34b4d6",
+    "lk-d27f9f02-4bbc-4aff-9622-51fc2c67052b",
+    "lk-38d3de0b-d1fb-4004-ac00-42b3322d7405",
+    "lk-18eb0da5-0bed-40c7-bf5d-0eec2917f220",
+    "lk-93775fe1-ceef-4825-9d10-0a111c8e9360",
+    "lk-afe1853b-9049-4d80-aa73-173dbe78ea04",
+    "lk-a93c4693-b249-4546-8700-a35d53b47d5e",
+    "lk-f63431b6-3151-4d97-b396-72b7e7b1a205"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-967f1df8-7ac8-4563-b2f0-690eba381d53",
+      "inputSha256": "8d0d34e3c4fb1d4fc68106a1bc2eab9fae5b8b862f87f8a5967395acb3ffc252",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says 'each person doing works in immovable property' without the scope the cited guidance itself gives: places where the total amount of the works excluding VAT is 500,000 euro or more, cleaning excluded, ready-mixed concrete delivery included (e3). The conditions carry this, the title reads as blanket applicability.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add 'at places with works of EUR 500,000 or more excluding VAT' (and the cleaning exclusion) to the title, or shorten the title to what it can state exactly.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action says the person 'reports errors to the employer within 30 days' for every person in the actor (which includes self-employed persons). The cited RSZ text limits that to employees ('Werknemers die een fout zien ... aan hun werkgever melden'); the next sentence of the same passage says self-employed persons contact RSZ for changes.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "State: employees report an error to their employer within 30 days of the registration date; self-employed persons contact RSZ (RSZ guidance).",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The record combines the guidance on who registers and when with a separate technical statement from the REST user guide 1.4 (message content, channels, and the rule that registerInBulk refuses registrations more than 10 minutes late). The 10-minute limit is a quantity that RSZ can change independently of the registration duty and matters on its own for Flie's offline queue. Checked: registerInBulk is the only creation method in the guide, so the generalisation to 'the webservice' holds.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e25", "e26"],
+          "proposedCorrection": "Consider moving the REST guide content (data fields, 10-minute limit) to its own proposition and keeping a cross-reference here.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/timing/1",
+          "explanation": "The memorandum sentence quoted in e30/e31 stands in a paragraph that first describes the change of principle already made for cleaning (2024) and removals, and then says 'Deze maatregel wordt nu uitgebreid naar werken in onroerende staat'. The claim's summary is acceptable; the memorandum's wording is 'at each moment of start and end of the activity', not arrival and departure.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e30", "e31"],
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f5",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "explanation": "The 1 April 2027 date is guidance only; the proposition states this and gives the royal decree of 16 September 2026 art. 8 (1 January 2027). I read the Justel text of that decree in full and Programme Act 2026 arts. 127, 129 and 131: both confirm 1 January 2027 and nothing in them sets 1 April 2027. The conflict is recorded, not resolved, which is correct under the project's conflict policy.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0641e6d451465f0caf204963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf8629313e90e92cfb2937d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adb995d376d6050a86c68b41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4edcc0eb2095a8d3b70bae2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a5c618601d342f94901b74c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2eb271f344e826ff4c94173c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97a1cba0740e7e32089681ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b278fda4a3de262f73aafe01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfa84f645166527572e18812",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c94717b14946d7c5d8bf3b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e443d6b05121348681387164",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2d5dd83c742baa894a3013d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1926ae2ebd268f41dcf50512",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8682cab9d0bf2bdcb82cb559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4bdfe12e05e792dfd89132c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-159ec6f84c25fb86a640d588",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Guidance-only proposition, labelled as such in title, actor and claims. All 31 quotes checked against the cited passages; each supports the claim it is attached to. Context read beyond the packet: full Justel text of the amending royal decree of 16 September 2026, Programme Act 2026 arts. 127-131, Welfare Act arts. 31bis to 31septies, REST user guide 1.4 (creation method and field table), bill memorandum page around the e30/e31 quote."
+    },
+    {
+      "propositionId": "lk-20919dea-8500-4819-9a2e-71005602170c",
+      "inputSha256": "9d602f0af0065832d21f6dc876eddad03eea17c9c868347fa9cc704bed0cf6a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action says the bill 'delegates to royal decree the conditions for consultation' but leaves out that the decree is one deliberated in the Council of Ministers taken after the advice of the Commission for the Protection of Privacy (bill art. 12, proposed art. 31septies third paragraph, passages p-c020a246d0b245b7d3fba42c and p-5d037db8a1061f73b9c62fb7). The sibling proposition lk-a93c4693 states it for the adopted text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add 'by decree deliberated in the Council of Ministers, after the advice of the Commission for the Protection of Privacy'.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition says 'the managers and the coordinator need presence data'; the memorandum passage (e8) also names the client (maître d'ouvrage / opdrachtgever) among those given access for their coordination and supervision tasks.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add the client to the list.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Three separate rules of proposed art. 31septies are held in one record: inspectors' and institutions' access (paragraph 1), communication to foreign inspection services (paragraph 2) and the delegation for consultation by site actors (paragraph 3). They have since been amended independently (paragraph 1 by Programme Act 2026 art. 128, paragraph 3 by the Act of 26 December 2022). Acceptable for a background record of a bill text; the adopted paragraphs 1 and 3 already have their own records (lk-d952d541, lk-a93c4693).",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c020a246d0b245b7d3fba42c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d037db8a1061f73b9c62fb7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85c2dba64e4410dc3f6f2e86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9ca07d7a9c79f450a1c3afc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eddf8dc2ad33f508b1def90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd58771d2eff8f8c5d5849a5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Adopted and current art. 31septies read to check the cross-check limitation."
+        }
+      ],
+      "notes": "Bill text (preparatory, not law), labelled as such. Quotes e1-e9 checked; French and Dutch columns agree. The limitation on the current wording was checked against Welfare Act art. 31septies and Programme Act 2026 art. 128 and is accurate."
+    },
+    {
+      "propositionId": "lk-2165a54e-e51f-460e-835f-105accf21097",
+      "inputSha256": "cba214cc1ad7a41b0946952404d67593ff96e687a0da44da9cb1ea00ff599928",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "The thresholds given in the limitation were checked in the consolidated royal decree of 27 December 2007, art. 31: 'lager is dan 30.000,00 EUR' excluding VAT without a subcontractor and 'lager is dan 5.000,00 EUR' with a single subcontractor (KB 2013-12-21, in force 1 January 2014). 'Below' is exact: works of exactly 30,000 or 5,000 euro are not exempt.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8a50088125dbae02b75e66ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-065fbcaee2f2b924d1cd7453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bee544de8e7c9f546bf7bac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-288761481dea5a42ace13bdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d729e93dd7714a42844520fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3420b51f0b29b7a11ee99075",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9479f47d14636fdbf65f4e8d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Bill text (preparatory). The power is correctly stated as 'may' (Le Roi peut / De Koning kan), two separate limits, the exception for prior-notice works and the power to reduce or waive the § 8 sum. The adopted § 9 is recorded separately in lk-b1355821 (not a duplicate: different source and authority)."
+    },
+    {
+      "propositionId": "lk-5654ec6f-922a-4032-b790-9da26377e845",
+      "inputSha256": "8c9a127581bd8f36bc176eab2df55b76c0a87697feaedf7560ac6ae1f204604a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "The limitation on the 2024 exclusion was checked in social-security-act-1969 art. 30bis § 7 fifth paragraph b): the exclusions (public bodies without economic activity; cleaning and/or maintenance 'in de zin van artikel 1, § 1, zesde lid' of the royal decree of 9 February 1971) are annotated W 2024-05-15/19, art. 205, in force 1 April 2022, as stated. The open paragraph-number point concerns later law and does not affect the bill-text claim.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8a50088125dbae02b75e66ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25aeb60f50ddd24fa46afff4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb962a39b21e1779f50d1ad1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bee544de8e7c9f546bf7bac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4d7af14796e85cf4f061236",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa45bc888d690c3544b6d9a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f1a6b72d9902b3b0a5294fa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Bill text (preparatory). Items (a), (b), (c) match bill art. 2, 2° in both languages; the avant-projet wording 'tout professionnel du secteur immobilier' is correctly reported as drafting history; the memorandum summary is accurate. Related, not duplicate: lk-f63431b6 (adopted Act)."
+    },
+    {
+      "propositionId": "lk-8d7baf6b-7460-4915-a0c6-1e3b01f91630",
+      "inputSha256": "00d1d875c9524d035d328865e6a7f1e1dc330dd7fe25244019304ba93e310991",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action and title equate the provisions whose date the King sets with 'presence registration in chapter III'. In the bill, chapter III (arts. 3 to 14) also holds art. 3 (new art. 6ter, prior declaration) and arts. 4 and 5 (repeal of arts. 21, 2° and 23, 3°), which are not presence registration; the memorandum on art. 16 says 'des dispositions dans le chapitre III'. The adopted Act split these (arts. 2 to 5 on 1 January 2014, arts. 6 to 14 on 1 April 2014), which the limitation records.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Say 'the provisions of chapter III (amendments to the Welfare Act, including the presence registration)'.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The actor is the King, but the first half of the action (chapter II in force on 1 January 2014) is a date fixed by the bill itself, not an act of the King. Bill art. 16 § 2 also names chapter II next to chapter III, an internal inconsistency of the bill that the limitation mentions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Either make the actor 'the bill (art. 16)' or restrict the King to the § 2 delegation.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50ffcf6b9ba5a07808ef478a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85330ec90ba1a647764d614d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb0f785fe868cc05f65fbf28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5418dee14aac38f4d65cd35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d51a88beb71dba4e3345bcbe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring passage read in the packet; no claim of this proposition rests on it."
+        },
+        {
+          "passageId": "p-9cd8685ab303c5014178e295",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring passage read in the packet; no claim of this proposition rests on it."
+        },
+        {
+          "passageId": "p-e6301fd7b46d18a4f5bfae86",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring passage read in the packet; no claim of this proposition rests on it."
+        },
+        {
+          "passageId": "p-7e41a0586297e37c9c4580a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring passage read in the packet; no claim of this proposition rests on it."
+        },
+        {
+          "passageId": "p-b358518c0823e9567c47da15",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring passage read in the packet; no claim of this proposition rests on it."
+        },
+        {
+          "passageId": "p-8e580e6cb367a2b33e83e626",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring passage read in the packet; no claim of this proposition rests on it."
+        }
+      ],
+      "notes": "Bill text (preparatory); superseded on the dates by the adopted Act of 8 December 2013 art. 16, which the limitations state correctly (checked against presence-registration-act-2013-12-08 art. 16 in packet lk-f63431b6). Chapter structure of the bill checked in the archived PDF (pdftotext)."
+    },
+    {
+      "propositionId": "lk-cf89ab43-cf9f-41dc-9a4a-80ceeb34b4d6",
+      "inputSha256": "11bbe45ee8fef6f7846040e4598012ad10fde8d8553191cb5bea0f25f8f03ea0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action joins three amendments of the bill: the new definition of 'works' (art. 2, 1°), the new art. 6ter (art. 3) and the repeal of Welfare Act arts. 21, 2° and 23, 3° (arts. 4 and 5). They are independently amendable. Acceptable for a background record of the bill's 'single declaration' aim; the works definition is also stated for the adopted Act in lk-f63431b6.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "'Repeals the separate prior notice of site opening in Welfare Act articles 21, 2° and 23, 3°' blurs two things: art. 21, 2° was the duty to send the prior notice before the start of the works (annex text read: 'communique à l'autorité désignée par le Roi, avant le début des travaux, un avis préalable à l'ouverture du chantier'); art. 23, 3° was the King's power to set the cases and content of that notice. The bill's art. 3 also has a third paragraph (the King may determine the cases in which the declaration for safety and health is required) that the action omits.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e15", "e16"],
+          "proposedCorrection": "Word it as: repeals the duty to send a prior notice (art. 21, 2°) and the King's power to regulate it (art. 23, 3°); art. 6ter third paragraph lets the King determine when the safety and health declaration is required.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b7572f537ea41a4a3ef9f995",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2624dbdeef7e7f6b5b70c25d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa8f6e21ec2c4a1534a3052f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c2191cd7f824baff8e07e48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a5e3ba4d8413c9ec7228e8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e626b9242284e2b317d1823b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd362fb1cd8f44a34dc4e57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98409e6a1e3e24cd923e09ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6be2b8f492ffc34a249d78f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35a48c8d266ef13e653ab1cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cd8685ab303c5014178e295",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-432568414b0f1b3517f4fc76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17b596c56bad6a0a06909ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68540b305e1ed5ccdc4907be",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "royal-decree-2001-01-25 arts. 45 and 46: named in the limitations; not read in this review, so the 'unsettled' limitation was not re-verified against it."
+      ],
+      "notes": "Bill text and memorandum (preparatory). Checked that the adopted Act kept arts. 3, 4 and 5 (presence-registration-act-2013-12-08 arts. 3 to 5 read). The limitation that the archived texts do not settle whether one declaration discharges the royal decree of 25 January 2001 arts. 45-46 notice is an honest open point; I did not read that decree."
+    },
+    {
+      "propositionId": "lk-d27f9f02-4bbc-4aff-9622-51fc2c67052b",
+      "inputSha256": "9416e38219643c7694d852f857df36b68870ef602b5fcd20f8b64e3e529daadb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/4",
+          "explanation": "Checked the two 'Contradiction' limitations against the archived texts: Programme Act 2026 art. 127 reads 1° 'en dagelijks' opgeheven, 2° § 1 aangevuld met 'bij elke aankomst en vertrek', 4° 'paragraaf 3 wordt opgeheven'; the consolidated Welfare Act art. 31sexies shows the deletions as [3 ...]3 in force 1 January 2027 and does not display the added words. Royal decree of 16 September 2026 art. 8 sets 1 January 2027. The limitations are accurate.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "Seven long cross-check paragraphs repeat the 1 January / 1 April 2027 date conflict that is already recorded in other propositions (for example lk-967f1df8) and in the open-question register. They are correct but make a bill-text record hard to read; one pointer would do.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the repeated date-conflict paragraphs with one reference to the record that owns the conflict.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7b6e36923be69ce5e564b658",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-217734d849b8355f07c6f763",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50979f4bb1bd747bfff41914",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fabb9ea35eb692d7109edf93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Current consolidated art. 31sexies read to check the limitations."
+        }
+      ],
+      "notes": "Bill text (preparatory). 'Immediately and daily' and the off-site exception of § 3 match bill art. 11 and the annex; the adopted 2013 text (presence-registration-act-2013-12-08 art. 11, read in packet lk-a93c4693) is identical on these points."
+    },
+    {
+      "propositionId": "lk-38d3de0b-d1fb-4004-ac00-42b3322d7405",
+      "inputSha256": "a7b621d4e113c3415229ee36b6aa8c5306bd79bc2ab9939b3805b78f5acf9a77",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The capacities are summarised as '... principal's representative, site management, project or execution coordinator'. Art. 8, 3° lists: bouwdirectie belast met de controle op de uitvoering and bouwdirectie belast met het ontwerp (each if a natural person, or its representative), projectcoördinator, coördinator van de uitvoering. 'Site management' hides that the list names the design and the execution-control managements and does not name the bouwdirectie belast met de uitvoering.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Replace 'site management' by 'the management in charge of the design and the management in charge of supervising the execution (if a natural person, or their representative)'.",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "'for immediate and anticipatory registration ... also when data are changed or cancelled under art. 10' attaches the art. 10 sentence to both cases. In the text 'Hetzelfde geldt wanneer de betrokken gegevens worden gewijzigd of geannuleerd overeenkomstig artikel 10' stands only in the anticipatory-registration paragraph (e5 passage).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Say: 'for anticipatory registration the same applies when the data are changed or cancelled under art. 10'.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The claim states 'From 1 January 2027' from the amending decree's art. 8, which is the legal instrument and the right default. Unlike its sibling records, this one does not mention that RSZ and FOD WASO guidance give 1 April 2027 for the new construction regime (recorded as an open conflict elsewhere, for example lk-967f1df8).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Add one limitation line pointing to the recorded date conflict.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/timing/1",
+          "explanation": "Read the whole amending decree of 16 September 2026 (arts. 1 to 9): only art. 4 touches art. 8 of the 2014 decree, so 'Points 1° to 5° are not amended' holds. Art. 3 of the amending decree removes the last sentence of art. 7, 4° (the keys this article refers to) and art. 6 repeals art. 10; neither changes the claims here.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d09c68cacab759c5260617ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f546d0b63c25d6d5a5e07ee9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68ff7c556e98df0f784ab6a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08256e122ca28d6ea4e0212b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to the royal decree of 11 February 2014 between 19 December 2022 and 16 September 2026: no consolidation after 2022 is archived (the proposition says the same)."
+      ],
+      "notes": "Definition from legislation plus one labelled guidance condition. Quotes e1-e15 checked. The 2027 wording is reconstructed from amending instructions, as the limitation says."
+    },
+    {
+      "propositionId": "lk-18eb0da5-0bed-40c7-bf5d-0eec2917f220",
+      "inputSha256": "fc13228c8ca23755d555470dde2f558c92b1e4094fc6f8a1dc0f84d878a4ae67",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "INFO",
+          "path": "/quantities/0",
+          "explanation": "The Dutch sentence 'minstens 3 jaar en hoogstens 11 jaar in geval van fraude' is rendered literally. It can be read as a 3-year minimum in all cases with an 11-year maximum only in case of fraud, or as both bounds with the fraud case extending the period; the proposition does not choose, which is right. Programme Act 2022 art. 28 (read) sets a separate maximum tied to limitation periods; the limitation records that the two are not cross-referenced.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-95932d6cf94cbe1ff6d35a8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-946893e47b54672a0914c1b9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring passage read in the packet; no claim of this proposition rests on it."
+        },
+        {
+          "passageId": "p-55e01744a8f9f2e5db68f3ca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring passage read in the packet; no claim of this proposition rests on it."
+        }
+      ],
+      "unreadSources": [
+        "French text of the royal decree of 15 May 2024 art. 8: not archived, so the Dutch wording was not compared with the French."
+      ],
+      "notes": "Art. 8 of the royal decree of 15 May 2024 read in the archived Justel text; actor, modality and quantity match. No article-level amendment note appears in the archived text. Cleaning regime only, correctly bounded in the limitations."
+    },
+    {
+      "propositionId": "lk-93775fe1-ceef-4825-9d10-0a111c8e9360",
+      "inputSha256": "5907a83bb503d516a98078880a6a196896688df328cd5da617ce0b9f4b82c9b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor/evidenceIds",
+          "explanation": "The actor names the decree as executing 'arts. 24, 25, 31 and 37' of the Programme Act; its evidence is e1 (art. 13) and e3 ('Uitvoering van artikel 24', a chapter heading that shows art. 24 only). The full title with all four articles is in the title passage p-dbf311161c031ea68e7eb3f6 (e2), which is not attached to the actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Attach e2 to the actor, or quote the title line.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f28e9376a85a3ca085e3fd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbf311161c031ea68e7eb3f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5818f45a79f5b339e9ffdf82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-971fc297d1ed247a2000ce8d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring passage read in the packet; no claim of this proposition rests on it."
+        },
+        {
+          "passageId": "p-287fe3173ff59e845a0b5e40",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring passage read in the packet; no claim of this proposition rests on it."
+        },
+        {
+          "passageId": "p-930ded451a7a0f02c3f5c921",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring passage read in the packet; no claim of this proposition rests on it."
+        },
+        {
+          "passageId": "p-347c4f7d87d464b6cf420a08",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring passage read in the packet; no claim of this proposition rests on it."
+        }
+      ],
+      "unreadSources": [
+        "rsz-checkinatwork-faq-2025-10-15 passage p-704ad14f90013fc9041292c9: named in a limitation, not read in this review."
+      ],
+      "notes": "Art. 13 and the Justel header both give 1 September 2024. The RSZ FAQ's 'definitively enters into force on 1 May 2025' is correctly treated as guidance on a tolerance period, not a commencement date. I did not read that FAQ passage."
+    },
+    {
+      "propositionId": "lk-afe1853b-9049-4d80-aa73-173dbe78ea04",
+      "inputSha256": "c213380b1f7d6e24880588499e3086f785394e3d67700e418253e20d377ed58d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The exclusions are stated only for the 'Income-2026 version', and 'point a) applies to overtime performed from 1 April 2026'. The income-2025 version (passage p-9a454a626b374c263eaa3d4b, last paragraph) already excludes overtime (a) that qualifies for art. 38, § 1, first paragraph, 30° and (b) whose tax is reduced under arts. 155 or 156. What the Act of 15 July 2026 changed in a) is the addition of 29°/1; it is that amended a) which, by the FisconetPlus header (e19), enters into force on 1 April 2026 for overtime performed from that date. As written, a reader concludes that overtime performed before 2026 had no exclusions and that overtime of January to March 2026 is not excluded under a) at all. The same header calls it the 'negende lid' (numbering before the repeal of the third paragraph).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e18", "e19"],
+          "proposedCorrection": "State: all versions exclude overtime qualifying for art. 38, § 1, first paragraph, 30° and overtime taxed at the reduced rates of arts. 155 or 156; for overtime performed from 1 April 2026 a) also covers 29°/1; from 1 January 2027 c) adds art. 171, 1°, e) or k). Attach a quote of the income-2025 exclusions.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "One record holds three time versions of art. 154bis, four ceilings, the exclusions, the withholding-tax decree of 18 August 2025, the art. 63/19 rates (already recorded in lk-6132bfd7) and their 2007/2017 history, the legislative chain of the temporary paragraph (also in lk-dce3d43b) and a fiche 281.10 instruction: 49 quotes. These are independently amendable and have already diverged (2025, 2026, 2027). The size is the likely cause of finding f1. All versionStart/versionEnd fields are empty although the claims are version-specific.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split at least into (i) the income-2025 text, (ii) the text for overtime performed from 1 January 2026 with the 2027 addition, each with its exclusions, and leave rates, withholding and history to their own records with cross-references.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title gives '24.75%' as the reduction and places '280 h road/rail with registration, 360 h hotel' under 'from 2026'. The rate actually applied is 66.81% or 57.75% under art. 63/19 KB/WIB 92 (stated in /quantities/1 only), and the income-2025 version already has 280 hours for road/rail works and 360 hours for hotels (its fourth and fifth paragraphs); /quantities/0 states this correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e8", "e37"],
+          "proposedCorrection": "Title: say 'base rate 24.75% (raised to 66.81% / 57.75% by art. 63/19 KB/WIB 92)' and list 280 h and 360 h for both periods.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The cap is not stated: in every version the reduction 'mag evenwel niet meer bedragen dan de belasting Staat' on the net amount of the art. 30, 1° remuneration taxed under art. 130, other than compensation for a temporary loss of remuneration. It limits the amount an employee can receive.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the cap as a condition with a quote.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "'also agency workers placed with such employers' follows a list that includes the public companies. The fourth dash covers agency workers placed with 'de in het eerste streepje bedoelde werkgevers', that is employers subject to the Act of 5 December 1968 only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Say 'agency workers placed with employers of the first category (subject to the Act of 5 December 1968)'.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f6",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/3",
+          "explanation": "'A further amendment by an Act of 31 July 2023 is known only from the FisconetPlus note' is no longer exact: art. 65 of the Programme Act of 18 July 2025, quoted in e25, itself describes the third paragraph as 'gewijzigd bij de wetten van 12 december 2021 en 31 juli 2023'. The Act of 31 July 2023 itself remains unarchived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e25", "e46"],
+          "proposedCorrection": "Say the amendment is confirmed by Programme Act 2025 art. 65 and the FisconetPlus note; its text is not archived.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f7",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/quantities/1",
+          "explanation": "Art. 63/19 KB/WIB 92 refers to 'artikel 154bis, vijfde lid'. Counting paragraphs in the archived versions, the King's power to raise the percentage is the sixth paragraph in the income-2025 version and the fifth from the income-2026 version (after the repeal of the third paragraph). A dangling reference in the consolidation, with no effect on the rates stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e37"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9a454a626b374c263eaa3d4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd5564e7bd99a335b4e4526d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d5df833993fc858c5ad4607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35121709d459f320b5bdbdd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-980a8e01e7306a54855f5784",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-811de9cd5127e512dff09065",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-668fec4074fd33185ff93162",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46ae91778c1f0d43b9a1cf44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04f4eae0bc2ba70c50e1eb45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5d637cd1f7eee6062f5dcbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fb3f1f5d5fac5b4c7af032b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c83fc3f5589388ce99b2bdee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af2abed6f4c83e0e998ef3cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e0078011b25912abfd88bcb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94a0dd1733abe485aebb82e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16ff33c3d635299451d6792a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cd3794a56b5bb88120d330f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68a1bc1ff81acf5fdabf13a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-904ed118342857aa267dceea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d832065191867d7d9993b566",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-341cfb54b8a62127c6573d6c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Act of 15 July 2026 (numac 2026005724), arts. 43 to 54: known only through FisconetPlus headers; the Gazette or Justel text is not in the packet and I did not look for it in the archive.",
+        "Act of 31 July 2023 (numac 2023044881): not archived according to the proposition.",
+        "itc-royal-decree-annex-iii-income-2025 and -2026 (annex III no. 45.2): described in a limitation, not read in this review.",
+        "Belcotax brochures for income 2026 and circular 2026/C/88: named in limitations, not read."
+      ],
+      "notes": "Income-tax legislation read in the FisconetPlus versions for income 2025, 2026 and 2027 plus the amending acts in the packet; every ceiling, condition and date in conditions, timing and quantities matches the texts (130/180/280/360 before 2026; 180/280/360 from 2026; 'directly or indirectly' and agency workers added in 2026; Programme Act 2025 arts. 65 and 69; royal decree of 18 August 2025). The open point on overtime performed in 2025 and paid in 2026 is honestly kept open. One material defect: the exclusions (f1). Product relevance is limited: Flie supplies hour totals and must not decide the ceiling category."
+    },
+    {
+      "propositionId": "lk-a93c4693-b249-4546-8700-a35d53b47d5e",
+      "inputSha256": "3b376edbaf6e5e1716e9d0bf28bf1be339fa431b247c77914fe1f9009dfb769e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "Checked the statement that art. 17 of the royal decree of 11 February 2014 'names no route for the client': art. 17, 1° to 3° cover the persons of art. 31bis, § 1, first paragraph, 1° to 6°; 4° covers art. 31septies third paragraph 3° (public administration) and 5° covers 4° to 6°. Art. 31septies third paragraph 2° (the client) is indeed not named, and the client is not among the persons of art. 31bis, § 1, first paragraph (read in the consolidated Welfare Act).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd58771d2eff8f8c5d5849a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e8ae3f48a88e0b23afd6aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d8f1e7afa149161d40947d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring passage read in the packet; no claim of this proposition rests on it."
+        },
+        {
+          "passageId": "p-47634b600e5998c07f35c260",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring passage read in the packet; no claim of this proposition rests on it."
+        },
+        {
+          "passageId": "p-f912da2f754f71af75f9143b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring passage read in the packet; no claim of this proposition rests on it."
+        },
+        {
+          "passageId": "p-6308b1783fcaa4e9c3dc3a29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring passage read in the packet; no claim of this proposition rests on it."
+        },
+        {
+          "passageId": "p-91d278f8b0e1fb6715456796",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring passage read in the packet; no claim of this proposition rests on it."
+        },
+        {
+          "passageId": "p-542d885a357180b4099052f8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring passage read in the packet; no claim of this proposition rests on it."
+        }
+      ],
+      "notes": "Stated as a power of the King, not a consultation right. All six categories, the purposes, the advice body (Commission in 2013, Data Protection Authority from 25 February 2023) and the Council of Ministers requirement match the consolidated text and the inserting Act. Programme Act 2026 art. 128 amends only the first paragraph."
+    },
+    {
+      "propositionId": "lk-f63431b6-3151-4d97-b396-72b7e7b1a205",
+      "inputSha256": "a2d450bc0d969ba196831a50b3cc41fc5576d4ec36e368a4cc794ec3a4b6ae00",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Two independently amendable provisions are in one record: the definition of 'works' (art. 2, 1°, replacing art. 30bis § 1, 1°) and the assimilation to the contractor (art. 2, 2°, replacing § 7 fifth paragraph). They have diverged since: the Act of 15 May 2024 art. 205 changed only the assimilation b), as the limitations say. Art. 2, 3° (§ 9) already has its own record (lk-b1355821).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider one record for the definition and one for the assimilation, each with its own currency note.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "(a) is summarised as 'a contractor acting as own principal who builds to dispose of the property'. The text is 'zelf uitvoert of laat uitvoeren voor eigen rekening om daarna dat onroerend goed geheel of gedeeltelijk te vervreemden': carries out or has carried out, for own account, with disposal in whole or in part. The parenthesis '(declaration of works)' after '§§ 7 to 9' also narrows: § 8 is the sanction and § 9 the King's limits.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Use: 'who carries out the works or has them carried out for own account in order to dispose of the property in whole or in part'; and '§§ 7 to 9 (declaration of works, its sanction and the King's limits)'.",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/limitations/4",
+          "explanation": "The limitation on the erratum of 19 June 2026 (a correction about a pharmacy item in an annex of the Programme Act 2026) has no bearing on this 2013 amendment and can be dropped.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Remove the erratum paragraph.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "The Justel page of the Act of 8 December 2013 mentions an erratum in the Gazette of 4 April 2014 (ed. 2, p. 29282). Its content is not archived, so whether it touches art. 2 could not be checked. The current consolidated art. 30bis § 1, 1° and § 7 fifth paragraph a) (read in social-security-act-1969) match the wording quoted here.",
+          "resolution": "OPEN",
+          "missingSource": "Erratum to the Act of 8 December 2013, Belgian Official Gazette 4 April 2014, ed. 2, p. 29282 (not archived).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa38bac53d8adf9100f616be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dad4c71f48f81b06a2585811",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a136d7fea7a45ddb4588105c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring passage read in the packet; no claim of this proposition rests on it."
+        },
+        {
+          "passageId": "p-8254dc035bf2edfce7a8f664",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring passage read in the packet; no claim of this proposition rests on it."
+        },
+        {
+          "passageId": "p-684e757d7515ff91cb3daf66",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring passage read in the packet; no claim of this proposition rests on it."
+        },
+        {
+          "passageId": "p-b1a5018998a2debb80b4a6d2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Neighbouring passage read in the packet; no claim of this proposition rests on it."
+        }
+      ],
+      "unreadSources": [
+        "Erratum of 4 April 2014 to the Act of 8 December 2013: not archived.",
+        "joint-committees-royal-decree-1971-02-09 art. 1 § 1: the paragraph-number discussion in the limitations was not re-verified in this review."
+      ],
+      "notes": "Legislation. Definition (a)/(b), the three assimilated categories and the 1 January 2014 commencement of art. 2 match art. 2 and art. 16, 1°. The limitation on the 2024 exclusions was verified in the consolidated Act of 27 June 1969 (annotation W 2024-05-15/19, art. 205, in force 1 April 2022)."
+    }
+  ],
+  "blocked": [],
+  "checks": [],
+  "effort": {
+    "wallSeconds": 346.0
+  },
+  "notes": "Independent initial review; no other reviewer's result and no earlier second-opinion report was read. For the packets of lk-967f1df8, lk-20919dea, lk-2165a54e, lk-5654ec6f, lk-cf89ab43, lk-d27f9f02, lk-38d3de0b and lk-afe1853b I read the proposition and every cited passage in full but not every neighbouring passage; neighbouring passages are listed only where read. Context read directly from legal-sources (plain-text extraction, no repository file changed): welfare-act-1996 arts. 31bis to 31septies, checkinatwork-amendment-royal-decree-2026-09-16 (whole), programme-act-2026 arts. 127 to 131, programme-act-2022-12-26 art. 28, social-security-act-1969 art. 30bis § 7 fifth paragraph, royal-decree-2007-12-27 art. 31, presence-registration-act-2013-12-08 arts. 3 to 5, chamber-doc-53-3053-001 (chapter structure, annex art. 21), rsz-checkinatwork-rest-user-guide-1-4, chamber-doc-56-1378-001 memorandum on title 6 chapter 1. Research quality control only, not legal advice or certification."
+}

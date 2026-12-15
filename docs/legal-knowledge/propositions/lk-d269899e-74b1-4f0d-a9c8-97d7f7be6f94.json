@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-d269899e-74b1-4f0d-a9c8-97d7f7be6f94",
+  "kind": "threshold",
+  "title": "Debt certificate for invoices of EUR 7,143 or more; 35% of the invoice if not supplied within a month (art. 30bis, § 4)",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "met behulp van de voor het publiek toegankelijke gegevensbank die is opgericht door de Rijksdienst voor sociale zekerheid en die bewijskracht heeft"
+    },
+    {
+      "id": "e2",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "en wanneer het bedrag van de factuur die hem is voorgelegd hoger is dan of gelijk aan 7 143,00 euro, nodigt hij zijn medecontractant uit om hem een attest over te leggen dat het bedrag van de schuld weergeeft"
+    },
+    {
+      "id": "e3",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Het bedoelde attest houdt rekening met de schuld op de dag waarop het is opgesteld. De Koning bepaalt de geldigheidstermijn van dit attest."
+    },
+    {
+      "id": "e4",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Indien zijn medecontractant bevestigt dat de schulden hoger zijn dan de te verrichten inhoudingen of wanneer hij het bedoelde attest niet binnen de maand na de aanvraag overlegt, houdt de opdrachtgever of de aannemer 35 pct. van het factuurbedrag in en stort het aan de voormelde Rijksdienst."
+    },
+    {
+      "id": "e5",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-07a31f6a647d23be01194a45",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De Koning kan het bedrag van 7 143 euro, bedoeld in het voorgaande lid, aanpassen."
+    },
+    {
+      "id": "e6",
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882",
+      "passageId": "p-607c26f11d8a3271ab153e8c",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "hoger is dan of gelijk aan 7 143,00 euro"
+    }
+  ],
+  "actor": {
+    "text": "A principal or contractor that finds, using RSZ's public database (which has evidential force), that it must withhold on invoices of its co-contractor.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Invites the co-contractor to provide a certificate stating its debt (contributions, surcharges, civil sanction, interest and legal costs).",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [
+    {
+      "text": "If the co-contractor confirms debts above the withholding, or does not provide the certificate, the principal or contractor withholds 35% of the invoice amount and pays it to RSZ.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The certificate reflects the debt on the day it is drawn up; the King sets its validity. It must be provided within the month after the request.",
+      "evidenceIds": ["e3", "e4"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Applies where the invoice amount is greater than or equal to EUR 7,143.00; the King may adjust that amount. The future-law version keeps EUR 7,143.00.",
+      "evidenceIds": ["e2", "e5", "e6"]
+    }
+  ],
+  "limitations": [
+    "Archived Justel consolidation of the Act of 27 June 1969 (text updated to 2 July 2026); the saved page replaces some characters (section sign, degree sign, accents) with placeholders. Verify the current consolidated version, later amendments and the authentic Belgian Official Gazette text before relying on it.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays mean nothing was recorded, not that no conditions or exceptions exist.",
+    "The archive holds both the current text and a future-law ('toekomstig recht') version of art. 30bis; the future version also changes § 9 and inserts § 7/1 (the amending footnotes for those changes are outside the cited passages). Check which version applies on the date concerned.",
+    "The text does not say whether the EUR 7,143 is including or excluding VAT; RSZ guidance (not law) says excluding VAT.",
+    "The implementing royal decrees (amounts, time limits, modalities, lists of debts) are not part of this source and were not verified here.",
+    "Flie's withholding feature only records counterparty checks by hand (ADR 0041); this proposition does not authorise any automatic withholding, payment or block."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-social-security-act-1969-and-part-time-work"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
+    "propositionSha256": "ecd39f9ca7026373ee8deddd86657ddc3b5142660ac1716177c42b24b095956f",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: art. 30bis, § 4, of the Act of 27 June 1969 (current and future-law versions) states the EUR 7,143 certificate request and the 35% withholding as claimed. It applies to a construction company paying contractors or subcontractors for art. 30bis works."
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a4dbf74bbf24103a35905c04",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w6p64-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e0a10159fd714001b83bca7036df68ad2847feb9",
+  "startedAt": "2026-12-12T00:46:21Z",
+  "completedAt": "2026-12-12T00:47:40Z",
+  "assigned": [
+    "lk-eb04a59f-9cf5-45af-b1dd-72aab7d836d9",
+    "lk-ec417d63-e13d-48b3-9f5e-51c63f25f35c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-eb04a59f-9cf5-45af-b1dd-72aab7d836d9",
+      "inputSha256": "199394643aa6187fa654e3ed2cbaad92c6eb05fd88df9077358125cf08cee83e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action says the employer communicates the data 'once and electronically'. That is the Report's stated aim of the multifunctional declaration in 2001. The same Report (p-7969b13e5276744cd56138c7) and the RSZ instructions 2026/4 (p-d5e68ef60a65925295f74e91) say that some definitions are declared in an annex to a social-risk declaration, and that additional data are sent through a social-risk declaration when a social risk occurs during the quarter. Read alone, 'once' could suggest that the quarterly declaration is the only channel.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7", "e9"],
+          "proposedCorrection": "Add a limitation or condition: according to the Report and RSZ instructions 2026/4 (guidance), additional working-time data are still sent through social-risk declarations when a social risk occurs. 'Once' describes the aim of the single collection, not the only declaration channel.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1dba838aa51da8aac7c180d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77612cd457f3cdae436b6fdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7969b13e5276744cd56138c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5e68ef60a65925295f74e91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9fce468d5aea4f4d689be6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-847b83319552133cb977c80f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd695a8eae795d1f432dd1c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2acf779e02f5e3d7af1e1f17",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 26 July 1996 on the modernisation of social security and safeguarding of the statutory pension schemes, art. 39 (enabling basis; not archived; the archived employment-competitiveness-act-1996-07-26 is a different act)"
+      ],
+      "attestation": {
+        "propositionSha256": "199394643aa6187fa654e3ed2cbaad92c6eb05fd88df9077358125cf08cee83e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 para. 2 of the decree covers every employer of employees subject to the Act of 27 June 1969, which includes a Belgian construction company's employees.",
+        "blind": true
+      },
+      "notes": "All quotes verified against the archived Justel HTML and the RSZ instructions. The record attributes the authentic-source principle to the Report (non-normative) and labels the RSZ text as guidance. Art. 1 scope and the 2002-2022 amendments (arts. 11, 17, 19bis-19quater, 24, 34-34quater, 47, 61, 62) do not change the Report's principle. No guidance stated as law."
+    },
+    {
+      "propositionId": "lk-ec417d63-e13d-48b3-9f5e-51c63f25f35c",
+      "inputSha256": "4b6f3608091fd7291633e6d08cfa520981e11c824992641ef3331fb188d01ee3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The Report (p-44ecc03c887f0a7defe74706) excepts the case where the basic regulation contains 'een afwijking of een mogelijkheid tot afwijken van het begrippenapparaat'. The condition gives only 'a derogation' and drops 'or a possibility to derogate from the framework of terms', which narrows the exception slightly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Reword: '... unless the basic regulation provides for a derogation or a possibility to derogate from the framework of terms.'",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1b994f21f1c9887cb802b504",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44ecc03c887f0a7defe74706",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35f3e7f1003edaec5652d066",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0522192dfb581fabeba0be0",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ebf5eac054d4e8cd8e2d0e45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ea63317184578ddf99bfe23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        { "passageId": "p-21c7c44e016d185fa760d358", "outcome": "CONTEXT_ONLY" }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 5 November 2002 (KB 2002-11-05/41) setting entry into force on 1 January 2003 (only the Justel note was read)",
+        "Any royal decree adopting derogations under art. 69 (none archived; the record says so)"
+      ],
+      "attestation": {
+        "propositionSha256": "4b6f3608091fd7291633e6d08cfa520981e11c824992641ef3331fb188d01ee3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 69 applies to the employee social-security schemes listed in art. 1 para. 1 (art. 21 para. 1 of the Act of 29 June 1981 and contribution collection), which govern a Belgian construction company's employees.",
+        "blind": true
+      },
+      "notes": "Art. 69 wording verified in the archived Justel text: the definitions replace non-matching definitions by operation of law from entry into force; the King may derogate only after reasoned advice of the General Coordination Committee at the Crossroads Bank and of the National Labour Council. Art. 70 note gives 1 January 2003. Justel lists no amendment of art. 69 up to 9 March 2022. The Council of State remarks are correctly attributed to the Report."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": { "toolCalls": 24 }
+}

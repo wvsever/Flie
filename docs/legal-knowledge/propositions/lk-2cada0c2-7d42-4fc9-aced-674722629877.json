@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-2cada0c2-7d42-4fc9-aced-674722629877",
+  "kind": "obligation",
+  "title": "Peppol BIS Billing 3.0 syntax rules (technical specification, not law): amounts of the Amount data type in a UBL invoice or credit note may have at most two decimals, while unit prices, quantities and percentages have no decimal restriction, and attachments must carry a MIME code and a file name (UBL-DT-01, -06, -07); several scheme and list attributes should be absent (warnings)",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-7329987ba1b74e9012835cbd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "The following EN 16931 syntax rules apply to invoice and credit note transaction as it is used in this Peppol BIS."
+    },
+    {
+      "id": "e2",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-4493c71b4f197abccc955524",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-DT-01 (fatal)\nAmounts shall be decimal up to two fraction digits"
+    },
+    {
+      "id": "e3",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-4493c71b4f197abccc955524",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-DT-06 (fatal)\nBinary object elements shall contain the mime code attribute"
+    },
+    {
+      "id": "e4",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-4493c71b4f197abccc955524",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-DT-07 (fatal)\nBinary object elements shall contain the file name attribute"
+    },
+    {
+      "id": "e5",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-4493c71b4f197abccc955524",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-DT-08 (warning)\nScheme name attribute should not be present"
+    },
+    {
+      "id": "e6",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-4493c71b4f197abccc955524",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-DT-13 (warning)\nUnit code list identifier attribute should not be present"
+    },
+    {
+      "id": "e7",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-7c761a24f39888601f7be253",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-DT-25 (warning)\nCharacterSetCode attribute should not be present"
+    },
+    {
+      "id": "e8",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-7c761a24f39888601f7be253",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-DT-28 (warning)\nList Agency ID attribute should not be present"
+    },
+    {
+      "id": "e9",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-00b7ea88b44fd5a55ebd017e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Amount is floating up to two fraction digits."
+    },
+    {
+      "id": "e10",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-9ed344d9089e6905671a5bea",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "A unit price amount states a numerical monetary amount value for data elements that contain item prices that may be multiplied by item quantities."
+    },
+    {
+      "id": "e11",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-9ed344d9089e6905671a5bea",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Unit price amount does not set restrictions on number of decimals, as contrast to the Amount type"
+    },
+    {
+      "id": "e12",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-ea0b4443176903dd517130e2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "No restriction on number of decimals for percentages."
+    },
+    {
+      "id": "e13",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-6a99bb19519c53a62f8a71d8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "No restriction on number of decimals for quantities."
+    }
+  ],
+  "actor": {
+    "text": "Sender (or its software) producing a Peppol BIS Billing 3.0 invoice or credit note in UBL.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Writes every amount of the Amount data type with at most two fraction digits and gives each embedded binary object (attachment) a MIME code and a file name.",
+    "evidenceIds": ["e2", "e9", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "The rules apply to invoice and credit note transactions as used in this Peppol BIS.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Rules flagged 'warning' (for example scheme name, unit code list identifier, CharacterSetCode and list agency ID attributes) say the attribute should not be present; they are not flagged fatal.",
+      "evidenceIds": ["e5", "e6", "e7", "e8"]
+    },
+    {
+      "text": "Unit price amounts (data elements containing item prices that may be multiplied by item quantities), percentages and quantities have no restriction on the number of decimals; the two-digit limit is that of the Amount data type.",
+      "evidenceIds": ["e10", "e11", "e12", "e13"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Amounts of the Amount data type: up to two fraction digits. Unit price amounts, percentages and quantities: no restriction on the number of decimals.",
+      "evidenceIds": ["e2", "e9", "e11", "e12", "e13"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-fad6286388f758c12ccecf8b964df5b7.",
+    "Peppol BIS Billing 3.0 version 3.0.22 is a technical specification, not law. Appendix D lists EN 16931 UBL syntax rules flagged fatal or warning; the archived text does not define the effect of each flag, and whether a given access point or receiver rejects a document is not stated here. The version in force on the Peppol network on the research date was not verified.",
+    "Belgian law makes Peppol BIS the default format for structured e-invoices (see the e-invoicing royal decree propositions); this proposition only restates the specification's rules and does not establish a legal duty by itself.",
+    "For Flie: any export of invoices or credit notes in Peppol BIS should write amounts of the Amount data type with at most two decimals, must not round unit prices (item net or gross prices), quantities or percentages to two decimals, and should name attachments; Flie does not issue invoices in its current scope.",
+    "LR5 improvement 2026-12-11: the two-decimal rule was narrowed to the Amount data type (section 7.2.1, p-00b7ea88b44fd5a55ebd017e); section 7.2.2 (p-9ed344d9089e6905671a5bea), 7.2.3 and 7.2.4 state that unit price amounts, percentages and quantities have no decimal restriction, and the Flie note no longer rounds unit prices. Which business terms use which data type is set by the specification's syntax binding and was not enumerated here.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    }
+  ],
+  "review": null
+}

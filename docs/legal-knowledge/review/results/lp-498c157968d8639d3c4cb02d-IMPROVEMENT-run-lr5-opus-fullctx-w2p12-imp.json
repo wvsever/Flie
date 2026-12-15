@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-498c157968d8639d3c4cb02d",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w2p12-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4db84a7f63357396b19925027a43a6a4ed102ae5",
+  "startedAt": "2026-12-11T23:07:56Z",
+  "completedAt": "2026-12-11T23:10:33Z",
+  "assigned": [
+    "lk-4a87503f-a2c6-45c5-a806-049693287cd9",
+    "lk-5a9b2e15-d768-4124-95d3-d6ce682831ea"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 20
+  },
+  "items": [
+    {
+      "propositionId": "lk-4a87503f-a2c6-45c5-a806-049693287cd9",
+      "inputSha256": "55d43585de9d1fcbae4006354d01ce73ca3decb3007ef8cfbc461d04999d899a",
+      "outputSha256": "e2c0ccbd33a558dbf260d473f193a690cde8a7b7dce3953c9c4f4abf9fbb969f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f1] Art. 11quater, inserted by the Act of 20 March 2023 (in force 8 May 2023) and expressly 'onverminderd' art. 11ter, limits the total duration of an uninterrupted succession of one or more fixed-term or specific-work contracts AND one or more replacement contracts to two years; beyond that the contract is open-ended. Paragraph 2 disregards once a replacement contract following justified successive fixed-term contracts (art. 10), with an absolute cap of three years. The record states the two-year cap only for replacement contracts alone and successive replacement contracts, so a company chaining fixed-term contracts with a replacement contract would wrongly believe a fresh two years is available.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Add art. 11quater (passage p-39e2e9df92a433190e7978c6) as evidence and a quantity: an uninterrupted chain mixing fixed-term/specific-work contracts and replacement contracts may not exceed two years in total, otherwise open-ended terms apply; once, a replacement contract following justified successive fixed-term contracts is disregarded, but the whole chain may not exceed three years. Link or create the art. 11quater record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in archived art. 11quater (p-39e2e9df92a433190e7978c6, inserted by Act of 20 March 2023, in force 8 May 2023). Added quotes e11-e14 and a second quantity: an uninterrupted chain of fixed-term or specific-work contracts and replacement contracts is capped at two years in total, otherwise open-ended; once, a replacement contract after art. 10-justified successive fixed-term contracts is disregarded, the chain not exceeding three years. Title updated. No art. 11quater record exists, so no edge was added.",
+          "resolutionEvidence": ["p-39e2e9df92a433190e7978c6", "e11", "e12", "e13", "e14"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] Art. 11ter § 2 (replacing a person under a statutory public-law regime who does not or only part-time exercises the office) and § 3 (replacing, for the hours not worked, an incapacitated worker doing adapted work under art. 31/1, in force 15 February 2018) extend the same derogation beyond a suspended contract; the record does not mention them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention §§ 2 and 3 as further cases where the § 1 regime applies, or state that the record covers § 1 only.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Actor now names art. 11ter § 2 and § 3 (from 15 February 2018) with quotes e7-e9.",
+          "resolutionEvidence": ["p-b909ef42984111f801179c22", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus b f1] Art. 11quater (inserted by the Act of 20 March 2023, in force 8 May 2023; passage p-39e2e9df92a433190e7978c6) adds a cap the record misses: a chain without interruption attributable to the worker that combines one or more fixed-term or specific-work contracts with one or more replacement contracts may not exceed two years in total, otherwise open-ended conditions apply; once only, a replacement contract following successive fixed-term contracts justified under art. 10 is disregarded, provided the whole chain does not exceed three years. The record states the two-year limit only for a single replacement contract and for successive replacement contracts, so a company checking a replacement contract that follows fixed-term contracts would wrongly treat it as compliant.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Add to quantities/limitations, with a quote from p-39e2e9df92a433190e7978c6: a chain mixing fixed-term or specific-work contracts and replacement contracts is capped at two years in total (art. 11quater, from 8 May 2023), with the one-time three-year exception for a replacement contract following justified successive fixed-term contracts; consequence: open-ended conditions. Alternatively create a separate record for art. 11quater and link it with EXCEPTION_TO.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same change as the reviewer a f1 resolution: art. 11quater chain cap with the one-time three-year exception added as a quantity with quotes e11-e14; title updated.",
+          "resolutionEvidence": ["p-39e2e9df92a433190e7978c6", "e11", "e12", "e13", "e14"]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] Art. 11ter §§ 2 and 3 extend the regime to replacing a statutory public servant who does not or only part-time exercises his office, and to replacing, for the hours not worked, an incapacitated worker doing adapted or other work under art. 31/1 (in force 15 February 2018). The actor 'replacement for a worker whose contract is suspended' omits the § 3 case, which matters for progressive resumption in construction.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention art. 11ter § 3 (replacement of a worker in adapted or other work under art. 31/1 for the hours not worked) in the actor or conditions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Actor now names the § 3 replacement of a worker in adapted or other work under art. 31/1 for the hours not worked (and § 2).",
+          "resolutionEvidence": ["p-b909ef42984111f801179c22", "e7", "e8", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b909ef42984111f801179c22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39e2e9df92a433190e7978c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b94c2313351d6a3e81d08133",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Art. 10 and 10bis rules that art. 11quater leaves intact are not covered by this record",
+        "Herstelwet of 22 January 1985 art. 104, reserved by art. 11quater, not read"
+      ],
+      "notes": "Added art. 11quater chain cap and art. 11ter §§ 2-3 scope; missing writing consequence made explicit. Formal review set to null."
+    },
+    {
+      "propositionId": "lk-5a9b2e15-d768-4124-95d3-d6ce682831ea",
+      "inputSha256": "823749dae936819714ee6e76d5fa73d5ef02775a92b31f924b83c403b479c5b8",
+      "outputSha256": "9ddc865460b53a6d1b72d1c056a3964017a6763b1216b6ed39fbb8ad58d5cefb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] Art. 31/2, inserted by the Act of 17 July 2023 (in force 1 January 2024), provides that when incapacity occurs during a period of annual holiday the worker must inform the employer immediately of the residence address if not at home and, 'in afwijking van artikel 31, § 2, tweede lid, en § 2/1', always present a medical certificate (within a reasonable time in case of force majeure), and must ask by that time to keep holiday days. The record presents the certificate as due only when a CAO, work rules or the employer require it and the twice-yearly first-day exemption as unconditional; for incapacity during holiday both are wrong, which a company or Flie would act on.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e8"],
+          "proposedCorrection": "Add an exception citing art. 31/2 (passage p-d9f49dd33ecdedb93741bc29): during annual holiday the certificate is always required and the first-day exemption does not apply; the worker reports the stay address and, by the time of the certificate, asks to retain holiday days. Link or create the art. 31/2 record (lk-743f70c5-4d32-4360-8d6f-678420f71758 exists for it).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in archived art. 31/2 (p-d9f49dd33ecdedb93741bc29, inserted by Act of 17 July 2023, in force 1 January 2024), which derogates from art. 31 § 2 second paragraph and § 2/1. Added an exception with quotes e14-e17: during annual holiday the certificate is always due, the first-day exemption does not apply, the stay address is reported, force majeure allows a reasonable time; pay and the request to keep holiday days are pointed to lk-743f70c5. Title updated. The EXCEPTION_TO edge belongs on lk-743f70c5 (unassigned), so none was added here.",
+          "resolutionEvidence": ["p-d9f49dd33ecdedb93741bc29", "e14", "e15", "e16", "e17"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f2] When the first-day exemption is used, art. 31 § 2/1 requires the worker to tell the employer immediately at which address he stays that day unless it is his usual known residence; not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the address-notice condition to the first-day exemption.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "First-day exemption now carries the § 2/1 address notice (quote e13).",
+          "resolutionEvidence": ["p-2400fd446a6de41f5c360b48", "e13"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 31/2 (inserted by the Act of 17 July 2023, in force 1 January 2024) derogates from art. 31 § 2, second paragraph, and § 2/1: when incapacity occurs during annual holidays the worker must always submit a medical certificate and immediately give his stay address if not at home. The record states the two certificate-free first days a year and the 'only if required or requested' certificate duty without this derogation, so an absence or holiday feature built on it would wrongly accept a certificate-free first day falling in a holiday. Homeworkers are also governed by art. 119.9 (certificate always required within two working days). An existing record lk-743f70c5-4d32-4360-8d6f-678420f71758 covers art. 31/2 but is not linked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e8"],
+          "proposedCorrection": "Add an exception: 'Not during annual holidays: a certificate is always required (art. 31/2, from 1 January 2024); homeworkers follow art. 119.9.' Link lk-743f70c5-4d32-4360-8d6f-678420f71758 and lk-41b4413e-b2e0-4eb6-988c-dd250bb86702 with EXCEPTION_TO edges and bind their digests.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 31/2 exception added as in reviewer a f1; homeworkers' art. 119.9 rule added as a separate exception with quote e18 pointing to lk-41b4413e. EXCEPTION_TO edges were not added on this record because they would point the wrong way; they belong on lk-743f70c5 and lk-41b4413e, which this session may not edit.",
+          "resolutionEvidence": [
+            "p-d9f49dd33ecdedb93741bc29",
+            "p-8def1398d6ac545da0060126",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] The two-working-day term applies 'behoudens in geval van overmacht'; the force-majeure qualifier is missing from the timing claim.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add 'save force majeure' to the certificate deadline.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Timing now reads 'Save force majeure' with quote e12.",
+          "resolutionEvidence": ["p-2400fd446a6de41f5c360b48", "e12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2400fd446a6de41f5c360b48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f8478b4d71842e23bc0c19b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9f49dd33ecdedb93741bc29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8def1398d6ac545da0060126",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Collective agreements or work rules setting another certificate period or derogating from the first-day exemption",
+        "Royal decree of 30 March 1967 on annual holidays referred to by art. 31/2, not read"
+      ],
+      "notes": "Added art. 31/2 holiday derogation, art. 119.9 homeworker pointer, § 2/1 address notice and force-majeure qualifier. No typed edges: the exception edges belong on lk-743f70c5 and lk-41b4413e. Formal review set to null."
+    }
+  ]
+}

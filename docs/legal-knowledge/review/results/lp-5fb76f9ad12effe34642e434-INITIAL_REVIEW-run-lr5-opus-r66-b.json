@@ -1,0 +1,373 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-5fb76f9ad12effe34642e434",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r66-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a1db11ea9d86e550a4b72c08ea8c6b2dc36c3376",
+  "startedAt": "2026-12-11T06:41:45Z",
+  "completedAt": "2026-12-11T06:45:44Z",
+  "assigned": [
+    "lk-22741d4b-a464-4839-a0a4-c3f626ea8cab",
+    "lk-39fb0d38-5c12-4477-b459-56f132054553",
+    "lk-5e8a94ca-a660-463c-b343-e5bf1b4c04e4",
+    "lk-6d162466-df3d-4e21-9845-6769164a077a",
+    "lk-7bb932a2-b8ab-471e-b5d6-6d2e211e48c7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-22741d4b-a464-4839-a0a4-c3f626ea8cab",
+      "inputSha256": "0b262ec8436009c1bb8bc360a63461dca1ace06ac99601bb6571f49a9348e721",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b766be45c2b4e56bcf23d7ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb6a4bd79e910ba3b9198a62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd17952e04340ed04357a556",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2721b2268f7c34ea0c131f7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1701321579b8bfee4dbd8c17",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3 scope exclusion of statutory public staff; not relevant to a private construction employer."
+        },
+        {
+          "passageId": "p-9d65c8e787b0f079b1eb346d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-654f9b3e6a3a0026546fc33d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fc41a9168dc14fd0401e571",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0a15e222acb903a90c75d03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-942f632877a9707e65ac6446",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Amendment list of the 1994 decree: arts. 9, 11-14, 14bis amended, art. 15 never amended."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 14 October 2005 on an attendance register in certain sectors (numac 2005012500), not archived",
+        "Justel list of the 20 implementing decrees of the royal decree of 17 June 1994, not archived",
+        "Any royal decree designating branches for the working-time register of RD No. 5 art. 4, para. 3, not archived",
+        "Royal decree(s) on social documents for PWA employment contracts (RD No. 5 art. 4, para. 4), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "0b262ec8436009c1bb8bc360a63461dca1ace06ac99601bb6571f49a9348e721",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "RD No. 5 applies to private-sector employers (art. 3 excludes only statutory public staff), so a Belgian construction company keeps its social documents; the saved 1994 decree designates only horticulture for the attendance register, and the proposition leaves construction designation unknown.",
+        "blind": true
+      },
+      "notes": "Articles 4 to 6bis match the saved Justel text (byte-identical to the 9 December 2026 retrieval). Art. 4, para. 2 was deferred by art. 28 of the RD of 8 August 1980 but replaced by the Act of 26 March 1999 in force 1 January 1999. Art. 15 of the 1994 decree was never amended per its amendment list. No relationship edges; no open-question entries cited; schema 1.1.0 has no lifecycle/legalValidity fields. Unknowns (2005 decree, working-time register designation, PWA documents) are correctly bounded as unknown."
+    },
+    {
+      "propositionId": "lk-39fb0d38-5c12-4477-b459-56f132054553",
+      "inputSha256": "31d6a4548ccdcf2927f480df810cd09b6d436ce3ea9ad877dac6021b8f0530ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Article 174/1 penalises the conduct only when it is 'in strijd met de wet van 7 oktober 2022 houdende gedeeltelijke omzetting van Richtlijn (EU) 2019/1152'. The action keeps 'except in cases provided by law' but no condition records that the offence depends on a breach of the Act of 7 October 2022, which is the instrument that sets the permitted cases; that Act is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a condition: the offence requires the prohibition or unfavourable treatment to breach the Act of 7 October 2022 partially transposing Directive (EU) 2019/1152; that Act (which sets the cases provided by law) is not archived, so the permitted cases remain unknown. Quote the 'in strijd met de wet van 7 oktober 2022' line as evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-257b04d0de4d21d197c9162a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-979223ca757177a52820d1d2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 174 repealed by the Act of 15 May 2024; section 6 heading inserted 2022. Art. 174/1 itself is not repealed."
+        },
+        {
+          "passageId": "p-814574f54593a52254b3c360",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 174/2 concerns requests for a more predictable form of work; separate offence."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 7 October 2022 partially transposing Directive (EU) 2019/1152 (sets the cases provided by law), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "31d6a4548ccdcf2927f480df810cd09b6d436ce3ea9ad877dac6021b8f0530ae",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 174/1 applies to every employer bound by the Act of 7 October 2022, which includes private construction employers; no sector exclusion appears in the saved Social Penal Code text.",
+        "blind": true
+      },
+      "notes": "Wording, level 2 sanction, worker multiplier and the 10 November 2022 insertion verified against the saved Justel text (amendments to 1 June 2026, including the Act of 16 March 2026 replacing art. 101 levels from 1 September 2026; art. 174/1 unchanged). The proposition states no sanction amounts, so the 2026 level change does not affect it. The Flie note is labelled as product inference."
+    },
+    {
+      "propositionId": "lk-5e8a94ca-a660-463c-b343-e5bf1b4c04e4",
+      "inputSha256": "a99f8515c8d466a2a6b67ba9363bac89b414b25e04650910f4f29ec41a4a2003",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation says article 20bis of the Labour Act of 16 March 1971 was not read and the length of the reference period remains unknown. The Labour Act is archived (labour-act-1971): art. 20bis, para. 1, 1° (as amended by the Act of 5 March 2017, in force 1 February 2017) sets the reference period at one calendar year unless another period of twelve consecutive months is set, and forbids derogation from it by work rules or collective agreement. The retention deadline of the notice can therefore be bounded (six months after the end of a 12-month reference period) from an archived text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite labour-act-1971 art. 20bis, para. 1, 1° and state that the reference period over which the average weekly working time must be respected is a calendar year or another period of twelve consecutive months, so the notice is kept until six months after the end of that period; keep any sector-specific arrangement as unknown unless read.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "For para. 2, 1° the action names only a 'dated notice' posted seven days in advance. The cited passage and art. 14bis, third paragraph, of the Work Rules Act also require the notice to be signed, to state the date of entry into force of the schedule and the period during which it applies, and (in the Penal Code wording) to be posted in a visible and accessible place. These content requirements matter if Flie drafts or stores such notices.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e9"],
+          "proposedCorrection": "State that the notice must be dated and signed, mention the date of entry into force of the alternative schedule and the period during which it applies, and be posted in the premises in a visible and accessible place at least seven days in advance; quote the corresponding lines of p-bcb6faac0c1685fa6c54b2fb and art. 14bis.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bcb6faac0c1685fa6c54b2fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fbbfac2e3d19a669c82167e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83fbcc521b5b16f817cf2bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3544c67f2f558086927ae262",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fd53ed5abc9ae7491e10405",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 15, third paragraph: notices of arts. 11 to 14bis are posted at the same visible place; no electronic alternative."
+        },
+        {
+          "passageId": "p-3131339ad727fd1b9b81e856",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 203 publication of work rules; separate offence."
+        },
+        {
+          "passageId": "p-e4c41570ac6046f041091d11",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 202 heading; art. 202 has only paras. 1 and 2 in the saved text."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a99f8515c8d466a2a6b67ba9363bac89b414b25e04650910f4f29ec41a4a2003",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Articles 14 and 14bis of the Work Rules Act and art. 202 of the Social Penal Code apply to private employers including construction companies that use temporary schedule changes or art. 20bis alternative schedules.",
+        "blind": true
+      },
+      "notes": "The corrected retention anchor (end of the period over which the average weekly working time must be respected) matches both art. 202, para. 2, 3° and art. 14bis, fourth paragraph. No electronic alternative to posting found in the saved Work Rules Act. Art. 202 unchanged in the saved Justel text including the 2026 reform. 'Para. 1 applies to any employer' is acceptable because the condition limits it to employers making a temporary change following a working-time derogation."
+    },
+    {
+      "propositionId": "lk-6d162466-df3d-4e21-9845-6769164a077a",
+      "inputSha256": "89c8bda01dbd71f6655df8ee5956fb90222f5ff8ede563bc523b2002a9fa7803",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Article 149 reads 'in strijd met de herstelwet van 22 januari 1985 ..., met de koninklijke besluiten ... alsmede met de terzake geldende collectieve arbeidsovereenkomsten': it names the legal framework whose breach is penalised. The condition's wording 'requires the denial ... to breach the Recovery Act ..., the royal decrees implementing it, and the applicable collective labour agreements' can be read as requiring a cumulative breach of all three, which the text does not require.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e7"],
+          "proposedCorrection": "Reword: the denial (or the failure to respect duration or conditions) must breach the rules on career break or reduced working performance set by the Recovery Act of 22 January 1985, its implementing royal decrees or the applicable collective labour agreements; a breach of any of them suffices.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dde65a1ad62c83b30afffae9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b47b27ed0d27e5284536f9d",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 148/1 care leave; separate offence."
+        },
+        {
+          "passageId": "p-be5f0ccb31b15b8d34897b36",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 150 incorrect data to the National Employment Office (level 1); separate offence."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Recovery Act of 22 January 1985 containing social provisions (career break chapter) and its implementing royal decrees, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "89c8bda01dbd71f6655df8ee5956fb90222f5ff8ede563bc523b2002a9fa7803",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 149 applies to any private employer whose workers hold career-break or reduced-performance rights under the Recovery Act framework, including construction employers; content of the right was not checked and is bounded as unknown.",
+        "blind": true
+      },
+      "notes": "Wording, level 2, multiplier and the 2022 limb (Act of 7 October 2022, art. 33, in force 10 November 2022) verified against the saved Justel text; art. 149 unchanged by the 2026 reform. Archived CLA No. 103 texts exist but were not needed because the proposition does not state entitlement content. Flie relevance line is a product note, not a legal claim."
+    },
+    {
+      "propositionId": "lk-7bb932a2-b8ab-471e-b5d6-6d2e211e48c7",
+      "inputSha256": "631a43d360e9a69eff41b4a427cc7c35ec3f6dc5c4a3a410ee7947acabef263b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "The record keeps kind 'obligation' while its title and action now say that article 47 is an unadapted historical reference to a repealed Act and 'not a live duty to comply with those repealed decrees as such'. The schema offers kind 'reference', which matches the content; 'obligation' may lead downstream consumers to treat it as an operative duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Change kind to 'reference'; keep the action and timing text as they are.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60b5d22395a1f2ee4b7c62a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb4b4c46563c6a6714f0b259",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5339006e21b14608a981e385",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8f272d4fbaa418ee716ab8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2344ee8465ec45204692c97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-422ee9d26bcc1840ff472cb6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "RD No. 5 art. 29: commencement on a royal date; art. 28 is in chapter VI, so it commenced on 1 January 1981 under art. 28 of the 1980 decree."
+        },
+        {
+          "passageId": "p-7d653b89fa25b3d748fed78e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f6336fd88748af33b6cab1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 25 of the 1980 decree: five-year retention; not claimed here."
+        },
+        {
+          "passageId": "p-f2c65aedf93b86ef2b1bd6b2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 48: infringements are punished under the Social Penal Code."
+        },
+        {
+          "passageId": "p-5430d384cd60c8644bce1526",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-1729b9a372e35939ad7d589b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 26 January 1951 (Gazette image without text layer)",
+        "Any royal transitional provisions under RD No. 5 art. 28"
+      ],
+      "attestation": {
+        "propositionSha256": "631a43d360e9a69eff41b4a427cc7c35ec3f6dc5c4a3a410ee7947acabef263b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 47 of the coordinated annual holidays laws applies to private employers including construction; it names a repealed Act, which the proposition correctly records as historical with the current rules in RD No. 5 and the RD of 8 August 1980.",
+        "blind": true
+      },
+      "notes": "Art. 47 wording unchanged in the saved consolidated text (update to 26 February 2026). Repeal by RD No. 5 art. 28, 1° and commencement on 1 January 1981 by art. 28 of the 1980 decree confirmed; art. 27, 1° of the 1980 decree repeals the RD of 12 November 1952. The reading that art. 47 now points to RD No. 5 is labelled as a reading, not stated law. No relationship edges or open-question citations."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17,
+      "detail": "exit 0; warnings only (version-window notices for unrelated propositions), none for the assigned IDs"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6240 records, 162 edges: 0 errors, 4 warnings, 0 cycles; none for the assigned IDs"
+    }
+  ],
+  "effort": {
+    "toolCalls": 33
+  },
+  "notes": "Blind initial review: results, research-results and pilot folders not opened; no git history commands run. All five digests matched the current files. No proposition cites an open-question entry or has relationship edges."
+}

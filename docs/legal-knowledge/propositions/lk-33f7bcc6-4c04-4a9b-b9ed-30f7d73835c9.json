@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-33f7bcc6-4c04-4a9b-b9ed-30f7d73835c9",
+  "kind": "obligation",
+  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) art. 94 §§ 1-2: a high-voltage connection request is preceded by a detail study, but a minor modification of a high-voltage connection needs none: the user notifies the DSO of the project and why it considers it minor, and the DSO approves it, proposes an amendment to the connection contract or decides that the full connection procedure applies; if an amendment is concluded the user provides proof of conformity by a report of an RGIE-approved inspection body",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-36746b90-b0ee-4a77-aa2a-efbe3ec886d7"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-984e5ee22328cf21cc1bf06e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 94. §1er. Une demande de raccordement à la haute tension est précédée d’une étude de\ndétail."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-70fac168f2e90065eb112f47",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§2. Par dérogation au paragraphe premier, une demande de modification mineure apportée au\nraccordement à la haute tension ne requiert pas la réalisation d’une étude de détail.\nSi l’utilisateur du réseau de distribution juge mineur le projet de modification de ses installations, des\ninstallations de raccordement ou de leurs modes d’exploitation, il notifie au gestionnaire du réseau de\ndistribution son projet et les motifs pour lesquels il le juge mineur."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-70fac168f2e90065eb112f47",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Le gestionnaire du réseau de distribution, après avoir examiné le projet de l’utilisateur du réseau de\ndistribution, peut :\n1° approuver les modifications projetées;\n2° proposer la conclusion d'un avenant au contrat de raccordement;\n3° s’il ne considère pas mineur le projet de raccordement, décider que la modification s'effectue dans\nle respect de la procédure de raccordement."
+    },
+    {
+      "id": "e4",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-70fac168f2e90065eb112f47",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Si un avenant au contrat de raccordement est conclu, l'utilisateur du réseau de distribution fournit au\ngestionnaire du réseau de distribution la preuve que ses installations répondent aux obligations légales\nou réglementaires applicables. Cette preuve doit être apportée par un rapport d'un organisme de\ncontrôle agréé au sens du RGIE."
+    }
+  ],
+  "actor": {
+    "text": "High-voltage network user planning a modification of its installations, its connection or their operation (with its electrical contractor).",
+    "evidenceIds": ["e2"]
+  },
+  "action": {
+    "text": "Notify the DSO of a modification considered minor, with reasons, instead of requesting a detail study.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "The DSO decides: approval, contract amendment, or the full connection procedure if it does not consider the project minor.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "With a contract amendment, proof of conformity by an RGIE-approved inspection body's report is supplied.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
+    "'Minor' is not defined in the quoted text; the DSO's assessment controls.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": null
+}

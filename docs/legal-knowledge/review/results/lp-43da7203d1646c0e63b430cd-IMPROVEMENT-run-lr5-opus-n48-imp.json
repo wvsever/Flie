@@ -1,0 +1,522 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-43da7203d1646c0e63b430cd",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n48-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c73e57b1dd99fa07ca45ad6a6bdbea3f16929714",
+  "startedAt": "2026-12-11T04:38:55Z",
+  "completedAt": "2026-12-11T04:47:11Z",
+  "assigned": [
+    "lk-0bf95f62-8143-420e-9109-e76652bd6e80",
+    "lk-29269499-1037-493c-b75c-c7bc59e7001d",
+    "lk-38f2bf6f-693c-4449-8968-15c819e9a432",
+    "lk-45a78abf-ab69-40f4-be77-e9fc063eab9c",
+    "lk-5710f24c-c262-4165-be7d-16643ad09367",
+    "lk-80c4b108-dbd6-41c3-a8a2-0fc74775b58d",
+    "lk-98b0c6b9-5280-4fd7-97dc-b02a1ac01ab1",
+    "lk-c04b75c5-817c-4236-9627-4ad593b13db5",
+    "lk-c19b412f-f125-42ea-ad4e-25c0357fe0fd",
+    "lk-c3dc6a5e-5961-48aa-a30c-6aa198fe2426",
+    "lk-5c310816-4b14-4b71-a387-b8a6f34ce1ab",
+    "lk-510c865b-c1e9-480f-b076-0cf8d9f5900f",
+    "lk-d03882f8-bb29-492e-a7de-9e1d0e1bcd09"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0bf95f62-8143-420e-9109-e76652bd6e80",
+      "inputSha256": "8e0c88562a10b6950f9476d39fe80276e813811d5f7d5454f67a7cef8dfc085b",
+      "outputSha256": "d9577e2dc07dd46559136f53cb4b520035fa64b19eb91c1474e4175d8250d4bd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus a f1] The follow-up of 2026-12-09 still says the rule is 'probably historical; do not use as the current rule', and the 2026-12-10 update says the follow-up above calls board and lodging chapter 14. Both are stale: the timing entry now establishes, from the archived Gazette text, that arts. 4 and 5 of agreement 123026/CO/124 (in force 1 July 2014, indefinite duration, generally binding by the royal decree of 10 April 2015) carry the same rule as the current text, and the follow-up no longer names chapter 14. The effective date of 1 July 2014 under art. 32 of the Act of 5 December 1968 is confirmed (publication 29 April 2015, so the one-year limit reaches back to 29 April 2014).",
+          "id": "f1",
+          "evidenceIds": ["e3", "e4", "e8", "e10", "e11"],
+          "proposedCorrection": "Delete or rewrite the 'probably historical; do not use as the current rule' sentence and the 'not chapter 14 as the follow-up above says' clause, so the limitations state once that the 2011 text is history from 1 July 2014 and that arts. 4-5 of 123026/CO/124 are the current binding wording.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Removed 'probably historical; do not use as the current rule' and the 'not chapter 14' clause; added an LR5 line.",
+          "resolutionEvidence": ["p-24a1683fb97071a42659221f", "p-5b2d817a0ef729f2b1a03ed0"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] Stale notes: the follow-up of 2026-12-09 still says 'probably historical; do not use as the current rule', and the Opus update says board and lodging is chapter 16 'not chapter 14 as the follow-up above says', although the follow-up now reads chapter XVI and the timing entry establishes from the archived royal decree of 10 April 2015 (art. 4-5 and 8 of 123026/CO/124, p-24a1683fb97071a42659221f, p-5b2d817a0ef729f2b1a03ed0) that the same rule is in force from 1 July 2014.",
+          "id": "f2",
+          "evidenceIds": ["e3", "e8"],
+          "proposedCorrection": "Drop 'probably historical; do not use as the current rule' and the 'not chapter 14' sentence; say that the 2011 art. 31-32 are history from 1 July 2014 and that arts. 4-5 of 123026/CO/124 carry the same rule now.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same fix as reviewer A f1.",
+          "resolutionEvidence": ["p-24a1683fb97071a42659221f", "p-5b2d817a0ef729f2b1a03ed0"]
+        }
+      ],
+      "changeKind": "STALE_LIMITATION",
+      "passages": [],
+      "unreadSources": [],
+      "notes": "Improved; see findings."
+    },
+    {
+      "propositionId": "lk-29269499-1037-493c-b75c-c7bc59e7001d",
+      "inputSha256": "2bea7c8b3420326c74018620f9825d99d4b0b49bca79e529253f3f630e1dca38",
+      "outputSha256": "675dda3530dbd0de322e1d3290299a0cb06145f64e69f2a5a8717d5b2156e9a5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] Not generally binding yet: the limitation says only that the agreement is 'not shown to be generally binding', without saying whom it binds meanwhile. Under art. 19 of the Act of 5 December 1968 (collective-agreements-act-1968, p-384076158ee5caffb9ca3388) it binds the signatory organisations, their member employers and all workers of a bound employer from 1 November 2026; under art. 26 (p-a697d61c3b1144682431b98f) its clauses on individual relations also bind the other employers and workers of PC 124 within its scope from 15 days after the Gazette deposit notice (archived cao-deposit-notice-2026-08-17, p-d7775e56fefc91e4569c3343), unless the individual employment contract contains a written contrary clause; a binding royal decree, which art. 32 lets take effect up to one year back, would remove that opt-out. Not material to the claims, which follow the text.",
+          "id": "f1",
+          "proposedCorrection": "Add to the binding-status limitation: until a royal decree is published the agreement binds under art. 19 (signatories' members) and, for its individual-relations clauses, under art. 26 of the Act of 5 December 1968 (other PC 124 employers, 15 days after the Gazette notice of 17 August 2026, unless a written contrary clause in the individual contract).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified arts. 19 and 26 of the 1968 Act and the 17 August 2026 deposit notice listing 200903/CO/124 (validity 1 November 2026 to 31 December 2028); added an LR5 limitation on whom the agreement binds until generally binding, noting that which clauses are individual-relations clauses is not settled. No claim changed.",
+          "resolutionEvidence": [
+            "p-384076158ee5caffb9ca3388",
+            "p-a697d61c3b1144682431b98f",
+            "p-d7775e56fefc91e4569c3343"
+          ]
+        }
+      ],
+      "changeKind": "NON_MATERIAL",
+      "passages": [],
+      "unreadSources": [],
+      "notes": "Improved; see findings."
+    },
+    {
+      "propositionId": "lk-38f2bf6f-693c-4449-8968-15c819e9a432",
+      "inputSha256": "4def2f58eca6cbc43307abc93560aca13ccbd7857d23d73476b50ae016ef69f1",
+      "outputSha256": "50124347c65869dc7d2a175237e2e5a8394e295436b661a7857288df7238cbbb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f1] The limitation says the amounts are historical, 'subject to indexation' and not to be used as current rates. Art. 3 of agreement 123026/CO/124 (generally binding by the royal decree of 10 April 2015, in force from 1 July 2014, indefinite duration; passages p-87eb9dd7bed8e7ac61130178 and p-408aba2b2bdc7d3e78f698aa) states the same amounts (masons EUR 0.035, shell-construction carpenters EUR 0.04 per hour of actual work) and contains no indexation clause, unlike art. 5 for board and lodging. The quantities entry also cites only the 2011 text (e1, e2).",
+          "id": "f1",
+          "evidenceIds": ["e1", "e2", "e7", "e8", "e9"],
+          "proposedCorrection": "Replace the limitation with: the amounts are those of art. 3 of 123026/CO/124 in force since 1 July 2014, with no indexation clause in that article; later amendment after 2019 not searched. Add a quotation of the 2014 amounts for masons and shell-construction carpenters to the quantities entry.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified art. 3 of 123026 has fixed amounts and no indexation clause (art. 5 has one). Limitation replaced; 2014 amounts for masons and shell-construction carpenters quoted in the quantities.",
+          "resolutionEvidence": [
+            "p-87eb9dd7bed8e7ac61130178",
+            "p-408aba2b2bdc7d3e78f698aa",
+            "p-62a424969c50b5880c737b80"
+          ]
+        },
+        {
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f1] 'Amounts are historical (2011/2012 base) and subject to indexation ... do not use as current rates' is not supported: art. 3 of 123026/CO/124 (p-87eb9dd7bed8e7ac61130178, p-408aba2b2bdc7d3e78f698aa), in force from 1 July 2014 and generally binding, restates the same fixed amounts per hour (0.035/0.04 EUR) and, unlike art. 5 (board and lodging), contains no indexation clause; the proposition's own timing and update say the amounts are unchanged.",
+          "id": "f2",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "proposedCorrection": "Replace with: the amounts are those of art. 3 of 123026/CO/124, in force from 1 July 2014 with no indexation clause; later changes after 2019 were not searched.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same fix as reviewer A f1.",
+          "resolutionEvidence": ["p-408aba2b2bdc7d3e78f698aa"]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "[Opus b f2] Actor reads 'employers of listed trades ... who own the tools on the applicable list'; under art. 3 it is the worker who must possess the listed tools (on site for masons and shell-construction carpenters), and the employer who pays; the actor also omits the duty of shell-construction firms to supply earthworkers and steel fixers, which is in the action.",
+          "id": "f3",
+          "evidenceIds": ["e1", "e7", "e11"],
+          "proposedCorrection": "Actor: PC 124 employer of blue-collar workers of the listed trades who possess all tools of the list for their trade; and shell-construction firms employing earthworkers and steel fixers (duty to supply tools).",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Actor rewritten: employer of workers who possess the listed tools (on site for masons and shell-construction carpenters), plus shell-construction firms supplying earthworkers and steel fixers.",
+          "resolutionEvidence": ["p-408aba2b2bdc7d3e78f698aa", "p-13894706699c67e8ae12d0c3"]
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "passages": [],
+      "unreadSources": [],
+      "notes": "Improved; see findings."
+    },
+    {
+      "propositionId": "lk-45a78abf-ab69-40f4-be77-e9fc063eab9c",
+      "inputSha256": "98f2e94dc2bc41d706770722f03d32c3b832e20d9bbd4451d6ec81f626b06176",
+      "outputSha256": "4190e14eb7f4f91469fc333e5283a2af6b2753eff9515c6b89459b2334b0c8e0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] The Dutch text of art. 7 of 123026/CO/124 (and art. 34 of the 2011 agreement) says the worker repays if he 'binnen de 5 jaar de onderneming verlaat of ontslagen wordt om dringende redenen'; the French text of art. 7 says 'quitte volontairement l'entreprise ou est licencié pour motif grave'. The exception text follows the Dutch ('leaves'), the timing text follows the French ('leaves voluntarily'). The two authentic language versions differ on whether an ordinary dismissal by the employer within 5 years triggers repayment.",
+          "id": "f1",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Make the exception and timing consistent and record both language versions: the French text limits repayment to voluntary departure or dismissal for serious cause; the Dutch says 'verlaat'. Flie should not compute a repayment on an ordinary dismissal without the company's own decision.",
+          "rootCause": "TRANSLATION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: French 'quitte volontairement', Dutch 'verlaat'. Exception and timing now record both versions without choosing; LR5 line says Flie must not compute repayment after an ordinary dismissal without the company's decision. Register not edited.",
+          "resolutionEvidence": ["p-3874b65e820b4486bed8247a", "p-2df1826967734ad49ebf559c"]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] Language divergence not recorded: art. 7 of 123026/CO/124 says in French 'quitte volontairement l'entreprise' but in Dutch only 'de onderneming verlaat' (same wording as the 2011 Dutch art. 34). The exception says 'if he leaves within 5 years', while the timing entry says 'leaves voluntarily'; the two texts are equally authentic and the voluntary reading is the one the 'or dismissed for serious cause' alternative implies.",
+          "id": "f2",
+          "evidenceIds": ["e2", "e3", "e5"],
+          "proposedCorrection": "Exception: the worker repays a pro-rata part if he leaves the undertaking voluntarily (French text; Dutch 'verlaat') or is dismissed for serious cause within 5 years; record the language difference in the limitations.",
+          "rootCause": "TRANSLATION",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same fix as reviewer A f1 (both versions recorded, no choice made).",
+          "resolutionEvidence": ["p-3874b65e820b4486bed8247a"]
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "passages": [],
+      "unreadSources": [],
+      "notes": "Improved; see findings."
+    },
+    {
+      "propositionId": "lk-5710f24c-c262-4165-be7d-16643ad09367",
+      "inputSha256": "1332b64562af93c276109e8fcf767dcae15c2f74d79ae4ff9da4c8c82878fdf0",
+      "outputSha256": "8a5b574394d7ece2873144293d296d2f5c34687bdcb01b4239955c9d9528acbd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/3",
+          "explanation": "[Opus a f1] The fourth exception (compensatory rest under art. 8) is not a derogation from the ban of art. 7 but a consequence of work under one of the three derogations. Listed as an exception it can be read as a fourth ground allowing work on a rest day.",
+          "id": "f1",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Move the art. 8 compensatory-rest sentence from exceptions to limitations (or a relationship to the art. 8 proposition), keeping exactly the three derogations 1° to 3° as exceptions.",
+          "rootCause": "OTHER",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Compensatory rest (art. 8) removed from the exceptions; kept as a sentence in the action (consequence, with its evidence) and pointed to lk-98628534.",
+          "resolutionEvidence": ["p-a94bf975356e4547e441caec", "p-dbaf41ad8bc31479443fefae"]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] Not generally binding yet: the limitation says only that the agreement is 'not shown to be generally binding', without saying whom it binds meanwhile. Under art. 19 of the Act of 5 December 1968 (collective-agreements-act-1968, p-384076158ee5caffb9ca3388) it binds the signatory organisations, their member employers and all workers of a bound employer from 1 November 2026; under art. 26 (p-a697d61c3b1144682431b98f) its clauses on individual relations also bind the other employers and workers of PC 124 within its scope from 15 days after the Gazette deposit notice (archived cao-deposit-notice-2026-08-17, p-d7775e56fefc91e4569c3343), unless the individual employment contract contains a written contrary clause; a binding royal decree, which art. 32 lets take effect up to one year back, would remove that opt-out. Not material to the claims, which follow the text.",
+          "id": "f2",
+          "proposedCorrection": "Add to the binding-status limitation: until a royal decree is published the agreement binds under art. 19 (signatories' members) and, for its individual-relations clauses, under art. 26 of the Act of 5 December 1968 (other PC 124 employers, 15 days after the Gazette notice of 17 August 2026, unless a written contrary clause in the individual contract).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified arts. 19 and 26 of the 1968 Act and the 17 August 2026 deposit notice listing 200903/CO/124 (validity 1 November 2026 to 31 December 2028); added an LR5 limitation on whom the agreement binds until generally binding, noting that which clauses are individual-relations clauses is not settled. No claim changed.",
+          "resolutionEvidence": [
+            "p-384076158ee5caffb9ca3388",
+            "p-a697d61c3b1144682431b98f",
+            "p-d7775e56fefc91e4569c3343"
+          ]
+        }
+      ],
+      "changeKind": "NON_MATERIAL",
+      "passages": [],
+      "unreadSources": [],
+      "notes": "Improved; see findings."
+    },
+    {
+      "propositionId": "lk-80c4b108-dbd6-41c3-a8a2-0fc74775b58d",
+      "inputSha256": "6b5c8a147d3889c341cea23863bdea43b4f3b510ae215d337d771debab1dec7a",
+      "outputSha256": "dcd378efc74bdd1f8cfd2c8af40d395b4f7b06cf3b762006f2223d9cfb7e215c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] Not generally binding yet: the limitation says only that the agreement is 'not shown to be generally binding', without saying whom it binds meanwhile. Under art. 19 of the Act of 5 December 1968 (collective-agreements-act-1968, p-384076158ee5caffb9ca3388) it binds the signatory organisations, their member employers and all workers of a bound employer from 1 November 2026; under art. 26 (p-a697d61c3b1144682431b98f) its clauses on individual relations also bind the other employers and workers of PC 124 within its scope from 15 days after the Gazette deposit notice (archived cao-deposit-notice-2026-08-17, p-d7775e56fefc91e4569c3343), unless the individual employment contract contains a written contrary clause; a binding royal decree, which art. 32 lets take effect up to one year back, would remove that opt-out. Not material to the claims, which follow the text.",
+          "id": "f1",
+          "proposedCorrection": "Add to the binding-status limitation: until a royal decree is published the agreement binds under art. 19 (signatories' members) and, for its individual-relations clauses, under art. 26 of the Act of 5 December 1968 (other PC 124 employers, 15 days after the Gazette notice of 17 August 2026, unless a written contrary clause in the individual contract).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified arts. 19 and 26 of the 1968 Act and the 17 August 2026 deposit notice listing 200903/CO/124 (validity 1 November 2026 to 31 December 2028); added an LR5 limitation on whom the agreement binds until generally binding, noting that which clauses are individual-relations clauses is not settled. No claim changed.",
+          "resolutionEvidence": [
+            "p-384076158ee5caffb9ca3388",
+            "p-a697d61c3b1144682431b98f",
+            "p-d7775e56fefc91e4569c3343"
+          ]
+        }
+      ],
+      "changeKind": "NON_MATERIAL",
+      "passages": [],
+      "unreadSources": [],
+      "notes": "Improved; see findings."
+    },
+    {
+      "propositionId": "lk-98b0c6b9-5280-4fd7-97dc-b02a1ac01ab1",
+      "inputSha256": "ad73b287d87efc5ce25d26773913f7f69dc47325fa8e036453c0231db11c17df",
+      "outputSha256": "4a0df75b960fe3b9c39e4a9b7967984405c444f58e516972026d33a8c9a6b359",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The proposition states as a current binding obligation that earlier fixed-term or replacement seniority counts for the notice period, and the binding-force timing says it binds all PC 124 employers from 1 November 2007 without an end. Since 1 January 2014 art. 37/3 of the Employment Contracts Act of 3 July 1978 (inserted by art. 4 of the Act of 26 December 2013, archived: employment-contracts-act-1978 passage p-1f301fb5cb41c4ecdc16a91e; unified-status-act-2013-12-26 passage p-e6b33f8f336cd7bb5baa80f7) provides that no collective agreement concluded in a joint committee may deviate from the notice periods of art. 37/2, and art. 37/4 (passage p-48db36317e5d7756c02bcdec) defines seniority for notice as uninterrupted service with the same undertaking (plus at most one year of prior agency work). A sectoral clause that adds earlier, possibly non-continuous fixed-term periods to the seniority used for notice may be such a deviation; the proposition does not mention art. 37/3 at all and lists the relation to art. 37/4 only as 'not analysed'. Statute outranks a generally binding agreement, so the notice-period limb cannot be presented as a validated current obligation. The wage-scale limb and the probation limb (already bounded by art. 71 of the 2013 Act) are not affected by this finding.",
+          "id": "f1",
+          "evidenceIds": ["e11", "e22", "e24", "e25"],
+          "proposedCorrection": "Add art. 37/3 and art. 37/4 of the Employment Contracts Act as evidence; state that for notice given from 1 January 2014 the effect of art. 2 of 85650/CO/124 on the notice period is unknown (statute: uninterrupted service; agreement: earlier fixed-term/replacement contracts with the same employer), record the question in the open-question register with both readings, default to the statutory seniority of art. 37/4 and let the company's administrator record its own value; keep the wage-scale limb as binding. Consider splitting the seniority rule and the probation rule into separate propositions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Reviewer A is right on the texts: art. 37/3 of the Employment Contracts Act (in force 1 January 2014) bars a joint-committee agreement from deviating from the art. 37/2 notice periods; art. 37/4 takes seniority as uninterrupted service with the same undertaking (plus up to one year of agency work); arts. 67-69 of the Act of 26 December 2013 apply conventional rules only to the first part (seniority at 31 December 2013) of notice for pre-2014 contracts; arts. 9 and 51 of the 1968 Act put mandatory statute above the agreement. Reviewer B's PASS did not address these articles. Title and action no longer present the notice limb as a current obligation; a fourth timing entry sets the statutory seniority as the default for notices from 1 January 2014 and leaves the agreement's remaining effect on notice unknown; an unresolved CONFLICTS_WITH reference names arts. 37/2-37/4 and 67-69 (no proposition records them yet). Not deleted or ended: the wage-scale limb stands. The open-question register entry suggested under D-047877e9 was not created (register outside this session's scope).",
+          "resolutionEvidence": [
+            "p-1f301fb5cb41c4ecdc16a91e",
+            "p-48db36317e5d7756c02bcdec",
+            "p-121cac168b882ef0e255ed53",
+            "p-685c522352731d4143c80b7f",
+            "p-4d493570f69d3307b88bc988",
+            "p-bc10252bc45e4d02fd929953",
+            "p-920f95048c6992602c4a3b16"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] The title states the probation rule ('no new probationary period') as a current rule, while the timing entry correctly records that from 1 January 2014 probation clauses no longer exist except for contracts that began earlier (art. 71 of the Act of 26 December 2013). Two independently amendable rules (seniority and probation) with different currency are combined.",
+          "id": "f2",
+          "evidenceIds": ["e6", "e7", "e8", "e9", "e12"],
+          "proposedCorrection": "Split the probation rule into its own proposition marked historical for contracts begun from 1 January 2014, or say so in the title.",
+          "rootCause": "COMPOUND",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Title now states that the probation limb concerns only contracts begun before 2014 and that the notice limb is governed by statute from 1 January 2014; not split, as the proposed correction allowed a title fix.",
+          "resolutionEvidence": ["p-2185028e0bced4241a3cb164", "p-1f301fb5cb41c4ecdc16a91e"]
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "passages": [],
+      "unreadSources": [
+        "Wording of art. 48 of the Employment Contracts Act before its repeal; case law on art. 37/4 and successive fixed-term contracts (not archived)"
+      ],
+      "notes": "Improved; see findings."
+    },
+    {
+      "propositionId": "lk-c04b75c5-817c-4236-9627-4ad593b13db5",
+      "inputSha256": "935e2f729f383d5a4e9d396f16d6fa28b95c60603051aa3f0b4c54b5d924a59d",
+      "outputSha256": "8468864fc6a7c5ee9d7f24827b08978eb1565faad03317ca3e76dc7527594a6b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/6",
+          "explanation": "[Opus a f1] The last limitation says that, without a royal decree making agreement 199091/CO/124 generally binding, the EUR 6.00 and 3.25 meal allowances 'bind only employers bound through a signatory organisation; for other employers the generally binding amounts remain EUR 5.5 and 2.75'. That omits art. 26 of the Act of 5 December 1968 (archived, collective-agreements-act-1968 passage p-a697d61c3b1144682431b98f): the clauses of a joint-committee agreement on individual relations between employer and worker also bind all other employers and workers within the committee's jurisdiction and the agreement's scope, unless the individual employment contract contains a contrary written clause, from fifteen days after the Gazette notice of art. 25. The meal allowance is such an individual-relations clause, and the Gazette notice of 23 April 2026 (archived cao-deposit-notice-2026-04-23, passage p-6d2c84fc3e7501fffe8a074b) lists 199091/CO/124 (ready-mixed concrete undertakings, in force 1 April 2026). For a non-member employer the new amounts therefore apply from 8 May 2026 unless the written individual contract says otherwise; the binding status changes who can be bound and how it is enforced, not simply 'members only'. The 10%/25% supplements, the 2006 wording and the art. 32 analysis (binding from 3 July 2007 at the earliest) were checked and are correct.",
+          "id": "f1",
+          "evidenceIds": ["e6", "e7", "e16", "e17", "e21"],
+          "proposedCorrection": "Rewrite the limitation: 199091 is not generally binding (no royal decree archived); under art. 19 it binds signatory organisations' member employers from 1 April 2026, and under art. 26 its individual-relations clauses (the art. 11 meal allowance) also bind other PC 124 ready-mixed concrete employers from fifteen days after the Gazette notice of 23 April 2026 unless the written individual contract contains a contrary clause; cite art. 26 and the deposit notice as evidence and drop 'bind only employers bound through a signatory organisation'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in the archived texts: art. 26 of the Act of 5 December 1968 extends a joint-committee agreement's clauses on individual relations to all other employers and workers in the committee's jurisdiction and the agreement's scope, unless the individual contract contains a contrary written clause, from fifteen days after the art. 25 Gazette notice; the notice of 23 April 2026 lists 199091/CO/124 (ready-mixed concrete, amending 080435, from 1 April 2026). Added a third timing entry (arts. 19, 25, 26, 32, 51; notice evidence), an exception for workers with a contrary written contract clause (generally binding 2006 amounts EUR 5.5/2.75 remain the minimum), reworded title and action, and marked the two earlier 'members only' statements as corrected. Presented as a supplementary effect (rank 5 in art. 51), not general binding force; no compliance claimed.",
+          "resolutionEvidence": [
+            "p-a697d61c3b1144682431b98f",
+            "p-384076158ee5caffb9ca3388",
+            "p-7e368a41bca44b22b1a24544",
+            "p-920f95048c6992602c4a3b16",
+            "p-4bb5229775520e720cd4d5be",
+            "p-6d2c84fc3e7501fffe8a074b"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations/6",
+          "explanation": "[Opus b f1] The limitations state that, without a royal decree for 199091/CO/124, the EUR 6.00/3.25 (and 6.50/3.75) amounts 'bind only employers bound through a signatory organisation; for other employers the generally binding amounts remain EUR 5.5 and 2.75'. That omits art. 26 of the Act of 5 December 1968 (collective-agreements-act-1968, p-a697d61c3b1144682431b98f): clauses of a joint-committee agreement on individual employer-worker relations, such as this meal allowance, also bind all other employers and workers of the committee within the agreement's scope from 15 days after the Gazette notice of deposit, unless the individual employment contract contains a written contrary clause. The notice for 199091/CO/124 (ready-mixed concrete, valid from 1 April 2026) is archived in the Gazette notice of 23 April 2026 (cao-deposit-notice-2026-04-23, p-6d2c84fc3e7501fffe8a074b). So for a non-member ready-mix employer the new amounts apply by default, not the 2006 amounts, unless a written contrary contract clause exists; this changes a P0 financial amount for those employers.",
+          "id": "f2",
+          "evidenceIds": ["e6", "e15", "e16", "e17", "e21"],
+          "proposedCorrection": "Replace the binding-scope sentences: 199091/CO/124 binds signatory organisations' members from 1 April 2026 (art. 19); its art. 11 amounts also bind other PC 124 ready-mixed concrete employers from 15 days after the Gazette deposit notice of 23 April 2026 (art. 26), unless the worker's individual contract contains a written contrary clause; only for such a contract do the generally binding 2006 amounts (EUR 5.5 and 2.75, RD 18 May 2008) remain the minimum. Cite p-a697d61c3b1144682431b98f and p-6d2c84fc3e7501fffe8a074b.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Same correction as reviewer A f1: art. 26 effect from fifteen days after the 23 April 2026 notice, unless a contrary written clause in the individual contract; for such a contract the generally binding 2006 amounts remain the minimum.",
+          "resolutionEvidence": [
+            "p-a697d61c3b1144682431b98f",
+            "p-6d2c84fc3e7501fffe8a074b",
+            "p-4bb5229775520e720cd4d5be",
+            "p-920f95048c6992602c4a3b16"
+          ]
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "passages": [],
+      "unreadSources": ["Royal decree making 199091/CO/124 generally binding (none found)"],
+      "notes": "Improved; see findings."
+    },
+    {
+      "propositionId": "lk-c19b412f-f125-42ea-ad4e-25c0357fe0fd",
+      "inputSha256": "a63fb11bef488fbd14302b1bc430be4c9e2c817e90186390486d320b854a79dd",
+      "outputSha256": "d9a9d73d4d2a8fbf9614a5d73085f460c82347b71fb1cc3d626a6ff32ac8f9c3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] Not generally binding yet: the limitation says only that the agreement is 'not shown to be generally binding', without saying whom it binds meanwhile. Under art. 19 of the Act of 5 December 1968 (collective-agreements-act-1968, p-384076158ee5caffb9ca3388) it binds the signatory organisations, their member employers and all workers of a bound employer from 1 November 2026; under art. 26 (p-a697d61c3b1144682431b98f) its clauses on individual relations also bind the other employers and workers of PC 124 within its scope from 15 days after the Gazette deposit notice (archived cao-deposit-notice-2026-08-17, p-d7775e56fefc91e4569c3343), unless the individual employment contract contains a written contrary clause; a binding royal decree, which art. 32 lets take effect up to one year back, would remove that opt-out. Not material to the claims, which follow the text.",
+          "id": "f1",
+          "proposedCorrection": "Add to the binding-status limitation: until a royal decree is published the agreement binds under art. 19 (signatories' members) and, for its individual-relations clauses, under art. 26 of the Act of 5 December 1968 (other PC 124 employers, 15 days after the Gazette notice of 17 August 2026, unless a written contrary clause in the individual contract).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified arts. 19 and 26 of the 1968 Act and the 17 August 2026 deposit notice listing 200903/CO/124 (validity 1 November 2026 to 31 December 2028); added an LR5 limitation on whom the agreement binds until generally binding, noting that which clauses are individual-relations clauses is not settled. No claim changed.",
+          "resolutionEvidence": [
+            "p-384076158ee5caffb9ca3388",
+            "p-a697d61c3b1144682431b98f",
+            "p-d7775e56fefc91e4569c3343"
+          ]
+        }
+      ],
+      "changeKind": "NON_MATERIAL",
+      "passages": [],
+      "unreadSources": [],
+      "notes": "Improved; see findings."
+    },
+    {
+      "propositionId": "lk-c3dc6a5e-5961-48aa-a30c-6aa198fe2426",
+      "inputSha256": "dcd55a2ce72486cbce42c3262a075019690db65d2f81d993288cfff06be46e2e",
+      "outputSha256": "d1e3bc39980c329c3231bdb8538856c6cc2b43754987d3e16354a6172a649bbf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] Not generally binding yet: the limitation says only that the agreement is 'not shown to be generally binding', without saying whom it binds meanwhile. Under art. 19 of the Act of 5 December 1968 (collective-agreements-act-1968, p-384076158ee5caffb9ca3388) it binds the signatory organisations, their member employers and all workers of a bound employer from 1 November 2026; under art. 26 (p-a697d61c3b1144682431b98f) its clauses on individual relations also bind the other employers and workers of PC 124 within its scope from 15 days after the Gazette deposit notice (archived cao-deposit-notice-2026-08-17, p-d7775e56fefc91e4569c3343), unless the individual employment contract contains a written contrary clause; a binding royal decree, which art. 32 lets take effect up to one year back, would remove that opt-out. Not material to the claims, which follow the text.",
+          "id": "f1",
+          "proposedCorrection": "Add to the binding-status limitation: until a royal decree is published the agreement binds under art. 19 (signatories' members) and, for its individual-relations clauses, under art. 26 of the Act of 5 December 1968 (other PC 124 employers, 15 days after the Gazette notice of 17 August 2026, unless a written contrary clause in the individual contract).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified arts. 19 and 26 of the 1968 Act and the 17 August 2026 deposit notice listing 200903/CO/124 (validity 1 November 2026 to 31 December 2028); added an LR5 limitation on whom the agreement binds until generally binding, noting that which clauses are individual-relations clauses is not settled. No claim changed.",
+          "resolutionEvidence": [
+            "p-384076158ee5caffb9ca3388",
+            "p-a697d61c3b1144682431b98f",
+            "p-d7775e56fefc91e4569c3343"
+          ]
+        }
+      ],
+      "changeKind": "NON_MATERIAL",
+      "passages": [],
+      "unreadSources": [],
+      "notes": "Improved; see findings."
+    },
+    {
+      "propositionId": "lk-5c310816-4b14-4b71-a387-b8a6f34ce1ab",
+      "inputSha256": "0970d3ab08e429e3321f346e14872c7ba4e75807bd42d667cb4981f9f705fb89",
+      "outputSha256": "0970d3ab08e429e3321f346e14872c7ba4e75807bd42d667cb4981f9f705fb89",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "unreadSources": [],
+      "notes": "Outside the edit scope of this improver; unchanged."
+    },
+    {
+      "propositionId": "lk-510c865b-c1e9-480f-b076-0cf8d9f5900f",
+      "inputSha256": "53222784817bb814d2054765b3ea63cbb1b510b2cb9473b75dbfab0df58a6d07",
+      "outputSha256": "53222784817bb814d2054765b3ea63cbb1b510b2cb9473b75dbfab0df58a6d07",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "unreadSources": [],
+      "notes": "Outside the edit scope of this improver; unchanged."
+    },
+    {
+      "propositionId": "lk-d03882f8-bb29-492e-a7de-9e1d0e1bcd09",
+      "inputSha256": "c3f480616141bab3718152033064b5d2354fe6a49de9c478d09553a4251ed00d",
+      "outputSha256": "d436354ac77afbe94cf109cb9b798d4749b899adace43ba5af7286ae01481dbe",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f1] Timing is empty, so the proposition gives no validity period for the 2011 wording it quotes. Its limitations correctly say that FOD WASO's posting sheet (guidance) attributes the special-work supplements to a PC 124 agreement of 12 June 2014 (123049/CO/124) in force from 1 July 2014, which is not archived, so whether the 2011 chapter 10 wording is the version in force is unknown. The two archived 12 June 2014 agreements read here (123026 and 123570) replace chapters III, IV, IX, XI, XIV, XVI and XVII only, so they do not settle chapter X.",
+          "id": "f1",
+          "evidenceIds": ["e1", "e16"],
+          "proposedCorrection": "Add a timing entry: art. 22-24 of the 2011 agreement in force from 1 January 2011 (generally binding); from 1 July 2014 the wording in force depends on agreement 123049/CO/124, not archived, so currency is unknown. Add 123049 and its binding decree to docs/texts-to-download.md.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Timing entry added (2011 text from 1 January 2011; currency from 1 July 2014 unknown pending 123049). Adding 123049 to docs/texts-to-download.md was not done (outside this session's edit scope); recorded as an unresolved reference instead.",
+          "resolutionEvidence": ["p-d46be5e39404138ca48880dd", "p-f2ad57b0bf83df9a11db3621"]
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "[Opus b f1] All claims rest on art. 22-24 (chapter X) of the 2011 agreement 106851/CO/124. The posting sheet (guidance, p-f2ad57b0bf83df9a11db3621, p-ab2d696b6c32661e6a9302ee, p-d462fa77aca15a4ce58f3444) attributes these special-work supplements and the 50% cap to a separate PC 124 agreement of 12 June 2014 (123049/CO/124, RD 10 April 2015, Gazette 6 May 2015) in force from 1 July 2014, the same day the sibling agreements 123026 and 123570 replaced other chapters of the 2011 agreement. That agreement and its decree are not archived, so the wording in force (including the 'not intended to compensate danger' sentence used in the title and first condition, which the sheet does not reproduce) is unknown. The limitation records this, but a P0 financial entitlement stated in the present tense cannot pass while the instrument in force is unread.",
+          "id": "f2",
+          "evidenceIds": ["e16", "e17"],
+          "proposedCorrection": "Archive and read 123049/CO/124 and its binding decree; if it replaced chapter X of the 2011 agreement from 1 July 2014, cite its arts. 2-4 for the rows, percentages, purpose sentence and 50% cap, add an art. 32 timing entry, and mark the 2011 text as history; until then keep the record as research with the 2011 text stated as possibly superseded.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Agreement 123049/CO/124 and its binding royal decree are still not archived, so the wording in force from 1 July 2014 cannot be read and the source gap stays open. Under review-protocol line 61 a record with unknown currency may stay as research with explicit scope but never as a validated current obligation; the record now meets that: title, actor and action framed as the 2011 text; timing entry; schema 1.2.0 legalValidity (entryIntoForce 2011-01-01 KNOWN, applicationUntil UNKNOWN), coverage.dependencies UNKNOWN, lifecycle ACTIVE with reason, unresolved DEPENDS_ON reference naming 123049 and the royal decree of 10 April 2015 as missing source; posting-sheet passages cited as evidence (guidance). Checked the replacement clauses of the four archived 12 June 2014 agreements: they replace chapters 2-9, 11 and 14-17 of the 2011 agreement, not chapter 10 - recorded, but it does not settle currency. The underlying gap (read 123049) remains for a later research step.",
+          "resolutionEvidence": [
+            "p-f2ad57b0bf83df9a11db3621",
+            "p-d462fa77aca15a4ce58f3444",
+            "p-d46be5e39404138ca48880dd",
+            "p-069a7d65cf9989efc6ed0de6",
+            "p-217e707b42c30b48cca0c5cc",
+            "p-698215664c3a50b2aa2e7747",
+            "p-898cb4f327f3aeec17cd45a1"
+          ]
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "passages": [],
+      "unreadSources": [
+        "PC 124 collective agreement of 12 June 2014 (123049/CO/124) on wage supplements for special work and the royal decree of 10 April 2015 making it generally binding (not archived)"
+      ],
+      "notes": "Improved; see findings."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

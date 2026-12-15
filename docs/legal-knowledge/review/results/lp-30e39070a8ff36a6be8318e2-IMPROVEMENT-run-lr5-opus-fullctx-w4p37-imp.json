@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-30e39070a8ff36a6be8318e2",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w4p37-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ffbf311a022d47042f0a1434718587b1894e7848",
+  "startedAt": "2026-12-11T23:55:21Z",
+  "completedAt": "2026-12-11T23:57:30Z",
+  "assigned": ["lk-2ddce50b-e64a-4b69-b877-cfe99d5a6998"],
+  "items": [
+    {
+      "propositionId": "lk-2ddce50b-e64a-4b69-b877-cfe99d5a6998",
+      "inputSha256": "8a40ac26af975360f8c44d14a474d444d4661eab722a9ac9386ce8877f4b1a24",
+      "outputSha256": "a3bd8aa049cf734f57b097d18fff530f379e8107a70aca94b5dcc05a217de116",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] The art. 40 § 3 route (other centres with a Constructiv recognition) is stated without limit, but for digital training the same CAO excludes it: art. 29 says a digital training qualifies for sector support only if given by a centre with structural sector recognition within the meaning of art. 40 § 1, and art. 33 § 2 allows the art. 38-39 interventions only for digital trainings meeting that chapter's conditions (art. 32 also requires Constructiv recognition of the digital modules).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add to the exception that the § 3 route does not apply to digital training (arts. 29, 32, 33 § 2).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived CAO: art. 29 (p-eef3771984463551c03ab672) limits sector support for digital training to centres with structural sector recognition within the meaning of art. 40 § 1; art. 32 (p-17881dc80a0a02a7e6d4c7a5) requires Constructiv recognition of the digital modules; art. 33 § 2 (p-53ed9a995914087194b61d69) admits only digital trainings meeting that chapter's conditions to the art. 38-39 interventions. The exception now states this, with verbatim evidence e7-e10; title rewritten accordingly; dated LR5 limitation added; review set to null.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "p-eef3771984463551c03ab672",
+            "p-17881dc80a0a02a7e6d4c7a5",
+            "p-53ed9a995914087194b61d69"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title says sector support applies 'only' to training by recognised centres (art. 40 §§ 1 and 3). Art. 40 § 2, which the record leaves out, also applies the art. 39 § 2 remboursement-subrogation system to in-company training hours that qualify for regional or community intervention, so 'only' overstates the restriction.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Drop 'only' or add an exception or limitation citing art. 40 § 2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in passages p-9bc6f18d92d2fd75a790d9b3 and p-1ab6c7e8bd6c849da226292c (art. 40 § 2, continuing into the passage labelled art. 39). 'Only' removed from the title; a limitation records art. 40 § 2 as not covered, including the exclusion of employers owing Constructiv, and leaves its relation to §§ 1 and 3 unknown.",
+          "resolutionEvidence": ["p-9bc6f18d92d2fd75a790d9b3", "p-1ab6c7e8bd6c849da226292c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a7997c632725b28a88f3fb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-305310cd15881806304c1f95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eef3771984463551c03ab672",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17881dc80a0a02a7e6d4c7a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53ed9a995914087194b61d69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc6f18d92d2fd75a790d9b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ab6c7e8bd6c849da226292c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 12 August 2024 making the 26 June 2023 training CAO binding (named in the source title, not archived)"
+      ],
+      "notes": "MAJOR verified and resolved (digital-training limit on the art. 40 § 3 route); MINOR resolved (title no longer says 'only', art. 40 § 2 recorded as uncovered). Winter training (art. 41 § 2) is a separate regime outside arts. 38-39 and was not added. Review null.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ]
+}

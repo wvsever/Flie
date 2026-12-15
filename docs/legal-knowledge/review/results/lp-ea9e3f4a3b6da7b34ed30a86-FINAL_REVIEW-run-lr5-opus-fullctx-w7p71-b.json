@@ -1,0 +1,456 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ea9e3f4a3b6da7b34ed30a86",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w7p71-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ab70bb7bd3ef2cba9c137c07b66bef472591f205",
+  "startedAt": "2026-12-12T01:12:01Z",
+  "completedAt": "2026-12-12T01:14:30Z",
+  "assigned": [
+    "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+    "lk-72747e17-681b-444b-afae-a33dd8e23edc",
+    "lk-9de34325-7eaf-4a0b-8af3-506b18cb2e9f",
+    "lk-ad315efe-6d5d-4c45-8f11-c0b0ccc73672",
+    "lk-abd95904-7ee4-47cf-905d-4169aba39be0",
+    "lk-0701aa37-7621-499d-ac87-b74a2fa0608f",
+    "lk-0f5d6242-89f2-4bc3-b80d-c0f433a14b56",
+    "lk-43246147-c5d2-4f78-bd91-ed50c6db27ca",
+    "lk-4954f3a4-6923-4429-90c3-ab96391da3b5",
+    "lk-4f516d9d-fa95-46a2-809a-b8ec56cba63a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+      "inputSha256": "09c1a4a0457bb9a98b6a57572b35a369678a1637b66588bddb390fad02b0dc5b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The record says the royal decree fixing the certificate validity is not archived and states the 20 days on RSZ guidance only (timing[0], limitations[0], [3], [5]). Royal decree of 20 December 2019 (royal-decree-2019-12-20), art. 5, archived, provides that the certificate of art. 55, § 5, second paragraph, is valid for twenty days following its issue by the competent receiver; the decree entered into force on 1 January 2020 (art. 22). The value is the same, so no company would pay differently, but under D-047877e9 the 20 days is a legal default, not a guidance-only value, and sibling record lk-72747e17 already cites it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e11"],
+          "proposedCorrection": "Cite royal-decree-2019-12-20 art. 5 (p-dbdfa269947dca0a504f4077) for the 20-day validity as the binding value set under art. 55, § 5; keep RSZ's FAQ and circular 2024/C/88 as concordant guidance; remove the statements that the decree was not archived or located.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-950a1d0cbbf0d17303d83c3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15bee4ef2a912785b70b9baa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09cd636441a49a7fcd17daae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0efd8e5d3aecc5d521db4e14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07125259ff11e2a43ec71a65",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "09c1a4a0457bb9a98b6a57572b35a369678a1637b66588bddb390fad02b0dc5b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company as principal or contractor paying a (sub)contractor for art. 53, 1° works (construction works under art. 20, § 2 RD no. 1 VAT).",
+        "blind": true
+      },
+      "notes": "Statutory steps of art. 55, § 5 and the guidance/law threshold conflict are correctly separated. The 20-day validity is however binding law in an archived instrument, not guidance only (MINOR f1)."
+    },
+    {
+      "propositionId": "lk-72747e17-681b-444b-afae-a33dd8e23edc",
+      "inputSha256": "ae0f17a4acd96abcc5d449acf45f8a9f647d9a324b95f2034a26477041814379",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ae0f17a4acd96abcc5d449acf45f8a9f647d9a324b95f2034a26477041814379",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company as principal or contractor paying a (sub)contractor for art. 53, 1° works (construction works under art. 20, § 2 RD no. 1 VAT).",
+        "blind": true
+      },
+      "notes": "Quotes match art. 55, § 5; 7,143 euro 'hoger dan of gelijk aan' boundary, one-month term, 15% excl. VAT and RD 2019-12-20 art. 5 (20 days) verified in archive. No amending act of art. 55 found among archived acts."
+    },
+    {
+      "propositionId": "lk-9de34325-7eaf-4a0b-8af3-506b18cb2e9f",
+      "inputSha256": "3686b0b31f7e472d8f952adb2e2acc091c892c8a4729551fcdef49974bbca114",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The trigger is that the payee 'has fiscal and non-fiscal debts at the moment of payment', with § 3 as the only exception. Art. 53, first paragraph, 5°, last sentence, of the same code (recovery-code-art-53, which defines the terms 'for the application of arts. 54 to 59') provides that sums covered by a correctly respected payment plan and debts suspended during judicial reorganisation (Code of Economic Law, book XX) are not debts within the meaning of arts. 54 to 59; 5° also includes unpaid art. 54 joint-liability amounts and foreign tax claims under recovery assistance. A company reading this record would withhold 15% from a (sub)contractor whose only debts are under a respected payment plan, which the law does not require. The definition is already recorded in lk-bf226084-6a40-4352-97fa-36af425ea03b, but this record neither states the carve-out nor links it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a condition/exception citing recovery-code-art-53 (art. 53, first paragraph, 5°): 'debts' means fiscal and non-fiscal debts as defined there, excluding sums under a correctly respected payment plan and debts suspended in judicial reorganisation, and including unpaid art. 54 joint-liability amounts and assisted foreign tax claims; add a DEPENDS_ON (or DEFINES-target) relationship to lk-bf226084-6a40-4352-97fa-36af425ea03b with its digest; note that in practice the FPS Finance database of art. 55, § 5 has evidential value for establishing the debts.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0efd8e5d3aecc5d521db4e14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09cd636441a49a7fcd17daae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3686b0b31f7e472d8f952adb2e2acc091c892c8a4729551fcdef49974bbca114",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company as principal or contractor paying a (sub)contractor for art. 53, 1° works (construction works under art. 20, § 2 RD no. 1 VAT).",
+        "blind": true
+      },
+      "notes": "Text of §§ 1-3 correctly quoted, but the trigger omits the art. 53, 5° definition carve-outs (MAJOR f1)."
+    },
+    {
+      "propositionId": "lk-ad315efe-6d5d-4c45-8f11-c0b0ccc73672",
+      "inputSha256": "9d0ab784912e65fe316a887738187018eabbce14e31f1b8a446893928179734f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09cd636441a49a7fcd17daae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0efd8e5d3aecc5d521db4e14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9d0ab784912e65fe316a887738187018eabbce14e31f1b8a446893928179734f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company as principal or contractor paying a (sub)contractor for art. 53, 1° works (construction works under art. 20, § 2 RD no. 1 VAT).",
+        "blind": true
+      },
+      "notes": "Both paragraphs of § 4 correctly rendered; release limited to art. 54, §§ 1 and 2 as the text says. Art. 54 (amended 10 Feb 2026, art. 35, only the Civil Code cross-reference in § 3) checked; no change to § 4 effect."
+    },
+    {
+      "propositionId": "lk-abd95904-7ee4-47cf-905d-4169aba39be0",
+      "inputSha256": "e0436c47fe2952471b7bf9633c4b23274e1339f4cf518c49ad018e15d907ed07",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-54dfe4105857b24085801843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82386ce7af8b966824855dbc",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e0436c47fe2952471b7bf9633c4b23274e1339f4cf518c49ad018e15d907ed07",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a Belgian construction company working for private natural-person clients: those clients are outside arts. 54-55, while the company's own duties towards its subcontractors remain.",
+        "blind": true
+      },
+      "notes": "Art. 58 quote and 1 January 2020 entry into force verified; 'in de mate dat' and contractor's own obligations correctly bounded."
+    },
+    {
+      "propositionId": "lk-0701aa37-7621-499d-ac87-b74a2fa0608f",
+      "inputSha256": "37d6da7073bccb7fd389edee0c6619b6b48c3ccf6de8c778b503ab26db31b115",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c965d1374b1549b8d5246d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39545a52db508118056192e9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-043dc82d3e2cb88de31fdf2c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "37d6da7073bccb7fd389edee0c6619b6b48c3ccf6de8c778b503ab26db31b115",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company as principal or (sub)contractor making or receiving art. 30bis/30ter, § 4 withholdings for construction works.",
+        "blind": true
+      },
+      "notes": "Last paragraph of art. 23 quoted correctly; power ('kan') and its limits honestly stated; 2013 amendment marker verified."
+    },
+    {
+      "propositionId": "lk-0f5d6242-89f2-4bc3-b80d-c0f433a14b56",
+      "inputSha256": "68c64b0e08f5731e3cf545f6f75837370487cd31b07d267b92b3b4d9eb531d72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c965d1374b1549b8d5246d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-043dc82d3e2cb88de31fdf2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39545a52db508118056192e9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "68c64b0e08f5731e3cf545f6f75837370487cd31b07d267b92b3b4d9eb531d72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company as principal or (sub)contractor making or receiving art. 30bis/30ter, § 4 withholdings for construction works.",
+        "blind": true
+      },
+      "notes": "Art. 23 paragraphs 1-4 correctly rendered including the 'Staatsrekening' amendment (in force 15-12-2025) and the 20-day certificate; RSZ structured-communication practice kept as guidance. No later amendment found in archived Programme Act 2026."
+    },
+    {
+      "propositionId": "lk-43246147-c5d2-4f78-bd91-ed50c6db27ca",
+      "inputSha256": "db43a5f072827069f981790a0dba9b62858f984d45fb260e8ffbffc5a180e829",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-367d1b5ba568b7eb4d93d588",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c239040729e2b95b2c9be4ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08b87a9e9be09a817c70876d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "db43a5f072827069f981790a0dba9b62858f984d45fb260e8ffbffc5a180e829",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company as principal or (sub)contractor making or receiving art. 30bis/30ter, § 4 withholdings for construction works.",
+        "blind": true
+      },
+      "notes": "Art. 25, § 2 correctly rendered; term reference to § 1 accurate."
+    },
+    {
+      "propositionId": "lk-4954f3a4-6923-4429-90c3-ab96391da3b5",
+      "inputSha256": "c4065132ac6b66b642115d634d3efd2aedde79b297d2f8899c5ad1d2896452d7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d07bbd445e2ccfcaf7eae58f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91cc5fa85dbcef46cd323464",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a58ee9a241d0e336461f9c4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eba5bf61355d7d25f421031b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39545a52db508118056192e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afa8aedf26663a8db348c936",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c4065132ac6b66b642115d634d3efd2aedde79b297d2f8899c5ad1d2896452d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Historical text only; the KB/WIB 92 provisions were repealed from 1 January 2020 by RD 20 December 2019 art. 18, so it does not apply as current law.",
+        "blind": true
+      },
+      "notes": "Historical status verified: RD 2019-12-20 art. 18 repeals KB/WIB 92 arts. 207-209, in force 1 January 2020 (art. 22); the listed differences with RD 2019-12-20 arts. 4-6 checked in the archive."
+    },
+    {
+      "propositionId": "lk-4f516d9d-fa95-46a2-809a-b8ec56cba63a",
+      "inputSha256": "41d2c4b799c830c49e7fe02aae2dc141bb4985f877f587c69b28cc0f38d7dc39",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c239040729e2b95b2c9be4ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a54ee50b6b3feac572865b74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-367d1b5ba568b7eb4d93d588",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "41d2c4b799c830c49e7fe02aae2dc141bb4985f877f587c69b28cc0f38d7dc39",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company as principal or (sub)contractor making or receiving art. 30bis/30ter, § 4 withholdings for construction works.",
+        "blind": true
+      },
+      "notes": "All three paragraphs of art. 25, § 1 verified, including the start-of-term limits and the investigation bar; no amendment marker."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

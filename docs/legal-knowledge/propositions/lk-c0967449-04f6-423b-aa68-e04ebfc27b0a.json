@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-c0967449-04f6-423b-aa68-e04ebfc27b0a",
+  "kind": "obligation",
+  "title": "RSVZ allocates a withheld amount to the social insurance funds holding the debts and forwards it within 10 working days",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "royal-decree-2024-07-17",
+      "sourceSha256": "d117f5639e4086e63b30f95617c7f4d386ee3b499604aab7844b9032e955bb5b",
+      "passageId": "p-b9d6773462014da9695788aa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Indien het overgeschreven bedrag gelijk is aan of meer bedraagt dan het bedrag van de sociale schulden"
+    },
+    {
+      "id": "e2",
+      "sourceId": "royal-decree-2024-07-17",
+      "sourceSha256": "d117f5639e4086e63b30f95617c7f4d386ee3b499604aab7844b9032e955bb5b",
+      "passageId": "p-b9d6773462014da9695788aa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "gebeurt de overschrijving naar elk betrokken sociaal verzekeringsfonds ten belope van het bedrag van de sociale schulden bij dat sociaal verzekeringsfonds."
+    },
+    {
+      "id": "e3",
+      "sourceId": "royal-decree-2024-07-17",
+      "sourceSha256": "d117f5639e4086e63b30f95617c7f4d386ee3b499604aab7844b9032e955bb5b",
+      "passageId": "p-b9d6773462014da9695788aa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Indien het overgeschreven bedrag minder bedraagt dan het bedrag van de sociale schulden"
+    },
+    {
+      "id": "e4",
+      "sourceId": "royal-decree-2024-07-17",
+      "sourceSha256": "d117f5639e4086e63b30f95617c7f4d386ee3b499604aab7844b9032e955bb5b",
+      "passageId": "p-443122627e71cf3172e5c7c5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "gebeurt de overschrijving naar elk betrokken sociaal verzekeringsfonds naar evenredigheid van het bedrag van zijn vordering."
+    },
+    {
+      "id": "e5",
+      "sourceId": "royal-decree-2024-07-17",
+      "sourceSha256": "d117f5639e4086e63b30f95617c7f4d386ee3b499604aab7844b9032e955bb5b",
+      "passageId": "p-443122627e71cf3172e5c7c5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De overschrijving bedoeld in de vorige paragrafen gebeurt door het Rijksinstituut binnen de 10 werkdagen na ontvangst van de bedragen en van de inlichtingen bedoeld in artikel 53bis/2, tweede lid."
+    },
+    {
+      "id": "e6",
+      "sourceId": "royal-decree-2024-07-17",
+      "sourceSha256": "d117f5639e4086e63b30f95617c7f4d386ee3b499604aab7844b9032e955bb5b",
+      "passageId": "p-443122627e71cf3172e5c7c5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze termijn wordt met tien werkdagen verlengd indien het Rijksinstituut bijkomende inlichtingen of de voorlegging van documenten opvraagt"
+    }
+  ],
+  "actor": {
+    "text": "The National Institute for the Social Insurance of the Self-Employed (RSVZ/INASTI), art. 53bis/3.",
+    "evidenceIds": ["e5"]
+  },
+  "action": {
+    "text": "Forwards the withheld amount to the social insurance fund(s) with which the contractor or subcontractor has social debts.",
+    "evidenceIds": ["e2", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "If the amount equals or exceeds the social debts, each fund receives up to the amount of the debt owed to it.",
+      "evidenceIds": ["e1", "e2"]
+    },
+    {
+      "text": "If the amount is less than the social debts, it is split among the funds in proportion to each fund's claim (a single fund receives the whole amount).",
+      "evidenceIds": ["e3", "e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Within 10 working days of receiving the amounts and the information of art. 53bis/2, second paragraph.",
+      "evidenceIds": ["e5"]
+    },
+    {
+      "text": "Extended by ten working days when RSVZ asks for additional information or documents.",
+      "evidenceIds": ["e6"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "10 working days, plus 10 working days on a request for more information.",
+      "evidenceIds": ["e5", "e6"]
+    }
+  ],
+  "limitations": [
+    "Justel copy of the royal decree of 17 July 2024 saved on 4 December 2026; consolidated text, later amendments and the authentic Gazette publication of 26 July 2024 were not verified.",
+    "This allocation is internal to RSVZ and the funds; it does not by itself create a duty for the withholding party. Treatment of any surplus is in art. 53bis/4.",
+    "Research proposition only, not legal advice; empty arrays do not establish absence of conditions or exceptions. No executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-declarations-of-works-2007-2019-and-rsvz-withholding"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
+    "propositionSha256": "1146b69b86d19ee49f22ebeca6029f576b1621f9dd0250904253e2bab1ec5b77",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: read art. 53bis/3 as inserted by the royal decree of 17 July 2024; the quotes support allocation to the funds and the 10-plus-10 working-day term. It binds RSVZ but explains how a withheld amount is applied to a contractor company's own debts."
+  }
+}

@@ -1,0 +1,850 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-98635e07cfe760d386f75ce0",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w6p61-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e0a10159fd714001b83bca7036df68ad2847feb9",
+  "startedAt": "2026-12-12T00:46:21Z",
+  "completedAt": "2026-12-12T00:49:48Z",
+  "assigned": [
+    "lk-79fb9466-be53-4844-bf4d-8cd297f01657",
+    "lk-ac0a9482-11ca-4091-ab88-76af187ee4b3",
+    "lk-ddbab3dc-97a1-4ecf-a319-6808f172b42d",
+    "lk-35b121b4-28a4-4735-8f67-c25f279fa0ba",
+    "lk-429928d6-6cc8-4a85-93ea-a513fdabc641",
+    "lk-5c2a9c8f-ea53-46e0-a27c-35bd080df9ac",
+    "lk-5d513030-cd9f-43d8-b5c0-69ab269a5ff0",
+    "lk-78b0ec4a-f7b8-431f-a8a5-15d539f756f6",
+    "lk-7adc52ab-5c89-44bd-9265-a70d04946de3",
+    "lk-88434593-6337-457f-91b4-3de21c9dd3c0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-79fb9466-be53-4844-bf4d-8cd297f01657",
+      "inputSha256": "4dcdecb080cae7604f802f238b3a645d8db3eda94f79a47186da312eaf2d7523",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1db3c3d98a6293750a5dd983",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b60b0cb5a9bb563c4311a5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27c2e51343f7ce75089fcc09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb9b98830cf8341554c19cd8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4dcdecb080cae7604f802f238b3a645d8db3eda94f79a47186da312eaf2d7523",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Wage Protection Act art. 1 applies to all employers and workers, including construction firms; art. 11 is unqualified except for commercial representatives.",
+        "blind": true
+      },
+      "notes": "Art. 11 and 12 checked against archived Justel text; art. 9bis (catch-up rest at end of contract paid under art. 11) and art. 47bis (payment in breach of art. 11 paras 2-3 deemed unpaid) read; art. 5 giro rule read. No derogation changing the deadline found."
+    },
+    {
+      "propositionId": "lk-ac0a9482-11ca-4091-ab88-76af187ee4b3",
+      "inputSha256": "a24cff6a27a866d42dbc7357dca106c01f2f7f58a550bbc65e3335fe347be87a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Hours that Labour Act art. 26bis takes out of the averaging, namely voluntary overtime under art. 25bis (excluded from the average by art. 26bis § 1) and the up to 91 hours (raisable to 130 or 143) a worker asks under art. 26bis § 2bis not to count, give no recovery rest. Their normal wage is therefore not deferred under art. 9bis § 1 and follows the ordinary art. 9 pay dates. The record says 'each hour above 40' without this carve-out, which could lead a payroll export to defer pay for those hours. Also note that the 'fourth paragraph' of art. 26bis § 3 cited in art. 9bis now corresponds to a later paragraph because a 2013 paragraph was inserted; the six-month rule is in the paragraph beginning 'In de gevallen waarin zij niet binnen'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add a limitation or exception: hours worked under Labour Act art. 25bis or excluded at the worker's request under art. 26bis § 2bis give no recovery rest, so art. 9bis § 1 does not defer their pay; they are paid on the art. 9 dates. Note that the six-month rule now sits in a later paragraph of art. 26bis § 3 than the 'fourth paragraph' art. 9bis names.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d23edd388901c431da9d016f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75a485429338605511a09961",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a410b15810918ced20ab331",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b225a83c3dc96caba21ac85",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a24cff6a27a866d42dbc7357dca106c01f2f7f58a550bbc65e3335fe347be87a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Belgian employer, including PC 124 firms, that uses the Labour Act art. 26bis averaging with recovery rest.",
+        "blind": true
+      },
+      "notes": "Art. 9bis verified; Labour Act art. 26bis §§ 1, 1bis, 2bis and 3 read in the archived text (updated to 1 June 2026). Only a minor coverage point."
+    },
+    {
+      "propositionId": "lk-ddbab3dc-97a1-4ecf-a319-6808f172b42d",
+      "inputSha256": "054075ad82411335cb437aa13725304b4023cfb74787680cacdeab2614d484bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b7666f49430ee2ba2d624a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b5a10c4824fcdd6bcf8c73b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ae8df0f967e47c7af5eac72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4815a8e7abd01dc64bde7ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31e57246bfbaa2fb6c9b5461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60af25f9313e0b864898ba9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f69170cd77c1eb8dee69627",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b75928abddb5d21c000b01",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "054075ad82411335cb437aa13725304b4023cfb74787680cacdeab2614d484bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Work Rules Act and Wage Protection Act apply to private-sector employers such as construction firms; art. 19bis only excludes certain public services.",
+        "blind": true
+      },
+      "notes": "Arts. 16-19bis of the Work Rules Act and art. 23 of the Wage Protection Act verified; art. 16 (only penalties set in the work rules) is implicit in the actor. Decree-law 1944 art. 7 derogation from art. 23 concerns activation allowances, not fines."
+    },
+    {
+      "propositionId": "lk-35b121b4-28a4-4735-8f67-c25f279fa0ba",
+      "inputSha256": "4bdedf05320ca77a69bc72ae46a81e4598364487100dc87b9451c42cd7634653",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Work Rules Act art. 6/2 (inserted by the Act of 3 October 2022, in force 20 November 2022) derogates expressly from art. 6, § 1, 1°, first paragraph, for workers on an alternating-week regime under Labour Act art. 20quater: the work rules must set a framework with the average weekly hours within the cycle, weekdays, daily window, minimum and maximum daily hours and minimum and maximum weekly hours. The fixed-hours option and the 'normal and maximum weekly hours' element do not fit that regime. In addition, the title's 'flexible schedules' could be read to include flexitime (art. 20ter), whose entries are in art. 6/1 (lk-88434593), not in this record. Exceptions is empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add an exception citing Work Rules Act art. 6/2 (p-6570aad551552c3a6f6946f0) for the alternating-week regime, and either narrow the title to 'art. 20bis flexible hours' or link lk-88434593 for flexitime entries.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b849f16b65bd55ee87954a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14ab15153e444c56e1c751bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7136951964ac595320683ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b288f306174d95be2235327",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-478bf5d4b733f9310fa538a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4bdedf05320ca77a69bc72ae46a81e4598364487100dc87b9451c42cd7634653",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every employer under the Work Rules Act, including construction firms, must have work rules with art. 6 § 1, 1° entries.",
+        "blind": true
+      },
+      "notes": "Art. 6 § 1, 1° as replaced from 1 June 2026 verified against the work-rules text and the Act of 18 May 2026 arts. 2 and 27. Minor coverage gap on art. 6/2 and art. 6/1."
+    },
+    {
+      "propositionId": "lk-429928d6-6cc8-4a85-93ea-a513fdabc641",
+      "inputSha256": "c080f51ab3586a7d34cb2b7bf752c963aa595e5488483458cf8b8b8acc6e1c15",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b849f16b65bd55ee87954a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5dec1c1a1e79aea9adc670b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86d8fa8137d231659fc693a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bb8e7ab4462cbbb106c9737",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27bceb9f5601eacf3f7954bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1bb1a87593573e2d7b6d4f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44f1bf01b99a5b1030f7d049",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b93f2ae383ec482daeda18ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c080f51ab3586a7d34cb2b7bf752c963aa595e5488483458cf8b8b8acc6e1c15",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers with part-time workers on variable schedules under art. 11bis of the Employment Contracts Act.",
+        "blind": true
+      },
+      "notes": "Art. 6 § 1, 1° third paragraph verified; Programme Act 1989 arts. 157-159/1 read: art. 159 repeats the notice rule, gives the same 7/3 working-day term for employers outside the Work Rules Act, requires the notice to be kept and allows refusal of unnotified work (159/1). The RD 25 June 1990 conditions match the text."
+    },
+    {
+      "propositionId": "lk-5c2a9c8f-ea53-46e0-a27c-35bd080df9ac",
+      "inputSha256": "d9bd851054d0035d1251785a471085e4b2836842eed21ff8a25bc821785aafa2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record presents the art. 11 procedure and its 15-day entry into force as the general rule with no exceptions. Several binding provisions change it. (1) Work Rules Act art. 14: arts. 11 to 13 are not binding for a temporary change of the start and end of the working day and of breaks following a working-time derogation (instead a dated, signed notice is posted at least 24 hours ahead), or for the listed factual entries (names of council, committee and delegation members, holiday dates, replacement days, inspection address and so on). (2) Arts. 12bis, 12ter §§ 1, 3, 4, 12ter/1 and 6/1 § 3 of the Work Rules Act and Labour Act art. 20bis/1 § 4: provisions of collective agreements (night shifts under NAR CAO 46, art. 20bis flexible hours, extended reference periods, flexitime, four-day week) are inserted into the work rules from deposit or registration, derogating from arts. 11 and 12. (3) Labour Act arts. 36 and 38 §§ 1-2 as replaced from 1 June 2026: a 20:00-06:00 or night regime may be inserted from a CAO's deposit, and where such a regime goes through art. 11 and the official finds it lawful at the conciliation of art. 11, sixth paragraph, the work rules take effect on the 8th day after his notification, not 15 days after agreement. (4) PC 124 CAO of 22 December 2005 arts. 43 and 47 § 1: a collective adhesion approved under the sector regime changes the work rules by right. A company or Flie relying on the record would treat temporary schedule changes or CAO-based regimes as needing the full works-council procedure and the 15-day delay, or set a wrong entry-into-force date.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Add exceptions with quotes: Work Rules Act art. 14 (p-14934ed1853f7af5150a274c, p-0397a79e945492870dc25f2a), arts. 12bis, 12ter, 12ter/1 (p-10d5d216c57db84506d3ed7b, p-b02893c9d9d5bcbbfb842842), art. 6/1 § 3 (p-53e118b1a4f71c40a5cc9329), Labour Act art. 20bis/1 § 4 (p-66070b577cdd04f21eae9bf8), arts. 36 and 38 (p-68390c1a6cd21b2ae1e8f0d2, p-a6d7aa774c8c5d647972f888) including the 8th-day entry into force, and the PC 124 adhesion route (art. 47 § 1), mirroring lk-5d513030; narrow the title to 'unless a derogating route applies'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-70c79e3e4807ca3e0aedd08a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6351960701595729fabbfa77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a063ae74e768efe03f789929",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7136951964ac595320683ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b288f306174d95be2235327",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01bfd71e158239e41c9a7a2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-478bf5d4b733f9310fa538a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d9bd851054d0035d1251785a471085e4b2836842eed21ff8a25bc821785aafa2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers with a works council; the procedure governs every set of work rules or amendment unless a derogating route applies.",
+        "blind": true
+      },
+      "notes": "Art. 11 text and the 2026 lighter majority verified. Exceptions array is empty although the same derogations were added to the sibling art. 12 record (lk-5d513030) in LR5; they apply equally to art. 11."
+    },
+    {
+      "propositionId": "lk-5d513030-cd9f-43d8-b5c0-69ab269a5ff0",
+      "inputSha256": "73fce501f9e7423821ae5e78fbaf56f54bae418b092ff40c5237a221b0e8b65c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6351960701595729fabbfa77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a063ae74e768efe03f789929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10d5d216c57db84506d3ed7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b288f306174d95be2235327",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01bfd71e158239e41c9a7a2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ed9b49468cac45d1f9fe135",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-478bf5d4b733f9310fa538a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0397a79e945492870dc25f2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b02893c9d9d5bcbbfb842842",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68d67576153180eaabb523d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6570aad551552c3a6f6946f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3741880a08baa1469c4a2ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a588de5e5dd15054a87adbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6d7aa774c8c5d647972f888",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a5e742519652ba0b24b6d24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdd7b7d5a130a168f1ee3102",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68390c1a6cd21b2ae1e8f0d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b86231c5b42aec4efa9d70cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-914ef690f303c9b0135d8c17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27762598926a4a6086a1fe8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c388900dec589d2c7826aa3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f4ee4c3eddcd42a66f77c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63d3123d63bc90c984f5ded3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15d624a7b82bc7bb327799d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-084acffcfe1b269ad170f585",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0d2593af847ed46c9083ad6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01ba7b6a12d3087cc7c7d0ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c53ebad1717a1858902885b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b911134c2289928506339b79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5ababe5f83bce3283636483",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c773676840b4835506e28fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e000a28c493bd99444e71f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b329a3d546e3e5d554a6434c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9193ac3896d8796b5a6f5c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4115ea9d46aa56f7158a392",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a69b4039acd31f4d4a276269",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3dc2c4bcb7313d4faed831d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5361f062f926b56d3ab0dac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac96c6fd42bc4b2bc5562810",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fae96c201b46df57eaa899fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-849202d769a2bd0bd21c1405",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e30c0204028d7a496562ce2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1b48c3367ead4ddac11371f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58aaff95c440fed03e42dc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0583a6602a169e2ac122523",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 24 September 2006 declaring the PC 124 CAO of 22 December 2005 generally binding (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "73fce501f9e7423821ae5e78fbaf56f54bae418b092ff40c5237a221b0e8b65c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers without a works council, the usual case for small PC 124 firms.",
+        "blind": true
+      },
+      "notes": "Art. 12 and listed derogations checked against the archived Work Rules Act, Labour Act arts. 20bis/1, 26bis, 36, 38 and the PC 124 CAO of 22 December 2005 arts. 7, 14, 38-47 (8-day register is art. 42 § 2 for art. 40 § 2 firms, as stated). Generally binding status of the 2005 CAO is correctly kept unknown."
+    },
+    {
+      "propositionId": "lk-78b0ec4a-f7b8-431f-a8a5-15d539f756f6",
+      "inputSha256": "639ac8c123935e2facdd7e70633b9f77bc3aec7329df8c41218749a595e346ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b849f16b65bd55ee87954a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-452a68e64179b767dfbfa286",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73c1225cdc4252cb356409c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9df20394deab7df7f705bc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70c79e3e4807ca3e0aedd08a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6570aad551552c3a6f6946f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "639ac8c123935e2facdd7e70633b9f77bc3aec7329df8c41218749a595e346ec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every private employer under the Work Rules Act, including construction firms, must include these entries.",
+        "blind": true
+      },
+      "notes": "Items 2 to 20 of art. 6 § 1 and arts. 7, 8 and 9 verified against the archived text; footnote dates match. The art. 9 exception is correctly flagged as unvalidated."
+    },
+    {
+      "propositionId": "lk-7adc52ab-5c89-44bd-9265-a70d04946de3",
+      "inputSha256": "968b577ac3185af2f26582dc89df58dec6f342744ea962a7625f454097b71e6e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b02893c9d9d5bcbbfb842842",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68d67576153180eaabb523d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad623f544f59068205dde56b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6351960701595729fabbfa77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a063ae74e768efe03f789929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10d5d216c57db84506d3ed7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f52df6beb161628fb21c586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3109fb071461ab8f338e1e84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a93b9d7d2cb5b0b7c2dbbeab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b98c5e13ff09d6c2bcaedaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c613b790b105f0c04bdf611",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d544809b76eb4e626d4b14f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68543fbab7bba94f9ebd98fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b2195e033e123ece9a7d14a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffbe4d680e14e798b6ddb3ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "968b577ac3185af2f26582dc89df58dec6f342744ea962a7625f454097b71e6e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers without a works council that amend work rules for art. 20bis flexible hours or an extended reference period through the art. 12 register.",
+        "blind": true
+      },
+      "notes": "Art. 12quater verified; Labour Act art. 20bis § 1 and art. 26bis § 1 read; Act of 26 July 1996 arts. 38, 42 and 51 quotes match. Reach of the 1994 paragraph references is properly left unvalidated."
+    },
+    {
+      "propositionId": "lk-88434593-6337-457f-91b4-3de21c9dd3c0",
+      "inputSha256": "bc909a3f9e1faa63cb122b5cbd6701d86b75bb5327e68734756441b77e8bfcc0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6570aad551552c3a6f6946f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bc909a3f9e1faa63cb122b5cbd6701d86b75bb5327e68734756441b77e8bfcc0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any employer, including a construction firm, that introduces flexitime under Labour Act art. 20ter.",
+        "blind": true
+      },
+      "notes": "Art. 6/1 §§ 1-3 verified word for word; Labour Act art. 20ter read for context. No further derogation found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 42
+  }
+}

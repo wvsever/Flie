@@ -1,0 +1,273 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-2da18e74-bd06-42ed-a5e4-bf31e473d197",
+  "kind": "obligation",
+  "title": "Peppol BIS Billing 3.0 syntax rules (technical specification, not law): header data such as contract, project, order-related document references, invoice period, due date, tax point date, seller, buyer, payee, tax representative and deliver-to information may occur at most once; a preceding-invoice reference needs the invoice number",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-7329987ba1b74e9012835cbd",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "The following EN 16931 syntax rules apply to invoice and credit note transaction as it is used in this Peppol BIS."
+    },
+    {
+      "id": "e2",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-7c761a24f39888601f7be253",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-SR-01 (fatal)\nContract identifier shall occur maximum once."
+    },
+    {
+      "id": "e3",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-7c761a24f39888601f7be253",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-SR-03 (fatal)\nDespatch advice identifier shall occur maximum once"
+    },
+    {
+      "id": "e4",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-7c761a24f39888601f7be253",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-SR-06 (fatal)\nPreceding invoice reference shall occur maximum once"
+    },
+    {
+      "id": "e5",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-ef54fb3daefdd7055c62d2af",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-SR-07 (fatal)\nIf there is a preceding invoice reference, the preceding invoice number shall be present"
+    },
+    {
+      "id": "e6",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-ef54fb3daefdd7055c62d2af",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-SR-08 (fatal)\nInvoice period shall occur maximum once"
+    },
+    {
+      "id": "e7",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-ef54fb3daefdd7055c62d2af",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-SR-12 (fatal)\nSeller VAT identifier shall occur maximum once"
+    },
+    {
+      "id": "e8",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-ef54fb3daefdd7055c62d2af",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-SR-16 (fatal)\nBuyer identifier shall occur maximum once"
+    },
+    {
+      "id": "e9",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-2275f63985d2e0e12b52f478",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-SR-18 (fatal)\nBuyer VAT identifier shall occur maximum once"
+    },
+    {
+      "id": "e10",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-2275f63985d2e0e12b52f478",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-SR-19 (fatal)\nPayee name shall occur maximum once, if the Payee is different from the Seller"
+    },
+    {
+      "id": "e11",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-2275f63985d2e0e12b52f478",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-SR-22 (fatal)\nSeller tax representative name shall occur maximum once, if the Seller has a tax representative"
+    },
+    {
+      "id": "e12",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-2275f63985d2e0e12b52f478",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-SR-24 (fatal)\nDeliver to information shall occur maximum once"
+    },
+    {
+      "id": "e13",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-1bbdc845b8cb2a48786fac49",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-SR-39 (fatal)\nProject reference shall occur maximum once."
+    },
+    {
+      "id": "e14",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-1bbdc845b8cb2a48786fac49",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-SR-42 (fatal)\nParty tax scheme shall occur maximum twice in accounting supplier party"
+    },
+    {
+      "id": "e15",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-1bbdc845b8cb2a48786fac49",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-SR-45 (fatal)\nDue Date shall occur maximum once"
+    },
+    {
+      "id": "e16",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-2779a385739ddeb816866c87",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-SR-49 (fatal)\nValue tax point date shall occur maximum once"
+    },
+    {
+      "id": "e17",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-2779a385739ddeb816866c87",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-SR-51 (fatal)\nAn address can only have one third line."
+    },
+    {
+      "id": "e18",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-2779a385739ddeb816866c87",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-SR-53 (fatal)\nCompanyID (VAT Identifier) must be stated when providing the PartyTaxScheme/TaxScheme/ID."
+    },
+    {
+      "id": "e19",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-4eb0462740c374894c6b846e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "UBL-CR-682 (warning)\nA UBL invoice should not include the Delivery DeliveryAddress"
+    }
+  ],
+  "actor": {
+    "text": "Sender (or its software) producing a Peppol BIS Billing 3.0 invoice or credit note in UBL.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Includes each listed header element at most once (contract, despatch advice, preceding invoice reference, invoice period, seller and buyer identifiers, payee, tax representative, deliver-to, project reference, due date, tax point date), and states the preceding invoice number when a preceding invoice is referenced.",
+    "evidenceIds": [
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7",
+      "e8",
+      "e9",
+      "e10",
+      "e11",
+      "e12",
+      "e13",
+      "e15",
+      "e16"
+    ]
+  },
+  "conditions": [
+    {
+      "text": "Payee rules apply if the payee differs from the seller; tax representative rules apply if the seller has one.",
+      "evidenceIds": ["e10", "e11"]
+    },
+    {
+      "text": "The VAT identifier (CompanyID) must be given whenever a party tax scheme identifier is provided; the seller party tax scheme may occur at most twice; an address can have only one third line.",
+      "evidenceIds": ["e14", "e17", "e18"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Including a delivery address under Delivery is only a warning ('should not').",
+      "evidenceIds": ["e19"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-fad6286388f758c12ccecf8b964df5b7.",
+    "Peppol BIS Billing 3.0 version 3.0.22 is a technical specification, not law. Appendix D lists EN 16931 UBL syntax rules flagged fatal or warning; the archived text does not define the effect of each flag, and whether a given access point or receiver rejects a document is not stated here. The version in force on the Peppol network on the research date was not verified.",
+    "Belgian law makes Peppol BIS the default format for structured e-invoices (see the e-invoicing royal decree propositions); this proposition only restates the specification's rules and does not establish a legal duty by itself.",
+    "Only a selection of the UBL-SR rules is quoted; read the full Appendix D table before building an export.",
+    "For Flie: a credit note or corrected invoice exported to Peppol needs the original invoice number; Flie does not issue invoices in its current scope.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-051-070-decisions.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
+    "propositionSha256": "29be80a81733e32a56ec46e9cacfce0d64320c0643b693dc7bedf4bee4d2dc53",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: the cited UBL-SR rows of Peppol BIS Billing 3.0 were read and match; one condition was reworded because rule UBL-SR-53 does not name the seller. A technical specification, not law, relevant to a company sending structured invoices."
+  }
+}

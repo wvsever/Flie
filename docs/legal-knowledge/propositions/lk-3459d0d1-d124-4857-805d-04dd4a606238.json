@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-3459d0d1-d124-4857-805d-04dd4a606238",
+  "kind": "definition",
+  "title": "Omgevingsvergunningsbesluit addendum R53B (dewatering, version from 3 November 2026): a dewatering unit groups installations of the same type drawing from the same aquifer in the same rubric; the maximum lowering of the groundwater level is set at 0.5 m below the intended excavation level of the pit or trench; the net flow is the pumped volume minus the volume returned to the same aquifer per unit of time; for rubrics 53.1.1° and 53.2 the volume per classified installation or activity is given instead of a yearly flow",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+      "versionId": "1552759",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "Een bemalingseenheid bestaat uit bemalingsinstallaties van hetzelfde type die uit dezelfde watervoerende laag grondwater onttrekken en die in dezelfde rubriek ingedeeld zijn."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+      "versionId": "1552759",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "De maximale verlaging van het grondwaterpeil wordt gedefinieerd als de verlaging van het grondwaterpeil om de beoogde werkzaamheden te kunnen uitvoeren, vastgelegd op 0,5 meter onder het beoogde uitgravingspeil van de bouwput of -sleuf. U geeft die weer in meter onder het maaiveld."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-ad48a4af4c997e9ac0b3dca8",
+      "versionId": "1552759",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "Het nettodebiet is het volume opgepompt grond- of bemalingswater, verminderd met het volume grond- of bemalingswater dat in dezelfde watervoerende laag wordt teruggebracht als waaruit het is opgepompt, per tijdseenheid."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-4c1f84f6cbdfd12e5ce64fdd",
+      "versionId": "1552759",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "Het jaardebiet is het debiet per kalenderjaar, behalve voor de rubrieken 53.1.1° en 53.2. Bij de rubrieken 53.1.1° en 53.2 gebruikt u het volume per IIOA."
+    },
+    {
+      "id": "e5",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-f502453b0b7e5f00cb55615d",
+      "versionId": "1552759",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "maximaal netto dagdebiet (m³/dag)"
+    }
+  ],
+  "actor": {
+    "text": "Applicant or notifier for a test or temporary dewatering (rubrics 53.1.1° and 53.2).",
+    "evidenceIds": ["e1", "e4"]
+  },
+  "action": {
+    "text": "Reports per dewatering unit the type, maximum depth, maximum lowering of the groundwater level, aquifer and maximum net daily flow, using the form's definitions.",
+    "evidenceIds": ["e1", "e2", "e3", "e5"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Maximum lowering fixed at 0.5 m below the intended excavation level, expressed in metres below ground level.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "For rubrics 53.1.1° and 53.2 the volume per classified installation or activity (IIOA) is used instead of a calendar-year flow.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of the Flemish Government decree of 27 November 2015 implementing the Environmental Permit Decree (Omgevingsvergunningsbesluit, SHA-256 e59bf004…); the quoted text is form text (application or notification form and addenda) included in that consolidation, mechanically labelled by the index, in the version dated from 3 November 2026. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
+    "The quoted text is part of an official form and its addenda; it states what an application or notification must contain and summarises other rules. The underlying obligations sit in the Environmental Permit Decree, VLAREM, the notification and exemption decrees and other instruments that were not checked here.",
+    "These are definitions for filling in the form; whether the same values bind the operator during the works depends on the permit or acknowledgement and VLAREM II subsection 5.53.6.1, which were not re-read here.",
+    "A site record in Flie could hold the excavation level and the declared lowering as the company's own planning data; it is not an official register.",
+    "VLAREM II art. 1.1.2 defines 'verlaging van het grondwaterpeil bij een bemaling' as the minimum lowering needed to carry out the intended work, set at 0.5 metre below the intended excavation level (recorded in lk-060ed2d4-19d0-40d9-9d48-ca2d7cfbd088, in an article version shown as ending on 10 December 2026); the form gives the same value under the name 'maximale verlaging'. The VLAREM definition is the legal instrument; the form's wording is a filling-in instruction.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
+    }
+  ],
+  "review": null
+}

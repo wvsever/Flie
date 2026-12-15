@@ -1,0 +1,548 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f080e9e57e8605efd64295ec",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w3p33-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4db84a7f63357396b19925027a43a6a4ed102ae5",
+  "startedAt": "2026-12-11T23:18:19Z",
+  "completedAt": "2026-12-11T23:21:31Z",
+  "assigned": [
+    "lk-b5cfa4a8-c35e-4b9b-ae41-b2d39c0fd043",
+    "lk-d27f29c3-54d8-4b9d-846a-ef7621b5d3dd",
+    "lk-ec262ecf-1e1b-43e0-a0b6-aebccd539101",
+    "lk-97bd6450-8ae7-420f-bd35-e9bff2754e74",
+    "lk-aecd3f33-5ae2-4ca4-b8d3-e4cec9fd2f44",
+    "lk-28e482ad-0a19-4d5e-8b1c-74538a2bb8fe",
+    "lk-3f3ffb6b-3b3c-438b-8b3e-bdb5634ec455",
+    "lk-41d7f90f-e68a-42f6-949e-f2c8878c3fb6",
+    "lk-47f4b3e0-0e76-43ca-babb-bc2290a1078e",
+    "lk-61a7956c-991d-45d2-91b6-ec2778742ca5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b5cfa4a8-c35e-4b9b-ae41-b2d39c0fd043",
+      "inputSha256": "edeeabc6788d559f038ff1b74129c4f5082ae2d95be9308ee358acce37b1f7e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1a8d8c40e2c3d3fe193063c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d14c4c85f2294f2cc4aa42de",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "edeeabc6788d559f038ff1b74129c4f5082ae2d95be9308ee358acce37b1f7e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 (construction) CAOs and their royal decrees bind Belgian construction employers of manual workers, which is the product audience.",
+        "blind": true
+      },
+      "notes": "Art. 8 and Art. 12 checked against the CAO and the binding RD of 10 April 2015 annex (same wording). Amendments of 2015, 2017, 2019, 2021, 2023 and 19 March 2026 (RD 15 Sept 2026) touch arts. 4, 10 and add art. 8/1 (health surveillance) but leave art. 8 unchanged. Royal-decree condition for the loading exception correctly kept open. Negative scenario: first trip from the operating seat after <=5 min van loading, once the art. 19 RD exists."
+    },
+    {
+      "propositionId": "lk-d27f29c3-54d8-4b9d-846a-ef7621b5d3dd",
+      "inputSha256": "ce27547a5ca8b1e842771a032aa4c4f0cfccb814f6a635fe45a1d1c11f37399e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Title states the first-pay-period rule for all PC 124 index adjustments, but Art. 6 (2014) / Art. 15 (2011) second paragraph applies it only to undertakings whose pay periods do not start on the first of the month; otherwise increases take effect on the Art. 4 dates. The actor field has the condition, the title does not (SELF_CONTAINED probe).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Title: 'PC 124: where pay periods do not start on the 1st, index-linked wage adjustments apply from the first pay period starting after the change'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e29c0be8b5c788a4b5cd25a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64a517a5a4a1f6a076f1cd83",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ce27547a5ca8b1e842771a032aa4c4f0cfccb814f6a635fe45a1d1c11f37399e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 (construction) CAOs and their royal decrees bind Belgian construction employers of manual workers, which is the product audience.",
+        "blind": true
+      },
+      "notes": "Art. 6 of the 2014 wage-scales CAO matches the binding RD annex; later amendments only add paragraphs to art. 4 and replace art. 10, art. 6 unchanged."
+    },
+    {
+      "propositionId": "lk-ec262ecf-1e1b-43e0-a0b6-aebccd539101",
+      "inputSha256": "acdc08b3beceb7dfffb58f41700c5e13705d59c931c37bd62ac87151f5f871ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-46c606233bc1c5a34143a3b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50d1d36c23e06542a67624c1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "acdc08b3beceb7dfffb58f41700c5e13705d59c931c37bd62ac87151f5f871ec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 (construction) CAOs and their royal decrees bind Belgian construction employers of manual workers, which is the product audience.",
+        "blind": true
+      },
+      "notes": "Art. 11 replacement and restated card/equal-pay text verified; the art. 12 deferral of art. 8 third paragraph is a separate record. Amendment record; no current-obligation claim on stamp cards."
+    },
+    {
+      "propositionId": "lk-97bd6450-8ae7-420f-bd35-e9bff2754e74",
+      "inputSha256": "059f9be24c3d3e1e53b14972894ab7c29289abd9ced1e9e206699d30d515e5b6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action restates as a rule that drivers of commercial vehicles under 18 tonnes payload are category II A (art. 7, third paragraph), but art. 8 (category III), last paragraph, of the same agreement provides that drivers of motor vehicles of 18 tonnes and more payload are assimilated to category III and that drivers of the other trucks ('de bestuurders van de andere vrachtwagens' / 'les chauffeurs des autres camions') are also assimilated to category III if they have at least 3 years' experience (passage p-7207cce3b408a1f752c3ca3c and the preceding passage). Read alone, the record would classify an experienced (3+ years) driver of a truck under 18 t at II A and underpay the category III minimum wage. The 2019, 2020 and 2022 amendments (arts. 5, 6, 11bis) do not change arts. 7-8.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add to the action (or as an exception with evidence from art. 8 last paragraph, p-7207cce3b408a1f752c3ca3c): drivers of commercial vehicles under 18 t payload are category II A, except that truck drivers with at least 3 years' experience are assimilated to category III; drivers of vehicles of 18 t payload or more are category III. Bind the 2011 counterpart lk-e6c17041-c675-454d-a202-c4d5122f36b8 for the same check.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b3f3f55c4cf977d0fece055",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-217e707b42c30b48cca0c5cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29428bb129ef0b7681e39688",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-329bf2281c057d8c08e6b249",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "059f9be24c3d3e1e53b14972894ab7c29289abd9ced1e9e206699d30d515e5b6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 (construction) CAOs and their royal decrees bind Belgian construction employers of manual workers, which is the product audience.",
+        "blind": true
+      },
+      "notes": "Arts. 9, 13 and 15 and the art. 32 binding-date reasoning (RD 10 April 2015, BS 29 April 2015) verified. Only the II A driver restatement misses the art. 8 assimilation rule."
+    },
+    {
+      "propositionId": "lk-aecd3f33-5ae2-4ca4-b8d3-e4cec9fd2f44",
+      "inputSha256": "558accd6f69a9e8b13f0038a586b1bd443a8d245ae14a092aed686805d66027e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f121f79560c13055d43ef34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-217e707b42c30b48cca0c5cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d9494253d6f689d89c7d723",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b99871078c21f47b7dc24b1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca6dbb4d9fe132dc1a568a3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "558accd6f69a9e8b13f0038a586b1bd443a8d245ae14a092aed686805d66027e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 (construction) CAOs and their royal decrees bind Belgian construction employers of manual workers, which is the product audience.",
+        "blind": true
+      },
+      "notes": "Art. 11 task list compared line by line with the 2014 CAO PDF; 2019, 2020 and 2022 amendments change arts. 5, 6 and add 11bis only. Guidance sheets used only as context."
+    },
+    {
+      "propositionId": "lk-28e482ad-0a19-4d5e-8b1c-74538a2bb8fe",
+      "inputSha256": "ac1ed4e6f2b08f6d67ba00125cbc63e01906f285a4925ac80a148c1b42854c59",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Binding status note is stale: the royal decree of 10 April 2015 making CLA 123050/CO/124 generally binding is archived as pc124-labour-law-modernisation-cao-2014-06-12-binding-2015-04-10 (Art. 1 binds the agreement registered 19 August 2014 under 123050/CO/124; its annex reproduces arts. 4-11 and the model forms with the same wording). The limitation saying it is not archived and that binding force is unverified should be updated; under art. 32 of the Act of 5 December 1968 the binding effect cannot reach back more than one year before publication (Gazette 6 May 2015), so general binding force runs from 6 May 2014, not 1 January 2014. No change to the operative claim.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'royal decree not archived / binding force unverified' limitation with a reference to pc124-labour-law-modernisation-cao-2014-06-12-binding-2015-04-10 (RD 10 April 2015, BS 6 May 2015) and state general binding force from 6 May 2014 (art. 32 Act of 5 December 1968).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-202bad0f8f3bc0762923070d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22bff2fb6029b164e38a19ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a7cc5943fd7a93f7153881a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39e6e5878da28573cb26b6a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ae3f9f9a390be9435344e29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60c430b8dc87572d80e72ae3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a4e6bb684fc0f9040f26060",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ac1ed4e6f2b08f6d67ba00125cbc63e01906f285a4925ac80a148c1b42854c59",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 (construction) CAOs and their royal decrees bind Belgian construction employers of manual workers, which is the product audience.",
+        "blind": true
+      },
+      "notes": "Arts. 7 § 3, 9-11 verified in the deposited CLA and in the annex of the binding RD of 10 April 2015 (same wording). Art. 26bis § 2bis Labour Act still lets the 91-hour quota be raised to 130/143 via royal procedures, so the procedure keeps a purpose; 2023 working-time amending CAO does not touch arts. 4-11."
+    },
+    {
+      "propositionId": "lk-3f3ffb6b-3b3c-438b-8b3e-bdb5634ec455",
+      "inputSha256": "e9e410f09dff2974c6fbbd6242176a6b09c570aacec98427a856022832660719",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Binding status note is stale: the royal decree of 10 April 2015 making CLA 123050/CO/124 generally binding is archived as pc124-labour-law-modernisation-cao-2014-06-12-binding-2015-04-10 (Art. 1 binds the agreement registered 19 August 2014 under 123050/CO/124; its annex reproduces arts. 4-11 and the model forms with the same wording). The limitation saying it is not archived and that binding force is unverified should be updated; under art. 32 of the Act of 5 December 1968 the binding effect cannot reach back more than one year before publication (Gazette 6 May 2015), so general binding force runs from 6 May 2014, not 1 January 2014. No change to the operative claim.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'royal decree not archived / binding force unverified' limitation with a reference to pc124-labour-law-modernisation-cao-2014-06-12-binding-2015-04-10 (RD 10 April 2015, BS 6 May 2015) and state general binding force from 6 May 2014 (art. 32 Act of 5 December 1968).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5bedb022b48629b69219fe68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afc637afbf97262feb9da9a2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e9e410f09dff2974c6fbbd6242176a6b09c570aacec98427a856022832660719",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 (construction) CAOs and their royal decrees bind Belgian construction employers of manual workers, which is the product audience.",
+        "blind": true
+      },
+      "notes": "Art. 5 § 2 verified in the CLA and in the binding RD annex (identical). RD no. 213 art. 7 not read in full, as the record says."
+    },
+    {
+      "propositionId": "lk-41d7f90f-e68a-42f6-949e-f2c8878c3fb6",
+      "inputSha256": "17adaf81aa82bc5abf5f77ea906e89ec8653a2167f9e44271886bffc3ae73838",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Binding status note is stale: the royal decree of 10 April 2015 making CLA 123050/CO/124 generally binding is archived as pc124-labour-law-modernisation-cao-2014-06-12-binding-2015-04-10 (Art. 1 binds the agreement registered 19 August 2014 under 123050/CO/124; its annex reproduces arts. 4-11 and the model forms with the same wording). The limitation saying it is not archived and that binding force is unverified should be updated; under art. 32 of the Act of 5 December 1968 the binding effect cannot reach back more than one year before publication (Gazette 6 May 2015), so general binding force runs from 6 May 2014, not 1 January 2014. No change to the operative claim.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'royal decree not archived / binding force unverified' limitation with a reference to pc124-labour-law-modernisation-cao-2014-06-12-binding-2015-04-10 (RD 10 April 2015, BS 6 May 2015) and state general binding force from 6 May 2014 (art. 32 Act of 5 December 1968).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b41ac51315f844bc06b6c5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a4e6bb684fc0f9040f26060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0bcdb909fd2de118d0e473e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acc7bbf57f64b7e2fda1c1e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b05771bdf817d336a54d6a31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c71a18cc05c3e7fcdd88258d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e531cf2d67ec3bc7c84428b0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "17adaf81aa82bc5abf5f77ea906e89ec8653a2167f9e44271886bffc3ae73838",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 (construction) CAOs and their royal decrees bind Belgian construction employers of manual workers, which is the product audience.",
+        "blind": true
+      },
+      "notes": "Arts. 7 § 2 and 8, model form and the 1 February 2017 statutory 143-hour internal limit (Act of 5 March 2017) verified against labour-act-1971."
+    },
+    {
+      "propositionId": "lk-47f4b3e0-0e76-43ca-babb-bc2290a1078e",
+      "inputSha256": "7a1c4f06c5bb4b9325f1d048b1bfa51d37feaebfb6a9fadbc7653c8de3dd8b4a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Binding status note is stale: the royal decree of 10 April 2015 making CLA 123050/CO/124 generally binding is archived as pc124-labour-law-modernisation-cao-2014-06-12-binding-2015-04-10 (Art. 1 binds the agreement registered 19 August 2014 under 123050/CO/124; its annex reproduces arts. 4-11 and the model forms with the same wording). The limitation saying it is not archived and that binding force is unverified should be updated; under art. 32 of the Act of 5 December 1968 the binding effect cannot reach back more than one year before publication (Gazette 6 May 2015), so general binding force runs from 6 May 2014, not 1 January 2014. No change to the operative claim.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'royal decree not archived / binding force unverified' limitation with a reference to pc124-labour-law-modernisation-cao-2014-06-12-binding-2015-04-10 (RD 10 April 2015, BS 6 May 2015) and state general binding force from 6 May 2014 (art. 32 Act of 5 December 1968).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a7cc5943fd7a93f7153881a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36d2b6d503811a773a397f8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39e6e5878da28573cb26b6a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b41ac51315f844bc06b6c5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0bcdb909fd2de118d0e473e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b504ace78b675cc9a7849805",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7a1c4f06c5bb4b9325f1d048b1bfa51d37feaebfb6a9fadbc7653c8de3dd8b4a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 (construction) CAOs and their royal decrees bind Belgian construction employers of manual workers, which is the product audience.",
+        "blind": true
+      },
+      "notes": "Art. 9 § 2, model-form header and arts. 10-11 verified; 2023 working-time amending CAO does not change these provisions."
+    },
+    {
+      "propositionId": "lk-61a7956c-991d-45d2-91b6-ec2778742ca5",
+      "inputSha256": "e2deaedf2b9eb4ecacd42d07fe74c0f1c6b4ee48a65def7fa58d70b43a59e389",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Binding status note is stale: the royal decree of 10 April 2015 making CLA 123050/CO/124 generally binding is archived as pc124-labour-law-modernisation-cao-2014-06-12-binding-2015-04-10 (Art. 1 binds the agreement registered 19 August 2014 under 123050/CO/124; its annex reproduces arts. 4-11 and the model forms with the same wording). The limitation saying it is not archived and that binding force is unverified should be updated; under art. 32 of the Act of 5 December 1968 the binding effect cannot reach back more than one year before publication (Gazette 6 May 2015), so general binding force runs from 6 May 2014, not 1 January 2014. No change to the operative claim.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the 'royal decree not archived / binding force unverified' limitation with a reference to pc124-labour-law-modernisation-cao-2014-06-12-binding-2015-04-10 (RD 10 April 2015, BS 6 May 2015) and state general binding force from 6 May 2014 (art. 32 Act of 5 December 1968).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-22bff2fb6029b164e38a19ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-947f30e4948809623f756d17",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e2deaedf2b9eb4ecacd42d07fe74c0f1c6b4ee48a65def7fa58d70b43a59e389",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 (construction) CAOs and their royal decrees bind Belgian construction employers of manual workers, which is the product audience.",
+        "blind": true
+      },
+      "notes": "Art. 9 § 1 signatories and the model-form footnote verified in the CLA and the binding RD annex."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 62
+  }
+}

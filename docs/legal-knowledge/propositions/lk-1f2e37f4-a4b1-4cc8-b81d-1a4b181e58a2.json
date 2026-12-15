@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-1f2e37f4-a4b1-4cc8-b81d-1a4b181e58a2",
+  "kind": "obligation",
+  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) art. 4 § 5: after an unplanned interruption the DSO's services must be on site with suitable means within two hours of the network user's call; except force majeure, technical impossibility or exceptional circumstances, if repair will take more than four hours the DSO restores supply with provisional generation, as for planned cuts exceeding four hours in a week; a user whose activity cannot tolerate a power cut or that restoration time must equip itself with backup generation",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-815b5a7a78e8110fd7081f05",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§ 5. En cas d’interruption non planifiée de l’alimentation du réseau de distribution ou du raccordement,\nles services du gestionnaire du réseau de distribution doivent être sur les lieux de la coupure avec les\nmoyens appropriés dans les deux heures qui suivent l'appel de l'utilisateur du réseau de distribution\npour commencer les travaux de réparation qui conduisent au rétablissement de l’alimentation."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-815b5a7a78e8110fd7081f05",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Sauf cas de force majeure, impossibilité technique ou circonstances exceptionnelles (tempêtes, violents\norages, chutes de neige importantes,…), s'il constate que la réparation nécessitera plus de quatre\nheures, le gestionnaire du réseau de distribution prend ses dispositions pour rétablir l'alimentation du\nréseau par tout moyen de production provisoire qu'il jugera utile, de préférence à partir de la cabine."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-815b5a7a78e8110fd7081f05",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Il en sera de même pour toute coupure planifiée de l’alimentation du réseau de distribution dont la\ndurée cumulée prévue dépasserait quatre heures dans une semaine ;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-815b5a7a78e8110fd7081f05",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Il appartient à chaque utilisateur du réseau de distribution qui estime que son activité ne peut tolérer\nune panne de courant ou la durée de rétablissement visée à l’alinéa précédant de s’équiper d’un mode\nde production provisoire de secours."
+    }
+  ],
+  "actor": {
+    "text": "Sibelga as electricity DSO; each network user for its own backup supply.",
+    "evidenceIds": ["e1", "e4"]
+  },
+  "action": {
+    "text": "The DSO is on site within two hours of the user's call after an unplanned interruption and starts repairs; longer outages trigger provisional supply.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "No provisional-supply duty in force majeure, technical impossibility or exceptional circumstances such as storms, violent thunderstorms or heavy snowfall.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Two hours from the call; provisional supply when repair needs more than four hours, or planned cuts exceed four hours cumulated in a week.",
+      "evidenceIds": ["e1", "e2", "e3"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
+    "The user's own backup duty is phrased as the user's responsibility ('il appartient'), not as a sanctioned obligation; for a building site that needs continuous power it signals that the DSO does not guarantee it.",
+    "PDF text from Poppler layout extraction; page headers and footers (page number and date) appear inside some passages and line breaks follow the PDF layout.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": null
+}

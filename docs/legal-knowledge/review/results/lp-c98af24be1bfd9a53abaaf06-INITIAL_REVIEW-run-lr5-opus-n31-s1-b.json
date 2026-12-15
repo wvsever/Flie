@@ -1,0 +1,892 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c98af24be1bfd9a53abaaf06",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n31-s1-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "038c4b51e3106acc245dda94f47fbd5b07a5c7ed",
+  "startedAt": "2026-12-11T16:36:59Z",
+  "completedAt": "2026-12-11T16:39:30Z",
+  "assigned": [
+    "lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3",
+    "lk-da6c82f9-9a21-4419-bb85-14a427d6982b",
+    "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8",
+    "lk-dc2eae13-080c-4203-b654-dd5ad382d744",
+    "lk-1a606400-0e54-43f3-9350-d2153a74d1aa",
+    "lk-e02e53fb-ad1b-40e3-a139-fb5d8029bd16",
+    "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717",
+    "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f",
+    "lk-f2ccf404-3331-4d71-bf3f-8a85a503de04",
+    "lk-77a36117-0d2f-419c-a52a-656cd544325f",
+    "lk-4d4ab8b5-b58c-4014-b585-84375b993535",
+    "lk-da941e86-a9af-44d6-a9c1-d05515fed7a7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3",
+      "inputSha256": "d74e2c924c4713d2076aff7d3186c7d790ba06f85e65833fac2acafbdd6fadb6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record says the meaning of 'exploitant' in DABM title V was not re-read, but the DABM is archived (legal-sources/flemish-dabm-decree-1995.txt) with art. 5.1.1, 4° defining the exploitant as the natural or legal person who operates a classified installation or for whose account it is operated (version from 3 November 2026). The actor definition is therefore readable from the archive.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Read DABM art. 5.1.1, 4° (and any title V definition covering 'activiteit') and add it to the actor text or limitations, with its version date."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6859018a23a37f58f2e6b49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-274a0d517be488b80925f489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7dfa620d8ce06db27a9f853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b90ecb9ce532f1fb744acb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c131c6ea2ae4af0d11c30f14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78c424dada467c41a117b496",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-efab74f12874401c32b08165",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f807c3873f43dc7b465a623",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92dd74a43c0e9dfe587778da",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-cfc966c107c479403edefab8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d52ebd4676ffa99bbb35f11c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act behind the Codex future versions 1429109-1429136 (publisher start 3000-01-01); not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "d74e2c924c4713d2076aff7d3186c7d790ba06f85e65833fac2acafbdd6fadb6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a permit- or notification-bound installation or activity (for example a depot with fuel storage) on land in Flanders where new contamination arose is the first person liable under art. 11, 1°.",
+        "blind": true
+      },
+      "notes": "Art. 11 first paragraph 1°, art. 9 §§ 2-3 and 5, art. 2 6° and 11°, art. 12 §§ 1 and 3 read; current (1329942) and future (1429109) wording of the first paragraph compared and identical. Chapter-level new/historical split is a stated inference."
+    },
+    {
+      "propositionId": "lk-da6c82f9-9a21-4419-bb85-14a427d6982b",
+      "inputSha256": "fa8cb68e31330797422ae439c932cd698586c1a8f03d973c5145795b6e0ba2c0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f807c3873f43dc7b465a623",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6859018a23a37f58f2e6b49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-274a0d517be488b80925f489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7dfa620d8ce06db27a9f853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b90ecb9ce532f1fb744acb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c131c6ea2ae4af0d11c30f14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78c424dada467c41a117b496",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act behind the Codex future versions 1429109-1429136 (publisher start 3000-01-01); not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "fa8cb68e31330797422ae439c932cd698586c1a8f03d973c5145795b6e0ba2c0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that leases or holds another real or personal right on a yard or plot in Flanders is a 'gebruiker' (art. 2, 17°) and bears the duty when no operator is present or the operator is exempt.",
+        "blind": true
+      },
+      "notes": "Art. 11 first paragraph 2°, art. 2 17°, art. 12 § 1 third paragraph and § 3, art. 9 read; wording identical in future version 1429109. Contractor-as-user question correctly left unknown."
+    },
+    {
+      "propositionId": "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8",
+      "inputSha256": "0fc2d16a84be8202e795525c4c86e5f907de39d0ea30b6d69dc4e2aaaf477415",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 11, 3° literally names two cases: absence of both operator and user, or exemption of both. The mixed case (no operator and an exempted user, or an exempted operator and no user) is not literally covered; the record reproduces the text without flagging this gap, which a rule built on the record could treat as 'not owner'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation that the mixed case is not spelled out in art. 11, 3° and its treatment is an interpretation (unknown), not a negative result."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4861674f5752aac13d119f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6859018a23a37f58f2e6b49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-274a0d517be488b80925f489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7dfa620d8ce06db27a9f853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b90ecb9ce532f1fb744acb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c131c6ea2ae4af0d11c30f14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78c424dada467c41a117b496",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act behind the Codex future versions 1429109-1429136 (publisher start 3000-01-01); not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "0fc2d16a84be8202e795525c4c86e5f907de39d0ea30b6d69dc4e2aaaf477415",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company or developer owning land in Flanders bears the duty as owner when no operator or user is liable or both are exempt.",
+        "blind": true
+      },
+      "notes": "Art. 11 first paragraph 3°, art. 12 §§ 2-3, art. 9 read; future wording identical. The paraphrase follows the text; the mixed case (no operator, user exempted) is not spelled out in the text either."
+    },
+    {
+      "propositionId": "lk-dc2eae13-080c-4203-b654-dd5ad382d744",
+      "inputSha256": "c35c848f4b3b72d381e6653b93b23ba3b5b9382721c8dd0f33c53fe721cb06cb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6859018a23a37f58f2e6b49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-274a0d517be488b80925f489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7dfa620d8ce06db27a9f853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b90ecb9ce532f1fb744acb67",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act behind the Codex future versions 1429109-1429136 (publisher start 3000-01-01); not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "c35c848f4b3b72d381e6653b93b23ba3b5b9382721c8dd0f33c53fe721cb06cb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company liable to remediate under art. 11 (as operator, user or owner) can receive OVAM's letter setting the term.",
+        "blind": true
+      },
+      "notes": "Art. 11 second paragraph, art. 9 §§ 2-3 read; first sentence identical in current and future versions; VLAREBO art. 51 (90 days, then OVAM decides within 60 days) checked and matches the related-record note."
+    },
+    {
+      "propositionId": "lk-1a606400-0e54-43f3-9350-d2153a74d1aa",
+      "inputSha256": "a980d119e0340595609125fd146bf1161be4c9bc1c5e171e9265f45fb0d08011",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 154, § 1 is quoted only in its version from 20 August 2026; the archive holds no earlier version, so for an OVAM decision notified before that date the applicable wording is not verified. The record does not say so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a limitation that earlier versions of arts. 154-155 were not archived and that the form and term for decisions notified before 20 August 2026 are unverified."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 4, § 2 (version from 1 April 2019, passage p-a237270a7b9f6297d0ff84d7) lets notifications and procedures under the decree take place digitally under rules set by the Flemish Government. The negative scenario and the form condition (registered letter or delivery against receipt) do not mention that a digital route may exist.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Note that art. 4, § 2 may allow a digital route set by the Flemish Government, not verified here."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-947cea77898d49958aee24c6",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d959765e9fd812090cc1a8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f5d0c1bcb437888ef9852571",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act behind the Codex future versions 1429109-1429136 (publisher start 3000-01-01); not archived",
+        "Earlier Codex versions of Soil Decree arts. 154 and 155 (before 20 August 2026); not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "a980d119e0340595609125fd146bf1161be4c9bc1c5e171e9265f45fb0d08011",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company OVAM points to its remediation duty under art. 11 is an interested party that may appeal.",
+        "blind": true
+      },
+      "notes": "Art. 11 last sentence, arts. 146, 153, 154 §§ 1-2, 155 §§ 1-3 and art. 4 § 2 read. Thirty-day term, form and copy requirement match art. 154 § 1 (version from 20 August 2026)."
+    },
+    {
+      "propositionId": "lk-e02e53fb-ad1b-40e3-a139-fb5d8029bd16",
+      "inputSha256": "2afcd77dbb24e495227ac202402a99e4ed0c2a250369d7d7197729799b508bce",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a385de98be01e3602c599bc4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b922d947a552bccd23824377",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1af77cb8f3329521a605975",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5408cb239e2e969b008a49f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53dd62b63b61ec9bcb5c5ac7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f563fcf7ba6b179abe10b634",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3847c27972f799ab846e156d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26be11adefede3cedf536d8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act behind the Codex future versions 1429109-1429136 (publisher start 3000-01-01); not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "2afcd77dbb24e495227ac202402a99e4ed0c2a250369d7d7197729799b508bce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The appeal against OVAM's art. 11 decision concerns a construction company liable to remediate; the record is correctly bounded as future text with unknown commencement.",
+        "blind": true
+      },
+      "notes": "Current (1329942) and future (1429109) art. 11 compared: only the appeal sentence is dropped; future arts. 153-155 read '...'. The record correctly avoids calling it current law and leaves the replacement route unknown."
+    },
+    {
+      "propositionId": "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717",
+      "inputSha256": "d4fd3f5404c192dd2f85c81ef55a3c9463799dacfdab405d80492c82de69a8ad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1f807c3873f43dc7b465a623",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4861674f5752aac13d119f17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2be85c2c69ac81a0705d1c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8f01eff1-ef77-4f7d-8428-4129191fc4b3": "d74e2c924c4713d2076aff7d3186c7d790ba06f85e65833fac2acafbdd6fadb6"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act behind the Codex future versions 1429109-1429136 (publisher start 3000-01-01); not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "d4fd3f5404c192dd2f85c81ef55a3c9463799dacfdab405d80492c82de69a8ad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating an installation on a yard it took over after the contamination arose can seek this exemption from OVAM.",
+        "blind": true
+      },
+      "notes": "Art. 12 §§ 1-5 current and future, art. 16 § 3 and VLAREBO art. 51 read; exemption, partial exemption and § 3 derogation correctly stated. Dependency digest bound."
+    },
+    {
+      "propositionId": "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f",
+      "inputSha256": "a904c48d12842fbd181b42ac2b7e366de241290b8b883bc765b6b269623291f3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1f807c3873f43dc7b465a623",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4861674f5752aac13d119f17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2be85c2c69ac81a0705d1c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-da6c82f9-9a21-4419-bb85-14a427d6982b": "fa8cb68e31330797422ae439c932cd698586c1a8f03d973c5145795b6e0ba2c0"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act behind the Codex future versions 1429109-1429136 (publisher start 3000-01-01); not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "a904c48d12842fbd181b42ac2b7e366de241290b8b883bc765b6b269623291f3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company leasing a yard where contamination arose before its lease can seek the user exemption.",
+        "blind": true
+      },
+      "notes": "Art. 12 § 1 third paragraph applied mutatis mutandis, art. 2 17°, art. 11 3° and art. 12 § 3 read; future wording identical. Dependency digest bound."
+    },
+    {
+      "propositionId": "lk-f2ccf404-3331-4d71-bf3f-8a85a503de04",
+      "inputSha256": "d4e98dcdb61268d506a71ff3bed9dc1a6e7c05193c2e72220ae122cadfd00112",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4861674f5752aac13d119f17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2be85c2c69ac81a0705d1c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db81d485ae02e4900589b970",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8969f1c5ffec58f557c8391",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-402347c1d482ed3b0251cdc7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-638cdfd5-38c0-48f0-b926-6177de8d51e8": "0fc2d16a84be8202e795525c4c86e5f907de39d0ea30b6d69dc4e2aaaf477415"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act behind the Codex future versions 1429109-1429136 (publisher start 3000-01-01); not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "d4e98dcdb61268d506a71ff3bed9dc1a6e7c05193c2e72220ae122cadfd00112",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company owning land in Flanders can seek the owner exemption; VLAREBO art. 50 makes its professional knowledge a relevant element.",
+        "blind": true
+      },
+      "notes": "Art. 12 § 2 (three cumulative conditions; 4° empty) and VLAREBO art. 50 (all nine elements checked against the record's summary) read. The professional-knowledge inference is labelled as inference."
+    },
+    {
+      "propositionId": "lk-77a36117-0d2f-419c-a52a-656cd544325f",
+      "inputSha256": "6432a6433cc2434152ce03098defe8e0262adf7c8b7291302358df81ed5128d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-12851653f73f807507d24bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4861674f5752aac13d119f17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2be85c2c69ac81a0705d1c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c46604dca28804611dffb53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f807c3873f43dc7b465a623",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3f70e56047fefa3b9914aa1d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-c5c8577e-0621-49f6-aa8c-5b77cda0d717": "d4fd3f5404c192dd2f85c81ef55a3c9463799dacfdab405d80492c82de69a8ad",
+        "lk-f2ccf404-3331-4d71-bf3f-8a85a503de04": "d4e98dcdb61268d506a71ff3bed9dc1a6e7c05193c2e72220ae122cadfd00112",
+        "lk-f6406e26-57ed-4de7-9fb6-701c9707a02f": "a904c48d12842fbd181b42ac2b7e366de241290b8b883bc765b6b269623291f3"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act behind the Codex future versions 1429109-1429136 (publisher start 3000-01-01); not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "6432a6433cc2434152ce03098defe8e0262adf7c8b7291302358df81ed5128d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that took over a yard by merger, split or transfer of a branch of activity can lose the art. 12 exemption under § 3.",
+        "blind": true
+      },
+      "notes": "Art. 12 § 3 and art. 2 27° (version 22 June 2024) read; burden on OVAM ('aantoont'), alternative conditions correctly stated as OR. Three exception edges and dependency digests bound."
+    },
+    {
+      "propositionId": "lk-4d4ab8b5-b58c-4014-b585-84375b993535",
+      "inputSha256": "06d845a73cd6d12a6c1c73bd93068ed5b270f7d10f29a14ac86f2fd47b4df2f0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Arts. 154, § 1 and 155, § 1 are quoted only in their versions from 20 August 2026; earlier versions are not archived, so the form, term and appeal scope for decisions notified before that date are unverified, and the record does not say so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Add a limitation that earlier versions of arts. 154-155 were not archived and that their wording for decisions notified before 20 August 2026 is unverified."
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title calls future § 4 'repealed ('....')', while the companion amendment record lk-da941e86 correctly states only that it is shown as '....' (no text). Reading the Codex placeholder as a repeal is an inference; the amending act was not read. The title also states 'the appeal is a full appeal' without the art. 155, § 1 exception for parts where OVAM ruled as soil remediation expert (given in the conditions).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Say 'shown as '....' in the future version (commencement unknown; amending act not read)' and add 'except for parts in which OVAM ruled as soil remediation expert' to the title."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4861674f5752aac13d119f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2be85c2c69ac81a0705d1c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c997bb60f1c5e309e620a24b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-947cea77898d49958aee24c6",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d959765e9fd812090cc1a8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f5d0c1bcb437888ef9852571",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77e160a1c0cd4549bcb8e9b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act behind the Codex future versions 1429109-1429136 (publisher start 3000-01-01); not archived",
+        "Earlier Codex versions of Soil Decree arts. 154 and 155 (before 20 August 2026); not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "06d845a73cd6d12a6c1c73bd93068ed5b270f7d10f29a14ac86f2fd47b4df2f0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company whose exemption request OVAM decided under art. 12 is an interested party that may appeal.",
+        "blind": true
+      },
+      "notes": "Art. 12 § 4, arts. 153, 154 §§ 1-2 and 155 §§ 1-3 read; full-appeal scope and its OVAM-as-expert exception correctly stated in conditions."
+    },
+    {
+      "propositionId": "lk-da941e86-a9af-44d6-a9c1-d05515fed7a7",
+      "inputSha256": "764de2ae59700c4a9a8d2a847e5b1729dd83be0525d5089d01ac955d6137c68b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dcc5634e87353ca68ec8ae67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf2934b95aff06195bb0e011",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8216975785347a3ad5c7212",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-266d10bbe0f0f19cfcd7d3b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d93c40f6af05e1eb8a4f2ccb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5408cb239e2e969b008a49f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53dd62b63b61ec9bcb5c5ac7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f563fcf7ba6b179abe10b634",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3847c27972f799ab846e156d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26be11adefede3cedf536d8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the Soil Decree and the amending act behind the Codex future versions 1429109-1429136 (publisher start 3000-01-01); not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "764de2ae59700c4a9a8d2a847e5b1729dd83be0525d5089d01ac955d6137c68b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The appeal against OVAM's exemption decisions concerns a construction company liable as operator, user or owner; the record is correctly bounded as future text with unknown commencement.",
+        "blind": true
+      },
+      "notes": "Future art. 12 (1429110) §§ 1-5 compared with current 1248586: only § 4 changes to '....'; future arts. 153-155 read '...'. Replacement route correctly left unknown."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.3,
+      "detail": "run once by the orchestrator at 038c4b51e3106acc245dda94f47fbd5b07a5c7ed for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.2,
+      "detail": "run once by the orchestrator at 038c4b51e3106acc245dda94f47fbd5b07a5c7ed for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

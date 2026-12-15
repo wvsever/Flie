@@ -28,7 +28,11 @@ export const POSTING_STATUSES: readonly PostingStatus[] = [
   'posted',
   'exempt',
 ];
-/** Where an A1 certificate can come from: the EU, EEA, Switzerland and the United Kingdom. */
+/**
+ * Where an A1 certificate can come from: the EU, EEA, Switzerland and the United Kingdom, as the
+ * server lists them. The EEA, Swiss and United Kingdom entries are not verified in the saved texts
+ * (rule check, 6 December 2026); the list only offers choices and decides nothing.
+ */
 export const A1_COUNTRIES = [
   'AT',
   'BE',

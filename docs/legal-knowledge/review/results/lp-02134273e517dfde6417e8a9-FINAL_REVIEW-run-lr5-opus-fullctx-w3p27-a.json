@@ -1,0 +1,917 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-02134273e517dfde6417e8a9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w3p27-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4db84a7f63357396b19925027a43a6a4ed102ae5",
+  "startedAt": "2026-12-11T23:13:29Z",
+  "completedAt": "2026-12-11T23:16:16Z",
+  "assigned": [
+    "lk-f8d9a6bc-36a0-4f2e-b843-ada67357febd",
+    "lk-fc876204-834e-4308-a492-f7c53de4dfde",
+    "lk-ee01f5c4-25f6-466a-92ef-217dbb546a3b",
+    "lk-7b9c29e6-c8f4-4a20-83d7-d614aa2883f8",
+    "lk-077899a7-dee1-4cd0-a5bf-de027c56ea6e",
+    "lk-11177a4b-92b9-4ac8-8d68-ce708e0aed9d",
+    "lk-1a8dd339-ff40-47c9-9824-77aeb099ac62",
+    "lk-2e855129-66b8-459f-a097-dd8b58d67281",
+    "lk-d9eacadf-df53-4e65-b61e-03662c16d2c8",
+    "lk-e3535fea-65e8-49d5-842e-95019cfa7b82"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-f8d9a6bc-36a0-4f2e-b843-ada67357febd",
+      "inputSha256": "5d7fafe872ce37199f735c60877011c19e680c0342c7c8068c9db08e85448220",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a6e78a280b8b4f7b594cffef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56896541c7333c44d793c993",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30572a674f52503287340477",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5d7fafe872ce37199f735c60877011c19e680c0342c7c8068c9db08e85448220",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Labour Act chapter III section 1 applies to private-sector employers including PC 124 construction employers (art. 3 exclusions noted in the record).",
+        "blind": true
+      },
+      "notes": "Art. 16 read whole with arts. 12-15, 17, 26bis, 33, 38ter and Employment Contracts Act arts. 51bis/77/5; no derogation found that changes the catch-up rest; art. 3 exclusions and art. 33 for young workers are noted in limitations."
+    },
+    {
+      "propositionId": "lk-fc876204-834e-4308-a492-f7c53de4dfde",
+      "inputSha256": "7ae062bf78f56f8ccc23ab06c69c204a39257b7e73cd08dfca636e7fb24c87cf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record lists exclusions from art. 25bis (career-reduction workers, part-timers) but omits two restrictions on art. 25bis in other articles of the same Act, both in the consolidated text: art. 20bis/1, § 3 (inserted by the Act of 3 October 2022, in force 20 November 2022): 'De werknemer die in toepassing van dit artikel zijn normale voltijdse prestaties verricht gedurende vier dagen per week kan geen vrijwillige overuren presteren overeenkomstig artikel 25bis van deze wet op de andere dagen van de week'; and art. 20quater, § 8: 'De toepassing van artikel 25bis is enkel toegelaten in de weken waarin een overschrijding van de normale wekelijkse arbeidsduur is voorzien in toepassing van dit artikel.' A company relying on this record would allow voluntary overtime on the non-working weekdays of a worker in the four-day week, or in the short weeks of an alternating weekly schedule, which the Act forbids.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to exceptions, citing labour-act-1971 arts. 20bis/1 § 3 and 20quater § 8: a full-time worker on a four-day week under art. 20bis/1 cannot do art. 25bis voluntary overtime on the other days of the week; under an art. 20quater alternating weekly schedule art. 25bis is allowed only in the weeks in which the schedule exceeds the normal weekly working time. Add a negative scenario (four-day-week worker asking to work voluntary overtime on the fifth day: not allowed).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aed6f064a130d2550d5d5ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51ce779de9f4a93954cf8def",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25f9b0ff362a185c4190da2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9752298e6496306b6c58778",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1a57754649aa12425fd8167",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5a0e00693e5bd052c361646",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abe38a8be61fbd4d86700f45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6491765f99fa656867a79d08",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7ae062bf78f56f8ccc23ab06c69c204a39257b7e73cd08dfca636e7fb24c87cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 25bis applies to private-sector employees under the Labour Act, including PC 124 construction workers; sector rules not checked as stated in the record.",
+        "blind": true
+      },
+      "notes": "Art. 25bis wording, 1 April 2026 effect and art. 8 transitional rules of the Act of 18 May 2026 verified. Context (arts. 20bis/1, 20quater, 26bis, 38bis; flexi-job act art. 31/1 for horeca) read; two same-Act restrictions on art. 25bis missing."
+    },
+    {
+      "propositionId": "lk-ee01f5c4-25f6-466a-92ef-217dbb546a3b",
+      "inputSha256": "b5bdb0fa40f7a6b3d1f999f556d32108cd53a41eeff7949461714827d043d204",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-30d26be42ffcabbbb390ff23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a0f7a3ef613eb49b427f769",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ae0356ddb5dfc79a6e21ecd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ed9b49468cac45d1f9fe135",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f88d9b07a7cb15a3fe5c07a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1973d30ccdf5090c9c3b93a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-133366f3c17fbe7a268d210a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd7c00cef21159db5ab67f33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f811d6387a4941597fc19d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250ab31043426718e7776434",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94b09e92752bfb1c2f3c20f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a47df46bb34311e45e98aa51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd70385da941a05e63650178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43240e3432cbc9d42acc975e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee2ac9d30f1dd5f007cf45eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0babd7ba82737b2e2054fbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba1bc6233da001780d4fc2d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-478bf5d4b733f9310fa538a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b5bdb0fa40f7a6b3d1f999f556d32108cd53a41eeff7949461714827d043d204",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Records an amending act of general federal labour law that applies to construction employers; PC 124 is not in the distribution-sector list, as the record says.",
+        "blind": true
+      },
+      "notes": "Section structure verified in the archived Act: night work is section 4 (arts. 11-23), so art. 27 covers it; art. 6 retroactive to 1 March 2026; section 5 (notice cap) by art. 25. Unlisted sections (3, 6) are outside the title."
+    },
+    {
+      "propositionId": "lk-7b9c29e6-c8f4-4a20-83d7-d614aa2883f8",
+      "inputSha256": "1e01f011f2b89458c5f32471a4df50c5feda5863ecd8d5fdbd391d0581092175",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title states as part of the art. 62 definition that partial career break is reduction 'for which an interruption allowance can be paid'. Art. 62 does not say this; it comes from the Report to the King (passage p-ebf5eac054d4e8cd8e2d0e45), which the condition correctly attributes. The action also lists the Recovery Act generally where art. 62 names only chapter IV, section V, subsections 3 and 3bis.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e1"],
+          "proposedCorrection": "Drop the allowance clause from the title or mark it 'according to the Report to the King'; in the action name 'chapter IV, section V, subsections 3 and 3bis of the Recovery Act of 22 January 1985'.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6f4b9a26ef103030c9e2bb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-299dd06ab047d426246b020a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5ec3f819ddf83464bb3c20c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ee9a9d11cedd3aa16bafe17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebf5eac054d4e8cd8e2d0e45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44ecc03c887f0a7defe74706",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e7b6fa983e68e72bbc3621e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6590c246d1289ad4bc439c76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c09bef9f41c4e620185f7067",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7918bd69837e98f0fb8cee1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb2392f458b69b0f5e03c7fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-878c7a2f4491f14db9f834b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0035d9d8d96efa7e0ce0f83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96092f50b423e70841d9f9ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc612d4201ccec59adf1ebc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a468ba7561632d622f9115d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc90467a45925ffb3c1032ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cac6f71d59588c1525e0e37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eec6c1dd88caea9bc5a7e7cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca5678f62b5e2a07fbfe4e76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b73c7bfd9c6ec3c3d235937",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f47d47ecc07b1fc2c0b46f74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32b465a5cd8b5d24dc2b4989",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2449bae6abd94feee0f54343",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e163678376f4b668ef142113",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-911c62e57844221cc6989c19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50a5c30e4fa5c56bda77ad12",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 10 August 2001 (chapter IV) and royal decree of 12 December 2001 on time credit (not archived)",
+        "Recovery Act of 22 January 1985, chapter IV, section V (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1e01f011f2b89458c5f32471a4df50c5feda5863ecd8d5fdbd391d0581092175",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The working-time definitions decree governs employer social-security declarations for all private employers, including construction.",
+        "blind": true
+      },
+      "notes": "Art. 62 verified; time-credit links held as unresolved context, correctly bounded."
+    },
+    {
+      "propositionId": "lk-077899a7-dee1-4cd0-a5bf-de027c56ea6e",
+      "inputSha256": "a5b4b32d887d9e098ef1da2e62e3b28841137d21ba25d56153a5ae7067c8aa26",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-05327ad65df6b7beca0dec82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d469053bd19b9c942a87a5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f22077f6985fe543f1326528",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250f2dee20ae3823a1c11069",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f42e6502d22a659f9a8bdda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0b869de6fdacfd6e283e798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32372adc565cf99577b97e49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a8e7dc3ebd6aace781b787",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees making national agreements no. 108 and 108/2 generally binding (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a5b4b32d887d9e098ef1da2e62e3b28841137d21ba25d56153a5ae7067c8aa26",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 binding agreement and national agreement no. 108 art. 11 apply directly to construction users of agency work.",
+        "blind": true
+      },
+      "notes": "Both limits verified in PC 124 art. 11 and no. 108 art. 11 §§ 1-2; sanction in PC 124 art. 15 and no. 108 art. 41 is covered by other records."
+    },
+    {
+      "propositionId": "lk-11177a4b-92b9-4ac8-8d68-ce708e0aed9d",
+      "inputSha256": "dbc51c18e5b656ec8e70f9bf3ab934bd6e7b6bf12efae0a526518aa927556a6a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "PC 124 art. 6 and no. 108 art. 25 both address the union delegation; neither says what applies in an undertaking without one, which is common among small construction employers. The record does not state that it presupposes a union delegation or that the no-delegation case is not settled by these texts (negative scenario missing).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add a condition or limitation: the duty applies where the undertaking has a union delegation; for an undertaking without one, these articles do not set a procedure and the position is unknown (not checked against the Temporary Work Act art. 1 or other agreements).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c198da84ead0a28a907b5eee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df0003c42b20e391a06576f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-258fb3e61696574336d6bee5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964cc172b2276c6afe8b0083",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f96d0b70f3bd9acd107471b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-301c604c0e1bde1c7dae28e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05b606ac8ea91f4445b79921",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f74993c612f3d1b2b192d10e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-894e9ac215f908f661112226",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb644c969871ccb5b7e2fd5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4b85b766fbb5c57039ba74c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c51bd03dda9fa3a206d3888e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e83c399a4c001477383671a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34a8871027cb8423c8de31ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees making national agreements no. 108 and 108/2 generally binding (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "dbc51c18e5b656ec8e70f9bf3ab934bd6e7b6bf12efae0a526518aa927556a6a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 binding agreement art. 6 and national agreement no. 108 apply to construction users of agency work on the inflow motive.",
+        "blind": true
+      },
+      "notes": "Arts. 6 (PC 124), 22, 25, 26 (no. 108) verified."
+    },
+    {
+      "propositionId": "lk-1a8dd339-ff40-47c9-9824-77aeb099ac62",
+      "inputSha256": "9011c593edb070386f6a58be7b7fa47cf740655cd9b9e9d67e69ae5b0fa097ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5e6dd55c3438e9e5ac0e2235",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d048651c742be8156407bc54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c05ae97a4d6be648e8c1bcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eddad8ff3baf7756a324d0fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bd06f56040565c07efd725f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a18cd34f3949bfd235a7ad80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bb8afec6307f1b31b379a9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-054acb0e74e41511bdc10c13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b96ed8eecb11e197539b1b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e777438428110c081d684b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe61edf3c28bb0671d044d90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-697e132e7c3bb0be7991295f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53600d6e6dfbd82210da08f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bad5a13b0c4fa487853a39fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ce80c73366a236fcae2029c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48b47c72d8c8851a90e278bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f436b8c4d08253bf2248289e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4aeb31fe532be6672503d39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d781be73cd923d2bff0ec3e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15dfbb64c4fc9bdc94e334cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94ecfe6e9944522d82898b76",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9011c593edb070386f6a58be7b7fa47cf740655cd9b9e9d67e69ae5b0fa097ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Temporary Work Act chapter I applies to any employer, including construction, that hires a worker directly on a temporary-work contract.",
+        "blind": true
+      },
+      "notes": "Art. 4 §§ 1-2 and art. 6 verified; no. 108 arts. 3-6 durations and consents match; missing no-delegation procedures are bounded in limitations."
+    },
+    {
+      "propositionId": "lk-2e855129-66b8-459f-a097-dd8b58d67281",
+      "inputSha256": "d7484b944bf8c31af426850fc0756adc9a387c510cda792445dcce17bd6c55c6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-15bd395b4ba12898092f47ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fda164f08f57466303ad630",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c198da84ead0a28a907b5eee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eddb797ce9a752b9b496feeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-381bc7d030a8c47e3746ed9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a28af2f0aa0f02a143b2ef44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a8e7dc3ebd6aace781b787",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250f2dee20ae3823a1c11069",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f42e6502d22a659f9a8bdda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0b869de6fdacfd6e283e798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32372adc565cf99577b97e49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ead71f56e1520e0997933cdd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4d92bb925ae3108b47eac70",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees making national agreements no. 108 and 108/2 generally binding (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "d7484b944bf8c31af426850fc0756adc9a387c510cda792445dcce17bd6c55c6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 binding agreement art. 5 and national agreement no. 108 arts. 10-11 apply to construction users of agency work.",
+        "blind": true
+      },
+      "notes": "Majority consent, the fund notice without delegation, and the PC 124 exemption from informing the official verified."
+    },
+    {
+      "propositionId": "lk-d9eacadf-df53-4e65-b61e-03662c16d2c8",
+      "inputSha256": "170eea11421126ca10a57c20dbe1a3bec3bba8047ef91f309075f07fb476b153",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b17925d98682f03f4cfb403c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-099f8d255a46c42b477cfa7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15bd395b4ba12898092f47ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b42a833cb8b312d7942f7e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-681903adfa6167632bf3be74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b96ed8eecb11e197539b1b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91949b388b8d01fc6568e914",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-964cc172b2276c6afe8b0083",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96d0b70f3bd9acd107471b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a90ef5b76a9d191c6b8ce31d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19d98034bd3bfb7678527945",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ba7748618e8ec327cf0b572",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees making national agreements no. 108 and 108/2 generally binding (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "170eea11421126ca10a57c20dbe1a3bec3bba8047ef91f309075f07fb476b153",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 binding agreement art. 4 applies to construction employers replacing an unfit worker with an agency worker.",
+        "blind": true
+      },
+      "notes": "Art. 4 verified; no. 108 art. 7 § 4 exclusion of PC 124 confirmed."
+    },
+    {
+      "propositionId": "lk-e3535fea-65e8-49d5-842e-95019cfa7b82",
+      "inputSha256": "1a9cd3de66a6e415c16a2b03599d4aca178a59b2cc45536e80c52ef34c5d4889",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-004a668fe9eaa50f9aba4cb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5de4690e307dfe89bd5fd83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1be59d853ac438320f9e79d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05327ad65df6b7beca0dec82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d469053bd19b9c942a87a5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f22077f6985fe543f1326528",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31d75e5b863cdd6875d7c201",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2eddfc6f108e84c0434cd3f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-678d0f38b769f0c626480bac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5954f81477001ba9dd045d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef84c562e88cba7c27aa44d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1665b32ff343c23563a0ccf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4066e06c352bcce4773202e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37146261ce389e1db803172b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75f5345b229089a1227b6c91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac0de99c0d447c7a3e1a998e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37ff7e0d2f78e84c01648b46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cd564fa59dba156d3fc16d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a912797047f318a627127ef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250f2dee20ae3823a1c11069",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f42e6502d22a659f9a8bdda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0b869de6fdacfd6e283e798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79cfe269e8e0775b093810f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67701f441734aac36ce69e8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb1a2c6b090bff4f7867db71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2cbd58fddd6413611ff0ea4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e660c31553590ce015dd1123",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf832ee93274ab41773eabfd",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1a9cd3de66a6e415c16a2b03599d4aca178a59b2cc45536e80c52ef34c5d4889",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 8bis applies to all users; the record correctly notes that in PC 124 the sector and national bans on one-day agency contracts leave no room for it.",
+        "blind": true
+      },
+      "notes": "Art. 8bis verified; the 2026 amendment of art. 8 (art. 26 of the Act of 18 May 2026) does not touch art. 8bis; no. 108/3 wording dated."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 36
+  }
+}

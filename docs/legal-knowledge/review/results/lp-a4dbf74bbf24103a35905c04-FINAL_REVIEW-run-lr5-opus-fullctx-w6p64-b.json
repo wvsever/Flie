@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a4dbf74bbf24103a35905c04",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w6p64-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e0a10159fd714001b83bca7036df68ad2847feb9",
+  "startedAt": "2026-12-12T00:46:21Z",
+  "completedAt": "2026-12-12T00:47:41Z",
+  "assigned": [
+    "lk-eb04a59f-9cf5-45af-b1dd-72aab7d836d9",
+    "lk-ec417d63-e13d-48b3-9f5e-51c63f25f35c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-eb04a59f-9cf5-45af-b1dd-72aab7d836d9",
+      "inputSha256": "199394643aa6187fa654e3ed2cbaad92c6eb05fd88df9077358125cf08cee83e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The Report (e1) states the aim of the planned multifunctional declaration ('heeft als doel ... toe te laten ... eenmalig en elektronisch mee te delen'); the action and title present single communication as a fact. The current RSZ instructions in the cited passage p-d5e68ef60a65925295f74e91 say that where a social risk occurs during a quarter additional data must still be sent through a social-risk declaration, and the DmfA itself is quarterly. Not material for Flie, which is not the declaration channel, but the wording overstates.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e9"],
+          "proposedCorrection": "Say the Report describes the aim that the employer communicates the data once and electronically; add that under current RSZ instructions (guidance) the quarterly DmfA is completed by social-risk declarations when a social risk occurs.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The condition says the RSZ guidance 'keeps this principle', but the guidance narrows it: for indicative codes (e.g. temporary unemployment, which the decree defines in arts. 51-60 as suspension data, a category for which the Report calls the employer the authentic source) the employer is usually not the authentic source of the qualification. Relevant for construction (bad-weather temporary unemployment).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e9", "e10"],
+          "proposedCorrection": "Replace 'keeps this principle' with 'applies this principle with a qualification', keeping the indicative-code nuance as stated.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d9fce468d5aea4f4d689be6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1dba838aa51da8aac7c180d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77612cd457f3cdae436b6fdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7969b13e5276744cd56138c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-847b83319552133cb977c80f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd695a8eae795d1f432dd1c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5e68ef60a65925295f74e91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2acf779e02f5e3d7af1e1f17",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 26 July 1996 on the modernisation of social security (art. 39, legal basis of the decree): not archived; the context tool linked art. 39 to the Act of 26 July 1996 on employment and competitiveness, which is a different act."
+      ],
+      "attestation": {
+        "propositionSha256": "199394643aa6187fa654e3ed2cbaad92c6eb05fd88df9077358125cf08cee83e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 para. 2 of the decree covers employers of employees under the Act of 27 June 1969, which includes a Belgian construction company's employees.",
+        "blind": true
+      },
+      "notes": "Quotes verified in the archived Justel text and RSZ instructions 2026/4. Record correctly labels the Report and RSZ instructions as non-normative; operative art. 1 and art. 69 checked; no amendment changes the claim. Two wording edits only."
+    },
+    {
+      "propositionId": "lk-ec417d63-e13d-48b3-9f5e-51c63f25f35c",
+      "inputSha256": "4b6f3608091fd7291633e6d08cfa520981e11c824992641ef3331fb188d01ee3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c0522192dfb581fabeba0be0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b994f21f1c9887cb802b504",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35f3e7f1003edaec5652d066",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebf5eac054d4e8cd8e2d0e45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44ecc03c887f0a7defe74706",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ea63317184578ddf99bfe23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21c7c44e016d185fa760d358",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 26 July 1996 on the modernisation of social security (art. 39, legal basis of the decree): not archived; the context tool linked art. 39 to the Act of 26 July 1996 on employment and competitiveness, which is a different act.",
+        "Royal decree of 5 November 2002 (KB 2002-11-05/41) fixing entry into force on 1 January 2003 and amending arts. 11, 19bis, 34-34ter, 61 and 62: not archived; only the Justel note was read."
+      ],
+      "attestation": {
+        "propositionSha256": "4b6f3608091fd7291633e6d08cfa520981e11c824992641ef3331fb188d01ee3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The replaced definitions govern the social-security schemes (art. 1 para. 1) through which a Belgian construction employer declares its employees' working time.",
+        "blind": true
+      },
+      "notes": "Art. 69 operative text matches quotes exactly (both advisory bodies cumulative); art. 70 entry into force 1 January 2003; Justel lists no amendment of art. 69; the General Coordination Committee still exists under arts. 32-34 of the Crossroads Bank Act. Report content correctly attributed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

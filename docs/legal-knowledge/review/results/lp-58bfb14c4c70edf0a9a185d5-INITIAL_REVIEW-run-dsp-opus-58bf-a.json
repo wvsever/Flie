@@ -1,0 +1,718 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-58bfb14c4c70edf0a9a185d5",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-dsp-opus-58bf-a",
+    "assignedBy": "run-dsp-orchestrator"
+  },
+  "baseCommit": "7c1b6a4436f51d42b11f1efc8cff1be3aecce583",
+  "startedAt": "2026-12-10T22:10:01Z",
+  "completedAt": "2026-12-10T22:15:13Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "judicial-code-part-4-civil-procedure-1967",
+      "sourceSha256": "db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2"
+    },
+    {
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "sourceSha256": "cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9"
+    },
+    {
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349"
+    }
+  ],
+  "assigned": [
+    "lk-18d6ecc4-a4b1-46d6-88ed-4e20bac44ab5",
+    "lk-25478b45-b3e3-40ce-863f-ba4dc70600d4",
+    "lk-28c98d0c-bf64-4ad4-bb12-ae4cd5d4982b",
+    "lk-3c374592-bc38-49e6-9eae-af017b6f48fb",
+    "lk-7eced298-a7ee-4563-9c9b-90737e9a874b",
+    "lk-8498a857-c309-4ebe-b2f5-ce053465220c",
+    "lk-8693455c-f216-411c-9362-330f6889ca1c",
+    "lk-92eeb115-b4e7-4a1d-93b5-89c77cdeeab7",
+    "lk-cdb67d81-013f-4928-8e3b-257ff1e01b24",
+    "lk-e111bca8-51d5-480d-8487-3f92342bf663",
+    "lk-e64aaa5c-f639-4112-95ba-3dfbb6b00583",
+    "lk-f77f992a-00de-4954-9c34-d1fced6402c0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-18d6ecc4-a4b1-46d6-88ed-4e20bac44ab5",
+      "inputSha256": "1e1dc9cf52e275598aba1b9e6f69523718f86c2fb5045ea7178bceba0d57495d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "\"Only the judge who imposed the penalty can cancel, suspend or reduce it\": the text gives that power to the judge who imposed it (\"De rechter die een dwangsom heeft opgelegd, kan\") but does not itself state exclusivity. The exclusivity is a reading (consistent with the Benelux Uniform Law), not quoted wording. The title is correct.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write \"The judge who imposed the penalty may cancel, suspend or reduce it ...\" or mark \"only\" as a reading that the Benelux case law, which was not read, would have to confirm.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-216a2d55024eb536949cb6d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3af61ceb2e9036af203fc84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92455d35ab4fd34475e5cdae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be72bf2adcb9fa1ff446e2c5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "death of the party ordered: parallel relief, not relevant to a company"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 31 July 2020 (art. 37 and any transitional provision): not archived; only the annotation in Part IV was read",
+        "Benelux Convention of 26 November 1973 / Uniform Law on penalty payments and Benelux Court of Justice case law: not archived",
+        "Case law on penalty payments, interim relief and enforcement: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "1e1dc9cf52e275598aba1b9e6f69523718f86c2fb5045ea7178bceba0d57495d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General civil-procedure rule of the Belgian Judicial Code that applies to any party to Belgian civil proceedings, including a construction company in disputes with clients, neighbours or subcontractors.",
+        "blind": true
+      },
+      "notes": "Title, conditions and exception match all three paragraphs; the third paragraph's in-force date of 17 August 2020 matches the annotation. Which judge hears the increase request is not stated by the text, and the proposition rightly does not say."
+    },
+    {
+      "propositionId": "lk-25478b45-b3e3-40ce-863f-ba4dc70600d4",
+      "inputSha256": "060e8c37e72d2da72b38b3a58db567f373ad5918f21897aef97f30a08d51e262",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The archived article carries the annotation \"W 2015-10-19/01, art. 42 ... Inwerkingtreding : 01-11-2015. Overgangsbepalingen : art. 50, L2\". The limitations do not mention that the current wording dates from 1 November 2015 or that a transitional provision exists; the companion proposition on art. 1397 does.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add: \"Wording in force since 1 November 2015 (Act of 19 October 2015, art. 42); the transitional provision (art. 50 of that Act) was not read.\"",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The security rule is fleshed out in art. 1400 (the judge may make provisional enforcement conditional on security he sets; the security is released by law when the party ordered consigns under art. 1404), and art. 1406 lets the judge exclude consignment for serious prejudice. These neighbouring articles are in the saved copy and bear on the condition stated. Also, the actor and the Flie limitation use \"final\" for a judgment no longer open to appeal, while the art. 1397 proposition uses \"final judgments\" for eindvonnissen; the two terms differ.",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Cite art. 1400 § 1-2 as context for the security condition, mention art. 1406, and say \"before it has become res judicata (no longer open to ordinary appeal)\" instead of \"before it is final\".",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0750e28bedc8f7845fbf4c77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd35d0e7eedc01aa60075ad3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a45b286686901b8780d87c5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c3dadc76bc22c473a16ad51",
+          "outcome": "CONTEXT_ONLY",
+          "note": "security for provisional enforcement"
+        },
+        {
+          "passageId": "p-2fbd8aac170c83874931c372",
+          "outcome": "CONTEXT_ONLY",
+          "note": "exclusion of consignment"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 19 October 2015 (art. 50 transitional provision): not archived; only its annotations in Part V were read",
+        "Case law on penalty payments, interim relief and enforcement: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "060e8c37e72d2da72b38b3a58db567f373ad5918f21897aef97f30a08d51e262",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General civil-procedure rule of the Belgian Judicial Code that applies to any party to Belgian civil proceedings, including a construction company in disputes with clients, neighbours or subcontractors.",
+        "blind": true
+      },
+      "notes": "Core claim (risk on the party that orders provisional enforcement; no security unless ordered; consignment rules reserved) is entailed. The liability consequence after reversal is correctly marked as not stated by the text."
+    },
+    {
+      "propositionId": "lk-28c98d0c-bf64-4ad4-bb12-ae4cd5d4982b",
+      "inputSha256": "6641822730d01c0b8833c1a4982238b5b4e6f42be75cd69371f78639f50cc09a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-996e6e73c6afcb1c18c1b4c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-650382d9c8dcdd892f8e90f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3af61ceb2e9036af203fc84",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Benelux Convention of 26 November 1973 / Uniform Law on penalty payments and Benelux Court of Justice case law: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "6641822730d01c0b8833c1a4982238b5b4e6f42be75cd69371f78639f50cc09a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General civil-procedure rule of the Belgian Judicial Code that applies to any party to Belgian civil proceedings, including a construction company in disputes with clients, neighbours or subcontractors.",
+        "blind": true
+      },
+      "notes": "Faithful: three forms, optional ceiling only for per-time and per-violation penalties; no default unit or ceiling assumed."
+    },
+    {
+      "propositionId": "lk-3c374592-bc38-49e6-9eae-af017b6f48fb",
+      "inputSha256": "97c0eaeed59d4bf88131839045095c128b0213599e356d4ef752c30c12be3855",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "\"Since 1 September 2018 bankruptcy is governed by Book XX of the Code of Economic Law\" gives a wrong date. The archived Code of Economic Law annotates Book XX \"Ingevoegd bij W 2017-08-11/14, art. 3, 058; Inwerkingtreding : 01-05-2018\" (passage p-1c08b0f7dffe6331c76a0584), so Book XX applies from 1 May 2018.",
+          "proposedCorrection": "Replace with \"Since 1 May 2018 insolvency is governed by Book XX of the Code of Economic Law (Act of 11 August 2017)\", or drop the date.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-92455d35ab4fd34475e5cdae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216a2d55024eb536949cb6d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be72bf2adcb9fa1ff446e2c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c08b0f7dffe6331c76a0584",
+          "outcome": "CONTEXT_ONLY",
+          "note": "economic-law-code-2013: Book XX in force 1 May 2018"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Case law on penalty payments, interim relief and enforcement: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "97c0eaeed59d4bf88131839045095c128b0213599e356d4ef752c30c12be3855",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General civil-procedure rule of the Belgian Judicial Code that applies to any party to Belgian civil proceedings, including a construction company in disputes with clients, neighbours or subcontractors.",
+        "blind": true
+      },
+      "notes": "Both sentences are correctly rendered. The open question whether judicial reorganisation is covered is correctly left open."
+    },
+    {
+      "propositionId": "lk-7eced298-a7ee-4563-9c9b-90737e9a874b",
+      "inputSha256": "23a10b1b92c3777bd07fe792809170213b47bc3c3bbb4641aa2b6306974e5b4b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "\"Forfeiture starts at the earliest on service, or after the period the judge fixed, whichever the decision provides\" presents service and the grace period as alternatives that the decision chooses between. The text makes service an absolute precondition (\"kan niet worden verbeurd vóór de betekening\") and adds the grace period on top (\"pas na verloop van een zekere termijn\"). Both apply together: if the grace period ends before service, nothing can be forfeited until service. The action field states this correctly, but the timing entry contradicts it, and it would directly overstate penalty exposure in DSP-P4. The text also does not say when the grace period starts (from the decision or from service); that depends on the decision.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Timing: \"A penalty can be forfeited only after the decision setting it has been served and, where the judge set a grace period, also only after that period has expired; both conditions apply together. When the grace period starts is whatever the decision says.\"",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "\"Service means formal service by a bailiff under the Judicial Code\" rests on the definition of betekening in Judicial Code Part I (art. 32), which is not archived. It is stated as fact. Part V art. 1495 (no judgment can be enforced before it has been served on the party) is in the saved copy and supports the service requirement in context.",
+          "missingSource": "Judicial Code Part I, art. 32 (definition of betekening)",
+          "proposedCorrection": "Mark the bailiff definition as from Part I art. 32, not read; optionally cite Part V art. 1495 as context.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-650382d9c8dcdd892f8e90f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deb3f66fd3085c148f3391c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-996e6e73c6afcb1c18c1b4c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3f2f576f6a10b407806a76b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Part V: no enforcement before service"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Judicial Code Part I (arts. 1-57: definitions of service, arts. 32 et seq.; computation of periods, arts. 48-55): not archived",
+        "Benelux Convention of 26 November 1973 / Uniform Law on penalty payments and Benelux Court of Justice case law: not archived",
+        "Case law on penalty payments, interim relief and enforcement: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "23a10b1b92c3777bd07fe792809170213b47bc3c3bbb4641aa2b6306974e5b4b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General civil-procedure rule of the Belgian Judicial Code that applies to any party to Belgian civil proceedings, including a construction company in disputes with clients, neighbours or subcontractors.",
+        "blind": true
+      },
+      "notes": "Title and action correct; timing entry has wrong Boolean structure (alternative instead of cumulative)."
+    },
+    {
+      "propositionId": "lk-8498a857-c309-4ebe-b2f5-ce053465220c",
+      "inputSha256": "7b948706be37d645809b482da1db0654115bc18d331b98dce382beeaff1259b4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-17b4119259f1307a527ab065",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be72bf2adcb9fa1ff446e2c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cad7c1b9119b0afd15bdd14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92455d35ab4fd34475e5cdae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Old Civil Code arts. 2242 et seq. (interruption of limitation): not archived",
+        "Benelux Convention of 26 November 1973 / Uniform Law on penalty payments and Benelux Court of Justice case law: not archived",
+        "Case law on penalty payments, interim relief and enforcement: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "7b948706be37d645809b482da1db0654115bc18d331b98dce382beeaff1259b4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General civil-procedure rule of the Belgian Judicial Code that applies to any party to Belgian civil proceedings, including a construction company in disputes with clients, neighbours or subcontractors.",
+        "blind": true
+      },
+      "notes": "Six months from the day of forfeiture and both suspension grounds are exact. The per-penalty start is correctly labelled as a reading, and interruption is correctly left to unarchived general law."
+    },
+    {
+      "propositionId": "lk-8693455c-f216-411c-9362-330f6889ca1c",
+      "inputSha256": "d514da9dea2d744137eef621a544ddf7552fb832a32f28c7b1e4c9b82b69b090",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "\"Art. 1385bis is the Belgian implementation of the Benelux Uniform Law on penalty payments; the Benelux Court of Justice's interpretation binds Belgian courts on it\" states, as fact, content and effect of an instrument and a court that are not archived. The binding effect is also stated more broadly than shown (preliminary rulings bind the referring court in the case).",
+          "missingSource": "Benelux Convention of 26 November 1973 and Treaty on the Benelux Court of Justice",
+          "proposedCorrection": "Write \"Art. 1385bis is understood to implement the Benelux Uniform Law on penalty payments, whose interpretation by the Benelux Court of Justice is authoritative; neither text nor that case law was read.\"",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action says a penalty \"may be imposed only ... to secure compliance with a main order\", leaving out the second ground in e1 (breach of the trade-secret confidentiality rules of art. 871bis), which the conditions do mention.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add \"(or with the confidentiality rules of art. 871bis)\" to the action, or drop \"only\".",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-650382d9c8dcdd892f8e90f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deb3f66fd3085c148f3391c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-996e6e73c6afcb1c18c1b4c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Benelux Convention of 26 November 1973 / Uniform Law on penalty payments and Benelux Court of Justice case law: not archived",
+        "Case law on penalty payments, interim relief and enforcement: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "d514da9dea2d744137eef621a544ddf7552fb832a32f28c7b1e4c9b82b69b090",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General civil-procedure rule of the Belgian Judicial Code that applies to any party to Belgian civil proceedings, including a construction company in disputes with clients, neighbours or subcontractors.",
+        "blind": true
+      },
+      "notes": "Title, prohibition (money orders, employment-contract performance) and first claim on opposition or appeal are exact. The no-own-motion condition is correctly worded as \"the article does not provide for\"."
+    },
+    {
+      "propositionId": "lk-92eeb115-b4e7-4a1d-93b5-89c77cdeeab7",
+      "inputSha256": "4eea54185d670d660a3d971b4981ec4c830e1c2b3b0803da46e95eec1c5d2eeb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "\"Uitvoerbaar bij voorraad niettegenstaande verzet of hoger beroep\" means provisionally enforceable despite opposition or appeal. The title (\"enforceable at once\") and the action (\"binds and can be enforced immediately\") turn it into immediate enforceability. Under Part V art. 1495, first paragraph, no decision can be enforced until it has been served on the party, on pain of nullity. Art. 1385bis similarly bars forfeiture of a penalty before service. The proposition leaves out this prerequisite, and its Flie use (restriction record, DSP-S02/S04) depends on when an order can actually be enforced.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title: \"... an interim order (kort geding) does not prejudice the merits and is provisionally enforceable notwithstanding opposition or appeal, without security unless the judge ordered one\". Action: \"... can be enforced pending opposition or appeal once it has been served (Part V art. 1495) ...\". Add arts. 1495 and 1402 (appeal judges cannot prohibit or suspend enforcement, save under art. 1066, second paragraph, 6°, not researched) as context.",
+          "rootCause": "TRANSLATION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b0cba1bbc06cd0444b7e0cd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72fb32cb4cedcd9a28f229d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35b17bfc1c9be05b33a5379c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5005dfeeb5f4cd44d3bc4ee4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1037: service of opposition or appeal at the elected domicile"
+        },
+        {
+          "passageId": "p-d3f2f576f6a10b407806a76b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Part V: no enforcement before service"
+        },
+        {
+          "passageId": "p-b1eb0f267d70411c7d882e5d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Part V: appeal judges cannot suspend enforcement"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Judicial Code Part III (competence, art. 584 conditions for kort geding): not archived",
+        "Case law on penalty payments, interim relief and enforcement: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "4eea54185d670d660a3d971b4981ec4c830e1c2b3b0803da46e95eec1c5d2eeb",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General civil-procedure rule of the Belgian Judicial Code that applies to any party to Belgian civil proceedings, including a construction company in disputes with clients, neighbours or subcontractors.",
+        "blind": true
+      },
+      "notes": "No prejudice to the merits and no security unless ordered are correctly read. The overstatement concerns only \"at once\"/\"immediately\"."
+    },
+    {
+      "propositionId": "lk-cdb67d81-013f-4928-8e3b-257ff1e01b24",
+      "inputSha256": "c5a56e5f6bcde7059573239681f65a8f49a8a892f7afe6df45e3444c48b15988",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f3af61ceb2e9036af203fc84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-996e6e73c6afcb1c18c1b4c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-216a2d55024eb536949cb6d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Benelux Convention of 26 November 1973 / Uniform Law on penalty payments and Benelux Court of Justice case law: not archived",
+        "Case law on penalty payments, interim relief and enforcement: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "c5a56e5f6bcde7059573239681f65a8f49a8a892f7afe6df45e3444c48b15988",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General civil-procedure rule of the Belgian Judicial Code that applies to any party to Belgian civil proceedings, including a construction company in disputes with clients, neighbours or subcontractors.",
+        "blind": true
+      },
+      "notes": "Exact. \"Without a new judgment\" is a fair paraphrase of enforcement under the title that set the penalty. The labour-court paragraph is rightly set aside."
+    },
+    {
+      "propositionId": "lk-e111bca8-51d5-480d-8487-3f92342bf663",
+      "inputSha256": "6efeb6b7a4cc67e949714d3e5ab9f3c691540e541cfa8469b2dcf9526f4b25eb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The art. 55 extension is cited to e2, but e2 quotes only \"De termijn van dagvaarding bedraagt ten minste twee dagen.\" The extension sentence is in the cited passage but is not quoted. Its U+FFFD in \"België\" is a known extraction artefact, and other propositions in this package quote such characters as extracted.",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add an evidence quote of the second sentence of art. 1035, second paragraph, as extracted (\"Heeft de verweerder geen woon- of verblijfplaats of geen gekozen woonplaats in Belgi\\ufffd, dan wordt de termijn verlengd overeenkomstig artikel 55.\"), and cite it for the exception.",
+          "rootCause": "EXTRACTION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bfa2eb848fbf54e4845afb8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eed58f508e168f256ecbd6a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-585fdd5438c74dcc9be491ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5005dfeeb5f4cd44d3bc4ee4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 1037: elected domicile of claimants in Belgium"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Judicial Code Part I (arts. 1-57: definitions of service, arts. 32 et seq.; computation of periods, arts. 48-55): not archived",
+        "Judicial Code Part III (competence, art. 584 conditions for kort geding): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "6efeb6b7a4cc67e949714d3e5ab9f3c691540e541cfa8469b2dcf9526f4b25eb",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General civil-procedure rule of the Belgian Judicial Code that applies to any party to Belgian civil proceedings, including a construction company in disputes with clients, neighbours or subcontractors.",
+        "blind": true
+      },
+      "notes": "Hearing before the president or the judge replacing him, the minimum two-day summons period and the urgent-case leave (beschikking; also at the president's home) are exact. Counting rules and the length of the art. 55 extension are correctly left to unarchived Part I."
+    },
+    {
+      "propositionId": "lk-e64aaa5c-f639-4112-95ba-3dfbb6b00583",
+      "inputSha256": "749134c038288b9329ffda160d7ca76977423acba03eb863d23e8e50487e335c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The action says \"only a default judgment challenged by the defaulting party is suspended, and provisional measures are always enforceable at once\". This overstates art. 1397 and its neighbouring articles in the saved copy. (a) The first and second paragraphs yield to statutory exceptions and to a specially reasoned decision excluding provisional enforcement; art. 1399 is one such statutory exception (opposition and appeal suspend enforcement of judgments on the status of persons, certain family-court judgments and disciplinary decisions). (b) Under art. 1401 provisional enforcement excluded by the first judge can be requested on appeal, and it arises automatically if the appellant does not pay the roll fee within three months. (c) Under art. 1495 no decision can be enforced before service, and a money judgment still open to the defaulting party's opposition or appeal cannot be enforced until one month after service unless provisional enforcement was ordered. (d) Art. 1402 bars appeal judges from prohibiting or suspending enforcement, save under art. 1066. \"At once\" and \"only\" are therefore wrong as general statements, and the Flie use (whether an appeal stops a judgment) turns on them.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Action: \"A final judgment (eindvonnis) is as a rule provisionally enforceable pending appeal unless the law or a specially reasoned decision provides otherwise; opposition or appeal by a defaulting party suspends enforcement of a default judgment, subject to the same reservations; interlocutory judgments, including provisional measures, are provisionally enforceable by law. Enforcement always requires prior service (art. 1495).\" Add arts. 1399, 1401, 1402 and 1495 as context or limitations.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The archived annotation of art. 1397 names only the Act of 6 July 2017 (in force 3 August 2017). The statements that the rule was introduced by the Act of 19 October 2015 and that its art. 50 \"ties it to the date the case was brought\" are not supported by the archived text of art. 1397. The neighbouring arts. 1398-1401 carry a \"Overgangsbepalingen : art. 50, L2\" annotation, but the content of art. 50 is not archived. The limitation describes that content while saying it was not read.",
+          "missingSource": "Act of 19 October 2015, art. 50; Act of 6 July 2017 (any transitional provision)",
+          "proposedCorrection": "State that the 2015 Act's role and its art. 50 transition are not archived and unverified, and drop the content claim (\"ties it to the date the case was brought\") until the Act is saved.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd35d0e7eedc01aa60075ad3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a129f637d0360debb59a1f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0750e28bedc8f7845fbf4c77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a45b286686901b8780d87c5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f794589b30d03c3556a46ae1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "statutory exceptions"
+        },
+        {
+          "passageId": "p-5c3dadc76bc22c473a16ad51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-463b0519daa0b7ca9334cc71",
+          "outcome": "CONTEXT_ONLY",
+          "note": "provisional enforcement on appeal; roll-fee rule"
+        },
+        {
+          "passageId": "p-b1eb0f267d70411c7d882e5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-235ca1f66dee30975cf5f725",
+          "outcome": "CONTEXT_ONLY",
+          "note": "conservatory attachment reserved by art. 1397"
+        },
+        {
+          "passageId": "p-d3f2f576f6a10b407806a76b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "service and one-month rule"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 19 October 2015 (art. 50 transitional provision): not archived; only its annotations in Part V were read",
+        "Judicial Code Part IV art. 1066 (read only as a cross-reference in art. 1402)",
+        "Case law on penalty payments, interim relief and enforcement: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "749134c038288b9329ffda160d7ca76977423acba03eb863d23e8e50487e335c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General civil-procedure rule of the Belgian Judicial Code that applies to any party to Belgian civil proceedings, including a construction company in disputes with clients, neighbours or subcontractors.",
+        "blind": true
+      },
+      "notes": "Title and quoted paragraphs are correct; the action generalises beyond them and leaves out the neighbouring exceptions and the service precondition."
+    },
+    {
+      "propositionId": "lk-f77f992a-00de-4954-9c34-d1fced6402c0",
+      "inputSha256": "225b8ac25c1b3d529150320d801d053245823fc7a8e4ae56a642e8a57f14bae0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-072bd34ae6a6f344e5782bc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84038bcf1f0316606954abf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbcaab14f5e4102dae60f90c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Case law on penalty payments, interim relief and enforcement: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "225b8ac25c1b3d529150320d801d053245823fc7a8e4ae56a642e8a57f14bae0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General civil-procedure rule of the Belgian Judicial Code that applies to any party to Belgian civil proceedings, including a construction company in disputes with clients, neighbours or subcontractors.",
+        "blind": true
+      },
+      "notes": "All four claims are entailed. \"Not bound\" condenses \"not obliged to follow the advice if it conflicts with his conviction\", which is acceptable. The procedure under arts. 963-991bis is correctly marked as not researched."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19,
+      "detail": "exit 0; 98 version-status warnings, none for this package's propositions; no errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "6183 records, 61 edges: 0 errors, 0 warnings, 0 dependency cycles, 0 unresolved dependencies"
+    }
+  ],
+  "effort": {
+    "toolCalls": 23
+  }
+}

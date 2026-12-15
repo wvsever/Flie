@@ -1,0 +1,624 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-36d12dd0cf726f83bfec7959",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-36d1-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d6ee481556d37c7389302b4656c137f1c8b52250",
+  "startedAt": "2026-12-10T20:07:41Z",
+  "completedAt": "2026-12-10T20:12:17Z",
+  "assigned": [
+    "lk-03ea1704-403a-4a01-a5a0-d98df80867da",
+    "lk-1d8287a9-ef3d-406c-93e4-02e3fb100efa",
+    "lk-58d28642-49c5-4378-ae0b-07f8f46f1b93",
+    "lk-6b062846-45d7-4f49-9b7e-7322cdc5fb53",
+    "lk-6fc159b4-1198-4c9f-9795-efad417462b2",
+    "lk-96341ae9-bc33-407f-9f6e-d04b1cca2ac0",
+    "lk-9bd785b2-358f-4651-84cb-7854d815cefb",
+    "lk-9ecce8e0-f5cd-473e-835f-051eb03886f8",
+    "lk-bb4dbc47-cd9d-4de1-9f38-05e5f9cf10f6",
+    "lk-d771d88f-8d08-40a7-8545-c030ef35749d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-03ea1704-403a-4a01-a5a0-d98df80867da",
+      "inputSha256": "ee08054c6376ce3cd722676aee69364f0e12ab26b79516acfb449c0363fc687e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Annex VI.3-4 point 4 requires visual contact with the places where the work is carried out (via viewing windows in the enclosure or cameras) and auditory contact with a person outside the hermetic zone. The title merges both into 'visual and auditory contact with someone outside the zone'; the action text is closer but still pairs both with the outside person.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Title and action: 'visual contact with the places where the work is carried out (viewing windows or cameras) and auditory contact with a person outside the hermetic zone are possible at all times'.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Point 2.3.20 of annex VI.4-2 is part of the technical referential that an applicant must hold to be recognised (art. VI.4-4, 3°, as amended by art. 43 of the decree: 'Om erkend te worden, voldoet de aanvrager aan de volgende voorwaarden'), in section 2.3 for the hermetic-zone technique. It is not a prerequisite of the working-time rule, and 'S' means available at the head office or with its proxy or representative in Belgium, not only 'kept at the head office'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Move the referential item to limitations (or a related recognition proposition) and state: 'For recognition, the hermetic-zone part of the technical referential (annex VI.4-2, 2.3.20) describes the working-time measures, the occupational physician's written advice and controls; it is kept available at the head office or with the company's proxy or representative in Belgium.'",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-315c51ec6cab8ff62f0daab3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60b78326c55fad5a9e8590ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4673e9953f63912e2780462",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7369491d43cda0a5e5d451d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94209ac941dae1ea04ef90b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b71187adbaffdb127bcf4121",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f75ff931aeaab6924f4fc05a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-746fca20efb77037e88be0e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68cf8520ac43b9878181fc89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-246245d79da2a371dbd4dbc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94108d9ec4152bfc462a4d86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f1e174b799881b86cb5d4cd",
+          "outcome": "DUPLICATE"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ee08054c6376ce3cd722676aee69364f0e12ab26b79516acfb449c0363fc687e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction employer only when its workers remove asbestos with the hermetically sealed zone technique (annex VI.3-4, arts. VI.3-61 to VI.3-66), which requires a recognised company.",
+        "blind": true
+      },
+      "notes": "Art. 36 of the decree replaces annex VI.3-4 with annex II, confirmed; the consolidated Codex shows the same point 3 and 4 wording. Art. 63 (deletion from 21 December 2027) concerns a measurement sentence, not points 3-4. Two MINOR wording fixes."
+    },
+    {
+      "propositionId": "lk-1d8287a9-ef3d-406c-93e4-02e3fb100efa",
+      "inputSha256": "afba7223db5598b0d775e36178d728c24ce7728b20730184a4350b2aaa078f6c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Title and action list different fields: the action adds field 39 (medical care at the employer, from the care section, not the employment and wage part) and field 56 (working pensioner), which the title omits; both omit field 48 (affiliated with the NSSO, and if not, why), which opens the compensation section; the prevention adviser's name sits in the signature block, not the wage part.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15", "e16", "e14"],
+          "proposedCorrection": "Align title and action on fields 48 to 62 (noting field 50 routes non-NSSO apprentices or trainees to field 62) and mention fields 39 and the prevention adviser's name separately as other form fields.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3bbd13bb0220beaab140edbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69233c84a72ee40540117c28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6361546c1807e4fb663aeb8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a76581d18e06d4ec93d048d",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-ee163daed485615bc578b690",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-f240d7fa88346e44b6d283af",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c7dd50682a9d0171885dddd7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "afba7223db5598b0d775e36178d728c24ce7728b20730184a4350b2aaa078f6c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Fedris private-sector declaration form is the form a Belgian construction employer (or its insurer channel) uses to declare an accident at work under art. 62 of the Accidents at Work Act.",
+        "blind": true
+      },
+      "notes": "Field texts match both form versions. Art. 62 of the Act confirms the management committee sets the form models. Clearly labelled form, not law."
+    },
+    {
+      "propositionId": "lk-58d28642-49c5-4378-ae0b-07f8f46f1b93",
+      "inputSha256": "a4f9ca4e4415d07208dd798ce8e5fcfa82993da0df4d6b02b096fb459bcb2c97",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The King's power to designate who is considered the employer and Fedris's published list are not prerequisites of the rule; they decide who the employer is and which contract categories are covered. The fourth paragraph of art. 1/1 (the King determines the victim categories for the special regime of art. 86/1) and the 2022 amendment of the Fedris-list sentence (law of 28 February 2022, in force 19 March 2022) are not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Reword the condition as scope: 'Which contract categories are covered follows the list Fedris publishes on the advice of the management committee; for categories the King designates, another person may be considered the employer.' Add a limitation noting the art. 86/1 special regime for categories set by the King, and the 2022 amendment date in timing.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-66c8c3d956ab1004f6d3f45e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2cb9dcfe51c353c66a04502",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5354d0bad1a8ab94ab92a448",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Fedris list of contract categories covered by art. 1/1 (not read)",
+        "Royal decrees designating the employer for training categories under art. 1/1, third paragraph (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "a4f9ca4e4415d07208dd798ce8e5fcfa82993da0df4d6b02b096fb459bcb2c97",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that takes on persons in a legally framed training for paid work (for example work-based learning) is their employer under art. 1/1, unless the King designates another person.",
+        "blind": true
+      },
+      "notes": "Quotes and the 1 January 2020 insertion date verified. Which trainees are covered depends on the unread Fedris list; stated in limitations."
+    },
+    {
+      "propositionId": "lk-6b062846-45d7-4f49-9b7e-7322cdc5fb53",
+      "inputSha256": "76f25f87153b7ec677dbe27eebb7949e5f5541fab437b89a6b1a142db38f4f7f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The next article, art. 35bis (law of 24 July 2008, in force 17 August 2008; passage p-f054f14e2668d904a6111ea0), also excludes from pay for this Act the non-recurring result-linked benefits granted under chapter II of the law of 21 December 2007 (and the public-enterprise scheme of the law of 24 July 2008), up to the ceiling of art. 38, § 3novies, of the law of 29 June 1981. The proposition and its title list the exclusions as if complete and omit this one, which construction employers commonly pay; it lowers the pay on which compensation is calculated.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exclusion citing art. 35bis: 'Also not pay: non-recurring result-linked benefits granted under chapter II of the law of 21 December 2007 (or title XIII of the law of 24 July 2008), up to the ceiling of art. 38, § 3novies, of the law of 29 June 1981 (in force 17 August 2008).' Add it to the title or say the title's list is not complete.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title lists 'supplements to social security' as excluded without the carve-back 'met uitzondering van het aanvullend vakantiegeld' and omits the sales representative's eviction indemnity and indemnities for the employer's breach. The exclusions are filed as conditions rather than exceptions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e11", "e13"],
+          "proposedCorrection": "Title: '... supplements to social security other than supplementary holiday pay, and other listed indemnities'. Move the exclusions from conditions to exceptions.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e8dcc4b436c41b1f6d5b001",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71f15286f7d35ade17e9733c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f054f14e2668d904a6111ea0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees widening or restricting the notion of pay under art. 35, third paragraph (not read; already stated as a limitation)"
+      ],
+      "attestation": {
+        "propositionSha256": "76f25f87153b7ec677dbe27eebb7949e5f5541fab437b89a6b1a142db38f4f7f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies by law to private-sector employers and workers covered by the Accidents at Work Act (art. 1), which includes a Belgian construction company and its workers.",
+        "blind": true
+      },
+      "notes": "Art. 35 wording, holiday-pay rule for white-collar workers after contract end (1 July 2005) and the collective-agreement floor verified. Art. 35bis exclusion missing."
+    },
+    {
+      "propositionId": "lk-6fc159b4-1198-4c9f-9795-efad417462b2",
+      "inputSha256": "62eb82538f7c9066ae21d675176c3e148b6180ae7a5856536a41567d7cbe075b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Point 1° covers the route from a teleworker's home to the meal place only 'indien het telewerk op de woonplaats wordt uitgevoerd'; the action writes '(or a teleworker's home)' without that condition (point 12° keeps it).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Action: 'from the workplace (or from a teleworker's home when the telework is done at home) to where the worker eats or buys a meal'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7c1fbed08a351178779ef9ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a828203a57dc251368efad8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54a1afb2af3d02befd526561",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73b058cbe9f191d69c3845b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-580946cf9499e940a5342ec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5913f94b2ed9c87a0e671b3f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2e3f355c676558b3b214c873",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "62eb82538f7c9066ae21d675176c3e148b6180ae7a5856536a41567d7cbe075b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies by law to private-sector employers and workers covered by the Accidents at Work Act (art. 1), which includes a Belgian construction company and its workers.",
+        "blind": true
+      },
+      "notes": "Points 1° to 12° of art. 8 § 2 read; items, the express-prohibition condition of 10° and the 1981 and 2019 amendment dates match."
+    },
+    {
+      "propositionId": "lk-96341ae9-bc33-407f-9f6e-d04b1cca2ac0",
+      "inputSha256": "b78cd83ea3debcb3db02f560b1a63387518a38691cafe1995883f9b8a42e3504",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7c1fbed08a351178779ef9ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54a1afb2af3d02befd526561",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73b058cbe9f191d69c3845b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a828203a57dc251368efad8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5913f94b2ed9c87a0e671b3f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2e3f355c676558b3b214c873",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b78cd83ea3debcb3db02f560b1a63387518a38691cafe1995883f9b8a42e3504",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies by law to private-sector employers and workers covered by the Accidents at Work Act (art. 1), which includes a Belgian construction company and its workers.",
+        "blind": true
+      },
+      "notes": "Art. 8 § 1 verified, including threshold rule, 1991 detours and the deemed-at-workplace list with the employer-permission conditions (in the conditions). The deemed-at-workplace list is a distinct rule bundled here; acceptable since it is in the same paragraph and clearly separated."
+    },
+    {
+      "propositionId": "lk-9bd785b2-358f-4651-84cb-7854d815cefb",
+      "inputSha256": "1fc861a1dbcf384371335ee7ebecf0b68fc11241320637cf7043289cfaa56331",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 37, d) (law of 21 December 2018, in force 27 January 2019; passage p-572b3e6d637172146b905062, the preceding article) provides that art. 37bis does not apply when the victim draws a Belgian or foreign retirement or survivor's pension at the time of the accident. The proposition has no exceptions, so a working pensioner employed part-time would wrongly get the part-time base-wage rule.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add exception: 'Not applicable when the victim draws a Belgian or foreign retirement or survivor's pension at the time of the accident (art. 37, d), in force 27 January 2019); art. 37 then sets the base wage.' Add an EXCEPTION_TO relation from lk-d771d88f-8d08-40a7-8545-c030ef35749d.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation calls art. 37ter a permanent-incapacity rule for part-time workers. Art. 37ter (in force 1 January 2003) sets the base wage for temporary incapacity of no more than thirty days from the average daily wage, without prejudice to arts. 37, 37bis and 39; it is relevant to this proposition.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Limitation: 'Art. 37ter (temporary incapacity of at most thirty days, average daily wage, without prejudice to art. 37bis) and the art. 39 ceiling interact with this rule; art. 34 was not read.'",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7fa26339daaa23799b7adae9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-572b3e6d637172146b905062",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10d254e55053d7f9ac289109",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1fc861a1dbcf384371335ee7ebecf0b68fc11241320637cf7043289cfaa56331",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies by law to private-sector employers and workers covered by the Accidents at Work Act (art. 1), which includes a Belgian construction company and its workers.",
+        "blind": true
+      },
+      "notes": "Art. 37bis §§ 1-2 wording and dates verified; the pensioner exclusion in art. 37, d) is missing."
+    },
+    {
+      "propositionId": "lk-9ecce8e0-f5cd-473e-835f-051eb03886f8",
+      "inputSha256": "403999a3a330c635c61ab540a16be47ce0051a61057079fba19e25a35fc62413",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says 'certain telework accidents are covered'. Art. 7, fifth paragraph, only presumes, unless disproved, that a teleworker's accident happened during performance of the contract, and only when both the place and the period conditions are met ('en'). The terrorism paragraph's commencement ('onbepaald en uiterlijk op 01-05-2008') is not in the timing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6", "e11"],
+          "proposedCorrection": "Title: '... accidents caused by a third party because of the contract are also work accidents; a teleworker's accident at the stated place and during the stated period is presumed, unless disproved, to happen during performance'. Timing: add 'terrorism paragraph in force at the latest 1 May 2008'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73b058cbe9f191d69c3845b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54a1afb2af3d02befd526561",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-585dbf6767eff317319d1f6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c1fbed08a351178779ef9ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5913f94b2ed9c87a0e671b3f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2e3f355c676558b3b214c873",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "403999a3a330c635c61ab540a16be47ce0051a61057079fba19e25a35fc62413",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies by law to private-sector employers and workers covered by the Accidents at Work Act (art. 1), which includes a Belgian construction company and its workers.",
+        "blind": true
+      },
+      "notes": "Art. 7 wording, presumption, third-party paragraph (6 February 2014) and telework paragraph (27 January 2019; 'de verblijfplaats' 19 March 2022) verified. Condition text is accurate; only the title overstates."
+    },
+    {
+      "propositionId": "lk-bb4dbc47-cd9d-4de1-9f38-05e5f9cf10f6",
+      "inputSha256": "fad09e887702803cabee90bbd4b51b506476d098abc4eee1374262f903b7939b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/kind",
+          "explanation": "The only source is the FPS Employment FAQ (guidance). The proposition is typed 'obligation' with an employer action ('Treats the rest breaks ... as working time') and a Flie note that breaks 'must not be deducted as unpaid breaks', which presents the FAQ answer as a legal duty with pay consequences. Binding texts do not say it: annex VI.3-4 point 3 (lk-03ea1704) requires breaks in the hermetic zone but does not classify them; a search of the archived Codex found no provision making respirator breaks working time; working time is defined by art. 19 of the Labour Act of 16 March 1971 (time at the employer's disposal, passage p-cc64248a0e5facaae025e8a0), which the proposition does not cite. Whether such breaks are at the employer's disposal is an interpretation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Change kind to 'reference' (guidance). Action: 'FPS Employment guidance states that rest breaks needed while wearing a full-face mask count as working time, with frequency and length set by the risk analysis.' Flie note: 'Per FPS guidance, do not deduct these breaks automatically as unpaid; the company decides with its advisor.' Name Labour Act art. 19 as the binding definition and annex VI.3-4 point 3 as the binding break duty in a hermetic zone.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8136b1120603cd08b80ac256",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7c58fa66ea5eba14fffd84c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-459aa907fe6f9766ab7b8b13",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-cc64248a0e5facaae025e8a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fad09e887702803cabee90bbd4b51b506476d098abc4eee1374262f903b7939b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a Belgian construction employer whose workers wear full-face masks for asbestos work; the content is guidance, not a binding rule.",
+        "blind": true
+      },
+      "notes": "Quotes match the FAQ. Title correctly says guidance, but kind and Flie note state a duty."
+    },
+    {
+      "propositionId": "lk-d771d88f-8d08-40a7-8545-c030ef35749d",
+      "inputSha256": "9c148ead9bee6e1d998cd02e523ac15c481a572e87dfc0ac293e2b3b8fa8eaaf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-572b3e6d637172146b905062",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c988ba98388af36cf2478ea4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fa26339daaa23799b7adae9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10d254e55053d7f9ac289109",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9c148ead9bee6e1d998cd02e523ac15c481a572e87dfc0ac293e2b3b8fa8eaaf",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies by law to private-sector employers and workers covered by the Accidents at Work Act (art. 1), which includes a Belgian construction company and its workers.",
+        "blind": true
+      },
+      "notes": "Art. 37 a) to d) and the 27 January 2019 date verified; the action includes the 'pension started less than a year ago' trigger that the title leaves out. Art. 37ter applies without prejudice to art. 37."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 33
+  }
+}

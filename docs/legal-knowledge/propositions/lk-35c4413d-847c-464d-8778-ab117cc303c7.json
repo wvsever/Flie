@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-35c4413d-847c-464d-8778-ab117cc303c7",
+  "kind": "obligation",
+  "title": "Flemish Environmental Permit Government Decree 2015, art. 155 (version from 23 February 2017): when an application or notification is filed digitally and an architect's involvement is mandatory, the architect responsible for the plans logs in to the omgevingsloket as architect and co-signs it; the architect is registered with the Order of Architects; digitally co-signed applications are exempt from the Order's visa, and if the architect signs digitally the applicant's co-signature is not required",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-6c1210063c930ca66967d19e",
+      "versionId": "1283771",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "Als de vergunningsaanvraag of de melding digitaal wordt ingediend en de medewerking van een architect verplicht is, meldt de architect die verantwoordelijk is voor de plannen bij de aanvraag of melding, zich aan in het omgevingsloket in de hoedanigheid van architect en ondertekent hij mee de aanvraag of melding in het omgevingsloket. De architect in kwestie is ingeschreven bij de Orde van Architecten en is als zodanig opgenomen in hun databank van ingeschreven architecten."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-6c1210063c930ca66967d19e",
+      "versionId": "1283771",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "De aanvragen of meldingen die conform het eerste lid digitaal worden medeondertekend, zijn vrijgesteld van het visum van de Orde van Architecten."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-6c1210063c930ca66967d19e",
+      "versionId": "1283771",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "Als de architect de aanvraag digitaal ondertekent, is de medeondertekening door de aanvrager niet vereist."
+    }
+  ],
+  "actor": {
+    "text": "The architect responsible for the plans of a digitally filed permit application or notification.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Logs in to the omgevingsloket as architect and co-signs the application or notification there.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Applies when the application or notification is filed digitally and the involvement of an architect is mandatory; the architect is registered with the Order of Architects and listed in its database.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Digitally co-signed applications or notifications are exempt from the visa of the Order of Architects.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "If the architect signs the application digitally, the applicant's co-signature is not required.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of the Flemish Government decree of 27 November 2015 implementing the Environmental Permit Decree of 25 April 2014 (SHA-256 e59bf004…); art. 155 is shown in its version from 23 February 2017. Whether that text is still the version in force on 9 December 2026, and any later amendment, was not verified.",
+    "When an architect is mandatory follows from other legislation (architect law and VCRO exemptions) that was not checked.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-111-115-review.md"
+    },
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "579e670c21cb77aedb419c35a2427fa887853558407b05a179657d8a9f5fbc11",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: read art. 155 in full; the architect's login and co-signature in the omgevingsloket, the registration with the Order, the visa exemption and the applicant's co-signature are as stated. It applies to a company that files a permit application with an architect."
+  }
+}

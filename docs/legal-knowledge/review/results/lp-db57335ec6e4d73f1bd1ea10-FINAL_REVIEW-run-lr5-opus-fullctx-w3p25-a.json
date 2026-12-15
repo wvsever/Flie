@@ -1,0 +1,454 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-db57335ec6e4d73f1bd1ea10",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w3p25-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4db84a7f63357396b19925027a43a6a4ed102ae5",
+  "startedAt": "2026-12-11T23:13:29Z",
+  "completedAt": "2026-12-11T23:16:16Z",
+  "assigned": [
+    "lk-a7056964-5c7d-41c6-a4cc-2e73456f8eba",
+    "lk-aca334ac-29b9-4559-a386-dd809d26d3bd",
+    "lk-af825911-9d79-4342-8805-891ef5b0d19a",
+    "lk-afca372f-c806-48f4-b32d-699b4b24d3fd",
+    "lk-b4159235-6dac-4d6b-8f77-d98ebb17eaf6",
+    "lk-b7d6c858-c482-4a4a-8b1d-fd9f24c42a8d",
+    "lk-bc90678a-e18c-43b6-a186-198a98bc976c",
+    "lk-bcb9134e-2986-48e7-b0f6-4bd3bb337d6e",
+    "lk-bf99aa12-158b-4c4d-82be-4ec1163f95b7",
+    "lk-c2a07cea-bd53-4ccc-853c-c4f49ecbea73"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a7056964-5c7d-41c6-a4cc-2e73456f8eba",
+      "inputSha256": "a433ce7e6e2163fa0cf92a5ea20c8778bcc040149aaf8abb490688d6adbff8af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says the working and rest time chapter does not apply to designated managers, domestic workers and commercial representatives. Art. 3, § 3 removes only sections 2 and 4 to 7 of chapter III for them: Sunday rest (section 1) and the young-workers section 3 still apply. Art. 3, § 1 likewise leaves section 3 (young workers, arts. 30-34ter) applicable to every listed category. The body and limitations state the Sunday-rest point, but the title alone overstates the exclusion.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Retitle, e.g. 'Labour Act art. 3: chapter III sections 1, 2 and 4-7 do not apply to public-sector staff, family undertakings and fishing crews; sections 2 and 4-7 also not to designated managers, domestic workers and commercial representatives', and add that section 3 (young workers) is not excluded.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 4 of the same Act lets the King, on proposal of the joint committee and after NAR advice, declare the art. 3 provisions wholly or partly applicable to the excluded workers or inapplicable to others. The record does not mention that the exclusion list can be changed by royal decree.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: art. 4 allows a royal decree to extend or withdraw the art. 3 exclusions; such decrees were not checked.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-652c3ddbd48a1e971a078a4a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 10 February 1965 designating managerial and confidential posts (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a433ce7e6e2163fa0cf92a5ea20c8778bcc040149aaf8abb490688d6adbff8af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to employers and employees in Belgium, including construction employers under PC 124.",
+        "blind": true
+      },
+      "notes": "Art. 3 read whole with arts. 3bis, 4 and the chapter III section headings. Body correct; title overstates scope for § 3 categories; art. 4 not mentioned."
+    },
+    {
+      "propositionId": "lk-aca334ac-29b9-4559-a386-dd809d26d3bd",
+      "inputSha256": "5fbbaad25b367b8ac8008551580500492bcc77cadda799e563439e2d23291392",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fdd7b7d5a130a168f1ee3102",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68390c1a6cd21b2ae1e8f0d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a588de5e5dd15054a87adbce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 16 April 1998 on night work (art. 38, § 4 definition), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "5fbbaad25b367b8ac8008551580500492bcc77cadda799e563439e2d23291392",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to employers and employees in Belgium, including construction employers under PC 124.",
+        "blind": true
+      },
+      "notes": "Art. 36 as replaced by Act of 18 May 2026 art. 14 checked against the archived amending act (in force 1 June 2026 under its art. 27); arts. 35, 37, 38 read. No missed derogation."
+    },
+    {
+      "propositionId": "lk-af825911-9d79-4342-8805-891ef5b0d19a",
+      "inputSha256": "d587021b074cc4d9ac62778561c01bcaba6c8a2377ac04a75951518c913a77fc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The actor is 'Employees (and their employers)' and the title says 'with listed exceptions', but other provisions of the same Act change who the 11-hour rule covers. Art. 38ter is in chapter III, section 6 (Rusttijden). Art. 3, § 1 and § 3 and art. 3bis exclude sections 4 to 7 for public-sector staff, family undertakings, fishing crews, designated managers, domestic workers, commercial representatives and homeworkers. Art. 34ter (section 3) gives young workers at least twelve consecutive hours of rest, not eleven. A company using this record for rest warnings would apply 11 hours to a minor apprentice or student, below the statutory minimum for them, and would treat excluded categories as covered.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Limit the actor to employees covered by chapter III, section 6; add as scope exceptions the art. 3, § 1 and § 3 and art. 3bis categories (cite p-a4d828ee38eeebc38b66f114 and p-652c3ddbd48a1e971a078a4a); add that young workers (art. 2) are entitled to at least 12 consecutive hours under art. 34ter and link that record; keep the title from implying the listed derogations are the only exceptions.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 38ter, § 3, third paragraph also lets a generally binding collective agreement extend the two-week period for transport workers if the break is extended in proportion; the record omits this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add the extension by generally binding collective agreement to the transport exception.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8a5e742519652ba0b24b6d24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8dd885806e7bf645e3bb084c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f2c99baac6e50da0355314b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d587021b074cc4d9ac62778561c01bcaba6c8a2377ac04a75951518c913a77fc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to employers and employees in Belgium, including construction employers under PC 124.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 38ter. Scope misses art. 3/3bis exclusions of section 6 and the 12-hour rule for young workers in art. 34ter."
+    },
+    {
+      "propositionId": "lk-afca372f-c806-48f4-b32d-699b4b24d3fd",
+      "inputSha256": "6be3ea5923c934c3df84bd1a12176614237c418767e23395c9b43c1012739e02",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 20bis, § 3 (overruns under art. 26, § 1, 1° and 2° are not counted in the annual working time) is not recorded. The archived PC 124 agreement of 22 December 2005 (arts. 12 and 14 and the adhesion act) also offers a sector flexible-week regime as an alternative to art. 20bis, and adhering employers undertake not to apply the statutory art. 20bis regime; the limitation refers to sector agreements only in general terms.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add § 3 as a condition and name the PC 124 sector flexible-week regime (pc124-cao-2005-12-22-working-time) as an alternative that excludes art. 20bis for adhering employers.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad623f544f59068205dde56b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6be3ea5923c934c3df84bd1a12176614237c418767e23395c9b43c1012739e02",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to employers and employees in Belgium, including construction employers under PC 124.",
+        "blind": true
+      },
+      "notes": "Thresholds and reference period match art. 20bis as amended in 2017; § 3 and the PC 124 alternative regime omitted (minor)."
+    },
+    {
+      "propositionId": "lk-b4159235-6dac-4d6b-8f77-d98ebb17eaf6",
+      "inputSha256": "736d55a8eb0c7223a4d7c36c3bfaaa3ed9bdeae2d2bb2b0ee9988eee9261852b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fc1c4325b62d3bf7b7bdc380",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6e78a280b8b4f7b594cffef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56896541c7333c44d793c993",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Royal decree designating the art. 15 official (not archived)"],
+      "attestation": {
+        "propositionSha256": "736d55a8eb0c7223a4d7c36c3bfaaa3ed9bdeae2d2bb2b0ee9988eee9261852b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to employers and employees in Belgium, including construction employers under PC 124.",
+        "blind": true
+      },
+      "notes": "Art. 15 second paragraph matches; art. 16 and the construction act 1960 (art. 4, 3° Sunday ban; RD 30 May 1960 art. 2) checked. The limitation's distinction from the construction notice holds; the Act of 18 May 2026 arts. 19-21 repealed only art. 4, 1° and 4bis of the 1960 Act and art. 1bis of the RD."
+    },
+    {
+      "propositionId": "lk-b7d6c858-c482-4a4a-8b1d-fd9f24c42a8d",
+      "inputSha256": "ac46cf57d06da8d09fe09d8034d57a95be6e69cad1031edce3a8ad97a455ceca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0f2c99baac6e50da0355314b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5afdba6443e432595376d7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9190caa9eae66e3b8b1bee8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Royal decree on conversion of maternity leave (not archived)"],
+      "attestation": {
+        "propositionSha256": "ac46cf57d06da8d09fe09d8034d57a95be6e69cad1031edce3a8ad97a455ceca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to employers and employees in Belgium, including construction employers under PC 124.",
+        "blind": true
+      },
+      "notes": "Art. 39 seventh to eleventh paragraphs match, including the 2022 assimilation of prepared acts. Art. 40bis § 2 non-renewal is a separate record."
+    },
+    {
+      "propositionId": "lk-bc90678a-e18c-43b6-a186-198a98bc976c",
+      "inputSha256": "b91f3c23cd0b161a0523060587751099b2278faec6e35f76eabc4502d7159e5e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 43, § 1, third paragraph: where the contract is suspended because transfer to day work is not possible, the prenatal maternity leave of art. 39, first paragraph is granted from the seventh week before the expected birth. The record omits this derogation; § 2 (equivalent or stronger guarantees by generally binding agreement) appears only in a limitation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add the third-paragraph rule as an exception to the suspension measure.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-18982cf9c145b3edc33bfa04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bdf5f20376c001a03a4afce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5da024104fd972fcea367939",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b91f3c23cd0b161a0523060587751099b2278faec6e35f76eabc4502d7159e5e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to employers and employees in Belgium, including construction employers under PC 124.",
+        "blind": true
+      },
+      "notes": "Art. 43 read with arts. 39, 42 and 43bis; core prohibition, medical-certificate cases and 20:00-06:00 definition correct."
+    },
+    {
+      "propositionId": "lk-bcb9134e-2986-48e7-b0f6-4bd3bb337d6e",
+      "inputSha256": "a2be10afb403de1a5f44b7aa7db811118a0aa1e1ea6ed4458ca4cadc2618adf0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3a095c551bbc51bfe5690552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24b8107523ffe4cde0dd8232",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0465b9ea7747191e34329882",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a2be10afb403de1a5f44b7aa7db811118a0aa1e1ea6ed4458ca4cadc2618adf0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to employers and employees in Belgium, including construction employers under PC 124.",
+        "blind": true
+      },
+      "notes": "Art. 40 matches; employment contracts act art. 38 and 40 cross-references consistent."
+    },
+    {
+      "propositionId": "lk-bf99aa12-158b-4c4d-82be-4ec1163f95b7",
+      "inputSha256": "959c38b8560790bcd3a350c62cea48ac32cd5fd25083a48bac91d7b6981c4ac2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-203d21970c6b22301ebedd20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-749285490916bb6982d3e34d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a2b66894f96f54910a726e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "959c38b8560790bcd3a350c62cea48ac32cd5fd25083a48bac91d7b6981c4ac2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to employers and employees in Belgium, including construction employers under PC 124.",
+        "blind": true
+      },
+      "notes": "Art. 45/1 matches, inserted by Act of 24 March 2024 in force 28 April 2024."
+    },
+    {
+      "propositionId": "lk-c2a07cea-bd53-4ccc-853c-c4f49ecbea73",
+      "inputSha256": "bd914fe6e9b03d91471a51d19e17fa538dec23411b10a3a494e2d8c91c959ca5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-24b8107523ffe4cde0dd8232",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0465b9ea7747191e34329882",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-334bcb8a1bdca3ad7ce53505",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bd914fe6e9b03d91471a51d19e17fa538dec23411b10a3a494e2d8c91c959ca5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision applying to employers and employees in Belgium, including construction employers under PC 124.",
+        "blind": true
+      },
+      "notes": "Art. 40bis §§ 1-3 match; presumption, written reasons, burden of proof, three-month indemnity and user-undertaking rule correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

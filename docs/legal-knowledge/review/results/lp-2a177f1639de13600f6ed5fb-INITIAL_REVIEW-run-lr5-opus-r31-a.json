@@ -1,0 +1,553 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-2a177f1639de13600f6ed5fb",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r31-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2a596186ce2ccb85ee8a3f5eb82178463d789ef4",
+  "startedAt": "2026-12-11T00:24:18Z",
+  "completedAt": "2026-12-11T00:27:42Z",
+  "assigned": [
+    "lk-e93bd9f2-6752-4fd0-bff9-e8e309675362",
+    "lk-309c8e54-e915-4a12-980f-9b952e00bf34",
+    "lk-30c9c4b6-29a3-4843-9381-1ef4c8bd567d",
+    "lk-66bdf050-9cf3-4caf-a70e-3237ad725c7f",
+    "lk-779d3696-bfdc-4084-9c84-e2ecd192aafc",
+    "lk-2b09051b-99e8-4eef-9626-773bec983aac",
+    "lk-66525bae-6be6-4af1-891c-6fd250d5a6a2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-e93bd9f2-6752-4fd0-bff9-e8e309675362",
+      "inputSha256": "304552d12ed0a3107c8629d8c9e7061e4fc9bb861d63e9fbf8f407e65b11efcd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "The law default claim says the withholding applies at each payment to a payee the public database lists as debtor at that moment, but its evidence (e21 to e23) only supports the entry into force of art. 15/1; the per-payment duty is in art. 15/1, § 6, which is not quoted. e7 refers to the § 6 obligation without stating it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e21", "e22", "e23"],
+          "proposedCorrection": "Cite the archived art. 15/1, § 6 of royal-decree-38-1967 (withholding at the payment to a contractor or subcontractor listed as debtor at the moment of payment) for that part of the claim, or drop it from the timing claim.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d4fe553620b0324611b8bafb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9821f76d7f3ab432c9559aba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a19892e5d747a06f79f40d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d3df61857b34ccc5971cbf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc87e38539ba4a87762e31f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68630e150f3dac5bd771768c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0816f0ee3c579c91e09a22ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1d5522ba97ace5ef7908e48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0bfbb4c81384243efc60ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85b28a80085a7b6b10d7bf4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c305d9f7a3aa57c15192a718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce7056ea43db75ec865c2e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9c633b8b13e015179f09593",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec2e3a49263535ba004866b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-234261845802ecc2b5a7d0f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c1d5dff22339172a4742dfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abdb076a6b6c468fc4aefdd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8d825df830661651b38a6c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42e1640fab4bce60885bc4d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad29a8559e24bac338d3da2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e033a047f270419287c36ddc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d77c2f99fc61e4d60d94c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ef373184393e3bc381923fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1209211899216a970c4b61c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9225c39e4c3c859b1bd8a4c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-214dd4e1e693052aadee6916",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-911c7fd057dff04ae445d016",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1f0c9994b16001a0e3ea78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb0607041ddfbbee386cc898",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9456777709dcfcc56f039770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9a192b1149e2e4c883e550f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5294aead765ac16d3fcd1313",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "rsvz-withholding (RSVZ web page giving 30 October 2026; named in limitations, not cited, not read here)",
+        "rsvz-withholding-start-2026-10-30 (instrument assumed to set the start; EXISTENCE_UNCONFIRMED, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "304552d12ed0a3107c8629d8c9e7061e4fc9bb861d63e9fbf8f407e65b11efcd",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that pays a (sub)contractor for works in immovable property is a payer under art. 15/1 of royal decree no. 38.",
+        "blind": true
+      },
+      "notes": "Guidance dates are labelled OFFICIAL GUIDANCE and the law default follows Q-e694eb3e conflict 4 (art. 77 Programme Act 22 Dec 2023, at the latest 1 July 2024; Justel 01-07-2024). Programme Act 2026 Title 8 ch. 1 has no own commencement article, consistent with Justel 11-06-2026 for the replaced § 4. No archived instrument sets 30 October 2026."
+    },
+    {
+      "propositionId": "lk-309c8e54-e915-4a12-980f-9b952e00bf34",
+      "inputSha256": "32c64d64f1bed8a60907e027324d4430f6e969b18255bfb9c4a44ed0c99f1e7f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The follow-up limitation says construction is not among the designated activities, which is right for the works themselves, but a construction company can still be an art. 30ter principal when it engages site guarding or surveillance services covered by art. 1 of the royal decree of 27 December 2007 (read in royal-decree-2007-12-27).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add to the limitation that a construction company that hires security or surveillance services (PC 317 activities) for a site is a principal under art. 30ter for that contract.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2cb6eaeb3ed75a7ea7fd01ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b2cc2930a5bc682b64a5828",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81c700faff01c9b309822f48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b93fb53b5a53c168e799bf4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c9f78a1be2ed37592eeb856",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees designating art. 30ter activities other than the royal decree of 27 December 2007 (art. 1 read)"
+      ],
+      "attestation": {
+        "propositionSha256": "32c64d64f1bed8a60907e027324d4430f6e969b18255bfb9c4a44ed0c99f1e7f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that engages a security or surveillance firm (PC 317 activities designated by art. 1 of the royal decree of 27 December 2007) is a principal under art. 30ter; its own construction works fall under art. 30bis.",
+        "blind": true
+      },
+      "notes": "Claims match art. 30ter §§ 1 to 5 and 10 of the archived current text: cap at price excl. VAT, 65% with tax joint liability, cascade (§ 3), discharge by correct 35% withholding (§ 4), deduction of amounts paid, § 5 cap of claims and surcharges, § 3/1 thresholds (EUR 2,500 RSZ; PC 317 EUR 900 fund)."
+    },
+    {
+      "propositionId": "lk-30c9c4b6-29a3-4843-9381-1ef4c8bd567d",
+      "inputSha256": "232be8ccde2c5c479abaa243c4347a8dfc1bb7c7b11b9d473fbcfcb61700e265",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6ff24808159ae86777dbf21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8899f3390ee9a107ba7d658a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Implementing royal decrees under art. 30bis (royal decree of 27 December 2007 art. 26 thresholds not re-read here)"
+      ],
+      "attestation": {
+        "propositionSha256": "232be8ccde2c5c479abaa243c4347a8dfc1bb7c7b11b9d473fbcfcb61700e265",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company engaging contractors or subcontractors for art. 30bis works in immovable property is a principal or contractor under art. 30bis, § 3.",
+        "blind": true
+      },
+      "notes": "Checked against the current art. 30bis §§ 3, 4 and 10 and the future-law version: same cap excl. VAT, 65% with art. 54 § 4 Recovery Code, discharge and deduction in § 4. The § 3/2 cascade (principal last) is covered by lk-576853eb. Archived § 5 has no cap on claims and surcharges, as the limitation says."
+    },
+    {
+      "propositionId": "lk-66bdf050-9cf3-4caf-a70e-3237ad725c7f",
+      "inputSha256": "2a4275e958b2a0d9c495c15e4b87b50f084801c740b6178dee1247685f434f98",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8899f3390ee9a107ba7d658a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Implementing royal decrees under art. 30bis (royal decree of 27 December 2007 art. 26 thresholds not re-read here)"
+      ],
+      "attestation": {
+        "propositionSha256": "2a4275e958b2a0d9c495c15e4b87b50f084801c740b6178dee1247685f434f98",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company paying a contractor or subcontractor for art. 30bis works is bound by the § 4 withholding when the payee has social debts at payment.",
+        "blind": true
+      },
+      "notes": "35% of the amount owed excl. VAT, capped at the debts at payment, discharge/deduction, non-established employer with posting certificates exception and § 10 exclusion all match the current text; future-law text keeps 35%."
+    },
+    {
+      "propositionId": "lk-779d3696-bfdc-4084-9c84-e2ecd192aafc",
+      "inputSha256": "ef2ca6e616a2600a3df8e34b2f030974a83aca52e37973e0740860df46ed0713",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The condition says amounts claimed under joint liability are themselves treated as social debts, without limit. Art. 30bis, § 3, eighth paragraph reads \"Als sociale schulden worden ook beschouwd de sommen die opgeëist worden in het kader van de hoofdelijke aansprakelijkheid in de situaties bedoeld in het vijfde en het zesde lid\": only in the situations of the contractor or principal without staff and the one identified by RSZ as an employer without own social debts. Quote e7 stops before that restriction, so the claim extends debtor status to every jointly liable party, which changes who counts as a debtor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Restate: \"Sums claimed under joint liability are also treated as social debts in the situations of the fifth and sixth paragraphs of § 3 (a contractor or principal without staff, or one identified by RSZ as an employer without own social debts)\", and extend e7 to quote \"in de situaties bedoeld in het vijfde en het zesde lid\".",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition also covers a party identified by RSZ as an employer without own social debts (§ 3, sixth paragraph), but e3 and e4 quote only the fifth paragraph (party without staff). The sixth paragraph lists such a party \"als schuldenaar\" in the database under the same thirty-day condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add a quote of the sixth paragraph of § 3 (\"die bij de Rijksdienst voor sociale zekerheid als werkgever zonder eigen sociale schulden is geïdentificeerd ... is aangegeven als schuldenaar in de databank\") and cite it for that part of the condition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Implementing royal decrees under art. 30bis (royal decree of 27 December 2007 art. 26 thresholds not re-read here)"
+      ],
+      "attestation": {
+        "propositionSha256": "ef2ca6e616a2600a3df8e34b2f030974a83aca52e37973e0740860df46ed0713",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The debtor definition and the PC 124 carve-outs of art. 30bis, §§ 3 and 3/1 decide whether a Belgian construction company or its subcontractor counts as a social debtor.",
+        "blind": true
+      },
+      "notes": "Debtor definition, § 3/1 EUR 2,500 and PC 124 provisions derogation, PDOK data and EUR 70 fund threshold, \"niet meer dan\" boundary and 30-day registered notice all match the current text. One overgeneralised condition."
+    },
+    {
+      "propositionId": "lk-2b09051b-99e8-4eef-9626-773bec983aac",
+      "inputSha256": "44e552c3645307ddffcf8c5562ecf44d4734afca1f2551372903f3adf6dafeb0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-62f5b1b07e136da829f175aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c17d9b1881032ca4403351b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-810194da1ba63880aac46468",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any royal decree setting an earlier start for chapter 12 of the Act of 15 May 2024 or specific consultation conditions (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "44e552c3645307ddffcf8c5562ecf44d4734afca1f2551372903f3adf6dafeb0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that can be jointly liable under art. 30bis is one of the parties allowed to consult the RSZ databases under future art. 12, § 4.",
+        "blind": true
+      },
+      "notes": "Future art. 12 § 4 (Act of 15 May 2024 art. 202, chapter 12 section 2; art. 204: at the latest 1 January 2027) checked in both sources; consultation restricted to parties that can be jointly liable, justification, controller role and private-purpose exclusion match."
+    },
+    {
+      "propositionId": "lk-66525bae-6be6-4af1-891c-6fd250d5a6a2",
+      "inputSha256": "7bc367b035e590fc7d0742a878624d5cf2fab087f063305c5ca69172caecf207",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-36d2ffb1818387d6e6aa7cac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68efc980ccdd8f47e947b07b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-839872c9a78640c0106eee38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 22 January 2010, art. 4/2 (removals activities) and any decree setting an earlier start for chapter 12 of the Act of 15 May 2024"
+      ],
+      "attestation": {
+        "propositionSha256": "7bc367b035e590fc7d0742a878624d5cf2fab087f063305c5ca69172caecf207",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 30quinquies, § 1, 1° limits it to removals activities of art. 4/2 of the royal decree of 22 January 2010, so it applies to a construction company only if it also carries out or subcontracts removals, as the proposition states.",
+        "blind": true
+      },
+      "notes": "5% of unreported works excl. VAT (§ 9 first paragraph), reduction by the subcontractor’s payment, subcontractor 5% and § 10 exclusion match; art. 201 is in chapter 12 whose art. 204 sets at the latest 1 January 2027."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

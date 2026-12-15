@@ -1,0 +1,339 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-10dc124c07613f4b2af6476c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-rF3-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e71ecdc395252a0ae278037bc3c77f96477d5fe2",
+  "startedAt": "2026-12-11T23:31:00Z",
+  "completedAt": "2026-12-11T23:34:37Z",
+  "assigned": [
+    "lk-a585201b-fd68-4e71-9a52-7bec74379e87",
+    "lk-dae08f54-571d-4a42-8892-524f066133cd",
+    "lk-9d3be4d3-4973-4d47-9a2d-03ad3811effa"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a585201b-fd68-4e71-9a52-7bec74379e87",
+      "inputSha256": "66f9cf393e257608b80583696970eeb8332c626528ef28aedc68d0995d6c29d3",
+      "outputSha256": "5060f1fd16a81ee34fc8f2342b1663feab7d56cd0e47210eb45627e987c33cd7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] SELF_CONTAINED probe: the title says the works 'may not start until the relevant parts of the inventory are made available' without limit. In the FAQ the sentence closes the paragraph on working in a company (een bedrijf), and art. VI.3-10 § 1, second and third paragraphs, applies the request-and-no-start rule only when the outside employer works for an employer. For works at a private individual's or self-employed client's premises only the identification duty applies. The timing field states the limit, but the title alone suggests the no-start rule applies to all works, including renovation at private homes.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "In the title, limit the no-start rule: '... and, when the works are carried out for an employer (in a company), may not start until the relevant parts of that employer's inventory are made available; at a private individual's home only the identification duty applies'. Add a negative scenario to that effect.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Title now limits the no-start rule to works carried out in a company (for an employer) and says that for a self-employed or private client only the identification duty applies; timing rewritten to the same effect with the Codex sentence (e7) and the FAQ's 'in een bedrijf' context (e6). The FAQ placement is stated as a reading.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "p-2d82f22ddfead13acfa39e12",
+            "p-15775ccd20faffdcf69643af"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title says works may not start until the relevant inventory parts are made available, without the condition that the works are carried out for an employer. Art. VI.3-10 § 1, second and third paragraphs, ties the inventory request and the no-start rule to work for an employer. A private client has no Codex inventory. The timing field states this correctly; the title does not.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Title: '... and, when working for an employer, the works may not start until ...'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Same correction as Opus a f1: title limited to works for an employer.",
+          "resolutionEvidence": ["e7", "p-2d82f22ddfead13acfa39e12"]
+        }
+      ],
+      "dependencyDigests": {
+        "lk-c00e6613-0b49-4f7c-a7c4-3843a08623cf": "b5e9dc3a72dd30e8c74464edd877315690377224203817b88f1fad73d61c7ea2"
+      },
+      "passages": [
+        {
+          "passageId": "p-5ec0b8f29cb693b5bb88e870",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15775ccd20faffdcf69643af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7d0cc0dfef8d6f3972b62e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90de5414319118468b365f02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee18b609d0dc6794fa4f4603",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d82f22ddfead13acfa39e12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c900bfec86466fd81b3f7f47",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-dae08f54-571d-4a42-8892-524f066133cd",
+      "inputSha256": "d28f4f11bdeebc330e8ef4c665c3163b3596fc4569868233c79f3fb53c02240e",
+      "outputSha256": "1767b5b6bd0505f7d75c8c51b8466479348ddabd7f7535b9b4089ff8d653977b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Art. VI.3-47 sits in chapter IX of title 3 (specific measures for repair or maintenance works where the limit value is expected to be exceeded despite all technical measures, art. VI.3-41). The title and actor present it as applying to every employer whose workers use respirators for asbestos work. The same fit-test sentence in art. VI.3-38 § 3, g) applies where respirators are needed to respect the limit value, and only 'unless the risk analysis shows it is not necessary'. Neither the chapter IX trigger nor that proviso is stated, so title and actor suggest broader, unconditional scope than the binding text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State that art. VI.3-47 applies to chapter IX works (repair or maintenance where the limit value may be exceeded, art. VI.3-41); note that art. VI.3-38 § 3, g) has the same sentence for respirator use needed to meet the limit value, subject to its 'unless the risk analysis shows it is not necessary' proviso (lk-52fbd6c4). Add a negative scenario (no respirator needed under the risk analysis).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Title, actor and a new first condition state that art. VI.3-47 sits in chapter IX and covers repair or maintenance works where the limit value may be exceeded despite technical measures (art. VI.3-41, e5), and that the twin sentence in art. VI.3-38 § 3 g) applies unless the risk analysis shows it is not necessary (e6, lk-52fbd6c4). The negative case is stated in the condition; the record schema has no scenario field.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "p-313c70db84f1b5c0babc80f6",
+            "p-9bc0a7bc684cb62744262ee8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Art. VI.3-47 sits in chapter IX (repair or maintenance work where the limit value may be exceeded despite technical measures). Its general counterpart, art. VI.3-38 § 3 g), applies 'tenzij uit de resultaten van de risicoanalyse blijkt dat het niet noodzakelijk is' and where wearing respirators is required to respect the limit value. The actor ('employer of workers using RPE for asbestos work') and the title omit these scope conditions. The practical effect is small.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Actor/title: note that VI.3-47 applies to chapter IX works and that the same sentence in VI.3-38 § 3 g) applies unless the risk analysis shows the § 3 measures are unnecessary.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as Opus a f1.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "p-313c70db84f1b5c0babc80f6",
+            "p-9bc0a7bc684cb62744262ee8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f7c58fa66ea5eba14fffd84c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8136b1120603cd08b80ac256",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-459aa907fe6f9766ab7b8b13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7d52d6c3f2196fd1b1a04df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14f4b0da4c8305b041c2f895",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1931a5369c5242784459dd23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-313c70db84f1b5c0babc80f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc0a7bc684cb62744262ee8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    },
+    {
+      "propositionId": "lk-9d3be4d3-4973-4d47-9a2d-03ad3811effa",
+      "inputSha256": "f6eef472c173b4d6f52d066f5f3fd335d360d8a87c90fdc0fdb4e7d6fe9d9a4a",
+      "outputSha256": "271a3ec2c7457eb38df0c0b0e0423d8eb82f859f2ce2c2c06363f9e180aa8a62",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] The PC 124 exception states a refresher 'every 10 years' without art. 11/1 § 4 of the CAO of 19 March 2026 (obtaining a new VCA diploma is an alternative to the refresher) and without the rule for art. 6 workers entering after 31 March 2026 (first refresher at the latest 10 years after entry). The target record lk-f9fe26b9 holds them, but this record's own text reads as unconditional.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "proposedCorrection": "Add to the exception and timing: a new VCA diploma also satisfies the refresher (art. 11/1 § 4); art. 6 workers entering after 31 March 2026 have their first refresher at the latest 10 years after entering the sector.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exception and timing now include the new-VCA-diploma alternative of art. 11/1 § 4 (e10, e11) and the first-refresher rule for art. 6 workers entering after 31 March 2026 (e12, e13).",
+          "resolutionEvidence": [
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "p-0de4de82c43787c4fa7cfe2a",
+            "p-9e1d23ab0625e152f92765f6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] Under art. 11/1 § 4 inserted by the PC 124 CAO of 19 March 2026, obtaining a new VCA diploma also counts as an alternative to the mandatory refresher ('Het behalen van een nieuw VCA-diploma geldt eveneens als alternatief voor de verplichte opfrissing'). The exception and timing present the 10-yearly refresher as the only way to comply, so a reminder built on this record would be wrong for VCA holders. Art. 11/2 (at least 8 hours) is also absent.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add to the exception and timing: 'a new VCA diploma also counts as an alternative to the refresher (art. 11/1 § 4)'. Cite passage p-0de4de82c43787c4fa7cfe2a of pc124-cao-2026-03-19-safety-refresher.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exception, timing and title now state that a new VCA diploma is an alternative to the refresher (art. 11/1 § 4, e10, e11). Art. 11/2 (at least 8 hours) is pointed to lk-56637bd9 in a limitation rather than restated, since this record is about repetition.",
+          "resolutionEvidence": ["e10", "e11", "p-0de4de82c43787c4fa7cfe2a"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f2] Art. 11/1 § 3 also sets, for art. 6 workers entering the sector after 31 March 2026, a first refresher at the latest 10 years after entry. The record gives only the transitional date for earlier entrants. The CAO covers 'arbeiders' within the meaning of its art. 1, which is narrower than 'PC 124 workers'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Add the post-31-March-2026 entrant rule and say 'PC 124 workmen (arbeiders) within art. 1 of the 2022 CAO'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Timing adds the post-31-March-2026 entrant rule (e12, e13); title and exception say manual workers (arbeiders) within art. 1 of the 2022 agreement (e14).",
+          "resolutionEvidence": [
+            "e12",
+            "e13",
+            "e14",
+            "p-9e1d23ab0625e152f92765f6",
+            "p-08c5b326d37ea8a81584a5f9"
+          ]
+        }
+      ],
+      "dependencyDigests": {
+        "lk-46b2da9b-92ec-4930-9baa-4b136ed4cab9": "8686a1f7ed6f7cede1bf55cfee48792e93db5ec971ff98deec6d1a950d9f76a6",
+        "lk-f9fe26b9-3e07-4475-a3d3-9d41704b7209": "b3114db4b5d821bdf8fe7e5ecab65b0b781a166ddf34284bc9099f7260b5c4b3"
+      },
+      "passages": [
+        {
+          "passageId": "p-f9c63edca8bf0522ed2c58ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8594a10ac16e820cd511150",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac1a001ed672470a87c056fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-919cede66e6cf5a677f21423",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c991d05c6ff8dd53b9f60246",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d9f59110285e28a51b491d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17981b81b30bf843149fd866",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33cb258f1f8e074dfe7b2d65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9c1dbb72ed187b97a391bc1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38c8db9108822a7fc4463fa5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb5fee3748cd0d2f04168e9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5493d6dd668d969204b44ab9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e1d23ab0625e152f92765f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a46e497f255a8a6d76c7e5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0de4de82c43787c4fa7cfe2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08c5b326d37ea8a81584a5f9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "run as check --blind; exit 0; 6443 propositions; no errors or warnings for the assigned propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "6443 records, 403 edges: 0 errors, 3 warnings (none on assigned propositions), 0 cycles; register 0 errors, 0 warnings"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

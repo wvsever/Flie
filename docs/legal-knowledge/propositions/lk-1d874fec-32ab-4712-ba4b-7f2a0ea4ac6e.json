@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-1d874fec-32ab-4712-ba4b-7f2a0ea4ac6e",
+  "kind": "deadline",
+  "title": "Brussels Planning Code art. 12/1: time limits under the Code run from the day after receipt of the act, application, opinion or appeal unless another start is set; the expiry day counts, but moves to the next working day when it is a Saturday, Sunday or public holiday; notifications count from the date of sending unless provided otherwise",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-62f595df2caef1ad2cdd0abf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor de toepassing van dit Wetboek, worden de termijnen gerekend vanaf de dag na de dag van ontvangst van een akte, een aanvraag, een advies of een beroep, behalve wanneer bepaald is dat een termijn uitdrukkelijk begint te lopen vanaf een andere datum."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-62f595df2caef1ad2cdd0abf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De vervaldag, met inbegrip van de dag van de afsluiting van het openbaar onderzoek, wordt meegerekend in de termijn. Wanneer die dag evenwel een zaterdag, een zondag of een wettelijke feestdag is, wordt de vervaldag verschoven naar de eerstvolgende werkdag."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-62f595df2caef1ad2cdd0abf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De verzending van schriftelijke bezwaren of opmerkingen, van een akte, een aanvraag, een advies, een beroep of een beslissing, moet gebeuren binnen de termijn berekend overeenkomstig het eerste en tweede lid."
+    },
+    {
+      "id": "e4",
+      "sourceId": "brussels-planning-code-cobat-2004",
+      "sourceSha256": "35ad18ccbdd033ff50e69de1b30956c6e7dfde7abb1235228bead8aeff6435f9",
+      "passageId": "p-62f595df2caef1ad2cdd0abf",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor de toepassing van dit Wetboek wordt de kennisgeving gerekend vanaf de datum van verzending, behalve in geval van andersluidende bepaling."
+    }
+  ],
+  "actor": {
+    "text": "Anyone computing a time limit under the Brussels Planning Code (applicant, permit holder, objector, authority).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Counts the time limit from the day after the day of receipt and includes the expiry day; sending (of objections, acts, applications, opinions, appeals or decisions) must take place within the time limit so computed.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "Applies unless the Code expressly makes a time limit start from another date.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "When the expiry day is a Saturday, Sunday or public holiday, it moves to the next working day.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "A notification is counted from the date of sending, unless otherwise provided.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Start: day after receipt; end: expiry day included (also the closing day of a public inquiry).",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Archived Justel consolidation of the Brussels Planning Code (BWRO/CoBAT, ordinance of 9 April 2004) in Dutch, SHA-256 35ad18cc…, text updated to 27 October 2026; the passages carry no version ID. Whether the quoted wording is still in force on 9 December 2026, later amendments and the equally authentic French text were not verified.",
+    "The Government fixes the school-holiday dates the Code refers to (last sentence of the article, read as context). Inserted by ordinance of 14 May 2009 (in force 1 January 2010), notification rule added by ordinance of 30 November 2017 (in force 1 September 2019), per the Justel notes.",
+    "A planning tool could use this rule to show permit deadlines (for example the appeal of art. 188/1 or the extension request of art. 101 § 2), but must not compute legal expiry for the user without the public-holiday calendar and the actual dates of receipt and sending.",
+    "The extractor renders the paragraph and degree signs (§, °) and some accented letters as U+FFFD; the quotes keep the extracted characters. Check the original before relying on the exact wording.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "2578632f4064f0d465e3db46c216c5b5c0674ebc5d5fd81f86aea55421c1d742",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: read the cited articles of the saved Brussels Planning Code (text to 27 October 2026) with their surrounding paragraphs; art. 12/1 supports the counting of time limits, which applies to every permit deadline a company follows."
+  }
+}

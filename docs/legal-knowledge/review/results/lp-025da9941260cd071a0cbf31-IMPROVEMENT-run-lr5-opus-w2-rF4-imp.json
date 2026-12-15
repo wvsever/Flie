@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-025da9941260cd071a0cbf31",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-rF4-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e71ecdc395252a0ae278037bc3c77f96477d5fe2",
+  "startedAt": "2026-12-11T23:31:01Z",
+  "completedAt": "2026-12-11T23:34:48Z",
+  "assigned": ["lk-665d13f9-75c6-4b88-9208-f98b4789adad"],
+  "blocked": [],
+  "items": [
+    {
+      "propositionId": "lk-665d13f9-75c6-4b88-9208-f98b4789adad",
+      "inputSha256": "7d9840dd567a178bb82eb46f793457ac2341606379ec43003c981a1c5c23972b",
+      "outputSha256": "a2a5550f98f4f598c8e1327f232b767828760e7c7bd8e001a764b441474cca13",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus a f1] The record applies the form's declaration 'minimum efficiency = COP/2.5 per EN 14511' to every heat pump type and pairs it with the category page's per-type Ns table, so it reads as if all non-residential heat pumps were assessed by COP/2.5. The binding instrument in force for these applications (ministerial decree of 26 June 2025, archived as flemish-energy-premium-technical-rules-ministerial-decree-2025-06-26, effective 1 July 2025 to 28 February 2026; art. on heat pumps, 1 f) and annex 2) determines Ns per Regulation (EU) 813/2013 for geothermal and air-water heat pumps, per Regulation (EU) 206/2012 for air-air up to 12 kW, and as COP/2.5 (6 C wet bulb / 20 C, EN 14511) only for air-air above 12 kW; hybrids need the 110% package label. The form and the guidance page overstate the COP/2.5 method. The limitation that the legal basis was 'not read' is no longer adequate since the decree is archived and decides the point.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11", "e16", "e17"],
+          "proposedCorrection": "Cite annex 2 of the ministerial decree of 26 June 2025 (and its art. on heat pumps: f) annex 2 for non-residential buildings, g) 55 C, h) validator holding a certificate of competence under Energiebesluit art. 8.5.1 par. 1, 6 or 7, d) active cooling only where sole central heating, invoices from 1 July 2022) as the binding rule; state that COP/2.5 applies under that annex only to air-air heat pumps above 12 kW and that the other types are measured per Regulations 813/2013 and 206/2012; mark the form's and page's general COP/2.5 wording as a form/guidance statement that differs from the decree (decree governs); adjust title and quantities accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against the archived decree: art. 3, 1°, f) sends non-residential heat pumps to annex 2, whose table footnotes determine Ns per Regulation 813/2013 (geothermal, air-water), per Regulation 206/2012 (air-air up to 12 kW) and as COP/2.5 per EN 14511 only for air-air above 12 kW (137%). Condition 3 now states this as the binding rule with quotes e22-e27 and the in-force date (art. 8, e29); the form's and page's general COP/2.5 wording is kept and labelled as form/guidance text that differs, the decree governs (D-047877e9). Title, quantities and the 'not read' limitation corrected; dated LR5 limitation added. Validator certificate (h) and active cooling (d) are covered by lk-f856a210 and were not duplicated.",
+          "resolutionEvidence": [
+            "p-d745bfdae347ea85bedc3c90",
+            "p-057d70cc8161df5b2bdd5efd",
+            "p-46afd83410b5a3d2fc87313c",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e29"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "explanation": "[Opus a f2] The hybrid condition omits the form's sentence that a solar thermal system is not counted towards the 110% package efficiency, and the title's 'the contractor declares ... that an air-water heat pump is always the sole central heating' turns a form note (the sole-heating question always applies to air-water) into a declaration.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e19"],
+          "proposedCorrection": "Add 'a solar thermal system is not taken into account'; reword the title to 'the sole-central-heating requirement always applies to an air-water heat pump'.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Added the form's solar-thermal exclusion (e28, also in annex 2 footnote ****) to the hybrid condition; the title now says the sole-central-heating requirement always applies to an air-water heat pump instead of presenting it as a declaration.",
+          "resolutionEvidence": ["p-4450aeb3965c931ea249e7d5", "e28", "e19"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b092572db96f23784b2c0091",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfaff2a37f76a6460d4616f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a99b168a2919a52ecd8190b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4450aeb3965c931ea249e7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87a40191172b92bfbd487d15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fecca6130abf4b5716ed4c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c89aff7b2fd61f0b81d33df1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a368c615cde2faa6a35632cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b03c2375566a5d3c82f5fb81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcebdeac8779e3b4ee6eb8d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa56dc47560e88587ecd0d80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d745bfdae347ea85bedc3c90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-057d70cc8161df5b2bdd5efd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac4ba102efbf7ce21290d173",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "RESCERT certification scheme (not archived)",
+        "EN 14511 (paid standard, not archived)",
+        "Regulation (EU) No 813/2013 (not archived)",
+        "Regulation (EU) No 206/2012 (not archived)",
+        "Ministerial decree of 25 February 2026 (not read for whether it changed annex 2 for applications up to 28 February 2026)"
+      ],
+      "notes": "Binding efficiency rule taken from the archived ministerial decree of 26 June 2025, annex 2; the form's general COP/2.5 wording is labelled as differing form text. Review reset to null."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w2/stage-imp/run-lr5-opus-w2-rF4-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

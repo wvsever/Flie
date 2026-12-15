@@ -1,0 +1,447 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-06e6a08a22f149880a5f6dc6",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r16-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ca3f66cfadb8880c745852fb022339b8cdeee371",
+  "startedAt": "2026-12-10T22:44:29Z",
+  "completedAt": "2026-12-10T22:47:32Z",
+  "assigned": [
+    "lk-af0174e9-e412-49cc-bb8d-41705be70fb7",
+    "lk-24f81270-21fa-4cce-97f3-4c6fc0ee5925",
+    "lk-29ce1a3e-476f-4e7f-97f7-e1b9974304e3",
+    "lk-3692d547-32e8-417e-a116-60ece3355997",
+    "lk-520bc2fa-da5c-47fc-8302-c4b667390ee4",
+    "lk-77bda091-5e7d-4363-8746-dedbe7612fcc",
+    "lk-1837e2dd-49a1-4c13-b28a-555ac25d9555",
+    "lk-26180a6f-3f31-484e-b4f5-a7f9f05fb71b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-af0174e9-e412-49cc-bb8d-41705be70fb7",
+      "inputSha256": "93ebc78f4967bc6ce88ad66de0e32e2fe780cbce6914af9651e5e562d172bf6c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/3",
+          "explanation": "Book X, Title 5 of the archived Code is readable: art. X.5-7 fixes the immediate-application cases (annex X.5-2, section A for pregnant and section B for breastfeeding workers) and art. X.5-10 makes the health-assessment form the justification for suspension under art. 42, § 1, 3°. The limitation saying these rules were not read is accurate for this record and the claims do not depend on them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-18982cf9c145b3edc33bfa04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-556855eba5bccfe33a59db75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-334bcb8a1bdca3ad7ce53505",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bdf5f20376c001a03a4afce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "93ebc78f4967bc6ce88ad66de0e32e2fe780cbce6914af9651e5e562d172bf6c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Labour Act of 16 March 1971 applies to private-sector employers, including Belgian construction companies employing women workers.",
+        "blind": true
+      },
+      "notes": "Art. 41bis prerequisite (both paragraphs), the two alternative triggers of art. 42 § 1 (first and third paragraphs), the cascade of measures, immediate application, § 2 physician proposal and employer costs, and return to work subject to art. 43bis all match the archived text. Single-annotation article (W 1995), no later amendment shown."
+    },
+    {
+      "propositionId": "lk-24f81270-21fa-4cce-97f3-4c6fc0ee5925",
+      "inputSha256": "6c329ecd0fd506a266d5af24cdd0476773b1c9b5b5097ab710b9653191d2190c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says 'certain cleaning'; art. 205, 2° excludes 'activiteiten van reiniging en/of onderhoud' within art. 1, § 1, sixth paragraph of the royal decree of 9 February 1971 that are also work on immovable property for VAT. The action states this correctly; only the title shortens it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Title: '... excludes public bodies without economic activity and cleaning and/or maintenance activities that are also VAT work on immovable property'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ec08be3b2bb02b0975b313d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2f4b3dadc2c68ad4b4723c7",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 9 February 1971 (joint committees), art. 1, § 1, sixth paragraph",
+        "VAT Code art. 19, § 2, 2°, third paragraph"
+      ],
+      "attestation": {
+        "propositionSha256": "6c329ecd0fd506a266d5af24cdd0476773b1c9b5b5097ab710b9653191d2190c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis, § 7 of the Act of 27 June 1969 governs the declaration of works for construction works carried out by contractors, including for their own account.",
+        "blind": true
+      },
+      "notes": "Both insertions confirmed in the consolidated art. 30bis § 7, fifth paragraph, b) with footnote (14) W 2024-05-15/19 art. 205, in force 01-04-2022; art. 206 gives the chapter 13 effect from 1 April 2022. The exact scope of the cleaning exclusion depends on the two unread cross-referenced texts; the proposition does not paraphrase them beyond their titles."
+    },
+    {
+      "propositionId": "lk-29ce1a3e-476f-4e7f-97f7-e1b9974304e3",
+      "inputSha256": "cb59908d86742c735de5349d3b24af71bfa4852ed56556853b80737fe9449f2c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-39be859d5fa10df36c3d8d33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-129446ddbf8be24ffa04c06a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2ccec3880456e06204156cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02d65746d8bb6bf349f2f645",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-119270b42376ae94f319fa92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e973d331f6ba81f33f3f0096",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d4962d4f1f47897d048447e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b97acb5ed674d24b62476bfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-075400cfd85e849c087911a7",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-2cff09d857b9eee8915077a1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cb59908d86742c735de5349d3b24af71bfa4852ed56556853b80737fe9449f2c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The agreement binds every employer under Joint Committee 124 (construction) and its manual workers.",
+        "blind": true
+      },
+      "notes": "Decree date, Gazette date (7 October 2026), registration number, art. 8/1 wording, entry into force 1 April 2026 and the arts. 31-32 reasoning (1 April 2026 is within one year before publication) all verified. Scope limited to arbeiders per annex art. 1."
+    },
+    {
+      "propositionId": "lk-3692d547-32e8-417e-a116-60ece3355997",
+      "inputSha256": "f1fb010d48f7036ae10510232fee09076fef28979144d60c6d524e7dc3a37a1c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-334bcb8a1bdca3ad7ce53505",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-556855eba5bccfe33a59db75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0465b9ea7747191e34329882",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7143d38e047dae2d71314139",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-671ec1c4e9770b0f82893a53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94235bf4282dcf0d15e378cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Code on well-being at work annex X.5-1 (list of risks)"],
+      "attestation": {
+        "propositionSha256": "f1fb010d48f7036ae10510232fee09076fef28979144d60c6d524e7dc3a37a1c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 41 applies to every employer whose activities may expose women workers to specific risks, which includes construction work.",
+        "blind": true
+      },
+      "notes": "Art. 41 text matches; the Code references in the limitations (X.5-4 risk analysis with the competent prevention adviser and annex X.5-1, X.5-5 written record submitted to the Committee, X.5-6 information of the workers concerned) were checked against the archived Code and are accurate. Correctly not conditioned on art. 41bis notification."
+    },
+    {
+      "propositionId": "lk-520bc2fa-da5c-47fc-8302-c4b667390ee4",
+      "inputSha256": "0cc3adece72fa4ff52144abbd00d17ab49161017fdfc5bebee4aeddcb687cfb5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5da024104fd972fcea367939",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bdf5f20376c001a03a4afce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfefbe4c84cc587e828a584e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd4276514c0e53ab906bef52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a201ff99408246dee5b063e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0cc3adece72fa4ff52144abbd00d17ab49161017fdfc5bebee4aeddcb687cfb5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 43bis applies to women workers of any private employer, including construction companies, after a measure under art. 42 or 43.",
+        "blind": true
+      },
+      "notes": "Actor now the employee as in art. 43bis; eight-day limit and physician's further measure match. Code art. X.5-9 (workers under arts. 42 to 43bis are under Book I, Title 4 health surveillance) and art. I.4-10 (employer requests the maternity-protection examination) verified in the archived Code."
+    },
+    {
+      "propositionId": "lk-77bda091-5e7d-4363-8746-dedbe7612fcc",
+      "inputSha256": "aacc0358eff9b587eb225375d89d0e07957d1ce8a18247e19d9210695041fb99",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-079976db765c7d8375289568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f88a903671b318cb5bebb6b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88cb85192d6c6d462b3ebea6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f48dd69719f144b2775c294",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "aacc0358eff9b587eb225375d89d0e07957d1ce8a18247e19d9210695041fb99",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint Committee 124 is the construction committee; the agreement covers its employers and their manual workers.",
+        "blind": true
+      },
+      "notes": "OCR-fragment quotes match the deposited Dutch column; French column confirms 'article 1.4-11' and 'ouvriers'. Actor limited to arbeiders per art. 1. The generally binding effect from 1 April 2026 is recorded in lk-29ce1a3e; this record's limitation that it was not analysed here is accurate."
+    },
+    {
+      "propositionId": "lk-1837e2dd-49a1-4c13-b28a-555ac25d9555",
+      "inputSha256": "fe453a6ebc25a573978f3a3668b93093debe1e1c2be4bfc3f94f2cdda682e8c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. I.4-11, § 3 says the preventive acts and medical provisions 'mogen voor de werknemers geen enkele uitgave meebrengen' (may cause the workers no expense); it does not itself say they are at the employer's expense. The action states it correctly; the title overstates.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Title: '... travel costs are borne by the employer, the preventive acts may cause the worker no expense, and a summons ...'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-75f6dabfc8467678c2641bb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a201ff99408246dee5b063e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02543eec17c52c624f03a9f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fe453a6ebc25a573978f3a3668b93093debe1e1c2be4bfc3f94f2cdda682e8c8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book I, Title 4 of the Code applies to all employers with workers under health surveillance, including construction companies.",
+        "blind": true
+      },
+      "notes": "Examination types, working-hours rule, paid time, travel costs, absolute nullity (outside hours, suspension, exemption) and the § 2 ministerial derogation limited to the § 1, second paragraph prohibition after joint-committee advice all match."
+    },
+    {
+      "propositionId": "lk-26180a6f-3f31-484e-b4f5-a7f9f05fb71b",
+      "inputSha256": "322ecfc9f01ac74538658e6b47f996e727c6d24f4a06808e34ba48e6d0d5fe22",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The sentence 'The physician then judges independently whether the worker must undergo a health assessment and whether working conditions can be adapted' follows the § 3 incapacity notice in the action, but in art. I.4-4 that assessment is the last paragraph of § 2 and concerns 'deze werknemer' from the § 2 notice only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Place the independent assessment right after the § 2 notice: 'After a § 2 notice, the physician judges independently ...'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9ede12bc7b82b80db8e001f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bef61f793356aa137274f7af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b67d2651638e52f1dd8b7916",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "322ecfc9f01ac74538658e6b47f996e727c6d24f4a06808e34ba48e6d0d5fe22",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. I.4-4 applies to every employer subject to the Code, including construction companies.",
+        "blind": true
+      },
+      "notes": "§ 2 alternative grounds (OR) and § 3 four-week incapacity notice, whether or not under compulsory surveillance, match; § 1 is repealed (KB 2019) and correctly not used."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 25
+  }
+}

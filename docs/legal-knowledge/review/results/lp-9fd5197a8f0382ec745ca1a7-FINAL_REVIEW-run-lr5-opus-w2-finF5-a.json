@@ -1,0 +1,897 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9fd5197a8f0382ec745ca1a7",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-finF5-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2083614e8b80ac263553a05a9a6ad876e07152b5",
+  "startedAt": "2026-12-11T23:23:09Z",
+  "completedAt": "2026-12-11T23:26:24Z",
+  "assigned": [
+    "lk-415d1600-f492-4df2-b5a2-ba776e5d3c64",
+    "lk-56295ff7-2ede-456e-8504-adf770c5602c",
+    "lk-6404a2e4-13fa-4376-a6f7-3fe3b407697f",
+    "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd",
+    "lk-a670ca14-5318-49a0-8a91-bf5046f3ce73",
+    "lk-3c1ab3a6-94b1-4427-b824-2b7feb65702f",
+    "lk-699fbb53-1aca-46b6-bb0c-50ebf9ff4d2d",
+    "lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-415d1600-f492-4df2-b5a2-ba776e5d3c64",
+      "inputSha256": "f509c863e5a0262724c3ce4f6b656eb42364737c6eff2f5f1032d73c1d01336d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The legal basis is archived and not out of reach: mvp-technical-ministerial-decree-2026 art. 3, 4° (inside of an outer wall, version from 1 March 2026) confirms the form's declarations (existing/finishing layer not counted, ETA/CE-DOP lambda values, heated spaces only, no common walls) and requires a declaration either of an accompanying architect registered with the Order (with stamnummer) or that the insulation was placed by a contractor of which at least the manager or an employee holds the art. 8.5.1 § 1, 8° certificate at the time of execution. The certificate is personal to a natural person (Energiebesluit art. 8.5.1 § 3), so 'a contractor holding a certificate' is a shorthand. The category page also adds that, where parts of the wall differ, the lowest Rd value and its material are entered with the total surface.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e15", "e16"],
+          "proposedCorrection": "Replace 'not read in this proposition' for the 2026 ministerial decree with a pointer to art. 3, 4° of mvp-technical-ministerial-decree-2026, state that the certified person may be the contractor's manager or an employee at the time of execution, and optionally add the lowest-Rd rule from the category page as guidance.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fec7157511f2ca759a3d25ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9222545c952f7227151e35b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-263017744f54f92e05f93cdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8c7078833d5d8bc1947762",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1bb121e812a192479522f44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c2c820fd42a39a1fa200122",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f320fce421604eae23ac2fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c5117e576ce8a48dba4beca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51982e1c55cac822aa1c2207",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81420ea41c11bbcbad85f728",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53cc2d1c60b9a94265eddfb6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f509c863e5a0262724c3ce4f6b656eb42364737c6eff2f5f1032d73c1d01336d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The form is completed and signed by the contractor who carries out the works, so it applies to a Belgian construction company working on Flemish dwellings for premium applicants.",
+        "blind": true
+      },
+      "notes": "Rd 2/3 m²K/W, the architect-or-certified-contractor alternative and the declarations match the form, the category page and the 2026 ministerial decree (checked in the archived JSON). Only a minor context update is suggested."
+    },
+    {
+      "propositionId": "lk-56295ff7-2ede-456e-8504-adf770c5602c",
+      "inputSha256": "36beb64c1d55a5df6a4c1c491fb3d04c5441503792732279e2599da7d4e78e19",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "This record covers the same art. 5 of the CAO of 12 May 2022 as lk-699fbb53-1aca-46b6-bb0c-50ebf9ff4d2d (from the deposited text). There is no relationship between the two. The title's '(8 hours)' reads as applying to both routes, but the CAO sets 'at least 8 hours' for the internal training (the statutory minimum in art. 50bis § 1 of the royal decree of 25 January 2001 applies anyway).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Say 'at least 8 hours' for the internal route in the title, and link or merge the record with lk-699fbb53-1aca-46b6-bb0c-50ebf9ff4d2d (record which one is kept).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-abe992c504468f975cc8d216",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c97fa6069e0c752861bd8cb8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abb01d0f12b8298090ad777c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9ec1e765e8492caca75ca2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f45454e1bbba0147a397d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-073fd42fb36d3093f47ed18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43633d23f1dcaf078e8eba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ef5f5aecb9df77b3b37590c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cafe608f19836975f51d89ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08546f96345aea0ace976af8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e3e7cc14ac054ace4ce94e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e5edb304551f208e3752f96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54e9b07bb94761a21a63fa0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ac3abfd0ba41c0e74324dbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be96b5989740ebfad73651cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7980e7aac062f34d613907a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a7648cdb89092beb297a46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c08b3b04c5ff1bf98a1fe0d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ee794f8fcc2a2ba34ab52df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-224633bbed8d3ab9f5692e2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5564e5bcf0aaf1a7edf03b8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19d76d8d6c7e89ed79ec3554",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "36beb64c1d55a5df6a4c1c491fb3d04c5441503792732279e2599da7d4e78e19",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers and blue-collar workers under PC 124 (construction), the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Art. 5 is rendered faithfully. The 2023 and 2026 amendments were checked in the archived binding texts: neither touches art. 5. The 50quater question is correctly left open."
+    },
+    {
+      "propositionId": "lk-6404a2e4-13fa-4376-a6f7-3fe3b407697f",
+      "inputSha256": "83959af35a2d1a9ea56d7d3d5c401d64e280342ac4ba5f5e11f8e1747fb92e6f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "Duplicates lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c (art. 4 from the deposited CAO), with no link between them. Their pointers also differ: art. 7 § 3 is lk-9c22cd0e here but lk-b9a475b8 there, and art. 8 is lk-a670ca14 here but lk-c1325838 there.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e12"],
+          "proposedCorrection": "Link or merge with lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c and use one target per article for the art. 7 § 3 and art. 8 pointers.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-42e6e062171a3b447879a82f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abe992c504468f975cc8d216",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c97fa6069e0c752861bd8cb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53446c0a1c721871eb1c1e9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e93b822744bb31839a0ecbea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3964d893c86fb56cd8f344a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dad394501340f0f18b9483f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc4991cfb8ef381c0eb2008e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fe461a171376d6f6283c0a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9ec1e765e8492caca75ca2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f45454e1bbba0147a397d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-073fd42fb36d3093f47ed18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43633d23f1dcaf078e8eba9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ef5f5aecb9df77b3b37590c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cafe608f19836975f51d89ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08546f96345aea0ace976af8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e3e7cc14ac054ace4ce94e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e5edb304551f208e3752f96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a7648cdb89092beb297a46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c08b3b04c5ff1bf98a1fe0d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ee794f8fcc2a2ba34ab52df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-224633bbed8d3ab9f5692e2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5564e5bcf0aaf1a7edf03b8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19d76d8d6c7e89ed79ec3554",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2041d9f2eef38fbfa6259bbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ac3abfd0ba41c0e74324dbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be96b5989740ebfad73651cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7980e7aac062f34d613907a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "83959af35a2d1a9ea56d7d3d5c401d64e280342ac4ba5f5e11f8e1747fb92e6f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers and blue-collar workers under PC 124 (construction), the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Art. 4, the 2023 quality-assurance addition (art. 3 of the CAO of 14 September 2023, in force 15 April 2023) and the timing pointers are correct. The 2026 refresher CAO does not amend art. 4."
+    },
+    {
+      "propositionId": "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd",
+      "inputSha256": "38b3ed528aaa03bd122a1412d8e3aaeabc63daef68c2aced72994382e4b98eb3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The binding ministerial decree of 25 February 2026, art. 2, 1°, c)-d) (mvp-technical-ministerial-decree-2026 p-0606e474f00fe97d63a01b4a, from 1 March 2026), says the active cooling of an air-air heat pump must be irreversibly disabled. It adds that this can only be shown by 'reversible' being a product option the unit does not have, or by the unit not being reversible by default, and that a software or other temporary limitation does not count. The form's wording ('an option bought and installed that permanently stops cooling') is quoted without this binding limit. That limit is already held in lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e22", "e23", "e25"],
+          "proposedCorrection": "Add a condition or limitation pointing to lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1: under the 2026 ministerial decree, software or temporary limitation of cooling does not count as irreversible, and proof is by the absence of the reversible option or a non-reversible default.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "'RESCERT certification of installers is not archived' overstates the gap. The 2026 decree, art. 2, 1°, g)-h), requires the validating person to hold the certificate of competence under Energiebesluit art. 8.5.1 § 1, 6° (7° for geothermal), and that article is archived, including its § 2 equivalence for certificates from other regions or member states. The same decree, art. 2, 1°, b), defines the hybrid as a new electric air-water heat pump with a new or existing gas condensing boiler on one emission system and common control. That partly answers the open point in conditions[1]. The form's question on whether the building can be connected to the gas grid (not needed for hybrids) is also omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite Energiebesluit art. 8.5.1 § 1, 6°-7° and § 2 and decree art. 2, 1°, b) and g)-h) as the legal basis of the RESCERT and hybrid points, keeping the installer list itself as unread; mention the gas-grid question.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3edebdce9ebb881983cb75b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4daaeb61aa2d5006eeec9837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38203f32f22fc10aa9d90864",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-090ed91dbb140ed9acb081a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b51dce9c47e1c882511a81b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-542f259396ebc80ab4022127",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b03c2375566a5d3c82f5fb81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcebdeac8779e3b4ee6eb8d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa56dc47560e88587ecd0d80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a368c615cde2faa6a35632cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2928962c9debe07e05ffe779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ae78f30e0408e3636616760",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b0036df3de498e8edde146c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Commission Delegated Regulation (EU) No 626/2011 (air-conditioner labels; not archived)",
+        "EN 14511 (paid standard)",
+        "RESCERT installer lists (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "38b3ed528aaa03bd122a1412d8e3aaeabc63daef68c2aced72994382e4b98eb3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The form is completed and signed by the contractor who carries out the works, so it applies to a Belgian construction company working on Flemish dwellings for premium applicants.",
+        "blind": true
+      },
+      "notes": "The form content is quoted accurately, and the heat-pump conditions in the archived 2026 ministerial decree were checked (sole central heating, fossil-free cooling exception, COP/2.5, 110% hybrid package, 55°C). Two minor context gaps."
+    },
+    {
+      "propositionId": "lk-a670ca14-5318-49a0-8a91-bf5046f3ce73",
+      "inputSha256": "f41d1cd7ea6d14395659f58fc07ef00a6d22b82391cda15bf976bbdd4b81a6a5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 3 of the PC 124 agency-work CAO of 4 December 2014 does not require the 16-hour safety passport from agency workers who already hold a Constructiv attestation issued at the end of their apprenticeship, who have at least 5 years' construction experience in the last 15 years, or who prove a prior 'construction' safety training. The exception as written reads as an unconditional 16-hour passport.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Add that art. 3 of the agency-work CAO itself exempts these three groups from the passport.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be96b5989740ebfad73651cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7980e7aac062f34d613907a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d66fa6fc9b939b184143b3e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a7648cdb89092beb297a46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c08b3b04c5ff1bf98a1fe0d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ee794f8fcc2a2ba34ab52df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dad394501340f0f18b9483f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc4991cfb8ef381c0eb2008e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fe461a171376d6f6283c0a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e9ec1e765e8492caca75ca2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f45454e1bbba0147a397d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-073fd42fb36d3093f47ed18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08546f96345aea0ace976af8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e3e7cc14ac054ace4ce94e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e5edb304551f208e3752f96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-224633bbed8d3ab9f5692e2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5564e5bcf0aaf1a7edf03b8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19d76d8d6c7e89ed79ec3554",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2041d9f2eef38fbfa6259bbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2508c7e43975513fcf6270e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9afaa515fc4c689bd0e3cc7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ff111a395ef8108b12423c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8253394cb8ee94ef9ec5fbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-502fe3da9537254ce449a857",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b17925d98682f03f4cfb403c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c97fa6069e0c752861bd8cb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abb01d0f12b8298090ad777c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54e9b07bb94761a21a63fa0b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f41d1cd7ea6d14395659f58fc07ef00a6d22b82391cda15bf976bbdd4b81a6a5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers and blue-collar workers under PC 124 (construction), the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Art. 8 as replaced from 15 April 2023, the lapsed first paragraph, the July/August historical rule, art. 8bis and the in-force dates were all checked against the archived binding texts."
+    },
+    {
+      "propositionId": "lk-3c1ab3a6-94b1-4427-b824-2b7feb65702f",
+      "inputSha256": "a16fa6e42b683cd9a55d147212b2bb6da2ea27a592a8f5ec07ecd1bc511a39e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The fifth ground (the conditions of art. 3 of the agency-work CAO of 4 December 2014) itself includes an exemption for 5 years' construction experience in the last 15 years. How that ground relates to the 2023 narrowing to 5 years in 10, and to the rule that workers meeting only the old 5-in-15 criterion must follow the training, is not stated in the texts and is not noted in the record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e8"],
+          "proposedCorrection": "Add a limitation: the agency-work ground refers to conditions that still contain a 5-in-15 experience exemption; its interaction with the 2023 amendment is not settled (unknown).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e145d9c047ccaa6c8c68ecc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3992c388a5891f083792ca6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a99ee7ae640a11384c9d707",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50257cbc9555c43d957381b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99c5c84c755036d3a3a3e8ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed1ad95963db515084fc936c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2726273ffb67ef35f507dc50",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a16fa6e42b683cd9a55d147212b2bb6da2ea27a592a8f5ec07ecd1bc511a39e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers and blue-collar workers under PC 124 (construction), the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "All five art. 6 grounds and the 2023 replacement of the experience criterion (5 in 10, in force 15 April 2023) were verified."
+    },
+    {
+      "propositionId": "lk-699fbb53-1aca-46b6-bb0c-50ebf9ff4d2d",
+      "inputSha256": "75f9dd6e6b037807658773efe90ff7937dceb104f322cf14bf5e0d131bcc3910",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "Duplicates lk-56295ff7-2ede-456e-8504-adf770c5602c (same art. 5, from the binding Gazette text), with no link between them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Link or merge with lk-56295ff7-2ede-456e-8504-adf770c5602c.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6fae2eced797018dbc5cbf3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af66b3ce54dcd2c97c2f6831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5373ed3db9979cb66c970c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e145d9c047ccaa6c8c68ecc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3992c388a5891f083792ca6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17981b81b30bf843149fd866",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33cb258f1f8e074dfe7b2d65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2a40388aa5d26d62593c74e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-919cede66e6cf5a677f21423",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7442816d555ebd4f062826e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50257cbc9555c43d957381b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99c5c84c755036d3a3a3e8ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-79448326-cb1b-4a88-9693-aeafd60330cd": "100a1cdd4e32e8d6fcaac4a9312ed3e603e5f19ca51953cbf1cbb1059c1c93db"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "75f9dd6e6b037807658773efe90ff7937dceb104f322cf14bf5e0d131bcc3910",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers and blue-collar workers under PC 124 (construction), the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Art. 5 and the statutory conditions of art. 50bis § 1 and art. 50quater of the royal decree of 25 January 2001 are rendered correctly. The internal-organiser question about 50quater is correctly left unknown."
+    },
+    {
+      "propositionId": "lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c",
+      "inputSha256": "0c338879a5bb5d420c9d36d0aff1efddd005fe6dc39a795d554d362b6d5d8a2e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "'Art. 4 is not a precondition on the first day' is stated as settled. For workers who are not sector entrants, it rests on reading art. 7 § 3 broadly: its alternatives are joined by 'or' in an article on training followed in another EU country. The statutory one-month window of art. 50bis § 3 does support a one-month period. The record also duplicates lk-6404a2e4-13fa-4376-a6f7-3fe3b407697f, with no link, and points art. 7 § 3 and art. 8 to different propositions than that record does.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e11"],
+          "proposedCorrection": "Present the CAO-level reading as a reading (the art. 7 § 3 scope beyond foreign-trained workers is not stated), keep the RD art. 50bis § 3 window as the statutory basis, and link or merge with lk-6404a2e4-13fa-4376-a6f7-3fe3b407697f using consistent pointers.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac14ef07f236cf588660c34a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fa0685116ca1e8053f0f133",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad9afc4f96ab8250a964f87c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6fae2eced797018dbc5cbf3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7442816d555ebd4f062826e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50257cbc9555c43d957381b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99c5c84c755036d3a3a3e8ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23ba29215566651968521fb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b14f8248f188cd10de314836",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-069cab15d631b3b09edfecee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed1ad95963db515084fc936c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2726273ffb67ef35f507dc50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-919cede66e6cf5a677f21423",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c991d05c6ff8dd53b9f60246",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d9f59110285e28a51b491d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5fae1dd03b7a050504d5ff7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0c338879a5bb5d420c9d36d0aff1efddd005fe6dc39a795d554d362b6d5d8a2e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers and blue-collar workers under PC 124 (construction), the core audience of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Art. 4 and the 2023 quality-assurance addition are correct; the actor correctly names the contractor's statutory duty."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19.0,
+      "detail": "run once by the orchestrator at 2083614e8b80ac263553a05a9a6ad876e07152b5 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 2083614e8b80ac263553a05a9a6ad876e07152b5 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

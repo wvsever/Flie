@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8ac080e0c2dee3301221acad",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w1-8ac0-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f580540eb453535fd69d898932ead0bb788b072e",
+  "startedAt": "2026-12-11T22:06:56Z",
+  "completedAt": "2026-12-11T22:07:52Z",
+  "assigned": ["lk-00229757-866c-4d48-a32f-7686e41437c6"],
+  "items": [
+    {
+      "propositionId": "lk-00229757-866c-4d48-a32f-7686e41437c6",
+      "inputSha256": "5b39196347341a0825a685aacebaae7f44a115b066258843f30a5dadbd3b5408",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/transitional/0",
+          "explanation": "The transitional entry says only that the Act of 30 May 2026, art. 142, changed the references in § 5. Art. 142, 1°, of that Act (programme-act-2026-05-30-justel) also replaced § 4 as a whole on the same date (Justel note (2) brackets the whole § 4), and that replaced § 4 is the 'data referred to in § 4' on which the action text relies. The wording of the right as recorded therefore dates from 11 June 2026; between 1 July 2024 and 10 June 2026 § 5 pointed to 'de gegevens bedoeld in paragraaf 2'. The substance (an entitlement to check at any time) is unchanged and the record is otherwise accurate, so this is not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Extend the transitional text: 'Art. 142 of the Act of 30 May 2026 (in force 11 June 2026) replaced § 4 (notice, fifteen-day term, public database) and changed § 5's references from the § 4 obligation and the § 2 data to the § 6 obligation and the § 4 data; the action text describes the version from 11 June 2026.' Optionally add applicationFrom UNKNOWN, as in lk-2db04352, since no operative start of the public listing is fixed in law.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-692043f80134e76e962c7885",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2db04352-87d9-4450-ab73-014b4bb1a78b": "a706fe722c125bb990582088961d1d20213f579cb0bc7a64de5a0fe86be7ac86"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette originals and French text of art. 15/1 (not archived)",
+        "Implementing royal decree on the § 6 withholding rules, if any (not archived)",
+        "RSVZ information page announcing 30 October 2026 (guidance; not needed for an entitlement)"
+      ],
+      "attestation": {
+        "propositionSha256": "5b39196347341a0825a685aacebaae7f44a115b066258843f30a5dadbd3b5408",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company acting as principal or main contractor for art. 30bis works falls within art. 15/1, § 1, and outside the § 7 private natural-person exclusion.",
+        "blind": true
+      },
+      "notes": "Read art. 15/1 §§ 1-8 in the archived PDF (pp. 13-14) and art. 142 of the Act of 30 May 2026 (programme-act-2026-05-30-justel). Modality (may, not must), actor, § 7 exception, guidance separation and the open operative date are correctly stated; non-triggering case: private natural-person principal (§ 7). One MINOR currency refinement."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20.2,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.1,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    }
+  ],
+  "effort": { "toolCalls": 9 }
+}

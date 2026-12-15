@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-d34183e1-c060-45d3-bc11-06835b259b8a",
+  "kind": "obligation",
+  "title": "Directive: sound pressure measurement without defined workplaces",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-8e5fec06-2c21-4866-a437-72607cea98c9"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+      "passageId": "p-a8cf2320dd6bf00fd05b0266",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de werkplek of werkplekken niet of niet kunnen worden bepaald, moet de meting van het A-gewogen geluidsdrukniveau worden verricht op 1 m van het machine-oppervlak en op een hoogte van 1,60 m boven het grondvlak of het toegangsplatform. De positie en de waarde van de maximale geluidsdruk moeten worden aangegeven."
+    },
+    {
+      "id": "e2",
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690",
+      "passageId": "p-a8cf2320dd6bf00fd05b0266",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Als specifieke richtlijnen van de Gemeenschap andere voorschriften geven voor het meten van het geluidsdruk- of geluidsvermogenniveau, moeten deze richtlijnen worden toegepast en zijn de desbetreffende bepalingen van dit punt niet van toepassing"
+    }
+  ],
+  "actor": {
+    "text": "Manufacturer or authorised representative within the scope of the cited machinery directive provision",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Measure A-weighted sound pressure one metre from machine surface and 1.60 metres above ground or access platform, specifying maximum sound pressure position and value.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Workplace or workplaces are not or cannot be defined.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Where specific Community directives lay down other requirements for measuring sound pressure or sound power levels, those directives apply and the corresponding provisions of this point do not.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "1 m from machine surface; 1.60 m above ground or access platform.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Unreviewed research from an archived passage. Verify surrounding provisions, scope, role, applicable version and exceptions. Empty claim arrays do not establish absence of conditions or exceptions.",
+    "Directive 2006/42/EC must be read with applicable national transposition and transition to Regulation (EU) 2023/1230. Manufacturer design and documentation duties are not automatically site employer duties. No executable rule."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-8e5fec06-2c21-4866-a437-72607cea98c9",
+    "propositionSha256": "9c1e3acf2e2391d6591d751f9a22d4c346613c191a7f4f2c30e22350cc964190",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: Directive Annex I point 1.7.4.2(u) read in full; the 1 m and 1.60 m measuring rule is quoted, and the exception for other directives' measuring rules was added from the same passage. It applies because noise data in the instructions of machinery the company buys feed its own noise assessment for machinery placed on the market under the directive, which Regulation (EU) 2023/1230 replaces from 20 January 2027."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
+}

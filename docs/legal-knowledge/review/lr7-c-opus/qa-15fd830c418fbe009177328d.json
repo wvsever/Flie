@@ -1,0 +1,829 @@
+{
+  "schemaVersion": "1.0.0",
+  "assessmentId": "qa-15fd830c418fbe009177328d",
+  "assessor": {
+    "family": "Opus",
+    "sessionId": "lr7c-opus-06-a"
+  },
+  "baseCommit": "4ab1243bc2aa750021c348575c30a6b0573bd566",
+  "asOf": "2026-12-13",
+  "policyVersion": "2.1.0",
+  "startedAt": "2026-12-12T14:38:33Z",
+  "completedAt": "2026-12-13T09:52:53Z",
+  "items": [
+    {
+      "propositionId": "lk-2b7f8030-1a24-4ec8-80c8-235c5d017c7c",
+      "propositionSha256": "e4352844851e2948a950d2270f5dd30b67925902f1bc3b52a9e5a10c1b1a0839",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "PARTIALLY_CORRECT",
+          "rationale": "Quoted rules of arts. VII.1-20, VII.1-21, 1° and 3° and VII.1-22, 1° are stated accurately (column A measures in isolation units; group 2/3/4 agents only in zones of at least level 2/3/4; highest group for several agents; at least level 2 where presence is uncertain). But art. VII.1-21, 3° continues that level 3 or 4 must apply where known or suspected to be necessary, unless the Minister allows a lower level, and art. VII.1-23 requires at least level 3 where no definitive assessment of an agent is possible; these material qualifications are absent, so the whole threshold rule cannot be called CORRECT.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "passageIds": ["p-0ecf1865ee92b2d5d6d85987", "p-3f3e8ac18137d616e24b1270"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Each stated element is entailed by an exact quote (e1 isolation units, e2/e3 levels and highest group, e4 level 2 under uncertainty, e5 industrial processes) for the scope stated.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Omits the second sentence of art. VII.1-21, 3° (level 3/4 when known or suspected, ministerial derogation), art. VII.1-21, 2°, art. VII.1-22, 2° (ministerial measures) and art. VII.1-23 (at least level 3 pending assessment); annexes VII.1-2 and VII.1-3 not read.",
+          "passageIds": [
+            "p-0ecf1865ee92b2d5d6d85987",
+            "p-44781ddc99bef33ea9477538",
+            "p-3f3e8ac18137d616e24b1270"
+          ]
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Justel consolidation to 3 June 2026 only; force on the as-of date not verified from the instrument."
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "Three articles, three settings (isolation units, laboratories/animal rooms, industrial processes) with distinct consequences."
+        },
+        "uniqueness": {
+          "value": "UNKNOWN",
+          "rationale": "Context bundle lists no other record on arts. VII.1-20 to VII.1-22; NVII.1-1 records not compared semantically."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Binds the employer operating the isolation unit, laboratory, animal room or industrial process. A construction company working inside such a facility meets the operator's containment as a contractor; the construction employer's own biological-agent duties (risk analysis) sit elsewhere in Title VII.1."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": [
+        "p-5ebf4230e5610c2c0e0eaf06",
+        "p-0ecf1865ee92b2d5d6d85987",
+        "p-44781ddc99bef33ea9477538",
+        "p-3f3e8ac18137d616e24b1270",
+        "p-f310fdba0199d0777d98f509"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. VII.1-21, 3°, second sentence (level 3 or 4 where known or suspected necessary; Minister may allow a lower level) and art. VII.1-23 (at least level 3 pending definitive assessment) are not captured.",
+          "subcode": "MISSING_EXCEPTION",
+          "evidenceIds": ["e4"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Bundles three articles with different actors' settings and consequences.",
+          "subcode": "NON_ATOMIC"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Facility operators, not a construction company, carry the duty.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Notes accept the quotes as correct and reject because the articles bind facility operators, not a construction or field-service company. Verified: relevance-only reason, not a legal defect of the quoted content."
+      },
+      "notes": "Rejection for relevance confirmed; if ever reused as context, the missing VII.1-21, 3° and VII.1-23 qualifications must be added first."
+    },
+    {
+      "propositionId": "lk-4957b17a-810f-436a-8b11-9a31ba667785",
+      "propositionSha256": "93fbf5c7f9cc5d64ec3a46ee893d4cd405a15ed405e3961f8045db2a526a5480",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 3 of the CAO of 14 September 2023 completes art. 4 of the CAO of 12 May 2022: the training centres referred to in the preceding paragraph must apply a quality assurance system in accordance with art. 50quater of the royal decree of 25 January 2001; art. 7 sets indefinite duration and entry into force on 15 April 2023. The French version adds \"aussi\", consistent with the proposition.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "passageIds": ["p-50257cbc9555c43d957381b9", "p-4e9883341f0130ad1473d921"]
+        },
+        "evidenceCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Quotes entail the duty and date, but the identity of the centres (preceding paragraph of art. 4 of the 2022 CAO) and the content of art. 50quater are described in limitations without quoted evidence; deposited copy, not Gazette text.",
+          "evidenceIds": ["e1", "e6", "e7", "e8"],
+          "missingSources": [
+            "pc124 CAO 12 May 2022 art. 4 first paragraph (identity of recognised centres)",
+            "royal decree 25 January 2001 art. 50quater as inserted by royal decree 7 April 2023"
+          ]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Dependency on art. 50quater (what the quality system must contain) and on the Constructiv recognition not captured."
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Art. 7 gives entry into force 15 April 2023 for an indefinite period; termination or replacement after that was not verified, and the start of generally binding effect was not analysed.",
+          "evidenceIds": ["e7", "e8"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor (recognised training centres), one duty (apply a quality assurance system).",
+          "evidenceIds": ["e6"]
+        },
+        "uniqueness": {
+          "value": "OVERLAPPING",
+          "rationale": "lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c states art. 4 of the 2022 CAO as a whole and already carries this 2023 supplement as a condition (quality assurance system under art. 50quater)."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Binds the Constructiv-recognised basic-safety (VCA) training centres. The construction employer's own duty (workers on sites with a safety coordinator must hold basic safety training from a recognised centre) is lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c, not this record."
+          }
+        }
+      },
+      "remediation": "SEMANTIC_MERGE",
+      "passages": [
+        "p-50257cbc9555c43d957381b9",
+        "p-4e9883341f0130ad1473d921",
+        "p-99c5c84c755036d3a3a3e8ba"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Content already carried as a condition of lk-7c2c2d55-b8df-49f1-a9e3-348c1e27429c; overlapping rather than an exact duplicate.",
+          "subcode": "DUPLICATE"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The centres are identified only by reference to the preceding paragraph of the 2022 CAO, not quoted.",
+          "subcode": "INSUFFICIENT_EVIDENCE",
+          "missingSource": "pc124 CAO 12 May 2022 art. 4"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Duty of training centres, not of construction employers.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Notes confirm exact quotes and reject because only recognised training centres are bound. Verified; the overlap with lk-7c2c2d55 would also justify non-promotion."
+      },
+      "notes": "Not a wrongly rejected employer obligation: the employer-facing training duty lives in lk-7c2c2d55."
+    },
+    {
+      "propositionId": "lk-4c0f421c-4df3-4003-9b3a-5d9e3db40141",
+      "propositionSha256": "dd81122c16893af29963b68aab63398fe8aceedf63ced32715e2ad21e8d5b40e",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 40 of the decree of 1 October 2026 replaces in VLAREL art. 6, 5°, b) the reference to the act of 28 December 1964 by \"titel V, hoofdstuk 6 en titel IX\" of the DABM; art. 42 sets entry into force on 11 December 2026. Art. 40 is the only article of that decree amending VLAREL, so the claim that it changes no recognition category, condition or holder holds for this decree. The archived VLAREL version from 11 December 2026 shows 5°, b) as the laboratory in the discipline air with the new reference.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "passageIds": ["p-1e784e4c92e42ce37f2befa9", "p-045547985e3d7e305a6b281d"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Exact quotes of arts. 40 and 42 entail every claim for the stated scope.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "The proposition does not name what art. 6, 5°, b) covers (laboratory recognition in the discipline air) and its limitations still say VLAREL is not archived; a later update note corrects that, but the body was not revised."
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Art. 42 sets 11 December 2026 (before the as-of date), but the Codex copy lists the articles as future versions on its archive date and the Gazette text was not checked by me.",
+          "evidenceIds": ["e4"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One textual substitution in one provision.",
+          "evidenceIds": ["e3"]
+        },
+        "uniqueness": {
+          "value": "UNKNOWN",
+          "rationale": "No semantic comparison with other records on the decree of 1 October 2026 beyond the context bundle."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "A change of the cited legal basis for air-laboratory recognitions; no duty or right of a construction company or its workers changes."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": [
+        "p-1e784e4c92e42ce37f2befa9",
+        "p-045547985e3d7e305a6b281d",
+        "p-8be5beafe9774b5a31875a07"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Limitations state VLAREL and DABM title IX were not archived; now archived (flemish-vlarel-2010). The body should say that 5°, b) is the laboratory in the discipline air.",
+          "subcode": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "Reference-only amendment with no bearing on construction companies.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        }
+      ],
+      "rejection": {
+        "category": "NON_SUBSTANTIVE",
+        "rationale": "Notes accept exact quotes and reject because the change only replaces a legal-basis reference and changes no duty. Verified: purely technical reference amendment."
+      },
+      "notes": "Legally accurate but non-substantive."
+    },
+    {
+      "propositionId": "lk-5b9b6b27-4d96-4ce9-b91d-a28bca6e3583",
+      "propositionSha256": "7742dc857ff92dbdf3bbad209d6e577d73174f59582f64e86aee3525b3110789",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 27 §1, 1° of royal decree no. 7 (as replaced from 24 July 2015 per the coordination) exempts goods imported by public institutions or approved charitable or philanthropic bodies for free distribution to or free disposal of disaster victims in Member States; §2 excludes materials and equipment for reconstruction; §3 makes the exemption subject to a Commission decision, with suspension pending it. Stated accurately for the scope claimed.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "passageIds": [
+            "p-d4d2c8992ed4877d3f4f1a9e",
+            "p-2cee66137e5ca52693218e00",
+            "p-05ba3d8551e74c232a8fca81"
+          ]
+        },
+        "evidenceCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Quotes entail the claims, but they come from an unofficial FisconetPlus coordination (secondary source), not the Official Gazette.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "missingSources": [
+            "Royal decree no. 7 of 29 December 1992 art. 27 as replaced by royal decree 29 June 2015 (Belgian Official Gazette text)"
+          ]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Omits §1, 2° (relief units for their own needs) and §§4-7 (bookkeeping guarantees, restrictions on loan, hire or transfer); limitations acknowledge §§4-7."
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Only an unofficial coordination to 31 March 2026 was read."
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One exemption with its condition and exclusion.",
+          "evidenceIds": ["e2", "e3", "e4"]
+        },
+        "uniqueness": {
+          "value": "UNIQUE",
+          "rationale": "Context bundle lists no other record on art. 27.",
+          "passageIds": ["p-8cce1d4eb68be70179bd92b9"]
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "The beneficiaries are public and approved charitable bodies importing relief goods; the only construction touchpoint is that reconstruction materials are excluded, which gives a construction company neither a duty nor a right."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": [
+        "p-d4d2c8992ed4877d3f4f1a9e",
+        "p-2cee66137e5ca52693218e00",
+        "p-05ba3d8551e74c232a8fca81",
+        "p-8cce1d4eb68be70179bd92b9"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "§1, 2° (relief units) omitted.",
+          "subcode": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "Secondary unofficial coordination only.",
+          "subcode": "INSUFFICIENT_EVIDENCE",
+          "missingSource": "Belgian Official Gazette text of royal decree no. 7 art. 27"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Not a construction actor.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Notes confirm correct quoting and reject because only public and charitable importers benefit. Verified."
+      }
+    },
+    {
+      "propositionId": "lk-631d9121-aeec-4d2e-9507-653e896cea07",
+      "propositionSha256": "ab5a72b8faf4ec62c93e01ef60e6c23fe889c92d54a5e623be8654b583557391",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "PARTIALLY_CORRECT",
+          "rationale": "Art. 58 and art. 86/annex 11 are quoted accurately, but the proposition states in the present tense that non-compliance with the obligations listed in annex 11 (annex XXII to the decree of 12 December 2008) is an environmental infringement. The archived Omgevingshandhavingsbesluit of 23 May 2025 repeals the 2008 decree from 1 April 2026 (its art. 20, 2°, with art. 25) and carries its own list of VLAREL obligations whose breach is an infringement (e.g. art. 34, §4, second sentence); the present-tense legal basis is therefore outdated, and the continuing operation of DABM title XVI chapters III, IV and VII cited in art. 58 was not verified.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "passageIds": ["p-1e03ca8c1abbf1919ae5aab1", "p-83cc2f4d52fb3f634ae36861"]
+        },
+        "evidenceCompleteness": {
+          "value": "CONTRADICTORY",
+          "rationale": "The cited VLAREL text supports the 2011 mechanism, while the archived 2025 enforcement decree (flemish-environmental-enforcement-government-decree-2025-05-23, arts. 20 and 25 and its VLAREL infringement list) shows the annex XXII basis has ended.",
+          "evidenceIds": ["e2", "e5"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Successor regime (Omgevingshandhavingsbesluit list; Kaderdecreet Vlaamse Handhaving) not captured."
+        },
+        "legalForce": {
+          "value": "REPEALED",
+          "rationale": "For the annex 11 / annex XXII part: the decree of 12 December 2008 is repealed from 1 April 2026 by art. 20, 2° of the decree of 23 May 2025 (in force under its art. 25). The status of art. 58 itself and of DABM title XVI was not verified.",
+          "evidenceIds": ["e5"]
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "Combines the supervision and enforcement reference (art. 58) and the infringement list (art. 86/annex 11)."
+        },
+        "uniqueness": {
+          "value": "UNKNOWN",
+          "rationale": "Not compared with records drafted from the 2025 enforcement decree."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONDITIONAL",
+            "rationale": "The listed obligations bind VLAREL-recognised persons; that includes construction or installation companies only where the company or its workers hold a VLAREL recognition (for example heating technicians under art. 6, 2°). Otherwise context about hired laboratories and experts."
+          }
+        }
+      },
+      "remediation": "HISTORICAL_VERIFICATION",
+      "passages": [
+        "p-1e03ca8c1abbf1919ae5aab1",
+        "p-0ae2b8e0962989afd5062595",
+        "p-80346f13bf1ce086400c9e79",
+        "p-b9822e81cd3467c3e96dd8c3",
+        "p-83cc2f4d52fb3f634ae36861"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Present-tense statement that annex 11 obligations are environmental infringements rests on annex XXII of the decree of 12 December 2008, repealed from 1 April 2026; successor list in the Omgevingshandhavingsbesluit of 23 May 2025.",
+          "subcode": "OUTDATED_LEGISLATION",
+          "evidenceIds": ["e2", "e5"],
+          "missingSource": "flemish-environmental-enforcement-government-decree-2025-05-23 art. 16 (VLAREL infringements) and art. 20, 2°"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Two mechanisms in one record.",
+          "subcode": "NON_ATOMIC"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Primarily binds recognised persons and enforcement authorities.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        }
+      ],
+      "rejection": {
+        "category": "HISTORICAL_ONLY",
+        "rationale": "Notes accept exact quotes but reject because annex 11 adds an annex to the decree of 12 December 2008, repealed from 1 April 2026 by the Omgevingshandhavingsbesluit; the infringement list rests on an ended text. Verified in the archived 2025 decree."
+      },
+      "notes": "Should be relabelled as historical (2011 to 31 March 2026) with a successor relationship to a proposition drafted from the 2025 enforcement decree."
+    },
+    {
+      "propositionId": "lk-7d67a560-96d0-4bf9-847d-2d2765587650",
+      "propositionSha256": "dd58f1ece48fb50bcbab3433714349d5e286683b77a2385e9269745cdf38d231",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Checked against the archived art. 55 version 2025-01-01 to 2026-12-31: §1/1 (water laboratory subdomain), §2/1 (experts of art. 6, 1°, c), d), e), g) and environmental coordinators: two consecutive calendar years without the total continuing-training hours), §3 (force majeure decided by the competent division, new term), §3/1 (soil remediation experts type 1/2: ninety consecutive days without a person with individual signing authority) and §4 (notification). The title cites \"§§ 1/1, 2/1, 3 and 4\" although the soil remediation rule is §3/1, a citation slip that does not change the content.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "passageIds": [
+            "p-a2f55c5bc4aae5cbaf3e09c5",
+            "p-4c0e5a6f5f41863bec3dea4a",
+            "p-74af18caec36e0f8648a9ff1",
+            "p-90bb5697c77a526a3d608f02"
+          ]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Every lapse ground, the exception and the notification are quoted exactly.",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Re-recognition consequences (remaining hours to be followed) and the 2027 successor wording are only in limitations; §§1, 2, 2/2-2/4 are in other records as stated."
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Version dates come from Codex headings (publisher metadata); the instrument amending art. 55 from 1 January 2027 was not read."
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "Three distinct lapse grounds for different recognition holders."
+        },
+        "uniqueness": {
+          "value": "UNKNOWN",
+          "rationale": "Siblings lk-86fe1719-b458-4464-8664-3f41dd6c894b and lk-47315b62-9bf3-4f48-9df3-9829e368f487 cover other paragraphs; not compared semantically."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Binds recognised laboratories, environmental experts, environmental coordinators and soil remediation experts, which a construction company usually hires rather than holds; becomes conditional only if the company employs a recognised environmental coordinator or expert."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": [
+        "p-703c7f8145ff1a2b35f861e6",
+        "p-a2f55c5bc4aae5cbaf3e09c5",
+        "p-4c0e5a6f5f41863bec3dea4a",
+        "p-74af18caec36e0f8648a9ff1",
+        "p-90bb5697c77a526a3d608f02"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Title lists §§ 1/1, 2/1, 3 and 4 but the soil remediation lapse rule is § 3/1.",
+          "subcode": "EXTRACTION_ERROR",
+          "evidenceIds": ["e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Three separate lapse grounds.",
+          "subcode": "NON_ATOMIC"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Recognitions hired rather than held.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Notes accept exact quotes and reject because the lapse rules bind only recognised laboratories and experts the company hires. Verified."
+      },
+      "notes": "Version expires 31 December 2026; any reuse must move to the 2027 wording."
+    },
+    {
+      "propositionId": "lk-889141c4-031c-4b4e-a276-286d1299c1e1",
+      "propositionSha256": "8ce9410f26cf30b131fd16f2c83510b1e6261346146f7252890750c50c571597",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 20: inspectors act with their legitimation card and must always show it, except when detecting anti-discrimination infringements under art. 42/1 (inserted by the act of 15 January 2018, in force 1 April 2018). Art. 19: the means used must be appropriate and necessary for supervising compliance. Accurately stated.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "passageIds": ["p-9e4b5916c26f7e22be69899c", "p-8e32747f3e3f6c9302f61dd5"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Quotes entail every claim.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"]
+        },
+        "contextCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Both articles read whole; only the King's power to set the card model is omitted, which is immaterial.",
+          "passageIds": ["p-9e4b5916c26f7e22be69899c", "p-8e32747f3e3f6c9302f61dd5"]
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Justel consolidation to 1 June 2026; not checked against the Gazette."
+        },
+        "atomicity": {
+          "value": "COMPOUND",
+          "rationale": "Two duties from two articles (card; proportionality)."
+        },
+        "uniqueness": {
+          "value": "UNKNOWN",
+          "rationale": "No other record listed for arts. 19-20 in the bundle; not searched exhaustively."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Binds social inspectors; useful background on the inspected employer's position during a site inspection, no duty of the company."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": ["p-9e4b5916c26f7e22be69899c", "p-8e32747f3e3f6c9302f61dd5"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Card duty and proportionality principle combined.",
+          "subcode": "NON_ATOMIC"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Inspectors, not the company.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Notes: read correctly but binds only social inspectors. Verified."
+      }
+    },
+    {
+      "propositionId": "lk-a4c49678-5016-464e-8cdb-1cc0e2d08c13",
+      "propositionSha256": "05655fd86c1cd27c7e23d58dbb326bfd97f521c89739437dff4936d07f1243b7",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 39 replaces in art. 2, 5° of the decree of 8 December 2006 the reference to the 2008 enforcement decree (body supervising the 1964 act) by \"artikel 2, 10° van het besluit van de Vlaamse Regering van 23 mei 2025 over de omgevingshandhaving\"; art. 42 sets 11 December 2026. The archived 2006 decree shows art. 2 from 11 December 2026 with 5° defining \"de toezichthouder\" by that reference; no other article of the amending decree touches the 2006 decree.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "passageIds": ["p-8be5beafe9774b5a31875a07", "p-045547985e3d7e305a6b281d"]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "Exact quotes of arts. 39 and 42 entail the claims.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Body does not say that 5° defines the supervisor (\"toezichthouder\"); this and the archiving of the 2006 and 2025 decrees appear only in update notes; art. 2, 10° of the 2025 decree was not researched."
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Entry into force 11 December 2026 per art. 42; Gazette text not checked by me.",
+          "evidenceIds": ["e4"]
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One textual substitution.",
+          "evidenceIds": ["e2"]
+        },
+        "uniqueness": {
+          "value": "UNKNOWN",
+          "rationale": "Not compared with records on the 2006 decree."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "IRRELEVANT",
+            "rationale": "Only the cross-reference identifying the supervisor changes; the maintenance, inspection and technician duties that do concern heating installers are in other records (e.g. lk-00b63d79-caa6-485a-a2cf-d518d1bc842d) and are unchanged."
+          }
+        }
+      },
+      "remediation": "EXCLUDE",
+      "passages": [
+        "p-8be5beafe9774b5a31875a07",
+        "p-045547985e3d7e305a6b281d",
+        "p-d9bec3a37834d84cdc3003e3"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Should state that art. 2, 5° defines the supervisor; the limitation saying the 2006 decree is not archived is outdated.",
+          "subcode": "MISSING_DEFINITION"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "Reference-only amendment.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        }
+      ],
+      "rejection": {
+        "category": "NON_SUBSTANTIVE",
+        "rationale": "Notes accept exact quotes and reject because only the reference designating the supervisor changes. Verified."
+      }
+    },
+    {
+      "propositionId": "lk-aa113577-43b4-4cc9-a6e4-66375cd1fa71",
+      "propositionSha256": "55ca85811a655dba54ceea1f43dfa9daae780869edce16a75cb5f463e23d9048",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "CORRECT",
+          "rationale": "Art. 24 §1 lists exactly five cases (in the act; prior written request or consent of the actual occupant; call from that place; fire or flood; search authorisation of the investigating judge); §2 night entry 21:00-05:00 needs a specially reasoned request; §3 decision within 48 hours, no appeal; §4 powers with the stated exclusions; §5 police assistance (act of 15 May 2024, in force 1 July 2024). Accurately stated.",
+          "evidenceIds": [
+            "e1",
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ],
+          "passageIds": [
+            "p-6ee93de0fd9f67172d9ab109",
+            "p-3aa6f72235f2b6fa595c84bb",
+            "p-505b2baa3a161f6dea333327"
+          ]
+        },
+        "evidenceCompleteness": {
+          "value": "COMPLETE",
+          "rationale": "All stated elements quoted.",
+          "evidenceIds": ["e1", "e7", "e9", "e10", "e11", "e12", "e14"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Required content of the request to the judge (§2) and the addition of the reasoning documents to the file (§3) are omitted; \"inhabited rooms\" is not defined in the record."
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Justel consolidation to 1 June 2026."
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One actor and one access rule with its procedure.",
+          "evidenceIds": ["e1"]
+        },
+        "uniqueness": {
+          "value": "OVERLAPPING",
+          "rationale": "lk-7bae5884-aa12-4459-9f73-46528e5d138c (SIOD checklist) also addresses access to inhabited rooms from a guidance source; not a duplicate of the statutory rule."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Binds inspectors and the investigating judge; relevant as background where construction work takes place in an occupied dwelling, but gives the company no duty."
+          }
+        }
+      },
+      "remediation": "CONTEXT_CLASSIFICATION",
+      "passages": [
+        "p-6ee93de0fd9f67172d9ab109",
+        "p-fea356e9abe17aa11a6d6035",
+        "p-3aa6f72235f2b6fa595c84bb",
+        "p-505b2baa3a161f6dea333327",
+        "p-c971b4213ad9a2f2b36bcfda"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "§2 request content and §3 file requirement omitted.",
+          "subcode": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Inspectors, not the company.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Notes: read correctly but binds only inspectors and the investigating judge. Verified."
+      }
+    },
+    {
+      "propositionId": "lk-dce5844b-2662-41de-adfe-7e5d43e2e7c5",
+      "propositionSha256": "78ca37e6694ea2e27e1a773cc329ed56f65bf2f1cc813930a28ba112091b95d8",
+      "digestVersion": "2",
+      "dependencyDigests": {},
+      "dimensions": {
+        "correctness": {
+          "value": "PARTIALLY_CORRECT",
+          "rationale": "Accurate on §1 (images regardless of means), §2 (judge authorisation in inhabited rooms) and §3 (evidence until proven otherwise if the report contains the listed data and the images are annexed). The exception is stated vaguely: the original says the authorisation is not required when the images are meant to establish infringements of the legislation on the well-being of workers at work and a workplace accident occurred or could occur as a result; the record omits the well-being-at-work limb. §1 second sentence (lawfully made third-party images) and most §3 conditions are also omitted.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"],
+          "passageIds": [
+            "p-14e19e4fa305f7ce6439158d",
+            "p-15673ff26b9dec068acb87b7",
+            "p-1d011a9824134d693136fb56"
+          ]
+        },
+        "evidenceCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "e5/e6 are fragments that do not quote the well-being-at-work condition of the exception; the evidential conditions of §3 are quoted only in part.",
+          "evidenceIds": ["e5", "e6", "e9", "e10"]
+        },
+        "contextCompleteness": {
+          "value": "PARTIAL",
+          "rationale": "Exception wording, third-party images and the full list of report data missing."
+        },
+        "legalForce": {
+          "value": "UNKNOWN",
+          "rationale": "Justel consolidation to 1 June 2026; §3 amendments by the act of 15 May 2024 (in force 1 July 2024) as extracted."
+        },
+        "atomicity": {
+          "value": "ATOMIC",
+          "rationale": "One power of inspectors with its conditions and evidential effect.",
+          "evidenceIds": ["e1"]
+        },
+        "uniqueness": {
+          "value": "UNKNOWN",
+          "rationale": "No other record on art. 39 in the bundle."
+        },
+        "productRelevance": {
+          "construction": {
+            "value": "CONTEXTUAL",
+            "rationale": "Binds inspectors. The exception specifically covers well-being-at-work infringements with a (possible) workplace accident, which matters as background for renovation work in occupied homes, but imposes no duty on the company; Flie's own photos are not inspector images."
+          }
+        }
+      },
+      "remediation": "CORRECTION",
+      "passages": [
+        "p-87bd590fedb882b5dcb8ad75",
+        "p-14e19e4fa305f7ce6439158d",
+        "p-15673ff26b9dec068acb87b7",
+        "p-1d011a9824134d693136fb56"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The exception omits its defining condition: images intended to establish infringements of the well-being-at-work legislation where a workplace accident occurred or could occur.",
+          "subcode": "MISSING_EXCEPTION",
+          "evidenceIds": ["e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "§1 second sentence (lawful third-party images) omitted.",
+          "subcode": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Inspectors, not the company.",
+          "subcode": "OUTSIDE_PRODUCT_SCOPE"
+        }
+      ],
+      "rejection": {
+        "category": "ACTOR_OUTSIDE_DOMAIN",
+        "rationale": "Notes: read correctly but governs only inspectors' images and the judge's authorisation. Verified as relevance-only; the reviewer's \"read correctly\" overlooks the incomplete exception wording."
+      },
+      "notes": "Correct the exception wording before any contextual reuse."
+    }
+  ],
+  "notes": "LR7C-06 assessor lr7c-opus-06-a. All ten formal rejections are relevance, non-substantive or historical; none is a wrongly rejected material construction obligation. Legal force kept UNKNOWN where only publisher consolidations were read."
+}

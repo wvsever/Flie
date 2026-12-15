@@ -1,0 +1,499 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-92efcbedb4304e651aa0c388",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n31-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3afa1d588c8dfa35991f34f752a27bf720c953c0",
+  "startedAt": "2026-12-11T02:50:17Z",
+  "completedAt": "2026-12-11T02:52:31Z",
+  "assigned": [
+    "lk-6540f0df-2a16-4299-956e-722ddb0b395c",
+    "lk-6f73ce61-2eeb-4239-919c-ef18faea8cc9",
+    "lk-70c8b821-a27d-49c7-8788-86fe44aad10c",
+    "lk-719ccdda-fc9b-43f4-aa45-481e4d84f753",
+    "lk-72064e21-63f7-4e94-a74c-ea15809960af",
+    "lk-7cab0cc3-7a41-4f84-83c6-2388585c71a8",
+    "lk-82b534c6-49a5-4a90-9712-baf863dd9de5",
+    "lk-8626b0ce-f2c7-444a-828d-2202da3b4073",
+    "lk-87c586d0-25f8-400c-b930-b7d4cfa1e6e3",
+    "lk-9159858f-fae9-474e-9543-e38d9e618a83"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6540f0df-2a16-4299-956e-722ddb0b395c",
+      "inputSha256": "56b9473ed8a8328a211f06a756d2e6a9d830d40d64c06841caf7bc8ac26b7a58",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 26bis § 3 grants rest 'naar rata van een volledige rustdag per overschrijding die de bij artikel 19 vastgestelde dagelijkse arbeidsduur bereikt': one full rest day each time the exceedance amounts to a full daily working time. The title's 'per exceedance reaching the daily limit' can be read as one rest day per day on which the daily limit is exceeded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Word the title and condition as 'one full rest day each time the exceeding hours amount to the daily working time of art. 19'.",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The three-month period of § 3 may be lengthened by the King ('of binnen een door de Koning vastgestelde langere periode'); the timing omits this. The six-month lapse applies only to the catch-up-rest-not-grantable case, while the title's '(lapses after six months)' reads as a general lapse.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Add 'or a longer period set by the King' to the three-month period and qualify the lapse as applying only where the rest could not be granted in time and that period exceeds six months.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46e096d631cc5f1c5a58fbb5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 sector collective agreements and royal decree no. 213 (construction working time) are not archived; sector deviations not checked.",
+        "Royal decrees under art. 26bis § 3 setting a higher number of hours or a longer catch-up period (not archived)."
+      ],
+      "attestation": {
+        "propositionSha256": "56b9473ed8a8328a211f06a756d2e6a9d830d40d64c06841caf7bc8ac26b7a58",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision that applies to a Belgian construction employer whose workers fall in its scope; sector rules may add to it.",
+        "blind": true
+      },
+      "notes": "Art. 22, 3° is inventory and balance-sheet work (max seven days a year); cross-reference ambiguity of 'derde lid' is properly flagged in limitations."
+    },
+    {
+      "propositionId": "lk-6f73ce61-2eeb-4239-919c-ef18faea8cc9",
+      "inputSha256": "c49ba73301c83e91d11d4138f4dbba5e2d0c86025722c37db4c03eb99d8b18cb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c3741880a08baa1469c4a2ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e130b79a7a83599013f3b5a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c49ba73301c83e91d11d4138f4dbba5e2d0c86025722c37db4c03eb99d8b18cb",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any employer, including a construction company, that introduces a flexible-hours schedule under art. 20ter.",
+        "blind": true
+      },
+      "notes": "Quotes exact; five-year retention and access rule match § 5 (inserted 2017, in force 1 February 2017)."
+    },
+    {
+      "propositionId": "lk-70c8b821-a27d-49c7-8788-86fe44aad10c",
+      "inputSha256": "263cf6fd312c632c426e364a5de038426adb766ec51e2b219ae34b563383af28",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The definition is archived: art. 2 defines 'jeugdige werknemers' as minor workers aged 15 or over no longer subject to full-time compulsory schooling, and lets the King extend the young-worker rules to workers aged 18 to 21. Art. 30, 3° defines working time for this section as time at the disposal of one or more employers, so the limits apply to hours with all employers combined; art. 19bis counts part-time schooling time as working time.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the 'definition not read' limitation with the art. 2 definition and add that under art. 30, 3° hours with several employers are added together (cite p-fdb0b025ce4eb15762f41169).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5159e3ed5a47f964ed97d39d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdb0b025ce4eb15762f41169",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-267d9e455235e379c9137f5f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 sector collective agreements and royal decree no. 213 (construction working time) are not archived; sector deviations not checked."
+      ],
+      "attestation": {
+        "propositionSha256": "263cf6fd312c632c426e364a5de038426adb766ec51e2b219ae34b563383af28",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction employer that employs young workers such as apprentices or students.",
+        "blind": true
+      },
+      "notes": "8 h/40 h and the 10 h/50 h royal ceiling for art. 26 cases match art. 31 (version 01-05-1995)."
+    },
+    {
+      "propositionId": "lk-719ccdda-fc9b-43f4-aa45-481e4d84f753",
+      "inputSha256": "29d07ffc91452c71f8f049442a0d048f9c6cd48fa8249d54d0e086b8b14eb62b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a456173ae86363327de67984",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adf9046920cdebdadacfcb51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a097108aae40bdc02e324af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f35f7ab35e47b69857b0504c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ff48c2827cfa21a54d20e86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b67f18852dfb00ca8b013dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d6ec40896ad684d9c2fb554",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e68b83f1692f13b3a3828098",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4670029369e6c06c148fac5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28c0066e141b0e1eb5d6cfeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e820df467fb2f56e13d807f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "29d07ffc91452c71f8f049442a0d048f9c6cd48fa8249d54d0e086b8b14eb62b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any employer of such a minor; construction site work is not listed light work, though non-mechanical warehouse logistics could be.",
+        "blind": true
+      },
+      "notes": "All seven conditions of art. 7.15 and the decree's list match; in-force dates 9 January 2026 and 14 May 2026 correct."
+    },
+    {
+      "propositionId": "lk-72064e21-63f7-4e94-a74c-ea15809960af",
+      "inputSha256": "929b36696786af6a0441161a040565395ceadfc0fca5d3bff907a5b02b2327d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-652c3ddbd48a1e971a078a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e82da32a5c0b51abd959f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1b8c62efd02123abf4c32cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a57ed0212a3f3bb5ba3e222",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "929b36696786af6a0441161a040565395ceadfc0fca5d3bff907a5b02b2327d5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A scope exclusion of the federal Labour Act; relevant to a construction company only for any homeworkers it employs.",
+        "blind": true
+      },
+      "notes": "Sections and royal powers correctly stated; no royal extension power exists for art. 3ter, consistent with the text."
+    },
+    {
+      "propositionId": "lk-7cab0cc3-7a41-4f84-83c6-2388585c71a8",
+      "inputSha256": "4e65660ddebd7a7aa8d7f9223670253e9a70dc8d2351d753f61802c9c55eb455",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 20ter § 4, first paragraph, in the cited passage, lets the 9-hour daily and 45-hour weekly limits of § 2, 3° and 4° be exceeded under arts. 25, 25bis and 26; it is mentioned only in limitations, while the title states the limits as absolute.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add an exception quoting § 4, first paragraph ('De grenzen vastgesteld in § 2, 3° en 4°, kunnen worden overschreden in geval van toepassing van de artikelen 25, 25bis en 26').",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3741880a08baa1469c4a2ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e130b79a7a83599013f3b5a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 sector collective agreements and royal decree no. 213 (construction working time) are not archived; sector deviations not checked."
+      ],
+      "attestation": {
+        "propositionSha256": "4e65660ddebd7a7aa8d7f9223670253e9a70dc8d2351d753f61802c9c55eb455",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction employer that introduces flexible hours by collective agreement or work rules.",
+        "blind": true
+      },
+      "notes": "Quantities 9 h, 45 h, 12 h carry-over, 3-month reference (max one year) are correct."
+    },
+    {
+      "propositionId": "lk-82b534c6-49a5-4a90-9712-baf863dd9de5",
+      "inputSha256": "6825172165c8d1df1dca41513bd89cfdca17032bdbf846620b3c331cc140a96d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 39, second paragraph, also provides that the nine-week period starts the day after the birth when the employee still started work on the day of the birth, and that after a stillbirth the leave is granted only if the pregnancy lasted at least 180 days from conception; the third paragraph reduces the extension by days worked in the seven days before a premature birth. These are omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add these three rules as conditions with exact quotes from p-f5afdba6443e432595376d7d.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5afdba6443e432595376d7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f2c99baac6e50da0355314b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9190caa9eae66e3b8b1bee8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees on equating periods with work and on conversion of maternity leave (not archived)."
+      ],
+      "attestation": {
+        "propositionSha256": "6825172165c8d1df1dca41513bd89cfdca17032bdbf846620b3c331cc140a96d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every employer, including a construction company, that employs a pregnant employee.",
+        "blind": true
+      },
+      "notes": "Durations, multiple-birth and hospitalisation extensions and postnatal rest-day conversion match the consolidated text."
+    },
+    {
+      "propositionId": "lk-8626b0ce-f2c7-444a-828d-2202da3b4073",
+      "inputSha256": "d281bd31dd2680eb9e464890607f7b4b223741b7a58a8d880ad2703023972319",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b1dbc04f5151f3d565639ef7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc84b747fc77c93d041603fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aed6f064a130d2550d5d5ae8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 sector collective agreements and royal decree no. 213 (construction working time) are not archived; sector deviations not checked.",
+        "Royal decrees issued under art. 24 (not archived)."
+      ],
+      "attestation": {
+        "propositionSha256": "d281bd31dd2680eb9e464890607f7b4b223741b7a58a8d880ad2703023972319",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision that applies to a Belgian construction employer whose workers fall in its scope; sector rules may add to it.",
+        "blind": true
+      },
+      "notes": "Correctly framed as a royal power only; art. 26bis § 1 and art. 27 cover art. 24 exceedances."
+    },
+    {
+      "propositionId": "lk-87c586d0-25f8-400c-b930-b7d4cfa1e6e3",
+      "inputSha256": "897f13e0d4acfc8fa8d69a29b56d44dd0f92728f36d417e8a2b32ebc657875d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1457fc4996abf1e76d9c1b92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0eee8e198ce7f5e34d6a54a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdb0b025ce4eb15762f41169",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 sector collective agreements and royal decree no. 213 (construction working time) are not archived; sector deviations not checked."
+      ],
+      "attestation": {
+        "propositionSha256": "897f13e0d4acfc8fa8d69a29b56d44dd0f92728f36d417e8a2b32ebc657875d8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Generally binding federal Labour Act provision that applies to a Belgian construction employer whose workers fall in its scope; sector rules may add to it.",
+        "blind": true
+      },
+      "notes": "Half hour per 50% hour and one hour per 100% hour match § 4; link to art. 26bis § 1 correct."
+    },
+    {
+      "propositionId": "lk-9159858f-fae9-474e-9543-e38d9e618a83",
+      "inputSha256": "144a0b64eba0dfec0a3e4abe693d42df44298d5efa13a00a8d14a5a182e8d0be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d4ab5a3e7943bd6840216d67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-267d9e455235e379c9137f5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb6a6fa9842a591b0eed81f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 sector collective agreements and royal decree no. 213 (construction working time) are not archived; sector deviations not checked."
+      ],
+      "attestation": {
+        "propositionSha256": "144a0b64eba0dfec0a3e4abe693d42df44298d5efa13a00a8d14a5a182e8d0be",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction employer whose young workers do overtime or Sunday work.",
+        "blind": true
+      },
+      "notes": "Equal-duration rest, timing and 36-hour minimum match art. 33."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18,
+      "detail": "exit 0, 6230 propositions, no errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6230 records, 145 edges, 0 errors, 1 unrelated warning"
+    }
+  ],
+  "effort": {
+    "toolCalls": 28
+  }
+}

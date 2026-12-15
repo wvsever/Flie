@@ -1,0 +1,580 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-1ecb7effa732afb72b08c1b0",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-1ecb-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "166a32dbab2cb7dd955d870c92ed54650235bd35",
+  "startedAt": "2026-12-10T22:39:51Z",
+  "completedAt": "2026-12-10T22:42:48Z",
+  "assigned": [
+    "lk-2bcdce7f-c32b-4774-95c6-97d4f4f6df28",
+    "lk-52226f8a-807d-4e0d-8d62-238bcc6bdc78",
+    "lk-7e35058a-3bf9-42a4-a924-d83ea9c36d4d",
+    "lk-836508c8-f8e8-42be-8e75-9408f4a64cda",
+    "lk-8f77ec1d-2ab6-4df8-ae40-3845aa2baa86",
+    "lk-9f7af976-41e0-4eb4-ab1f-06b866938182",
+    "lk-a58aed83-7576-405c-b20f-2c0df588857d",
+    "lk-a79ae3d9-d2ed-4009-b682-a990f053fb90",
+    "lk-a8b587af-4349-4097-ada0-46fda5f3c9b3",
+    "lk-e62edb64-2df1-4ce9-b953-29f7c59c1a02"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2bcdce7f-c32b-4774-95c6-97d4f4f6df28",
+      "inputSha256": "3b2a7e239d557a607305a66514db39af899f1a8e6470eacd291e7546202cb261",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/exceptions/0",
+          "explanation": "Art. I.4-74 § 4 also requires the employer to keep the reasoned report available to the inspection officials and to take account of the right to reasonable accommodation for persons with a disability; neither is stated. Non-material for the deadline claim.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b60f8dd16f17b835f1dc5aed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffb802bf85cd77072b2a5626",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44f97a453a40f29a58188208",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text in force on 10 December 2026 (archived Justel consolidation updated to 3 June 2026 only)"
+      ],
+      "attestation": {
+        "propositionSha256": "3b2a7e239d557a607305a66514db39af899f1a8e6470eacd291e7546202cb261",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer receiving a decision A or B in a reintegration pathway is bound by art. I.4-74.",
+        "blind": true
+      },
+      "notes": "Deadlines 63 calendar days (A) and six months (B), both from the day after receipt of the assessment, and the reasoned-report alternative match § 3 and § 4 (KB 11 Sept 2022, in force 1 Oct 2022). No 2025 amendment footnote on art. I.4-74."
+    },
+    {
+      "propositionId": "lk-52226f8a-807d-4e0d-8d62-238bcc6bdc78",
+      "inputSha256": "f6c46154cfff4bbb93435c5455e758f8c51b8e4579ed9f4349651497a9e1f31e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. I.4-41, 1° covers only workers with a disability whom the employer must employ under art. 21 § 1 of the law of 16 April 1963, art. 25 of the law of 22 March 1999 and art. 270 of the Walloon Code of Social Action and Health; the title says 'workers with a disability' without that qualifier (the condition text has it). The disability, PWA and domestic-staff categories are also not backed by a quote.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "In the title, write 'workers with a disability whom the employer must employ under the quota laws cited in art. I.4-41, 1°', and add quotes from p-1718936cf420323e0da6715f for items 1°, 6° and 7°.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1718936cf420323e0da6715f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a222fa7e8f8f95306694e636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7d50bbe2c15f55a80937e46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a27e0597a54483e246d9641e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5256ed95a5ec06153b572a60",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text in force on 10 December 2026 (archived Justel consolidation updated to 3 June 2026 only)",
+        "Codex Book X specific provisions for each category (not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "f6c46154cfff4bbb93435c5455e758f8c51b8e4579ed9f4349651497a9e1f31e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers employ young workers, trainees, students and agency workers covered by art. I.4-41.",
+        "blind": true
+      },
+      "notes": "Arts. I.4-41 to I.4-43 read; I.4-44 (no refusal or dismissal solely for belonging to a category) is adjacent context not claimed."
+    },
+    {
+      "propositionId": "lk-7e35058a-3bf9-42a4-a924-d83ea9c36d4d",
+      "inputSha256": "fb093c8dd4d43c55e22a9255c356dd931cd3ef7c6723d61072776f30fe871526",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Combines two independently amendable articles with different triggers: the work-rules contact procedure (art. I.4-71/2) and the information duty, optional invitation request and travel costs of the pre-return visit (art. I.4-71/4). Content is accurate.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Consider splitting art. I.4-71/2 (work-rules procedure: who contacts, frequency; not a check on whether absence is justified) from art. I.4-71/4.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "explanation": "Insertion in force 1 January 2026 is confirmed by the Justel notes; any deadline for adapting existing work rules or other transitional rule lies in the 17 December 2025 decree, which is not archived. The limitation already says so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89a6f2e29451c2c11b6f3da7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e08f68b67891d524f4948c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5489b82b46e1c1f2f1b16c14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5edc8734f9585ff1761b990a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efe439f7872719886b21c283",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 17 December 2025 amending the Codex on well-being at work (Justel KB 2025-12-17/05): not archived; its transitional provisions were not read",
+        "Belgian Official Gazette text in force on 10 December 2026 (archived Justel consolidation updated to 3 June 2026 only)"
+      ],
+      "attestation": {
+        "propositionSha256": "fb093c8dd4d43c55e22a9255c356dd931cd3ef7c6723d61072776f30fe871526",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every Belgian employer, including construction companies, must have work rules and inform workers under these articles.",
+        "blind": true
+      },
+      "notes": "Quotes verified in arts. I.4-71/2 and I.4-71/4. § 7 travel costs apply to every pre-return visit, including one the worker requests (§ 2); the proposition's wording is compatible."
+    },
+    {
+      "propositionId": "lk-836508c8-f8e8-42be-8e75-9408f4a64cda",
+      "inputSha256": "bd4ea293e874df9bbac7a8a02a2ef2eefed27c57849cb7669c1c10bb5d731b59",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. I.4-72, third paragraph (p-5489b82b46e1c1f2f1b16c14, read as context in the bundle): where the incapacity results from a work accident or occupational disease, the reintegration pathway of this section can at the earliest be started when the temporary incapacity resulting from it has ended under the work-accident and occupational-disease legislation. The proposition states, without this limit, that an employer of twenty or more workers must request a pathway at the latest six months after the incapacity began. Work accidents are frequent in construction, so a Flie flag at six months would be wrong for those workers. Whether the limit also affects the 8-week work-potential assessment (§ 1/1) is not stated in the text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add an exception citing art. I.4-72, third paragraph (quote: 'In geval van een arbeidsongeval of beroepsziekte, kan het re-integratietraject bedoeld in deze afdeling ten vroegste worden opgestart'), and add a limitation that its effect on the § 1/1 assessment and on the six-month request is not stated.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The 8-week assessment and the six-month request were introduced by the royal decree of 17 December 2025 (in force 1 January 2026). Whether they apply to incapacities that began before 1 January 2026 depends on transitional provisions of that decree, which is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add a limitation that the transitional application to incapacities already running on 1 January 2026 was not verified because the amending decree is not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5489b82b46e1c1f2f1b16c14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59171ac552a6ae8a1925a868",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4095f4f9745bb80b9ff78af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b60f8dd16f17b835f1dc5aed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffb802bf85cd77072b2a5626",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 17 December 2025 amending the Codex on well-being at work (Justel KB 2025-12-17/05): not archived; its transitional provisions were not read",
+        "Belgian Official Gazette text in force on 10 December 2026 (archived Justel consolidation updated to 3 June 2026 only)"
+      ],
+      "attestation": {
+        "propositionSha256": "bd4ea293e874df9bbac7a8a02a2ef2eefed27c57849cb7669c1c10bb5d731b59",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers with incapacitated workers are subject to art. I.4-73 §§ 1 and 1/1, with the work-accident limit of art. I.4-72.",
+        "blind": true
+      },
+      "notes": "Quotes and figures (8 weeks, twenty or more workers, six months) verified; missing the art. I.4-72 work-accident/occupational-disease limit."
+    },
+    {
+      "propositionId": "lk-8f77ec1d-2ab6-4df8-ae40-3845aa2baa86",
+      "inputSha256": "f4f18007e081d2733e021d3531b0c2cb70da6f0db6a2d8d73103d3f01ca1ca05",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/conditions/0",
+          "explanation": "Art. I.4-73 § 2 also has the physician inform the advising physician after two non-responses, and § 5, 2° and 3° require informing the advising physician of decision C and explaining the reasons and appeal route (art. I.4-80) to the worker. Not material for the employer-side deadline.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-59171ac552a6ae8a1925a868",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4095f4f9745bb80b9ff78af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b60f8dd16f17b835f1dc5aed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5489b82b46e1c1f2f1b16c14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text in force on 10 December 2026 (archived Justel consolidation updated to 3 June 2026 only)"
+      ],
+      "attestation": {
+        "propositionSha256": "f4f18007e081d2733e021d3531b0c2cb70da6f0db6a2d8d73103d3f01ca1ca05",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers receive reintegration-assessment forms under art. I.4-73 §§ 4 and 5.",
+        "blind": true
+      },
+      "notes": "Decisions A, B, C, 49 calendar days from the day after receipt of the request, registered-mail invitation (2025 wording) and the 3-month restart after C verified."
+    },
+    {
+      "propositionId": "lk-9f7af976-41e0-4eb4-ab1f-06b866938182",
+      "inputSha256": "a69e56bbd19292b78d77690a369c715358b894d0578ed32c20886a138d6bc45f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fcee25a180b50f854934d73e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5bc3fcecfdb1cde27a2d1379",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69e9b2cb1999c7f1260ef6d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46ea56786f99c24dd80e85a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0a575e8a5f6c20f5c27d089",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fe3f8b7fa0f00e323e1c996",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59e233187030934595647d77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9aebf9c2a9e70f7d959465fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8998b17a9ba5eba30a82f93c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68ccb5f905bf4e4148011a54",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text in force on 10 December 2026 (archived Justel consolidation updated to 3 June 2026 only)",
+        "FPS Employment model forms 'Verzoek om inenting of tuberculinetest' and 'Bewijs van inenting en tuberculinetest' (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "a69e56bbd19292b78d77690a369c715358b894d0578ed32c20886a138d6bc45f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers whose workers are subject to compulsory vaccination (book VII title 1) must apply arts. VII.1-57 and VII.1-58.",
+        "blind": true
+      },
+      "notes": "Art. VII.1-57 wording from art. 121 of the royal decree of 12 May 2024 (in force 20 June 2024) matches the decree text; art. VII.1-58 cost and unpaid-time rule verified."
+    },
+    {
+      "propositionId": "lk-a58aed83-7576-405c-b20f-2c0df588857d",
+      "inputSha256": "896338ebc8977467d3b93b0d6ac73574adf8427706318c21dfae32ffb5045c96",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Employment Contracts Act art. 34 § 1 (p-b7f0f1e0981122290032a7cc, read for context) allows the procedure only if no reintegration pathway under the Codex is running, treats a resumption followed by new incapacity within fourteen days as no interruption, and § 2 requires notice by registered mail to the other party and the occupational physician. The title presents the six-month entitlement without these conditions; the limitation defers art. 34 to another proposition, so non-material here.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition that, under Employment Contracts Act art. 34 § 1, the procedure is possible only if no reintegration pathway is running, or name the art. 34 proposition as a DEPENDS_ON relationship.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-316f0d4194ac211760e1c1a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7653e162771f7c3918b41c78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-319475e52cbc181e01660161",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 17 December 2025 amending the Codex on well-being at work (Justel KB 2025-12-17/05): not archived; its transitional provisions were not read",
+        "Belgian Official Gazette text in force on 10 December 2026 (archived Justel consolidation updated to 3 June 2026 only)"
+      ],
+      "attestation": {
+        "propositionSha256": "896338ebc8977467d3b93b0d6ac73574adf8427706318c21dfae32ffb5045c96",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers may use the art. 34 medical force-majeure procedure carried out under art. I.4-82/1.",
+        "blind": true
+      },
+      "notes": "Six months (KB 17 Dec 2025, art. 14), 10 calendar days, 3 months, 7 and 30 calendar days, three non-responses with 14-day intervals verified; Employment Contracts Act art. 34 also reads six months, so no conflict."
+    },
+    {
+      "propositionId": "lk-a79ae3d9-d2ed-4009-b682-a990f053fb90",
+      "inputSha256": "16fac12f2b28f4f6bf3e0532f1b6180d1759feabbfd4fc445195f224a1cb9315",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "The duty lies on the temporary-work agency; a construction company is normally the user, whose relevant role here is only the alternative assessment by its own occupational physician (art. X.2-7 § 2) and the workstation sheet. The proposition states the actors correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-37ff8f7873ca92000621fc48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be85ce04e55ec099a8d791e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-579f54dc2c108198c38953e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b8997898c0febc1627f19c4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text in force on 10 December 2026 (archived Justel consolidation updated to 3 June 2026 only)",
+        "Codex arts. X.2-13 (central database), I.4-10 and I.4-46 (not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "16fac12f2b28f4f6bf3e0532f1b6180d1759feabbfd4fc445195f224a1cb9315",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies use agency workers; the user's physician may perform the assessment and the workstation sheet must reach the physician.",
+        "blind": true
+      },
+      "notes": "Arts. X.2-7 and X.2-8 quotes verified, including 'before every assignment' and the § 2 derogation; X.2-9 (agency responsible for vaccinations) is adjacent context."
+    },
+    {
+      "propositionId": "lk-a8b587af-4349-4097-ada0-46fda5f3c9b3",
+      "inputSha256": "2cee82a2ebdef4487c12ebf0ad4ef5e3f034efc6759653c7f5b8c6d94d1553fb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b22f32fe7feb1573585ff89a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-358d534f264d2e6bf245f868",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95b2f096b9bad2d70f6c0a5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3e254fba98cf7a5d521d06f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text in force on 10 December 2026 (archived Justel consolidation updated to 3 June 2026 only)",
+        "Codex arts. I.4-46 to I.4-52 and annex X.3-1 (not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "2cee82a2ebdef4487c12ebf0ad4ef5e3f034efc6759653c7f5b8c6d94d1553fb",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies host trainees exposed to risks subject to health surveillance.",
+        "blind": true
+      },
+      "notes": "Arts. X.4-6 and X.4-7 verified, including the alternative (OR) exemptions of X.4-7 § 2 that both require a school medical supervision certificate under five years old; reading of the X.4-6 § 1 second paragraph (vaccinations where applicable, dosimetric control for ionising radiation) is reasonable."
+    },
+    {
+      "propositionId": "lk-e62edb64-2df1-4ce9-b953-29f7c59c1a02",
+      "inputSha256": "57c8d3bf9a6086fb35de361206b7884b835aad741c660ea17f2a4486f856a1f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. I.4-68 sits in section 6 'Tussentijdse tewerkstelling tijdens de overleg- en beroepsprocedures' and § 1 applies to workers for whom recommendations to that effect are recorded on the health-assessment form; the title reads as a general duty. Art. I.4-67 (appeal suspends the decision except for safety functions, heightened-vigilance functions, ionising radiation and certain pregnant or breastfeeding workers) is relevant context not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in the title or a condition that the duty concerns a worker whose health-assessment form records such recommendations, during the consultation and appeal procedures, and mention art. I.4-67 in a limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d639bccfb1cee05a7823a72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afafa6cbbc22e933a9517959",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcac5af17f6e4d21acf4396b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette text in force on 10 December 2026 (archived Justel consolidation updated to 3 June 2026 only)",
+        "Codex art. I.4-80 ff. appeal procedure (not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "57c8d3bf9a6086fb35de361206b7884b835aad741c660ea17f2a4486f856a1f8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers receive health-assessment forms with work-change recommendations, notably for safety functions.",
+        "blind": true
+      },
+      "notes": "Quotes verified; no wage loss for an appealing worker until the final decision and acceptance of suitable work verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 26
+  }
+}

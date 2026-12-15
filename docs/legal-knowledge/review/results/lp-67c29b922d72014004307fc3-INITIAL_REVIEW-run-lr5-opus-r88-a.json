@@ -1,0 +1,832 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-67c29b922d72014004307fc3",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r88-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "7db72918bd8f8c236aa0c60e800bbbeea0e59087",
+  "startedAt": "2026-12-11T08:34:01Z",
+  "completedAt": "2026-12-11T08:39:57Z",
+  "assigned": [
+    "lk-0bd52087-75a0-4a4d-ae07-ce93a3ee209f",
+    "lk-18f90b07-9a53-4b7e-acec-e2fbd8d096e0",
+    "lk-20b56fc8-752e-4030-bd96-ff34f72d3ca0",
+    "lk-29be79a8-b292-4b5e-9239-581b6fb1c1b4",
+    "lk-3e12e1d5-c317-4b7a-947e-4b0028a466cf",
+    "lk-493207d0-2fa9-4b50-a465-0839a5c81473",
+    "lk-687789ed-2829-454a-8fe8-2083193b1790",
+    "lk-6dff05d7-c47b-43ad-b81c-e090b4e9b3b1",
+    "lk-7e4cb249-958d-4de6-be58-09be5efd730f",
+    "lk-84486baa-81aa-489d-ac00-1d108aa03a32",
+    "lk-c4d65080-1cb5-4df2-9cd7-578c431953ae",
+    "lk-d5759b90-42b3-4e2b-bb08-5ee9e3d169c9",
+    "lk-e0a88689-9c6c-4148-80c5-fcd4aa91fe09",
+    "lk-f7aa8072-ce90-4fc5-92e1-1b6c54681068"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0bd52087-75a0-4a4d-ae07-ce93a3ee209f",
+      "inputSha256": "3c2a8612bbfbe47c44192b94224f74d65c3aed0f8dd281614e31f3ed22993b3b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The parenthetical '(no moratorium interest during that withholding)' follows all three withholding grounds and reads as covering each of them. Art. 91, § 4, fourth paragraph, 1° (as replaced by art. 14 of the Act of 10 February 2026, p-f65a4ea652866942ff4fd61a) excludes moratorium interest only for a withholding under art. 76, § 1, sixth paragraph, 3° (information not provided), and only up to the end of the third month after the month in which the information is provided. The timing field states this correctly; the title does not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Replace the parenthetical with '(no moratorium interest during a withholding for unanswered information requests, at the latest until the end of the third month after the information is provided)'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cad6861e02310a49256f9c3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f65a4ea652866942ff4fd61a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bd2777ad890a4792ee54968",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b897e01956cfb4b2be81cb2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VAT Code arts. 76 and 91 in a consolidated text after 20 February 2026 (only the amending act is archived; later amendments not checked)",
+        "Programme Act of 27 December 2004, art. 334",
+        "Royal decree no. 4, art. 8/1 (archived in vat-royal-decrees-fisconet-collection-2026-02, not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "3c2a8612bbfbe47c44192b94224f74d65c3aed0f8dd281614e31f3ed22993b3b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company is a VAT-registered taxable person filing periodic returns and can have a VAT credit; no Flie product rule follows.",
+        "blind": true
+      },
+      "notes": "Art. 76, § 1 as replaced by art. 12 and arts. 13, 14 and 22 of the Act of 10 February 2026 read; chapter 4 is arts. 11-14 (checked in the archived HTML). Conditions, transfer to the provision account and the three withholding grounds match the text; only the title parenthetical overstates the interest rule."
+    },
+    {
+      "propositionId": "lk-18f90b07-9a53-4b7e-acec-e2fbd8d096e0",
+      "inputSha256": "54f0b661e12b1fd240f64510ca9e9c6209da50406c74752f27d757d166cc6903",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6ce7a2f510eb164c3afd3bdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 14 January 2013 amendments after 16 September 2024 (Justel copy ends there)",
+        "Art. 38 and annex 1 of the same decree (archived, not re-read)"
+      ],
+      "attestation": {
+        "propositionSha256": "54f0b661e12b1fd240f64510ca9e9c6209da50406c74752f27d757d166cc6903",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies perform public works contracts whose contract documents must contain the art. 38/7 revision clause.",
+        "blind": true
+      },
+      "notes": "Art. 38/7 (inserted 30 June 2017) and art. 9, § 4 read in full; the cumulative exemption, the § 2 optional clause, the fixed non-revisable part and the lighter derogation regime match the text. No later amendment of art. 38/7 appears in the archived consolidation."
+    },
+    {
+      "propositionId": "lk-20b56fc8-752e-4030-bd96-ff34f72d3ca0",
+      "inputSha256": "a10964fe2a41604aea65845be722474180b11bd90d6ba171edf2f3cbe3a8937d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9633cc39458e5ac7a79f5922",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3548b807026874df61e4b5b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Code of Economic Law consolidated text after 4 August 2026",
+        "Whether the royal decree of 30 June 1996, art. 19 still has effect under art. VI.88 (not established by archived texts)"
+      ],
+      "attestation": {
+        "propositionSha256": "a10964fe2a41604aea65845be722474180b11bd90d6ba171edf2f3cbe3a8937d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company selling goods or services to a consumer with deferred delivery and an advance falls within art. VI.88, subject to the unanalysed 'bij verkoop' scope recorded in the limitations.",
+        "blind": true
+      },
+      "notes": "Art. VI.88 (inserted with effect from 31 May 2014, no later change in the archived consolidation) and art. 19 of the 1996 decree read; quotes and the non-exhaustive list are correct. The 'bij verkoop' limitation and the separate art. 19 proposition are adequately recorded."
+    },
+    {
+      "propositionId": "lk-29be79a8-b292-4b5e-9239-581b6fb1c1b4",
+      "inputSha256": "7e3dff9e72094c271434a09e517b095d12613e288946f3da28223c97f659d76a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-174c631a244a1b6753c40969",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6123de06cb880d9d1728730",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1838973958ed2cc477a36142",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68f005cbd83876636c1297e7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree no. 3, art. 9 (immovable goods designated by the King) not re-read",
+        "Belgian Official Gazette text of the Act of 10 February 2026, art. 7 (read via the Justel copy of the act and FisconetPlus)"
+      ],
+      "attestation": {
+        "propositionSha256": "7e3dff9e72094c271434a09e517b095d12613e288946f3da28223c97f659d76a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A VAT-registered construction company deducting input VAT on its equipment, vehicles or buildings is subject to art. 48 revision.",
+        "blind": true
+      },
+      "notes": "Current FisconetPlus text of art. 48 (from 20 February 2026, art. 7 of the Act of 10 February 2026, in force on publication under art. 22) read with its history; the 5/15/25-year periods and fractions, including the 'one fifth or one twenty-fifth' wording, match."
+    },
+    {
+      "propositionId": "lk-3e12e1d5-c317-4b7a-947e-4b0028a466cf",
+      "inputSha256": "fe028060595883af5c5308d1ac9b38498d5e775c94aeb497140801df885893c7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-819d1f9927a5340aa9690d55",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 14 January 2013 amendments after 16 September 2024",
+        "Act of 13 August 2011 (defence and security), title 2, not archived/read"
+      ],
+      "attestation": {
+        "propositionSha256": "fe028060595883af5c5308d1ac9b38498d5e775c94aeb497140801df885893c7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company performing a public contract is the contractor protected by art. 9, §§ 2 and 3 and bound by the non-derogable provisions.",
+        "blind": true
+      },
+      "notes": "Art. 9 §§ 1-4, art. 6 and art. 7 read. Listed articles (12/1 subcontractor data, 12/3 chain limits, 37-38/6, 69 late interest, 78/1 subcontractor recognition) checked against their text; the 60-day limit, unfair-clause rules, § 3/1 healthcare regime, signed-agreement saving and art. 6 § 4 carve-out are correctly stated."
+    },
+    {
+      "propositionId": "lk-493207d0-2fa9-4b50-a465-0839a5c81473",
+      "inputSha256": "ec55f9268a02a1fa4162ef74224b9d1c038ea78eda8a5f5ef839a0db0fbfc1c1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-61afb0bde678bf2a8843dc35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cda63c03bfe2375ba54a808",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01c67cb227ba47008ae18dfc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c32c57f0f27687e4fc42efd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3645ad9feba53dcaa845136",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0653cce1f80ed0be09322dcb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c5d78a913efa924933f4389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b0bab974017060da0f6f230",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1266e5da574c32f2947e675f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b232bdf462d57d2d4becee9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df5d87ea9cecd2b999fbafc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e0fcf5bfc83911c3585e333",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-277043ffb56c72e6fd8a8032",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-452be6dd09c022eafc3d99bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d4d8701b2659e65901eec7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d2edd5185d9b9b7da0b87b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db2d15bdbfd11dd4d21e295a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1078df9572b69498f48d3a99",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amending acts of 27 December 1977, 28 December 1992, royal decree of 22 December 1995, Act of 27 December 2006 and Act of 14 October 2018 (not archived; FisconetPlus history only)"
+      ],
+      "attestation": {
+        "propositionSha256": "ec55f9268a02a1fa4162ef74224b9d1c038ea78eda8a5f5ef839a0db0fbfc1c1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historic revision periods matter to a VAT-registered construction company revising deductions made under earlier versions of art. 48.",
+        "blind": true
+      },
+      "notes": "All six archived FisconetPlus versions of art. 48 compared; the history entries (1978 ten-year option, 1993 real rights, 1996 fifteen years, 2007 comparable services, 2019 replacement with 25 years, 2026 King-determined tax and comparable services) match the texts."
+    },
+    {
+      "propositionId": "lk-687789ed-2829-454a-8fe8-2083193b1790",
+      "inputSha256": "c2b7d5c2a052eb88ea2c6b93242075f6c576dc40d8092511bac01a393e338d94",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The daily-total duty (action) and the supporting-documents alternative (exception) are evidenced only by quotes from circular 2026/C/65 (guidance), although the binding text of royal decree no. 1, art. 15, § 4, first and third paragraphs is archived (vat-royal-decree-1-1992, Justel text updated to 31 December 2025, which already shows '500 euro' with annotation KB 2025-12-17, art. 2, in force 10 January 2026). The binding third paragraph says the separate entry 'mag worden vervangen door een dagelijkse globale inschrijving' when the supporting documents state the receipt and the nature of the goods; the exception text 'No separate entry is needed' paraphrases the circular rather than this wording.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Cite royal decree no. 1, art. 15, § 4, first, second and third paragraphs from vat-royal-decree-1-1992 for the daily total, the EUR 500 separate entry and the alternative, and reword the exception as 'the separate entry may be replaced by a daily global entry where the supporting documents state the receipt and the nature of the goods sold'; keep the circular as explanation only.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89ad560760af4f41ee5c70ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1281c64232d56765f7b5be76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01ca55602f2ddb2e5fa8375c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35f808d90113ec6067d56a1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-764c6c3b3c9ace797186c718",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "c2b7d5c2a052eb88ea2c6b93242075f6c576dc40d8092511bac01a393e338d94",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies rarely keep a daily receipts book (they must invoice private customers for immovable works), but one selling goods at retail would be bound.",
+        "blind": true
+      },
+      "notes": "Art. 2 of the royal decree of 17 December 2025 and its Justel header read; the decree has no general commencement article (art. 33 covers only chapter 4 and art. 11), so the ten-day rule gives 10 January 2026 as stated. Consolidated royal decree no. 1, art. 15, § 4 confirms EUR 500 in force."
+    },
+    {
+      "propositionId": "lk-6dff05d7-c47b-43ad-b81c-e090b4e9b3b1",
+      "inputSha256": "5df4f919c4d4b95e7d43ded2b966726f15da052d3e1c58dd60f8fd6ee85fbe36",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d9d5b6332b4e8f674b6b1eaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bd2777ad890a4792ee54968",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b897e01956cfb4b2be81cb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92ff3abffed41989e68a496c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9b411e2e9d0e3a98e4a8e2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcd6b8695ca8039bd783595e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72f5aef3b5b710f5b8d1cbdc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "E-invoicing royal decree rules on establishing the recipient's technical inability (not stated in the archived texts read)"
+      ],
+      "attestation": {
+        "propositionSha256": "5df4f919c4d4b95e7d43ded2b966726f15da052d3e1c58dd60f8fd6ee85fbe36",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian-established VAT-registered construction companies must issue structured e-invoices under art. 53, § 2bis and can rely on this exception.",
+        "blind": true
+      },
+      "notes": "Art. 4 of the Act of 10 February 2026 and the consolidated art. 53, § 2bis (FisconetPlus, from 20 February 2026) both contain the new last paragraph verbatim; art. 22 puts art. 4 in force on publication (20 February 2026). The guidance statement is labelled as such."
+    },
+    {
+      "propositionId": "lk-7e4cb249-958d-4de6-be58-09be5efd730f",
+      "inputSha256": "82b9105cbe60b6686a1fe46dce0e54b22723c7f677ac99a631754c02af140467",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3ad57f798f800d9554a0d429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a58103cbfce9507bb3201488",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94f2264294c05130d4eb9c02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c62b5b71c46ce72f4b59d53e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcd6b8695ca8039bd783595e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01ca55602f2ddb2e5fa8375c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ad713955179c29b278b6615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-706534472942a08b3606bbbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d92e9d8e6bb36917069d1f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "EU case law relied on by circular 2026/C/65 for 'substance over form' (not named, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "82b9105cbe60b6686a1fe46dce0e54b22723c7f677ac99a631754c02af140467",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies issue and receive B2B invoices and correcting notes and deduct input VAT under these rules.",
+        "blind": true
+      },
+      "notes": "Arts. 8, 9 and 33 of the royal decree of 17 December 2025 read; the archived consolidated royal decree no. 3, art. 3, § 1, 1° and 7° now reads '53, § 2 of § 2bis', confirming the decree's wording. The guidance reading is labelled and does not override the binding text, which accepts an invoice under § 2 or § 2bis."
+    },
+    {
+      "propositionId": "lk-84486baa-81aa-489d-ac00-1d108aa03a32",
+      "inputSha256": "fdb8696d042f03e4111c4a802d4d6adfbf4ce84d5e76c91661484a34fddadc91",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-195f694d210cc512c4eabe1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd4c1ff28a7aaa8db8471ea1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9de9bc0fd3c9e764f8854db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf68cab2f662f9119f7ff798",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e52c0e755d75f1cb22e805e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-544b34955ca80de6070dfbd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-626f54d8ec1376615154d5eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ee8c68a67ce870175d79c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0668fdb8f0f54bfd25dffa8e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 20 December 2024 introducing the investment lists (not archived)",
+        "Consolidated Income Tax Code 1992, arts. 69/1, 69/3 and 77 (no consolidated article text archived; read as inserted by the Act of 12 May 2024)"
+      ],
+      "attestation": {
+        "propositionSha256": "fdb8696d042f03e4111c4a802d4d6adfbf4ce84d5e76c91661484a34fddadc91",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company investing in, for example, zero-emission vans may claim the increased thematic deduction under these conditions.",
+        "blind": true
+      },
+      "notes": "Arts. 4, 5, 7, 12, 20 and 21 of the Act of 12 May 2024, arts. 30 and 33 of the Act of 18 December 2025 and art. 2 of the Act of 11 December 2025 read; the repeal of the regional-aid paragraph for assets from 1 January 2025, the certificate rules and list validity are correctly stated. No other archived act amends art. 69/1 or 69/3."
+    },
+    {
+      "propositionId": "lk-c4d65080-1cb5-4df2-9cd7-578c431953ae",
+      "inputSha256": "4ab308da04284f8d1b1a241c06da9fef039f0f242596b8e69d0b123c4bcbd6e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7329987ba1b74e9012835cbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aea1f0daa0578ac447f5d5e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df5e6fa5a7209cee8726101a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-680287a8c616d06abb9ab089",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bbdc845b8cb2a48786fac49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eb0462740c374894c6b846e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "EN 16931 and the Peppol Schematron files (not archived)",
+        "Whether Peppol BIS Billing 3.0.22 is the release in force on the network"
+      ],
+      "attestation": {
+        "propositionSha256": "4ab308da04284f8d1b1a241c06da9fef039f0f242596b8e69d0b123c4bcbd6e0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies issuing structured e-invoices in the default Peppol BIS UBL format must observe these syntax rules.",
+        "blind": true
+      },
+      "notes": "All UBL-CR rules in appendix D compared: only 650, 655 and 659 are worded 'shall not' as warnings, and only 666 and 673 are fatal; UBL-CR-652, 656 and 665 and UBL-SR-43 are quoted correctly. Specification, not law, as stated."
+    },
+    {
+      "propositionId": "lk-d5759b90-42b3-4e2b-bb08-5ee9e3d169c9",
+      "inputSha256": "97a06dc38ed5c015c8c06504234264e12f38307e7dae4785aa49e5bdc686068d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title lists 'the supporting document description' with the invoice-level limits as occurring 'at most once'. UBL-SR-33 ('Supporting document description shall occur maximum once') does not name its context element in the archived specification, exactly like UBL-SR-52, and BR-52 shows several additional supporting documents (BG-24) per invoice; read per invoice, the title would contradict the Flie limitation that each attached report or photo gets its own reference. The same caution the record applies to UBL-SR-52 is missing for UBL-SR-33.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e10"],
+          "proposedCorrection": "State that UBL-SR-33 limits the description to one per additional document reference (or that its context element is not identified in the archived text), and not one per invoice.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7329987ba1b74e9012835cbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eb0462740c374894c6b846e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bbdc845b8cb2a48786fac49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c761a24f39888601f7be253",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2779a385739ddeb816866c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc0c39844029811f69484b5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4493c71b4f197abccc955524",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-680287a8c616d06abb9ab089",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-020dd48171abe2c1f7c5691e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "EN 16931, the Peppol Schematron files and the UNTDID 1001 code list (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "97a06dc38ed5c015c8c06504234264e12f38307e7dae4785aa49e5bdc686068d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies attaching site reports or time sheets to Peppol invoices must observe these rules.",
+        "blind": true
+      },
+      "notes": "UBL-SR-04, 33, 43, 52, 56, UBL-DT-06/07, UBL-CR-666/673 and BR-52 found verbatim with their fatal flags."
+    },
+    {
+      "propositionId": "lk-e0a88689-9c6c-4148-80c5-fcd4aa91fe09",
+      "inputSha256": "c5e17ff7aebedf615faefb2bbb1049f909589f1c8f71173da0af0eb0caa41f43",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7391d5657d0b6d16958531d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44ccf2202ca9a6d6ee6f0bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f92efdc3248db69eb76f0c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ded023f33afe2a9729665809",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a71c85b952ff9f18c4eb1329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99401f32a346887e0af4c0a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-706534472942a08b3606bbbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2e461d262c23b930a855970",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d92e9d8e6bb36917069d1f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72f5aef3b5b710f5b8d1cbdc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4fca6f1cff90b5854bc330c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Minister of Finance rules on issuing correcting documents (royal decree no. 1, art. 12, § 3, second sentence)",
+        "EN 16931 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "c5e17ff7aebedf615faefb2bbb1049f909589f1c8f71173da0af0eb0caa41f43",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies correcting B2B invoices (credit notes, final invoices after advances) are bound by royal decree no. 1, art. 12 and use these Peppol options.",
+        "blind": true
+      },
+      "notes": "Peppol sections on negative invoices and preceding invoice references read; royal decree no. 1, art. 12 (Justel, not yet showing art. 8 of the 2025 decree), arts. 8 and 33 of the royal decree of 17 December 2025 and VAT Code art. 53, § 2bis, third paragraph read. The legal reference duty and the unresolved points are stated accurately."
+    },
+    {
+      "propositionId": "lk-f7aa8072-ce90-4fc5-92e1-1b6c54681068",
+      "inputSha256": "7c3a7781fe6520c17a2a226f3e8d4aa9025f691301ec0220f95e49cbd360ba76",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The general rounding rule (to the cent on the third decimal, per document, optional rounding per item or rate) is evidenced only by circular quotes (e3, e4, e6), while the binding royal decree no. 8, art. 1 is archived (vat-royal-decree-8-art-1, FisconetPlus text from 1 January 2026) and contains that rule together with the new fourth paragraph added by art. 10; the limitation says it was not re-read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e6"],
+          "proposedCorrection": "Cite royal decree no. 8, art. 1, first to fourth paragraphs from vat-royal-decree-8-art-1 for the general rule and for the in-force text of the derogation, keeping the circular as explanation.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7be29a94454daa8cd93fda1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ad57f798f800d9554a0d429",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc238f2657e4633dc80711e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c43ba119e032874bec3cd2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c5acf3ac53e710b00c5c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01ca55602f2ddb2e5fa8375c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24ec53ddf59c1b9fb1ea6d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8327c79033a12f2ce2455064",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1818cdd815e78e481c157441",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d92e9d8e6bb36917069d1f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-764c6c3b3c9ace797186c718",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["EN 16931 rounding rules (not archived)"],
+      "attestation": {
+        "propositionSha256": "7c3a7781fe6520c17a2a226f3e8d4aa9025f691301ec0220f95e49cbd360ba76",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies issuing structured e-invoices under art. 53, § 2bis apply this rounding rule.",
+        "blind": true
+      },
+      "notes": "Arts. 10, 11 and 33 of the royal decree of 17 December 2025 read; the consolidated royal decree no. 8, art. 1 confirms the fourth paragraph in force from 1 January 2026 and the history of the 8 July 2025 amendment. Title and action match the binding text."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16,
+      "detail": "Third run passed (6258 propositions, warnings only, none for this package). The first two runs failed on lk-40a87494-ab3b-4944-a54e-fce900c88cbc.json (unexpected or missing fields), a proposition outside this package being edited concurrently."
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6258 records, 177 edges: 0 errors, 3 warnings (unresolved references in other propositions), 0 cycles."
+    }
+  ],
+  "effort": {
+    "toolCalls": 48
+  }
+}

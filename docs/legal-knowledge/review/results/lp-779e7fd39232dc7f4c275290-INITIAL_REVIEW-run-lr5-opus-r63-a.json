@@ -1,0 +1,557 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-779e7fd39232dc7f4c275290",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r63-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f407586cb4e55c2938f18a118ce4a7f043f73d70",
+  "startedAt": "2026-12-11T06:30:14Z",
+  "completedAt": "2026-12-11T06:33:24Z",
+  "assigned": [
+    "lk-125e7a3c-5b54-40f5-9177-6df828745f37",
+    "lk-20ece2fd-dda6-4d7a-bf4a-b2c020a80dca",
+    "lk-373f9a2c-9771-44ae-ae41-87b60fc6f60c",
+    "lk-47b5a245-85d7-4b93-bd9f-6cc4c5332ea0",
+    "lk-55bab137-79b8-4951-8d4d-8d053fce4ad9",
+    "lk-6700902e-a79d-45b2-b2df-d7b454b2a85b",
+    "lk-6d677893-398b-49d7-bfc4-69ba690ffaf4",
+    "lk-8141b1c7-7adf-4832-88bc-77251c81cc7a",
+    "lk-85759b59-f961-4a32-afc8-8ff7c0abd0ab"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-125e7a3c-5b54-40f5-9177-6df828745f37",
+      "inputSha256": "f37bd55d2969029d4baeb7165b24ba12c31c14ad9cb7a01ec0c0a123baab89d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 55 para. 1 pairs each waiver with its own trigger: surcharges and late interest (art. 54, first paragraph) on payment of the contributions before the end of the second month after the quarter; the art. 54ter para. 2 indemnity on filing the declaration and annexes by that date; the art. 54bis fixed indemnity 'under the same conditions'. Condition 0 joins the triggers with 'or', which can be read as letting a timely declaration waive surcharges on late payment. Also, the para. 2 prior-payment requirement has a (historical) carve-out for 2009 instalment plans not mentioned. Non-material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e10"],
+          "proposedCorrection": "Split condition 0: surcharges and interest waived when contributions are paid in time; the art. 54ter para. 2 indemnity (and the art. 54bis fixed indemnity, under the same conditions) when the declaration is filed in time; any of them when force majeure is duly proven.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f18c1c947fd3f764a3caf647",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06b84144933b9151e3ec49ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcd5fba816247e35e85bd6a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11afe722abf9e351aebda158",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a93b8289a9fdd8bd129daeba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Conditions set by the RSZ management committee and approved by the Minister under art. 55 para. 1 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f37bd55d2969029d4baeb7165b24ba12c31c14ad9cb7a01ec0c0a123baab89d1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 55 applies to every employer subject to the Act of 27 June 1969, including a construction employer; it is an RSZ discretion, as stated.",
+        "blind": true
+      },
+      "notes": "Art. 55 read in full, with arts. 54, 54bis and 54ter. Amounts, percentages and the 1 October 2013 wording match. Art. 54 fifth paragraph, referred to in the force-majeure clause, was repealed in 2006; no effect on the claim. Archived Justel text is updated to 17 July 2026; amendments published after that date could not be checked."
+    },
+    {
+      "propositionId": "lk-20ece2fd-dda6-4d7a-bf4a-b2c020a80dca",
+      "inputSha256": "1a1dbbb55736b560aba5b8217e74fedcca9d88ba0d817b6bb28ea1baebe1b368",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Point 29deg exempts the net pay for '240 overuren die gepresteerd zijn in toepassing van artikel 25bis' without saying that these are the 240 hours that art. 25bis para. 3 excludes from the overtime premium. Equating the two is an inference not stated in the text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "Say '240 hours performed under Labour Act art. 25bis (29deg does not say which 240 of the 360 hours)' instead of identifying them with the 240 premium-free hours.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "Art. 25bis para. 4, first paragraph, excludes workers who reduce their working time under chapter IV, section 5, of the recovery act of 22 January 1985, and para. 4, third paragraph, keeps part-time workers bound by an agreement on the publication date of the Act of 18 May 2026 outside the part-time restriction. The condition mentions only 'part-time restrictions (para. 4)'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add the exclusion of workers in a working-time reduction under chapter IV, section 5, of the Act of 22 January 1985 and the transitional rule for part-time workers with an existing agreement.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-507ce632e278c8bd3e3a9d41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e3eef37f1c437e07ceb8fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51ce779de9f4a93954cf8def",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df8bf2bbf90f3a6131585f5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1c160fcdf42a9afa201be99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8376d1754d4c32ad1275def3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-777b6cbeaf69a9d8960a0eaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aed6f064a130d2550d5d5ae8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 31 July 2023, art. 2 (2023 scheme of 120 extra hours; not archived)",
+        "Act of 18 May 2026 on voluntary overtime (amending act; read only as consolidated in the Labour Act and the 2015 Act)"
+      ],
+      "attestation": {
+        "propositionSha256": "1a1dbbb55736b560aba5b8217e74fedcca9d88ba0d817b6bb28ea1baebe1b368",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer (PC 124) can use the 240 hours of Labour Act art. 25bis; the 360-hour art. 31/1 part is correctly limited to PC 302 employers with a registered cash system.",
+        "blind": true
+      },
+      "notes": "29deg (KB 9 July 2026, in force 1 April 2026), Labour Act art. 25bis and 2015 Act arts. 31 and 31/1 (Act of 18 May 2026) read in their consolidated wording; the deduction rules match. Archived Justel text is updated to 17 July 2026; amendments published after that date could not be checked."
+    },
+    {
+      "propositionId": "lk-373f9a2c-9771-44ae-ae41-87b60fc6f60c",
+      "inputSha256": "f5a9eadc690cba5b84adf41496b441a3cc5ed02cc17a53e18704ad2b739dcd22",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "In para. 2, 1deg the requirement that the employer grants the cheques to all workers or to a category of workers is attached to the written individual agreement ('in een geschreven individuele overeenkomst voorzover...'); the condition reads as if it also qualified the collective agreement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Granted by a sector or company collective agreement or, where no collective agreement can be concluded, by a written individual agreement provided the employer grants the cheques to all workers or a category of workers.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-086894168c50d100063a6252",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baae330effe622dcc1d59cd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97ef76e6d7bee5e8980722f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a2eaf8e54e41145fe7ae473",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 12 October 2010 on recognition of issuers of electronic cheques (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "f5a9eadc690cba5b84adf41496b441a3cc5ed02cc17a53e18704ad2b739dcd22",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any employer in the private sector, including a construction employer, may grant sport/culture cheques; the art. 19ter conditions apply to it.",
+        "blind": true
+      },
+      "notes": "Art. 19ter paras. 1-3 read in full, including the 2024 amendments; EUR 100, 15 months and the anti-substitution rule match. Archived Justel text is updated to 17 July 2026; amendments published after that date could not be checked."
+    },
+    {
+      "propositionId": "lk-47b5a245-85d7-4b93-bd9f-6cc4c5332ea0",
+      "inputSha256": "9f0a3b6bd26952d63ecdda473de51e576306dabcd7634592fa6cb04255e88415",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1a03987f0fcd1779cbad0fe0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb6fb816db3882f98639f59a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-924ca065a71c2eff464a7f86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a31a584f4573ce60e450b40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61fa96a73ab94f3a3e1a2c40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a97b94481197ca328fd9bbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1db650a292943829f78b95a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9f0a3b6bd26952d63ecdda473de51e576306dabcd7634592fa6cb04255e88415",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any employer owing RSZ contributions, including a construction employer, may request a payment plan under arts. 43octies-43decies.",
+        "blind": true
+      },
+      "notes": "Arts. 43octies and 43decies (KB 1 December 2016, in force 1 November 2016) read in full; 12/24 instalments, ten-day first payment, registered-letter effect and the exclusion of debts under legal action match. Art. 40bis of the Act shows entry into force 'onbepaald', as the proposition says. Archived Justel text is updated to 17 July 2026; amendments published after that date could not be checked."
+    },
+    {
+      "propositionId": "lk-55bab137-79b8-4951-8d4d-8d053fce4ad9",
+      "inputSha256": "c898d15ac6b28a771051f3f41d1c496f1993e912cbffc96106707a1fd59bc103",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d34f6e5d72c90a30c98b5148",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97ef76e6d7bee5e8980722f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140429cdeb48216b26b267fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e3eef37f1c437e07ceb8fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-086894168c50d100063a6252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d841aa0e232cf1ca917ff7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45c406120bd821f8a5a285e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c6c2126877ad1e46e68d0f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 12 October 2010 on recognition of issuers of electronic cheques (not read)",
+        "PC 124 meal-voucher collective agreements (referred to only through other propositions)"
+      ],
+      "attestation": {
+        "propositionSha256": "c898d15ac6b28a771051f3f41d1c496f1993e912cbffc96106707a1fd59bc103",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers commonly grant meal vouchers under sector or company agreements; art. 19bis applies to them as to any employer.",
+        "blind": true
+      },
+      "notes": "Art. 19bis paras. 1-2 (1deg-10deg) and art. 20 para. 2 read in full; EUR 8.91 (KB 10 November 2025, in force 1 January 2026), EUR 1.09, 12 months and the reconciliation deadline match. The consequences of too many or too few vouchers (2deg) are not stated but not misstated. Archived Justel text is updated to 17 July 2026; amendments published after that date could not be checked."
+    },
+    {
+      "propositionId": "lk-6700902e-a79d-45b2-b2df-d7b454b2a85b",
+      "inputSha256": "10b6765e01340ad7e96e7f5d98d20e2d0e3ceb0c4f8946ae7854900388692159",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-89ccd63258b6fef933823e7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4052f233f16758b1d6c0ecc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34489f698b34797ddbda425a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "10b6765e01340ad7e96e7f5d98d20e2d0e3ceb0c4f8946ae7854900388692159",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The working-day definition applies to every employer under the decree, and its exclusion of construction compensatory rest days concerns construction employers directly.",
+        "blind": true
+      },
+      "notes": "Art. 24 (KB 10 June 2001, in force 1 January 2003; art. 17bis carve-out 2005) read in full; categories, formula, rounding and quarter rule match. Archived Justel text is updated to 17 July 2026; amendments published after that date could not be checked."
+    },
+    {
+      "propositionId": "lk-6d677893-398b-49d7-bfc4-69ba690ffaf4",
+      "inputSha256": "42a08e0b244eb9daf25ac53c09afb38a1afc0d5eeab021107a986b90ae3365bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6185e1d8e3c6196925cadc90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a267ed9c0bc49212df1983b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3436fe5c8bfbd526be0c314a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d55a6c89da9a5d2e403de7b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c424468e1643dea8a25f1f9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb61bc59121d1554434762b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec942b7da81af09616be6777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72248895191518327206ee67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c2bea17a663b6ab564b6d45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 29 June 2014, art. 3 (transitional provision, 'Zie ook art. 3'; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "42a08e0b244eb9daf25ac53c09afb38a1afc0d5eeab021107a986b90ae3365bc",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers train apprentices in alternating training; the definition and the art. 4 limitation apply to them.",
+        "blind": true
+      },
+      "notes": "Art. 1bis (in force 1 July 2015), art. 4 and art. 3 (6deg and 7deg shown removed by KB 15 October 2017) read; the six cumulative criteria and the age-18 limitation match. Archived Justel text is updated to 17 July 2026; amendments published after that date could not be checked."
+    },
+    {
+      "propositionId": "lk-8141b1c7-7adf-4832-88bc-77251c81cc7a",
+      "inputSha256": "08536f64ce5285decc7a2232c1e99291482ec2d1267b6f7676e3d6731bb34c3d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-105cdcc27d1557d8fa0ea296",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d79049d3254b2f748d06979",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a038692009c04d63cc8e40c1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "08536f64ce5285decc7a2232c1e99291482ec2d1267b6f7676e3d6731bb34c3d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every employer that owes art. 19 para. 2, 2deg termination indemnities or wage arrears, including a construction employer.",
+        "blind": true
+      },
+      "notes": "Art. 35bis read in full in the wording amended by KB 14 April 2026 (in force 2 May 2026); both deadlines, the rate rules and the social-secretariat terms match. Archived Justel text is updated to 17 July 2026; amendments published after that date could not be checked."
+    },
+    {
+      "propositionId": "lk-85759b59-f961-4a32-afc8-8ff7c0abd0ab",
+      "inputSha256": "3f8890472bb48572c44e084c626525f321bcc31f5fb6e0c4872ac894c93e28aa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The 23deg carve-out for workers with a mobility allowance or mobility budget has its own exception: the benefit stays outside wage in the case of art. 9 para. 3 of the Act of 30 March 2018 and art. 10 para. 3 of the Act of 17 March 2019. The proposition gives that exception for 16deg (exceptions/2) but not for 23deg.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "'... except for workers with a mobility allowance or budget, save in the cases of art. 9 para. 3 of the Act of 30 March 2018 and art. 10 para. 3 of the Act of 17 March 2019.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7c6c2126877ad1e46e68d0f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc2c13f68cc4a54755c32192",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99e3eef37f1c437e07ceb8fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25a8179ba551549e9cd8cd68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0199aad19163c6614d95807b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a29e578759fe9b9f38cadd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3beb6097257dd149d3c9ea06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12bb1b8457a9f93db05595e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4df1edfe35f129b667a03ebb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-507ce632e278c8bd3e3a9d41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29ce69903a2d0c7516f60a93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd51554872b45db48da56b40",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Income Tax Code 1992 art. 38 para. 1, first paragraph, 14deg a) and b) (not archived; the vehicle and company-bicycle descriptions rest on FPS Finance notices)",
+        "Act of 30 March 2018 (mobility allowance) and Act of 17 March 2019 (mobility budget), arts. 9 and 10 (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "3f8890472bb48572c44e084c626525f321bcc31f5fb6e0c4872ac894c93e28aa",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer paying the PC 124 bicycle allowance or providing a company bicycle falls under 16deg and 23deg.",
+        "blind": true
+      },
+      "notes": "16deg and 23deg read in the consolidated wording (KB 31 January and 21 March 2024, in force 1 January 2024); base amounts, rounding rules and the art. 178 para. 3 coefficient match; FPS Finance amounts correctly kept as tax guidance and the indexed RSZ amount left unknown. Archived Justel text is updated to 17 July 2026; amendments published after that date could not be checked."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17,
+      "detail": "exit 0; no errors, warnings only for unrelated propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6240 records, 162 edges: 0 errors, 4 warnings (unrelated), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  },
+  "notes": "Blind initial review from the bundle and the archived passages; no results, research-results or pilot files opened. Claim fence 402."
+}

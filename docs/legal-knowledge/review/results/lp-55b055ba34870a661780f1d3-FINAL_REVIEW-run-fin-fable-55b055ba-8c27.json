@@ -1,0 +1,1155 @@
+{
+  "schemaVersion": "1.0.0",
+  "protocolVersion": "1.0.0",
+  "packageId": "lp-55b055ba34870a661780f1d3",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Fable",
+    "sessionId": "run-fin-fable-55b055ba-8c27",
+    "assignedBy": "orchestrator-session_01J1edSHpbsmeEQRfwcwy69y"
+  },
+  "baseCommit": "b310b235babf85e13cf07bec0603bb318fa37bfd",
+  "startedAt": "2026-12-10T15:05:40Z",
+  "completedAt": "2026-12-10T15:10:37Z",
+  "assigned": [
+    "lk-967f1df8-7ac8-4563-b2f0-690eba381d53",
+    "lk-20919dea-8500-4819-9a2e-71005602170c",
+    "lk-5654ec6f-922a-4032-b790-9da26377e845",
+    "lk-8d7baf6b-7460-4915-a0c6-1e3b01f91630",
+    "lk-cf89ab43-cf9f-41dc-9a4a-80ceeb34b4d6",
+    "lk-38d3de0b-d1fb-4004-ac00-42b3322d7405",
+    "lk-93775fe1-ceef-4825-9d10-0a111c8e9360",
+    "lk-afe1853b-9049-4d80-aa73-173dbe78ea04",
+    "lk-f63431b6-3151-4d97-b396-72b7e7b1a205"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-967f1df8-7ac8-4563-b2f0-690eba381d53",
+      "inputSha256": "354c0ae498dee91ae90627513b4d1c1c0df5e05f01825e88488cf950f6f88b3d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "explanation": "The record states RSZ/FOD WASO guidance (1 April 2027) against the royal decree of 16 September 2026, art. 8 (1 January 2027). I read the full Justel text of that decree and Programme Act 2026 arts. 129 and 131 ('uiterlijk op 1 januari 2027'); committee report 56-1378/024 and bill 56-1378/001 contain no '1 april 2027'. The conflict is real, shown with both readings and source hierarchy, labelled guidance in title, actor and timing, and is not resolved by any archived legal text. It stays an explicit unknown for the company's administrator and the open-question register.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e3", "e28", "e29"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the conflicting start dates are 'recorded' but names no register entry. The open question that holds it is Q-a3193671-d875-40d7-b64e-74d1e3040143 (Belgian adapter onboarding: instrument behind 1 April 2027 unknown; January to March 2027 gap).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name Q-a3193671-d875-40d7-b64e-74d1e3040143 in the conflict limitation."
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title gives works in immovable property of EUR 500,000 or more with cleaning excluded, but leaves out the delivery of ready-mixed concrete, which the cited sentence (e3) puts in the same scope. /conditions/0 states it, so the meaning of the record is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add 'and delivery of ready-mixed concrete' to the title or leave the title shorter and point to the condition.",
+          "evidenceIds": ["e3"]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Guidance on who registers and when is held together with the REST user guide's message content, channels and 10-minute acceptance limit, the 30-day error-reporting practice and the Beswic reading. Independently changeable statements; recorded in the last limitation as a possible split that was not made. No claim is wrong because of it.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "id": "f5",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/timing/1",
+          "explanation": "The memorandum sentence (e30, e31) stands in a paragraph describing the principle already changed for cleaning and removals, followed by 'Deze maatregel wordt nu uitgebreid naar werken in onroerende staat'; its wording is 'at each moment of start and end of the activity'. The claim's summary is acceptable and marked as preparatory text.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e30", "e31"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c43acfdf6305fef06f305ec1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0641e6d451465f0caf204963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf8629313e90e92cfb2937d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73690db743d47a0ba420829d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4edcc0eb2095a8d3b70bae2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adb995d376d6050a86c68b41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e269421b5f32aa4a895c40c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-487602b358727ca124d4c4dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a5c618601d342f94901b74c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfa84f645166527572e18812",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-907c9b5d1e34a8a465c4765a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2eb271f344e826ff4c94173c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcc6baffc68bf812b21c946c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97a1cba0740e7e32089681ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e07971dba20d4822bfd7ac02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dba88609328825894a05e79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b278fda4a3de262f73aafe01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04779ecbd71dc9f6868c6033",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9c319f46a54253e2f99066f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c94717b14946d7c5d8bf3b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04504bc7505f89f235039925",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e443d6b05121348681387164",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2d5dd83c742baa894a3013d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1ece5c8a28d3fb7504db1c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a963f7f824dae890095d9816",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1926ae2ebd268f41dcf50512",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f50e2c9980143797eee9e2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8682cab9d0bf2bdcb82cb559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72772a730fffdeb02506a31c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-382351b3d3131cc0fede9024",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4bdfe12e05e792dfd89132c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc486dba6e7deb19aa02d81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17a42a1dbe7ff4068b314c8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-159ec6f84c25fb86a640d588",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14de450289fcedef93825c7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "welfare-act-1996 arts. 31bis to 31sexies (consolidated): described in the limitations, not in the packet and not read in this session",
+        "rsz-checkinatwork-rest-openapi-1-4-1: no indexed passages, not read",
+        "nar-advice-2465-attendance-registration, hrpbw-advice-281-check-out-construction, council-of-state-advice-79084-checkinatwork-2026-04-15, rsz-checkinatwork-portal, rsz-checkinatwork-citizen-page, liantis-checkinatwork-postponement-2026-09-11: cited only in limitations, not read",
+        "No legal instrument setting 1 April 2027 is archived; none was found"
+      ],
+      "registerLinks": [
+        "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
+        "Q-a3193671-d875-40d7-b64e-74d1e3040143"
+      ],
+      "notes": "Formal review: read every cited passage of the RSZ employer page, 'who' page, leaflet, Working in Belgium page, Beswic article, REST user guide 1.4, committee report 56-1378/024 and bill 56-1378/001, plus the full royal decree of 16 September 2026 and Programme Act 2026 arts. 129 and 131; each claim matches its quote, guidance is labelled as guidance, and the initial MINOR findings (title scope, employee-only error reporting) are resolved. Applicability checked: yes — as guidance for works in immovable property of EUR 500,000 or more excluding VAT, which covers a construction company; the legal start date (1 January 2027 in the decree against 1 April 2027 in guidance) is an unresolved conflict and no obligation is validated by this record."
+    },
+    {
+      "propositionId": "lk-20919dea-8500-4819-9a2e-71005602170c",
+      "inputSha256": "f3360ff9f3b39c05a3ed34e7bfc52db46ea24110014199d99274b446f9242ef9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Three rules of proposed art. 31septies are in one record (inspectors' and institutions' access, communication to foreign inspection services, delegation for consultation by site actors). Accepted as a background reference to bill text; the limitations give the current state of paragraph 1.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "The bill text opens 'without prejudice to art. 14 of the Crossroads Bank Act of 15 January 1990' and limits consultation under 4° to 6° to 'the exercise of their tasks relating to the site'; the action leaves both out. Not material for a background reference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fabb9ea35eb692d7109edf93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c020a246d0b245b7d3fba42c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d037db8a1061f73b9c62fb7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-719b8592e071d3428bcef9b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c74bc426594fc00257ceb62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85c2dba64e4410dc3f6f2e86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9ca07d7a9c79f450a1c3afc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eddf8dc2ad33f508b1def90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-515e119f883aea33f7932606",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "welfare-act-1996 art. 31septies (consolidated), programme-act-2026 art. 128, royal-decree-2014-02-11 arts. 14 and 17 and the RSZ/NAR texts named in the cross-check limitations: not in the packet, not read"
+      ],
+      "registerLinks": [
+        "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
+        "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd"
+      ],
+      "notes": "Formal review: read bill art. 12 (proposed art. 31septies, PDF pp. 38-39) and the memorandum on art. 12 (pp. 19-20) in both languages; actor, modality (may consult, exchange, use; King determines), the prior authorisation, the Council of Ministers decree after the privacy commission's advice and the six listed consulters match; initial findings resolved. Applicability checked: no — parliamentary bill text of 2013, background only; the current consolidated art. 31septies was not read in this session."
+    },
+    {
+      "propositionId": "lk-5654ec6f-922a-4032-b790-9da26377e845",
+      "inputSha256": "c63c6b52d7eac0d50f41539c403dd1bd14b362a676e806e40429a18187543a76",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Item (a) is rendered as 'building or having built for its own account in order to sell the property'. The text is 'effectue ou fait effectuer pour son propre compte des travaux visés au § 1er, 1°, a), afin d'aliéner ensuite en tout ou en partie' / 'vervreemden': carrying out or having carried out the § 1, 1°, a) works, in order to dispose of the property. 'Sell' is narrower than 'aliéner', and the a) qualifier is given for (b) only. The category meant is clear.",
+          "resolution": "OPEN",
+          "proposedCorrection": "(a) any contractor who is its own client, that is who carries out or has carried out for its own account works referred to in § 1, 1°, a) in order then to dispose of the property in whole or in part.",
+          "evidenceIds": ["e1", "e10"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "The 'vijfde lid' / 'zesde lid' divergence in the 2024 exclusion is recorded as open for a human reviewer with the Gazette texts; it does not touch the bill-text claims.",
+          "resolution": "BOUNDED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ebd362fb1cd8f44a34dc4e57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a50088125dbae02b75e66ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-065fbcaee2f2b924d1cd7453",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa8f6e21ec2c4a1534a3052f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25aeb60f50ddd24fa46afff4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb962a39b21e1779f50d1ad1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bee544de8e7c9f546bf7bac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-288761481dea5a42ace13bdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35a48c8d266ef13e653ab1cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4d7af14796e85cf4f061236",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d729e93dd7714a42844520fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f8f03a2be305ce6318ae767",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa45bc888d690c3544b6d9a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51f87849a6b8bfed755d8674",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f1a6b72d9902b3b0a5294fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a9f5a248ae3763f398aac1d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "social-security-act-1969 art. 30bis § 7 (consolidated), joint-committees-royal-decree-1971-02-09 and rsz-catena-chain-declaration-faq: cited only in limitations, not read",
+        "RSZ interpretation note on § 7, fifth paragraph: not archived"
+      ],
+      "registerLinks": ["REG-8bdcdf61-234c-4ec6-9741-8523cefe7819"],
+      "notes": "Formal review: read bill art. 2, 2° (PDF p. 31), the memorandum on art. 2 (pp. 9-11), the avant-projet art. 2 (pp. 23-24) and the annex coordinated text (pp. 52-53) in French and Dutch; the three assimilated categories, the memorandum's stated purpose and the drafting change from 'professionnel du secteur immobilier' to 'entrepreneur' are as claimed, and the initial scope finding on (b) is resolved. Applicability checked: no — parliamentary bill text, background only; the current consolidated art. 30bis § 7 was not read in this session."
+    },
+    {
+      "propositionId": "lk-8d7baf6b-7460-4915-a0c6-1e3b01f91630",
+      "inputSha256": "c40b2f35dd3deaf946c7ebb8f16a29e9c4bdc058c760dfc3542a550d80cd4889",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The parenthesis on what chapter III contains (art. 6ter prior declaration, repeal of arts. 21, 2° and 23, 3°) has no quote among e1, e2, e3, e5. I checked it in the archived PDF: chapter III runs from art. 3 (art. 6ter) through arts. 4 and 5 (the repeals) to art. 14, so the statement is true but uncited.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a quote from bill art. 3, 4 or 5 (PDF p. 32) as evidence for the parenthesis."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Bill art. 16, § 2 names chapters II and III while § 1 fixes 1 January 2014 for chapter II; the action gives § 2 for chapter III only, following the memorandum. The inconsistency is stated in the limitations with the adopted Act's art. 16 (1 January 2014 and 1 April 2014), which I read.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d51a88beb71dba4e3345bcbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50ffcf6b9ba5a07808ef478a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85330ec90ba1a647764d614d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cd8685ab303c5014178e295",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6301fd7b46d18a4f5bfae86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb0f785fe868cc05f65fbf28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e41a0586297e37c9c4580a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b358518c0823e9567c47da15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5418dee14aac38f4d65cd35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e580e6cb367a2b33e83e626",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "welfare-act-1996 annotations, royal-decree-2014-02-11 art. 18 and beswic-check-out-at-work-2026-10-09 passage p-2dba88609328825894a05e79 as cited in limitations: only the Beswic passage was seen (in another packet)"
+      ],
+      "registerLinks": [
+        "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
+        "REG-8bdcdf61-234c-4ec6-9741-8523cefe7819"
+      ],
+      "notes": "Formal review: read bill art. 16 (PDF p. 40), the memorandum on art. 16 (p. 22) and on art. 8 (p. 14), the chapter III articles 3 to 6 in the PDF, and art. 16 of the adopted Act of 8 December 2013; the dates, the actor split (bill for chapter II, King for § 2) and the memorandum statements match, and the initial scope and actor findings are resolved. Applicability checked: no — parliamentary bill text, background only; the adopted Act sets other dates (stated in the limitations)."
+    },
+    {
+      "propositionId": "lk-cf89ab43-cf9f-41dc-9a4a-80ceeb34b4d6",
+      "inputSha256": "ba354b682b2059a84d9319c84fbad1ba4496688182c163862f6d45998830f5ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action joins the new definition of works, the new art. 6ter and the two repeals. Independently amendable, accepted by both initial readings as background for the single-declaration aim and stated in the last limitation.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "The description of art. 21, 2° as the prior notice of site opening has no direct quote (e11 quotes only the repeal; e15/e16 refer to 'l'avis préalable visé à l'article 21, 2°'). I checked the annex text of art. 21, 2° in the PDF ('communique à l'autorité désignée par le Roi, avant le début des travaux, un avis préalable à l'ouverture du chantier'): the description is right.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally add the annex wording of art. 21, 2° as evidence.",
+          "evidenceIds": ["e11", "e15", "e16"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/5",
+          "explanation": "Whether the art. 30bis declaration discharges the separate prior notice of royal-decree-2001-01-25 arts. 45 and 46 is stated as unsettled by the archived texts; kept as an explicit unknown, not answered here.",
+          "resolution": "BOUNDED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7d400e28cd846aa34c2305f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7572f537ea41a4a3ef9f995",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2624dbdeef7e7f6b5b70c25d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89da4db7a0f16d4de349b084",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-167fcf30754e7be16126880c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa8f6e21ec2c4a1534a3052f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25aeb60f50ddd24fa46afff4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-288761481dea5a42ace13bdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c2191cd7f824baff8e07e48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-523d48ea031aefb9daa79f4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a5e3ba4d8413c9ec7228e8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e626b9242284e2b317d1823b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d358aa374746869ddce0486",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d95cb4517bc33386d9d5e22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebd362fb1cd8f44a34dc4e57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a50088125dbae02b75e66ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f9d2040dcd2634bf5589203",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98409e6a1e3e24cd923e09ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6be2b8f492ffc34a249d78f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e6439f2b8b9abc5be29cc9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6738961770472e1ba698b869",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35a48c8d266ef13e653ab1cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4d7af14796e85cf4f061236",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85330ec90ba1a647764d614d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cd8685ab303c5014178e295",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72a43bd6128175722151b9e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5703dec74153ecb52059d5ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-432568414b0f1b3517f4fc76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edf91a6ad4f71ce05af26898",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f11ff6af5f09a1cdc21e01a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17b596c56bad6a0a06909ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab2ccc55f79bef536cbb667c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-799cac4ddeaca6968140a77f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68540b305e1ed5ccdc4907be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b4860ec83b64236d8c7490c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "welfare-act-1996 art. 6ter, social-security-act-1969 art. 30bis, royal-decree-2007-12-27 art. 30, royal-decree-2001-01-25 arts. 45 and 46, rsz-catena-chain-declaration-faq: cited only in limitations, not read"
+      ],
+      "registerLinks": ["REG-8bdcdf61-234c-4ec6-9741-8523cefe7819"],
+      "notes": "Formal review: read the summary (PDF p. 3), the memorandum on arts. 2 to 5 (pp. 9-12), bill arts. 2 to 5 (pp. 30-32), the avant-projet art. 2 and the annex texts of arts. 30bis, 21 and 23; the definition of works, art. 6ter with its three paragraphs, and the separation of the repealed notice (art. 21, 2°) from the repealed royal power (art. 23, 3°) match the text, and both initial evidence findings are resolved. Applicability checked: no — parliamentary bill text, background only; whether one declaration discharges the 2001 decree's prior notice is unsettled and the current law was not read."
+    },
+    {
+      "propositionId": "lk-38d3de0b-d1fb-4004-ac00-42b3322d7405",
+      "inputSha256": "edb5b93f1641489125e6e214707ab3bf3188aac121cc4a8f7e806831617a06ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'which the sender does not supply' is not shown by the cited passages (e12 to e15 describe the read-back response and the consultation table); it needs the request description of the REST guide, which is not cited. The claim is guidance used as corroboration, not a condition of art. 8, and 'this matches the decree's derived information' is the author's inference; both are labelled as guidance.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Drop 'which the sender does not supply' or cite the request field table of the REST user guide.",
+          "evidenceIds": ["e12", "e13", "e14"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/1",
+          "explanation": "1 January 2027 comes from art. 8 of the royal decree of 16 September 2026, which I read in full (only art. 4 touches art. 8 of the 2014 decree). Guidance gives 1 April 2027; the last limitation points to lk-967f1df8 and the open-question register. Default from the legal instrument is right.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e10", "e11"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "The 2014 decree is read in a consolidation updated to 19 December 2022 and the 2027 wording is reconstructed from the amending instructions; amendments between those dates were not checked. Stated as a limitation.",
+          "resolution": "BOUNDED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-05589211e3b61fe065fc616f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d09c68cacab759c5260617ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc87c613fed49858e80450a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8277d5f64c7644bb84f890c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f546d0b63c25d6d5a5e07ee9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ee23068a98e01805696b683",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5b36c8d95586fed9cdd8a1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98b23182f24e79625c7b15d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50448e0cddc6d6b5e135d684",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68ff7c556e98df0f784ab6a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49fb52ccdb1b96151cf17087",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22a7fc9a1fe8fc55b1ac4e79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08256e122ca28d6ea4e0212b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4d9f8f7caa2883fb6a3ebde",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "welfare-act-1996 art. 31bis (scope and threshold of the registration duty) and programme-act-2026 arts. 124 to 131 other than 129 and 131: not in the packet",
+        "A Justel consolidation of the 2014 decree as from 1 January 2027: does not exist yet according to the record",
+        "royal-decree-2026-09-16 (Gazette excerpt): not read; the Justel text of the same decree was read"
+      ],
+      "registerLinks": ["REG-2c4bad74-a7af-4510-89b3-81d0c6065a48"],
+      "notes": "Formal review: read arts. 7, 8 and 9 of the royal decree of 11 February 2014, the whole amending royal decree of 16 September 2026 (arts. 1 to 9) and the cited RSZ guide passages; the derived data, the list of capacities, the placing of the art. 10 sentence in the anticipatory case only and the replacement of point 6° from 1 January 2027 match the text, and the initial findings are resolved. Applicability checked: yes — art. 8 itself concerns persons working on temporary or mobile construction sites; which sites fall under the duty is set by the Welfare Act, not read here, and the 2027 wording awaits a consolidation."
+    },
+    {
+      "propositionId": "lk-93775fe1-ceef-4825-9d10-0a111c8e9360",
+      "inputSha256": "a9498491e5e692e3b34e6647e2f40b29b774425957240156439c0cc416e568ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "The record is limited to the commencement of the cleaning decree and says the persons and activities are defined in the Programme Act of 26 December 2022, not in this source, and that it must not be transposed to construction sites. The RSZ FAQ's 'definitively enters into force on 1 May 2025' is recorded as guidance against art. 13 and does not move the date.",
+          "resolution": "BOUNDED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-971fc297d1ed247a2000ce8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f28e9376a85a3ca085e3fd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-287fe3173ff59e845a0b5e40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-930ded451a7a0f02c3f5c921",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbf311161c031ea68e7eb3f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5818f45a79f5b339e9ffdf82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-347c4f7d87d464b6cf420a08",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "programme-act-2022-12-26 arts. 22, 23 and 48, social-penal-code-2010 art. 137/3, rsz-ciao-employer-page passages on cleaning and rsz-checkinatwork-faq-2025-10-15: cited only in limitations, not read",
+        "VAT Code art. 19 § 2: not archived"
+      ],
+      "registerLinks": ["REG-2c4bad74-a7af-4510-89b3-81d0c6065a48"],
+      "notes": "Formal review: read the title block, table of contents and arts. 12 to 14 of the royal decree of 15 May 2024; art. 13 and the Justel header both give 1 September 2024, the title passage names arts. 24, 25, 31 and 37, and the initial evidence finding on the actor is resolved. Applicability checked: no — the decree concerns cleaning presence registration; its scope lies in Programme Act 2022 arts. 22 and 23, which I did not read, and the record itself says not to transpose it to construction sites."
+    },
+    {
+      "propositionId": "lk-afe1853b-9049-4d80-aa73-173dbe78ea04",
+      "inputSha256": "317a360e88b4a10468a64e1d06f045a0a52a5aa49745637a587f223145fa91d4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "One record holds three versions of art. 154bis, the ceilings, exclusions, cap, the art. 63/19 rates and their history, the withholding decree and fiche guidance (54 quotes). Hard to amend one part alone; recorded in the last limitation with a proposed split that was not made. Every part I checked is correct against its quote.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The first category in all three versions is workers 'onderworpen aan de arbeidswet van 16 maart 1971' and employed by an employer subject to the Act of 5 December 1968; the actor gives only the second half. HR Rail is a separate third dash, folded here into 'listed public companies'.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add 'subject to the Labour Act of 16 March 1971 and' before 'employed by an employer subject to the Act of 5 December 1968'.",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'Income-2025 version (governs overtime performed before 1 January 2026)' is wider than the text shows: this version is the wording for income year 2025, with its third paragraph applicable from 1 July 2025; earlier income years had other wordings (the archived historical versions show a different third paragraph and, in one, 220 hours). What the sources show is that the income-2026 text applies to overtime performed from 1 January 2026.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say 'Income-2025 version (income year 2025; the income-2026 text applies only to overtime performed from 1 January 2026)'.",
+          "evidenceIds": ["e4", "e10"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "Overtime performed in 2025 and paid in 2026 is not settled by art. 154bis; the record says so, separates the legislation from the fiche notice and annex III, and draws no rule from it. Kept as an explicit unknown.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "id": "f5",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/quantities/1",
+          "explanation": "Art. 63/19 KB/WIB 92 refers to 'artikel 154bis, vijfde lid', which is the sixth paragraph in the income-2025 consolidation; noted in the last limitation, rates unaffected.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e37"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9a454a626b374c263eaa3d4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd5564e7bd99a335b4e4526d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d5df833993fc858c5ad4607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35121709d459f320b5bdbdd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f51c4d254188891ed8d1d75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-980a8e01e7306a54855f5784",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff31efde1626f3f3401068be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcde47aa5ecb7c400c805c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-811de9cd5127e512dff09065",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08acbc123e5fd3613dc8e95c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2303f7ae247ef50a738430c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-668fec4074fd33185ff93162",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46ae91778c1f0d43b9a1cf44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8c16bfe77501d07fd9d988e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a0f78537c8ef18cce341fa8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04f4eae0bc2ba70c50e1eb45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-594274be144c094d750e107e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfb5cfa4366023ef50f94122",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5d637cd1f7eee6062f5dcbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fb3f1f5d5fac5b4c7af032b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c83fc3f5589388ce99b2bdee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddf9b30fa8128f7e76ddc784",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af2abed6f4c83e0e998ef3cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c1bac979f2179df77bb909f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e0078011b25912abfd88bcb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bea7f67a54af61edaa9fa887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94a0dd1733abe485aebb82e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12d0667663bae88f93a24b65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a00610c43514f7df964ca2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16ff33c3d635299451d6792a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8423a37abc00e5bb73bf12d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26242d071d76b898b7a76723",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cd3794a56b5bb88120d330f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac076f2346391004b686c29e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b2ba3b985205b4e593fb1a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68a1bc1ff81acf5fdabf13a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8ec13402d2675427262e47e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-000a604e23270292a42cb06b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-904ed118342857aa267dceea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa294d72b998338a7615efe1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4a58f715d789a081de4b71c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d832065191867d7d9993b566",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-341cfb54b8a62127c6573d6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-099f1005484ad9b5a1718916",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 31 July 2023 (numac 2023044881): not archived",
+        "Act of 15 July 2026 (numac 2026005724), arts. 44 to 54: known here only through the FisconetPlus headers",
+        "Annex III KB/WIB 92 (itc-royal-decree-annex-iii-income-2025 and -2026), Belcotax brochures, circular 2026/C/88, art. 275/1 WIB 92, arts. 38, 155, 156 and 171 WIB 92: cited only in limitations or by reference, not read",
+        "Belgian Official Gazette texts behind the FisconetPlus consolidations: not read"
+      ],
+      "registerLinks": [
+        "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
+        "REG-f8914123-76ae-408a-ad42-755998d8c635"
+      ],
+      "notes": "Formal review: read the income-2025, income-2026 and income-2027 FisconetPlus versions of art. 154bis in full, two historical versions, Programme Act of 18 July 2025 arts. 65 and 69, the royal decrees of 18 August 2025, 12 December 2024, 3 June 2007 and 22 May 2017 (art. 7), art. 63/19 KB/WIB 92, the Acts of 23 March 2019 (art. 6) and 12 December 2021 (art. 18) and the fiche 281.10 notice; percentages, ceilings (130/180/280/360 and 180/280/360), 'to the extent' conditions, the paragraph count behind 'negende lid', exclusions and cap match the text, and both MAJOR findings of the initial reviews (effective rate in the title, income-2025 exclusions) are resolved. Applicability checked: yes — the article names art. 7 of royal decree no. 213 (construction joint committee) and ties the immovable-works and road/rail ceilings to the Welfare Act presence registration system; which ceiling a given employer falls under and the 2025-performed, 2026-paid case stay unvalidated."
+    },
+    {
+      "propositionId": "lk-f63431b6-3151-4d97-b396-72b7e7b1a205",
+      "inputSha256": "7ebab913e5988298854032604763473741e133794afaaada7cfe032c8323f7e5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The definition of works (art. 2, 1°) and the assimilation to the contractor (art. 2, 2°) are independently amendable and have diverged since (Act of 15 May 2024 on the assimilation). Kept as one record and stated in the last limitation.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Assimilations a) and b) are limited in the text to 'de in § 1, 1°, a) bedoelde werken'; the action says 'the works' and 'works' without that qualifier, while giving it for c). The quotes e4 and e5 are cut around the unreadable section signs, so the qualifier is not in a quote either.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Say 'the § 1, 1°, a) works' in both a) and b).",
+          "evidenceIds": ["e4", "e5"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "Art. 2, 3° (replacement of § 9: the King's limits and the exclusion of b) works from them) is not claimed here; the action mentions § 9 only as part of the reach of b). The Gazette erratum of 4 April 2014 is not archived, so whether it touches art. 2 is unknown.",
+          "resolution": "BOUNDED",
+          "missingSource": "Erratum, Belgian Official Gazette 4 April 2014, ed. 2, p. 29282"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a136d7fea7a45ddb4588105c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa38bac53d8adf9100f616be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8254dc035bf2edfce7a8f664",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-684e757d7515ff91cb3daf66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dad4c71f48f81b06a2585811",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1a5018998a2debb80b4a6d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Erratum of 4 April 2014 (B.S. ed. 2, p. 29282): not archived",
+        "social-security-act-1969 art. 30bis (consolidated to 2 July 2026), Act of 15 May 2024 art. 205, joint-committees-royal-decree-1971-02-09, programme-act-2022-12-26 art. 22 and rsz-catena-chain-declaration-faq: cited only in limitations, not read"
+      ],
+      "registerLinks": [
+        "REG-8bdcdf61-234c-4ec6-9741-8523cefe7819",
+        "REG-d2071c64-671b-403c-ba2f-cf46b0781181"
+      ],
+      "notes": "Formal review: read arts. 1, 2, 3, 15 and 16 of the Act of 8 December 2013 (Justel); the replaced definition of works (a and b, b for §§ 7 to 9), the three assimilated persons for § 7 and the commencement of art. 2 on 1 January 2014 match the text, the initial evidence finding on a) is resolved and the earlier review note naming § 9 is withdrawn (review is null). Applicability checked: no — this is the 2013 amending act; a construction company is a contractor of art. 20 § 2 works, but the current consolidated art. 30bis, amended since, was not read in this session."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "compare packet digest line with assigned final digest (9 items)",
+      "result": "PASS",
+      "detail": "all 9 match"
+    },
+    {
+      "command": "check every evidence quote occurs in its cited passage text in the packet (whitespace-normalised)",
+      "result": "PASS",
+      "detail": "all quotes found; every evidence id referenced by a claim"
+    },
+    {
+      "command": "git log -1 in WORKTREE",
+      "result": "PASS",
+      "detail": "HEAD b310b235, clean; packet JSON equals worktree file for the two records compared"
+    },
+    {
+      "command": "npm run check",
+      "result": "NOT_RUN",
+      "detail": "read-only review; no file changed"
+    }
+  ],
+  "effort": {
+    "wallSeconds": 297.0
+  },
+  "notes": "Final review of the revision at b310b235. All nine PASS: no CRITICAL or MAJOR finding is open. The two MAJOR findings of the initial reviews (lk-afe1853b title rate and income-2025 exclusions) are resolved in the text. No split, merge or supersession was made in this package, so there are no successor records or lifecycle edges to check; the split recommendations are bounded in limitations. Open MINOR findings are wording or citation points. The 1 January / 1 April 2027 start-date conflict (lk-967f1df8, lk-38d3de0b) is recorded with both readings and stays open in Q-a3193671-d875-40d7-b64e-74d1e3040143. Outside the packets I read: the bill PDF chamber-doc-53-3053-001 (chapter III arts. 3 to 6, annex art. 21), the full Justel text of the royal decree of 16 September 2026, Programme Act 2026 arts. 129 and 131, and text searches of committee report 56-1378/024 and bill 56-1378/001 for '1 april 2027'. The Opus final result was not read. Research quality control, not legal advice."
+}

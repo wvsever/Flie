@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-f72ac819-0c9d-4ad2-91b5-ade8b4e10002",
+  "kind": "obligation",
+  "title": "CRA affected-user notification",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-08eb28ef-900f-4ffa-bde0-51784be06bad"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-cyber-resilience-act-2024-2847",
+      "sourceSha256": "03c920d82dad1394b519cf57a01005f70723dd5dca1a936f38dc21bed83e7d51",
+      "passageId": "p-d9a2c1519d91f97512bc7eb3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Nadat de fabrikant kennis heeft gekregen van een actief uitgebuite kwetsbaarheid of een ernstig incident dat gevolgen heeft voor de beveiliging van het product met digitale elementen, stelt hij de getroffen gebruikers van het product met digitale elementen en indien passend alle gebruikers, op de hoogte van die kwetsbaarheid of van dat incident en, indien nodig, van risicobeperking en corrigerende maatregelen die de gebruikers kunnen nemen"
+    }
+  ],
+  "actor": {
+    "text": "Manufacturer",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Inform affected users and where appropriate all users of an actively exploited vulnerability or serious product security incident and necessary mitigation or corrective steps.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Awareness of active exploitation or serious incident.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Verify scope, commercial activity, role, Article 71 application dates and transitional provisions; no conclusion on Flie itself.",
+    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-08eb28ef-900f-4ffa-bde0-51784be06bad",
+    "propositionSha256": "cde446a0076cb183a0b37232d09b6b18655343054ac3545d9b0164a0bdc1dfbc",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: read Article 14(8) with Article 14(1)-(5) and Article 71(2) of Regulation (EU) 2024/2847; informing affected users, and where appropriate all users, of an actively exploited vulnerability or severe incident and of mitigations is quoted as written. It bears on the register's assessment and on the vulnerability handling in SECURITY."
+  }
+}

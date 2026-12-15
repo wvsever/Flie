@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-abfaf23c-446e-45a4-973e-e171f0f89b20",
+  "kind": "obligation",
+  "title": "Codex on well-being at work art. VI.1-48, § 2: where the assessment shows that a chemical-agent limit value is not complied with, the causes of the exceedance are identified without delay, measures to improve the situation are carried out immediately, and the situation is then reassessed",
+  "jurisdiction": "BE",
+  "regulatoryIds": [
+    "REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8",
+    "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-2279e403a9e7a055543df986",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Blijkt uit de beoordeling dat een grenswaarde niet wordt nageleefd, dan :"
+    },
+    {
+      "id": "e2",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-2279e403a9e7a055543df986",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "moeten de oorzaken van de overschrijding onverwijld worden vastgesteld en dienen er onmiddellijk maatregelen te worden uitgevoerd om verbetering te brengen in de situatie;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-2279e403a9e7a055543df986",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "moet de situatie vervolgens opnieuw worden beoordeeld."
+    }
+  ],
+  "actor": {
+    "text": "The employer (the article is worded impersonally).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Identify the causes of the exceedance without delay, carry out measures immediately to improve the situation, and then reassess the situation.",
+    "evidenceIds": ["e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "The assessment under arts. VI.1-47 and VI.1-48, § 1 shows that a limit value is not complied with.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Causes identified without delay ('onverwijld'); measures carried out immediately ('onmiddellijk'); reassessment afterwards.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Split on 2026-12-12 from lk-9db82bad-aa33-483d-8429-5f8ce5d09115 (research package rq-ae302a8c337df511aeab04d3ce98a31b).",
+    "Source: Codex on well-being at work of 28 April 2017, Justel consolidated Dutch text updated to 3 June 2026 (archived copy). Amendments after that date and force on 8 December 2026 were not verified. The extraction replaces the section sign, degree sign and some accented letters with U+FFFD; quotes avoid those characters.",
+    "Scope: book VI title 1 applies wherever chemical agents that present risks are or may be present at the workplace or an occupational activity involving chemical agents is carried out (art. VI.1-1, passage p-47958023bd3d7e37e64a6fc3); unlike book III title 1 it does not exclude temporary or mobile construction sites.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "review": null,
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-9db82bad-aa33-483d-8429-5f8ce5d09115",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: the exceedance follow-up of art. VI.1-48, § 2."
+    },
+    {
+      "type": "DEPENDS_ON",
+      "target": "lk-92ff03ca-5948-4b56-991a-df9ad8c525c9",
+      "evidenceIds": ["e1"],
+      "note": "Triggered by the result of the assessment recorded in the target ('Blijkt uit de beoordeling')."
+    }
+  ]
+}

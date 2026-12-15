@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-b7ab3df9-84d2-48a5-b79d-0a1934cc000d",
+  "kind": "threshold",
+  "title": "Industrial building alarm installation",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-632154b9-1590-46b5-90ea-d48b126b1246"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-27d6753db17f3229c5b9ca96",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Alle gebruikers worden tijdig op de hoogte gebracht dat er brand is en dat er mogelijkerwijs tot ontruiming van het gebouw overgegaan moet worden."
+    },
+    {
+      "id": "e2",
+      "sourceId": "fire-safety-royal-decree-1994",
+      "sourceSha256": "defd619b3f25f76ced77647f2f67b333294f7fc4f82b8643c4413b4ef87ab8cf",
+      "passageId": "p-27d6753db17f3229c5b9ca96",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De industriegebouwen met een oppervlakte groter dan of gelijk aan 500 m2 dienen daartoe uitgerust te zijn met een gepaste alarminstallatie."
+    }
+  ],
+  "actor": {
+    "text": "Industrial buildings with area of at least 500 square metres",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Provide a suitable alarm installation for timely warning of users.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Industrial building area at least 500 m2.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived Dutch consolidated Royal Decree. Confirm applicable annex, classification, permit date, exclusions, referenced tables, standards and fire authority interpretation. Missing table images must be consulted in the authentic publication. Not a design certificate.",
+    "Research only; no effective period established. Empty claim arrays do not establish absence of conditions or exceptions."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-632154b9-1590-46b5-90ea-d48b126b1246",
+    "propositionSha256": "fd451a27e223128a958d9fd82ccfdb7fdb752cc17c7eda221a0bcf7c9f5771bb",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: point 7.5 (alarm installation from 500 m2) read with annex 6 (industrial buildings, scope in point 1.2 and points 2 to 8) of the royal decree of 7 July 1994. It is a fire safety rule for industrial buildings a contractor builds or a company uses, which fits the fire safety entry."
+  }
+}

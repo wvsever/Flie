@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-cdcd3e17-fdfd-4558-aa35-e09a8505863f",
+  "kind": "deadline",
+  "title": "Longer working day than declared: adapt Dimona hours within eight hours after the announced end time",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "dimona-royal-decree-2002",
+      "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+      "passageId": "p-3279475c267de8638d7e6b0b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "moet de werkgever de gegevens aanpassen betreffende de arbeidstijd"
+    },
+    {
+      "id": "e2",
+      "sourceId": "dimona-royal-decree-2002",
+      "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+      "passageId": "p-3279475c267de8638d7e6b0b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "uiterlijk binnen de periode van acht uur die op het in, de initi�le aangifte voorziene einduur volgt."
+    },
+    {
+      "id": "e3",
+      "sourceId": "dimona-royal-decree-2002",
+      "sourceSha256": "7b950dff82590704bae073bbfae4770631a6301f09cb1d09d88a36f169acee32",
+      "passageId": "p-3279475c267de8638d7e6b0b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer het initieel aangekondigde einduur tussen 20 en 24 uur valt, heeft de werkgever de tijd tot acht uur van de volgende kalenderdag."
+    }
+  ],
+  "actor": {
+    "text": "Employer whose worker (under an hour-based Dimona) works longer than announced at the start of the day.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Must adapt the working-time data in the Dimona.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "At the latest within eight hours after the end time in the initial declaration; if that end time is between 20:00 and 24:00, until 08:00 the next calendar day.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "8 hours; 20:00-24:00 window; 08:00 next day.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-6b5c606274ed5de6547b0a3a45d368a5; reading of the archived Justel consolidated text of the royal decree of 5 November 2002 introducing an immediate declaration of employment (Dimona), text updated to 31 March 2022 (royal decree).",
+    "Amendments after 31 March 2022, current applicability and effective period are unverified; RSZ/ONSS Dimona instructions and the current technical contract were not checked. The archived HTML renders legacy-encoded characters as U+FFFD; quotes keep them.",
+    "Same scope limits as art. 9ter (hour-based declarations).",
+    "No executable rule; empty collections do not imply absence. Never report a Dimona as accepted without the institution's positive confirmation."
+  ],
+  "review": {
+    "decision": "REJECTED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
+    "propositionSha256": "b95dc64e8ef47b5f3a2b45b42b7a83b8d5c189f2628e784e852590ac32c41fc5",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: Art. 9quinquies read with arts. 5bis, 6 and 7/1; the text is quoted correctly, but it only covers the hour-based declarations for occasional workers in the named sectors and flexi-job workers, so it is of no use to a construction or field-service company."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-031-035-check.md#second-reader-check-annual-holiday-actdecrees-2023-and-the-dimona-royal-decree-2002"
+    }
+  ]
+}

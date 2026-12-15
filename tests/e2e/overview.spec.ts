@@ -116,14 +116,16 @@ test('each person on site sees only their own duties; the office sees everyone o
 }) => {
   const workerContext = await browser.newContext();
   const worker = await workerContext.newPage();
-  const duties = worker.waitForResponse((response) =>
-    response.url().endsWith('/api/v1/me/compliance'),
-  );
   await signInAs(worker, /Robin Worker/);
+  // Read a fresh answer in Robin's signed-in browser, after sign-in has finished navigating.
+  // A response captured during navigation can lose its body in Chromium before it is read.
+  const { status, body } = await worker.evaluate(async () => {
+    const response = await fetch('/api/v1/me/compliance', { cache: 'no-store' });
+    return { status: response.status, body: await response.text() };
+  });
   // Robin's own answer holds only his sites and his own duties, never anyone else's.
-  const answer = await duties;
-  expect(answer.status()).toBe(200);
-  const text = JSON.stringify(await answer.json());
+  expect(status, body).toBe(200);
+  const text = JSON.stringify(JSON.parse(body) as unknown);
   for (const other of ['Kim Roofer', 'Sam Supervisor', 'contractValue'])
     expect(text).not.toContain(other);
   // Harbour Lane has no declaration recorded, so his duty there is not known yet: that is the

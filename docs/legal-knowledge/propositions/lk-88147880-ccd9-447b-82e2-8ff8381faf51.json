@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-88147880-ccd9-447b-82e2-8ff8381faf51",
+  "kind": "obligation",
+  "title": "VLAREMA art. 5.5.2.5 (version from 1 January 2026): the collector, dealer or broker of business residual waste, and a processor accepting it directly, weighs every container, states the weight on the customer's invoice, invoices processing costs on that actual weight and always shows the Flemish levies separately; bags under 120 litres may be invoiced on an average weight",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-5c62fef5512df8eed5efd084",
+      "versionId": "1499461",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "De inzamelaar, de afvalstoffenhandelaar of -makelaar van bedrijfsrestafval, alsook de verwerker die bedrijfsrestafval rechtstreeks van een afvalstoffenproducent aanvaardt, weegt elk recipiënt waarin het bedrijfsrestafval wordt aangeboden en vermeldt dat gewicht op de factuur voor de klant."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-5c62fef5512df8eed5efd084",
+      "versionId": "1499461",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "De kosten die gepaard gaan met de verwerking van dit werkelijk aangeboden gewicht aan bedrijfsrestafval, worden door de inzamelaar, afvalstoffenhandelaar of -makelaar of verwerker op basis van dat gewicht gefactureerd aan de afvalstoffenproducent."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-5c62fef5512df8eed5efd084",
+      "versionId": "1499461",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "De kosten die gepaard gaan met de door het Vlaamse gewest bepaalde heffingen, vermeld in artikel 46 van het Materialendecreet, worden daarbij altijd apart op de factuur vermeld. Dat geldt ook als de inzamelaar, de afvalstoffenhandelaar of -makelaar of de verwerker zelf niet heffingsplichtig is, maar het bedrijfsrestafval in een latere fase wordt afgevoerd naar een heffingsplichtige. Deze verplichting geldt niet voor de gemeentelijke opcentiemen."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-5c62fef5512df8eed5efd084",
+      "versionId": "1499461",
+      "versionStart": "2026-01-01",
+      "versionEnd": "",
+      "quote": "Het eerste lid is niet van toepassing als het bedrijfsrestafval uitsluitend wordt ingezameld of aangeboden in zakken met een inhoud die kleiner dan 120 liter is. In dat geval kan de factuur worden opgesteld aan de hand van een gemiddeld gewicht van dergelijke zakken."
+    }
+  ],
+  "actor": {
+    "text": "The collector, dealer or broker of business residual waste and the processor that accepts it directly from a producer.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Weighs each container of business residual waste, puts the weight on the producer's invoice and invoices processing costs on the actual weight.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "The Flemish levies of art. 46 of the Materials Decree are always shown separately on the invoice, also when the collector is not itself liable for them; municipal surcharges are excluded from this rule.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Not applicable when the residual waste is collected or offered only in bags of less than 120 litres; the invoice may then use an average bag weight.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Version in force from 1 January 2026 according to the archived consolidation.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Bag threshold: less than 120 litres.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "limitations": [
+    "Archived Codex Vlaanderen open-data consolidation of VLAREMA (flemish-vlarema-2012, SHA-256 b36642e6…ab20b5a); art. 5.5.2.5 is shown in its version 'vanaf 2026-01-01'. Whether a later version exists was not verified.",
+    "For Flie: an office cost overview per site could read the weight and levy lines from the collector's invoices entered by the office; Flie does not check invoices against the law.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
+    }
+  ],
+  "review": null
+}

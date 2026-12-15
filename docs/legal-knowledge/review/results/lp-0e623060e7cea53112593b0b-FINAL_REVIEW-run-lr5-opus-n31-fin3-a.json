@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0e623060e7cea53112593b0b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n31-fin3-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ff5baff839d81eb46500223816c60bbf089bfc70",
+  "startedAt": "2026-12-11T17:02:03Z",
+  "completedAt": "2026-12-11T17:04:22Z",
+  "assigned": ["lk-f8f2ee0f-bfc9-46d6-ad1c-09fd3e149665"],
+  "items": [
+    {
+      "propositionId": "lk-f8f2ee0f-bfc9-46d6-ad1c-09fd3e149665",
+      "inputSha256": "77c55910bd20b62745f30a4aa74fae60dae627666f2ee5984229a0ea9bb06af5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1d887400c37a314050e1a07d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb84cc4a554a6b08d51e4faa",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e262affa7c0a5adcb7319a23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf818ff501e3fafd31dd7e68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d29c1a7d-ca66-41bd-9c57-61958c5a0ce6": "d543d2267d2b117d58c52a32efb024d67fa31950be46252af4c85389b6bbe841"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "77c55910bd20b62745f30a4aa74fae60dae627666f2ee5984229a0ea9bb06af5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the applicant for an urban-planning environmental permit, which is a construction company only when it is itself the applicant (developer, design-and-build); otherwise its client, as the record states.",
+        "blind": true
+      },
+      "notes": "All three quotes verbatim in art. 5.4.1 (version 1455665); paragraph count (fifth lid) checked against the archived blocks and the 'In het derde lid' cross-reference; future version 1513604 block 17 identical. Modality 'kan' (permission) correct; both reuse conditions cumulative; excavation/report and subsection-7 conditions correct. EXCEPTION_TO the art. 5.4.1 duty (lk-d29c1a7d, current digest read; it cross-references this record as the fifth paragraph) is coherent. Art. 5.4.2 parallel rule and art. 5.4.4 deemed-permit rule checked; no limiting exception found."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 26.6,
+      "detail": "run once by the orchestrator at ff5baff839d81eb46500223816c60bbf089bfc70 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.7,
+      "detail": "run once by the orchestrator at ff5baff839d81eb46500223816c60bbf089bfc70 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

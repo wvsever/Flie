@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-af2562de-94e3-4296-9389-7013a199709a",
+  "kind": "threshold",
+  "title": "Brudalex art. 4.8.7 (future law from 13 August 2027, quality of recycled aggregates): mixing a batch of recycled aggregates with waste or better-quality materials to meet the quality conditions is prohibited; each batch meets the leaching limits for heavy metals (no leaching test needed if the total concentration meets the annex 22 limit) and the other annex 22 limits, specific PAH limits for asphalt granulate, recycled bituminous granulate and asphalt screening sand (exempt from the mineral-oil total limit), residential-zone intervention values of the soil ordinance for suspected contaminants not in annex 22, and at most 5.0 cm³/kg dry matter floating, 1.0% non-floating and 2.0% glass physical contaminants; aggregates in direct contact with groundwater meet the soil ordinance's remediation standards instead",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-c7c04735-ee42-4472-93d3-adda0b5d6c4a"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brussels-brudalex-2016",
+      "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+      "passageId": "p-9479798557988f5e681afbaa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 4.8.7.TOEKOMSTIG_RECHT.\n[1 Kwaliteit\n� 1. Het is verboden om een partij gerecycleerde granulaten te mengen met afvalstoffen of met materialen van een betere kwaliteit om aan de voorwaarden bepaald in punten 1 tot en met 5 van paragraaf 2 te voldoen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brussels-brudalex-2016",
+      "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+      "passageId": "p-9479798557988f5e681afbaa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "� 2. Elke partij gerecycleerde granulaten voldoet aan de volgende cumulatieve voorwaarden:\n1. de concentraties van de zware metalen voldoen aan de uitloognormen zoals opgenomen in de tabel van bijlage 22. Echter, wanneer de totaalconcentratie de norm uit deze bijlage respecteert, is de uitloogproef niet vereist;\n2. de concentraties van de overige verontreinigingen zijn lager dan de normen van bijlage 22;\n3. de totaalconcentraties van de polycyclische aromatische koolwaterstoffen (PAK) voor de stromen asfaltgranulaat, gerecycleerde bitumineuze granulaten en zeefzand van asfalt wijken af van het hierboven vermeld punt 2. De specifieke normen voor de PAK's zijn van toepassing. Daarenboven dienen deze drie stromen niet te voldoen aan de norm betreffende de totaalconcentratie van minerale oli�n zoals opgenomen in bijlage 22;\n4. de verontreinigingen waarvan de uitbater de aanwezigheid vermoedt of waarvan hij, op basis; vervangen door, van eerdere onderzoeken, zelfcontrole of inventarissen, kennis heeft, �n die niet opgenomen zijn in de tabel van bijlage 22, dienen te voldoen aan de interventienormen voor woonzone van de ordonnantie bodem;\n5. bevat maximaal de volgende gehalten aan fysische verontreinigingen:\na. vlottende verontreinigingen: 5,0 cm3/kg droge stof;\nb. niet-vlottende verontreinigingen: 1,0 % (massa/massa);\nc. glas: 2,0 % (massa/massa)."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brussels-brudalex-2016",
+      "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+      "passageId": "p-9479798557988f5e681afbaa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "� 3. In afwijking op de voorwaarden van � 2 punten 1 tot en met 4, respecteren de gerecycleerde granulaten die gebruikt worden in direct contact met het grondwater de saneringsnormen van de ordonnantie bodem."
+    },
+    {
+      "id": "e4",
+      "sourceId": "brussels-brudalex-2016",
+      "sourceSha256": "97fb31bc2e4b339538a9da09dad38ef595919033f2d1118596e4fac25ad7e463",
+      "passageId": "p-9479798557988f5e681afbaa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "(1)<Ingevoegd bij BESL 2024-10-24/16, art. 2, 006; Inwerkingtreding : 13-08-2027>"
+    }
+  ],
+  "actor": {
+    "text": "Producer (crusher operator) of a batch of recycled aggregates for use in the Brussels-Capital Region.",
+    "evidenceIds": ["e2"]
+  },
+  "action": {
+    "text": "Ensures that each batch meets the cumulative quality conditions without mixing it with waste or better-quality materials to reach them.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Heavy metals meet the leaching limits of annex 22 (no leaching test if the total concentration meets the annex limit); other contaminants are below annex 22 limits; PAH-specific limits for asphalt granulate, recycled bituminous granulate and asphalt screening sand, which need not meet the mineral-oil total limit; suspected or known contaminants not in annex 22 meet the residential-zone intervention values of the soil ordinance.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Aggregates used in direct contact with groundwater meet the soil ordinance's remediation standards instead of § 2, points 1-4.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Future law (TOEKOMSTIG_RECHT), in force from 13 August 2027.",
+      "evidenceIds": ["e1", "e4"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Physical contaminants at most: floating 5.0 cm³/kg dry matter; non-floating 1.0% (mass/mass); glass 2.0% (mass/mass).",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Archived Justel consolidation of the Brudalex decree of 1 December 2016 (SHA-256 97fb31bc…; text updated to 13 February 2025 per its header), Dutch text with non-ASCII characters (§, °, accented letters, m²) replaced by U+FFFD in the extraction; quotations keep that character. Future law: applies from 13 August 2027, not on 9 December 2026. Annex 22 (limit values) was not read; the minister may adapt it by ministerial decree (§ 4).",
+    "Point 4 contains an editing artefact in the archived text ('op basis; vervangen door, van eerdere onderzoeken'); the reading here follows the evident sense.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-096-100-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-c7c04735-ee42-4472-93d3-adda0b5d6c4a",
+    "propositionSha256": "b90d93fea0a43cf5301c81627258eedc742e4e542c2ef8022c9b9d2572f5521e",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: art. 4.8.7 of the Brussels waste decree of 1 December 2016, Brudalex (saved copy to 13 February 2025) was read in full in the version printed as future law from 13 August 2027, which the proposition says; the limits are quoted and it applies to a company producing recycled aggregates for Brussels."
+  }
+}

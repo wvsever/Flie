@@ -1,0 +1,173 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-28b1de99-564b-475a-b138-f3d077ed93f3",
+  "kind": "obligation",
+  "title": "Peppol BIS Billing 3.0 (not law): every line and document-level allowance or charge carries a VAT category code and, except for 'not subject to VAT', a rate; one VAT breakdown per distinct category and rate (trailing zeros ignored) with taxable amount = line net amounts + charges - allowances and tax = taxable amount x rate / 100 rounded to two decimals; at least one breakdown",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-35f7565003258254984ef25f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Each invoice line shall have the invoiced item VAT category code (BT-151), and for all VAT categories except \"Not subject to VAT\" (O), the VAT rate shall be provided."
+    },
+    {
+      "id": "e2",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-9b3e16644c83b2f94d40db46",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Each document level charge or allowance must have the Document level allowance or charge VAT category code (BT-95 and BT-102), and for all VAT categories except \"Not subject to VAT\" (O), the VAT rate shall be provided."
+    },
+    {
+      "id": "e3",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-5e7fd0d3446a81487e1bb9c2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "One VAT Breakdown shall be provided for each distinct combination of VAT category code and VAT rate found in either the line VAT information or the Document level allowance or charges."
+    },
+    {
+      "id": "e4",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-5e7fd0d3446a81487e1bb9c2",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Please note that for the VAT rate, only significant decimals should be considered, i.e any difference in trailing zeros should not result in different VAT breakdowns."
+    },
+    {
+      "id": "e5",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-6c92c82565771faa22ef49a8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "\\$\"VAT category taxable amount (BT-116)\" = sum(\"Invoice line net amounts (BT-131)\")\\$\n\\$+ \"Document level charge amount (BT-99)\" - \"Document level allowance amount (BT-92)\"\\$"
+    },
+    {
+      "id": "e6",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-6c92c82565771faa22ef49a8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "For VAT Breakdown where the VAT Category is \"Not subject to VAT\" (O), the VAT category tax amount shall be zero."
+    },
+    {
+      "id": "e7",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-d0e858987c928135604af4e3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "VAT category tax amount (BT-117) = VAT category taxable amount (BT-116) x (VAT category rate (BT-119) / 100), rounded to two decimals."
+    },
+    {
+      "id": "e8",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-fb0d1bd05f6c7033acdb4349",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "An Invoice shall at least have one VAT breakdown group (BG-23)."
+    },
+    {
+      "id": "e9",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-020dd48171abe2c1f7c5691e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Each VAT breakdown (BG-23) shall have a VAT category rate (BT-119), except if the Invoice is not subject to VAT."
+    },
+    {
+      "id": "e10",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-81eb8041895b90f79ad43bb8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Only one tax total with tax subtotals shall be provided"
+    },
+    {
+      "id": "e11",
+      "sourceId": "peppol-bis-billing-3",
+      "sourceSha256": "379a4682ebd3480cf5760088814ff0228cde5067541dcd7421ac0ea7160bc8bd",
+      "passageId": "p-d0e858987c928135604af4e3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Invoice total VAT amount (BT-110) = Σ VAT category tax amount (BT-117)."
+    }
+  ],
+  "actor": {
+    "text": "Seller (or its software) building a Peppol BIS Billing 3.0 invoice.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Classify each line and each document-level allowance or charge by VAT category and rate and give one VAT breakdown per distinct category and rate combination, in a single tax total with subtotals.",
+    "evidenceIds": ["e1", "e2", "e3", "e8", "e10"]
+  },
+  "conditions": [
+    {
+      "text": "Rates that differ only in trailing zeros (25 and 25.00) form one breakdown.",
+      "evidenceIds": ["e4"]
+    },
+    {
+      "text": "Each breakdown has a rate except when the invoice is not subject to VAT; the tax amount for category O is zero.",
+      "evidenceIds": ["e6", "e9"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Taxable amount per breakdown = sum of line net amounts + document-level charges - document-level allowances; tax amount = taxable amount x rate / 100, rounded to two decimals (BR-CO-17); invoice total VAT = sum of the breakdown tax amounts (BR-CO-14).",
+      "evidenceIds": ["e5", "e7", "e11"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-9c7ab163c036e1689fec1ba7a3a7836f.",
+    "Source: Peppol BIS Billing 3.0, version 3.0.22 (peppol-bis-billing-3), OpenPeppol technical specification, archived HTML. A technical specification, not law. It binds a Belgian taxable person only through art. 13ter of royal decree no. 1 (Peppol BIS in UBL as the default format for structured invoices under VAT Code art. 53, § 2bis), recorded in REG-019a5498; whether 3.0.22 is the release in force on the Peppol network on 8 December 2026 was not verified.",
+    "The index labels most of these passages 'Art. 230'; the label is a mechanical artefact, the specification has no articles. The passages have no version ID.",
+    "Rule texts were read in the specification only; the Schematron files and code-list files that implement them (and the EN 16931 standard itself) are not archived, so the exact tests, tolerances and code values outside the specification's own tables were not checked.",
+    "Passages from packages rq-d93148dbf4fbba63885d28e17a2c3088, rq-3c37fff0eedea319c2092e0e078245f1 and rq-24673657938076960505361bb4a1b08b are also cited.",
+    "For Flie: a Belgian invoice mixing 6% and 21% works needs two standard-rated breakdowns; the per-rate rounding here replaces the general rounding rule of royal decree no. 8 for structured invoices (art. 1, fourth paragraph, recorded in REG-019a5498).",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
+    "propositionSha256": "327bd84b3d0748a9c78aedd13e99c9a710225b7518c4701b72990e6ce168171c",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: the VAT sections and rules BR-CO-14, BR-CO-17, BR-CO-18 and BR-48 of Peppol BIS Billing 3.0.22 support the breakdown and calculation rules. This is a technical specification, not law; it matters to a company running Flie because art. 13ter of royal decree no. 1 (recorded in the register entry) names Peppol BIS in UBL as the default format for structured invoices."
+  }
+}

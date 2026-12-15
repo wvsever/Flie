@@ -1,0 +1,705 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-c5ba1871100e35f450bfe22f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r65-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "320e44162f346c581de11592874ac655832da6a5",
+  "startedAt": "2026-12-11T06:37:44Z",
+  "completedAt": "2026-12-11T06:41:16Z",
+  "assigned": [
+    "lk-77887598-62cb-4873-8ea4-a2f37c22e55c",
+    "lk-ba48a37d-152b-41f7-8455-d6961b84bf49",
+    "lk-c8bd5893-1177-4075-94ac-944be24cb219",
+    "lk-d5bd52f3-42dd-46f6-8dff-14b9cf419166",
+    "lk-f15c361a-df2c-4f84-be82-9d7db4a79987"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-77887598-62cb-4873-8ea4-a2f37c22e55c",
+      "inputSha256": "1d15b301594bd37f65af5e439a6a86e3bb19ba0a0baebf48e6202676a0fb8c6a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-388e6db5c1e7c363f5c8f432",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-340cfeac7f1cf70fba35bcbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8631a1a65a67b0d5fd88dff9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71e7d33f2123164fba734355",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89404adfc4f17cb6be82128e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4443cdaacd3e6936ddcfae5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-047494e5bd5135ed1e27d7a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2208dc3ff4f4eb6206dc9337",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e17196f95e0223ebe5e8f9a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2daae62c908d993830b406c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d87e140e171d874ffdbaab6a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1d15b301594bd37f65af5e439a6a86e3bb19ba0a0baebf48e6202676a0fb8c6a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 8 August 1980 binds Belgian private-sector employers and art. 8 names construction works, but the general register only covers workers outside the Dimona decree of 5 November 2002.",
+        "blind": true
+      },
+      "notes": "Actor and scope match art. 3, § 2; entries (art. 5), exception (art. 6), deadlines (art. 7), places and registered-letter notice (arts. 8 and 9) and inspection access (art. 10) match the archived Justel text, which is byte-identical to the 9 December 2026 retrieval. Art. 3 of the Dimona decree (exclusions) was checked in dimona-royal-decree-2002. No open finding."
+    },
+    {
+      "propositionId": "lk-ba48a37d-152b-41f7-8455-d6961b84bf49",
+      "inputSha256": "e25c9f766cb87eefbef3e2317da17380b9f82a2818f71c57027cd790c96601dd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The condition attributes point d) (no pay slip handed at each final payment) to the royal decree of 27 September 1966, which only lists the particulars of the statement and so underlies point a). The duty to hand a statement at each final payment is art. 15, first paragraph, of the Wage Protection Act (archived in wage-protection-act-1965), which is not cited. The 1966 decree also applies only to employers for whom no joint committee exists or whose committee took no decision under art. 15 (art. 1 of the decree).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e19"],
+          "proposedCorrection": "Cite art. 15, first paragraph, of the Wage Protection Act as the basis of point d); link the 1966 decree to point a) and note its scope limit in art. 1.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8383256fe7bcaaf3ae981428",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4a69e132765653031ca59fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cf1d3c210e7256c773b1650",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c879b15785bfd6e695a37a1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d65a1f4731be8238e6669c1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea19893cef3279d9efdff27b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-395fbfc139c38c2a6c2e9791",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac77a407bfbb15bc1b8b2e39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cee2da824e3d15a3b196ba7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d842bef04e5e17bfe606056",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb94911432f8080c435524d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44dbff1e5c209965abbb82c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cbd76465c29c156a7cc8ea1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-896b7e4c44bf199b92deda4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b974c2a2c46cc29a7b78252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b17d2484ae1045d3b5bdad1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76e0edef65b72959877512c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-218d4803b037c7e835eeeef3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bb23cd1cacfc6600a04d000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da6e4b6519e4f893e2a7c741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-058b79be5daa37c466aee68e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18e6e5f2c74ca7c2aeed4e4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-739c3b86722262f5c7dc1e2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa7b17269a71bb96f79837b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70b20d3fbbe2e189be1bd630",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c1034a374b5e7dd7bf7ee48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4b939e401c34ba675154bfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a936265b358b337e8dfd43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce2ef0664a868b7435acb04e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc665e10ac9ddfedf6f95ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1efd229c12c643d038c57ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb015348b19fff40ff78cf77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f3f2c3409dae2115b7b58be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9098e6d15470d9a07f7c461b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34f01c2983b667a71b5770ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0f1a5019edeb954f863ac3a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efe4a55e0569a28a7524854c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb1c35fceb643d364384483",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-605ade538bc3eed6f942a3fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33834809459aa3876bca6877",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a410b15810918ced20ab331",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b225a83c3dc96caba21ac85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8e86bf24c49b52c1ad940b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "labour-act-1971 arts. 20, § 2, 20bis and 26bis and employment-contracts-act-1978 art. 11bis (archived, not read in this review; they only bound the scope of point e), which the proposition already marks unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "e25c9f766cb87eefbef3e2317da17380b9f82a2818f71c57027cd790c96601dd",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 164 of the Social Penal Code and the Wage Protection Act apply to every Belgian private-sector employer, including PC 124 construction employers.",
+        "blind": true
+      },
+      "notes": "Art. 78 of the Act of 15 May 2024 and the consolidated art. 164 (amendments to 1 June 2026) were checked; the Act of 16 March 2026 does not amend arts. 102, 103 or 164; level 3 amounts in both periods, the 1 September 2026 date and decimes 70/90/2.5 match the archived texts. Conditions on art. 9quater are correct. One MINOR finding."
+    },
+    {
+      "propositionId": "lk-c8bd5893-1177-4075-94ac-944be24cb219",
+      "inputSha256": "2335f4bd12b7cda5fbdb01164c90a8382e43f43f0b4b9cb00a0bd49c22cb5024",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The note states without qualification that PC 124 sector eco-cheques ended on 31 March 2026. The proposition it cites (lk-30cb5482-0dde-44c4-8039-0b2ab66c28fa) limits that end to employers bound by agreement 199088/CO/124 under art. 19 of the Act of 5 December 1968. For other PC 124 employers it is unknown, because the 2023 agreement was made generally binding by the royal decree of 12 September 2024 and no repeal of that decree, nor any decree making 199088 generally binding, is archived. Under the instrument-in-force default, art. 166/1 may still matter for such employers.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Say that the end on 31 March 2026 is established for employers bound by 199088/CO/124 and unknown for other PC 124 employers while the royal decree of 12 September 2024 is not shown to be repealed, as in lk-30cb5482-0dde-44c4-8039-0b2ab66c28fa.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6cf1d3c210e7256c773b1650",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d57dc85892447f3059d853f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-973ace6a12a1f75abfb7d92e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c879b15785bfd6e695a37a1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d65a1f4731be8238e6669c1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea19893cef3279d9efdff27b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-395fbfc139c38c2a6c2e9791",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac77a407bfbb15bc1b8b2e39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cee2da824e3d15a3b196ba7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d842bef04e5e17bfe606056",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb94911432f8080c435524d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44dbff1e5c209965abbb82c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cbd76465c29c156a7cc8ea1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-896b7e4c44bf199b92deda4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b974c2a2c46cc29a7b78252",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b17d2484ae1045d3b5bdad1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76e0edef65b72959877512c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-218d4803b037c7e835eeeef3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bb23cd1cacfc6600a04d000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da6e4b6519e4f893e2a7c741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-058b79be5daa37c466aee68e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18e6e5f2c74ca7c2aeed4e4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-739c3b86722262f5c7dc1e2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa7b17269a71bb96f79837b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70b20d3fbbe2e189be1bd630",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c1034a374b5e7dd7bf7ee48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4b939e401c34ba675154bfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb028193f1b787890a08092b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0803676ea34e8a468ce19c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6839a807225a75185772b38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a936265b358b337e8dfd43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce2ef0664a868b7435acb04e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc665e10ac9ddfedf6f95ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33834809459aa3876bca6877",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2335f4bd12b7cda5fbdb01164c90a8382e43f43f0b4b9cb00a0bd49c22cb5024",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 166/1 of the Social Penal Code applies to every Belgian employer that owes eco-cheques; whether a construction employer owes them depends on its joint committee and agreements.",
+        "blind": true
+      },
+      "notes": "Art. 80 of the Act of 15 May 2024 matches consolidated art. 166/1 (amendments to 1 June 2026; not amended by the Act of 16 March 2026). Level 2 amounts in both periods, the art. 103 cap, the 1 September 2026 date and the decimes match the archived texts. One MINOR finding on a limitation note."
+    },
+    {
+      "propositionId": "lk-d5bd52f3-42dd-46f6-8dff-14b9cf419166",
+      "inputSha256": "b98b97bc55da5ca089950802de5b37c64f3744979265b30012badd664b4e51e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "The condition says it lists the alternatives to the art. 160 deviation document (arts. 163, 164 and 165) but omits art. 162 of the Programme Act of 22 December 1989 (bundle context passage p-8af3efbb7c1b9bc6d7779620): where a joint body exists, the King may, on its proposal, allow another document or control method offering the same guarantees. Whether such a decree exists for PC 124 is not researched.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add art. 162 to the alternatives and record whether a decree under art. 162 exists for PC 124 as unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-030838670f60b112233c3da5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42a4c22da02b9d712d7d5688",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d576464589b61d45ed81a5d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16343b7e6194e6c086e5e005",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b56a7c869561d0b95a480134",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e77bfa70ebf74c7b94565aa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f8add3f869fffaa15981b2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1146873f26f6b47ed1d35209",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1386ec570b0bed86431693ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb0d4c05eddcce966b496d2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f16afc7718a07d68bc23f3b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b93f2ae383ec482daeda18ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5dec1c1a1e79aea9adc670b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86d8fa8137d231659fc693a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27bceb9f5601eacf3f7954bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1bb1a87593573e2d7b6d4f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44f1bf01b99a5b1030f7d049",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c02768f2ab12827b89b4a7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8af3efbb7c1b9bc6d7779620",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree setting special control measures under art. 163 of the Programme Act of 22 December 1989 (not identified or archived)",
+        "Justel versions of the Programme Act of 22 December 1989 after the text update to 30 December 2022 and of the royal decree of 8 March 1990 after 30 June 2017 (not archived; the proposition records currency as unchecked)"
+      ],
+      "attestation": {
+        "propositionSha256": "b98b97bc55da5ca089950802de5b37c64f3744979265b30012badd664b4e51e2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The SIOD checklist addresses construction employers, and the part-time control rules of the Programme Act apply to Belgian employers of part-time workers.",
+        "blind": true
+      },
+      "notes": "The three general conditions are correctly attributed to the inspection's guidance, which creates no obligation; the part-time condition matches arts. 160, 161, 164 and 165, art. 1 of the royal decree of 8 March 1990 and art. 5 of the royal decree of 25 June 1990. One MINOR finding."
+    },
+    {
+      "propositionId": "lk-f15c361a-df2c-4f84-be82-9d7db4a79987",
+      "inputSha256": "fb3b84f4865cc4b874602921afb0d48df3a0b5ea4c0b9340ca2f136ebb6b9f14",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "The note says no legal basis for the work-rules closure was traced in the saved texts. Two archived instruments bear on it. Art. 6, § 1, 10°, b) of the Act of 8 April 1965 establishing work rules (work-rules-act-1965, text updated to 1 June 2026) requires the work rules to state the dates of the annual collective holiday. Art. 63 of the royal decree of 30 March 1967 (bundle context p-0fb7dea9cf960da2579317a2) sets who decides holiday dates: joint committee, then works council, union delegation or workers, then individual agreement. Neither establishes Securex's claim that workers need not agree to work during the closure, so the claims stay attributed to Securex.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite art. 6, § 1, 10°, b) of the work rules Act and art. 63 of the 1967 decree as context for the collective closure, and keep the 'need not agree' and 'preferably in writing' statements attributed to Securex.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f1af842e6b37c7c8c4e78eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea46974a6a0f7778b0200d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cd15465e5b76f5cac95319a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16b695fa856e2589a94eb334",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fb7dea9cf960da2579317a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a6b6819cf7134e8e15dd991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58dd5f4cd45ca801a01a3195",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f19a68b6d080a1efd497222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23da641cab9149f5d3e9fb50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3947e53321173d3d4dc5a2c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fb3b84f4865cc4b874602921afb0d48df3a0b5ea4c0b9340ca2f136ebb6b9f14",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 30 March 1967 applies to manual workers, including PC 124 construction workers; the Securex statements are secondary guidance only.",
+        "blind": true
+      },
+      "notes": "Correctly typed as a reference to secondary guidance. Art. 64, 1° and 1°/1 and art. 35, § 2 (including its carry-over clause) match the archived consolidated text (amendments to KB 2023-09-28). The 31 December and 20-day statements are attributed to Securex with their limits. One MINOR finding."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 37
+  }
+}

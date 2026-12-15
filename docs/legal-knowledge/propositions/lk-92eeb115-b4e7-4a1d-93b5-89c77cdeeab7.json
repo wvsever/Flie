@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-92eeb115-b4e7-4a1d-93b5-89c77cdeeab7",
+  "kind": "obligation",
+  "title": "Judicial Code art. 1039: an interim order (kort geding) does not prejudice the merits of the case, and is provisionally enforceable notwithstanding opposition or appeal, without security unless the judge ordered one; as a rule a condemnatory order is enforced only after service (art. 1495), but in extreme necessity the judge may order enforcement on the minute (art. 1041)",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f6500fe8-bb36-48a8-97e1-977438cf6ab9"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "judicial-code-part-4-civil-procedure-1967",
+      "sourceSha256": "db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2",
+      "passageId": "p-b0cba1bbc06cd0444b7e0cd0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 1039.De beschikkingen in kort geding brengen geen nadeel toe aan de zaak zelf; zij zijn uitvoerbaar bij voorraad niettegenstaande verzet of hoger beroep en, zonder borgtocht indien de rechter niet heeft bevolen dat er een wordt gesteld."
+    },
+    {
+      "id": "e2",
+      "sourceId": "judicial-code-part-5-seizure-1967",
+      "sourceSha256": "cebedd72f0dc940f9538a2a15c14cd6840d2fdee31cfa9049334f127a82dbfc9",
+      "passageId": "p-d3f2f576f6a10b407806a76b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Geen veroordelende beslissing kan worden ten uitvoer gelegd dan nadat zij aan de partij is betekend."
+    },
+    {
+      "id": "e3",
+      "sourceId": "judicial-code-part-4-civil-procedure-1967",
+      "sourceSha256": "db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2",
+      "passageId": "p-b2dc31030d8d320192a31b17",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Bij uiterste noodzaak kan de rechter in kort geding of het hof bevel geven tot tenuitvoerlegging van de beschikking of van het arrest (op) de minuut."
+    }
+  ],
+  "actor": {
+    "text": "Parties to interim proceedings (kort geding) and the party against whom an interim order is given.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "An interim order is provisionally enforceable: as a rule, once served, it can be enforced while opposition or an appeal against it is pending; it does not decide the merits.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Security (borgtocht) is required for enforcement only if the judge ordered it.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "As a rule, enforcement of a condemnatory decision requires prior service on the party (art. 1495, first paragraph).",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "In extreme necessity the interim judge or the court may order enforcement of the interim order on the minute (art. 1041, second paragraph); whether service is then still needed is not stated in the saved text and was not researched.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Source: Judicial Code Part IV, Justel consolidated text (Dutch), copy saved on 5 December 2026 (`judicial-code-part-4-civil-procedure-1967`); the copy's latest amendment annotations take effect on 1 September 2026. Amendments published after the copy was taken were not checked.",
+    "The conditions for an interim order (urgency, competence of the president under art. 584) are in Judicial Code Part III, which is not saved; see the DSP source register. This proposition states only the effect of an order once given.",
+    "Reading, not quoted law: \"does not prejudice the merits\" is taken to mean that the interim order does not bind the court that later decides the merits, not that the order may be ignored until then; no source for this reading was read. No case law was read. How courts apply this article to construction disputes (for example neighbour nuisance or a stop of works) is a jurisprudence question for DSP-L11 and is not answered here.",
+    "For Flie (proposed DSP-P4, not built): a recorded interim order stays in force in the restriction record while an appeal or opposition is recorded; Flie never treats a pending appeal as lifting it and never releases a restriction automatically (scenarios DSP-S02, DSP-S04).",
+    "LR5 improvement 2026-12-10: \"enforceable at once\" replaced by \"provisionally enforceable\" and the service requirement of Part V art. 1495 added (reviews run-dsp-opus-58bf-a f1, run-dsp-opus-58bf-b f1, f2). Related articles in the saved copies, not used as evidence: art. 1398 (provisional enforcement at the enforcing party's risk, lk-25478b45-b3e3-40ce-863f-ba4dc70600d4) and art. 1402 (appeal judges cannot prohibit or suspend enforcement, without prejudice to art. 1066, second paragraph, 6°, not read).",
+    "LR5 improvement 2026-12-10 (second round): the service requirement is bounded to condemnatory decisions (art. 1495) and the art. 1041 exception for enforcement on the minute is quoted (e3) (final review run-dsp-opus-58bf-c f1 MAJOR, run-dsp-opus-58bf-d f1).",
+    "Research proposition authored on 10 December 2026 by an Opus session of the DSP workstream, not reviewed and not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/dsp-l02-review-2026-12-10.md#run-dsp-opus-58bf-e",
+      "propositionSha256": "4c0c26d70c8b9260261ebb9e7967deee8d43d6c13153ee8d29e621972e824944",
+      "digestVersion": "2",
+      "sessionId": "run-dsp-opus-58bf-e",
+      "reviewedAt": "2026-12-10T22:31:06Z",
+      "result": "docs/legal-knowledge/review/results/lp-58bfb14c4c70edf0a9a185d5-FINAL_REVIEW-run-dsp-opus-58bf-e.json"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-f6500fe8-bb36-48a8-97e1-977438cf6ab9",
+    "propositionSha256": "4c0c26d70c8b9260261ebb9e7967deee8d43d6c13153ee8d29e621972e824944",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Art. 1039 quoted and rendered correctly (no prejudice to the merits; provisionally enforceable notwithstanding opposition or appeal; security only if ordered). MAJOR findings of review a f1 ('enforceable at once') and c f1 (absolute service claim) are resolved: service bounded to condemnatory decisions under art. 1495 and art. 1041 enforcement on the minute quoted with its service interplay marked unresearched. Doctrinal reading of 'geen nadeel aan de zaak zelf' is labelled as a reading. Latest in-force annotation in the Part IV copy (1 September 2026) confirmed.",
+    "digestVersion": "2",
+    "sessionId": "run-dsp-opus-58bf-f",
+    "reviewedAt": "2026-12-10T22:31:36Z",
+    "result": "docs/legal-knowledge/review/results/lp-58bfb14c4c70edf0a9a185d5-FINAL_REVIEW-run-dsp-opus-58bf-f.json"
+  }
+}

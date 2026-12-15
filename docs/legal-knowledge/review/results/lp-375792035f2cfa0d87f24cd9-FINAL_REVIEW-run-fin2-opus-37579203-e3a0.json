@@ -1,0 +1,334 @@
+{
+  "schemaVersion": "1.0.0",
+  "protocolVersion": "1.0.0",
+  "packageId": "lp-375792035f2cfa0d87f24cd9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-fin2-opus-37579203-e3a0",
+    "assignedBy": "orchestrator-session_01J1edSHpbsmeEQRfwcwy69y"
+  },
+  "baseCommit": "db92c40e8f80ec5779b79d8a4b329c8753f51a2b",
+  "startedAt": "2026-12-10T15:24:04Z",
+  "completedAt": "2026-12-10T15:25:44Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "programme-act-2023-12-22",
+      "sourceSha256": "b3275b0687cd1aa0164ca6aef08da9c0d7d35b758fea35a5a838fd95769d95e6"
+    },
+    {
+      "sourceId": "recovery-code-art-55",
+      "sourceSha256": "0f2f2fbf2e98db7d903436ef4e5849989d47999920f7100bf188fab76444cd2c"
+    },
+    {
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849"
+    },
+    {
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600"
+    },
+    {
+      "sourceId": "rsz-withholding-contractors-clients-notice",
+      "sourceSha256": "c6974ba49bb7e8d23a7d4d15524abc27a30a7460a96b483ac14fc28437d69f45"
+    },
+    {
+      "sourceId": "social-security-act-1969",
+      "sourceSha256": "ff4dfc9d3a8f80a4f8ac66f966f6769eeadcebeb8a45893547af3c3a97c0d882"
+    },
+    {
+      "sourceId": "royal-decree-38-1967",
+      "sourceSha256": "d05de8198187c2f57eefc0cd9c6d0eb7c6d91782e4c3e008a136fb1febcdd801"
+    }
+  ],
+  "assigned": [
+    "lk-222ce3e8-f84f-4828-a605-1d25d3ba313a",
+    "lk-3a795633-5e0a-42de-84ba-1a78e882d91f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-222ce3e8-f84f-4828-a605-1d25d3ba313a",
+      "inputSha256": "99db28d70c99670e8118dae28b8b68f137a9392cba766ca3124bdfb50a834627",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "evidenceIds": ["e26", "e27"],
+          "explanation": "Round-1 finding (Opus f1, Fable f3), verified: the limitation no longer says the Act of 22/12/2023 was not read. e26 and e27 are exact quotes from art. 65 of programme-act-2023-12-22 (p-b42e1df68b467648f98073f6), which inserts art. 15/1 with '1° werken: de werkzaamheden bedoeld in artikel 30bis, § 1, 1°, a)'. I searched the archived Act myself: 'onroerende staat' occurs only in VAT-rate provisions (6% rate for demolition and rebuilding, heat pumps), and 'stortklaar' does not occur; no provision narrows the RSVZ part, so the limitation's statement is accurate.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Round-1 finding (Opus f2, Fable f2), verified: row 62 of the conflict table under Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d in docs/open-questions-details.md records the RSVZ scope for ready-mix concrete deliveries with both readings and their sources (law: art. 15/1, § 1, 1° RD no. 38, inserted by art. 65 of the Programme Act of 22 December 2023, via art. 30bis, § 1, 1°, a), which includes ready-mix concrete; guidance: RSZ FAQ 'alleen voor werken in onroerende staat'), the law reading as default, the administrator deciding the company's value, kind documentation only while Flie reads the published status, and links to this record and lk-67bbe499. The row is accurate against the archived texts; limitations 0 and 1 cite it.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "Limitation 2 still says the source is an archived RSZ guidance page, not legislation, although the record now also cites the Act of 27 June 1969, royal decree no. 38 and the Programme Act of 22 December 2023. The material claims carry their own sources, so the note is only partly stale (Fable round-1 f6).",
+          "proposedCorrection": "In a later edit, say the guidance claims rest on RSZ pages and the definition on the cited legislation.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "BOUNDED"
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Timing is empty; the in-force date of art. 15/1 (1 July 2024 per the decree's insertion footnote) and the first RSVZ withholding are referred to lk-67bbe499. Acceptable for a scope definition and stated as a limitation.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "id": "f5",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "lk-67bbe499-47ca-4496-aae6-fbfbfd282967 (outside this package) still speaks of immovable works in its title; this record and row 62 say so and link it. Follow-up in a later package, not a defect of this record.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b42e1df68b467648f98073f6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 65 Programme Act 22/12/2023: inserted art. 15/1, § 1, 1° and § 6 (15% for the works of § 1); e26, e27 exact."
+        },
+        {
+          "passageId": "p-23d186a4b7dc169a2794c7f9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Title 5, chapter 1 heading of the Programme Act."
+        },
+        {
+          "passageId": "p-79932ee0d71129741260fe12",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 15/1, §§ 3-8 as inserted; § 6 withholding tied to the works of § 1; § 7 private-person exclusion."
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 15/1, § 1, 1° consolidated; e17 exact."
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 30bis, § 1, 1°, a): art. 20, § 2 VAT-decree works and ready-mix concrete ('vierde lid'); e15, e16."
+        },
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Exclusions 18-33 and point b) 'voor de toepassing van de §§ 7 tot 9'; e18."
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 10 private-person exclusion; e19, e23."
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 4 withholding by principal and contractor; e20, e21."
+        },
+        {
+          "passageId": "p-f4cb9a08f36715be585e07a5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "RSZ overview scope list; e1-e4, e7."
+        },
+        {
+          "passageId": "p-39724ffff6e0abd8e3c59e11",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "RSZ FAQ narrower RSVZ reading attributed to the Act of 22/12/2023; e5."
+        },
+        {
+          "passageId": "p-7e97c5d518e9031e741e504a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "FAQ sector wording; e6."
+        },
+        {
+          "passageId": "p-f65e2c724b361ed10522c2c9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Notice: immovable works, other works without withholding, ready-mix concrete; e8-e10."
+        },
+        {
+          "passageId": "p-10a64382f6f0dd09f0c3f5fc",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "e11, e12."
+        },
+        {
+          "passageId": "p-3f90f29074a4579c24f04cf0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "e13."
+        },
+        {
+          "passageId": "p-1625af96d7713c7c1d20f6bb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "e14."
+        },
+        {
+          "passageId": "p-f95d6ca468b7c394cc827a0a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "e22, e24, e25."
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 4 March 1975 (PC 124), art. 1, a: not archived; the 'vierde'/'vijfde lid' discrepancy stays a stated limitation.",
+        "Text of art. 30ter of the Act of 27 June 1969 and the royal decree of 27 December 2007: not read; the art. 30ter part rests on RSZ's notice and says so; not relevant to a construction company."
+      ],
+      "registerLinks": [
+        "Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d",
+        "REG-d2071c64-671b-403c-ba2f-cf46b0781181"
+      ],
+      "notes": "Formal review: read art. 30bis, § 1, 1°, a) and b), § 4 and § 10 of the Act of 27 June 1969, art. 15/1, § 1 of royal decree no. 38 as consolidated and as inserted by art. 65 of the Programme Act of 22 December 2023 (with its §§ 6 and 7), RSZ's overview, FAQ and notice, and row 62 of Q-e694eb3e in docs/open-questions-details.md, and checked the record for a construction company paying contractors for art. 30bis works and ready-mix concrete deliveries; both round-1 final findings (Programme Act not read; no register row) are resolved, the default follows the legal instrument, RSZ's FAQ is a labelled guidance reading, all quotes are in their cited passages and the digest matches; no CRITICAL or MAJOR finding is open. Applicability checked: yes."
+    },
+    {
+      "propositionId": "lk-3a795633-5e0a-42de-84ba-1a78e882d91f",
+      "inputSha256": "2104f8459adee15c4b277af592f2ddc70cdafeac2f364f3912007ecff7944924",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0/text",
+          "evidenceIds": ["e5", "e8"],
+          "explanation": "Round-1 finding (Opus f1 MAJOR, Fable f1 MINOR), verified: condition 0 now gives the law's threshold, 'hoger is dan of gelijk aan 7.143 euro' on the invoice amount (art. 55, § 5, e5), as the default, says the law names no VAT basis and that the VAT basis is unknown; condition 1 gives RSZ's FAQ 'hoger dan 7143 euro (excl. btw)' (e8) as a labelled guidance reading that differs on the boundary and adds a VAT basis, does not change the default, and leaves the company's value to its administrator as an unvalidated choice. Both point to row 25 of Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d, which records law (no VAT basis) against guidance ('excl. btw'), kind 'company value if built'. This follows the AGENTS.md conflict rule.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Round-1 finding (Opus f2), verified: limitation 0 now says the 20-day validity and the two-branch comparison rest on RSZ guidance and the threshold, the 15% base and the cap rest on art. 55 of the Recovery Code. Its generic 'verify against' list (art. 30bis/30ter, art. 15/1 RD no. 38) is broader than this record needs but harmless.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0/text",
+          "evidenceIds": ["e2"],
+          "missingSource": "Royal decree fixing the validity period of the art. 55, § 5 certificate",
+          "explanation": "The 20-day validity rests on RSZ guidance; art. 55, § 5 leaves the period to the King ('De Koning bepaalt de geldigheidstermijn') and the royal decree is not archived. Stated as a limitation.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e5"],
+          "explanation": "Art. 55, § 5 also requires the full 15% when the co-contractor confirms its debts exceed the withholdings or does not produce the certificate within one month of the request; the record does not carry this branch but names lk-72747e17-681b-444b-afae-a33dd8e23edc, which holds the statute's rule.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "id": "f5",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/conditions/1/text",
+          "explanation": "Row 25 of Q-e694eb3e quotes both texts, so the boundary difference (>= against >) is visible in its quotes, but its prose names only the VAT basis; the round-2 progress line says row 25 also covers the VAT basis. Adequate; a later edit could name the boundary difference explicitly in row 25.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 55, § 5: threshold >= EUR 7,143 on the invoice amount, no VAT basis; validity left to the King; one-month branch; e5."
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 1: 15% of the amount owed excl. VAT; e6."
+        },
+        {
+          "passageId": "p-0efd8e5d3aecc5d521db4e14",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 2 same rule contractor to subcontractor."
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "§ 3 cap at the debts; e7."
+        },
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "CONTEXT_ONLY",
+          "note": "§ 4 joint liability."
+        },
+        {
+          "passageId": "p-09cd636441a49a7fcd17daae",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 55 in force 1 January 2020."
+        },
+        {
+          "passageId": "p-950a1d0cbbf0d17303d83c3b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "RSZ FAQ tax part: request by (sub)contractor, 20 days, two branches; e1-e4."
+        },
+        {
+          "passageId": "p-15bee4ef2a912785b70b9baa",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "RSZ FAQ 'hoger dan 7143 euro (excl. btw)'; e8."
+        },
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07125259ff11e2a43ec71a65",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Contact details."
+        }
+      ],
+      "unreadSources": [
+        "Royal decree fixing the validity period of the art. 55, § 5 certificate: not archived.",
+        "FOD circular 2024/C/88: not in this packet; cited only through lk-a720aeae."
+      ],
+      "registerLinks": [
+        "Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d",
+        "REG-d2071c64-671b-403c-ba2f-cf46b0781181"
+      ],
+      "notes": "Formal review: read art. 55, §§ 1 to 5 of the Recovery Code and its entry into force, RSZ's invoice FAQ on the limitation certificate (tax part), and row 25 of Q-e694eb3e in docs/open-questions-details.md, and checked the rule for a construction company paying a contractor or subcontractor with tax debts for art. 53 works; the round-1 MAJOR finding is resolved: the law's 'higher than or equal to EUR 7,143' without a VAT basis is the default and the FAQ's 'higher than EUR 7,143 excl. VAT' is a labelled guidance reading linked to the register; all quotes are in their cited passages, the digest matches and no CRITICAL or MAJOR finding is open. Applicability checked: yes."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py proposition_digest (imported) on both worktree files",
+      "result": "PASS",
+      "detail": "Digests equal the assigned final digests and the packet digest lines."
+    },
+    {
+      "command": "sha256sum of the cited archived sources in the worktree",
+      "result": "PASS",
+      "detail": "Equal to the evidence sourceSha256 values."
+    },
+    {
+      "command": "grep 'onroerende staat' and 'stortklaar' in legal-sources/programme-act-2023-12-22.html",
+      "result": "PASS",
+      "detail": "Only VAT-rate hits; no narrowing of the RSVZ part."
+    }
+  ],
+  "effort": {
+    "wallSeconds": 100.0
+  },
+  "notes": "Second final review (round 2) of the improver's revision at db92c40e. Read-only; no repository or worktree file changed. Round-1 final findings checked: lk-3a795633 f1 (EUR 7,143 threshold: law default without VAT basis, FAQ as labelled guidance reading) resolved; lk-222ce3e8 f1/f2 (Programme Act 2023 art. 65 cited; conflict registered as row 62 of Q-e694eb3e) resolved. Register rows 62 and 63 verified against the archived Act of 27 June 1969 (art. 30bis, § 1, 1°, a) and § 3/1), royal decree no. 38 art. 15/1, the Programme Act art. 65 and RSZ's overview ('en/of' list of debt factors including the PC 124 provisions): both accurate. The earlier round results were opened before the packets; each claim was then checked against the archived passages. Research quality control, not legal advice."
+}

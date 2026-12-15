@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-7e1b2d91-9e31-4408-97f9-0ab89418cca2",
+  "kind": "definition",
+  "title": "Accident record code tables (instruction, not law): table D records the consequences of an accident as expected temporary incapacity in calendar days until presumed return, and expected permanent incapacity as lost days, 7,500 for death or 100% incapacity, with a flat table for partial incapacity when no medical determination exists",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "fps-employment-accident-codes",
+      "sourceSha256": "3ae29dfea975dbaf8ac9ebacd2796a8b5e8322c51ca7853f92ec19be4f121000",
+      "passageId": "p-1611b3b55a96fc2fdd43b8fa",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1. Voorziene tijdelijke ongeschiktheid. Aantal kalenderdagen ongeschiktheid tussen de datum"
+    },
+    {
+      "id": "e2",
+      "sourceId": "fps-employment-accident-codes",
+      "sourceSha256": "3ae29dfea975dbaf8ac9ebacd2796a8b5e8322c51ca7853f92ec19be4f121000",
+      "passageId": "p-7120b3706184cee1dc016322",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "van het ongeval en de vermoedelijke datum van de werkherneming."
+    },
+    {
+      "id": "e3",
+      "sourceId": "fps-employment-accident-codes",
+      "sourceSha256": "3ae29dfea975dbaf8ac9ebacd2796a8b5e8322c51ca7853f92ec19be4f121000",
+      "passageId": "p-7120b3706184cee1dc016322",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "berekend op basis van 7500 verloren dagen voor een overlijden of een ongeschiktheid van"
+    },
+    {
+      "id": "e4",
+      "sourceId": "fps-employment-accident-codes",
+      "sourceSha256": "3ae29dfea975dbaf8ac9ebacd2796a8b5e8322c51ca7853f92ec19be4f121000",
+      "passageId": "p-7120b3706184cee1dc016322",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "namelijk op grond van de geneeskundige bepaling van de bestendige werkongeschiktheid, en"
+    },
+    {
+      "id": "e5",
+      "sourceId": "fps-employment-accident-codes",
+      "sourceSha256": "3ae29dfea975dbaf8ac9ebacd2796a8b5e8322c51ca7853f92ec19be4f121000",
+      "passageId": "p-7120b3706184cee1dc016322",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "bij ontstentenis, volgens de aanduidingen van onderstaande tabel:"
+    },
+    {
+      "id": "e6",
+      "sourceId": "fps-employment-accident-codes",
+      "sourceSha256": "3ae29dfea975dbaf8ac9ebacd2796a8b5e8322c51ca7853f92ec19be4f121000",
+      "passageId": "p-315747d4009346466b632d04",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "19. Verlies van het gezicht van een oog ............................................................................. 2.800"
+    },
+    {
+      "id": "e7",
+      "sourceId": "fps-employment-accident-codes",
+      "sourceSha256": "3ae29dfea975dbaf8ac9ebacd2796a8b5e8322c51ca7853f92ec19be4f121000",
+      "passageId": "p-315747d4009346466b632d04",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "15. Verlies van een been boven de knie ............................................................................. 6.000"
+    },
+    {
+      "id": "e8",
+      "sourceId": "fps-employment-accident-codes",
+      "sourceSha256": "3ae29dfea975dbaf8ac9ebacd2796a8b5e8322c51ca7853f92ec19be4f121000",
+      "passageId": "p-315747d4009346466b632d04",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "18. Verlies van een grote teen of meerdere tenen ............................................................... 500"
+    },
+    {
+      "id": "e9",
+      "sourceId": "fps-employment-accident-codes",
+      "sourceSha256": "3ae29dfea975dbaf8ac9ebacd2796a8b5e8322c51ca7853f92ec19be4f121000",
+      "passageId": "p-7120b3706184cee1dc016322",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "100 pct."
+    }
+  ],
+  "actor": {
+    "text": "Whoever fills in the accident record sheet (in practice the employer's prevention service).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Records in table D the expected temporary incapacity as the number of calendar days between the accident date and the presumed date of return to work, and the expected permanent incapacity as lost days based on 7,500 days for death or 100% incapacity.",
+    "evidenceIds": ["e1", "e2", "e3", "e9"]
+  },
+  "conditions": [
+    {
+      "text": "Partial permanent incapacity is assessed with the information available when the sheet is drawn up: the medical determination of permanent incapacity, or, failing that, the flat table of the source.",
+      "evidenceIds": ["e4", "e5"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Examples from the flat table (items 13 to 22 in the assigned passage): loss of a leg above the knee 6,000; loss of sight of one eye 2,800; loss of a big toe or several toes 500 lost days.",
+      "evidenceIds": ["e7", "e6", "e8"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-34eb269e370e564d234003c216e5cbe4 (fps-employment-accident-codes). Assigned passage p-315747d4009346466b632d04 (table D items 13 to 22 and the start of table E); context passages p-1611b3b55a96fc2fdd43b8fa and p-7120b3706184cee1dc016322 (table D heading and items 1 to 12).",
+    "Source: FOD WASO PDF 'Arbeidsongevallen - lijst van codes' (code tables A to F for the accident record sheet, linked from the internal prevention service page). It is an administrative instruction, not law; the legal duty to keep the accident record sheet and its model are in the Codex on well-being at work (book I, title 6, model I.6-1), which was not read. The PDF carries no date; current use on 8 December 2026 not certified.",
+    "The percentage in the sentence on death or full incapacity is split over two extracted lines ('ongeschiktheid van' in e3 and '100 pct.' in e9); both lines were read and together say 100%.",
+    "For Flie: if Flie ever keeps an internal accident log for the office, expected incapacity days are a medical or insurer estimate entered by the company, not something Flie computes; health data are special-category personal data and need a defined purpose, restricted access and retention.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
+    "propositionSha256": "fefcc0ced4d91246d6a3743f180b9acadfefe8d360a5d21ccc6e8e4c3be57397",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: read table D of the FPS accident code list with its flat table; the figures match, it is marked as an instruction and not law, and it concerns an employer that fills in the accident record sheet."
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-8f70c80444ed7189f7b8eefb",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-p116-fin2-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "325128bab016d3e71e27fe0b5ab720f3a81477e1",
+  "startedAt": "2026-12-11T14:15:04Z",
+  "completedAt": "2026-12-11T14:16:44Z",
+  "assigned": ["lk-370dc726-e0bf-4284-b1b0-f8cf59f32248"],
+  "items": [
+    {
+      "propositionId": "lk-370dc726-e0bf-4284-b1b0-f8cf59f32248",
+      "inputSha256": "c885eea1f13f8141de78a2c2c6cf9be12abda2bfaf3c5795fd0631339efbf2ff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The ban on workers placed at the company's disposal is limited in the text to the demolition or removal work ('voor het uitvoeren van de sloop- of verwijderingswerkzaamheden', art. VI.4-4, 10° and art. VI.4-21, 8°). The title drops this qualifier ('may not use workers placed at its disposal (such as agency workers)'), which reads as a general ban on agency workers in the company. The action text carries the qualifier only implicitly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e9"],
+          "proposedCorrection": "In the title and action, say 'may not use workers placed at its disposal (such as agency workers) for the demolition or removal work'.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "The condition states the two-year validation of work methods (art. VI.4-21, 11°) applies to 'listed companies only'. Art. VI.4-20, second paragraph, requires the own-company employer to meet all conditions of section 2 (which include 11°), while 11° refers to the notification of art. VI.4-23, which such an employer does not make (it notifies HUA under VI.4-20 and is not listed). How 11° applies to that employer is therefore unsettled rather than excluded; the title's 'the same art. VI.4-21 conditions' and the 'listed only' wording conflict slightly. Similarly, condition 2 says 'several companies' for both articles, while art. VI.4-4, 9° applies only where several recognised companies work on one site (VI.4-21, 7° covers all VI.4-20 companies).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e19", "e6", "e14"],
+          "proposedCorrection": "Say the validation applies to listed companies and that its application to the own-company employer of art. VI.4-20, second paragraph, is not settled by the text (unknown); in condition 2 say 'several recognised companies' for art. VI.4-4, 9° and 'several companies referred to in art. VI.4-20' for art. VI.4-21, 7°.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation lists the art. VI.4-21 conditions not claimed as only point 10° (TWW inspections); points 1° (EEA establishment), 2° (technical and organisational competence for annex VI.4-2) and 5° (knowledge of well-being legislation) are also not claimed. Art. VI.4-4, 1° (establishment) is likewise not named.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e21", "e20"],
+          "proposedCorrection": "List art. VI.4-4, 1° and art. VI.4-21, 1°, 2°, 5° and 10° among the conditions that are not claims of this proposition.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e64752d0d4feb172021e1518",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f16021452b9061c6423efdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c06938d32ff8b3cbfe6790e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43d8a3673af76c0df7875102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b12e968de7823b910b833661",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43792f916423326cfcca3d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd8a4a0eb6c2ae3d6b1a350",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a86ffb3338bae3610192deaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f20c749dfb267c5c3d5b552c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b87e002cae1eb9a70fd6deaf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c885eea1f13f8141de78a2c2c6cf9be12abda2bfaf3c5795fd0631339efbf2ff",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VI, title 4 of the Codex (arts. VI.4-2, VI.4-4, VI.4-20, VI.4-21, as amended by the royal decree of 19 December 2025, in force 22 December 2025, no transitional rule for these articles in arts. 59-64) binds any company or employer in Belgium, including construction companies, that removes asbestos or applies simple handlings, as art. 6bis of the archived Well-being at Work Act confirms for recognition.",
+        "blind": true
+      },
+      "notes": "Read amending decree arts. 39-58 and 59-64 (no transitional rule for VI.4-4/VI.4-21), consolidated Codex arts. VI.4-1 to VI.4-4, VI.4-19 to VI.4-24 and Welfare Act art. 6bis. Wording of all quotes matches; VI.4-21 ends at 11°; VI.4-4, 6° sets the storage condition for recognition as the record says. Subcontracting is stated correctly per regime and the recognised-to-listed question is rightly left unknown (FPS FAQ only addresses hermetic-zone work, guidance, not decisive). Only minor wording defects remain."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.6,
+      "detail": "run once by the orchestrator at 325128bab016d3e71e27fe0b5ab720f3a81477e1 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.2,
+      "detail": "run once by the orchestrator at 325128bab016d3e71e27fe0b5ab720f3a81477e1 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 16
+  }
+}

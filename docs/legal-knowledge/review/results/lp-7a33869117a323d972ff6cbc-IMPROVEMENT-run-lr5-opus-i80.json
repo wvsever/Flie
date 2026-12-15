@@ -1,0 +1,1456 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-7a33869117a323d972ff6cbc",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-i80",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "54d4e83b6cb4165ab6a051661ceef89e127e5504",
+  "startedAt": "2026-12-11T08:04:53Z",
+  "completedAt": "2026-12-11T08:14:31Z",
+  "assigned": [
+    "lk-15218c55-c49b-4153-8f07-45df833ba8ed",
+    "lk-18ceea55-a37d-41aa-bd73-e99e0ca8790d",
+    "lk-2deaf700-c695-455a-8fe5-a8763652114b",
+    "lk-38ee60ca-eb06-425c-a465-a1efd1f8c8cf",
+    "lk-44d305de-5acf-4768-b842-05593363f33b",
+    "lk-77ac6592-0c37-4daa-b121-88714e32f0c7",
+    "lk-7ff25404-8484-49ff-8d46-30249488ccb8",
+    "lk-90f17f68-1b26-456a-b442-776063df5808",
+    "lk-98fe4203-4ba9-42c9-a202-6077e6342cbd",
+    "lk-d2a4c663-cbda-4fa7-aaca-b46cba678bd7",
+    "lk-d8fdd2cf-a2e6-4d04-9cb5-6d7398f03683"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-15218c55-c49b-4153-8f07-45df833ba8ed",
+      "inputSha256": "dd93e2b3a5577f0bb658ca19ef32522ea5a90c0fb00566222344128458363c74",
+      "outputSha256": "c610730cd5083300c50d1d6885c4e548ce29ca6f36971bc11cee353a66a7c17f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Title and actor call the excluded group 'the small-business exemption scheme of VAT Code art. 56'. The cited text only says 'belastingplichtigen op wie de in artikel 56 bedoelde regeling van toepassing is'. The archived consolidated art. 53, § 1, second paragraph (vat-code-art-53, p-4d2f6444f87e62a8312e3cf7) places the small-business exemption scheme in arts. 56bis to 56undecies, and circular 2026/C/65 (p-017285ab0be381d6a725d583) calls arts. 56bis-56undecies the 'bijzondere vrijstellingsregeling'. So the art. 56 regime is a different scheme from the franchise scheme the label names. The text of art. 56 itself is not archived. As written, the record suggests that exempt small enterprises (arts. 56bis ff.) are carved out by § 2bis, which the cited text does not say, and it misdescribes who is actually excluded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "In title and actor, replace 'small-business exemption scheme of VAT Code art. 56' with 'the scheme of VAT Code art. 56 (its text is not archived)'. Add a limitation that the small-business exemption (franchise) scheme is in arts. 56bis-56undecies (art. 53, § 1, second paragraph, p-4d2f6444f87e62a8312e3cf7) and that § 2bis does not name it, so its position is not settled by the texts read. Archive VAT Code arts. 56 and 56bis before stating either exclusion.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Title and actor now say that § 2bis excludes taxable persons to which the scheme of art. 56 applies, which the archived texts distinguish as the flat-rate scheme ('le régime forfaitaire prévu à l'article 56 du Code', delegate's answer in the Council of State opinion, new e22; 'de forfaitaire regeling of de vrijstellingsregeling voor kleine ondernemingen', e21) from the small-enterprise exemption of arts. 56bis to 56undecies (art. 53, § 1, second paragraph, e20; circular 2026/C/65 as guidance, e23). A limitation states that art. 56 itself is not archived, that § 2bis names no exclusion for arts. 56bis-56undecies and that their position under § 2bis, first paragraph, 1° is left open.",
+          "resolutionEvidence": [
+            "p-4d2f6444f87e62a8312e3cf7",
+            "p-4c03bd477a1f891072dcf986",
+            "p-017285ab0be381d6a725d583",
+            "p-d87d3365b15a57a74670e78f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Title and actor call the excluded regime of VAT Code art. 56 'the small-business exemption scheme'. § 2bis excludes 'de belastingplichtigen op wie de in artikel 56 bedoelde regeling van toepassing is' (e2); the archived Council of State opinion in the royal decree of 17 December 2025 file (vat-royal-decree-2025-12-17, p-4c03bd477a1f891072dcf986) distinguishes 'le régime forfaitaire prévu à l'article 56 du Code' from 'le régime de la franchise de la taxe prévu aux article 56bis à 56undecies', and the Act of 10 February 2026 art. 19 (p-0c7397045c7e62313e66a8a2) amends art. 56 as the flat-rate (horeca) regime. The exclusion therefore covers flat-rate taxpayers, not small enterprises under the art. 56bis franchise; the record wrongly suggests that franchise small enterprises, a common case among small construction companies, are outside the e-invoicing duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Replace 'small-business exemption scheme of VAT Code art. 56' in title and actor by 'the flat-rate scheme of VAT Code art. 56' (cite vat-royal-decree-2025-12-17 p-4c03bd477a1f891072dcf986 as context) and state that the text names no exclusion for the art. 56bis small-enterprise franchise; whether franchise supplies fall under point 1° (supplies other than those exempt under art. 44) is to be stated from the text or left as an explicit open point, not inferred.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Same correction as Opus a f1: art. 56 is described as the flat-rate scheme on the archived Council of State file (p-4c03bd477a1f891072dcf986), distinct from the arts. 56bis-56undecies franchise; the record now says the text names no exclusion for franchise small enterprises and leaves their position under point 1° open rather than inferring it. The Act of 10 February 2026 art. 19 ('in de horecasector' deleted from art. 56, § 1, first paragraph, 4°) was read but not used to label the scheme further.",
+          "resolutionEvidence": [
+            "p-4c03bd477a1f891072dcf986",
+            "p-4d2f6444f87e62a8312e3cf7",
+            "p-0c7397045c7e62313e66a8a2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e170a4554de73e6f41a2b130",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d87d3365b15a57a74670e78f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1324021cb3b7c19d3b0b302b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdb45f336a50b1ec11c7c9fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2dd6b3b1019db7057dcf42f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c19f7a0b73d1a65801fa0749",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9fc305190d6bf5f734416c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38022d1c9a73939346b63967",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-319c7fd70fb47c8991670cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3836f7dbba274702a4f4308f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-052e48d15b0e5f08c85e3cfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72f5aef3b5b710f5b8d1cbdc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd5ebb2410ca74994b04280",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-949ff5293894432b66514bd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9d5b6332b4e8f674b6b1eaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba4eeb05295827d8b3a1607b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73004f4e18877244839cbedf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd2777ad890a4792ee54968",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bec9bfa82f88c052b0a04fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d249ef38fefd9ee28450a294",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b897e01956cfb4b2be81cb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b4e65f5c88de141a3c65d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d2f6444f87e62a8312e3cf7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92ff3abffed41989e68a496c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c03bd477a1f891072dcf986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c7397045c7e62313e66a8a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9b411e2e9d0e3a98e4a8e2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-017285ab0be381d6a725d583",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Former art. 6, second paragraph, of the Act of 6 February 2024 (removed; earlier version not archived)",
+        "Former second paragraph of art. 6 of the Act of 6 February 2024 (removed by the Act of 10 February 2026, art. 6, from 2 March 2026): earlier Justel version not archived; transitional content unknown, as the record states.",
+        "VAT Code art. 56 and arts. 56bis-56undecies (not archived): needed to identify the excluded scheme"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11 (second round): findings of reviews r81-a and r81-b verified against the archived texts; see resolutionNote."
+    },
+    {
+      "propositionId": "lk-18ceea55-a37d-41aa-bd73-e99e0ca8790d",
+      "inputSha256": "2b5bfa6b42619f2dc522c212c1ce94b24043e9c4340272ecb1e5a26912e25d90",
+      "outputSha256": "88a090e1665513cc4387debb6d48a7de77c2c6aeb46e4a3e44ceeabf8d1fff4d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. 8.11 § 4, second paragraph, speaks of 'een persoon die geen onderneming is', which is wider than a consumer (for example public bodies excluded from the enterprise definition of art. I.1 CEL until 31 August 2027), and the title's 'a consumer's silence is not acceptance' drops the 'omstandig stilzwijgen' exception that the exceptions array states (e2).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Title: '... the silence of a person who is not an enterprise is not acceptance unless it is a circumstantial silence'; actor: drop the parenthetical '(consumer)' or write 'such as a consumer'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Title now says 'the silence of a person who is not an enterprise is not acceptance unless it is a circumstantial silence'; actor says 'such as a consumer'.",
+          "resolutionEvidence": ["p-498a3c8deb1d6748282b93af"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-61c17408840e34f83fe33673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-498a3c8deb1d6748282b93af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73c2c6d0caa0e7423431d2df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43a88d6504c57cf2c883aae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43f07fcde6a29a10b138c42c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-225c6129bd1ec0e7c707cc0c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Later amendments to Civil Code Book 8 other than the Act of 22 July 2026 (archived consolidation updated to 29 March 2024); not material to § 4."
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11 (second round): findings of reviews r81-a and r81-b verified against the archived texts; see resolutionNote."
+    },
+    {
+      "propositionId": "lk-2deaf700-c695-455a-8fe5-a8763652114b",
+      "inputSha256": "7421e981f15e288c00b137ff4aa2ccf8fe7038c795c3c9acb549457fe94a8649",
+      "outputSha256": "f7e9e92be729a84970d6441a5dc68ba856f65549454768307a9224288f7e9fe5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] § 3, second paragraph, 2°, a) requires the supplier's declaration to be sent before VAT becomes chargeable under VAT Code art. 17, § 1, or, for a sale on plan, before the taxable event under art. 16, § 1, first paragraph (p-ec0b24b86d201e648d21f578). The action names the declaration but not its deadline.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Add to action or timing: 'the declaration is sent before VAT becomes chargeable under VAT Code art. 17, § 1, or, for a sale on plan, before the taxable event under art. 16, § 1, first paragraph'.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Action and timing now state that the declaration is sent before VAT becomes chargeable under art. 17, § 1, or, for a sale on plan, before the taxable event under art. 16, § 1, first paragraph (new e34-e36).",
+          "resolutionEvidence": ["p-ec0b24b86d201e648d21f578"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The record states the chargeability cut-off of § 3, first paragraph, 2° as 31 December 2024 for its whole window (legalValidity 1 January 2024 to 29 July 2025, exclusive). The archived FisconetPlus consolidation of rubric XXXVII (e28, e29) records that § 3, first paragraph, 2° was amended by art. 2 of the Act of 10 December 2024 (Gazette 24 December 2024, Numac 2024011074) with effect from 24 December 2024 and reads 'uiterlijk op 30 juni 2025'; circulars 2025/C/2 and 2025/C/44 agree. From 24 December 2024 the legal instrument in force is the amended rubric; its text is not archived, so the record cannot keep the superseded 31 December 2024 as the value for that period. Under the company-value rule the value for a period without a read instrument is unknown, not the earlier value.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e15", "e25", "e28", "e29"],
+          "proposedCorrection": "Archive the Act of 10 December 2024 (Gazette 24 December 2024, p. 141323, Numac 2024011074) and give the cut-off per period: 31 December 2024 for the version from 1 January to 23 December 2024 (Programme Act of 22 December 2023, Act of 12 May 2024); 30 June 2025 from 24 December 2024 once the Act is read. Until then, bound the 31 December 2024 condition to versions before 24 December 2024 and mark the later cut-off unknown (FisconetPlus reading 30 June 2025, unvalidated).",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Condition and timing now bind 31 December 2024 to the versions in force from 1 January to 23 December 2024 (Programme Act of 22 December 2023; Act of 12 May 2024) and show, for 24 December 2024 to 28 July 2025, the FisconetPlus reading 30 June 2025 (e28, e29) as unvalidated, stating that 31 December 2024 is not the settled value for that period. Bounded, not resolved: the Act of 10 December 2024 (Gazette 24 December 2024, Numac 2024011074) is still not archived.",
+          "resolutionEvidence": [
+            "p-f29add83de881d3c91947dea",
+            "p-1135525c55e5b1b690116f4c",
+            "p-72511a48998cfbaa072490e6",
+            "p-0b0a317b49c3e22af6059964"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f2] § 3, second paragraph, 1°, b) has three alternatives for the letting branch: let by the acquirer to a social rental agency, let to a recognised social housing company, 'of wordt verhuurd in het kader van een door de verkrijger aan hen toegekend beheersmandaat' (p-ec0b24b86d201e648d21f578, same in the Act of 12 May 2024 and the FisconetPlus text). The condition omits the management-mandate alternative, so it states a narrower eligibility for the 6% rate than the law.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e21"],
+          "proposedCorrection": "Condition: '... or let to a social rental agency or recognised social housing company, or let under a management mandate the acquirer granted to such a body'; extend the quote e21 to include 'of wordt verhuurd in het kader van een door de verkrijger aan hen toegekend beheersmandaat'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Condition 2 now includes the letting 'in het kader van een door de verkrijger aan hen toegekend beheersmandaat' (new e33).",
+          "resolutionEvidence": ["p-ec0b24b86d201e648d21f578"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f3] The minimum periods during which the use conditions must remain met (§ 4: five years for own occupation; § 5: fifteen years for social letting) and the declaration and repayment duties on a change are neither stated nor linked, and the disregard rules for the sole-dwelling test (inherited dwellings, former home sold by 31 December of the following year) are omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation naming §§ 4 and 5 (p-ec0b24b86d201e648d21f578, p-277a3956794a134c3817e376) or link the records that cover them.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "A limitation now names what the record does not cover: the five-year (§ 4, 2°) and fifteen-year (§ 5) periods, the declaration and repayment duties on a change, and the sole-dwelling disregard rules.",
+          "resolutionEvidence": ["p-ec0b24b86d201e648d21f578", "p-277a3956794a134c3817e376"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-10aa98bbdf0f675db84eb6f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cb6f27eb5f17271562f658c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9f64e7747ad5e1bfc2a67a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f1e5a656724083365e166ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf9ca3d70d4d5c4e7c36825",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a439db65ad5f5a6267150a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fde9a30447f6b37e976bffe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bea793cf569d9c3f98c5cda9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a058f0a11e14ca96682e3692",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72511a48998cfbaa072490e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec0b24b86d201e648d21f578",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-277a3956794a134c3817e376",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a67aeb930b1840d26f6667",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6621b0a850f5142829d299f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44934c1f2db8b0318bb4b54d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d23af7f9f94c5d4a3b1295a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b0a317b49c3e22af6059964",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-883bf4e7b90558fe629fcce1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7002e7077c3644ddf68c8ea2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7107ed97ed79b2cf52546de2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b12107b3bb72318a71a42fcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f569f5b9083047b408544d26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e52c0e755d75f1cb22e805e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f30eebd9ceed97e322bcf61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-177521850729e59393f1deed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f29add83de881d3c91947dea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1fb30d9c776a8ab34df2c35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c298ac1a855e1a0798606ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1135525c55e5b1b690116f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69246dc966ebc7212daffd1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10c4cbbb5dddf19c2154d80e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5b8e06bad644db1dd7f71dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72304fae201085ab103f1699",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-616d332f59edda6873008295",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d52fa8469d04d41c6a755c85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5d9fd25260ed5518fef12e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac2e5e63234db8287739051c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d003ee94f4f6f0ed99a152e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56981f4faa6bf8bea1de7147",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5da9a6ce4983c666e23e7700",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 10 December 2024 (not archived): the 30 June 2025 chargeability date rests on FisconetPlus and circulars only",
+        "Act of 10 December 2024 extending the transitional measures of rubric XXXVII (Gazette 24 December 2024, Numac 2024011074): not archived; it sets the § 3 cut-off from 24 December 2024."
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11 (second round): findings of reviews r81-a and r81-b verified against the archived texts; see resolutionNote."
+    },
+    {
+      "propositionId": "lk-38ee60ca-eb06-425c-a465-a1efd1f8c8cf",
+      "inputSha256": "1732c1657b41f960e5a82ef55f529aa2965508217264d35e17f335e32154248d",
+      "outputSha256": "9ad468558f2ffea5bd1c38add6062be64292abdf60146c15bd22030d67f67882",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins four rules of art. 53 § 2bis, second to fifth paragraphs, with different actors and modalities: the issuer's standards duty with a permission to deviate by agreement (second paragraph), corrective documents (third), self-billing conditions (fourth) and the recipient's duty to be able to receive and its loss of the § 2, fourth paragraph acceptance (fifth). Two of them were amended independently by the Act of 10 February 2026 (art. 4, 2° and 3°, e9, e10), which is why the title and timing now carry two dated variants per rule. One record with an issuer and a recipient actor and an obligation-plus-permission does not meet the one-actor, one-trigger rule, and its deviation sentence duplicates lk-99e8ade9-067c-49b8-9429-8d0eca0867d0, as the LR5 line itself notes.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e9", "e10"],
+          "proposedCorrection": "Split into (a) issuer: structured invoices follow the King's standards; corrective documents count as structured e-invoices in the same format (second sentence on deviation left to lk-99e8ade9 or kept as a dated permission); (b) self-billing by the customer under § 2bis needs prior agreement and an acceptance procedure per invoice; (c) recipient identified under art. 50, § 1, first paragraph, 1° (1° or 3° until 19 February 2026) must be able to receive in the issued format and cannot rely on § 2, fourth paragraph. Keep the amendment dates per successor.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into four successors with SPLIT_FROM edges and the original's regulatory link: lk-feb589d8-cd40-4738-8177-6a2c93025ecb (standards set by the King and the dated permission to deviate, second paragraph), lk-e18d3e9f-f198-4176-8811-c3ea4fa81de0 (corrective documents, third paragraph), lk-8e64b19f-ff35-41e3-bbc1-625769f03e21 (self-billing conditions, fourth paragraph) and lk-158ed73a-4cc8-47e1-bca3-c2b81139c3e3 (recipient duty and no reliance on § 2, fourth paragraph, fifth paragraph, with the 'of 3°' deletion dated). Each keeps the original's quotations (renumbered), adds the consolidated text where used and the entry into force of the Act of 6 February 2024 (art. 6). The original keeps its text and evidence, with lifecycle SPLIT.",
+          "resolutionEvidence": [
+            "p-d87d3365b15a57a74670e78f",
+            "p-72f5aef3b5b710f5b8d1cbdc",
+            "p-d9d5b6332b4e8f674b6b1eaa",
+            "p-c19f7a0b73d1a65801fa0749"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e170a4554de73e6f41a2b130",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d87d3365b15a57a74670e78f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1324021cb3b7c19d3b0b302b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-052e48d15b0e5f08c85e3cfc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72f5aef3b5b710f5b8d1cbdc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd5ebb2410ca74994b04280",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe67593fad1c912f204d1f6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-949ff5293894432b66514bd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9d5b6332b4e8f674b6b1eaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba4eeb05295827d8b3a1607b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73004f4e18877244839cbedf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bd2777ad890a4792ee54968",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bec9bfa82f88c052b0a04fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d249ef38fefd9ee28450a294",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b897e01956cfb4b2be81cb2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90b4e65f5c88de141a3c65d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9b411e2e9d0e3a98e4a8e2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c19f7a0b73d1a65801fa0749",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-feb589d8-cd40-4738-8177-6a2c93025ecb",
+        "lk-e18d3e9f-f198-4176-8811-c3ea4fa81de0",
+        "lk-8e64b19f-ff35-41e3-bbc1-625769f03e21",
+        "lk-158ed73a-4cc8-47e1-bca3-c2b81139c3e3"
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11 (second round): findings of reviews r81-a and r81-b verified against the archived texts; see resolutionNote."
+    },
+    {
+      "propositionId": "lk-44d305de-5acf-4768-b842-05593363f33b",
+      "inputSha256": "c0d059a982b7cfc33fdb4eafed97483306d40d8b789bf0e8ab74da68b3428734",
+      "outputSha256": "a7dd8568640e05919ced8c228ab52ec815e635777c02fd9f0ab128709d64fd9a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The continued application of the former rubric is stated with 'VAT chargeable at the latest on 31 December 2024' for the whole window to 29 July 2025. The archived FisconetPlus consolidation (e17, e18) records that § 8, 2° was amended by art. 2 of the Act of 10 December 2024 from 24 December 2024 and reads 'uiterlijk op 30 juni 2025'. The instrument in force from that date is not archived, so the value for that period is unknown under the company-value rule, not the superseded 31 December 2024.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e8", "e12", "e17", "e18"],
+          "proposedCorrection": "Archive the Act of 10 December 2024 (Gazette 24 December 2024, Numac 2024011074); state 31 December 2024 for versions before 24 December 2024 and the amended cut-off (FisconetPlus: 30 June 2025, unvalidated until the Act is read) from that date. The 31 March 2025 declaration deadline of § 9 (formerly § 8) is correctly kept as the legal value.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "The condition now binds 31 December 2024 to the versions in force from 1 January to 23 December 2024 and shows, for 24 December 2024 to 28 July 2025, the FisconetPlus reading 30 June 2025 (e17, e18) as unvalidated. Bounded, not resolved: the Act of 10 December 2024 is not archived. The 31 March 2025 declaration deadline stays the legal value.",
+          "resolutionEvidence": [
+            "p-f29add83de881d3c91947dea",
+            "p-b3bd2d8d368c707aac5e4c8f",
+            "p-277a3956794a134c3817e376",
+            "p-7002e7077c3644ddf68c8ea2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] The record correctly keeps 31 March 2025 as the legal declaration deadline and treats 30 September 2025 (circular 2025/C/2, FisconetPlus note on § 9) as guidance the company may choose, but this law-versus-guidance conflict is not recorded in the open-question register (Q-e694eb3e lists no row for it), which AGENTS.md requires once, even when it is documentation only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e13"],
+          "proposedCorrection": "Add a documentation-only row to Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d (law: 31 March 2025, Programme Act of 22 December 2023 art. 58 and Act of 12 May 2024 art. 114; guidance: 30 September 2025, circular 2025/C/2) and link it from the record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Not fixed here: the improver may not edit the registers. A limitation now records that Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d has no row for the 31 March 2025 (law) versus 30 September 2025 (circular 2025/C/2) declaration deadline; the row remains to be added by the owner of the register."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-756f311db102db244245145a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8c554ad43ddf86851ed6ecc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d4a31b05b2b01228bce2858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32cf186b98f0bb5a6ccfa1cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec0b24b86d201e648d21f578",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-277a3956794a134c3817e376",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48a67aeb930b1840d26f6667",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6621b0a850f5142829d299f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44934c1f2db8b0318bb4b54d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-507318d8cc1f76ad25c4bf8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7002e7077c3644ddf68c8ea2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7107ed97ed79b2cf52546de2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b12107b3bb72318a71a42fcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f569f5b9083047b408544d26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e52c0e755d75f1cb22e805e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f30eebd9ceed97e322bcf61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-177521850729e59393f1deed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f29add83de881d3c91947dea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1fb30d9c776a8ab34df2c35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-167eb7e63be23f8743573824",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3bd2d8d368c707aac5e4c8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08b051d2252324dd76323251",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10c4cbbb5dddf19c2154d80e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5b8e06bad644db1dd7f71dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72304fae201085ab103f1699",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-616d332f59edda6873008295",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d52fa8469d04d41c6a755c85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5d9fd25260ed5518fef12e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac2e5e63234db8287739051c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d003ee94f4f6f0ed99a152e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56981f4faa6bf8bea1de7147",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 10 December 2024 (not archived)",
+        "Act of 10 December 2024 extending the transitional measures of rubric XXXVII (Gazette 24 December 2024, Numac 2024011074): not archived; it amends § 8, 2° from 24 December 2024."
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11 (second round): findings of reviews r81-a and r81-b verified against the archived texts; see resolutionNote."
+    },
+    {
+      "propositionId": "lk-77ac6592-0c37-4daa-b121-88714e32f0c7",
+      "inputSha256": "716a76cde07ef3e195c1a7e9cc3c602f40e2197f65b9b1c78f58e182cd05ece9",
+      "outputSha256": "a8455109a21a14fb44ab649d55392ecba3204fa8231c88cd8f73f7fa338aa231",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "[Opus a f1] The record is anchored on rubric XXXVII §§ 1-2 as replaced by Programme Act 2023 art. 58, but sets applicationUntil UNKNOWN and no lifecycle state. The archived texts fix the end: the Act of 12 May 2024, art. 114, replaced the whole rubric from 1 June 2024 (art. 115), and the Programme Act of 18 July 2025, art. 53, replaced it again from 29 July 2025 (art. 55). The current § 1 and § 2 (programme-act-2025-07-18 p-b5b8e06bad644db1dd7f71dd; vat-rates-table-a-xxxvii text from 2 March 2026) require the declaration to also state the filer's national register and telephone numbers, all owners and their shares, and the building's address and cadastral data. § 2 now also covers other social-purpose legal persons. The action describes the declaration contents only as the 2024 copies, so a reader without the limitations would apply superseded contents today. The sibling records in this package (lk-2deaf700, lk-44d305de) set their end dates and HISTORICAL state.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e18"],
+          "proposedCorrection": "Either (a) set legalValidity.applicationUntil KNOWN 2024-06-01 (exclusive) for the art. 58 wording, citing various-fiscal-provisions-act-2024-05-12 p-d23af7f9f94c5d4a3b1295a4 and p-7107ed97ed79b2cf52546de2, and set lifecycle HISTORICAL with a pointer to a record on the current text; or (b) re-anchor the record on the current rubric (Programme Act of 18 July 2025, art. 53, in force 29 July 2025) and add the required declaration contents to the action. The contractor's invoice statement and the discharge are unchanged in the current text.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "applicationUntil is now KNOWN 2025-07-29 (exclusive) from the Programme Act of 18 July 2025 arts. 53 and 55 and its publication (new e19-e21); legalValidity.transitional records the re-enactment by the Act of 12 May 2024 from 1 June 2024, including the § 2 extension to other social-purpose legal persons; a timing claim states the declaration contents required from 29 July 2025 (national register and telephone number of the filer, all owners and their shares, address and cadastral data) and that the copy, invoice statement and discharge keep their wording; lifecycle HISTORICAL.",
+          "resolutionEvidence": [
+            "p-b5b8e06bad644db1dd7f71dd",
+            "p-72304fae201085ab103f1699",
+            "p-d52fa8469d04d41c6a755c85",
+            "p-0d003ee94f4f6f0ed99a152e",
+            "p-d23af7f9f94c5d4a3b1295a4",
+            "p-0b0a317b49c3e22af6059964",
+            "p-7107ed97ed79b2cf52546de2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "[Opus b f1] applicationUntil is UNKNOWN although the archived texts fix the version boundaries: the rubric was replaced on 1 June 2024 (same formalities) and on 29 July 2025 (Programme Act of 18 July 2025 arts. 53 and 55), when the principal's declaration must also state the filer's national register and telephone numbers, all owners and their shares and the building's address and cadastral data (p-b5b8e06bad644db1dd7f71dd, p-72304fae201085ab103f1699). The contractor's invoice duty and the discharge are unchanged, so the record's core claim still holds, but the principal's declaration as described is incomplete from 29 July 2025.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e18"],
+          "proposedCorrection": "Set applicationUntil to 2025-07-29 (exclusive) for this wording, or state in action that from 29 July 2025 the declaration must also carry those contents (Programme Act of 18 July 2025 art. 53).",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "As for Opus a f1: applicationUntil 2025-07-29 and the post-29 July 2025 declaration contents under timing.",
+          "resolutionEvidence": ["p-b5b8e06bad644db1dd7f71dd", "p-72304fae201085ab103f1699"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d1bf97ae5172fa6f59979aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-957ddfc8a213a30cf7513cf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42afe84ed5058eb6d016c01f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cc5e8e8b0dbaf87f2b8838c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8742433c1fc7edde2f16ab18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c15e92ab1fb71cdf7486776a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10aa98bbdf0f675db84eb6f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9c2c357d059b111d2120fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a058f0a11e14ca96682e3692",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72511a48998cfbaa072490e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec0b24b86d201e648d21f578",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a67aeb930b1840d26f6667",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6621b0a850f5142829d299f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44934c1f2db8b0318bb4b54d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d23af7f9f94c5d4a3b1295a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5b8e06bad644db1dd7f71dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72304fae201085ab103f1699",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f3c6b6a38ead4294675643a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e52c0e755d75f1cb22e805e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d003ee94f4f6f0ed99a152e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7107ed97ed79b2cf52546de2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d52fa8469d04d41c6a755c85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b0a317b49c3e22af6059964",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11 (second round): findings of reviews r81-a and r81-b verified against the archived texts; see resolutionNote."
+    },
+    {
+      "propositionId": "lk-7ff25404-8484-49ff-8d46-30249488ccb8",
+      "inputSha256": "9c827bdda01cc99e540f78614e40c8345b347296f964f266765676a2cb61fb45",
+      "outputSha256": "9c827bdda01cc99e540f78614e40c8345b347296f964f266765676a2cb61fb45",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-61c17408840e34f83fe33673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-498a3c8deb1d6748282b93af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73c2c6d0caa0e7423431d2df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43a88d6504c57cf2c883aae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43f07fcde6a29a10b138c42c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-225c6129bd1ec0e7c707cc0c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Later amendments to Civil Code Book 8 other than the Act of 22 July 2026 (archived consolidation updated to 29 March 2024)."
+      ],
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-90f17f68-1b26-456a-b442-776063df5808",
+      "inputSha256": "685cdd8881e5f58044b7582137a315e8d659e5a2825b39bf5c8f08acf93b177d",
+      "outputSha256": "6fcd720aa0d13adf8affbc539ab5ed20ce7f42494879cdba6c52be6d6f538c67",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] Art. 1quater/1, § 1 excludes a heat pump combined with another heating appliance only when all four listed features are present: connected to the same common hydronic system (1°), using an energy source other than electricity (2°), able to work both separately and simultaneously (3°), and installed at the same time or not (4°). The exception lists only 1° and 2°, which widens the exclusion.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "State the hybrid exclusion with all four cumulative features of § 1, first paragraph, 1° to 4°.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The hybrid exclusion now states all four cumulative features of § 1, first paragraph, 1° to 4° (new e22-e24).",
+          "resolutionEvidence": ["p-58e78039d8c247e8e68c6315"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] The hybrid exclusion of § 1 applies to heat pumps combined with another heating appliance that cumulatively (1°) is connected to the same hydronic distribution system, (2°) uses another energy source than electricity, (3°) can function both separately and simultaneously, and (4°) whether or not installed at the same time. The record keeps only 1° and 2°, which widens the exclusion. § 1, second paragraph (supply and attachment of heat pumps as components of a sanitary or central-heating installation) is also not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Exception: 'heat pumps combined with another heating appliance that is connected to the same hydronic system, uses another energy source than electricity and can operate both separately and simultaneously, whether or not installed at the same time'; add the § 1, second paragraph scope.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Hybrid exclusion restated with all four features; the § 1, second paragraph scope extension is named in the LR5 limitation but not made a claim, as it widens rather than limits the stated scope.",
+          "resolutionEvidence": ["p-58e78039d8c247e8e68c6315"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/lifecycle/reason",
+          "explanation": "[Opus b f2] The archived Justel list of amending acts of royal decree no. 20 (vat-rates-royal-decree-20-1970, p-3dd42e2f9873e5dbc775f3dd) names a royal decree of 18 December 2025 (Gazette 31 December 2025) amending art. 1quater/1; it is the likely successor instrument but is not archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Name that royal decree in the lifecycle reason as the instrument to archive for a successor record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The lifecycle reason now names the royal decree of 18 December 2025 (published 31 December 2025) amending art. 1quater/1, not archived, as the instrument to read for a successor.",
+          "resolutionEvidence": ["p-3dd42e2f9873e5dbc775f3dd"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-085ec7922d071b27ad112518",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6987399d6085bd9ac9d0f1ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58e962cabb7c60070653d895",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0565356319e7db5de21ce35f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d9428ba2a378c3333c1a276",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbea36f19eb54beb4ee66038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17f5ec63a96514fa86857900",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44934c1f2db8b0318bb4b54d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58e78039d8c247e8e68c6315",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8c3395ef40a2e471cfa5f8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-952817f3cc0f16228b7eb2d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dd42e2f9873e5dbc775f3dd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Instrument of the 2026-2030 heat pump measure and any 2025 text (not archived)",
+        "Royal decree of 18 December 2025 amending art. 1quater/1 of royal decree no. 20 (Gazette 31 December 2025): not archived; does not affect this historical version ending 31 December 2024."
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11 (second round): findings of reviews r81-a and r81-b verified against the archived texts; see resolutionNote."
+    },
+    {
+      "propositionId": "lk-98fe4203-4ba9-42c9-a202-6077e6342cbd",
+      "inputSha256": "f019b0fee290bfc8fa1bb9420686ce405649147c280715e9d5eb8480e7564d9c",
+      "outputSha256": "b7c0db90faa49d5c12bb0583e65f8da22b1f1f5929adfd25b43b53946d3a63f4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] § 1, second paragraph, subjects the reduced rate to four cumulative conditions: use and surface (1°), the client's declaration sent before VAT becomes chargeable with copies of permit and contracts and handed to the contractor (2°), chargeability by 31 December of the year of first occupation (3°), and the invoice statement (4°) (p-a058f0a11e14ca96682e3692). The record lists only 1° and 3° as conditions, does not mention 2° and 4°, and does not link the record that holds them (lk-77ac6592-0c37-4daa-b121-88714e32f0c7). Read on its own, it states the 6% rate without two cumulative conditions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e13"],
+          "proposedCorrection": "Add a condition: 'the natural-person principal sends the declaration (§ 1, second paragraph, 2°) before VAT becomes chargeable and hands a copy to the contractor, and the contractor's invoices and duplicates state the justifying elements (4°); see lk-77ac6592-0c37-4daa-b121-88714e32f0c7', citing p-a058f0a11e14ca96682e3692.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "A new condition states § 1, second paragraph, 2° (declaration before chargeability with copies of permit and contracts, copy to the contractor) and 4° (invoice statement), quoted from p-a058f0a11e14ca96682e3692, and points to lk-77ac6592 in text. A DEPENDS_ON edge was tried and removed: both records are HISTORICAL and the graph flags a dependency on an inactive record; the conditions are stated in full inline instead.",
+          "resolutionEvidence": ["p-a058f0a11e14ca96682e3692"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/legalValidity/applicationUntil",
+          "explanation": "[Opus a f2] applicationUntil is UNKNOWN and no lifecycle is set, although the archived Act of 12 May 2024, arts. 114-115, replaced the art. 58 rubric from 1 June 2024 and the Programme Act of 18 July 2025, arts. 53 and 55, replaced it from 29 July 2025. The current § 1 adds an exclusion for fossil-fuel central-heating components and new declaration contents (programme-act-2025-07-18 p-b5b8e06bad644db1dd7f71dd). It also renumbers the five-year period to § 5 and adds a § 4 for letting to a natural person. Its exceptions are therefore incomplete for supplies today. The limitations note these changes, but the structured fields present the 2024 wording as possibly current.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e23"],
+          "proposedCorrection": "Either set applicationUntil KNOWN 2024-06-01 (exclusive) for the art. 58 wording with lifecycle HISTORICAL and a successor pointer, or re-anchor on the current rubric (Programme Act of 18 July 2025, art. 53) and add the fossil-fuel central-heating exclusion to the exceptions.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "applicationUntil is now KNOWN 2025-07-29 (exclusive) from the Programme Act of 18 July 2025 arts. 53 and 55; legalValidity.transitional records the unchanged re-enactment of § 1 by the Act of 12 May 2024 from 1 June 2024 (five-year period moved to § 5, 1°); a timing claim states the later fossil-fuel central-heating exclusion and declaration contents; lifecycle HISTORICAL.",
+          "resolutionEvidence": [
+            "p-b5b8e06bad644db1dd7f71dd",
+            "p-72304fae201085ab103f1699",
+            "p-d52fa8469d04d41c6a755c85",
+            "p-0d003ee94f4f6f0ed99a152e",
+            "p-d23af7f9f94c5d4a3b1295a4",
+            "p-507318d8cc1f76ad25c4bf8c"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] applicationUntil is UNKNOWN and no lifecycle is set, so the record reads as possibly current, but the archived Programme Act of 18 July 2025 (art. 53, in force on publication 29 July 2025 under art. 55) replaced § 1 and added a fourth exclusion: 'handelingen die tot voorwerp hebben zowel de levering als de aanhechting ... van een installatie voor centrale verwarming die werkt op fossiele brandstoffen' (p-72304fae201085ab103f1699; FisconetPlus current § 1, p-8f3c6b6a38ead4294675643a). For works with VAT chargeable from 29 July 2025 the exceptions stated here are incomplete and would overstate the 6% scope. The end of this wording is known, not unknown.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e17", "e18", "e19", "e23"],
+          "proposedCorrection": "Set legalValidity.applicationUntil to 2025-07-29 (exclusive) for the wording of 1 January 2024 (re-enacted 1 June 2024) and lifecycle HISTORICAL with a successor for the version from 29 July 2025 (adds the fossil-fuel central-heating exclusion and the declaration contents), or re-anchor the record on that version.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Window set to end 29 July 2025 (exclusive) with lifecycle HISTORICAL; the fossil-fuel central-heating exclusion of the replacing § 1 is quoted (p-72304fae201085ab103f1699) under timing, outside the window.",
+          "resolutionEvidence": [
+            "p-72304fae201085ab103f1699",
+            "p-b5b8e06bad644db1dd7f71dd",
+            "p-d52fa8469d04d41c6a755c85"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] The rate is also conditional on the principal's declaration before chargeability with a copy to the contractor (§ 1, second paragraph, 2°) and on the invoice statement (4°); the record omits these cumulative conditions and has no relationship edge to lk-77ac6592-0c37-4daa-b121-88714e32f0c7, which covers them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Add a condition naming § 1, second paragraph, 2° and 4°, or a DEPENDS_ON relationship to lk-77ac6592.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Conditions 2° and 4° added inline (see Opus a f1).",
+          "resolutionEvidence": ["p-a058f0a11e14ca96682e3692"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ddad8bd9cdc637584e8cfcb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d1bf97ae5172fa6f59979aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-957ddfc8a213a30cf7513cf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42afe84ed5058eb6d016c01f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cc5e8e8b0dbaf87f2b8838c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab98db2f008e52449a35f6d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c064ebf10a3a7fce37e270f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fde9a30447f6b37e976bffe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bea793cf569d9c3f98c5cda9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c1762e6625866e180206eac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9c2c357d059b111d2120fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a058f0a11e14ca96682e3692",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72511a48998cfbaa072490e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec0b24b86d201e648d21f578",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-277a3956794a134c3817e376",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a67aeb930b1840d26f6667",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6621b0a850f5142829d299f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44934c1f2db8b0318bb4b54d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d23af7f9f94c5d4a3b1295a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5b8e06bad644db1dd7f71dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72304fae201085ab103f1699",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f3c6b6a38ead4294675643a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e52c0e755d75f1cb22e805e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d003ee94f4f6f0ed99a152e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7107ed97ed79b2cf52546de2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d52fa8469d04d41c6a755c85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-507318d8cc1f76ad25c4bf8c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "notes": "LR5 improvement 2026-12-11 (second round): findings of reviews r81-a and r81-b verified against the archived texts; see resolutionNote."
+    },
+    {
+      "propositionId": "lk-d2a4c663-cbda-4fa7-aaca-b46cba678bd7",
+      "inputSha256": "f80abc73ca69219e621c6544ff862fe2acbf56e073797c44d6c96966c8665836",
+      "outputSha256": "f80abc73ca69219e621c6544ff862fe2acbf56e073797c44d6c96966c8665836",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-61c17408840e34f83fe33673",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-498a3c8deb1d6748282b93af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73c2c6d0caa0e7423431d2df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04fb240d9eccefcaf289c64e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-106dc554d65f9ce0d25220d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed1d7cda9ab03d979d348b02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27598813d5bf32fcd71fcd68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-098d024696723d298aad7a76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27ceb1588b732a9e8f9eae5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea282754549fc1e246f7924",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43a88d6504c57cf2c883aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e23f101fcfa8de715aad37d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-635eba51d4c740418be4a517",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43f07fcde6a29a10b138c42c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83f27e940685b403569b150e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b6ea5b8f1133c3afcd8e3f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01593d547a6ddaa2caf5a56e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da7fd04b0ab41bd3c847781a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-816dfffbce92f163f1326254",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a6dc9d49d3bff09a1971de9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-225c6129bd1ec0e7c707cc0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4da9f3fe8c3d51afedf4682c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8adf05031e45a7b43f12c71a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Later amendments to Civil Code Book 8 other than the Act of 22 July 2026 (archived consolidation updated to 29 March 2024)."
+      ],
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-d8fdd2cf-a2e6-4d04-9cb5-6d7398f03683",
+      "inputSha256": "1f00ec3d5481d40c80f02e8eabe06f4474eb69e2200d3edb170dc5bf20bbcfd4",
+      "outputSha256": "1f00ec3d5481d40c80f02e8eabe06f4474eb69e2200d3edb170dc5bf20bbcfd4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e7d7b4f2bf1b1628222166dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50ba804eca753a7486e5f2a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6d77faca663f0ca1da417c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60d683906087608b37fe8417",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c866f2e24280168cf87abdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adf50aa0d8348361efe84dad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eebe93d6bfbd0ee5acc2cb07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b6eb7c80ecbd0612cd0e125",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70519733e92a6f925df93eb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d2480bcddbfcd5844d7bfee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d96c4b317ced013d2f01e8e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "French text of Civil Code Book 5 art. 5.182 (not archived)",
+        "French text of Civil Code art. 5.182 (not archived): the reading that the bar concerns set-off coming about after notification rests on the Dutch wording ('die daarna tot stand komt', singular verb) only, as the record states; unverified."
+      ],
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20,
+      "detail": "exit 0; 6256 propositions (6252 + 4 successors); no warning names a proposition of this package or its successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0; 6256 records, 173 edges, 0 errors, 3 warnings (other propositions), 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "guard: ok"
+    }
+  ],
+  "effort": {
+    "toolCalls": 62
+  },
+  "notes": "Improvement of 8 of 11 records after two blind Opus reviews (r81-a, r81-b); 3 records unchanged (PASS). lk-38ee60ca split into four successors (lk-feb589d8-cd40-4738-8177-6a2c93025ecb, lk-e18d3e9f-f198-4176-8811-c3ea4fa81de0, lk-8e64b19f-ff35-41e3-bbc1-625769f03e21, lk-158ed73a-4cc8-47e1-bca3-c2b81139c3e3). Every finding was verified against the archived Programme Acts of 22 December 2023 and 18 July 2025, the Act of 12 May 2024, the FisconetPlus rubric XXXVII and VAT Code art. 53, the Act of 6 February 2024, the Act of 10 February 2026, the royal decree of 17 December 2025 file and circular 2026/C/65. Two CURRENCY findings are BOUNDED (Act of 10 December 2024 not archived); one MINOR AUTHORITY finding stays OPEN (open-question register not edited). Reviews were already null; registers untouched."
+}

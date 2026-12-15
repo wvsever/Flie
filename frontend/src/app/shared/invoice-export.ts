@@ -3,7 +3,8 @@ import { plainEuro } from './expense-receipts';
 import { csvField } from './trip-csv';
 
 /**
- * The invoices for a period, for an inspector's request (VAT Code art. 60 § 2; ADR 0045
+ * The invoices for a period, for an inspector's request (VAT Code art. 60 § 2, "op ieder verzoek
+ * en zonder onnodig uitstel", and § 5, integrity of the content until the period ends; ADR 0045
  * amendment), checked and packed on the device. Each file is checked against the SHA-256
  * recorded when it was sent; whatever does not match, or is not there, is named in the index
  * and on screen, never left out.

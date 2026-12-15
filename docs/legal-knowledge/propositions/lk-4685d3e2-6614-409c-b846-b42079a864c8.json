@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-4685d3e2-6614-409c-b846-b42079a864c8",
+  "kind": "definition",
+  "title": "VLAREM II art. 5.2.4.1.7 § 1 (landfills for inert waste, category 3, version from 8 April 2024): a category 3 landfill may receive inert waste meeting the § 4 criteria, including waste from construction, demolition, repair and maintenance of buildings, roads, structures and engineering works (except asbestos-containing waste, asphalt, wood, plastics and other synthetics used in construction) and excavated material in its natural state from Tertiary or Quaternary deposits (sand, clay, loam, marl, gravel)",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-7fddc94ac28e98cde4e68c4b",
+      "versionId": "",
+      "versionStart": "2024-04-08",
+      "versionEnd": "",
+      "quote": "ART. 5.2.4.1.7. (vanaf 2024-04-08)\nCriteria voor stortplaatsen voor inerte afvalstoffen"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-f19c3bab77373071b816d016",
+      "versionId": "",
+      "versionStart": "2024-04-08",
+      "versionEnd": "",
+      "quote": "§ 1. Onverminderd de bepalingen van artikel 5.2.4.1.2, § 1 kunnen op een categorie 3 stortplaats als vermeld in subrubriek 2.3.6, a) van de indelingslijst, inerte afvalstoffen, zoals gedefinieerd in artikel 1.1.2 « Definities afvalstoffenverwerking », die voldoen aan de in § 4 vermelde criteria, worden gestort."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-f19c3bab77373071b816d016",
+      "versionId": "",
+      "versionStart": "2024-04-08",
+      "versionEnd": "",
+      "quote": "1° afvalstoffen, afkomstig van de bouw, de afbraak, de herstelling en het onderhoud van gebouwen, wegen, constructies en kunstwerken met uitzondering van asbesthoudende afvalstoffen, asfalt, hout, plastiek en andere kunststoffen aangewend in de bouwsector;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-f19c3bab77373071b816d016",
+      "versionId": "",
+      "versionStart": "2024-04-08",
+      "versionEnd": "",
+      "quote": "2° afvalstoffen, afkomstig van het uitgraven van materialen of stoffen in hun natuurlijke staat, voor zover ze afkomstig zijn van geologische afzettingen die tot het tertiair of kwartair tijdperk behoren (zand-, klei-, leem, mergel en grindafzettingen);"
+    }
+  ],
+  "actor": {
+    "text": "Operator of a category 3 (inert waste) landfill and, indirectly, a construction company delivering waste to it.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Inert waste as defined in art. 1.1.2 that meets the § 4 criteria may be landfilled on a category 3 landfill.",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [
+    {
+      "text": "Construction and demolition waste from buildings, roads, structures and engineering works is listed.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Excavated materials in their natural state are listed only if they come from Tertiary or Quaternary geological deposits (sand, clay, loam, marl and gravel deposits).",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Asbestos-containing waste, asphalt, wood, plastics and other synthetics used in the construction sector are excluded from the construction-waste entry.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…); art. 5.2.4.1.7 is shown in its version 'vanaf 2024-04-08'. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
+    "Paragraph 2 (p-78df56ae8cbab3ad7810676c, read as context) further limits acceptance to the waste expressly allowed in the landfill's environmental permit; the § 4 leaching and organic limits were not restated here.",
+    "Duty of the landfill operator; a waste producer's own obligations (VLAREMA, soil-movement rules) are outside this passage.",
+    "Research proposition reviewed by Fable against the saved texts, not validated, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/fable-review-2026-12-10-my-propositions.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "141a19f3c154d619c5faf4b1e24acbdd99120a1f1639f36db520640e46028d67",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: VLAREM II art. 5.2.4.1.7, §§ 1 and 2 (version from 8 April 2024) were read; the list of inert waste a category 3 landfill may accept, with the construction-waste exclusions and the Tertiary or Quaternary limit for excavated material, is as quoted. It is the landfill operator's rule and bears on a construction company only as reference for where its inert waste may go, as the limitations say."
+  }
+}

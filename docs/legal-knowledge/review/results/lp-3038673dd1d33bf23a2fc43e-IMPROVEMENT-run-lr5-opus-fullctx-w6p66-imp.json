@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3038673dd1d33bf23a2fc43e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w6p66-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c557593f3c108a44741afaa926fb08cac7174119",
+  "startedAt": "2026-12-12T00:55:12Z",
+  "completedAt": "2026-12-12T00:58:08Z",
+  "assigned": ["lk-af28442c-efe7-45ce-b7b3-15ea6f595905"],
+  "items": [
+    {
+      "propositionId": "lk-af28442c-efe7-45ce-b7b3-15ea6f595905",
+      "inputSha256": "97b003c9b2d56e3a71ee310578be6ee076ab017f03b3c15217ec22433ec701cf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "outputSha256": "d74106787cd8cb096dd6df25d9ebf3480d6c7c6de91cb42d7d56e6325f71bf77",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[run-lr5-opus-fullctx-w6p66-b f1] The record states that before 1 January 2027 the cap at the withholding tax actually withheld 'rests only on circular 2020/C/38 (guidance)' (timing and quantities[0]). That is wrong from 1 April 2022: the royal decree of 19 May 2022 (kb-wib-92-amendment-royal-decree-2022-05-19-art-95-2, art. 1, inserting art. 95/2, § 3, c), 7°/4 KB/WIB 92, p-56f5abbc0c28dcfad95d814a / p-628353f8ba105fb9284908e4; art. 4, p-55f322ab5f93bc0494595b75, remuneration paid or granted from 1 April 2022) makes the § 5 exemption a negative amount equal to the lower of 18 pct. of the art. 31, second paragraph, 1° and 2° remuneration of the § 5 workers and the withholding tax withheld on that remuneration (to the extent it would actually have been paid over without the exemption). The cap is binding regulation from 1 April 2022, not guidance only; a company following the record would treat a binding limit as the administration's unvalidated reading. Sibling record lk-f9606072 already notes this royal decree in its limitations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e8"],
+          "proposedCorrection": "Timing/quantities: cap at the withholding tax withheld rests on circular 2020/C/38 (guidance) for remuneration paid before 1 April 2022; from 1 April 2022 on art. 95/2, § 3, c), 7°/4 KB/WIB 92 as inserted by the royal decree of 19 May 2022 (art. 1 and 4; binding regulation); from 1 January 2027 also on § 5 itself (Programme Act 30 May 2026 art. 24, 5° and 33), with the correction-factor reduction. Add the royal decree as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 1 of the royal decree of 19 May 2022 inserts art. 95/2, § 3, first paragraph, c), 7°/4 KB/WIB 92 (lower of 18 pct. and the withholding tax withheld, to the extent it would have been paid over), applicable from 1 April 2022 under its art. 4. Timing and quantities now state guidance-only before 1 April 2022 (earlier regulatory text not archived, unknown), binding regulation from 1 April 2022 and the statutory § 5 cap from 1 January 2027; evidence e11-e13 added; limitation added.",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "e13",
+            "p-628353f8ba105fb9284908e4",
+            "p-55f322ab5f93bc0494595b75"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "[run-lr5-opus-fullctx-w6p66-b f2] The record says the value of the art. 275/0/2 correction factor is unknown, but it is archived: programme-act-2026-05-30-justel art. 19 (p-6e7ef91816540a1536bef8d5) inserts art. 275/0/2 with 97 pct. for remuneration paid or granted in 2027, 93.35 pct. in 2028 and 95.9 pct. from 1 January 2029, adjustable by the King by royal decree until 31 December 2028. The royal decree of 20 November 2026 (kb-wib-92-amendment-royal-decree-2026-11-20-correction-factor) adds a third withholding-tax return for the correction from 1 January 2027.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e9", "e10"],
+          "proposedCorrection": "State the statutory correction factor values (97 / 93.35 / 95.9 pct., adjustable by royal decree) with art. 19 of the Programme Act of 30 May 2026 as evidence, and note the RD of 20 November 2026 return requirement.",
+          "resolutionNote": "Correction factor values (97 / 93.35 / 95.9 pct., adjustable by royal decree until 31 December 2028) added to quantities with e14-e15 (art. 19 Programme Act 30 May 2026); RD 20 November 2026 third return noted in a limitation.",
+          "resolutionEvidence": ["e14", "e15", "p-6e7ef91816540a1536bef8d5"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "[run-lr5-opus-fullctx-w6p66-a f1] The record (and its limitations) says the value of the art. 275/0/2 correction factor is not established, but it is archived in the same instrument the record cites: programme-act-2026-05-30-justel art. 19 (passage p-6e7ef91816540a1536bef8d5) inserts art. 275/0/2 with 97 pct. for withholding tax on remuneration paid or granted in 2027, 93.35 pct. in 2028 and 95.9 pct. from 1 January 2029, which the King may adjust yearly by decree (last by 31 December 2028). Not wrong, but incomplete for a quantity a payroll user would need.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Add to the 2027 quantity: correction factor under art. 275/0/2 (Programme Act of 30 May 2026, art. 19): 97 pct. for 2027, 93.35 pct. for 2028, 95.9 pct. from 2029, adjustable by royal decree; cite p-6e7ef91816540a1536bef8d5 and drop 'not established here'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Correction factor values (97 / 93.35 / 95.9 pct., adjustable by royal decree until 31 December 2028) added to quantities with e14-e15 (art. 19 Programme Act 30 May 2026); RD 20 November 2026 third return noted in a limitation.",
+          "resolutionEvidence": ["e14", "e15", "p-6e7ef91816540a1536bef8d5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-628353f8ba105fb9284908e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55f322ab5f93bc0494595b75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e7ef91816540a1536bef8d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0d0aaaf4afae404c69d6a0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cecef2ba15bc42409d3b7211",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "KB/WIB 92 art. 95/2 as in force before 1 April 2022 (not archived)",
+        "royal decree of 22 July 2026 amending art. 95/2 KB/WIB 92 (not verified for 7°/4)"
+      ],
+      "notes": "Cap before 2027 corrected from guidance-only to binding regulation from 1 April 2022 (RD 19 May 2022); correction factor values added. review stays null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

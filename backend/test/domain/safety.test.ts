@@ -42,6 +42,8 @@ describe('reading a safety qualification (BC8, ADR 0039)', () => {
     const exempt = { kind: 'basic-safety', obtainedOn: '2026-01-10', exemptionReason: 'VCA' };
     const read = readQualification({ ...exempt, exemptionGround: 'vca-certificate' });
     expect(read.ok && read.fields.exemptionGround).toBe('vca-certificate');
+    const agency = readQualification({ ...exempt, exemptionGround: 'agency-safety-pass' });
+    expect(agency.ok && agency.fields.exemptionGround).toBe('agency-safety-pass');
     expect(readQualification({ ...exempt, exemptionGround: 'adviser' })).toMatchObject({
       field: 'exemptionGround',
       reason: 'unknown-ground',

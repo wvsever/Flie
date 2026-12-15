@@ -1,0 +1,231 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-14489a69273c2c6f899c0780",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-fin2G4-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a93282efc75b77bd348dae6ed8eb9c7962a6fdce",
+  "startedAt": "2026-12-12T00:52:20Z",
+  "completedAt": "2026-12-12T00:53:44Z",
+  "assigned": [
+    "lk-046c8194-62a1-49c9-9536-bca293a6d447",
+    "lk-0daa8481-855d-4867-9969-d36a7ff18f1a",
+    "lk-14d182b3-c92d-45ad-b839-e1b1bdba664a",
+    "lk-1906088e-04a8-4773-b054-afee42c51fbc"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-046c8194-62a1-49c9-9536-bca293a6d447",
+      "inputSha256": "22b28a877e46c806e50f90bc0d25699e4f2c3c0a5fcaaa6e3c7d3b62c296a2f6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The actor limits the duty to 'workplaces within the art. III.1-1 scope' without quoting the scope rule or stating its exclusions. Art. III.3-1 (p-136bf54f67c1ab78226412ff) applies title 3 (fire prevention), including art. III.3-22, only to the workplaces of art. III.1-1. Art. III.1-1 (p-aa0e03bae59da47b0a11d80b) covers places in the buildings and on the grounds of the undertaking or establishment, and its second paragraph excludes, among others, temporary or mobile construction sites (2°) and means of transport used outside the undertaking (1°). For a construction company, this exclusion decides whether the yearly fire-equipment checks apply to a site or only to its offices and depot. The title and actor do not say so, so the self-contained and negative-scenario probes fail.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a quoted condition or exception from art. III.3-1 ('Deze titel is van toepassing op de arbeidsplaatsen bedoeld in artikel III.1-1.') and art. III.1-1, second paragraph, 2° ('tijdelijke of mobiele bouwplaatsen'), with 1° (transport means used outside the undertaking). State as the negative scenario that the duty applies to the company's own buildings and grounds (office, depot, workshop) and not, under this article, to temporary or mobile construction sites. Note in the limitations that fire-protection duties on sites come from other provisions (Book V title 2 / RD 25 January 2001), which were not checked for this record. Also align the title.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-082933e7ebb4fdaa8e9b285f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f68de5942d339b433fff89bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96a612ce246aa0b04e9a7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b54f46d8c81414dc87c6c8fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-136bf54f67c1ab78226412ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-eddbca6c-957a-4b7f-8860-d5fe8cd2001c": "c745c731c8b8335ce2bb05e087f715d80aecc10794ca7878ba0fc53ee516d75b"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "22b28a877e46c806e50f90bc0d25699e4f2c3c0a5fcaaa6e3c7d3b62c296a2f6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction employer's own buildings and grounds (offices, depot) under arts. III.3-1 and III.1-1, but art. III.1-1, second paragraph, 2° excludes temporary or mobile construction sites.",
+        "blind": true
+      },
+      "notes": "Sections 1 to 3 of art. III.3-22 are rendered faithfully: the IX.1-19 link, yearly checks unless the maker, installer or good practice requires more, maintenance, installations, and dates and findings for the Committee and inspectors. The only open finding is the missing construction-site exclusion from the scope (arts. III.3-1 and III.1-1)."
+    },
+    {
+      "propositionId": "lk-0daa8481-855d-4867-9969-d36a7ff18f1a",
+      "inputSha256": "78f193e93183b6bdcd44955afda3b3b9cb58ad66f18eff6523239927b923fe83",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b334909cb01b78bd2a65eecc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5237659cd77ea1af41319a2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b2b9e6c44b5df1da858196e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "78f193e93183b6bdcd44955afda3b3b9cb58ad66f18eff6523239927b923fe83",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. VI.1-1 applies Book VI title 1 wherever chemical agents are or may be present at the workplace, including on construction sites.",
+        "blind": true
+      },
+      "notes": "All eight points of art. VI.1-12 are in the action and match the text. No exception in the article; arts. VI.1-2 to VI.1-4 are radiation and transport carve-outs that do not change this duty. It does not overstate."
+    },
+    {
+      "propositionId": "lk-14d182b3-c92d-45ad-b839-e1b1bdba664a",
+      "inputSha256": "aef7b268e8a9a73a11665c746e7ba37cf9030feb4549ed6bc5b63e8c308f78b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7f005dd1eaa9f075c3f7122f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c63e3c5f622af9d8e2a68c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a54df528c1111d16f17dede2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6aa183d06e5759b3f9b39a39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a395e37401a2ce947ff25af1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a65a2654c29e2b921a89f6a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "aef7b268e8a9a73a11665c746e7ba37cf9030feb4549ed6bc5b63e8c308f78b9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction ('bouwnijverheid') is in art. II.1-2, third paragraph, 2°, so a 50-200 worker construction employer is in group B and art. II.1-21 requires a level II course for its head of service.",
+        "blind": true
+      },
+      "notes": "The admission rules of art. II.4-4 §§ 1-2, the derogations of §§ 3-4 (including the group C/B to A move and the four-year limit) and the hours of art. II.4-8 all match the text. The group B claim in the relevance note was checked against arts. II.1-2 and II.1-21."
+    },
+    {
+      "propositionId": "lk-1906088e-04a8-4773-b054-afee42c51fbc",
+      "inputSha256": "07b65467bc74c92b55e782592a4b5f9d76e09cceac805d1e6fba06ef76bc61a7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-15a797a15f72cd0a1a52e74a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1568eb887b01a06a8323000f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2647a1e5eaf6092e2cfcf6f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-578b14f1501bd12570d144d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cde729da6aebed291ce2b22f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643bc074ef6a1d9757888c7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a7184aa0d7378e4d2a889de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d66d77f3f95ea4ed1e1482b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "07b65467bc74c92b55e782592a4b5f9d76e09cceac805d1e6fba06ef76bc61a7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title III.2 applies to electrical installations in the employer's buildings or grounds, and to installations the employer operates (art. III.2-2, § 1, 1°); the record leaves open, as unsettled, whether a given site installation is covered.",
+        "blind": true
+      },
+      "notes": "Arts. III.2-19 and III.2-20 are rendered faithfully, and the scope condition matches arts. III.2-1 and III.2-2, § 1, 1°. The construction-site question is left open in the limitations rather than overstated."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.4,
+      "detail": "run once by the orchestrator at a93282efc75b77bd348dae6ed8eb9c7962a6fdce for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.5,
+      "detail": "run once by the orchestrator at a93282efc75b77bd348dae6ed8eb9c7962a6fdce for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 16
+  }
+}

@@ -1,0 +1,570 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7bcddf2ae32c2e9a1f70c9f9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w2p22-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c170cb73938953165a03cd68775eeb1c3c2dd2d3",
+  "startedAt": "2026-12-11T22:59:23Z",
+  "completedAt": "2026-12-11T23:01:09Z",
+  "assigned": [
+    "lk-1cc7d8c6-2a62-42dd-9002-17da462ae31d",
+    "lk-829e11ce-9176-4798-af73-aefd1c78b54d",
+    "lk-957d083e-260c-4089-bbe2-5cffb2587554",
+    "lk-972c3047-b518-4d5f-8afe-192a94863fa6",
+    "lk-a19ef8e2-a0e9-4ec5-80e2-8b6f7c025204",
+    "lk-ac60b371-5051-41d9-8176-9572107a1d0a",
+    "lk-03c0d229-8028-4ecc-8fed-83acfc4b1190",
+    "lk-2fcf194e-7b2d-4078-b3b5-d2e88fc6be19",
+    "lk-ef4dc49f-473e-440b-a91d-24e625e30da8",
+    "lk-fc723314-44ed-4915-8df0-a625117e7ab8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1cc7d8c6-2a62-42dd-9002-17da462ae31d",
+      "inputSha256": "20e9e280506f819c8df2ff6f69069b5225e9fb96db72f1d0cd566f757026ff47",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33c70f62a610c81af3733292",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2155914f90f631dbfe8fa142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d256f3b52ab01cb9aee596a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7261c85e9c68e6560900f98c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13e62444c095453b7a842f99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64d886f52bb30a8074e1d8a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ff9f68555b0c56ba9b7fc67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99f071de0f1f3e4e2a77b531",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4853f5050fa1c3503282af3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd252bf94ee90b30bcd5f586",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Amending royal decrees of the 1978 and 1985 joint-committee decrees (not archived) and any amendments after the archived Justel consolidations (17 March 2015 and 13 December 2012)"
+      ],
+      "attestation": {
+        "propositionSha256": "20e9e280506f819c8df2ff6f69069b5225e9fb96db72f1d0cd566f757026ff47",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal royal decree fixing a joint-committee scope that borders PC 124; the record states it as a scope boundary for the company's social secretariat to apply, not as a current verified obligation.",
+        "blind": true
+      },
+      "notes": "Compared art. 1 par. 2 points 1-2 with par. 1 points 1-2 and art. 2 in the archived consolidation: listed differences (inspection-body exclusion, no logistics extension or port/metal-trade/chemical-distribution exclusion, lifting clause wording, chemical exclusions) and the 22+22 membership are correct. Amending decrees not archived; limitation states it."
+    },
+    {
+      "propositionId": "lk-829e11ce-9176-4798-af73-aefd1c78b54d",
+      "inputSha256": "b7b4ea045b5bb27ccaf97921f9cf8320ed502a48e30f88374a328251a685eb37",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The exceptions array is empty although both definitions carry express exclusions in the cited passages: the manual-worker chemical committee excludes undertakings under the committees for pharmacies and pricing services and for medicine wholesalers-distributors (p-cd252bf94ee90b30bcd5f586), and the white-collar chemical committee excludes medicines for humans or animals and undertakings under the committees for large retail businesses, department stores and food businesses with many branches (p-2d256f3b52ab01cb9aee596a). The action also omits that synthetic-product processing is covered only when no technique or skill specific to another industry is needed. None of this changes the construction-relevant items, so the error is not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the two committees' express exclusions as exceptions (quoting p-cd252bf94ee90b30bcd5f586 and p-2d256f3b52ab01cb9aee596a) and the 'wanneer geen aan een andere bedrijfstak eigen techniek of vakkundigheid noodzakelijk is' condition for synthetic products.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd252bf94ee90b30bcd5f586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33c70f62a610c81af3733292",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7261c85e9c68e6560900f98c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13e62444c095453b7a842f99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64d886f52bb30a8074e1d8a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d256f3b52ab01cb9aee596a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending royal decrees of the 1978 and 1985 joint-committee decrees (not archived) and any amendments after the archived Justel consolidations (17 March 2015 and 13 December 2012)"
+      ],
+      "attestation": {
+        "propositionSha256": "b7b4ea045b5bb27ccaf97921f9cf8320ed502a48e30f88374a328251a685eb37",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal royal decree fixing a joint-committee scope that borders PC 124; the record states it as a scope boundary for the company's social secretariat to apply, not as a current verified obligation.",
+        "blind": true
+      },
+      "notes": "Definitions and example items verified in both chemical committees; PC 124 counterpart exclusions checked in joint-committee-pc124-royal-decree-1975 and match the limitation."
+    },
+    {
+      "propositionId": "lk-957d083e-260c-4089-bbe2-5cffb2587554",
+      "inputSha256": "48ea416b2bc29cc3af7deffac1767bc0912ecc5ee2aaf3a2855990eb33663436",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-99f071de0f1f3e4e2a77b531",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4853f5050fa1c3503282af3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33c70f62a610c81af3733292",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2155914f90f631dbfe8fa142",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending royal decrees of the 1978 and 1985 joint-committee decrees (not archived) and any amendments after the archived Justel consolidations (17 March 2015 and 13 December 2012)"
+      ],
+      "attestation": {
+        "propositionSha256": "48ea416b2bc29cc3af7deffac1767bc0912ecc5ee2aaf3a2855990eb33663436",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal royal decree fixing a joint-committee scope that borders PC 124; the record states it as a scope boundary for the company's social secretariat to apply, not as a current verified obligation.",
+        "blind": true
+      },
+      "notes": "Cumulative conditions (own staff fit more than half of annual production AND site fitting over 35% of all manual workers' hours) read correctly in both lists; PC 124 archived text has no metal-joinery counterpart, as the limitation says."
+    },
+    {
+      "propositionId": "lk-972c3047-b518-4d5f-8afe-192a94863fa6",
+      "inputSha256": "471b889be2d37104466cf5c32c8574675e436c2b6f504117e91cf8dfd3d37c5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd252bf94ee90b30bcd5f586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2155914f90f631dbfe8fa142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d256f3b52ab01cb9aee596a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7261c85e9c68e6560900f98c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending royal decrees of the 1978 and 1985 joint-committee decrees (not archived) and any amendments after the archived Justel consolidations (17 March 2015 and 13 December 2012)"
+      ],
+      "attestation": {
+        "propositionSha256": "471b889be2d37104466cf5c32c8574675e436c2b6f504117e91cf8dfd3d37c5a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal royal decree fixing a joint-committee scope that borders PC 124; the record states it as a scope boundary for the company's social secretariat to apply, not as a current verified obligation.",
+        "blind": true
+      },
+      "notes": "Both lifting clauses, their differing construction-committee exclusions and in-force dates (30-12-1991, 31-01-1992) verified."
+    },
+    {
+      "propositionId": "lk-a19ef8e2-a0e9-4ec5-80e2-8b6f7c025204",
+      "inputSha256": "fef08fea4cb89d1f84fc04cee640397853e9d52988435beb6fee56fb58a69c3f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4fce7332db1b891ec9638fa3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-099029947e73c2df4240957d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-330d24306aef1e574e5d64db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99f071de0f1f3e4e2a77b531",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4853f5050fa1c3503282af3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd252bf94ee90b30bcd5f586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending royal decrees of the 1978 and 1985 joint-committee decrees (not archived) and any amendments after the archived Justel consolidations (17 March 2015 and 13 December 2012)"
+      ],
+      "attestation": {
+        "propositionSha256": "fef08fea4cb89d1f84fc04cee640397853e9d52988435beb6fee56fb58a69c3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal royal decree fixing a joint-committee scope that borders PC 124; the record states it as a scope boundary for the company's social secretariat to apply, not as a current verified obligation.",
+        "blind": true
+      },
+      "notes": "Definition, logistics extension, exclusion paragraph and amendment markers verified; joinery, lifting and electrical-installation carve-outs are covered by sibling records."
+    },
+    {
+      "propositionId": "lk-ac60b371-5051-41d9-8176-9572107a1d0a",
+      "inputSha256": "7e4bcceb911dab35b28eb0ad18c7f5e7226ba0ba80c4446e0cf1b3e6b0a3f81d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c4853f5050fa1c3503282af3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd252bf94ee90b30bcd5f586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33c70f62a610c81af3733292",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2155914f90f631dbfe8fa142",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d256f3b52ab01cb9aee596a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending royal decrees of the 1978 and 1985 joint-committee decrees (not archived) and any amendments after the archived Justel consolidations (17 March 2015 and 13 December 2012)"
+      ],
+      "attestation": {
+        "propositionSha256": "7e4bcceb911dab35b28eb0ad18c7f5e7226ba0ba80c4446e0cf1b3e6b0a3f81d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal royal decree fixing a joint-committee scope that borders PC 124; the record states it as a scope boundary for the company's social secretariat to apply, not as a current verified obligation.",
+        "blind": true
+      },
+      "notes": "Own-manufacture condition verified in both lists; consistent with the 1985 electricians' sub-committee, which excludes undertakings under this committee."
+    },
+    {
+      "propositionId": "lk-03c0d229-8028-4ecc-8fed-83acfc4b1190",
+      "inputSha256": "ddce91d6d4ad388115a4412c066dfdf3837f5ab1541bc86223e7f898f26162f5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bb3918a86ed5971323250df1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9972530511d59e4ff1b0966e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8965a4b8e62645e9a98440ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e367f87c55232d5dc054bf74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce33cd4db86655bbf47faecd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2021504232c8b42fe26d2d76",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending royal decrees of the 1978 and 1985 joint-committee decrees (not archived) and any amendments after the archived Justel consolidations (17 March 2015 and 13 December 2012)"
+      ],
+      "attestation": {
+        "propositionSha256": "ddce91d6d4ad388115a4412c066dfdf3837f5ab1541bc86223e7f898f26162f5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal royal decree fixing a joint-committee scope that borders PC 124; the record states it as a scope boundary for the company's social secretariat to apply, not as a current verified obligation.",
+        "blind": true
+      },
+      "notes": "Points a)-e), committee exclusions and 2012 logistics exclusion verified against art. 1, 1 of the 1985 decree; no derogation elsewhere in arts. 2-3."
+    },
+    {
+      "propositionId": "lk-2fcf194e-7b2d-4078-b3b5-d2e88fc6be19",
+      "inputSha256": "e89770f7cc264b3732b61903e43cfe08345c093277bd311b32f976b655aad3ad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bb3918a86ed5971323250df1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9972530511d59e4ff1b0966e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8965a4b8e62645e9a98440ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e367f87c55232d5dc054bf74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce33cd4db86655bbf47faecd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2021504232c8b42fe26d2d76",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending royal decrees of the 1978 and 1985 joint-committee decrees (not archived) and any amendments after the archived Justel consolidations (17 March 2015 and 13 December 2012)"
+      ],
+      "attestation": {
+        "propositionSha256": "e89770f7cc264b3732b61903e43cfe08345c093277bd311b32f976b655aad3ad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal royal decree defining a joint sub-committee's scope; no construction activity is in scope, and the record says so and keeps it only as a boundary of PC 124 and related sub-committees.",
+        "blind": true
+      },
+      "notes": "Points a)-f) and the single committee exclusion verified; item 3 indeed has no logistics-exclusion sentence in the archived consolidation."
+    },
+    {
+      "propositionId": "lk-ef4dc49f-473e-440b-a91d-24e625e30da8",
+      "inputSha256": "77c0bc62e03947df41f7a0c5d52707a4c8668eb9427685f4b0ec85f0f943d998",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bb3918a86ed5971323250df1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9972530511d59e4ff1b0966e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8965a4b8e62645e9a98440ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e367f87c55232d5dc054bf74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce33cd4db86655bbf47faecd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2021504232c8b42fe26d2d76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ed01121a9eb340ab3b83468",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending royal decrees of the 1978 and 1985 joint-committee decrees (not archived) and any amendments after the archived Justel consolidations (17 March 2015 and 13 December 2012)"
+      ],
+      "attestation": {
+        "propositionSha256": "77c0bc62e03947df41f7a0c5d52707a4c8668eb9427685f4b0ec85f0f943d998",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal royal decree fixing a joint-committee scope that borders PC 124; the record states it as a scope boundary for the company's social secretariat to apply, not as a current verified obligation.",
+        "blind": true
+      },
+      "notes": "Points a)-e), conditions and three exclusions verified; PC 124 archived scope covers installing heating and sanitary installations, supporting the relevance note."
+    },
+    {
+      "propositionId": "lk-fc723314-44ed-4915-8df0-a625117e7ab8",
+      "inputSha256": "e8d31d5364ca2055669fe5dc0dd5ad16b082fc7eecce49d3648ca70eb2965e9b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bb3918a86ed5971323250df1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9972530511d59e4ff1b0966e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8965a4b8e62645e9a98440ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e367f87c55232d5dc054bf74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce33cd4db86655bbf47faecd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2021504232c8b42fe26d2d76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ed01121a9eb340ab3b83468",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending royal decrees of the 1978 and 1985 joint-committee decrees (not archived) and any amendments after the archived Justel consolidations (17 March 2015 and 13 December 2012)"
+      ],
+      "attestation": {
+        "propositionSha256": "e8d31d5364ca2055669fe5dc0dd5ad16b082fc7eecce49d3648ca70eb2965e9b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian federal royal decree defining a joint sub-committee's scope; no construction activity is in scope, and the record says so and keeps it only as a boundary of PC 124 and related sub-committees.",
+        "blind": true
+      },
+      "notes": "Points a)-c), committee exclusions and the logistics exclusion closing item 2 verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 26
+  }
+}

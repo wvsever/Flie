@@ -1,0 +1,812 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0d8b4a4440d8cad212ecbbb6",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w7p79-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ab70bb7bd3ef2cba9c137c07b66bef472591f205",
+  "startedAt": "2026-12-12T01:15:39Z",
+  "completedAt": "2026-12-12T01:19:53Z",
+  "assigned": [
+    "lk-8955aeb9-c1b4-40d3-befc-95f443ff1f51",
+    "lk-9bc00a81-9444-4d89-bdc6-5d33159fc45b",
+    "lk-c222a952-5f98-4c11-8c0d-0926ac62074e",
+    "lk-0509c83b-e62c-4e0d-b6e4-2a13753d98a1",
+    "lk-219f41cb-f037-4619-a0e1-71faa4b464fc",
+    "lk-43826326-b270-4e54-a22a-4af35ab12520",
+    "lk-47955aa1-8f2f-41ad-8941-36955ab1ab04",
+    "lk-61327fd3-8758-4ff7-8109-343267a227fe",
+    "lk-668e97c0-3392-4ded-8b0e-18cb31295646",
+    "lk-796e26dc-ad63-4c51-9d4f-ec46791d4a38"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8955aeb9-c1b4-40d3-befc-95f443ff1f51",
+      "inputSha256": "355f29fb9182da68ffd79c296ab2253b7793f8ef2dac1c425d89b8b42e91190c",
+      "digestVersion": "2",
+      "disposition": "CONFLICT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "Missing authority conflict on legal force. The RSZ notice of 23 October 2026, archived on two RSZ pages (rsz-withholding-overview p-d1e19cd9b3e9dc0a6018bc3e and rsz-ciao-employer-page p-adde38ff67dfbc2ddda3fed0), states that the implementation of the removal-activity obligations of the Act of 15 May 2024 is temporarily suspended, naming the chain declaration (ketenaangifte), attendance registration, invoice withholding for social debts and joint liability for social debts. The record states without qualification that art. 30quinquies applies from 1 January 2027 and does not mention the notice. Under AGENTS.md and D-047877e9 the binding text (art. 204, latest 1 January 2027) stays the default and guidance cannot change it, but the conflict must be shown with both readings; the instrument (if any) behind the suspension is not archived, and if a postponing act exists the stated date is wrong. A removals company reading this record would plan registration/withholding/liability from 1 January 2027 without knowing RSZ has suspended them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e13"],
+          "proposedCorrection": "Add a limitation and register link: RSZ guidance of 23 October 2026 (cite both archived pages) announces a temporary suspension of the removal-activity chain declaration, attendance registration, invoice withholding and joint liability; no instrument effecting the suspension is archived; default stays the statutory latest date of 1 January 2027 (art. 204) as a value in force, shown with the RSZ reading as an unresolved conflict in the open-question register (Q-e694eb3e process); search the Gazette for an act or decree postponing chapter 12.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e04a28d4744696db1918b25f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36d2ffb1818387d6e6aa7cac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68efc980ccdd8f47e947b07b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-839872c9a78640c0106eee38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Instrument (if any) behind the RSZ notice of 23 October 2026 suspending removal-activity obligations: not archived.",
+        "Royal decrees under the Act of 27 June 1969 implementing art. 30quinquies (modalities of § 8, § 5): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "355f29fb9182da68ffd79c296ab2253b7793f8ef2dac1c425d89b8b42e91190c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Removals-sector rule (art. 4/2 RD 22 January 2010); applies to a Belgian construction company only if it also performs or orders removal activities, which the record states.",
+        "blind": true
+      },
+      "notes": "§ 8 text, data lists, § 10 handling and art. 204 timing verified against NL and FR consolidations; only open issue is the unrecorded RSZ suspension notice."
+    },
+    {
+      "propositionId": "lk-9bc00a81-9444-4d89-bdc6-5d33159fc45b",
+      "inputSha256": "9b7efb488b2183986e6e8d6ff77dd412bb531b396b79028b328191287e4ac971",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the earlier figure is not shown and no transitional rule was read. The archived Programme Act of 26 December 2022 (programme-act-2022-12-26) shows art. 51 replaced 'zeven' by 'tien' in the first and fourth paragraphs of art. 42, and art. 52 only sets entry into force on 1 January 2023 without a transitional rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "State that the earlier term was seven years (Programme Act 26 December 2022, art. 51, archived) and that art. 52 sets 1 January 2023 with no transitional provision; the treatment of claims arising earlier remains a general-law question.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-548fef620c4b5292c4208408",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1486ab62c6bdf8d735ea882",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f04ea002f640e3448bd1e1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40d40c34e33f304d33806044",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9b7efb488b2183986e6e8d6ff77dd412bb531b396b79028b328191287e4ac971",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "RSZ prescription of claims against employers and persons liable under arts. 30bis/30ter applies to Belgian construction employers and principals.",
+        "blind": true
+      },
+      "notes": "Art. 42 first paragraph and interruption grounds verified; ten-year term since 1 January 2023 confirmed by the amending act."
+    },
+    {
+      "propositionId": "lk-c222a952-5f98-4c11-8c0d-0926ac62074e",
+      "inputSha256": "08396bc47e7d3247f86874cbefc2b3ad9b03483c1f8f4221064e9102602d2439",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d8c3fa188694fac07a8deabd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4510cd41d374c3d56a5f88c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69258e4b53712e762acc1313",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e97c5d518e9031e741e504a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39724ffff6e0abd8e3c59e11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "08396bc47e7d3247f86874cbefc2b3ad9b03483c1f8f4221064e9102602d2439",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis § 3 joint liability applies to principals and contractors of works in immovable property, the core activity of Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Checked current and 'toekomstig recht' versions of art. 30bis: the future version (Act 2022-12-26 art. 49, undetermined; Act 2024-05-15 art. 203, 2027) changes §§ 7/1 and 9 only, not § 3, § 4 or § 10. Caps, exception and private-principal exclusion match the law."
+    },
+    {
+      "propositionId": "lk-0509c83b-e62c-4e0d-b6e4-2a13753d98a1",
+      "inputSha256": "8c52b1bddbced019d2c618b6defc2bc9d86a8f6641e666b27b9d1e4b19fb870a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3d8208a517e8d0226602b717",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-159be62291c5d2c48b943b8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92fc923b77cb9205ac6074e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e628128c617d74346879ad0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c302716a84d153a3d55b4b29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-429d90def1eff0312735332b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree defining 'recente inbreuk' and entry rules for the art. 35/15 wage-debt database: not archived, so whether listings exist is unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "8c52b1bddbced019d2c618b6defc2bc9d86a8f6641e666b27b9d1e4b19fb870a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Removals-sector rule (art. 4/2 RD 22 January 2010); applies to a Belgian construction company only if it also performs or orders removal activities, which the record states.",
+        "blind": true
+      },
+      "notes": "Art. 35/6/9 text, definitions of art. 35/6/6 and art. 179 entry into force verified; the RSZ suspension notice does not name the wage-debt rules."
+    },
+    {
+      "propositionId": "lk-219f41cb-f037-4619-a0e1-71faa4b464fc",
+      "inputSha256": "9ff52e824131149188e96551ded77f7cc089d9c7f501a600f1f876b4c11c033a",
+      "digestVersion": "2",
+      "disposition": "CONFLICT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Missing authority conflict on legal force. The RSZ notice of 23 October 2026, archived on two RSZ pages (rsz-withholding-overview p-d1e19cd9b3e9dc0a6018bc3e and rsz-ciao-employer-page p-adde38ff67dfbc2ddda3fed0), states that the implementation of the removal-activity obligations of the Act of 15 May 2024 is temporarily suspended, naming the chain declaration (ketenaangifte), attendance registration, invoice withholding for social debts and joint liability for social debts. The record states without qualification that art. 30quinquies applies from 1 January 2027 and does not mention the notice. Under AGENTS.md and D-047877e9 the binding text (art. 204, latest 1 January 2027) stays the default and guidance cannot change it, but the conflict must be shown with both readings; the instrument (if any) behind the suspension is not archived, and if a postponing act exists the stated date is wrong. A removals company reading this record would plan registration/withholding/liability from 1 January 2027 without knowing RSZ has suspended them. The 5% sum sanctions the chain declaration that RSZ says is suspended.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e9"],
+          "proposedCorrection": "Add a limitation and register link: RSZ guidance of 23 October 2026 (cite both archived pages) announces a temporary suspension of the removal-activity chain declaration, attendance registration, invoice withholding and joint liability; no instrument effecting the suspension is archived; default stays the statutory latest date of 1 January 2027 (art. 204) as a value in force, shown with the RSZ reading as an unresolved conflict in the open-question register (Q-e694eb3e process); search the Gazette for an act or decree postponing chapter 12.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The title announces the § 10 private-client exclusion but the exceptions array is empty and the limitation points to an unnamed '§ 2 proposition'. § 10 states that the article does not apply to a natural-person principal having the works done exclusively for private purposes; whether the contractor's § 8 duty and § 9 sum then still apply is not stated by the text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add § 10 as an exception citing p-84a7113fb4adee4aa17f1235 with the same uncertainty wording as lk-8955aeb9, and link lk-66525bae-6be6-4af1-891c-6fd250d5a6a2 instead of 'the § 2 proposition'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a7113fb4adee4aa17f1235",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3ddb0a734da9870ca4be8e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Instrument (if any) behind the RSZ notice of 23 October 2026 suspending removal-activity obligations: not archived.",
+        "Royal decrees under the Act of 27 June 1969 implementing art. 30quinquies (modalities of § 8, § 5): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "9ff52e824131149188e96551ded77f7cc089d9c7f501a600f1f876b4c11c033a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Removals-sector rule (art. 4/2 RD 22 January 2010); applies to a Belgian construction company only if it also performs or orders removal activities, which the record states.",
+        "blind": true
+      },
+      "notes": "5% sums, set-off and § 11 verified; open conflict with RSZ suspension notice."
+    },
+    {
+      "propositionId": "lk-43826326-b270-4e54-a22a-4af35ab12520",
+      "inputSha256": "2e32f68b8b2cb861362ab02b0ff3f2245398207e0fd9a29b770db56f0426292d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1ff764d49b8bd4664402c844",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee3ee9cb436da1745fa55c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a98a1dacbdc691482eaab98d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9e00b7aa8a31f8129089fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9c11f47c62cace6f69b970",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f60d41fe83b190fc6ddd74eb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Usage policy of the wage-debt database and any royal decree on consultation conditions (art. 35/15 § 3): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "2e32f68b8b2cb861362ab02b0ff3f2245398207e0fd9a29b770db56f0426292d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Removals-sector rule (art. 4/2 RD 22 January 2010); applies to a Belgian construction company only if it also performs or orders removal activities, which the record states.",
+        "blind": true
+      },
+      "notes": "Consultation scope, controller role, login logging, five-year terms and private-person exclusion verified against art. 161 and the consolidated art. 35/15."
+    },
+    {
+      "propositionId": "lk-47955aa1-8f2f-41ad-8941-36955ab1ab04",
+      "inputSha256": "0ff36a80f09ef132c454b08c728e982062fd51b79b2e84977beb9b7267084902",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The record gives '65% / 50% invoice withholding ... depending on whether a social-debt withholding obligation exists'. Art. 35/6/8 § 1 sets 50% only where a withholding obligation for social debts 'in de zin van artikel 30quinquies' of the Act of 27 June 1969 exists, else 65%. Art. 30quinquies is future law (in force at the latest 1 January 2027, art. 204) and RSZ announced on 23 October 2026 that its invoice withholding for removals is suspended. From 1 July 2025 until art. 30quinquies applies, the 50% branch has no object, so 65% applies; the record drops the art. 30quinquies qualifier, inviting a company to apply 50% on the basis of an art. 30bis/30ter or other social-debt status.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Quote the art. 30quinquies qualifier; state that the 50% rate depends on an art. 30quinquies withholding obligation, which cannot exist before art. 30quinquies enters into force (latest 1 January 2027, art. 204) and is the subject of the RSZ suspension notice of 23 October 2026, so 65% applies until then; cite the 35/6/8 § 1 text for the rates applied by §§ 3-4.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-380a85876ce192ad42e6f666",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54e582109b981e4c1ed91ad2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8208a517e8d0226602b717",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-159be62291c5d2c48b943b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5fba820a0b29a2be5a4385d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e628128c617d74346879ad0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c302716a84d153a3d55b4b29",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Instrument (if any) behind the RSZ notice of 23 October 2026 suspending removal-activity obligations: not archived.",
+        "Royal decrees on transfer, imputation and refund of withheld sums under art. 35/6/8: not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "0ff36a80f09ef132c454b08c728e982062fd51b79b2e84977beb9b7267084902",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Removals-sector rule (art. 4/2 RD 22 January 2010); applies to a Belgian construction company only if it also performs or orders removal activities, which the record states.",
+        "blind": true
+      },
+      "notes": "Liability, timing (§ 3 before start; § 4 from art. 49/4 notice) and fund transfer verified; rate claim incomplete."
+    },
+    {
+      "propositionId": "lk-61327fd3-8758-4ff7-8109-343267a227fe",
+      "inputSha256": "22dfddb847fb6e1af380402dbec3938e7bb708b862ca8d368667579497632a18",
+      "digestVersion": "2",
+      "disposition": "CONFLICT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The actor includes the principal. The NL text of art. 30quinquies § 3 (art. 201 of the Act of 15 May 2024, passage p-995d9c210ad6d865ec04df83) names 'de opdrachtgever, de aannemer bedoeld in § 8, alsook iedere tussenkomende onderaannemer', but the French consolidation (social-security-act-1969-fr, art. 30quinquies § 3) names only 'l'entrepreneur visé au § 8, ainsi que chaque sous-traitant intervenant'. Both language versions are authentic; unlike art. 30bis § 3/2 (which adds 'et en dernier lieu à l'égard du donneur d'ordre'), neither version extends the cascade to the principal. Whether a principal is liable for a subcontractor's unpaid § 2 sums therefore depends on the language version: an unrecorded conflict on a P0 financial liability.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Record both readings (NL includes the principal, FR does not; cascade in both stops at earlier contractors), cite the FR passage, mark the principal's liability as conflicting/unknown and register the conflict; check the French text of art. 201 in the Belgian Official Gazette.",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "Missing authority conflict on legal force. The RSZ notice of 23 October 2026, archived on two RSZ pages (rsz-withholding-overview p-d1e19cd9b3e9dc0a6018bc3e and rsz-ciao-employer-page p-adde38ff67dfbc2ddda3fed0), states that the implementation of the removal-activity obligations of the Act of 15 May 2024 is temporarily suspended, naming the chain declaration (ketenaangifte), attendance registration, invoice withholding for social debts and joint liability for social debts. The record states without qualification that art. 30quinquies applies from 1 January 2027 and does not mention the notice. Under AGENTS.md and D-047877e9 the binding text (art. 204, latest 1 January 2027) stays the default and guidance cannot change it, but the conflict must be shown with both readings; the instrument (if any) behind the suspension is not archived, and if a postponing act exists the stated date is wrong. A removals company reading this record would plan registration/withholding/liability from 1 January 2027 without knowing RSZ has suspended them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e8"],
+          "proposedCorrection": "Add a limitation and register link: RSZ guidance of 23 October 2026 (cite both archived pages) announces a temporary suspension of the removal-activity chain declaration, attendance registration, invoice withholding and joint liability; no instrument effecting the suspension is archived; default stays the statutory latest date of 1 January 2027 (art. 204) as a value in force, shown with the RSZ reading as an unresolved conflict in the open-question register (Q-e694eb3e process); search the Gazette for an act or decree postponing chapter 12.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-585b03addb79fc83d8697dbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-995d9c210ad6d865ec04df83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Instrument (if any) behind the RSZ notice of 23 October 2026 suspending removal-activity obligations: not archived.",
+        "French text of the Act of 15 May 2024 as published in the Belgian Official Gazette (only the FR Justel consolidation of the 1969 Act was read)."
+      ],
+      "attestation": {
+        "propositionSha256": "22dfddb847fb6e1af380402dbec3938e7bb708b862ca8d368667579497632a18",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Removals-sector rule (art. 4/2 RD 22 January 2010); applies to a Belgian construction company only if it also performs or orders removal activities, which the record states.",
+        "blind": true
+      },
+      "notes": "Cascade order and 30-day notice verified; NL/FR discrepancy on the principal and the RSZ suspension are unrecorded."
+    },
+    {
+      "propositionId": "lk-668e97c0-3392-4ded-8b0e-18cb31295646",
+      "inputSha256": "c4b11e966697f7c01cb6418cf5cacacfa79b14b0d6101549ce0b68f1d2ea8011",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4ee3ee9cb436da1745fa55c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a98a1dacbdc691482eaab98d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc9193a8cf6c5a3f37123e4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9e00b7aa8a31f8129089fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9c11f47c62cace6f69b970",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f60d41fe83b190fc6ddd74eb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree on the manner of requesting deletion from the wage-debt database (art. 35/15 § 7): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "c4b11e966697f7c01cb6418cf5cacacfa79b14b0d6101549ce0b68f1d2ea8011",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Removals-sector rule (art. 4/2 RD 22 January 2010); applies to a Belgian construction company only if it also performs or orders removal activities, which the record states.",
+        "blind": true
+      },
+      "notes": "10-day / 20th-of-month deadlines and deletion dates verified against art. 161 and consolidated art. 35/15 § 7."
+    },
+    {
+      "propositionId": "lk-796e26dc-ad63-4c51-9d4f-ec46791d4a38",
+      "inputSha256": "57094044cf1455860c47d7c53d094a5bf34a3740bc6908730724c7f02cf16c39",
+      "digestVersion": "2",
+      "disposition": "CONFLICT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "Missing authority conflict on legal force. The RSZ notice of 23 October 2026, archived on two RSZ pages (rsz-withholding-overview p-d1e19cd9b3e9dc0a6018bc3e and rsz-ciao-employer-page p-adde38ff67dfbc2ddda3fed0), states that the implementation of the removal-activity obligations of the Act of 15 May 2024 is temporarily suspended, naming the chain declaration (ketenaangifte), attendance registration, invoice withholding for social debts and joint liability for social debts. The record states without qualification that art. 30quinquies applies from 1 January 2027 and does not mention the notice. Under AGENTS.md and D-047877e9 the binding text (art. 204, latest 1 January 2027) stays the default and guidance cannot change it, but the conflict must be shown with both readings; the instrument (if any) behind the suspension is not archived, and if a postponing act exists the stated date is wrong. A removals company reading this record would plan registration/withholding/liability from 1 January 2027 without knowing RSZ has suspended them. The invoice withholding for social debts is expressly named in the notice.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e12"],
+          "proposedCorrection": "Add a limitation and register link: RSZ guidance of 23 October 2026 (cite both archived pages) announces a temporary suspension of the removal-activity chain declaration, attendance registration, invoice withholding and joint liability; no instrument effecting the suspension is archived; default stays the statutory latest date of 1 January 2027 (art. 204) as a value in force, shown with the RSZ reading as an unresolved conflict in the open-question register (Q-e694eb3e process); search the Gazette for an act or decree postponing chapter 12.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The exceptions list the posted-worker case but omit § 10: the article does not apply to a natural-person principal having the removal done exclusively for private purposes, so such a principal has no withholding duty. The actor 'Principal ... paying' otherwise reads as covering private clients.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the § 10 exclusion (cite p-ed06699d7ae481a01cdfcdba or the NL § 10) as an exception for the principal's withholding.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-995d9c210ad6d865ec04df83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Instrument (if any) behind the RSZ notice of 23 October 2026 suspending removal-activity obligations: not archived.",
+        "Royal decrees under the Act of 27 June 1969 implementing art. 30quinquies (modalities of § 8, § 5): not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "57094044cf1455860c47d7c53d094a5bf34a3740bc6908730724c7f02cf16c39",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Removals-sector rule (art. 4/2 RD 22 January 2010); applies to a Belgian construction company only if it also performs or orders removal activities, which the record states.",
+        "blind": true
+      },
+      "notes": "35%, cap to debts, EUR 7,143 certificate rule and posting exception verified; open conflict with RSZ suspension notice."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 62
+  }
+}

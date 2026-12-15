@@ -1,0 +1,1246 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dfe4663dc702360c092a165a",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-spot-44776aec-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0ec9ba07cfd569ddedf4c8d28b03b0d99b9780f2",
+  "startedAt": "2026-12-11T17:59:45Z",
+  "completedAt": "2026-12-11T18:02:50Z",
+  "assigned": [
+    "lk-0e816578-c8f7-4ac4-a533-1d15d5fddd92",
+    "lk-126770a0-008a-4ff0-81f2-92e86061ff29",
+    "lk-26061dab-8bbc-4ed1-8d97-dd95b68f7997",
+    "lk-29ff227e-c759-4435-8bee-9bc7834be3a9",
+    "lk-2a54079a-88ee-4434-820a-5de1c195729e",
+    "lk-306e94a6-e482-4039-a632-31be86721819",
+    "lk-3286fe95-48b3-4249-875d-1d57c923554d",
+    "lk-4feb0593-0c0e-4eba-ac24-c758ddc396f2",
+    "lk-50b47910-4b7d-4ee9-8c03-9401cca4a703",
+    "lk-5f52fafa-3d23-4a6b-83fa-2dbd0355f8b1",
+    "lk-89283e42-d65c-4d71-9a43-efee66967e49",
+    "lk-adcaecd9-3b73-4f05-a6ff-12d55f18bb66",
+    "lk-bc14e151-affe-4693-95cf-7fc0685a75e5",
+    "lk-c6c0e3f9-f0aa-4cde-b2f9-c6707aac8aae",
+    "lk-c73de28f-5aea-4784-8fdc-2c1bdffb42a8",
+    "lk-d114a96f-20b4-49d0-b8d4-fc1fe5e59ebe",
+    "lk-d3df466e-e3fd-41a2-8536-1e756708fdf2",
+    "lk-eea43022-0549-48d6-aec3-b0556794821f",
+    "lk-f8c4b910-e860-4473-b068-3364aeefa4b9",
+    "lk-f95eccd4-d3ce-40d7-9ced-76eff72f0418",
+    "lk-fa464d24-81aa-45c8-9526-dd9b0901ffb5",
+    "lk-fd178fcc-8c17-4b6b-a9f6-865b06a863e9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0e816578-c8f7-4ac4-a533-1d15d5fddd92",
+      "inputSha256": "a1a0925a91e9ac94b7cb62be525ad6359d1e93b98e4ed73bdd7505e60854669b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8529e50a1e8dfc76a0059cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-264e0aeaf81a351b37cb1881",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d667a3287ed2f3a49ef5427c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a1a0925a91e9ac94b7cb62be525ad6359d1e93b98e4ed73bdd7505e60854669b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company may be the contractor or supplier in a public contract governed by the royal decree of 14 January 2013, so the rule applies to it only within such a contract.",
+        "blind": true
+      },
+      "notes": "Art. 118 §§ 1-2 read in full; place of delivery, other-place right with the authority bearing the extra costs, per-delivery list, its content, the dispatch/delivery-day deadline and invoice substitute are all entailed. § 3 is disclosed as read. Not triggered: works contracts and private supply."
+    },
+    {
+      "propositionId": "lk-126770a0-008a-4ff0-81f2-92e86061ff29",
+      "inputSha256": "d6f38d72c76d8ec6152ac5f11d353fb0dc82afff6637bcfa8ce31cfc68124e09",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The fifteen-day removal of rejected supplies by registered mail is in art. 131 § 2, under the heading for full acceptance at the place of delivery; the timing claim cites art. 131 § 2, but the title states the removal rule without that regime qualifier, so it could be read as applying under the art. 129 default or art. 130 as well.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e9"],
+          "proposedCorrection": "In the title, qualify the removal rule as 'under art. 131 § 2' (acceptance wholly at the place of delivery).",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a7c18a4eb0bfc0591ba4244d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c228b1aa10af1b79188eb15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39aa162532dd82231f9101bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ecf17b7e798023d3ebddb6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fccd02cace629a2db473d229",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2ead61123cb7baefdcca7b1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d6f38d72c76d8ec6152ac5f11d353fb0dc82afff6637bcfa8ce31cfc68124e09",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company may be the contractor or supplier in a public contract governed by the royal decree of 14 January 2013, so the rule applies to it only within such a contract.",
+        "blind": true
+      },
+      "notes": "Arts. 128-131 read; the art. 129 § 1 default and the contract-documents condition for the arts. 130/131 regimes are correctly stated with the 1 January 2025 wording. Not triggered: contract documents providing neither regime leave only the art. 129 default."
+    },
+    {
+      "propositionId": "lk-26061dab-8bbc-4ed1-8d97-dd95b68f7997",
+      "inputSha256": "2fe37cd4325679fd5a197aa00485a6f4c10bb8c09c60a6bec6289d6c18023153",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ba4aa6ec056da7afaa73c602",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64928d1e4a0c64fd7c0076e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a99ea70bbc14ed68f07b74f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a0024fec2f2fb07eae3c58e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78b53db80212a9973871b931",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4245f0e983fd09cb389b3348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f28ccbca03deb6c33de4c2c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54bd1a2150684d7730f6fc65",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of royal decree no. 20 and of the Act of 18 July 2025 (only the FisconetPlus coordination is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2fe37cd4325679fd5a197aa00485a6f4c10bb8c09c60a6bec6289d6c18023153",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rubric XXXI governs the VAT rate a Belgian construction contractor invoices for renovation work on private dwellings.",
+        "blind": true
+      },
+      "notes": "§ 1 conditions 1°-5°, the prescribed statement, the collusion-limited release and all three § 4 exclusions with the 29 July 2025 start of 3° match the coordination. Rate figure derived from table A, disclosed. Not triggered: work on a dwelling first occupied less than ten calendar years before the first invoice, or garden and fence work."
+    },
+    {
+      "propositionId": "lk-29ff227e-c759-4435-8bee-9bc7834be3a9",
+      "inputSha256": "3779d658ab5eee2f1638a103158a30bf070afc803b126104bdee87d562970fff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e750025e269678049f07e8e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb907779d5159db7e3920032",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cefacaada930cd3bad7bd654",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3779d658ab5eee2f1638a103158a30bf070afc803b126104bdee87d562970fff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The minimum applies to premiums for which a construction contractor's invoices are the evidence; the contractor is not the addressee.",
+        "blind": true
+      },
+      "notes": "Version from 1 January 2027 matches; art. 18 of the decree of 29 May 2026 changes only the first paragraph of § 5 and art. 69 dates it to 1 January 2027; the minimum sentence is unchanged. Not triggered: premiums outside the four listed articles."
+    },
+    {
+      "propositionId": "lk-2a54079a-88ee-4434-820a-5de1c195729e",
+      "inputSha256": "7cb67b047345a5c531d0b348d08eb480453631a8f926ca131f8aec2593c9f5f5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7c298ac1a855e1a0798606ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1135525c55e5b1b690116f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69246dc966ebc7212daffd1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-225234c235f26350929ef0cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-473c2b368a4d43d946363959",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-477a2b4d77bc2cfed2d5dc88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1e53191d248ed92eec8613e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d586ff676d760f603ca6d074",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e88556ca91b989798839e4c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b490b1a53ecb10ec4cf30ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc1e19b22bf30e9411228bad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7bb28bb26fd5925ad5f9943",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbe8718b968bf79978dadcc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-177521850729e59393f1deed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f29add83de881d3c91947dea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1fb30d9c776a8ab34df2c35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b2559a582d6332002ff18f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f3c6b6a38ead4294675643a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8e3790f861f44d135a84c82",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Official Gazette text of the Act of 18 July 2025, art. 53 (only the FisconetPlus rubric page is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7cb67b047345a5c531d0b348d08eb480453631a8f926ca131f8aec2593c9f5f5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rubric XXXVII governs the 6% rate on demolition-reconstruction works and on sales of rebuilt dwellings by builders, both construction activities.",
+        "blind": true
+      },
+      "notes": "Compared the replaced § 3 (24.12.2024 version, permit before 1 July 2023, chargeable by 30 June 2025, 200 m2 or social letting) with the 29.07.2025 version (chargeable from 1 July 2025, 175 m2 own home, § 2 letting, § 4 letting at 175 m2) and the new declaration contents of §§ 1-4 and fossil-fuel exclusions; all claims entailed. § 1 keeps 200 m2 in the new text and the record does not say otherwise. Composite amendment record kept as one change by one amending article."
+    },
+    {
+      "propositionId": "lk-306e94a6-e482-4039-a632-31be86721819",
+      "inputSha256": "d6b088972702c1483ea3ab606594ac0683d11bcc79ab08982ce5f31f24ce9d8e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1cf5bb3033dc5223879e01fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-988de3ae73e031f8a8ea7182",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-156b2966da2e51bb6d46f096",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f603cb90cccbc81f976bcf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0dbfa551be0bded79a9ba2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-392258147d7f144cb8fce23f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a34a1b3a744b0aeaa2ad261a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77ee0ba779352e9ffaa37656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c": "943ea58f968e7a853edce79d75f8248133e470f283b79a90c0f31bb61ca5e0cf"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d6b088972702c1483ea3ab606594ac0683d11bcc79ab08982ce5f31f24ce9d8e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company may be the contractor or supplier in a public contract governed by the royal decree of 14 January 2013, so the rule applies to it only within such a contract.",
+        "blind": true
+      },
+      "notes": "Art. 38/9 §§ 1-4 and arts. 38/14-38/16 read; conditions, thresholds (2.5%, EUR 175,000/225,000/300,000 bands, 15%), by-law application and art. 38/15 inadmissibility match. Dependency lk-b7abdd23 bound at the bundle digest. Not triggered: foreseeable circumstances or a disadvantage below the threshold (only an extension then)."
+    },
+    {
+      "propositionId": "lk-3286fe95-48b3-4249-875d-1d57c923554d",
+      "inputSha256": "1ffafca19bdb8633fb5af3c64e19a4f4e042774d32105570df28429e8eefc883",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record joins art. 15 § 2 (supporting documents, paper-book entries), § 3 (invoice-book entry data) and § 4 (daily receipts book separate entry and threshold); the royal decree of 17 December 2025 amended only § 4, which shows the paragraphs are independently amendable. Same actor and article, so not material, but the threshold would be easier to maintain on its own.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e8"],
+          "proposedCorrection": "Optionally split art. 15 § 4 (daily receipts separate entry, EUR 500 threshold, global-entry exception) into its own record with a SPLIT_FROM edge.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14927676543e80804e3e7051",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6737430bf320608acbe5bc5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcf29c92ca91b2f2e2b0fe6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d8f8e40e8e126ddab7493e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df74c2e043eb546b29bc2102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f631e7e630a8f337d9768e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd84332dfad42fd30e11b317",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35f808d90113ec6067d56a1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-224d83d3a509d91fbc955463",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1ffafca19bdb8633fb5af3c64e19a4f4e042774d32105570df28429e8eefc883",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every VAT-registered Belgian construction company keeps the VAT books of art. 14; the daily receipts book matters only for those selling mainly to private persons.",
+        "blind": true
+      },
+      "notes": "Art. 15 §§ 2-4 read; EUR 500 including VAT per usual commercial unit from the royal decree of 17 December 2025 (Justel: in force 10 January 2026), exception of § 4 third paragraph stated from the operative text with the report to the King marked as explanation. Not triggered: electronic books (no paper-book rule)."
+    },
+    {
+      "propositionId": "lk-4feb0593-0c0e-4eba-ac24-c758ddc396f2",
+      "inputSha256": "89b9fa8ea190ce4dc7f5205c348f2aa8ae31fd10993878a59d218bcc9b8ea5a8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8b0bce031c923b5792abc4c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96ff6c9a6f88198736ed9d2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83af246847663cbd56876e01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-199e7ee7728e013c1e9386d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c96226db47a06e49498ca210",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d43bf0f1762780be6be881a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "89b9fa8ea190ce4dc7f5205c348f2aa8ae31fd10993878a59d218bcc9b8ea5a8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company performing a small public works or service contract below EUR 30,000 meets this regime.",
+        "blind": true
+      },
+      "notes": "Art. 162 (with art. 94, first paragraph, 1°) and art. 92 read; listed provisions, 1 January 2025 insertion of art. 165 § 2 and accepted-invoice rule match. Art. 92 labelled as context. Not triggered: contracts of public enterprises outside public-service tasks (art. 94, 2°)."
+    },
+    {
+      "propositionId": "lk-50b47910-4b7d-4ee9-8c03-9401cca4a703",
+      "inputSha256": "ba2a7e843708ff300a822aad49552fda77f3ca2ab6cfcadd21f91095b14272a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f2ead61123cb7baefdcca7b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9305fe188198e4358bbf5885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-162d44b5bc8bf1c7e80aecb9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ba2a7e843708ff300a822aad49552fda77f3ca2ab6cfcadd21f91095b14272a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company may be the contractor or supplier in a public contract governed by the royal decree of 14 January 2013, so the rule applies to it only within such a contract.",
+        "blind": true
+      },
+      "notes": "Art. 133 quoted in full; the default and the contract-documents derogation are correctly stated. Not triggered: works contracts (other bond rules)."
+    },
+    {
+      "propositionId": "lk-5f52fafa-3d23-4a6b-83fa-2dbd0355f8b1",
+      "inputSha256": "48fb6f0f7a7c5e363030df8c02edc87204c8519a178b269dc2a991782eeb29e4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6ae75c8fc9e0f5bdad3b4388",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13beed4942e931556e450e3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-195f694d210cc512c4eabe1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf68cab2f662f9119f7ff798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63cfa357cc38ec4a633e9a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e34395863b736e7eb8fa612",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f0846c235af92d978c9f98b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71ee8c68a67ce870175d79c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c53bcc1adedd27f6d3e8864c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f68a8af3d80caba457ca3c09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f569f5b9083047b408544d26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e52c0e755d75f1cb22e805e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f30eebd9ceed97e322bcf61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bddd69355bb8ff1ec4a53771",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f33bd478095efa17cae6c7f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-626f54d8ec1376615154d5eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d066038afa56a7850ea5b762",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73f2bc499e66c7b06e874703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca98e79192a2fc61350d8360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-544b34955ca80de6070dfbd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf7e9a975e0b6aeb9fbe0baf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b765a058a4155c7af6b920f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-727d529f916b1d50440cfd3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd4c1ff28a7aaa8db8471ea1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Income Tax Code 1992 consolidated text (arts. 69, 69/1, 70, 201 as currently in force)"
+      ],
+      "attestation": {
+        "propositionSha256": "48fb6f0f7a7c5e363030df8c02edc87204c8519a178b269dc2a991782eeb29e4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company buying machines, vans or software may claim the investment deduction.",
+        "blind": true
+      },
+      "notes": "Arts. 4, 5, 13, 20, 21 of the Act of 12 May 2024 and arts. 30, 32, 33 of the Act of 18 December 2025 read; percentages, one-category rule, 1 January 2025 start, repeal of art. 201 § 2 from tax year 2027 and of the regional-aid restriction for assets from 1 January 2025 all entailed; unknowns kept as unknown. Not triggered: assets acquired before 1 January 2025 (art. 552)."
+    },
+    {
+      "propositionId": "lk-89283e42-d65c-4d71-9a43-efee66967e49",
+      "inputSha256": "a9383d5c61673886ed2e1f7525a2426d3a18fee7cd220c3a642eccd2eddce342",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ff7b03ef762392d0bfadf8bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf355b96ce2626d94c21c835",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d82c9f6a3a69ce72bbd158e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2ddd2c2f-dcdc-4d58-a9aa-1845ecce896c": "9487686f19828ed3daf3ef96ec27348b075f9bffa0d125ecc174230da797def6"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a9383d5c61673886ed2e1f7525a2426d3a18fee7cd220c3a642eccd2eddce342",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company may be the contractor or supplier in a public contract governed by the royal decree of 14 January 2013, so the rule applies to it only within such a contract.",
+        "blind": true
+      },
+      "notes": "Art. 87 §§ 1-2 read; stop order, free acquisition, start-order rule, maximum fines under art. 86 § 6 and the 1% / EUR 15,000 cost entailed. Dependency lk-2ddd2c2f bound at the bundle digest. Not triggered: default without ex officio measures under art. 47 § 2, 2° or 3°."
+    },
+    {
+      "propositionId": "lk-adcaecd9-3b73-4f05-a6ff-12d55f18bb66",
+      "inputSha256": "68de40e7a0a2a5ad0aeb8052cd151760d454e7a37b1fff9e9368a24d6d6a07a1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e9aeaad294d0285faeac63b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da2df13f6fb33d3ddcd407e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cfea8d849d31da31e8a450b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db05b827b639e0eb3d0a1483",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcfba12963b825e43414f559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-213f97515681c185d8ce8d02",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-42f2777e-5ba6-4cf9-9f10-04007ccf4769": "a5452bcdd82a4955ae38eae6b497b1ab97bfa7f174053f08863137c5525b0c41",
+        "lk-68ad1be7-29c9-408b-a090-c9d12e82293d": "0e5973231e162213698d02ce668382c6456c31adb20b63c099da58fa3255e5ef",
+        "lk-c9a2fb41-58d6-4533-a16e-029ac03d549a": "b3157b0b70917b58dda924c17190114fde2a62cb3dd16a9c0374ce792d5bbb15"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "68de40e7a0a2a5ad0aeb8052cd151760d454e7a37b1fff9e9368a24d6d6a07a1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The information sheet is addressed to construction contractors whose invoices support Flemish renovation premiums and loans.",
+        "blind": true
+      },
+      "notes": "Every claim is labelled agency guidance and points to the binding records; quotes match the sheet of 1 June 2026 and the windows page. Three DEPENDS_ON targets bound at the bundle digests. Not triggered: Mijn VerbouwLening needs no 1,000-euro or age statement in the sheet."
+    },
+    {
+      "propositionId": "lk-bc14e151-affe-4693-95cf-7fc0685a75e5",
+      "inputSha256": "1dfd9a046c9b48c94afb37436f7b4ba0f076cd16ae27ca751d36971f356a638e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8bd937ecc819ce8a35de48bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0d9c857ed925ce177099bcc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31b2896757aafbffacb9ea85",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1dfd9a046c9b48c94afb37436f7b4ba0f076cd16ae27ca751d36971f356a638e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company may be the contractor or supplier in a public contract governed by the royal decree of 14 January 2013, so the rule applies to it only within such a contract.",
+        "blind": true
+      },
+      "notes": "Art. 123 § 1 read; 0.1% per day, 7.5% cap, award-criterion method up to 10%, default method and EUR 75 de minimis entailed. Not triggered: total fines under EUR 75."
+    },
+    {
+      "propositionId": "lk-c6c0e3f9-f0aa-4cde-b2f9-c6707aac8aae",
+      "inputSha256": "13c67865de787be75fb56df8d7e9758a97a49f4b028781f791d4400061a103b1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f79552fbb2617c75076d886c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7c18a4eb0bfc0591ba4244d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c228b1aa10af1b79188eb15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-595fd861f69752e3d9d379a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "13c67865de787be75fb56df8d7e9758a97a49f4b028781f791d4400061a103b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company may be the contractor or supplier in a public contract governed by the royal decree of 14 January 2013, so the rule applies to it only within such a contract.",
+        "blind": true
+      },
+      "notes": "Art. 127 (1 January 2025 wording) and art. 9 §§ 2, 3/1 read; thirty-day period, health-care sixty days, invoice-date exceptions, partial deliveries, suspensions and the protected-period rule entailed. Not triggered: contract documents setting a longer period without objective justification (clause deemed unwritten)."
+    },
+    {
+      "propositionId": "lk-c73de28f-5aea-4784-8fdc-2c1bdffb42a8",
+      "inputSha256": "cb36b80971196c108411fb87b05d25601e98dece79c281e834a6f644ce1feb84",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d2aace0528ae864f5466330b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd729339620ee02ea1b4d0d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f603cb90cccbc81f976bcf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0dbfa551be0bded79a9ba2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-392258147d7f144cb8fce23f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a34a1b3a744b0aeaa2ad261a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77ee0ba779352e9ffaa37656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c": "943ea58f968e7a853edce79d75f8248133e470f283b79a90c0f31bb61ca5e0cf"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cb36b80971196c108411fb87b05d25601e98dece79c281e834a6f644ce1feb84",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company may be the contractor or supplier in a public contract governed by the royal decree of 14 January 2013, so the rule applies to it only within such a contract.",
+        "blind": true
+      },
+      "notes": "Art. 38/12 §§ 1-2, arts. 38/14 and 38/16 read; cumulative conditions (1/20 and 10 working or 15 calendar days, not weather or foreign circumstances, within the period), by-law rule, § 2 extension and protection duty entailed; 38/15 correctly noted as not naming 38/12. Dependency bound. Not triggered: a suspension for adverse weather."
+    },
+    {
+      "propositionId": "lk-d114a96f-20b4-49d0-b8d4-fc1fe5e59ebe",
+      "inputSha256": "919421ef13de640b7a8aa49c339347c9e9d6929b14ed8c010a31f0961e142c27",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6ce7a2f510eb164c3afd3bdd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf5bb3033dc5223879e01fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-988de3ae73e031f8a8ea7182",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-392258147d7f144cb8fce23f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a34a1b3a744b0aeaa2ad261a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77ee0ba779352e9ffaa37656",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c": "943ea58f968e7a853edce79d75f8248133e470f283b79a90c0f31bb61ca5e0cf"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "919421ef13de640b7a8aa49c339347c9e9d6929b14ed8c010a31f0961e142c27",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company may be the contractor or supplier in a public contract governed by the royal decree of 14 January 2013, so the rule applies to it only within such a contract.",
+        "blind": true
+      },
+      "notes": "Art. 38/8 read in full with art. 38/16; double condition, proof for increases, decrease exception and forfeiture entailed. Dependency bound. Not triggered: a levy already in the art. 38/7 revision formula."
+    },
+    {
+      "propositionId": "lk-d3df466e-e3fd-41a2-8536-1e756708fdf2",
+      "inputSha256": "f42f360efcb1a07d45383dde6dadfc165a83f627aa89d898f693ce86d57dc0ff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e330c2f301946885529868c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f42f360efcb1a07d45383dde6dadfc165a83f627aa89d898f693ce86d57dc0ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The minimum applies to premiums for which a construction contractor's invoices are the evidence; the contractor is not the addressee.",
+        "blind": true
+      },
+      "notes": "Version 1 July 2025 to 31 December 2026 quoted exactly; dates bounded as publisher metadata. Not triggered: premiums outside the four listed articles."
+    },
+    {
+      "propositionId": "lk-eea43022-0549-48d6-aec3-b0556794821f",
+      "inputSha256": "71a1c97a361856952cd1e90666c32e6a3c73cddc4280212fe4d29466a102d526",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-988de3ae73e031f8a8ea7182",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-156b2966da2e51bb6d46f096",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2aace0528ae864f5466330b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a34a1b3a744b0aeaa2ad261a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77ee0ba779352e9ffaa37656",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc125b34e8d68c03ca816942",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f603cb90cccbc81f976bcf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0dbfa551be0bded79a9ba2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-392258147d7f144cb8fce23f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b7abdd23-a65a-4de7-8d5d-f03eeae38c9c": "943ea58f968e7a853edce79d75f8248133e470f283b79a90c0f31bb61ca5e0cf"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "71a1c97a361856952cd1e90666c32e6a3c73cddc4280212fe4d29466a102d526",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company may be the contractor or supplier in a public contract governed by the royal decree of 14 January 2013, so the rule applies to it only within such a contract.",
+        "blind": true
+      },
+      "notes": "Art. 38/10 §§ 1-4, arts. 38/14, 38/15, 38/17 read; reduction of periods, very-significant-advantage thresholds, art. 38/17 ninety days and the open question on 38/15 for an authority-invoked clause are stated faithfully. Dependency bound. Not triggered: an advantage below the threshold beyond a period reduction."
+    },
+    {
+      "propositionId": "lk-f8c4b910-e860-4473-b068-3364aeefa4b9",
+      "inputSha256": "0feb4362a89349ee2b87dcaf0708cf8a895f8e1c45d8d28a65c2e83f04f12bed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-389efb41789bc112d709e454",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6debb0c81e0fa75d33f66e7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb0f2125ceb07582b4e54a75",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0feb4362a89349ee2b87dcaf0708cf8a895f8e1c45d8d28a65c2e83f04f12bed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 82 binds the contractor of a public works contract, a core construction activity.",
+        "blind": true
+      },
+      "notes": "Art. 82 §§ 1-4 read; place reporting, free access, counter-test, cost and extension rules, product responsibility and fifteen-day removal entailed; other paragraphs disclosed. Not triggered: undisputed test results (no counter-test)."
+    },
+    {
+      "propositionId": "lk-f95eccd4-d3ce-40d7-9ced-76eff72f0418",
+      "inputSha256": "89462d2e01ad6e564e1c469be929909484a5e871200ddcb6076863cfb76c82e3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. 12/1, last paragraph, lifts the EUR 225,000 cap for all art. 12/4 § 2 cases (and leaves art. 12/4 § 1 aside); art. 12/4 § 2 lists four cases (air transport, contracts with States or imposed suppliers, subscription or prepayment contracts, very large prior investments). The title and the exception mention only the investment case; the quantities claim correctly says 'save the art. 12/4 § 2 cases'. The other cases rarely concern construction, so not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e10", "e11"],
+          "proposedCorrection": "In the title and the second exception, say 'save the art. 12/4 § 2 cases, such as contracts needing very large prior investments (up to fifty percent)'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60be53c0160709ea9a1751c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8f067c3a46d31395ce78984",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d88d021286a5b54d6932e241",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc8a5a275566441aed10937e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d8f0208baccd91d518ac357",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3daf9e6156ac956f2230777",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30e073bc398c9af9e55c06bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a8919994711445abfa82ad2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a5a91d695373711405fb688",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83af246847663cbd56876e01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-199e7ee7728e013c1e9386d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b0bce031c923b5792abc4c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d409594d3837d1cd5617de5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96ff6c9a6f88198736ed9d2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be0d68fdaa0b9d93052fe342",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Implementing royal decree on the material and procedural conditions for paying the advance (art. 12/7, second paragraph)"
+      ],
+      "attestation": {
+        "propositionSha256": "89462d2e01ad6e564e1c469be929909484a5e871200ddcb6076863cfb76c82e3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction SME performing a public works contract of EUR 30,000 or more for a federal, regional, community or local authority may be owed a mandatory advance.",
+        "blind": true
+      },
+      "notes": "Arts. 12/1-12/8, 92 and 162 read; art. 2, 1°, a) and b) checked in the original (State; Regions, Communities and local authorities). Percentages, SME classes, exclusions, EUR 225,000 cap, reference value and 30/60% offset entailed. Not triggered: contracts under two months or below EUR 30,000."
+    },
+    {
+      "propositionId": "lk-fa464d24-81aa-45c8-9526-dd9b0901ffb5",
+      "inputSha256": "283c4709e28fba64eacc0613cdc11ec46494c054e2b0d39a731e44c5ae619fb7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dd7b29189fe7b1fd1a325b20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1f190eb72d80ea79be0ab48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-540d0a114aa137d300373925",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1438607b771a8319af2876aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-624b78c01a1364db6aa80839",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-973f649afb8c43b451c4f6d7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "283c4709e28fba64eacc0613cdc11ec46494c054e2b0d39a731e44c5ae619fb7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 80 governs change orders and unit-price revision in public works contracts performed by construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 80 §§ 1-5 read with the report to the King (marked as explanation); oral-order rule, journal entries, revision triggers limited to same-nature work, withdrawal trigger, thirty-day notice, ex officio prices, continuation duty, time-extension statement and 10% compensation entailed. Not triggered: additional same-nature quantities below three times the item and supplements within ten percent."
+    },
+    {
+      "propositionId": "lk-fd178fcc-8c17-4b6b-a9f6-865b06a863e9",
+      "inputSha256": "5ce80dd1134ce30d30ecbded75fdde26ea89f7d7e6b71cd386aca9fec071fe37",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a71fdab2a41e6bd9d6217770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-688a5eccd0871ac1a79504a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8529e50a1e8dfc76a0059cbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5ce80dd1134ce30d30ecbded75fdde26ea89f7d7e6b71cd386aca9fec071fe37",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company may be the contractor or supplier in a public contract governed by the royal decree of 14 January 2013, so the rule applies to it only within such a contract.",
+        "blind": true
+      },
+      "notes": "Art. 116 §§ 1-2 read in full; period types, non-working days, holiday closure rule with the award-criterion exception, start and inclusion of preparatory operations entailed. Not triggered: periods set from date to date (no holiday deduction rule)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.6,
+      "detail": "run once by the orchestrator at 0ec9ba07cfd569ddedf4c8d28b03b0d99b9780f2 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.7,
+      "detail": "run once by the orchestrator at 0ec9ba07cfd569ddedf4c8d28b03b0d99b9780f2 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 36
+  }
+}

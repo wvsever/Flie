@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-05d2ac59af4a3d812120172e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w5p57-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "748d4eacf01ba1e03ce2a0534e1e280d40914551",
+  "startedAt": "2026-12-12T00:21:26Z",
+  "completedAt": "2026-12-12T00:23:27Z",
+  "assigned": ["lk-22741d4b-a464-4839-a0a4-c3f626ea8cab"],
+  "items": [
+    {
+      "propositionId": "lk-22741d4b-a464-4839-a0a4-c3f626ea8cab",
+      "inputSha256": "0b262ec8436009c1bb8bc360a63461dca1ace06ac99601bb6571f49a9348e721",
+      "outputSha256": "70e396973b674d5c1f7fb805e73dcd01e0857327da670346dfdd3058616b5c4d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The record states only that the King 'may' exempt employers from the general personnel register (art. 4, para. 1bis). The archived royal decree of 8 August 1980 already uses that power: art. 3, para. 1 (in force 1 January 2003) says an employer bound to make Dimona declarations keeps only a special personnel register in the cases of subsection 2, and art. 3, para. 2 limits the general register to employers outside Dimona. Most Belgian construction employers therefore keep no general personnel register. Separately, arts. 6quater to 6sexies of royal decree No. 5 exempt employers posting workers to Belgium (Limosa declaration) from documents listed in art. 4 for a set period; the record does not mention them. The action is literally correct as a list, so this is not material, but the list could be read as a duty to keep both registers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add to the condition on art. 4, para. 1bis that the royal decree of 8 August 1980, art. 3, paras. 1 and 2, applies this exemption to employers making Dimona declarations (special register only, in the cases of its subsection 2), and add a limitation naming arts. 6quater to 6sexies of royal decree No. 5 (posted-worker exemptions, separate records).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified as for f2: the first condition now says the royal decree of 8 August 1980 uses the art. 4, § 1bis power, and the exceptions state art. 3, § 1 (Dimona employers keep only a special register, in the cases of subsection 2) with evidence e23-e25. Arts. 6quater-6sexies of royal decree No. 5 (Limosa, temporary exemption except the individual account; foreign pay documents instead of the individual account) are named in a limitation and linked to records lk-c4b16ab1-699a-455c-933d-455f0c233db2, lk-d9e9f59b-ccab-489b-a71f-905a9bbcb03b and lk-3ad3a46a-0797-443a-bddd-b2c1509bcb4d.",
+          "resolutionEvidence": [
+            "e6",
+            "e23",
+            "e24",
+            "e25",
+            "p-b04323817756abfdd55d3f4b",
+            "p-d7a296d10f012ecd0391c386"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The action says the social documents to be kept include the general and special personnel registers. Its only condition is that the King 'may' exempt employers from the general register. The record does not say that the implementing royal decree of 8 August 1980 (archived as social-documents-royal-decree-1980) has used this power and limits both registers. Art. 3, § 1: an employer that must file Dimona keeps only a special personnel register, and only in the cases of subsection 2. Art. 11, § 1, third paragraph: employers that employ workers on works listed in art. 1 of the Act of 6 April 1960 (construction works) are exempt from the special register, as are employers that usually employ workers for fewer than five consecutive working days at one place. So a Belgian construction company that files Dimona normally has to keep neither register. Read alone, as a 'definition' of what must be kept, the record leads such a company to keep registers it does not need, or Flie to build them. Existing exception records lk-511c9f9b-fa1f-4f64-9ea3-56ad446234f3 and lk-738f8d47-b135-4a65-ba46-42fbef72f6c0 cover these rules but are not linked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Present art. 4 as the list of document categories that royal decree No. 5 allows to be required. Add an exception, citing art. 3, § 1 and art. 11, § 1 of the royal decree of 8 August 1980: Dimona employers keep no general personnel register, and employers on construction works are exempt from the special personnel register. Link lk-511c9f9b and lk-738f8d47 as EXCEPTION_TO edges and bind their digests. Optionally note that Chapter IIbis (arts. 6quater to 6octies) exempts foreign posting employers.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived royal decree of 8 August 1980: art. 3, § 1 (in force 1 January 2003) 'moet enkel een speciaal personeelsregister bijhouden in de gevallen bepaald in onderafdeling 2 van hoofdstuk II', and art. 11, § 1 'Worden vrijgesteld van de verplichting een speciaal personeelsregister bij te houden' including 'de werkgever die zijn werknemers tewerkstelt aan werken opgesomd in artikel 1 van de wet van 6 april 1960'. The action now presents art. 4 as the list of documents the decree imposes and says it does not mean every employer keeps each one; two exceptions with new evidence e23-e28 state these rules and name records lk-511c9f9b-fa1f-4f64-9ea3-56ad446234f3 and lk-738f8d47-b135-4a65-ba46-42fbef72f6c0. EXCEPTION_TO edges belong on those records (the exception points to the rule), which are not assigned to this session, so no edge was added; a limitation says so. The Limosa exemptions of arts. 6quater-6sexies are named in a limitation with their existing records.",
+          "resolutionEvidence": [
+            "e23",
+            "e24",
+            "e25",
+            "e26",
+            "e27",
+            "e28",
+            "p-340cfeac7f1cf70fba35bcbd",
+            "p-8ec18c7969b3c96608f8d7e6"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b766be45c2b4e56bcf23d7ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb6a4bd79e910ba3b9198a62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd17952e04340ed04357a556",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2721b2268f7c34ea0c131f7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d65c8e787b0f079b1eb346d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-654f9b3e6a3a0026546fc33d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fc41a9168dc14fd0401e571",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0a15e222acb903a90c75d03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-340cfeac7f1cf70fba35bcbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ec18c7969b3c96608f8d7e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b04323817756abfdd55d3f4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c99ccdd889dd94338146e3a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7a296d10f012ecd0391c386",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 14 October 2005 on an attendance register in certain sectors (numac 2005012500), not archived",
+        "Implementing decree(s) setting the social documents for PWA employment under art. 4, § 4, not archived",
+        "The 20 implementing decrees listed in the Justel title block of the royal decree of 17 June 1994, not read"
+      ],
+      "notes": "Action reworded as the list of documents the decree imposes; exceptions added from the royal decree of 8 August 1980 (arts. 3, § 1 and 11, § 1) linking lk-511c9f9b and lk-738f8d47; Limosa exemptions named in a limitation. No edges added (EXCEPTION_TO belongs on the unassigned exception records)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/fc/imp/run-lr5-opus-fullctx-w5p57-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

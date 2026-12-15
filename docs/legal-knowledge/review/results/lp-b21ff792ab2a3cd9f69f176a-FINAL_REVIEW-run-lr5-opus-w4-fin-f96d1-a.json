@@ -1,0 +1,463 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b21ff792ab2a3cd9f69f176a",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w4-fin-f96d1-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f110d345cdf269c82df8abd5877867a8d3710ba3",
+  "startedAt": "2026-12-12T01:51:41Z",
+  "completedAt": "2026-12-12T01:53:55Z",
+  "assigned": [
+    "lk-0003a711-91dd-4d16-91db-ebebeb2476a0",
+    "lk-00aad776-3a1a-43c2-b588-30e70139cd08",
+    "lk-04559dc2-1b22-4905-9e33-2eeda0221d35",
+    "lk-22e19071-7ecc-4de2-b840-173174d0d202",
+    "lk-22fd48cd-266f-45b8-88b3-85ddb656de99",
+    "lk-24e79a83-1881-4771-8526-bd3483bf3b5b",
+    "lk-31b951c2-d450-4268-8ed8-b31e4b283f06",
+    "lk-373704db-3059-4230-9b17-ad260c24f241",
+    "lk-3817c075-2887-49ba-a7d0-8f3f82c680b0",
+    "lk-38f5f702-1588-4d1c-9272-c5cf828419b3",
+    "lk-3e9d87e0-e877-4af9-bba6-6cdfc2dd5be0",
+    "lk-5be5cce9-0136-4efe-9ae3-a1db5987191c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0003a711-91dd-4d16-91db-ebebeb2476a0",
+      "inputSha256": "ce2a84369d74339aa6355a1f0f14ceedc5401600ab1f93316b177157d4e1ed9e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3af5cb57be280ae479d2d2b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ce2a84369d74339aa6355a1f0f14ceedc5401600ab1f93316b177157d4e1ed9e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company's own buildings and grounds (offices, depots, workshops) under art. III.1-1; temporary or mobile construction sites are excluded, as the record states.",
+        "blind": true
+      },
+      "notes": "Art. III.1-15 stated accurately with the III.1-1 scope and exclusions; no transitional derogation in title III.1 reaches art. III.1-15 (the pre-1993 clauses in arts. III.1-13, III.1-18 and III.1-25 concern other provisions). Three sentences of one article on transparent door surfaces kept together: same actor and subject, acceptable. The employer attribution rests on art. III.1-2, which is not cited as evidence but is in the archived text."
+    },
+    {
+      "propositionId": "lk-00aad776-3a1a-43c2-b588-30e70139cd08",
+      "inputSha256": "4b2737131c207140e0e1f9a295997d4764aa1e1d93c0feeacde673e9e300bb55",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9f2deef18c38ea39c3e5dfa6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4b2737131c207140e0e1f9a295997d4764aa1e1d93c0feeacde673e9e300bb55",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company's own buildings and grounds (offices, depots, workshops) under art. III.1-1; temporary or mobile construction sites are excluded, as the record states.",
+        "blind": true
+      },
+      "notes": "Art. III.1-17 stated accurately with the III.1-1 scope and exclusions; no derogation found in title III.1 for escape-route doors."
+    },
+    {
+      "propositionId": "lk-04559dc2-1b22-4905-9e33-2eeda0221d35",
+      "inputSha256": "4cb34a06f22332881f45f215cba32ec69fee22b9c592604545734c109ccd94db",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception says arts. V.7-9 to V.7-11 are 'not a permission to exceed the ELVs' and that art. V.7-11 conditions 'include respecting the relevant ELVs'. That holds for V.7-9 and V.7-11, 1°, but art. V.7-11, 2°, a) allows the sensory-effect ELVs to be exceeded temporarily for magnetic fields (health-effect ELVs must be respected, with art. V.7-27 follow-up and V.7-28, 6° information). The statement is slightly too broad.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Say that art. V.7-11, 1° requires the sensory ELVs (table A3) to be respected or the health ELVs respected with spark-discharge measures and information; and that art. V.7-11, 2° allows the sensory-effect ELVs to be exceeded only temporarily while the health-effect ELVs are respected, with art. V.7-27 follow-up and art. V.7-28, 6° information.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/3",
+          "explanation": "The art. V.7-36 derogation is described with arts. V.7-36 and V.7-37 only. Arts. V.7-38 to V.7-41 set the procedure and terms that bind it: application to the HUA directorate with the Committee minutes and the service's advice (V.7-38), enhanced health surveillance imposed in the permission (V.7-39), a fixed term with renewal at least one month before expiry on pain of lapse (V.7-40), and revocation when the justifying circumstances end (V.7-41).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add one sentence on arts. V.7-38 to V.7-41 (application file, enhanced health surveillance, limited term with renewal one month before expiry, revocation), citing those passages.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b1bcb6e4897eff988b99b6a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-551b075bcb2575433cd37959",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2445406ef3fbd9791c8d3ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fb6394c4fe82a654c4303a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f97956f725232fc3d8f65fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90d20c35be80af78a04b91f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2954f39d25da54c43360fa0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eadc4a42e7624af920d94c08",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4cb34a06f22332881f45f215cba32ec69fee22b9c592604545734c109ccd94db",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company whose workers are exposed to electromagnetic fields (e.g. near transmitters, welding or induction equipment) is within title V.7; the MRI derogation is not relevant to it.",
+        "blind": true
+      },
+      "notes": "Prohibition of art. V.7-26, first paragraph, with each named derogation; one duty. Two minor points on the derogation descriptions."
+    },
+    {
+      "propositionId": "lk-22e19071-7ecc-4de2-b840-173174d0d202",
+      "inputSha256": "4004ad1d87c6df3dc85d1e68e72fe3572005c7daca68826a6d38626888d9eadb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The cited text is the fifth and sixth paragraphs of art. IV.2-5, not the sixth and seventh: the paragraphs are (1) employer's information duty, (2) minimum content with items 1°-3°, (3) comprehensibility, (4) workers alerted to dangers, (5) written instructions per installation with safety-device information, (6) signature 'seen' by the safety prevention adviser. The same numbering appears in the relationship note.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Replace 'sixth and seventh paragraphs' with 'fifth and sixth paragraphs' in the title and relationship note.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7380b59b0c454f3f487b15b3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4004ad1d87c6df3dc85d1e68e72fe3572005c7daca68826a6d38626888d9eadb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book IV title 2 applies to all work equipment a construction employer provides; no construction-site exclusion found in arts. IV.1-1 to IV.2-12.",
+        "blind": true
+      },
+      "notes": "Content of the duty is accurate and atomic. One minor citation error in the paragraph numbering."
+    },
+    {
+      "propositionId": "lk-22fd48cd-266f-45b8-88b3-85ddb656de99",
+      "inputSha256": "4eda7a0ab7373b18172cc530e1df26aead560efa3bb79c9c4aa6a1253b1f3268",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3aa7b6c098008ec5c260041b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4eda7a0ab7373b18172cc530e1df26aead560efa3bb79c9c4aa6a1253b1f3268",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty binds an approved laboratory, not the construction company that engages it; the company is only the party to be informed.",
+        "blind": true
+      },
+      "notes": "Art. II.6-11 § 2 stated accurately with § 1 making the criteria binding on approved laboratories; 2024 amendment noted; one duty."
+    },
+    {
+      "propositionId": "lk-24e79a83-1881-4771-8526-bd3483bf3b5b",
+      "inputSha256": "418cc88d123343c90606e251c75044a83558e6cff33a807a6f50efaaec93e7b4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4002e39bfaf9c0ea4353e885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "418cc88d123343c90606e251c75044a83558e6cff33a807a6f50efaaec93e7b4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company's own buildings and grounds (offices, depots, workshops) under art. III.1-1; temporary or mobile construction sites are excluded, as the record states.",
+        "blind": true
+      },
+      "notes": "Art. III.1-19 stated accurately; the power-failure exception is correctly limited to manual opening; III.1-1 scope and exclusions present."
+    },
+    {
+      "propositionId": "lk-31b951c2-d450-4268-8ed8-b31e4b283f06",
+      "inputSha256": "8a48ce7f23b85353bc0a247da248ceccbbb6fda93b14d3a8dcf31c5e2b173463",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b1bcb6e4897eff988b99b6a7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8a48ce7f23b85353bc0a247da248ceccbbb6fda93b14d3a8dcf31c5e2b173463",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any employer whose workers' EMF exposure exceeds the ELVs, including construction companies.",
+        "blind": true
+      },
+      "notes": "Art. V.7-26, paragraphs 2-4, stated accurately: one trigger (exceedance despite measures) and one response duty; 'immediately' correctly quoted; V.7-1 scope limitation and V.7-34 link present."
+    },
+    {
+      "propositionId": "lk-373704db-3059-4230-9b17-ad260c24f241",
+      "inputSha256": "934f655e8938b083c20e9491672f85c960186b8e087dc74eb6fa103a66b46cb1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c9e00b63d3e5114f3a9ac643",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-851c9b6bedeeb32014a658dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47958023bd3d7e37e64a6fc3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "934f655e8938b083c20e9491672f85c960186b8e087dc74eb6fa103a66b46cb1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction work involves chemical agents (dust, solvents, silica) within art. VI.1-1.",
+        "blind": true
+      },
+      "notes": "Arts. VI.1-44 and VI.1-45 stated accurately, including the reference periods and the short-term exceedance pattern limited to agents with a short-term value; VI.1-2 and VI.1-3 scope notes verified; annex VI.1-1 not read, as stated."
+    },
+    {
+      "propositionId": "lk-3817c075-2887-49ba-a7d0-8f3f82c680b0",
+      "inputSha256": "402a31addaa4d3a9d616b31115af2b3f7050fb616bcdd0dbe23a62c30ec39e62",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5db3e04a739898c5c2fd0f0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "402a31addaa4d3a9d616b31115af2b3f7050fb616bcdd0dbe23a62c30ec39e62",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company's own buildings and grounds (offices, depots, workshops) under art. III.1-1; temporary or mobile construction sites are excluded, as the record states.",
+        "blind": true
+      },
+      "notes": "Art. III.1-10 stated accurately (alternative safety material or separation; marking under title III.6; protection against pushing in when not safety material and breakage could injure); III.1-1 scope and exclusions present."
+    },
+    {
+      "propositionId": "lk-38f5f702-1588-4d1c-9272-c5cf828419b3",
+      "inputSha256": "e0ace665a446a3034e8cd9c88c48a68b3a13e19bec9d973d020f84670dd98f0e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a0335c70b74c7911ac2e3a4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8830573ad04f854958d39705",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7916c08b3af8451bf6154716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2175cde744b6616878dcd56",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e0ace665a446a3034e8cd9c88c48a68b3a13e19bec9d973d020f84670dd98f0e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers whose workers are exposed to electromagnetic fields.",
+        "blind": true
+      },
+      "notes": "Arts. V.7-31 to V.7-34 stated accurately: surveillance unless the I.4-3 § 2 risk analysis shows no health risk, health file per worker, and the V.7-34 mandatory cases overriding the exemption. Book I title 4 not read, as the record says."
+    },
+    {
+      "propositionId": "lk-3e9d87e0-e877-4af9-bba6-6cdfc2dd5be0",
+      "inputSha256": "b980339d5df2b9b88d9eeae625b3ef8dde45395e90d3afa02b6636cc465112c9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9afd5046753ba15b713fd067",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de9c96586444cd9b458b747b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b980339d5df2b9b88d9eeae625b3ef8dde45395e90d3afa02b6636cc465112c9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers providing PPE fall under title IX.2.",
+        "blind": true
+      },
+      "notes": "Art. IX.2-7 stated accurately with the full art. IX.2-1 exclusion list; the open point on bodies replacing a missing Committee is stated as a limitation."
+    },
+    {
+      "propositionId": "lk-5be5cce9-0136-4efe-9ae3-a1db5987191c",
+      "inputSha256": "c802f751b64c96e4ec994cf61e3098eabcb01d1aaef2cf6c7b27d5bb55b93950",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b8cf2aca6728d2519cc6788d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1138a694a045d07528462082",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f005dd1eaa9f075c3f7122f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c802f751b64c96e4ec994cf61e3098eabcb01d1aaef2cf6c7b27d5bb55b93950",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. II.1-2 places construction (bouwnijverheid) employers in group B from 50 and group A from 200 workers, so the record applies to larger construction companies.",
+        "blind": true
+      },
+      "notes": "Arts. II.1-14 and II.1-21 stated accurately, including technical business units, the medical-department head option with the duty to still have a qualified adviser, the II.1-21 § 2 derogation and the EU-qualification route; the II.4-4 § 3 four-year period is stated without overstating its effect. Kept as one threshold record on internal-service qualifications by group; acceptable."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.4,
+      "detail": "run once by the orchestrator at f110d345cdf269c82df8abd5877867a8d3710ba3 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at f110d345cdf269c82df8abd5877867a8d3710ba3 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

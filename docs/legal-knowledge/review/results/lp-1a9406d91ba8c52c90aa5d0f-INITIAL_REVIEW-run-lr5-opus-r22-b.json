@@ -1,0 +1,705 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-1a9406d91ba8c52c90aa5d0f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r22-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0309d534c109434f55d77dba671919c9a5d4946f",
+  "startedAt": "2026-12-10T23:25:12Z",
+  "completedAt": "2026-12-10T23:27:50Z",
+  "assigned": [
+    "lk-703937d2-a775-46f2-aa61-334dafdd7dab",
+    "lk-b6fbd989-bdd3-4cb9-b7eb-818cbad1d7ac",
+    "lk-e43c62b9-0e40-4c9a-86ab-810506fca10b",
+    "lk-3efcbd27-046d-4ef6-a470-6639d8fc0ebe",
+    "lk-7914444d-08c2-42bc-9745-c5131d69cde4",
+    "lk-af28442c-efe7-45ce-b7b3-15ea6f595905",
+    "lk-395ebcfb-170c-4284-b31e-ea557031a86b",
+    "lk-4d60d02c-ea56-4d10-9be1-272747582804"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-703937d2-a775-46f2-aa61-334dafdd7dab",
+      "inputSha256": "a58d9a3d8fbbb5f3661f85b6b41f1bd1d0a30da25e7c177e703e0ea262c149d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8d20b50cacc897b59edaa19f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74576ec6720b900045a6828d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb683b4f81c4023ebf6ee731",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1e112499b5cb78b3bdeef2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be9a75684acc2399f2128642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d30da88df3cd0277dbb441b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4500cac5b5f4a47e21e163d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e67ee0e9ea68f8ac2f18d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5df3128b5bbbadbb8420ed5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ee59ea2849ecd2a10535bf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-672fc47719ba69b5ba8196ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f063f58156e46bcdaf8b45b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5125036e2e6fad014319bce3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "a58d9a3d8fbbb5f3661f85b6b41f1bd1d0a30da25e7c177e703e0ea262c149d5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction employers paying payroll withholding tax on site-team workers can claim art. 275/5, para. 5 WIB 92; checked against the consolidated text, the 2022 amending acts and the circulars.",
+        "blind": true
+      },
+      "notes": "Statutory bar (Act 28 March 2022 art. 10, 9 deg; art. 11, from 1 April 2022) matches e4/e5/e6; FAQ 15 and FAQ 20 correctly labelled as guidance and FAQ 20 bounded by the statute."
+    },
+    {
+      "propositionId": "lk-b6fbd989-bdd3-4cb9-b7eb-818cbad1d7ac",
+      "inputSha256": "47c68b2bc2de9a68341eb075a5a56ec8a5077747c5c5b6f0d00df5adf0f5ba6b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception (classic shift/night or continuous-work time cannot be added to construction team-work time for the one-third norm) rests only on circular 2020/C/38, FAQ 14 (e4, e5) but is not labelled as guidance, unlike the other circular-based statements in the record. Since 10 December 2022 the statutory numerator counts only hours worked in team on works in immovable property on location (e7), which leads to the same result for current periods.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e7"],
+          "proposedCorrection": "Prefix the exception with 'Per circular 2020/C/38, FAQ 14 (guidance, not law)' and add that from 10 December 2022 the statutory numerator (e7) itself counts only team works in immovable property on location.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47ba75e2fcb0b5b5a7c9aba1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3283763616e650de594f425d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d20b50cacc897b59edaa19f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0fe7b2ba960b90ab893cc41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74576ec6720b900045a6828d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4500cac5b5f4a47e21e163d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e67ee0e9ea68f8ac2f18d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5df3128b5bbbadbb8420ed5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1a37b2a7564d7994f7fa4e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fc6eecc39d4fc0066e4fe66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-301df47b394214f008612653",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5faa41b7d15c0bd78de7ff1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0aa0eaf49c8a3796dbdc04f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-039fb0b7577a7852610495b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "47c68b2bc2de9a68341eb075a5a56ec8a5077747c5c5b6f0d00df5adf0f5ba6b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction employers paying payroll withholding tax on site-team workers can claim art. 275/5, para. 5 WIB 92; checked against the consolidated text, the 2022 amending acts and the circulars.",
+        "blind": true
+      },
+      "notes": "Act 20 Nov 2022 art. 50, 4 deg text matches e6-e9; its art. 53 gives special dates only for other articles, so the 10 December 2022 general commencement holds. Historical condition and unsettled Apr-Dec 2022 position adequately bounded."
+    },
+    {
+      "propositionId": "lk-e43c62b9-0e40-4c9a-86ab-810506fca10b",
+      "inputSha256": "9fabbb48b255b9f99c71e009d95f0dd5bd07fc712ccc1b725bf4b145c2ac88a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-12fd33bf1777988e6fd3f9db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4529c306344d95b0fb5d1df8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3caac336d74bbadc9ab94ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8792875c46fbe584f8ba55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-650cfa7ff621856bf6509bde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0fe7b2ba960b90ab893cc41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4500cac5b5f4a47e21e163d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e67ee0e9ea68f8ac2f18d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5df3128b5bbbadbb8420ed5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e99ee0d9dc452a2e83c011f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c4da57482dac34c321a12f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4bf7784f5dbe85ee5e355b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-943f579cb25197a054d3a7a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ee59ea2849ecd2a10535bf0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-672fc47719ba69b5ba8196ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f063f58156e46bcdaf8b45b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5125036e2e6fad014319bce3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "9fabbb48b255b9f99c71e009d95f0dd5bd07fc712ccc1b725bf4b145c2ac88a2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction employers paying payroll withholding tax on site-team workers can claim art. 275/5, para. 5 WIB 92; checked against the consolidated text, the 2022 amending acts and the circulars.",
+        "blind": true
+      },
+      "notes": "Conditions match consolidated para. 5 (debtor, full withholding, hourly wage, RSZ declaration from 1 April 2022 via art. 10, 7 deg and art. 11). Team definition, one-third norm and on-location restriction are in sibling propositions."
+    },
+    {
+      "propositionId": "lk-3efcbd27-046d-4ef6-a470-6639d8fc0ebe",
+      "inputSha256": "2fe44a66e8d7316868082a824881e4dbed27d3c02cef49e5e9023479e0c13c98",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-12fd33bf1777988e6fd3f9db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4529c306344d95b0fb5d1df8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3caac336d74bbadc9ab94ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38eced12d8a2de3ca2992734",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-639b638ae2c4040d7b96f04c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ce906f3f5101a4ee59ad8fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8792875c46fbe584f8ba55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-650cfa7ff621856bf6509bde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b67d898f4f815b63f2a0f7e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e99ee0d9dc452a2e83c011f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c4da57482dac34c321a12f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4bf7784f5dbe85ee5e355b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5882015f21569746d2604e0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af18d544520f525f1e235e0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4500cac5b5f4a47e21e163d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e67ee0e9ea68f8ac2f18d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5df3128b5bbbadbb8420ed5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8e185b8e10a58ba4ad6e96a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "2fe44a66e8d7316868082a824881e4dbed27d3c02cef49e5e9023479e0c13c98",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction employers paying payroll withholding tax on site-team workers can claim art. 275/5, para. 5 WIB 92; checked against the consolidated text, the 2022 amending acts and the circulars.",
+        "blind": true
+      },
+      "notes": "EUR 13.75 base, EUR 17.64 income 2026, index base 103.42, 10 pct. royal-decree increase and art. 5, 5 to 9 deg from 1 January 2018 all match the cited texts; FAQ 7-9 labelled as circular."
+    },
+    {
+      "propositionId": "lk-7914444d-08c2-42bc-9745-c5131d69cde4",
+      "inputSha256": "cb266046ae874c6f3dda588924697b42f6f5b8de65ed07c6168c6dd562d523b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The 'Contradiction' limitation still says the act that added the RSZ declaration condition and its start date are not archived, while the conditions and timing now cite the archived Act of 28 March 2022, art. 10, 7 deg (e10) and art. 11 (e11, remuneration from 1 April 2022). The record contradicts itself.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Mark the sentence 'the amending act and its start date are not archived' as superseded by the conditions: Act of 28 March 2022, art. 10, 7 deg, applied by art. 11 to remuneration paid or granted from 1 April 2022.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4529c306344d95b0fb5d1df8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3caac336d74bbadc9ab94ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d113a8a680a544027efd127c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f331ef9ded151e3365c2e05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89d32cf1a1c6ec516fdee619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a93c42ba04f64b9e369ae16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8792875c46fbe584f8ba55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-650cfa7ff621856bf6509bde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afb838c4f27f3aca14778f9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4500cac5b5f4a47e21e163d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e67ee0e9ea68f8ac2f18d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5df3128b5bbbadbb8420ed5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-943f579cb25197a054d3a7a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ee59ea2849ecd2a10535bf0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-672fc47719ba69b5ba8196ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f063f58156e46bcdaf8b45b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5125036e2e6fad014319bce3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "cb266046ae874c6f3dda588924697b42f6f5b8de65ed07c6168c6dd562d523b9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction employers paying payroll withholding tax on site-team workers can claim art. 275/5, para. 5 WIB 92; checked against the consolidated text, the 2022 amending acts and the circulars.",
+        "blind": true
+      },
+      "notes": "Definition elements match the statute and circulars; circular-only elements labelled. Stale limitation only."
+    },
+    {
+      "propositionId": "lk-af28442c-efe7-45ce-b7b3-15ea6f595905",
+      "inputSha256": "a60346dfac707b4374e702cdf237943d729d0539ba7329d263ced13a9505bf8b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The quantity presents the cap at actually withheld tax as circular guidance only (e6). Programme Act of 30 May 2026, art. 24 (in force 1 January 2027 under its art. 33, archived Justel text) adds to art. 275/5, para. 5 that the amount not paid over may in no case exceed the withholding tax withheld on the remuneration of the workers concerned and is reduced in proportion to the correction factor of art. 275/0/2 (income-tax-code-art-275-5-income-2027, p-42491392f68060728172f5e4). This is stated only in the limitations; the quantity and timing do not show it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add a quantity/timing entry: from 1 January 2027 (Programme Act 2026, arts. 24 and 33) the statute caps the amount not paid over at the withholding tax withheld on the remuneration of the workers concerned and reduces it by the art. 275/0/2 correction factor; keep the circular cap as guidance for earlier periods.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d113a8a680a544027efd127c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32c278e0d843876193942920",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909115e5d634a1c6f3e64552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f331ef9ded151e3365c2e05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89d32cf1a1c6ec516fdee619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a93c42ba04f64b9e369ae16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50068e189c17fd06c144ced6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb6c49377876ce144a0ee430",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1e112499b5cb78b3bdeef2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be9a75684acc2399f2128642",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "WIB 92 art. 31, second paragraph, 1 and 2 deg (not archived): whether termination indemnities and replacement income fall outside the base is unverified"
+      ],
+      "attestation": {
+        "propositionSha256": "a60346dfac707b4374e702cdf237943d729d0539ba7329d263ced13a9505bf8b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction employers paying payroll withholding tax on site-team workers can claim art. 275/5, para. 5 WIB 92; checked against the consolidated text, the 2022 amending acts and the circulars.",
+        "blind": true
+      },
+      "notes": "Base and exclusions match para. 5 and FAQ 18; benefits in kind labelled as guidance. Art. 31 WIB 92 not archived."
+    },
+    {
+      "propositionId": "lk-395ebcfb-170c-4284-b31e-ea557031a86b",
+      "inputSha256": "318c4d38ca06367bbc4325007a8434db323dffe79262f52c0d6dfa696bf4bf5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-650cfa7ff621856bf6509bde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afb838c4f27f3aca14778f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce097341ea082053a3bf2941",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02e85e75801debc8b585ae98",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "318c4d38ca06367bbc4325007a8434db323dffe79262f52c0d6dfa696bf4bf5a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction employers paying payroll withholding tax on site-team workers can claim art. 275/5, para. 5 WIB 92; checked against the consolidated text, the 2022 amending acts and the circulars.",
+        "blind": true
+      },
+      "notes": "Faithful to FAQ 3 and 4; limitation labels it administrative interpretation."
+    },
+    {
+      "propositionId": "lk-4d60d02c-ea56-4d10-9be1-272747582804",
+      "inputSha256": "aa84768e7508396e2ee9debffe16d2197f0f4ded25adb67854d7dd8a60aea550",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e3caac336d74bbadc9ab94ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d113a8a680a544027efd127c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32c278e0d843876193942920",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce097341ea082053a3bf2941",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02e85e75801debc8b585ae98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b67d898f4f815b63f2a0f7e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e99ee0d9dc452a2e83c011f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VAT royal decree no. 1 of 29 December 1992, art. 20, para. 2 (not archived; only the circulars' reproduction read)",
+        "WIB 92 art. 400 and administrative commentary 400/5-19, 400/22-26 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "aa84768e7508396e2ee9debffe16d2197f0f4ded25adb67854d7dd8a60aea550",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction employers paying payroll withholding tax on site-team workers can claim art. 275/5, para. 5 WIB 92; checked against the consolidated text, the 2022 amending acts and the circulars.",
+        "blind": true
+      },
+      "notes": "List follows the circulars' reproduction of art. 20, para. 2, VAT royal decree no. 1; the decree itself and art. 400 WIB 92 are not archived, so the current wording is unverified (bounded by the guidance label and the 'verify' limitation)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 29
+  }
+}

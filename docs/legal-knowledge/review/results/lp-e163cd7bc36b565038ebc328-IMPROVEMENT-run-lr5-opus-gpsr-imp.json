@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e163cd7bc36b565038ebc328",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-gpsr-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0ec9ba07cfd569ddedf4c8d28b03b0d99b9780f2",
+  "startedAt": "2026-12-11T17:58:00Z",
+  "completedAt": "2026-12-11T18:01:13Z",
+  "assigned": [
+    "lk-0002198c-1858-4b39-aae4-e1b225b203d6",
+    "lk-09ca9762-712a-4efc-8b99-92effc3af163"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0002198c-1858-4b39-aae4-e1b225b203d6",
+      "inputSha256": "1a730e5a7dd3c3413960bcb07ae2a6873e01b05ad58a5b310cb51ece6670b57e",
+      "outputSha256": "e24cee6d6fe4ae6984f2b55a7af82c71218682fbd145fc099ea7a4e3af6f0ad4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus p117-fin-a f1, p117-fin-b f1] The GPSR condition gave the art. 9 and art. 12 duties for consumer products without the carve-out of art. 2(1), third subparagraph, b): Chapter III Section 1 (arts. 9 to 18) does not apply to products covered by Union harmonisation legislation. The GPT-6.2 draft (run-gpt-6.2-owner-20261211-4) added a short exclusion sentence, but quoted only the consequence (e24), not the trigger or the art. 3(27) definition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e24"],
+          "proposedCorrection": "State that arts. 9 to 18, including 9 and 12, do not apply to products to which specific requirements of Union harmonisation legislation apply, with art. 2(1), third subparagraph, b) and art. 3(27).",
+          "resolutionNote": "Condition rewritten from the binding Dutch text: art. 2(1) second subparagraph (aspects and risks), third subparagraph lead-in and b) (Chapter III Section 1 = arts. 9 to 18 not applicable), art. 3(27) definition, art. 2(2) excluded categories. Added e26 (lead-in), e27 (art. 3(27)) and e28 (art. 2(2) lead-in). Dated limitation added.",
+          "resolutionEvidence": ["e26", "e24", "e27", "e28"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[GPT-6.2 run-gpt-6.2-owner-20261211-4 f2, self-raised by the improver] Different actors and legal regimes still share one record.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e24"],
+          "proposedCorrection": "Split GPSR duties into atomic successor records when the GPSR coverage gap is researched.",
+          "resolutionNote": "Justified non-split for this improvement (protocol ATOMICITY rule). The action field states one Book IX duty (art. IX.8 §§ 1-3, producers and distributors in one paragraph set); the GPSR text in the conditions delimits the parallel EU regime and points the reader to it, and the record says it is compound in its limitations. No atomic GPSR record exists in the corpus (searched all propositions citing eu-gpsr-regulation-2023-988: only these two). Creating GPSR successors is a coverage-gap task under the stabilization rules and is left to a separate ticket; the four blind Opus reviews at earlier digests (p117 initial and final) did not raise atomicity.",
+          "resolutionEvidence": ["e1", "e5", "e24"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe3f9ceedadfcfb69e47f634",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Opus improvement after final review p117; review stays null until two blind Opus final reviews of this digest."
+    },
+    {
+      "propositionId": "lk-09ca9762-712a-4efc-8b99-92effc3af163",
+      "inputSha256": "c6c1558e9dd0571963d9ebbe6702054104e6662d2a93dca91c385f453b383531",
+      "outputSha256": "1ef759599cb02dfa0a2bc24a024067f7adf07cd6afd1882cd03e3680aa047f11",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus p117-fin-a f1, p117-fin-b f1] The GPSR condition gave the art. 9(8) and 12(4) notification duties without the art. 2(1), third subparagraph, b) carve-out for products covered by Union harmonisation legislation; art. 20 (Section 2) still applies. The GPT-6.2 draft added a short exclusion sentence without quoting the trigger or the art. 3(27) definition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e27"],
+          "proposedCorrection": "State that arts. 9 to 18, including 9(8) and 12(4), do not apply to products under Union harmonisation legislation, while art. 20 does.",
+          "resolutionNote": "Exclusion sentence rewritten from the binding text (arts. 9 to 18, art. 2(1) third subparagraph b), art. 3(27) definition); added e29 (lead-in) and e30 (art. 3(27)); the art. 20 condition now also cites the lead-in. Dated limitation added.",
+          "resolutionEvidence": ["e29", "e27", "e30"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[GPT-6.2 run-gpt-6.2-owner-20261211-4 f3, self-raised by the improver] Belgian and EU channels are still within one compound proposition.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e19"],
+          "proposedCorrection": "Split GPSR notification duties into atomic successor records when the GPSR coverage gap is researched.",
+          "resolutionNote": "Justified non-split for this improvement (protocol ATOMICITY rule). The action field states one Book IX duty (art. IX.8 §§ 4-5, notification to the Central Contact Point); the GPSR text in the conditions delimits the parallel EU regime and points the reader to it, and the record says it is compound in its limitations. No atomic GPSR record exists in the corpus (searched all propositions citing eu-gpsr-regulation-2023-988: only these two). Creating GPSR successors is a coverage-gap task under the stabilization rules and is left to a separate ticket; the four blind Opus reviews at earlier digests (p117 initial and final) did not raise atomicity.",
+          "resolutionEvidence": ["e1", "e15", "e19"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a441e697c0c565a64799de71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe3f9ceedadfcfb69e47f634",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Opus improvement after final review p117; review stays null until two blind Opus final reviews of this digest."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "Closes the open MINOR SCOPE finding of final review p117 on the GPSR harmonisation exclusion; GPT-6.2's self-raised atomicity findings are bounded with a justified non-split."
+}

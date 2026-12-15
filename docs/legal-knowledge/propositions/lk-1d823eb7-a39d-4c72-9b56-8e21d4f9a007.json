@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-1d823eb7-a39d-4c72-9b56-8e21d4f9a007",
+  "kind": "threshold",
+  "title": "International goods transport mass threshold",
+  "jurisdiction": "EU",
+  "regulatoryIds": ["REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "eu-driving-times-regulation-561-2006",
+      "sourceSha256": "fbbee85dffc1dea6aa651b3fb0e16d706f5d8da7b4cb6bd2c96d657ec0e3deeb",
+      "passageId": "p-aad2f7fedae942cb597b69da",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "met ingang van 1 juli 2026, van goederen in het internationale vervoer of bij cabotage, waarbij de toegestane maximummassa van het voertuig, dat van aanhangwagens of opleggers inbegrepen, meer dan 2,5 ton bedraagt"
+    }
+  ],
+  "actor": {
+    "text": "Goods transport operation",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Falls within the mass-based scope limb for international transport or cabotage, subject to exclusions.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "International goods transport or cabotage; maximum permissible mass including trailer or semi-trailer.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "From 1 July 2026; strictly above 2.5 tonnes.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Check Articles 2–3, Belgian Article 13 derogations, AETR and later amendments; driving time is distinct from working time. https://eur-lex.europa.eu/eli/reg/2006/561/2024-12-31",
+    "Research draft from assigned archived passage; independently check complete surrounding provisions and applicability. Empty arrays do not assert absence of conditions or exceptions."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-713a4cb4-e70e-449d-ae4b-e43a3f9cf067",
+    "propositionSha256": "1195ebb9e3bdb51206e9f4e2dde750b2f86db0c569b33a5ec65a816065e8504d",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: read Articles 2 and 3 of Regulation (EC) No 561/2006 (consolidated to 31 December 2024); from 1 July 2026 international goods transport or cabotage above 2.5 tonnes is in scope, as quoted, subject to the exclusions in Article 3 such as point (h bis). It applies to company vans crossing borders."
+  }
+}

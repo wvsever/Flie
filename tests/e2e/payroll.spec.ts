@@ -90,6 +90,13 @@ test('an administrator maps payroll codes, and approved leave exports as a recon
   // The pay period of the holiday: the half of the month it falls in, from a preset.
   const second = Number(day.slice(8, 10)) > 15;
   const period = exportCard.getByRole('form', { name: 'Pay period' });
+  // The page never grows wider than the screen: the version select's longest option once widened
+  // it on phones, and the preset buttons fell partly outside the screen.
+  expect(
+    await admin.evaluate(
+      () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+    ),
+  ).toBe(true);
   await period.getByLabel('First day of the period').fill(day);
   await period
     .getByRole('button', {

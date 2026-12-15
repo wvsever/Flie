@@ -1,0 +1,791 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-5fb7257d64b50d4cba5d322f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n24-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "8047f2e6743b45aa6f0070d3e3d5f0d8062f5b2d",
+  "startedAt": "2026-12-11T02:11:03Z",
+  "completedAt": "2026-12-11T02:15:18Z",
+  "assigned": [
+    "lk-16d62694-ee5e-4e65-82a1-2d4e837d7af8",
+    "lk-b6b5e930-5159-4f3b-b24f-323ef0a41a30",
+    "lk-bac26262-b3dd-434a-90a2-6e4653da3fd2",
+    "lk-bbdec8aa-fa38-4271-9582-bb7bdac79f16",
+    "lk-cd3f6f9a-0386-47de-affa-2a8cda391dfc",
+    "lk-d3319921-0c1f-48c2-86fe-a0f882072aff",
+    "lk-d942da52-c3f2-494c-b5a4-cb5241019c29",
+    "lk-dd168b5d-ae23-4c2c-b3d2-c18ce4f4c75c",
+    "lk-de12268b-a577-454e-9707-0dfe146fd270",
+    "lk-e11cb0c4-2797-40af-99f6-90beb350cc67"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-16d62694-ee5e-4e65-82a1-2d4e837d7af8",
+      "inputSha256": "9366ff898d9e055f0e20a58b9aa323c4059c84dbde25e00b1402cb21f89507bf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4462aed9ba9c466c0ba3f7fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff2699cf7b10db63bdb7535b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86e484035cf6a1fea02043f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adea51e604822bf56a09f7c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f49d583783dd65961131c6d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24932cecc543733d5851c7fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d75a3aee58e16bae9adf5c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f4ec9e054834a1952f25d97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d905ee385c749a7d31292e57",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9366ff898d9e055f0e20a58b9aa323c4059c84dbde25e00b1402cb21f89507bf",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company in joint committee 124 is within the travel agreement's scope; the 28,500 km figure is confirmed by the archived agreement 198496 (art. 5, in force 1 January 2026, binding force requested).",
+        "blind": true
+      },
+      "notes": "Checked against the archived agreements 181686 (30,000 km from 1 September 2023) and 198496 (art. 5 replaces it by 28,500 km; art. 6 in force 1 January 2026). Sheet reading, limitations and binding-force caveat are accurate."
+    },
+    {
+      "propositionId": "lk-b6b5e930-5159-4f3b-b24f-323ef0a41a30",
+      "inputSha256": "cbb1a5edb811876d30878462efd17eb2631faac1c095c350167a7ec7ce742021",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Arts. 7 and 8 match the authentic agreement of 12 June 2014 (123570/CO/124) word for word. Category IIA is also reached by other routes outside art. 7: art. 6 new entrants not enrolled in training move to IIA after one year (context passage), and art. 5 (as amended by agreements of 30 September 2019 and 9 January 2020) moves IBO/FPI/PFI/IBU recruits to IIA within 24 months. The action could read as the full IIA definition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that other articles (art. 5 as amended, art. 6) also lead workers into category IIA and are not covered here.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2e1a4df97b6e1e79fd13dcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37a6eca33d8a2caebf6c1505",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f73262305b26d2200fdbdbfb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb52ed739533b96a3b4e5b74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d97cf598863e8beab37bc425",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-854acaa8eb7e66ad09e29083",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7afe4c5e8938c34a84e75191",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fe3b97ca0dd7a2b28417be9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cbb1a5edb811876d30878462efd17eb2631faac1c095c350167a7ec7ce742021",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Worker categories of the PC 124 agreement on worker categories apply to every construction company in joint committee 124 that classifies manual workers.",
+        "blind": true
+      },
+      "notes": "Verified against the archived agreement pc124-cao-2014-06-12-worker-categories (arts. 7 and 8) and its 2019, 2020 and 2022 amendments, which do not touch arts. 7 and 8."
+    },
+    {
+      "propositionId": "lk-bac26262-b3dd-434a-90a2-6e4653da3fd2",
+      "inputSha256": "cf1aabde284961851443a5370737883bb8213d79765a3a6c5d54908fde058bbe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The replacement days are given only for 2023-2026, a period that ends on 31 December 2026. The archive already holds the royal decree of 7 September 2026 making binding the PC 124 decision of 2 July 2026 on replacement days for 2027-2028 (pc124-public-holidays-replacement-2027-2028-gazette).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a limitation that the 2023-2026 replacement decision ends on 31 December 2026 and that the 2027-2028 replacement days are set by the PC 124 decision of 2 July 2026, made binding by royal decree of 7 September 2026.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "'20 legal holiday days ... calculated yearly from days worked' can be read as a fixed 20 days; per the sheet 20 days (five-day system) is the entitlement for a full holiday service year and the actual number depends on worked and equivalent days.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Say 'up to 20 legal holiday days (five-day system) for a full holiday service year, the actual number calculated from worked and equivalent days'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-13aec82843a65aa2736c1e24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a8c3d24f71275b4942f1c09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c4483c7d8d619052c6b29d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0e8a44a011b49a422cf011f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cf1aabde284961851443a5370737883bb8213d79765a3a6c5d54908fde058bbe",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public and annual holidays apply to every Belgian construction employer and its manual workers in joint committee 124.",
+        "blind": true
+      },
+      "notes": "Holiday list matches art. 1 of the royal decree of 18 April 1974; the 'Ascension (15/8)' sheet error is correctly flagged."
+    },
+    {
+      "propositionId": "lk-bbdec8aa-fa38-4271-9582-bb7bdac79f16",
+      "inputSha256": "025022ee39658240fe63eee8db99c961364a69f3ec705f19b7d32b7affc45ed6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e2eec1abb943ba98d0b5dc51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-978a8636a5bbd65fa3ba785a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4d553fb5bbca9df40fa5cb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-251ed14753465ac73626eff0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa9b2c03d4f202f9baf36b5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35fa68168764e509ddb298c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46edb5fdbc618119ecec5899",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-060602cb8fcad148b6500333",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a51072880fcf1d19696f7960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac99cfdccdfe9ea8d0499e3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b34c658e79da1f0b87cb66b1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic text of the PC 124 agreement of 10 May 1990 (25432/CO/124) and its amendment of 25 October 2001 (59961/CO/124), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "025022ee39658240fe63eee8db99c961364a69f3ec705f19b7d32b7affc45ed6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a PC 124 construction company whose manual workers work inside petrochemical installations in operation.",
+        "blind": true
+      },
+      "notes": "Claims match the EN and FR sheet; the authentic agreements are not archived and the indexed amount is sheet-only, both stated in the limitations."
+    },
+    {
+      "propositionId": "lk-cd3f6f9a-0386-47de-affa-2a8cda391dfc",
+      "inputSha256": "0f64f8996c6fe1ee05de08dd204131d8bd76ba012360265ed8d40df585be7c26",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Agreement 198496 (archived, art. 3, in force 1 January 2026, binding force requested) adds a fourth paragraph to art. 1 of agreement 156421: travel to and from planned winter training gives rise to travel reimbursement and mobility allowance under the same rules. The proposition lists the dual-learning extension of art. 1 but not this one.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add a condition or limitation: from 1 January 2026 travel to and from planned winter training also gives rise to the reimbursement and mobility allowance (art. 3 of agreement 198496, binding force requested).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d57489d508777f0bd7cf10da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1f19cd2e0497565a492c4a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99aa273b1a89e44f0c314ec5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a22e291fe102061e9a39a9ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b7a79fb6ceded0e8c9fe24b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94d2bec4d8514b1d49e75857",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00a52256106da38214c276ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3385c1e6d37875ec69a7f3c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd8cee00b6c142f32a77c5c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f4b942733390d437ec934c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0acba0b2675f2f3d92ec3fa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08b772c65195b9ece2fdfcf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13aec82843a65aa2736c1e24",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0f64f8996c6fe1ee05de08dd204131d8bd76ba012360265ed8d40df585be7c26",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The travel agreement applies to all PC 124 employers and their manual workers travelling between home and work.",
+        "blind": true
+      },
+      "notes": "Art. 2 checked against the archived agreement 156421; 181686 and 198496 do not amend art. 2."
+    },
+    {
+      "propositionId": "lk-d3319921-0c1f-48c2-86fe-a0f882072aff",
+      "inputSha256": "e6c46a655d12b98e68d716fa1305f047d43706884e571b83c5d9633b87ca5bd7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b641a094bbf258fd4fb1f27c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4881192e1ddfe08b6ea02b3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b226cfbdc65b440951ee4527",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85356479ee31cc32260bbe37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56247a2ebd751fdcb452070c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c35d50a498a60e1e7bbb00c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4947b76065dcd2c8b7536c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e51a45a0940e34c0a9c2c08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b134840a047fbe35e48ac8ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e6c46a655d12b98e68d716fa1305f047d43706884e571b83c5d9633b87ca5bd7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The fidelity stamp contribution is owed by every PC 124 construction company for its manual workers.",
+        "blind": true
+      },
+      "notes": "9.12% (9% + 0.12%) on 100% gross pay in the quarterly DmfA confirmed against the archived agreement of 12 September 2013 (pc124-cao-2013-09-12-fidelity-and-bad-weather-stamps); the 2019 amendment does not change it."
+    },
+    {
+      "propositionId": "lk-d942da52-c3f2-494c-b5a4-cb5241019c29",
+      "inputSha256": "26b53442fde3766879ccb7cd1f4c784476691f838acc537279c5a056081cc706",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The binding text reproduced in the royal decree of 10 April 2015 (art. 5 of agreement 123026) grants the housing and board allowances 'par jour ouvrable' / 'per werkdag' (per working day), as does the French sheet (p-1eff2d88249700b155883a44). The proposition follows the English sheet and states 'per day' / 'daily', which changes the amount owed (calendar days versus working days) while claiming the decree reproduces arts. 4 and 5 as summarised.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e22", "e23"],
+          "proposedCorrection": "State that the housing allowance (EUR 12.47) and board allowance (EUR 26.11) from 1 July 2014 are due per working day (par jour ouvrable / per werkdag) in the action, quantities and title, cite the decree's art. 5 opening words as evidence, and note that the English sheet's 'per day' is a translation error.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4d553fb5bbca9df40fa5cb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-251ed14753465ac73626eff0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39503ec3858501d21cafc093",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c159ab0b42f9f54164fee580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-978a8636a5bbd65fa3ba785a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac99cfdccdfe9ea8d0499e3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b34c658e79da1f0b87cb66b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1eff2d88249700b155883a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a51072880fcf1d19696f7960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2c0ae38e398888d86f59aae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0da968be700c53621d3c56b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2885f53596d5e439543c582",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98757d8e8c1759f5d686f794",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-690f3e0d762ca1fef3c8bb73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3874b65e820b4486bed8247a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b2d817a0ef729f2b1a03ed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7cb1aed208936c2a13a36d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13894706699c67e8ae12d0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24a1683fb97071a42659221f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62a424969c50b5880c737b80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a91be3ac39eb5894fabed00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "26b53442fde3766879ccb7cd1f4c784476691f838acc537279c5a056081cc706",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Board and lodging rules of agreement 123026, made generally binding, apply to all PC 124 construction employers whose manual workers cannot return home daily.",
+        "blind": true
+      },
+      "notes": "Art. 32 application confirmed: the agreement is in force on 1 July 2014, the decree was published on 29 April 2015, under a year, so it takes effect from 1 July 2014. Decree-date conflict is already open-question row 59 (documentation only)."
+    },
+    {
+      "propositionId": "lk-dd168b5d-ae23-4c2c-b3d2-c18ce4f4c75c",
+      "inputSha256": "5afcb623f61934583080d1201856d7effafb824de5c5ea1d678650984c78a48a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says the deposited scales A and B are still to be obtained. The archive now holds copies of scale A and scale B from 1 February 2026 (pc124-barema-a-2026-02-01, pc124-barema-b-2026-02-01), published by a signatory union (secondary source, registry deposit not online).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Update the limitation: scales A and B from 1 February 2026 are archived as secondary copies (pc124-barema-a-2026-02-01, pc124-barema-b-2026-02-01); the registry deposit itself is not archived.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a22e291fe102061e9a39a9ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73b71d22e5786f312ac47f5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b32d54becb6ec94b15037052",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00a52256106da38214c276ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1717f8aa7ed5e577ebda13dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d0869da185ecb95fbb67f2c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5afcb623f61934583080d1201856d7effafb824de5c5ea1d678650984c78a48a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The travel agreement applies to all PC 124 employers and their manual workers.",
+        "blind": true
+      },
+      "notes": "Art. 4 matches the archived agreement 156421 word for word; not amended by 181686 or 198496."
+    },
+    {
+      "propositionId": "lk-de12268b-a577-454e-9707-0dfe146fd270",
+      "inputSha256": "c49d55e9c281223eec5a7a4d4f5bacc87e5b0e7f4e1b70f45a855413fb23ed1f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6f195a710def9d1c0ab605dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c1444c69cc4a3119acd70e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64807aaa6661ed3ad0e1451c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2d961c6fef18176a4f06daa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e11a8c0aefc76448c6aa7ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af2ada328570ae84734e66bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14076ff1293f4eedae72d238",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20dca576856104e5d0c74265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9fbc1d0454f447ff2b0bcef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90ba00f2f6f4b32fcfee839d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca8a8336ddb2e8c4c6dbc789",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d549923fe931176c9fe1d98a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c49d55e9c281223eec5a7a4d4f5bacc87e5b0e7f4e1b70f45a855413fb23ed1f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree no. 213 art. 7 para. 2 governs Saturday work in PC 124 construction companies.",
+        "blind": true
+      },
+      "notes": "Checked against the archived consolidated decree no. 213, art. 7 para. 2 (96 hours since the Act of 23 April 2015); union-delegation or accession-protocol condition and written voluntariness are correctly added from the decree."
+    },
+    {
+      "propositionId": "lk-e11cb0c4-2797-40af-99f6-90beb350cc67",
+      "inputSha256": "fe736d17f54db58dd91434c805a68c4950a5ef4fa79ced1ec78ee537ced22c37",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The authentic art. 54 (as replaced by agreement 96322 of 8 October 2009, in force 1 October 2009, and completed by art. 5 of agreement 181723, in force 1 July 2023, both archived) contains conditions the sheet and the proposition omit: (a) the authorisation request goes to the Joint Committee's chair through a signatory employers' organisation or directly by the company on a special form; (b) the compensatory rest of equal duration is granted either on a fixed day in the following week or, in blocks of 8 hours, as full days on a Monday; (c) workers serving clients on Saturday in companies that actually deliver on Saturday must receive at least the category II wage. Point (c) is a pay floor and point (b) a timing rule, both material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Cite the archived agreements pc124-cao-2009-10-08-working-time-amendment (art. 3) and pc124-cao-2023-06-26-working-time-organisation (art. 5) and add: the request procedure; compensatory rest granted on a fixed day in the following week or per 8 hours as full days on a Monday; and the minimum category II wage for Saturday client-service workers in companies that deliver on Saturday.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 53 (six-day spreading) and art. 54 (Saturday rest derogation in building-materials trade) are independent provisions with different actors, triggers and procedures.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Consider splitting art. 53 and art. 54 into separate propositions when correcting f1.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-719be04aa876464aca2df40d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa030808effcd61b2fe65905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa00ea582478f59b5bb5fa7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d73ecbc01be3663b81e7fd2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c8862c65affe5fb580432f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cd47dc5842fea1640a2a858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f7d8f191112eff5ba181e25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fca7f5044707bba726897207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0bf13452eb16c89cd3e5949",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e1ab71150f28394ffd07f08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a46ff9373860dcfdb81ad11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4604d2ba07b787c57a92e171",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9459e97ce7756ff565bcf9ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fe736d17f54db58dd91434c805a68c4950a5ef4fa79ced1ec78ee537ced22c37",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to PC 124 companies with tide-dependent, interrupted or maintenance work, and to PC 124 building-materials traders.",
+        "blind": true
+      },
+      "notes": "Art. 53 reading as a possibility ('may') is correct per FR/NL. Art. 54 is incomplete against the authentic 2009 and 2023 agreement texts."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15,
+      "detail": "Third run (02:15:11Z) passed: 6222 propositions checked, warnings only. The first two runs (02:13Z and 02:14Z) failed with 'lk-8e2f3c9f-817c-40c0-b600-7a73bbea178c.json: unused evidence', a proposition outside this package being edited by another session; none of this package's records were involved."
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6222 records, 133 edges: 0 errors, 1 warning (unrelated DEPENDENCY_ON_INACTIVE on lk-65cd6283)"
+    }
+  ],
+  "effort": {
+    "toolCalls": 50
+  }
+}

@@ -1,0 +1,1028 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-157d21eed7d45ce614761d21",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-157d-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "01d0a1e7dd8537152dca2082ccc52000d4289e37",
+  "startedAt": "2026-12-10T19:49:12Z",
+  "completedAt": "2026-12-10T19:53:50Z",
+  "assigned": [
+    "lk-af846e3c-81c1-4ff1-96ce-6b2820d44329",
+    "lk-b22b6eff-cefa-4e3f-b884-259556661389",
+    "lk-3a60caae-c47c-45de-9958-a4f762dd081d",
+    "lk-1871f3a9-508a-4f2e-9688-c2cfa6d2b396",
+    "lk-2ce3f145-0046-418a-9dca-7af1723a6dc8",
+    "lk-251e81ce-8b55-458e-bb92-00471f68b53e",
+    "lk-214e5dd7-0a62-413c-bd69-45d4d9930a82",
+    "lk-2d4c65ed-750d-49fe-bc61-5cb40f2d9efa",
+    "lk-3fc53bbc-6f92-4190-b4e4-db253080890e",
+    "lk-3198b52c-6d13-4b68-8fe2-93a163b10c4d",
+    "lk-77b839a7-7467-4aeb-8349-afc3137451eb",
+    "lk-a5c735e6-512e-4d89-8d46-95ee073a3342",
+    "lk-3c073326-274c-41a4-b7e3-217331ef2a2a",
+    "lk-cea528cd-24b3-4235-8518-a8dad3138083",
+    "lk-d4b2a9d3-7ab1-47fa-b89a-aa141d232b29"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-af846e3c-81c1-4ff1-96ce-6b2820d44329",
+      "inputSha256": "023a65c3ebb50fb21decab27aa77e11602545d55922f57b89e4b5bd2e9f974c2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The second timing entry carries a separate guidance duty (a worker who sees an error must report it to the employer within 30 days of the registration date, rsz-ciao-who p-bfa84f645166527572e18812) that is neither timing of the main duty nor part of the 'make sure presence is registered' action. It is correctly labelled as guidance, so nothing is misstated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Optionally move the 30-day error-reporting duty into its own guidance proposition (actor: worker; recipient: employer; source rsz-ciao-who) and keep only a cross-reference here.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ae4797c472da929137286c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a5c618601d342f94901b74c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfa84f645166527572e18812",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4edcc0eb2095a8d3b70bae2e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adb995d376d6050a86c68b41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44acee27e44d941da2e6c1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc1ac5656cb7c8a297212a25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-247a43fafc1c1c262ba9acf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b76043a35b1691c05c290d6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "023a65c3ebb50fb21decab27aa77e11602545d55922f57b89e4b5bd2e9f974c2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "RSZ guidance on the worker's role in presence registration on construction sites (Checkinatwork now, Check in and out at work for works in immovable property), which applies to a Belgian construction company's workers.",
+        "blind": true
+      },
+      "notes": "Guidance correctly labelled as not law; regimes named per entry; end date follows D-047877e9 (1 January 2027 by royal decree of 16 September 2026, art. 8, default; RSZ 1 April 2027 shown beside it, Q-e694eb3e conflict 1). Outage relief from CIaO procedures v5.0 checked against the PDF, including the row for unavailability of the service itself."
+    },
+    {
+      "propositionId": "lk-b22b6eff-cefa-4e3f-b884-259556661389",
+      "inputSha256": "cefe9404e12e4360994f4366aef4068698acececa7fcc8b9ee39d0c9b780d078",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-952b56f6c6975de8ab80b15a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50979f4bb1bd747bfff41914",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c74bc426594fc00257ceb62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07885e2068cc65c96076895c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47634b600e5998c07f35c260",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 24 July 1987 on temporary work, art. 19 (not archived; the exception rests on the adopted Welfare Act art. 31octies, which was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "cefe9404e12e4360994f4366aef4068698acececa7fcc8b9ee39d0c9b780d078",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns the registration means on temporary or mobile construction sites, the regime a Belgian construction company is under; stated as 2013 bill background with the adopted art. 31sexies and 31octies text checked.",
+        "blind": true
+      },
+      "notes": "Bill wording matches DOC 53 3053/001; adopted Welfare Act arts. 31sexies § 2 and 31octies (consolidated, incl. Programme Act 2026 art. 127) read and consistent with the limitations."
+    },
+    {
+      "propositionId": "lk-3a60caae-c47c-45de-9958-a4f762dd081d",
+      "inputSha256": "03322d578e55ffffb33cd2e6410ce2b260790c8a0546f8f069664d92de8f763f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The new scope condition states a quantity with an inclusive boundary (works worth at least EUR 500,000 excluding VAT, Welfare Act art. 31bis § 2) but cites only e1, the royal decree's art. 10 passage, which contains neither the threshold nor art. 31bis. The limitation admits the threshold is not in the quoted passage. The statement itself is correct: welfare-act-1996 art. 31bis § 2 (passage p-d03fc06e3dd6188a0260f476) reads 'waarvan het totale bedrag exclusief btw gelijk is aan of hoger is dan 500.000 euro' (amount set by KB 2016-02-15, in force 1 March 2016) and the Programme Act of 30 May 2026 does not change it. A material P0 condition without entailing evidence does not meet the evidence rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add evidence from welfare-act-1996 passage p-d03fc06e3dd6188a0260f476 (art. 31bis § 2, first and second paragraphs: the threshold wording 'gelijk is aan of hoger is dan' with the 500.000 euro amount, and the definition of tijdelijke of mobiele bouwplaats by reference to art. 30bis, § 1, 1°, a) of the Act of 27 June 1969) and cite it, with e1, in conditions[0]; keep the wording 'at least EUR 500,000 excluding VAT'. Drop or reword the limitation line that says the threshold is not in the quoted passage.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b0c73c734c4188d398d4119",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-883da65f073eb4ee91a62985",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e13d5c7e2ad47ec29a7c9659",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c60d4822b09911c814937dc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acdc708404197f2bf4df9764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21f732a0a8e2cc773b8ef4da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f9e5914699349f4138ce20a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11c7b10b1ca25d1f0689c960",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a3725d80fd54c835bfa2c88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9aa19ddf939783e8d85abfa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79e9124f888cb4daa6157adf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d84646e9001b33a9e79f8fb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b278fda4a3de262f73aafe01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0641e6d451465f0caf204963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97a1cba0740e7e32089681ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29d41f2b2f3dd64539e86322",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c603c4996ac6e7824e269587",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8277d5f64c7644bb84f890c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f546d0b63c25d6d5a5e07ee9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ee23068a98e01805696b683",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fce0ffc083ee50d5236494c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc486dba6e7deb19aa02d81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-159ec6f84c25fb86a640d588",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc1ac5656cb7c8a297212a25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44acee27e44d941da2e6c1a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Consolidated royal decree of 11 February 2014 from 1 January 2027 (not yet published by Justel; amended wording reconstructed from the amending instructions, as the proposition states)"
+      ],
+      "attestation": {
+        "propositionSha256": "03322d578e55ffffb33cd2e6410ce2b260790c8a0546f8f069664d92de8f763f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 10 of the royal decree of 11 February 2014 governs anticipatory Checkinatwork registration on construction sites within Welfare Act art. 31bis § 2, which applies to a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "All other claims verified: art. 10 text (31 calendar days, cancellation until end of day), repeal by arts. 6 and 8 of the royal decree of 16 September 2026 (Justel and Gazette agree), guidance and preparatory texts correctly labelled, conflict 1 and 13 of Q-e694eb3e kept open with the legal date as default."
+    },
+    {
+      "propositionId": "lk-1871f3a9-508a-4f2e-9688-c2cfa6d2b396",
+      "inputSha256": "2d2b0a7fee2e62add0265a366b0b334ea3ffa03ffd2dd104600c7176f18bfea8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8b3e3494a4c986cf16e2c327",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd203d51077217a19db228df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-702ac9a3a3577e0095d41114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c916e0ec102fa9c387fa5a8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6034b8655033cfead70f01b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d89733b324a991629b260781",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d3df1a6a94e206b986dba2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140e9d47a03416ebbec2e0e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77da3347496daf3a56b51bf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6bbdc6e82c89a0f6c1f9b3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37028b7a36c88fd9283395af",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2d2b0a7fee2e62add0265a366b0b334ea3ffa03ffd2dd104600c7176f18bfea8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The chain duty concerns execution management, contractors and subcontractors on temporary or mobile construction sites, which includes a Belgian construction company; stated as 2013 bill background with the adopted and 2027 texts noted.",
+        "blind": true
+      },
+      "notes": "Bill text art. 31quater §§ 1-2 matches DOC 53 3053/001; limitation on Programme Act 2026 art. 125 checked against the consolidated Welfare Act art. 31quater § 2 (unconditional device duty from 1 January 2027). Sanction amounts are bounded as not to be displayed."
+    },
+    {
+      "propositionId": "lk-2ce3f145-0046-418a-9dca-7af1723a6dc8",
+      "inputSha256": "7738dcfaecb444a21fa0c9d48f1b45709c3302e7ad76ec459a3e19e867a7776e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-89da4db7a0f16d4de349b084",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45c3ee7d2b490adc58304418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33b1c31ea1eea46c26839ae0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b82df9af81039fc7120f0426",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07da121ec75bb63013697c3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae1b672883d8d9bdd27012d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b358518c0823e9567c47da15",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7738dcfaecb444a21fa0c9d48f1b45709c3302e7ad76ec459a3e19e867a7776e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Background on the purpose of presence registration on temporary or mobile construction sites, relevant to a Belgian construction company as context only.",
+        "blind": true
+      },
+      "notes": "Government statements and the National Labour Council opinion 1753 as reported are now separated; quotes match the memorandum."
+    },
+    {
+      "propositionId": "lk-251e81ce-8b55-458e-bb92-00471f68b53e",
+      "inputSha256": "f638336404fd9ced4ec4856fc9dbb86c389b9279cf46dee9b512d11fb45d8d01",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b48bf6f85b557ca01570ac17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a304bfcedca2274bf8d636c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1b11550d7a851c63c68f4d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55f322ab5f93bc0494595b75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e67ee0e9ea68f8ac2f18d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5df3128b5bbbadbb8420ed5f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current consolidated text of art. 95² KB/WIB 92 (only the 2006 form and the 2022 amending decree are archived; the annex IIIter income 2026 text was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "f638336404fd9ced4ec4856fc9dbb86c389b9279cf46dee9b512d11fb45d8d01",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The team-work withholding exemption of art. 275/5, § 5 WIB 92 is specific to works in immovable property done in teams on location, i.e. construction employers.",
+        "blind": true
+      },
+      "notes": "Verified that point V/3 of annex IIIter was inserted by art. 3, g) of the royal decree of 19 May 2022 (within 'art. 3, b) tot l)' applied from 1 April 2022 by its art. 4); § 5 has only the agency proof clause and § 6 delegates formalities; the circular's statements are labelled guidance. The 2025 agency-agreement records remain in the limitations, acceptable for a construction employer."
+    },
+    {
+      "propositionId": "lk-214e5dd7-0a62-413c-bd69-45d4d9930a82",
+      "inputSha256": "2e2b088fe6cf369fdffaad93ec429cea8f8719821facfdc67d193e7fead495c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-971fc297d1ed247a2000ce8d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VAT Code art. 19, § 2 (not archived; referenced by the art. 22, 2° scope definition)"
+      ],
+      "attestation": {
+        "propositionSha256": "2e2b088fe6cf369fdffaad93ec429cea8f8719821facfdc67d193e7fead495c8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The cleaning and maintenance regime applies to a construction company for any activity within Programme Act of 26 December 2022 art. 22, 2°, whatever its joint committee, as the scope limitation now states.",
+        "blind": true
+      },
+      "notes": "Art. 12 of the royal decree of 15 May 2024 quoted exactly; art. 22, 2° and art. 23 of the Programme Act 2022 checked in the archived Justel text."
+    },
+    {
+      "propositionId": "lk-2d4c65ed-750d-49fe-bc61-5cb40f2d9efa",
+      "inputSha256": "d3a1c9bed54ba5be8096f8cba0ab364c64fcecdafa4107a1392da30ee4834a7a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c592341104ba9553ccff9876",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["VAT Code art. 19, § 2 (not archived)"],
+      "attestation": {
+        "propositionSha256": "d3a1c9bed54ba5be8096f8cba0ab364c64fcecdafa4107a1392da30ee4834a7a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Same cleaning and maintenance scope (Programme Act 2022 art. 22, 2°), reachable by a construction company doing such activity.",
+        "blind": true
+      },
+      "notes": "Art. 11 consultation and rectification text matches; the 30-day period is correctly kept as RSZ practice, not law."
+    },
+    {
+      "propositionId": "lk-3fc53bbc-6f92-4190-b4e4-db253080890e",
+      "inputSha256": "5eed02445e2edbe05d02b2b40476f7795ce8277a5aa8b18fa452a7d17a13c260",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a4a229587f45bd0443c55ec9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-946893e47b54672a0914c1b9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["VAT Code art. 19, § 2 (not archived)"],
+      "attestation": {
+        "propositionSha256": "5eed02445e2edbe05d02b2b40476f7795ce8277a5aa8b18fa452a7d17a13c260",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Same cleaning and maintenance scope (Programme Act 2022 art. 22, 2°), reachable by a construction company doing such activity.",
+        "blind": true
+      },
+      "notes": "Arts. 6 and 7 of the royal decree of 15 May 2024 match; the timing is limited to entry, as art. 6 says."
+    },
+    {
+      "propositionId": "lk-3198b52c-6d13-4b68-8fe2-93a163b10c4d",
+      "inputSha256": "c1e27abb3f5b41de967d556b944f80c04fde4cc416a28ea9a1a54eea33540d72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-598e2e53e1da91a14f50da5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-971fc297d1ed247a2000ce8d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["VAT Code art. 19, § 2 (not archived)"],
+      "attestation": {
+        "propositionSha256": "c1e27abb3f5b41de967d556b944f80c04fde4cc416a28ea9a1a54eea33540d72",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Same cleaning and maintenance scope (Programme Act 2022 art. 22, 2°), reachable by a construction company doing such activity.",
+        "blind": true
+      },
+      "notes": "Art. 5 means and art. 12 device wording match; the open reading of 'via een van' is stated neutrally."
+    },
+    {
+      "propositionId": "lk-77b839a7-7467-4aeb-8349-afc3137451eb",
+      "inputSha256": "4fe021f0b6eed8473e6d0a2a81917d5232776eb745fe02b1d684610ec523e15d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-273e8ffee38d7aad92867bb5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["VAT Code art. 19, § 2 (not archived)"],
+      "attestation": {
+        "propositionSha256": "4fe021f0b6eed8473e6d0a2a81917d5232776eb745fe02b1d684610ec523e15d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Same cleaning and maintenance scope (Programme Act 2022 art. 22, 2°), reachable by a construction company doing such activity.",
+        "blind": true
+      },
+      "notes": "Art. 4 text matches; geolocation stated as permission; buffered data stated as no proof, now in the action."
+    },
+    {
+      "propositionId": "lk-a5c735e6-512e-4d89-8d46-95ee073a3342",
+      "inputSha256": "95d7297dbaabead261bbf8fececc660f39264bb57309d457963299b5a78a5f90",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-55e01744a8f9f2e5db68f3ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d766a665bd65894d18c75b62",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["VAT Code art. 19, § 2 (not archived)"],
+      "attestation": {
+        "propositionSha256": "95d7297dbaabead261bbf8fececc660f39264bb57309d457963299b5a78a5f90",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Same cleaning and maintenance scope (Programme Act 2022 art. 22, 2°), reachable by a construction company doing such activity.",
+        "blind": true
+      },
+      "notes": "Art. 9 data list and the per-category timestamp events (art. 23, 1° start, end and breaks; art. 23, 2° and 3° arrival and departure) match; art. 10 derived data correct."
+    },
+    {
+      "propositionId": "lk-3c073326-274c-41a4-b7e3-217331ef2a2a",
+      "inputSha256": "680dfb8aa16f946a27155b02b274c2e70fe6fc7fb5ade8bba9466b1a17d1f8fa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f52df19615d30c8ddf5c4a05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fe97914b0906c9da9b863e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f238f838f8bc4529a23abea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c603c4996ac6e7824e269587",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8277d5f64c7644bb84f890c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f546d0b63c25d6d5a5e07ee9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ee23068a98e01805696b683",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e13d5c7e2ad47ec29a7c9659",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5b36c8d95586fed9cdd8a1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98b23182f24e79625c7b15d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6393a50b6bff817441c78085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53b2450c31c8663d5ce8efed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06a50aa47a73d628a4081a40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acdc708404197f2bf4df9764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11c7b10b1ca25d1f0689c960",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f9e5914699349f4138ce20a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86fb15875223b8fe6e2ff18a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a88c1f49963a53d3602439b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b680f377d402f932ce39af3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23fbd5817c4c90410a355e2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a3725d80fd54c835bfa2c88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9aa19ddf939783e8d85abfa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-906b1be9578167fef9fab092",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2930d3634d838e7ad836b8fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b278fda4a3de262f73aafe01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-264ef9a640accfa1e686f2dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fce0ffc083ee50d5236494c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4507aefd9b2661495eef0229",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8682cab9d0bf2bdcb82cb559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4bdfe12e05e792dfd89132c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc486dba6e7deb19aa02d81",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Data Protection Authority advice on the draft royal decree (not archived; not needed for the stated claims)"
+      ],
+      "attestation": {
+        "propositionSha256": "680dfb8aa16f946a27155b02b274c2e70fe6fc7fb5ade8bba9466b1a17d1f8fa",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The amending royal decree and Programme Act 2026 title 6, chapter 1 govern presence registration on temporary or mobile construction sites from 1 January 2027, which applies to a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Amending arts. 1 to 9 checked in Justel and Gazette copies; Programme Act arts. 124 to 131 checked; entry into force 1 January 2027 by art. 8 is the legal default and the RSZ/Beswic/Liantis 1 April 2027 is labelled guidance or commentary (Q-e694eb3e conflict 1). 'New 5°' in the action is a replacement of 5°, not an addition; harmless."
+    },
+    {
+      "propositionId": "lk-cea528cd-24b3-4235-8518-a8dad3138083",
+      "inputSha256": "02bc90b8135c867404ad5e51c015ada5274e6273b1c92d2445b7b3a593ebf114",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/timing/6",
+          "explanation": "The REST user guide 1.4 and webservice page describe the Check in and out at work service (the guide says registrations are processed 'door Check in and out at work'), which serves cleaning now and works in immovable property only under the new regime; and the 10-minute limit is stated for the registerInBulk method. The entry does not name the regime or the method, so the 10-minute figure could be read as applying to the current Check in at work service under art. 4. It is labelled guidance, not law, so this does not change any legal claim.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e25", "e26", "e29"],
+          "proposedCorrection": "Reword the timing entry to say it is RSZ technical guidance for the Check in and out at work REST service (the service for works in immovable property under the new IN and OUT regime) and that the 10-minute limit is stated for the registerInBulk method; likewise name the Check in and out at work regime in the procedures v5.0 entry.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-83d021b5b8f853768ab857b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c603c4996ac6e7824e269587",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acdc708404197f2bf4df9764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1525ce967fc7662bf0065994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04e791e223909a40d165830a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21f732a0a8e2cc773b8ef4da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f9e5914699349f4138ce20a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bf8629313e90e92cfb2937d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0641e6d451465f0caf204963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-adb995d376d6050a86c68b41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b680f377d402f932ce39af3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8945046442ec80d69e8d90cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86fb15875223b8fe6e2ff18a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1926ae2ebd268f41dcf50512",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eefa8d21888b7ebcdd0a1e58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98d0f43702bce13aae722c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-247a43fafc1c1c262ba9acf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc1ac5656cb7c8a297212a25",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4bdfe12e05e792dfd89132c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Consolidated royal decree of 11 February 2014 from 1 January 2027 (not yet published by Justel)"
+      ],
+      "attestation": {
+        "propositionSha256": "02bc90b8135c867404ad5e51c015ada5274e6273b1c92d2445b7b3a593ebf114",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 4 of the royal decree of 11 February 2014 governs registration on temporary or mobile construction sites, which applies to a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Art. 4 two-paragraph structure, the repeal of 'tegelijk' and the anticipatory wording from 1 January 2027, and the unchanged second paragraph are correct; guidance and preparatory texts labelled; no legal exemption for outages is claimed."
+    },
+    {
+      "propositionId": "lk-d4b2a9d3-7ab1-47fa-b89a-aa141d232b29",
+      "inputSha256": "9909910c24f52b833fd6c38d759211aad4a755af24ff9ae10212fedda0e85860",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-aa00c3b5da4207dc76905d84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6020d3f6273baf0bde43375b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-649b141c8c5c9cf338028392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-530d79d826043ee9ecd20da4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71d51ec4984d0c1bd8aae3db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-596e6752503f43ff94af052a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1156b18bc7e5d201eeb89536",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c35789d6576604266c7d7b47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a454a626b374c263eaa3d4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd5564e7bd99a335b4e4526d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d5df833993fc858c5ad4607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35121709d459f320b5bdbdd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f51c4d254188891ed8d1d75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-980a8e01e7306a54855f5784",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff31efde1626f3f3401068be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-811de9cd5127e512dff09065",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0550529dd339d4094583f07d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-328394a86a3ae9478b4af5b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7be0f569a2c820eb982d6790",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9909910c24f52b833fd6c38d759211aad4a755af24ff9ae10212fedda0e85860",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 280-hour overtime ceiling concerns employers mainly doing road (excluding underground pipes and cables) or rail works, a construction activity, and their subcontractors and agency workers.",
+        "blind": true
+      },
+      "notes": "Circular paras 17-22, 25-28, 37-43, 48 and 57 match; statutory wording checked in art. 154bis income 2025, 2026 and 2027 and art. 275/1 historical (from 1 July 2025) and income 2026, including the registration-system condition and the 2026 'rechtstreeks of onrechtstreeks' and agency indents; Programme Act of 18 July 2025 arts. 65, 66 and 69 touch only the temporary paragraphs."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

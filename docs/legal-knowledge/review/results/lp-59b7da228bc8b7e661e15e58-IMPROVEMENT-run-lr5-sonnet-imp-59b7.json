@@ -1,0 +1,388 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-59b7da228bc8b7e661e15e58",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Sonnet",
+    "sessionId": "run-lr5-sonnet-imp-59b7",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d6ee481556d37c7389302b4656c137f1c8b52250",
+  "startedAt": "2026-12-10T20:07:46Z",
+  "completedAt": "2026-12-10T20:12:16Z",
+  "assigned": [
+    "lk-58583efa-c85d-4eba-8db6-6f0e89729f03",
+    "lk-d3e8196d-2f40-428a-9197-6b9b682eced5",
+    "lk-b4870594-e5e6-476e-b892-fe0fb33dcbb2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-58583efa-c85d-4eba-8db6-6f0e89729f03",
+      "inputSha256": "b242d04337600251cb92ac378cf52562de4f75433a45a977fbfef43be0321c43",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[reviewer a, f1] The cited art. 2 (passage p-944d2b380dbce80696c973cb) contains, in its third paragraph, a derogation from the first paragraph: a light accident recorded in the file of Codex art. I.5-6 § 3 need not be declared to the insurer, and if it worsens it is declared within eight days from the day after the employer was informed of the worsening. The title and action state an unqualified duty to declare 'a work accident' within eight days and the exceptions array is empty; the exception appears only as a cross-reference in the limitations and no EXCEPTION_TO edge links the separate proposition lk-d3e8196d-2f40-428a-9197-6b9b682eced5. Read alone, this P0 deadline overstates the duty for light accidents. Art. 62 of the Act (p-c7dd50682a9d0171885dddd7) also empowers the King to exempt light accidents.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exceptions entry quoting art. 2, third paragraph ('In afwijking van het eerste lid moet het licht ongeval, dat wordt geregistreerd in het dossier bedoeld in [3 artikel I.5-6' ... 'niet worden aangegeven aan de verzekeringsonderneming.'): light accidents (art. 1, 4°) recorded in the first-aid register of Codex art. I.5-6 § 3 need not be declared; if one later worsens, the eight days run from the day after the employer is informed of the worsening. Qualify the title ('... declares a work accident, other than a registered light accident, ...') and add an EXCEPTION_TO relationship from lk-d3e8196d-2f40-428a-9197-6b9b682eced5 to this proposition.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified against art. 2, third paragraph (passage p-944d2b380dbce80696c973cb). The light-accident derogation was added to the exceptions with verbatim evidence (e9 to e11), the title now excludes a registered light accident and the exception names lk-d3e8196d-2f40-428a-9197-6b9b682eced5, which carries the EXCEPTION_TO edge to this record.",
+          "resolutionEvidence": ["e9", "e10", "e11", "p-944d2b380dbce80696c973cb"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[reviewer a, f2] The second paragraph of art. 2 imposes a duty on the management committee for work accidents (Fedris) to pass data to the employer's external prevention service. It is another actor's duty, not a condition of the employer's declaration, and listing it under conditions suggests the employer's deadline depends on it. Art. 62, fifth paragraph, of the Act sets the corresponding Fedris transmission.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Move this text from conditions to limitations (or a separate proposition for Fedris), noting that it binds Fedris and not the employer.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The Fedris duty moved from conditions to a limitation (context only); its evidence item was removed because the check rejects unused evidence and the quote is repeated in the limitation."
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[reviewer b, f1] The cited art. 2 contains, in its third paragraph ('In afwijking van het eerste lid'), a derogation from the eight-day duty: a light accident (art. 1, 4°) recorded in the register of Codex art. I.5-6 § 3 need not be declared to the insurer, and if it later worsens the eight days run from the day after the employer learns of the worsening. The title and action state the duty for every work accident and the exceptions array is empty; the only mention is a limitation saying the exception is 'a separate proposition', without naming it or linking it. For a P0 deadline that Flie may surface as an office reminder, the structured fields overstate the duty for a common class of on-site construction incidents. Art. 62 of the Act (archived, p-c7dd50682a9d0171885dddd7) confirms that the King may exempt light accidents.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception with a quote from p-944d2b380dbce80696c973cb ('In afwijking van het eerste lid moet het licht ongeval, dat wordt geregistreerd in het dossier bedoeld in [3 artikel I.5-6' ... 'niet worden aangegeven aan de verzekeringsonderneming.') stating that a recorded light accident is not declared unless it worsens; qualify the title ('declares a work accident, other than a recorded light accident, ...'); name lk-d3e8196d-2f40-428a-9197-6b9b682eced5 in the limitation and, if the graph is used, add an EXCEPTION_TO relationship from lk-d3e8196d to this proposition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against art. 2, third paragraph (passage p-944d2b380dbce80696c973cb). The light-accident derogation was added to the exceptions with verbatim evidence (e9 to e11), the title now excludes a registered light accident and the exception names lk-d3e8196d-2f40-428a-9197-6b9b682eced5, which carries the EXCEPTION_TO edge to this record.",
+          "resolutionEvidence": ["e9", "e10", "e11", "p-944d2b380dbce80696c973cb"]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[reviewer b, f2] The second paragraph of art. 2 is an obligation of the management committee for work accidents (Fedris) to pass data to the external prevention service, not a condition of the employer's declaration. The odd reference to 'the data referred to in the second paragraph' reads as the data of art. 62 of the Act, whose fifth paragraph has Fedris pass the declaration elements to the inspector and the external prevention service; art. 62 is archived, so the limitation saying it was not read can be updated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Move this text to limitations as context (Fedris, not the employer, forwards the data; cf. Accidents at Work Act art. 62, fifth paragraph) or drop it; keep conditions for prerequisites of the employer's duty.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "The Fedris duty moved from conditions to a limitation (context only); its evidence item was removed because the check rejects unused evidence and the quote is repeated in the limitation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ddb37ea9a1cf3bd9f36fdb26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-944d2b380dbce80696c973cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57e16c03bc7abb13e4beefea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5c6c5e230aa2cc75b32aea9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-75248c1f962d00ee900c1108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bf58d79d257f0a87d521748",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afaffc73a95847dbf6311859",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c3d932576ad1000bc7a31179",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-82d3335aa0489de35399e972",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5b7b6ac8604a761a9af5db8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c7dd50682a9d0171885dddd7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle for scope, context or history"
+        }
+      ],
+      "unreadSources": [
+        "Fedris declaration form and approved electronic model (field content not read; not needed for the deadline)"
+      ],
+      "notes": "Eight-day period from the day after the accident, actor (employer, appointee or agent), form (art. 3) and medical certificate (art. 5) are accurately stated; the omitted light-accident derogation in the same article is the material defect.",
+      "outputSha256": "a00d66485475c106899c935ba066eeb907d0c9c572163088827279976b6fe1a9",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d3e8196d-2f40-428a-9197-6b9b682eced5",
+      "inputSha256": "ac8a1d6dfe2f2266e21ae0eb4e84bf58f1830c89d4b79197706e4f2a4e1e122d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[reviewer a, f1] This proposition is an exception to the general eight-day declaration duty of art. 2, first paragraph, stated in lk-58583efa-c85d-4eba-8db6-6f0e89729f03, but it carries no EXCEPTION_TO relationship, so the graph does not connect the rule and its exception.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add relationship {type: EXCEPTION_TO, target: lk-58583efa-c85d-4eba-8db6-6f0e89729f03}.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "EXCEPTION_TO relationship to lk-58583efa-c85d-4eba-8db6-6f0e89729f03 added with evidence e2 and e3 ('In afwijking van het eerste lid ...')."
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[reviewer a, f2] The annual evaluation of the light-accident rules by the management committee for work accidents is a duty of another body, not a condition for the employer's exemption from declaring.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Move the annual-evaluation sentence from conditions to limitations.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The annual evaluation moved from conditions to a limitation; its evidence item was removed (unused evidence is rejected) and the text is quoted in the limitation."
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[reviewer b, f1] The annual evaluation by the management committee is an administrative task of Fedris, not a condition of the employer's exemption.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Move the annual-evaluation sentence to limitations as context.",
+          "rootCause": "OTHER",
+          "resolutionNote": "EXCEPTION_TO relationship to lk-58583efa-c85d-4eba-8db6-6f0e89729f03 added with evidence e2 and e3 ('In afwijking van het eerste lid ...')."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-afaffc73a95847dbf6311859",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ddb37ea9a1cf3bd9f36fdb26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-944d2b380dbce80696c973cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57e16c03bc7abb13e4beefea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b85e8fa9c94d4863ee07041",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle for scope, context or history"
+        },
+        {
+          "passageId": "p-c7dd50682a9d0171885dddd7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle for scope, context or history"
+        }
+      ],
+      "notes": "Definition of light accident (art. 1, 4°), the registration condition, the worsening rule and the dates (20 April 2014; Codex reference from 13 May 2024) verified; Codex art. I.5-6 § 3 (p-3b85e8fa9c94d4863ee07041) read and matches the limitation.",
+      "outputSha256": "92b89e3b997cadf42a78254a899229ebedc61f2cc0ad8564decec3f549bf2243",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-b4870594-e5e6-476e-b892-fe0fb33dcbb2",
+      "inputSha256": "d6dfa42dc44686dd5d7c1891ad648b8b9e3fa3df0582011b3a4ada898c07629e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[reviewer a, f1] One proposition states seven independently amendable articles (147 performance period, 151 change orders and price proposals, 153 redoing services, 154 delay fines, 155 ex officio measures, 157 acceptance, 158 bond release) with two actors and several unrelated triggers and consequences. The actor and action fields cover only performing and redoing services, so the delay-fine quantities, the authority's acceptance and the bond release have no matching actor or trigger. The project already split the parallel works bundle so that each article is stated once; this services bundle remains compound.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into atomic successors linked by SPLIT_FROM, at least: (a) art. 147 performance period and its computation; (b) art. 151 change orders (oral order confirmed within 48 hours, refutation within three working days, price proposal within thirty days, ex officio prices, continuation duty, § 4 period statement, § 5 ten-percent compensation); (c) art. 153 with art. 155 (redo and ex officio measures, extra-cost basis, fines running, 1 percent cost capped at EUR 15,000); (d) art. 154 delay fines (0.1 percent per day, cap 7.5 or up to 10 percent, EUR 75 floor, value basis, parts or phases, partial periods); (e) arts. 157 and 158 acceptance and bond release, noting art. 156 as replaced from 1 January 2025.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into five successors (lk-5f917b49-347c-4195-aa2e-119a4caab27d, lk-02ede33f-ccb9-4c86-b1f0-e6ffc5486cd5, lk-65cd6283-555b-46cd-b677-de17c898981d, lk-28388bba-2953-4dc7-b656-8c16251850da, lk-1edf4a87-32b4-4f8b-8ccc-2f1aa75c3bcd) by article group: 147; 151; 153 with 155; 154; 157 with 158. Verified against the archived text of arts. 147 to 158; the original carries lifecycle SPLIT and each successor a SPLIT_FROM edge with evidence.",
+          "resolutionEvidence": [
+            "p-74cb9c0b52ca19c382f9243c",
+            "p-25bb6a3e15f27d3a6791055e",
+            "p-71a4e78024c2ddb7e704d21d",
+            "p-c42aceffc9c7a63c965f8722",
+            "p-b7728f4caaf9233b74c91698",
+            "p-da70ac94711832271e868e02",
+            "p-c26f44fcd0365f84ef34456b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[reviewer a, f2] Art. 158 says the bond 'kan ... worden vrijgegeven' (may be released) at once after acceptance of all services; the exceptions entry says it 'is released at once'. Both art. 157 and art. 158 are default rules, not exceptions. The title also says price proposals are sent 'by registered mail', while art. 151 § 3 allows registered sending or an electronic sending that equally guarantees the exact date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e13", "e6"],
+          "proposedCorrection": "In the successors: 'unless the contract documents provide otherwise, acceptance is final and the bond may be released at once after acceptance of all services'; describe the price proposal as sent by registered or equivalent dated electronic sending.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "In the successors art. 158 reads 'may be released', the 10 percent fine cap 'may be raised by the contract documents' and the price proposal is sent by registered or equivalent dated electronic sending."
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[reviewer b, f1] One proposition states seven independently amendable articles with different actors, triggers and consequences: computation and start of the performance period (art. 147), change orders and price proposals (art. 151), redoing non-conforming services (art. 153), delay fines (art. 154), ex officio measures (art. 155), final acceptance (art. 157) and release of the bond (art. 158). Art. 9 § 4 allows the contract documents to derogate from several of them separately (151 and 154 need express reasons), so they change and apply independently. The package's own history split the art. 95 bundle so that each article is stated once; this one is still a bundle, and its action ('perform within the period and redo non-conforming services') covers only two of the seven rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e7", "e8", "e11", "e12", "e13"],
+          "proposedCorrection": "Split into: (1) art. 147 performance period (working-day exclusions, holiday closure unless award criterion, start day); (2) art. 151 change orders (oral order assimilated if reported within 48 hours by registered or dated electronic sending and not refuted within three working days; price proposal within thirty days; extension or exclusion of extension; 10 percent compensation under § 5); (3) arts. 153 and 155 redo and ex officio measures (extra costs only on services actually reordered or done in-house; costs of contract for account 1 percent of the original amount, at most EUR 15,000); (4) art. 154 delay fines (0.1 percent per day of the value of the late services, cap 7.5 percent, documents may raise to at most 10 percent when the period is an award criterion, value basis, EUR 75 floor, parts and phases); (5) arts. 157 and 158 final acceptance and bond release.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into five successors (lk-5f917b49-347c-4195-aa2e-119a4caab27d, lk-02ede33f-ccb9-4c86-b1f0-e6ffc5486cd5, lk-65cd6283-555b-46cd-b677-de17c898981d, lk-28388bba-2953-4dc7-b656-8c16251850da, lk-1edf4a87-32b4-4f8b-8ccc-2f1aa75c3bcd) by article group: 147; 151; 153 with 155; 154; 157 with 158. Verified against the archived text of arts. 147 to 158; the original carries lifecycle SPLIT and each successor a SPLIT_FROM edge with evidence.",
+          "resolutionEvidence": [
+            "p-74cb9c0b52ca19c382f9243c",
+            "p-25bb6a3e15f27d3a6791055e",
+            "p-71a4e78024c2ddb7e704d21d",
+            "p-c42aceffc9c7a63c965f8722",
+            "p-b7728f4caaf9233b74c91698",
+            "p-da70ac94711832271e868e02",
+            "p-c26f44fcd0365f84ef34456b"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[reviewer b, f2] Art. 158 says the bond 'kan ... ineens ... worden vrijgegeven' (may be released at once); the exception states that it 'is released at once'. The title says 'may'. Likewise art. 154, second paragraph, lets the contract documents raise the fine percentage to at most ten percent; it is not automatic when the period is an award criterion.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e13"],
+          "proposedCorrection": "Use 'may be released at once after acceptance of all services, unless the contract documents provide otherwise' and 'the contract documents may raise the cap to at most ten percent where the performance period is an award criterion'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "In the successors art. 158 reads 'may be released', the 10 percent fine cap 'may be raised by the contract documents' and the price proposal is sent by registered or equivalent dated electronic sending."
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[reviewer b, f3] The cited art. 155 also sets the costs of placing the contract for account at one percent of the original contract sum, at most EUR 15,000 (§ 3), and art. 154 treats separate parts or phases as separate contracts for fines; neither is stated or recorded as omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e11"],
+          "proposedCorrection": "State these quantities in the successor propositions for arts. 154 and 155, or list them as omitted in limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 155 § 3 (one percent of the original contract sum, at most EUR 15,000) and the parts-or-phases rule of art. 154 are stated with verbatim quotes in the successors; the archived text has 'één' with replacement characters, read from the source HTML."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a1d3aed68ceddd1511203c79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74cb9c0b52ca19c382f9243c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cde0f181825a017783f22ac3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4d1b28b2b7abce02ecdf3bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25bb6a3e15f27d3a6791055e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b2495e4770a37a2bfa81cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71a4e78024c2ddb7e704d21d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c42aceffc9c7a63c965f8722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7728f4caaf9233b74c91698",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f8a6662101a1606299bc905",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da70ac94711832271e868e02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c26f44fcd0365f84ef34456b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-331119b4c763d37c1ad1606e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-13520a31e0b7068cdf33235a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle for scope, context or history"
+        },
+        {
+          "passageId": "p-f883e0991051e43ee029f500",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle for scope, context or history"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read outside the bundle for scope, context or history"
+        }
+      ],
+      "notes": "Individual figures are correct (working-day exclusions, holiday closure rule, start day, 48 hours and three working days, thirty days, 0.1 percent, 7.5 and 10 percent caps, EUR 75 floor). Defect is granularity, not wording.",
+      "outputSha256": "9efe978422dc6925c50581e9a36e7ab33164334c3e409e7e46e17105149f6e19",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-5f917b49-347c-4195-aa2e-119a4caab27d",
+        "lk-02ede33f-ccb9-4c86-b1f0-e6ffc5486cd5",
+        "lk-65cd6283-555b-46cd-b677-de17c898981d",
+        "lk-28388bba-2953-4dc7-b656-8c16251850da",
+        "lk-1edf4a87-32b4-4f8b-8ccc-2f1aa75c3bcd"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

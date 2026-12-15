@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/flie/legal-factory/remote-response-1.0.0.json",
+  "title": "Legal factory remote response 1.0.0",
+  "description": "responses/<requestId>.json on the branch legal-factory/responses, written once (ADR 0060).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "requestId",
+    "sessionId",
+    "operation",
+    "requestSha256",
+    "status",
+    "errors",
+    "result",
+    "files",
+    "execution"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "requestId": {
+      "type": "string"
+    },
+    "sessionId": {
+      "type": "string"
+    },
+    "operation": {
+      "type": ["string", "null"],
+      "description": "null when the request could not be parsed"
+    },
+    "requestSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 of the request file bytes; compare it with your own"
+    },
+    "status": {
+      "enum": ["OK", "INVALID", "NOT_FOUND", "CONFLICT", "STALE", "FAILED", "ERROR"],
+      "description": "OK; INVALID (schema, allowlist or parameters); NOT_FOUND; CONFLICT (claim, fence, lease, duplicate, self-review, branch); STALE (a digest changed); FAILED (validation or checks failed); ERROR (executor defect)"
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": ["code", "message"]
+      }
+    },
+    "result": {
+      "type": "object",
+      "description": "operation-specific; see remote-execution.md. The validate.schema, validate.evidence, validate.proposition, validate.branch and validate.history operations answer #/$defs/validationResult"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": ["path", "sha256", "bytes"]
+      }
+    },
+    "execution": {
+      "type": "object",
+      "properties": {
+        "executorCommit": {
+          "type": ["string", "null"]
+        },
+        "requestCommit": {
+          "type": ["string", "null"]
+        },
+        "startedAt": {
+          "type": "string"
+        },
+        "completedAt": {
+          "type": "string"
+        },
+        "runId": {
+          "type": "string"
+        },
+        "runAttempt": {
+          "type": "string"
+        },
+        "workflow": {
+          "type": "string"
+        }
+      },
+      "required": ["executorCommit", "requestCommit", "startedAt", "completedAt"]
+    }
+  },
+  "$defs": {
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["severity", "code", "check", "message", "action"],
+      "properties": {
+        "severity": {
+          "enum": ["ERROR", "WARNING", "INFO"],
+          "description": "only ERROR makes a record invalid"
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "check": {
+          "enum": ["schema", "evidence", "graph", "history", "results", "binding"]
+        },
+        "propositionId": {
+          "type": ["string", "null"]
+        },
+        "evidenceId": {
+          "type": ["string", "null"]
+        },
+        "sourceId": {
+          "type": ["string", "null"]
+        },
+        "passageId": {
+          "type": ["string", "null"]
+        },
+        "path": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "action": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "validationRow": {
+      "type": "object",
+      "required": ["propositionId", "digest", "currentDigest", "valid", "diagnostics", "evidence"],
+      "properties": {
+        "propositionId": {
+          "type": ["string", "null"]
+        },
+        "digest": {
+          "type": ["string", "null"]
+        },
+        "currentDigest": {
+          "type": ["string", "null"],
+          "description": "main's digest of the same record, if any"
+        },
+        "valid": {
+          "type": "boolean"
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/diagnostic"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "evidenceId": {},
+              "sourceId": {},
+              "passageId": {},
+              "valid": {
+                "type": ["boolean", "null"]
+              }
+            }
+          }
+        },
+        "evidenceCache": {
+          "enum": ["HIT", "MISS", null],
+          "description": "HIT: served from an identical earlier pass of the archive validator"
+        }
+      }
+    },
+    "validationResult": {
+      "type": "object",
+      "required": ["binding", "summary", "allValid", "propositions", "diagnostics"],
+      "properties": {
+        "binding": {
+          "type": "object",
+          "required": [
+            "mainCommit",
+            "executorCommit",
+            "subject",
+            "validatorFingerprint",
+            "sourcesDigest",
+            "digestVersion",
+            "propositionDigests",
+            "bindingSha256"
+          ],
+          "description": "what the answer was computed from; bindingSha256 is the SHA-256 of the canonical JSON of the other members",
+          "properties": {
+            "subject": {
+              "type": "object",
+              "required": ["kind", "checks"],
+              "properties": {
+                "kind": {
+                  "enum": ["main", "inline", "branch"]
+                }
+              }
+            },
+            "bindingSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "summary": {
+          "type": "object"
+        },
+        "allValid": {
+          "type": "boolean"
+        },
+        "propositions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/validationRow"
+          }
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/diagnostic"
+          },
+          "description": "findings about no single record: history, results, branch and binding"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-ac46c8cb-a732-4f71-bf22-404980f5a7ac",
+  "kind": "financial",
+  "title": "Bereavement leave days from the fourth day count towards the guaranteed-wage period when incapacity directly follows",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-d9c9e135144d2300a0293d37",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "vanaf de vierde dag aangerekend op de periode van het gewaarborgd loon zoals bepaald in dit artikel, op voorwaarde dat deze vierde dag aansluit op een derde dag afwezigheid toegestaan op grond van artikel 2, 5�, van het voormelde koninklijk besluit."
+    },
+    {
+      "id": "e2",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-d9c9e135144d2300a0293d37",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In geval de arbeidsongeschiktheid aansluit op de afwezigheid wegens het overlijden van de echtgenoot of echtgenote of samenwonende partner, van een kind van de werknemer"
+    },
+    {
+      "id": "e3",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-41a4f362b8056ac07e725614",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "vanaf de vierde dag aangerekend op de periode van dertig dagen bedoeld in het eerste lid"
+    },
+    {
+      "id": "e4",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-41a4f362b8056ac07e725614",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De aanrekening mag niet minder voordelig zijn dan deze bedoeld in de eerste zin."
+    }
+  ],
+  "actor": {
+    "text": "Employer of a manual worker (art. 52 § 6) or white-collar employee (art. 70) whose incapacity follows bereavement leave.",
+    "evidenceIds": ["e2", "e3"]
+  },
+  "action": {
+    "text": "Counts the bereavement leave days granted under art. 2, 5°, of the royal decree of 28 August 1963, from the fourth day onward, against the guaranteed-wage period.",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "Incapacity directly follows absence for the death of the spouse or cohabiting partner, or of a child of the worker or of the spouse or partner.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "The fourth day directly follows a third day of absence allowed under art. 2, 5°, of the 1963 decree.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "For workers outside the 1963 decree's scope the King sets the counting; it may not be less favourable.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-e7f8a3cc3cfcb7bb897526d65ffdb0bc. Source: archived Justel consolidated Dutch text of the Act of 3 July 1978 on employment contracts (law, LEGISLATION). The extractor renders legacy-encoded characters as U+FFFD; quotes keep the extracted characters. Read the original with its declared encoding before independent review.",
+    "Articles 52, paragraph 6, and 70, second paragraph (inserted by the Act of 27 June 2021, in force 25 July 2021 per footnotes). The 1963 royal decree on short leave was not read.",
+    "Current applicability and effective period for this proposition are unverified beyond the amendment footnotes in the archived consolidated text; check the authentic publication, later amendments and applicable collective agreements. No executable rule; empty collections do not imply absence."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
+    "propositionSha256": "c1e9145bcf8ea773a132bd77f9b5294bd274d89a7ed60c6c51e962547877d417",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: art. 52 paragraph 6 and art. 70 second paragraph read; counting bereavement days from the fourth day against the guaranteed-wage period, its conditions and the King's rule for other workers are quoted. The register link was added in this review; the 1963 royal decree is not read."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-031-035-check.md#second-reader-check-employment-contracts-act-1978-financial-deadline-threshold-and-obligation-propositions"
+    },
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/legal-review-decisions-2026-12-10.md"
+    }
+  ]
+}

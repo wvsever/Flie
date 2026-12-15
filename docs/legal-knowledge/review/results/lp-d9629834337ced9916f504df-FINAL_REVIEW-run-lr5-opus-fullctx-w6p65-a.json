@@ -1,0 +1,624 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d9629834337ced9916f504df",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w6p65-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e0a10159fd714001b83bca7036df68ad2847feb9",
+  "startedAt": "2026-12-12T00:50:31Z",
+  "completedAt": "2026-12-12T00:52:43Z",
+  "assigned": [
+    "lk-0b74a1da-3ade-4dc6-914c-f42eb924b493",
+    "lk-3ce21f96-4268-4863-bf55-ce09c433204a",
+    "lk-5f109a0e-b9df-433c-87d3-543fa10963b3",
+    "lk-8cb77b51-f524-4cae-8b51-8edd0d334942",
+    "lk-1cb57e61-3553-4a69-8fea-31acb32f27f5",
+    "lk-02af8195-9926-48d0-acc2-2a3368cb80ba",
+    "lk-1201a773-339e-4076-a8e2-0f70cb3f609b",
+    "lk-1559ffd5-a45e-4195-b03e-a346a35ea557",
+    "lk-348de22f-1c68-4f54-96cc-fb21a2683481",
+    "lk-395ebcfb-170c-4284-b31e-ea557031a86b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b74a1da-3ade-4dc6-914c-f42eb924b493",
+      "inputSha256": "11678adedf6a06987023dbe38c8c07379b41b56d06026fbbeb5d4fde87d3367b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record tests the report's EUR 2,500 / 15% / base / liability statements against royal-decree-38-1967 art. 15/1 but does not say how the enacted text sets the trigger and exclusions that a company would apply. Art. 15/1, § 6 ties the duty to the contractor being shown as a debtor in the public database at the moment of payment. Under § 4 a contractor is listed only after notice and 15 calendar days without settling or agreeing a payment plan. § 1, 5°, second paragraph leaves out debts not yet due, debts under a payment plan that is being kept, and debts of a debtor that already has both a 30bis/30ter debt and an art. 55 Recovery Code debt. § 7 leaves out a natural-person principal having the works done solely for private purposes. § 6, second paragraph also binds a contractor paying a subcontractor. RSVZ guidance (rsvz-withholding, not law) also gives 30 October 2026 as the start of application, with phasing by debt size, while Justel shows art. 15/1 in force on 1 July 2024. Each point is recorded in sibling records or in other sources, but this record's limitations say only that these points 'must be read in the adopted act'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Add one cross-check line citing royal-decree-38-1967 art. 15/1, § 1, 5° second paragraph, § 4, § 6 (both paragraphs) and § 7 (p-598ed73ca5f65638c93131da, p-128cadafd96d426933a3f9ca, p-b318df032fa7a5a808cf9e5c, p-d12402609870d65fa559f543): the enacted trigger is public-database listing at payment, together with the four exclusions. Note the 30 October 2026 start of application with phasing as RSVZ guidance (rsvz-withholding), with the authoritative start-up text unarchived (rsvz-withholding-start-2026-10-30).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e57f9c0d5395d24ade267b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70254f8d67756d2787036707",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20f2da8c0898cedacc334a63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13c703deb02a8b788fd7a325",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-235750abc91642c022a11f6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f074b874c5ac6b2294b36c8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5120472ffe190183744f2aba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00e8c29a2fda19eec1736da6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3883239461c3b1c952b8288",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63b169359d11cbfbcdf0eac7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "rsvz-withholding-start-2026-10-30 (no archived copy; start date and phasing of the RSVZ withholding)"
+      ],
+      "attestation": {
+        "propositionSha256": "11678adedf6a06987023dbe38c8c07379b41b56d06026fbbeb5d4fde87d3367b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Withholding on invoices to construction contractors with self-employed social debts (royal decree no. 38 art. 15/1) applies to a Belgian construction company as principal or main contractor paying for art. 30bis works.",
+        "blind": true
+      },
+      "notes": "Report statements accurately extracted and quoted; enacted-text cross-checks (558.55 indexed to 2,647; 15% excl. VAT; no joint liability; art. 17bis fine) verified against the RD 38 PDF. One MINOR: the enacted trigger and exclusions are not summarised."
+    },
+    {
+      "propositionId": "lk-3ce21f96-4268-4863-bf55-ce09c433204a",
+      "inputSha256": "325ac95a70806ea628854cf855ae1c8012fb649f460febd7afd40e5864557c63",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0ae6a0d12dcbaf57ba7e93ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c09272bc861a80994af26ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e80713ba711c67a5f01ed69b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-235750abc91642c022a11f6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f074b874c5ac6b2294b36c8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-110ad9d1ee03692425fae3d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "325ac95a70806ea628854cf855ae1c8012fb649f460febd7afd40e5864557c63",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Withholding on invoices to construction contractors with self-employed social debts (royal decree no. 38 art. 15/1) applies to a Belgian construction company as principal or main contractor paying for art. 30bis works.",
+        "blind": true
+      },
+      "notes": "The minister's statement is extracted correctly and the record shows the conflict with art. 15/1, § 7 (natural person, solely private purposes; no syndic exclusion), which I verified in the RD 38 PDF. The title frames it as a ministerial statement."
+    },
+    {
+      "propositionId": "lk-5f109a0e-b9df-433c-87d3-543fa10963b3",
+      "inputSha256": "272ed81b16bf71cd9792cb296ddb0a3924a783913a3126e3cf850a1de0898338",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4a525c0a027f76cedf81c6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-639eca220ece6a8bcc570024",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-448779aab39c9265d543089e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2038e2e8972b70182d315992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-baebafc43b30596f123e845e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "272ed81b16bf71cd9792cb296ddb0a3924a783913a3126e3cf850a1de0898338",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Withholding on invoices to construction contractors with self-employed social debts (royal decree no. 38 art. 15/1) applies to a Belgian construction company as principal or main contractor paying for art. 30bis works.",
+        "blind": true
+      },
+      "notes": "The member's reading is extracted correctly. The cumulative 'en' in art. 15/1, § 1, 5°, last indent, was verified in the RD 38 PDF and matches the member's 'ONSS et du fisc'."
+    },
+    {
+      "propositionId": "lk-8cb77b51-f524-4cae-8b51-8edd0d334942",
+      "inputSha256": "0ed2454b0e2b877c7f15e08d4b68758fc8eba9ced4ca851ffe015d7de2c766aa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9e57f9c0d5395d24ade267b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70254f8d67756d2787036707",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20f2da8c0898cedacc334a63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18c6dd875c187d4a5d5b0724",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a62ff239e6c55974866a86b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75436baed82338201ac0123a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13c703deb02a8b788fd7a325",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "rsvz-withholding-start-2026-10-30 (no archived copy; start date and phasing of the RSVZ withholding)"
+      ],
+      "attestation": {
+        "propositionSha256": "0ed2454b0e2b877c7f15e08d4b68758fc8eba9ced4ca851ffe015d7de2c766aa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Withholding on invoices to construction contractors with self-employed social debts (royal decree no. 38 art. 15/1) applies to a Belgian construction company as principal or main contractor paying for art. 30bis works.",
+        "blind": true
+      },
+      "notes": "Database statements are extracted correctly. I verified §§ 4-6 as amended by Programme Act 30 May 2026 art. 142 (in force 11 June 2026) in the RD 38 PDF. Guidance is kept apart from law."
+    },
+    {
+      "propositionId": "lk-1cb57e61-3553-4a69-8fea-31acb32f27f5",
+      "inputSha256": "bcff6c901fbb4ccc79d5ad1863a13cca92044e7311e417942d3ca74967077ec8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 30bis, § 4 (the 2013 annex p-16a53da23010c7a773799e7e and the current text social-security-act-1969 p-07a31f6a647d23be01194a45) makes the certificate request apply only when the payer finds, through the NSSO's public database with evidential value, that it must withhold on the co-contractor's invoices, and the invoice is at least EUR 7,143. The condition states only the invoice threshold, so on its own it reads as if every invoice of EUR 7,143 or more triggers a certificate request.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Begin the condition with: 'Where the payer finds, through the NSSO's public database with evidential value, that it must withhold on the co-contractor's invoices, and the invoice is at least EUR 7,143, ...'.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f854d32620f8b400b7069f52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5608f96bb25034fb4094671d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43ad81d481323e5d139b9915",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a16e5728627fefd6f7c21d2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b8009572e72440a953ff767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e459af163aeb9f71859a013f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13b3585f7207187395b0a03c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f44707d7d8c72904669aacc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16a53da23010c7a773799e7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ad29af2b7029023fba74246",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac74a4efb8f97b67ed5d869a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9479f47d14636fdbf65f4e8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fdd0b396b8f19ae3dcacf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3639d2f20ab1e0aa6ba0ae78",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bcff6c901fbb4ccc79d5ad1863a13cca92044e7311e417942d3ca74967077ec8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis § 4 invoice withholding applies to a Belgian construction company as principal or contractor paying for 30bis works.",
+        "blind": true
+      },
+      "notes": "Annex reproduction checked against the current art. 30bis § 4 and § 10 (Justel HTML). 35% excluding VAT, the cap at the debt, the exclusion of joint liability, EUR 7,143, the posting exception and the private-person exception are all unchanged. One MINOR: the database trigger is missing from the certificate condition."
+    },
+    {
+      "propositionId": "lk-02af8195-9926-48d0-acc2-2a3368cb80ba",
+      "inputSha256": "d226748296b073292a0cf552b922f917d85ed406bd34804c01c9f9a1eb873bf8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4529c306344d95b0fb5d1df8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3caac336d74bbadc9ab94ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d113a8a680a544027efd127c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58148b924d12bd322ea905a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47ba75e2fcb0b5b5a7c9aba1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3283763616e650de594f425d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d226748296b073292a0cf552b922f917d85ed406bd34804c01c9f9a1eb873bf8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The art. 275/5, § 5 WIB 92 team-work withholding exemption is aimed at employers whose teams carry out works in immovable property on site, i.e. Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "The circular FAQ 12 and the 2018 definition are quoted correctly and marked as guidance. I checked the income-2027 consolidated § 5: it still uses 'op locatie' without defining it."
+    },
+    {
+      "propositionId": "lk-1201a773-339e-4076-a8e2-0f70cb3f609b",
+      "inputSha256": "3277c28276fe2b544921a41b232978ad3690b28bbaadf4ee79224ad33b9592b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f5567f74b938d8a9936125d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12fd33bf1777988e6fd3f9db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4529c306344d95b0fb5d1df8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a24e774e30c38694d6ac4cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3328ed2c68172130ffe9ffe3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f331ef9ded151e3365c2e05",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3277c28276fe2b544921a41b232978ad3690b28bbaadf4ee79224ad33b9592b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The art. 275/5, § 5 WIB 92 team-work withholding exemption is aimed at employers whose teams carry out works in immovable property on site, i.e. Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "Reference record. The circulars' stated legal basis and purpose are quoted correctly. The cross-checks of the 2018, 2019 and 2022 amending acts and of the income-2027 § 5 (correction factor of art. 275/0/2) agree with the archived consolidated text I read."
+    },
+    {
+      "propositionId": "lk-1559ffd5-a45e-4195-b03e-a346a35ea557",
+      "inputSha256": "16ffc72693fec80ca4bf287af0d56fea056094d5b837ab3a832cc3cfb8e201e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title and the conditions array state the agency assimilation with no conditions. Current § 5 (income-tax-code-art-275-5-income-2027 p-42491392f68060728172f5e4; labour-charges-reduction-act-2022-03-28 art. 10, 8°) adds conditions. The agency must prove that every condition is met. For pay from 1 October 2022 it must have the user's agreement in the manner set by the King, and the procedure of RD 16 September 2024 applies from 1 January 2025. The action and the limitations say this, but the title alone reads wider than the current law (SELF_CONTAINED probe).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Qualify the title, for example 'Recognised temporary work agencies assimilated for the construction team-work exemption (circular wording; current law adds proof and user's-agreement conditions)', and add those statutory conditions to the conditions array, citing the consolidated § 5 and the 2022 act.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4529c306344d95b0fb5d1df8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3caac336d74bbadc9ab94ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d113a8a680a544027efd127c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f331ef9ded151e3365c2e05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89d32cf1a1c6ec516fdee619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a93c42ba04f64b9e369ae16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74576ec6720b900045a6828d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb683b4f81c4023ebf6ee731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50068e189c17fd06c144ced6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "16ffc72693fec80ca4bf287af0d56fea056094d5b837ab3a832cc3cfb8e201e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The art. 275/5, § 5 WIB 92 team-work withholding exemption is aimed at employers whose teams carry out works in immovable property on site, i.e. Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "The circular wording is quoted correctly. The statutory proof and user's-agreement conditions are recorded only in the action and limitations. I verified them in the income-2027 § 5."
+    },
+    {
+      "propositionId": "lk-348de22f-1c68-4f54-96cc-fb21a2683481",
+      "inputSha256": "e9e63a52c7726f103793284bbe37e3d3556fde7d88708391134d720793a4efca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8e185b8e10a58ba4ad6e96a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58148b924d12bd322ea905a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47ba75e2fcb0b5b5a7c9aba1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38eced12d8a2de3ca2992734",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-639b638ae2c4040d7b96f04c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ce906f3f5101a4ee59ad8fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5882015f21569746d2604e0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af18d544520f525f1e235e0a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e9e63a52c7726f103793284bbe37e3d3556fde7d88708391134d720793a4efca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The art. 275/5, § 5 WIB 92 team-work withholding exemption is aimed at employers whose teams carry out works in immovable property on site, i.e. Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "The student/learner exclusion from the team count is statutory, verified in the consolidated § 5 first indent. That students may themselves receive the exemption is correctly marked as FAQ reading. The timing (from 1 January 2018 under art. 7 of the 2019 Act) is quoted correctly."
+    },
+    {
+      "propositionId": "lk-395ebcfb-170c-4284-b31e-ea557031a86b",
+      "inputSha256": "318c4d38ca06367bbc4325007a8434db323dffe79262f52c0d6dfa696bf4bf5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-650cfa7ff621856bf6509bde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afb838c4f27f3aca14778f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce097341ea082053a3bf2941",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02e85e75801debc8b585ae98",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "318c4d38ca06367bbc4325007a8434db323dffe79262f52c0d6dfa696bf4bf5a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The art. 275/5, § 5 WIB 92 team-work withholding exemption is aimed at employers whose teams carry out works in immovable property on site, i.e. Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "FAQ 3/4 are quoted correctly. The consolidated § 5 says 'personen' for the team and 'werknemers' for the remuneration, which agrees with the record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 31
+  }
+}

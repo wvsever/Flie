@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-b8a1565d-56d8-401f-b010-ab69549d513a",
+  "kind": "financial",
+  "title": "PC 124 scale B from 1 February 2026: daily mobility allowance for passenger, driver alone and driver of personnel",
+  "actor": {
+    "text": "PC 124 employer of manual workers travelling by other means (scale B), for a worker who is a passenger, a driver alone, or a driver transporting personnel.",
+    "evidenceIds": ["e1", "e2", "e14"]
+  },
+  "action": {
+    "text": "Scale B columns 3-5 give a daily mobility allowance (montant par jour / bedrag per dag) for passenger, driver alone and driver of personnel, by actual total daily distance.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "For 1 to 9 km the passenger and driver-alone amounts carry an asterisk; the extracted table contains no footnote explaining it.",
+      "evidenceIds": ["e3", "e13", "e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Examples (passenger / driver alone / driver of personnel, EUR per day): 10 km 0.6190 / 1.0000 / 1.5790; 30 km 1.8570 / 3.0000 / 4.7370; 80 km 5.6000 / 8.6800 / 12.6320; 110 km 7.9640 / 12.2100 / 17.3690; 160 km 13.0880 / 19.3440 / 25.2640; 190 km 15.5420 / 22.9710 / 30.0010; 230 km 19.4120 / 28.4280 / 36.3170; 280 km 24.3040 / 35.3080 / 44.2120; 310 km 26.9080 / 39.0910 / 48.9490.",
+      "evidenceIds": ["e4", "e5", "e6", "e7", "e8", "e9", "e10", "e11", "e12"]
+    },
+    {
+      "text": "Researcher arithmetic on the rows checked, not stated in the source: driver of personnel is EUR 0.1579 per km throughout; passenger and driver-alone per-km rates rise by distance band (e.g. 0.0619 and 0.1000 per km up to at least 30 km; about 0.0868 and 0.1261 per km at 280-310 km).",
+      "evidenceIds": ["e3", "e5", "e12"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-fc08fc50331fdc1912458ccf324efcfe; row 9 and row 10 (e4, e13) are from context passage p-79957891e2a623ed46d076e8. The source is a copy published by a signatory union (ABVV Algemene Centrale), authority SECONDARY; the underlying deposit and any royal decree making the scales binding are not in this source. The source page states the scales are issued under the PC 124 travel CAO of 30 September 2019 (made generally binding by the royal decree of 6 September 2020, Gazette of 7 October 2020, archived as source pc124-travel-cao-2019-binding-2020-09-06); conditions for entitlement (who receives which allowance, driver categories, 10 km rules, mode of transport) are in that CAO, not in the table.",
+    "Table geometry checked against pdftotext -layout output (five columns, see the scale B refund proposition). The meaning of the asterisk on rows 1-9 (passenger and driver alone) is not explained in the archived file; the file has no footnote. Art. 5, § 1, of the travel CAO of 30 September 2019 (archived in the binding royal decree, source pc124-travel-cao-2019-binding-2020-09-06, passage p-64c733c503a868bb4f127292) makes the mobility allowance due for all kilometres only where the actual total daily distance is at least 10 km, so the asterisked amounts for 1-9 km are probably not owed; that the asterisk means this is an inference, not stated in the source.",
+    "Which allowance a worker receives (and whether \"driver alone\" requires the employer's request and absence of collective transport, as noted in the register for the 2019 CAO, art. 5, § 4) is governed by the travel CAO, not by this table. Amounts valid from 1 February 2026 in a secondary-source copy; later indexation not verified. Flie computes no pay. No executable rule; empty collections do not imply absence."
+  ],
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-41f9bc2b728af4408dbd4550",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "indemnité de mobilité / mobiliteitsvergoeding"
+    },
+    {
+      "id": "e2",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-41f9bc2b728af4408dbd4550",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "distance totale réelle par reiskosten passager/ passagier alleen chauffeur van personeel"
+    },
+    {
+      "id": "e3",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-41f9bc2b728af4408dbd4550",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "1,0000 7,1500 0,0619* 0,1000* 0,1579"
+    },
+    {
+      "id": "e4",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-79957891e2a623ed46d076e8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "10,0000 16,8000 0,6190 1,0000 1,5790"
+    },
+    {
+      "id": "e5",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-82bf36008540b385a5f796e3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "30,0000 28,5000 1,8570 3,0000 4,7370"
+    },
+    {
+      "id": "e6",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-48f594680d0669478015a577",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "80,0000 56,0000 5,6000 8,6800 12,6320"
+    },
+    {
+      "id": "e7",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-f3e75c22e84083708091b13a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "110,0000 69,0000 7,9640 12,2100 17,3690"
+    },
+    {
+      "id": "e8",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-673198e057bcd65bd5d3cbc9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "160,0000 94,0000 13,0880 19,3440 25,2640"
+    },
+    {
+      "id": "e9",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-793f29a23ca0b6beb7460cdb",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "190,0000 107,0000 15,5420 22,9710 30,0010"
+    },
+    {
+      "id": "e10",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-a97418fae241b67ae94f16ab",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "230,0000 126,0000 19,4120 28,4280 36,3170"
+    },
+    {
+      "id": "e11",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-97c45b44e5d9cad22459afb5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "280,0000 151,0000 24,3040 35,3080 44,2120"
+    },
+    {
+      "id": "e12",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-b021eeb544e287aacd4e1067",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "310,0000 154,0000 26,9080 39,0910 48,9490"
+    },
+    {
+      "id": "e13",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-79957891e2a623ed46d076e8",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "9,0000 16,1500 0,5571* 0,9000* 1,4211"
+    },
+    {
+      "id": "e14",
+      "sourceId": "pc124-barema-b-2026-02-01",
+      "sourceSha256": "80376395ef9dcf74d42bd4cd572330dcdd5b401d2805f83534dee64638eb7328",
+      "passageId": "p-41f9bc2b728af4408dbd4550",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Barema B - Arbeiders die zich met andere vervoermiddelen verplaatsen"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
+    "propositionSha256": "2b01e82e70ab4aa8455b2155591e13e85c52b099ead3f4b2685745c1b5937d95",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: the amounts match the PC 124 travel-cost table valid from 1 February 2026; the table is a union copy, not the binding instrument, and later indexation is not covered."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-036-040-review.md"
+    }
+  ]
+}

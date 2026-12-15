@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-18cdf44170ef5fceb56d5be9",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w7p81-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "25f59cdc337f825e57c7359b942228813fdefcee",
+  "startedAt": "2026-12-12T01:21:09Z",
+  "completedAt": "2026-12-12T01:22:58Z",
+  "assigned": ["lk-11c370e7-2006-40c7-83fa-e2c76c81b333"],
+  "items": [
+    {
+      "propositionId": "lk-11c370e7-2006-40c7-83fa-e2c76c81b333",
+      "inputSha256": "5b13bc18c3d67cb5a5a9c87913c6ede5788a6cf7e54523cd4f1cf001a2556b96",
+      "outputSha256": "c7ee8a543212d9d9bcfea6eccecbb64b09ed8620713ddc530ec193a244dabe9f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 35/8 of the same Act (replaced by the Act of 15 May 2024, art. 158, in force 1 July 2025; archived wage-protection-act-1965 passage p-71ad8c03c400db214f5238df) provides: 'In afwijking van de afdelingen 1, 1/1 en 1/2 van dit hoofdstuk, wordt de hoofdelijke aansprakelijkheid in geval van tewerkstelling van een illegaal verblijvende onderdaan van een derde land in Belgie door deze afdeling geregeld.' So for wages owed to an illegally staying third-country national employed by the direct (sub)contractor, section 1/1 does not apply; section 2 governs, with a different rule: the contractor/intermediate contractor is liable unless it holds a written declaration that the direct subcontractor does not and will not employ illegally staying third-country nationals (art. 35/9), and the principal is liable only from knowledge (art. 35/11), not automatically. The record presents section 1/1 (liability unless the FPS-website/payment declaration) as the rule for all workers of the direct contractor and lists no such derogation; a company relying on it would hold the wrong declaration and misjudge the principal's position in that scenario.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e19", "e20", "e21", "e22"],
+          "proposedCorrection": "Add an exception: 'Art. 35/8 (in force 1 July 2025): joint liability for wages owed to an illegally staying third-country national is governed exclusively by section 2 (arts. 35/7 to 35/13), not by section 1/1; there the contractor is exempt only with a declaration that the subcontractor does not employ such nationals (art. 35/9) and the principal is liable only from knowledge (art. 35/11).' Cite p-71ad8c03c400db214f5238df and link or create the section 2 record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived wage-protection-act-1965 text: art. 35/8 (p-71ad8c03c400db214f5238df, wording of the Act of 15 May 2024, art. 158, in force 1 July 2025) derogates from sections 1, 1/1 and 1/2 for employment of illegally staying third-country nationals; art. 35/9 (p-e372d16a9321f75c2874ce2b) and art. 35/11 (p-3c7653b30a5a60bb8d515d90) set the different declaration and knowledge rules. Added evidence e19-e22 and an exception naming section 2 and record lk-4189f158-e208-4aa3-81af-86896a052397, extended the title (not for illegally staying third-country nationals), and a dated LR5 limitation noting that the pre-1 July 2025 wording of art. 35/8 was not verified. No typed relationship added: the derogation belongs on the section 2 record (not assigned). Review set to null.",
+          "resolutionEvidence": [
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "p-71ad8c03c400db214f5238df",
+            "p-e372d16a9321f75c2874ce2b",
+            "p-3c7653b30a5a60bb8d515d90"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] Art. 35/6/3, para. 3 equates the liable persons with the employer for arts. 3 to 6, 10 (interest), 13 to 16, 18 and 23; this consequence is not recorded. The title also says 'jointly liable for its direct contractor's wages' where the text concerns the wages owed to the direct contractor's workers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e18"],
+          "proposedCorrection": "Add the art. 35/6/3, para. 3 equation with the employer (including art. 10 interest) and reword the title to 'wages owed to its direct contractor's workers'.",
+          "resolutionNote": "Added the art. 35/6/3, para. 3 equation with the employer (arts. 3 to 6, 10 interest, 13 to 16, 18 and 23) to the action with evidence e18, and reworded the title to 'the wages owed to its direct contractor's workers'.",
+          "resolutionEvidence": ["e18", "p-d547d9837a930b09b7cb8436"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. 35/6/3, para. 3 equates the liable direct contractant with the employer for arts. 3 to 6, 10, 13 to 16, 18 and 23 of the Act; via art. 10 this brings statutory interest on the wage owed. The record omits it, so a company estimating its exposure sees only the wage itself. Not material to whether the liability exists.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e18"],
+          "proposedCorrection": "Add a condition citing p-d547d9837a930b09b7cb8436, para. 3: for arts. 3 to 6, 10 (interest), 13 to 16, 18 and 23 the liable persons are treated as the employer.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as f2: art. 35/6/3, para. 3 recorded in the action with evidence e18 (placed in the action, not conditions, because it is a consequence of the liability).",
+          "resolutionEvidence": ["e18", "p-d547d9837a930b09b7cb8436"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-477ee77ee1ebe7f5952ea077",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d547d9837a930b09b7cb8436",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08cfdeda32c2e168b23f75e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eca5808de5888934ed7d9daf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71ad8c03c400db214f5238df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e372d16a9321f75c2874ce2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c7653b30a5a60bb8d515d90",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Art. 35/8 derogation (section 2 governs illegally staying third-country nationals) and art. 35/6/3, para. 3 employer equation added with verbatim evidence; title reworded; dated LR5 limitation; review null.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ]
+}

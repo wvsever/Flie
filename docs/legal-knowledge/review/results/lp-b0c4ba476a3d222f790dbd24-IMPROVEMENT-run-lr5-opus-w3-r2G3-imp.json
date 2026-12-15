@@ -1,0 +1,242 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b0c4ba476a3d222f790dbd24",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-r2G3-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2e6adb0bdc5a04632063afb96e0504ed82270a15",
+  "startedAt": "2026-12-12T00:55:33Z",
+  "completedAt": "2026-12-12T01:01:42Z",
+  "assigned": [
+    "lk-a77c5244-0880-4e46-9f1f-5a1721a8707d",
+    "lk-cae3745b-3bc2-4571-87b1-69eaf73a44b0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-a77c5244-0880-4e46-9f1f-5a1721a8707d",
+      "inputSha256": "e8776ced29f49da584514d55210d0e3208b4e842dafc963766cadbba5d29d7cc",
+      "outputSha256": "a41528d0852362d5a75ac5c65550fb42851354aab69ad73492a40ddcc21266f9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-ea9e7ed5-4a49-418b-ab99-61ba1d34cc38",
+        "lk-1917d175-a48c-4fc8-90b0-2753cbab730b"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus fin2G3-b f1] The record joins three independently amendable rules: (a) the recognition requirement and its conditions (arts. VI.4-2, first paragraph, and VI.4-4); (b) the prohibition for employers recognised only for their own undertaking from working for third parties (art. VI.4-2, second paragraph: different actor subset and consequence); and (c) the application procedure to the HUA directorate on the FPS form stating the techniques (art. VI.4-5, separately amended in 2024 and 2025). The record gives no justification for not splitting, contrary to the LR5 ATOMICITY probe applied to its sibling records in this wave.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e10", "e11"],
+          "proposedCorrection": "Retain this record as SPLIT and create successors: (1) recognition requirement and conditions of arts. VI.4-2, first paragraph, and VI.4-4 with the simple-operations route as exception; (2) art. VI.4-5 application (HUA, FPS form, techniques), possibly with VI.4-6; the art. VI.4-2, second-paragraph restriction is already stated in lk-deb1178f-c50d-4c9d-a04a-fae77829c236 and can be linked rather than repeated. Add SPLIT_FROM edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in the archived Code (arts. VI.4-2, VI.4-4, VI.4-5). Original kept as SPLIT; successors lk-ea9e7ed5-4a49-418b-ab99-61ba1d34cc38 (art. VI.4-2, first paragraph, and art. VI.4-4 conditions 1° to 12°, simple-operations route as exception, DEPENDS_ON both art. 6bis successors) and lk-1917d175-a48c-4fc8-90b0-2753cbab730b (art. VI.4-5 application for recognition or renewal to the general directorate HUA on the FPS form, stating the techniques; DEPENDS_ON lk-ea9e7ed5-4a49-418b-ab99-61ba1d34cc38). The art. VI.4-2, second-paragraph restriction is left to lk-deb1178f-c50d-4c9d-a04a-fae77829c236, where it is already a condition, and linked in a limitation instead of repeated. Each successor has SPLIT_FROM.",
+          "resolutionEvidence": [
+            "p-4f0a5af4af88f5c5d4aff43c",
+            "p-255f3e3cc540e047213b6c92",
+            "p-45a98a69b63c4a1f4588852e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus fin2G3-b f2] Art. VI.4-2, second paragraph ('mogen geen sloop- of verwijderingswerkzaamheden bij derden verrichten') is a restriction on the scope of an own-undertaking recognition, not an exception to the recognition requirement; listing it under exceptions inverts its Boolean role.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Move it to a condition or limitation on the scope of the recognition (as lk-deb1178f does), or to its own successor record.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "The restriction is no longer filed as an exception: lk-ea9e7ed5-4a49-418b-ab99-61ba1d34cc38 names it in a limitation as a limit on the scope of an own-undertaking recognition, stated as a condition in lk-deb1178f-c50d-4c9d-a04a-fae77829c236.",
+          "resolutionEvidence": ["p-4f0a5af4af88f5c5d4aff43c"]
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus fin2G3-b f3] The limitation still says art. 6bis 'is stated on its own in lk-1e26acac-3b30-4ca8-a73c-cb650dca10af', but that record was split on 2026-12-12 into lk-cae3745b-3bc2-4571-87b1-69eaf73a44b0 and lk-deb1178f-c50d-4c9d-a04a-fae77829c236 (the relationship note was retargeted; the limitation was not).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e16", "e17"],
+          "proposedCorrection": "Replace the reference with the two successor records.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The successors cite lk-cae3745b-3bc2-4571-87b1-69eaf73a44b0 and lk-deb1178f-c50d-4c9d-a04a-fae77829c236; the split original keeps its text and gets an LR5 line pointing to them.",
+          "resolutionEvidence": ["p-3ab1e924d89b64a881e5081a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8662a5687d6e965715d351ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f0a5af4af88f5c5d4aff43c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-978a7f39c401646ab7c828c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-255f3e3cc540e047213b6c92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cd3cdbc6e3098192a3d1c97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45a98a69b63c4a1f4588852e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3769324eb1928cbc0aaf20f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e13fc2b194c1e38eafd1c97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c984489b05c2b8df2b5ed20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab1e924d89b64a881e5081a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3b004e1ab151490adc1c667",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19e1f3f34c95ff810de28a55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f8037e5e50330c83281713",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-411569aeacdc4f6bc15666f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-815fa7730379833a757b4fd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72e97cdb7fbaa679f6b0c058",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26b62002128c9ed1198f9185",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Split into lk-ea9e7ed5-4a49-418b-ab99-61ba1d34cc38 (digest 123e26af53902b293cae5e0c97479cd92640cb729fdac40bad3f258353e181be: arts. VI.4-2 first paragraph and VI.4-4) and lk-1917d175-a48c-4fc8-90b0-2753cbab730b (digest aa4dff62fcba0f5146b732270967b8c81e023488c77ddf82a50eab5ede965a93: art. VI.4-5, incl. renewal). Original kept with lifecycle SPLIT and one LR5 line; its DEPENDS_ON edge carried to lk-ea9e7ed5-4a49-418b-ab99-61ba1d34cc38; no other record has an edge to it. Overlapping VI.4-4 records (successors of lk-370dc726) are named in a limitation of lk-ea9e7ed5-4a49-418b-ab99-61ba1d34cc38; lk-deb1178f limitation text still names the original (not assigned)."
+    },
+    {
+      "propositionId": "lk-cae3745b-3bc2-4571-87b1-69eaf73a44b0",
+      "inputSha256": "7e5c3de30610fcde8fd29ecac6a46b038d94645bb8da0a0354c7ee43734c847f",
+      "outputSha256": "9379b43092bbf9703eb91f94bcf89801d512e795c8959251d874bdd98af4e977",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus fin2G3-b f1] The action reads as if the employer must always call on another undertaking. Code art. VI.4-2, second paragraph (passage p-4f0a5af4af88f5c5d4aff43c) contemplates employers recognised only for such work in their own undertaking; such an employer is itself a recognised undertaking for that work, so the first paragraph can be met without engaging a third party. The record does not mention this route (only the simple-handling own-undertaking route).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation or note: an employer that is itself recognised (including a recognition limited to its own undertaking under Code art. VI.4-2, second paragraph) may carry out the work in its own undertaking; cite p-4f0a5af4af88f5c5d4aff43c and link lk-deb1178f-c50d-4c9d-a04a-fae77829c236.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: Code art. VI.4-2, second paragraph, provides for employers recognised only for work in their own undertaking. Added a dated limitation that such an employer holds the recognition the first paragraph requires and needs no third party for work in its own undertaking, noting that art. 6bis does not say so in terms; links lk-deb1178f. Action left unchanged. Stale reference to lk-a77c5244 updated to its successor.",
+          "resolutionEvidence": ["p-4f0a5af4af88f5c5d4aff43c", "p-3ab1e924d89b64a881e5081a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c984489b05c2b8df2b5ed20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab1e924d89b64a881e5081a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3b004e1ab151490adc1c667",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19e1f3f34c95ff810de28a55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f8037e5e50330c83281713",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-411569aeacdc4f6bc15666f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac97b1ac5ba49c1cc99468f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-775d59d5ebdc98a4f22612b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-575b3a7fbd7b03203d831793",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-815fa7730379833a757b4fd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72e97cdb7fbaa679f6b0c058",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26b62002128c9ed1198f9185",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "One LR5 limitation for the own-undertaking recognition route (VI.4-2, second paragraph) and the reference to lk-a77c5244 retargeted to its successor; claims unchanged; review already null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

@@ -24,7 +24,10 @@ const LABELLED: readonly DocumentKind[] = ['qualification', 'other'];
 
 /**
  * The countries whose institutions issue A1 certificates: the EU, EEA and Switzerland, plus the
- * United Kingdom for certificates under its agreement with the EU.
+ * United Kingdom for certificates under its agreement with the EU. Only a list of what may be
+ * typed; nothing is decided from it. The EU states follow from Regulation (EC) No 987/2009, art.
+ * 19(2) (`regulation-987-2009`); the EEA, Swiss and United Kingdom agreements that extend it are not
+ * in the saved texts, so their entries are not verified (rule check, 6 December 2026).
  */
 export const A1_COUNTRIES = [
   'AT',

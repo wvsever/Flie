@@ -1,0 +1,731 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fadf328b40ff8357b53d4b73",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w4-fadf-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "50b3c3080d01dbefc08b21270785773dfc6a181e",
+  "startedAt": "2026-12-12T01:20:48Z",
+  "completedAt": "2026-12-12T01:24:25Z",
+  "assigned": [
+    "lk-7ac6be35-8ce9-4b48-b55b-437c061d9a85",
+    "lk-7ad136b6-121c-47f0-b4af-8f47782e0f1e",
+    "lk-7d0b4ce8-11dc-4634-b29f-2ae203f8b02f",
+    "lk-7d647220-d1c3-4233-95f3-c6326ee716e3",
+    "lk-7d6c8fe9-ad65-469b-b760-423c6e96039b",
+    "lk-7dbfbcd3-2966-49e5-af8b-d33a761fe951",
+    "lk-7debb6c2-cde9-41be-a3a8-231bda61ec7d",
+    "lk-81750199-9440-4454-aa0f-bb7e0f27a305",
+    "lk-81dd7a7e-9c75-4f12-9dc1-6c2a786dcb44",
+    "lk-84a845ab-0bb4-4cf9-b7cc-9412954faf70"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7ac6be35-8ce9-4b48-b55b-437c061d9a85",
+      "inputSha256": "75f33593ba84b948e337b0ae74b814c272973cee34b74ac0f91aca9707137e81",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The parenthesised list of art. II.1-20 knowledge reads as complete but omits knowledge of the well-being legislation applicable in the undertaking (first paragraph), measures in case of serious and imminent danger (4°) and the missions of prevention advisers in title 7 (5°).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Mark the list as non-exhaustive or add legislation knowledge, serious and imminent danger and title 7 missions.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. II.4-24 attaches the presumption only to following a basic course at a listed institution; the 40 hours and the certificate of attendance are the institution's listing commitments under art. II.4-25 (3° and 5°), not separate elements the adviser must prove. The title reads them as part of the presumption.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Reword: presumed when he followed a basic course at an institution on the Minister's list; to be listed the institution commits to at least 40 hours and a certificate of attendance (art. II.4-25).",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Linked provisions not recorded: art. II.4-26 (listing request to the HUA directorate on the FOD form, in force 20 June 2024), art. II.4-27 (removal from the list after TWW control), art. II.4-4 § 4 (basic course plus five years' experience gives access to level II) and art. II.1-21 (groups A and B need complementary training beyond basic knowledge).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add these as relationships or limitations so the presumption is not read as sufficient for group A or B advisers.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1fb800e8c72f9baac137dbdb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a59be2706b22b1a9f4000bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbbab405b511f40ee7eacd80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7524f4631431c65873cca95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6eeb846ef69585f5ea01f601",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8cf2aca6728d2519cc6788d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e08ee96816cd9481dbf4eb6",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": ["Current ministerial list of basic courses (art. II.4-24), not archived"],
+      "attestation": {
+        "propositionSha256": "75f33593ba84b948e337b0ae74b814c272973cee34b74ac0f91aca9707137e81",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A small Belgian construction employer in group C or D whose internal-service prevention adviser needs basic knowledge under art. II.1-20 can rely on this presumption.",
+        "blind": true
+      },
+      "notes": "Accurate presumption; II.4-24 and II.4-25 together form one rule, so no split. Minor wording and linkage fixes only."
+    },
+    {
+      "propositionId": "lk-7ad136b6-121c-47f0-b4af-8f47782e0f1e",
+      "inputSha256": "a825e139f4917d0292f9255c240630c1bd2926094b6a094df6eb23f2a0135a6a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record bundles two independently amendable duties in two articles: art. IV.5-8 (have the manufacturer's instructions with a calculation note, fallback calculation by a knowledgeable person, hand the calculation note to a different user employer) and art. IV.5-10 (have the IV.5-7 second-paragraph competent person draw up an instruction note, hand it to a different user employer).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into one record for art. IV.5-8 and one for art. IV.5-10, each with its own handover condition; keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says a 'competent person' makes the calculation; art. IV.5-8 requires 'a person who can show he has the necessary knowledge', not the defined competent person (art. I.1-4, 14°; art. IV.5-7). Only the instruction note of art. IV.5-10 is drawn up by the competent person. The instruction note also covers the risks of assembly, dismantling or alteration, not only use.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Use 'a person able to show the necessary knowledge' for the calculation and describe the instruction note as covering assembly, dismantling, alteration or use risks.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. IV.5-13 third paragraph makes a user employer who alters the scaffold's assembly bear the erecting employer's duties, and art. IV.5-15 obliges workers to follow the instruction note; neither is linked. The purpose clause of art. IV.5-8 (assembly according to the manufacturer's prescriptions) is also dropped.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Link arts. IV.5-13 and IV.5-15 and keep the purpose clause in the IV.5-8 successor.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-87eb08544fd6f4cef8ca932c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-504b8df9f35876ab7eac7f76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fa6e7ffbe2af97975b15b63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddef1be87e07caf93a9531d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5ca6069ff4bf4ca455861f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a825e139f4917d0292f9255c240630c1bd2926094b6a094df6eb23f2a0135a6a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction employers routinely erect, alter and dismantle scaffolds or use scaffolds erected by another employer.",
+        "blind": true
+      },
+      "notes": "Content accurate; split IV.5-8 and IV.5-10 and correct the competent-person wording."
+    },
+    {
+      "propositionId": "lk-7d0b4ce8-11dc-4634-b29f-2ae203f8b02f",
+      "inputSha256": "7042be5a3d78ae5447b6d78704da8522c9c620dc91698e344347b4523d1b9978",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Three articles with different triggers and consultation rules are bundled: art. I.5-2 § 2 (the § 1 measures can reach contractors and others), art. I.5-3 (measures set with the prevention service after the Committee's prior advice, evaluated and adapted) and art. I.5-4 (basic means decided on the advice of the occupational physician and the Committee, checked regularly). The I.5-4 duty is recorded as a 'condition'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e6", "e7", "e8", "e9", "e13"],
+          "proposedCorrection": "Split into records for art. I.5-2 (incl. § 2), art. I.5-3 and art. I.5-4; keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "'Where applicable a care room' omits art. I.5-5 § 1: for employers in group A, B or C the basic means include a care room unless the risk analysis shows it is not necessary, set up after the occupational physician's and Committee's advice with stated requirements. This sets the default for many construction employers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add art. I.5-5 § 1 as a condition or linked record on when a care room is required.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. I.5-3 § 1 second paragraph (take into account the nature of activities, risk analysis results, number of workers and any particularly sensitive risk group) and § 2's technological evolution are omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Add the factors to the I.5-3 successor.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says 'measures must also reach contractors' after listing the I.5-3 and I.5-4 measures; art. I.5-2 § 2 concerns the § 1 measures (first aid, alerting emergency services, transport, contacts with emergency services).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Tie the contractor extension to the art. I.5-2 § 1 measures only.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c60cee35a1f30e03402d540",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddb6969417bd8f0cd764342b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bd6530f429564240768df94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d024e38846f954497fdfdead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73b1ec21f7e7314ecf4c0d33",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "7042be5a3d78ae5447b6d78704da8522c9c620dc91698e344347b4523d1b9978",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every Belgian construction employer must organise first aid for its workers, including on sites with contractors present.",
+        "blind": true
+      },
+      "notes": "Split by article and add the I.5-5 care-room rule."
+    },
+    {
+      "propositionId": "lk-7d647220-d1c3-4233-95f3-c6326ee716e3",
+      "inputSha256": "552dd65a54b919745634a2f46809b5830907dff8715b19881122d935471a6213",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. III.1-1 limits Book III title 1 to places in the undertaking's buildings and its grounds and excludes temporary or mobile construction sites (2°). The record's claims and title state no scope; only a limitation mentions sites. For a construction company this is the decisive scope rule.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. III.1-1 scope and the exclusion of temporary or mobile construction sites as an exception, and state in the title that it concerns the company's fixed premises.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Two actors (employer; workers under art. III.1-55) and several independently amendable rules (changing room or clothes place, separate lockable rooms, tap ratio with Committee derogation, hot water and soap, washbasins near the post, use duty) are bundled.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e9"],
+          "proposedCorrection": "Split at least into: employer changing-room duty (III.1-47, III.1-44), washbasin duties and tap ratio (III.1-50 to III.1-52), and the workers' use duty (III.1-55); keep the composite as SPLIT.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Related derogations and rules not recorded: art. III.1-46 (facilities in the employer's home may replace them for at most five workers under conditions; shared facilities), art. III.1-40 (annex minimum requirements do not apply under sector rules or an equivalent risk-analysis result), art. III.1-45 (separate facilities for men and women) and art. III.1-49 (washbasins in toilets with Committee agreement).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add these as exceptions or links in the successors.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7a1b3ab0f14bc80c377c9fcc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-379ea871bfbbda742d30cc9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76dc9af0430a2a16c1d32005",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-124d70b933267cd6bef50073",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0d42ed35cb8e0ed414fa396",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cc428d46f5d5b6b68f55d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75a904cafe8e8d0d928d838d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5330a608cb942dfdd84474b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c9ed949bab88deffd214006",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd589482bedeace155a5b3ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00e320c27a70f992bb8e4330",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "552dd65a54b919745634a2f46809b5830907dff8715b19881122d935471a6213",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company's own fixed premises such as depots and offices, but not to temporary or mobile construction sites (art. III.1-1, 2°).",
+        "blind": true
+      },
+      "notes": "Missing title-wide scope (construction sites excluded) and compound record."
+    },
+    {
+      "propositionId": "lk-7d6c8fe9-ad65-469b-b760-423c6e96039b",
+      "inputSha256": "640db0de07291dc16bce522b692b3d818b35068cfe282cd1b66ee571ad14f885",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. VI.3-24 makes art. VI.3-25 apply exclusively (1) when workers carry out the permitted work of art. VI.3-13, second paragraph, in which asbestos is handled, or (2) when demolition or removal is done near a place where workers of the employer in whose establishment the removal takes place work. The record states the designation of sampling workstations without this scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e8"],
+          "proposedCorrection": "Add the art. VI.3-24 scope as a condition of the VI.3-25 claims.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. VI.3-19 (measurement method, sampling duration, NBN T96-102 derogation) and art. VI.3-25 (occupational physician designates workstations and durations after consulting the safety adviser and with Committee agreement; inspector decides otherwise) have different actors, triggers and scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into a VI.3-19 method record and a VI.3-25 designation record; keep the composite as SPLIT.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Not recorded: art. VI.3-25 second and fourth paragraphs (individual sampling duration from optimal filter loading under point 7.2 of NBN ISO 14966:2021, or point 4.4 of NBN T96-102 during the derogation), the derogation's 'or any other method giving equivalent results', that 20 December 2027 is included ('tot en met'), art. VI.3-18 (recognised laboratories, NBN EN ISO/IEC 17025 accreditation by 20 December 2029, sampling strategy under NBN EN 689) and art. VI.3-20 (representative of an eight-hour reference period).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add these details or links in the successors and state the derogation end date as inclusive.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-02b0afdd69b184871f300396",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbd7061ed63736628af1fedc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50ea2a874770e9a07610d44a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e65a4932c593fd34a3007b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcb1b02ce6ba6a63f1aae238",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd4825aaf65539e0a5f36c5b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["NBN ISO 14966:2021", "NBN T96-102", "NBN EN 689:2018+AC:2019"],
+      "attestation": {
+        "propositionSha256": "640db0de07291dc16bce522b692b3d818b35068cfe282cd1b66ee571ad14f885",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies carry out asbestos removal and demolition work where airborne asbestos must be measured.",
+        "blind": true
+      },
+      "notes": "Missing VI.3-24 scope and compound actors; standards are not archived."
+    },
+    {
+      "propositionId": "lk-7dbfbcd3-2966-49e5-af8b-d33a761fe951",
+      "inputSha256": "f77b7565efde0ee3da8667b627ee058e97467c04d7434e9e61fcaca36a260cbc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. II.3-16 § 3 (an employer whose internal service has a medical-surveillance department owes a contribution matching the services stated in the art. II.3-13 contract) was read but is only a limitation; the exceptions array is empty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add § 3 as an exception or a linked record.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'Charged separately' is priced by art. II.3-19 § 1, 2° and § 2, 2° (EUR 115 per hour with the weighting factors, or EUR 77.53 per health-surveillance act), and art. II.3-18 lists further separately chargeable items; neither is linked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Link arts. II.3-18 and II.3-19 as the pricing of separately charged services.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ec362a9d4585dd73c37f8ec3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8906b79cd40dccb2f7fa1b2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc07b1aa3c3ff5bdbab54d35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09b0d6b1ec35ea51d1ebcb82",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Act of 1 March 1977 on index linking (cited by art. II.3-20), not read"],
+      "attestation": {
+        "propositionSha256": "f77b7565efde0ee3da8667b627ee058e97467c04d7434e9e61fcaca36a260cbc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer of group A, B or C with a level I or II adviser in its internal service pays its external service under this unit system.",
+        "blind": true
+      },
+      "notes": "Accurate; indexation of the EUR 150 unit correctly left unknown (art. II.3-20 read)."
+    },
+    {
+      "propositionId": "lk-7debb6c2-cde9-41be-a3a8-231bda61ec7d",
+      "inputSha256": "5cb03f7f36b1d9cb2537044d8df14c3ad497058e00b9f89a0fd58f28bcf525a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-02543eec17c52c624f03a9f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75f6dabfc8467678c2641bb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f23c1ae0fc7b1e0e893c3b74",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "5cb03f7f36b1d9cb2537044d8df14c3ad497058e00b9f89a0fd58f28bcf525a2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers are commonly subject to compulsory health surveillance and tetanus vaccination, so the employer's prohibition applies.",
+        "blind": true
+      },
+      "notes": "Accurate; VII.1-63 (vaccination or tuberculin test card) and I.4-1 general scope checked. Negative scenario: a worker not subject to compulsory examinations or vaccinations is not covered."
+    },
+    {
+      "propositionId": "lk-81750199-9440-4454-aa0f-bb7e0f27a305",
+      "inputSha256": "2b004335f937f4551ecbc1cb602d93b58c9c902f43101248497b35385f0efc36",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f30f5914008c00786ad12b43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a8b4dc9b7033d2bd39e465",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7dd02cb728d53727844e2db",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "2b004335f937f4551ecbc1cb602d93b58c9c902f43101248497b35385f0efc36",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Small Belgian construction employers in group C or D without a level I/II adviser receive this information from their external service.",
+        "blind": true
+      },
+      "notes": "Accurate single-article record. Negative scenario: a group C employer with a level I/II adviser is not covered."
+    },
+    {
+      "propositionId": "lk-81dd7a7e-9c75-4f12-9dc1-6c2a786dcb44",
+      "inputSha256": "0406c7384adfb1a1c32db315d05d94b06f5b303bba587f0497ed4c825daf4c98",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Six articles with different triggers are bundled: equipment carrying workers (IV.3-1, IV.3-4), power-transmission elements (IV.3-2, IV.3-3), forklifts with riders (IV.3-5) and self-propelled equipment whose movement creates risks (IV.3-6).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e9", "e13"],
+          "proposedCorrection": "Split by trigger (at least IV.3-1/IV.3-4, IV.3-2/IV.3-3, IV.3-5, IV.3-6); keep the composite as SPLIT.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Under art. IV.2-12 the specific minimum requirements of title 3 chapter I apply to equipment only insofar as the rules implementing EU product directives do not or only partly apply, and under the preliminary note of annex IV.2-2 they apply only where the corresponding hazard exists and, for equipment in use, need not require the same measures as the essential requirements for new equipment. The record states the requirements unconditionally; the limitation only says machinery rules were not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Add art. IV.2-12 and the annex IV.2-2 preliminary note as conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title lists '(ROPS, enough clearance or restraint)' as alternatives; under art. IV.3-4 the alternatives are a protective structure, enough clearance or another equivalent device, and the restraint system is an additional requirement where a rider could be crushed. Also omitted: IV.3-1 second paragraph (contact with or trapping between wheels or tracks), IV.3-2 second paragraph (all possible measures when blocking cannot be prevented), IV.3-6 b) and h).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e12"],
+          "proposedCorrection": "Correct the title logic and add the omitted paragraphs to the successors.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffe7d147ee3d03bdcc690d55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9172eb1756e2307550c10b98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-685153e1a2e4d346c18054c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b5e0e63aeb48d914ee31761",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29fca285325490240506693a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e02ccad9b86a75ce8f9db447",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbf8352c7436b875a79f393b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32b2b19009bb24d4edb37aae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fc75fa7d5dc05c62a81cd76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7586f37d419926793e19420b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb16a5aee552931c947e086b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Machinery product rules implementing EU directives (referred to by art. IV.2-12), not read"
+      ],
+      "attestation": {
+        "propositionSha256": "0406c7384adfb1a1c32db315d05d94b06f5b303bba587f0497ed4c825daf4c98",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies use mobile and self-propelled work equipment such as dumpers, excavators and forklifts.",
+        "blind": true
+      },
+      "notes": "Compound record missing the IV.2-12 conditional applicability."
+    },
+    {
+      "propositionId": "lk-84a845ab-0bb4-4cf9-b7cc-9412954faf70",
+      "inputSha256": "2a63c556f6f4142e4fb96b92d89bf21597f682b5b054512a00e445d5f96fa479",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Three independent prohibitions in three articles with unrelated subjects (white-phosphorus matches, art. VI.1-32; carbon disulphide in glue solvents, art. VI.1-33; beryllium in lamp and tube manufacture, art. VI.1-34) are bundled; each is independently amendable and only the glue rule is plausibly relevant to construction.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into three prohibition records; keep the composite as SPLIT.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2bc10ead59aab953bb2db727",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc3bc507f3b3517f96362a78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79646b20a768223b3f102023",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c67734b92a2295b1995341e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f1b5c443e8eea0f3617b32a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "2a63c556f6f4142e4fb96b92d89bf21597f682b5b054512a00e445d5f96fa479",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The glue-solvent prohibition binds a Belgian construction employer using adhesives; the other two concern industrial manufacturing.",
+        "blind": true
+      },
+      "notes": "Wording accurate; the VI.1-30 ministerial derogations cover only art. VI.1-29, so no exception missed. Split only."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 27.9,
+      "detail": "run once by the orchestrator at 50b3c3080d01dbefc08b21270785773dfc6a181e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.6,
+      "detail": "run once by the orchestrator at 50b3c3080d01dbefc08b21270785773dfc6a181e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

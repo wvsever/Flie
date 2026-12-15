@@ -81,4 +81,9 @@ export interface Env {
    * Ignored while a sign-in provider is configured.
    */
   readonly DEMO_MODE?: string;
+  /** Trusted GitHub repository identity; configured only on the synthetic demo entry. */
+  readonly DEMO_CI_REPOSITORY?: string;
+  readonly DEMO_CI_REPOSITORY_ID?: string;
+  /** Public commit SHA identifying the deployed synthetic demo. */
+  readonly DEMO_RELEASE_SHA?: string;
 }

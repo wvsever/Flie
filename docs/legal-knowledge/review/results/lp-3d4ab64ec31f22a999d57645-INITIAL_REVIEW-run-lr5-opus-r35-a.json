@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-3d4ab64ec31f22a999d57645",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r35-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b5769c50d8268994d8dccc072cc2fe3a8614afac",
+  "startedAt": "2026-12-11T00:57:28Z",
+  "completedAt": "2026-12-11T01:00:01Z",
+  "assigned": [
+    "lk-b381ba07-d1af-448c-9fe0-e15c7f169a14",
+    "lk-de295ba2-36d2-4202-ab97-a43c50bc7f52"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b381ba07-d1af-448c-9fe0-e15c7f169a14",
+      "inputSha256": "a4e6a8349977199fde0bb9998879c3fa9711360d8f863834bae31d422e2ff795",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The amending royal decree of 28 September 2023 (holiday-royal-decree-2023-09-28, art. 4, passage p-bfcf92a98e2e2a957f464807) says it 'heeft uitwerking met ingang van 1 januari 2023 en is voor de eerste keer van toepassing op het vakantiejaar 2024, vakantiedienstjaar 2023'. The proposition gives only 'in force 1 January 2023' (from the Justel annotation), so a reader could apply the replaced art. 49 to holiday year 2023; the earlier wording governs that year.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "In the limitation, add that art. 4 of the royal decree of 28 September 2023 has effect from 1 January 2023 and first applies to holiday year 2024 (service year 2023); the previous art. 49 governs holiday year 2023 and earlier.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56987bf24b6df849c53404e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd9a290e39acb66cf66f57fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-095f7ad0064a182bc2470f9f",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. 50 repealed."
+        },
+        {
+          "passageId": "p-b3b345445c098451124d5f48",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 15: the withholding is 1 pct., confirming the limitation."
+        },
+        {
+          "passageId": "p-c63f90f97839e0e02b7b7316",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Amending decree of 28 September 2023, art. 3: art. 49 'wordt vervangen'."
+        },
+        {
+          "passageId": "p-bfcf92a98e2e2a957f464807",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Amending decree art. 4: effect from 1 January 2023, first applied to holiday year 2024 (service year 2023); basis of finding f1."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Consolidated text of the royal decree of 30 March 1967 after 18 October 2023 (archive updated to that date); later amendments to art. 49 not verified."
+      ],
+      "attestation": {
+        "propositionSha256": "a4e6a8349977199fde0bb9998879c3fa9711360d8f863834bae31d422e2ff795",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Belgian employer, including a construction company, whose white-collar employee worked as a manual worker earlier in the holiday service year (e.g. a worker promoted to foreman).",
+        "blind": true
+      },
+      "notes": "All seven paragraphs of art. 49 as replaced in 2023 match the actor, action, cap, December corrections, actual per-day deduction option, explanation on request and overpayment-as-advance claims; quotes verbatim. Choice between flat and actual deduction is left to the employer, as the text says. Only a minor transitional detail is missing."
+    },
+    {
+      "propositionId": "lk-de295ba2-36d2-4202-ab97-a43c50bc7f52",
+      "inputSha256": "e246fba87c3598aa39321c8247cfc8c50c7e0b559f79e13813a86cd13a7986f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The open-question analysis of 3 December 2026 records an RSZ notice of 23 October 2026 (official guidance, not archived) that reportedly suspends, for removal activities only, the chain declaration, attendance registration and withholding duties of the Act of 15 May 2024. The proposition does not mention it. Under D-047877e9 guidance cannot change the default set by the Act in force, so the claims stay correct, but a reader comparing with RSZ practice would meet an unexplained conflict.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation: an RSZ notice of 23 October 2026 (guidance, not archived) is reported to suspend removals withholding duties under the Act of 15 May 2024; guidance does not change the statutory rule, which remains the default; archive the notice and, if it conflicts, record it in the open-question register for the company to decide.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54e582109b981e4c1ed91ad2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d8208a517e8d0226602b717",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e628128c617d74346879ad0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5fba820a0b29a2be5a4385d",
+          "outcome": "DUPLICATE",
+          "note": "Consolidated wording identical to art. 152 insertion."
+        },
+        {
+          "passageId": "p-380a85876ce192ad42e6f666",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-159be62291c5d2c48b943b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c302716a84d153a3d55b4b29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-995d9c210ad6d865ec04df83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-db6ec4e3-fb83-46d8-86e8-7ed2a1f06ab1": "40383de53ad75748b55ee25933a2a1e872aee9b589ca50facc3f0b144321ef31"
+      },
+      "unreadSources": [
+        "RSZ notice of 23 October 2026 on removals (guidance, not archived).",
+        "Royal decrees under Wage Protection Act art. 35/6/8 on transfer, imputation and refund of withheld sums (not archived; the proposition already states this)."
+      ],
+      "attestation": {
+        "propositionSha256": "e246fba87c3598aa39321c8247cfc8c50c7e0b559f79e13813a86cd13a7986f2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 35/6/8 covers only work in the removals sector (verhuissector), not construction; it reaches a construction company only if it engages removals contractors or also performs removals, as the proposition's limitation says.",
+        "blind": true
+      },
+      "notes": "Joint liability before/after listing, 65%/50% withholding with the express art. 30quinquies reference in both indents, FSO transfer, § 7 private-purpose exception and entry into force (art. 179 latest 1 July 2025, Justel footnote 01-07-2025) are entailed by the cited text. The second-pass correction is right: until chapter 12 (art. 30quinquies) is in force, at the latest 1 January 2027 (art. 204), only the 65% rate can apply; an art. 30bis obligation does not meet the 50% condition. Dependency target lk-db6ec4e3 is consistent."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 14
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

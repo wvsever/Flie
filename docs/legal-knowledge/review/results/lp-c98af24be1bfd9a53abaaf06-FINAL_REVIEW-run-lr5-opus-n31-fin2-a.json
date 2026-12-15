@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c98af24be1bfd9a53abaaf06",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n31-fin2-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d747d0f444cb730cf226d019d5a53f0a0a350d9a",
+  "startedAt": "2026-12-11T16:56:34Z",
+  "completedAt": "2026-12-11T16:59:42Z",
+  "assigned": [
+    "lk-1a606400-0e54-43f3-9350-d2153a74d1aa",
+    "lk-4d4ab8b5-b58c-4014-b585-84375b993535"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1a606400-0e54-43f3-9350-d2153a74d1aa",
+      "inputSha256": "32949bc4e6a78366930009e7941ba37bc0c1b15961db31d3781c3401530c9590",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "VLAREBO (flemish-vlarebo-2007, archived) art. 211 implements the art. 153 appeal: in the version from 6 December 2026 (Codex 1553785, passage p-09747c0604f598c2358fe659, listed by the publisher among future versions but with a SpecifiedDate start of 6 December 2026, so in force by publisher metadata) 'Het beroep, vermeld in artikel 146 en 153 van het Bodemdecreet, wordt met een ter post aangetekende zending betekend of tegen ontvangstbewijs afgegeven aan de Vlaamse Regering, per adres van de juridische dienst.' The version to 5 December 2026 (Codex 1106268, p-6dd40e711064aa0886ad8a63) required 'bij ter post aangetekende zending tegen ontvangstbewijs'. Art. 212 has the legal service examine admissibility. The record says the implementing rules on further documents and on a digital route were 'not read and unknown'; the archived implementing article was not consulted, so the addressee (the Government's legal service), the stricter pre-6-December-2026 form and the absence of a digital route in art. 211 are missing. Art. 211 prescribes no further documents beyond the copy of the decision, so the record's conditions are not contradicted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5", "e6"],
+          "proposedCorrection": "Add VLAREBO art. 211 (versions 1106268 and 1553785) as evidence: the appeal is sent by registered post or delivered against receipt to the Flemish Government at the address of its legal service; until 5 December 2026 registered post had to be 'tegen ontvangstbewijs'. State that the archived VLAREBO prescribes no further documents beyond the copy of the decision and names no digital route (other implementing rules not searched).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The quantity '30 days, counted from the start day under art. 4, § 1' leaves open whether the start day is itself the first of the thirty days. Art. 4, § 1 says the terms 'gaan ... in' on that day (the term begins on it), which reads as the start day being day one, so the thirtieth day is the 29th day after the start day (for example: start on Thursday 3 December, thirtieth day Friday 1 January, a legal holiday, so the term runs to midnight of Monday 4 January). An off-by-one reading can make an appeal inadmissible, so the count should be explicit; the record's statements are otherwise exact.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e7", "e11"],
+          "proposedCorrection": "In timing and quantities state: the start day set by art. 4, § 1 is the first day of the thirty-day term, so its last day is the 29th day after the start day, subject to the weekend/holiday rollover; mark this as the reading of 'gaan ... in' and give one worked example.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78dea8af94d7194f806eee93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-947cea77898d49958aee24c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d959765e9fd812090cc1a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5d0c1bcb437888ef9852571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts and the amending acts behind the future Codex versions (start 3000-01-01)"
+      ],
+      "attestation": {
+        "propositionSha256": "32949bc4e6a78366930009e7941ba37bc0c1b15961db31d3781c3401530c9590",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company is an interested party when OVAM points it, as operator of a permit-bound activity, user or owner of land, to a remediation duty or decides on its exemption or summons; it then may lodge this appeal.",
+        "blind": true
+      },
+      "notes": "All 11 quotes exact. Term counting checked: start day per mode of notification under art. 4, § 1 (1° first day after presentation, 2° third working day after posting unless proven otherwise, 3° day after receipt), expiry at midnight with weekend/holiday rollover; the Monday-to-Thursday and Sunday-to-Monday examples are correct. Two MINOR findings (VLAREBO art. 211 not consulted; day-one count not explicit)."
+    },
+    {
+      "propositionId": "lk-4d4ab8b5-b58c-4014-b585-84375b993535",
+      "inputSha256": "4e628b8f114424cc8da8a72c8dd16445c9fb94e0ccf6a0c4842d2c1ae9b0bd85",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "VLAREBO (flemish-vlarebo-2007, archived) art. 211 implements the art. 153 appeal: in the version from 6 December 2026 (Codex 1553785, passage p-09747c0604f598c2358fe659, listed by the publisher among future versions but with a SpecifiedDate start of 6 December 2026, so in force by publisher metadata) 'Het beroep, vermeld in artikel 146 en 153 van het Bodemdecreet, wordt met een ter post aangetekende zending betekend of tegen ontvangstbewijs afgegeven aan de Vlaamse Regering, per adres van de juridische dienst.' The version to 5 December 2026 (Codex 1106268, p-6dd40e711064aa0886ad8a63) required 'bij ter post aangetekende zending tegen ontvangstbewijs'. Art. 212 has the legal service examine admissibility. The record says the implementing rules on further documents and on a digital route were 'not read and unknown'; the archived implementing article was not consulted, so the addressee (the Government's legal service), the stricter pre-6-December-2026 form and the absence of a digital route in art. 211 are missing. Art. 211 prescribes no further documents beyond the copy of the decision, so the record's conditions are not contradicted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e6", "e7"],
+          "proposedCorrection": "Add VLAREBO art. 211 (versions 1106268 and 1553785) as evidence: the appeal is sent by registered post or delivered against receipt to the Flemish Government at the address of its legal service; until 5 December 2026 registered post had to be 'tegen ontvangstbewijs'. State that the archived VLAREBO prescribes no further documents beyond the copy of the decision and names no digital route (other implementing rules not searched).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The quantity '30 days, counted from the start day under art. 4, § 1' leaves open whether the start day is itself the first of the thirty days. Art. 4, § 1 says the terms 'gaan ... in' on that day (the term begins on it), which reads as the start day being day one, so the thirtieth day is the 29th day after the start day (for example: start on Thursday 3 December, thirtieth day Friday 1 January, a legal holiday, so the term runs to midnight of Monday 4 January). An off-by-one reading can make an appeal inadmissible, so the count should be explicit; the record's statements are otherwise exact.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e8", "e12"],
+          "proposedCorrection": "In timing and quantities state: the start day set by art. 4, § 1 is the first day of the thirty-day term, so its last day is the 29th day after the start day, subject to the weekend/holiday rollover; mark this as the reading of 'gaan ... in' and give one worked example.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4861674f5752aac13d119f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2be85c2c69ac81a0705d1c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c997bb60f1c5e309e620a24b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-947cea77898d49958aee24c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60d959765e9fd812090cc1a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5d0c1bcb437888ef9852571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77e160a1c0cd4549bcb8e9b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts and the amending acts behind the future Codex versions (start 3000-01-01)"
+      ],
+      "attestation": {
+        "propositionSha256": "4e628b8f114424cc8da8a72c8dd16445c9fb94e0ccf6a0c4842d2c1ae9b0bd85",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company is an interested party when OVAM points it, as operator of a permit-bound activity, user or owner of land, to a remediation duty or decides on its exemption or summons; it then may lodge this appeal.",
+        "blind": true
+      },
+      "notes": "All 12 quotes exact. Term counting under art. 4, § 1 stated correctly; the art. 155, § 1 full-appeal exception for parts decided as soil remediation expert is in the title; the § 3 scope is kept as unknown. Same two MINOR findings as the art. 11 record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 26.3,
+      "detail": "run once by the orchestrator at 6e174cb4c78aef12571b54bce14ba5d959bc8d13 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.9,
+      "detail": "run once by the orchestrator at 6e174cb4c78aef12571b54bce14ba5d959bc8d13 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 25
+  }
+}

@@ -1,0 +1,797 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-721438a86692d2cd1169436a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-7214-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d99298d21577cf4b6b81312dd31f9165aa90a6da",
+  "startedAt": "2026-12-12T00:15:22Z",
+  "completedAt": "2026-12-12T00:25:59Z",
+  "assigned": [
+    "lk-01cf4b2d-a259-4075-b9c4-f04be5839b7c",
+    "lk-06116ccd-4c63-45b6-a713-6ced03e0113a",
+    "lk-1e26acac-3b30-4ca8-a73c-cb650dca10af",
+    "lk-58bace81-94ed-48d3-acdc-9f162115f53b",
+    "lk-6d62c761-8987-439a-b6eb-4a9cfdd507a2",
+    "lk-ae17c398-4419-4c09-a0b3-60d657af0ef7",
+    "lk-a77c5244-0880-4e46-9f1f-5a1721a8707d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-01cf4b2d-a259-4075-b9c4-f04be5839b7c",
+      "inputSha256": "96e0470381487fc0f60ca1241792e821443af8aafe90aa3de4354aea3003e2c6",
+      "outputSha256": "e196a943b56d18413915f72778d5831bf4a19c28bc97b7245862b111c1e34a22",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-eddbca6c-957a-4b7f-8860-d5fe8cd2001c",
+        "lk-00f50b69-98a6-436a-ae73-c3bbc167de0e"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[review a f1] The record joins two independently amendable obligations of different articles: art. IX.1-19 (periodic maintenance and checks per manufacturer instructions, special checks after exceptional events, competent persons, written records for the inspector, proof of last check outside the company, EDTC checks for specific CPE) and art. IX.1-20 (information and instructions for workers and written instructions per CPE). Each has its own trigger and consequence and would be amended separately.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e7", "e8"],
+          "proposedCorrection": "Split into (a) art. IX.1-19 maintenance, checks, records and proof of last check, and (b) art. IX.1-20 information and written instructions; link both to this record as successors.",
+          "resolutionNote": "Verified in arts. IX.1-19 and IX.1-20: two articles with separate duties. Split into lk-eddbca6c-957a-4b7f-8860-d5fe8cd2001c (IX.1-19) and lk-00f50b69-98a6-436a-ae73-c3bbc167de0e (IX.1-20); original marked SPLIT.",
+          "resolutionEvidence": ["p-b54f46d8c81414dc87c6c8fe", "p-2a917575c2fb90896b6f865c"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[review a f2] The art. IX.1-20 part omits the minimum content of the information (conditions of use, foreseeable abnormal situations, lessons from experience) and § 2 (notes supplemented where needed by the prevention advisers for safety and occupational medicine and signed \"voor gezien\" by the head of the internal service).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "In the IX.1-20 successor, add the three minimum items of § 1 and the § 2 supplement and sign-off.",
+          "resolutionNote": "lk-00f50b69-98a6-436a-ae73-c3bbc167de0e lists the three § 1 minimum items and the § 2 supplement and 'voor gezien' signature.",
+          "resolutionEvidence": ["p-2a917575c2fb90896b6f865c"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[review b f1] The record joins two independently amendable obligations from two articles with different triggers: art. IX.1-19 (periodic maintenance and checks, special checks after exceptional events, written records, proof of last check outside the company, EDTC checks) and art. IX.1-20 (information and written instructions for workers). The LR5 atomicity probe requires a separate record for each.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e7", "e8"],
+          "proposedCorrection": "Split into (a) art. IX.1-19 maintenance, checks and records and (b) art. IX.1-20 information and written instructions, linked as successors of this record.",
+          "resolutionNote": "Same as review a f1: split into lk-eddbca6c-957a-4b7f-8860-d5fe8cd2001c and lk-00f50b69-98a6-436a-ae73-c3bbc167de0e.",
+          "resolutionEvidence": ["p-b54f46d8c81414dc87c6c8fe", "p-2a917575c2fb90896b6f865c"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[review b f2] Art. IX.1-20 sets minimum content for the information (conditions of use, foreseeable abnormal situations, lessons from experience) and § 2 requires the notes to be completed by the prevention advisers and signed 'voor gezien' by the head of the internal service; IX.1-19 § 3 leaves content and periodicity of EDTC checks to specific provisions. None of this is stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8", "e6"],
+          "proposedCorrection": "In the IX.1-20 successor list the three minimum items and the § 2 completion and 'voor gezien' signature; in the IX.1-19 successor state that EDTC check content and periodicity come from the specific provisions for that CPE.",
+          "resolutionNote": "lk-00f50b69-98a6-436a-ae73-c3bbc167de0e adds the minimum items and § 2; lk-eddbca6c-957a-4b7f-8860-d5fe8cd2001c adds that EDTC check content and periodicity come from the specific provisions (§ 3).",
+          "resolutionEvidence": ["p-2a917575c2fb90896b6f865c", "p-b54f46d8c81414dc87c6c8fe"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b54f46d8c81414dc87c6c8fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a917575c2fb90896b6f865c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00d99d26b4fac1c3b2f01f44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de9c96586444cd9b458b747b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into 2 atomic successors (schema 1.2.0, review null, SPLIT_FROM edges); original marked SPLIT with its text kept, a dated LR5 limitation added and its review set to null."
+    },
+    {
+      "propositionId": "lk-06116ccd-4c63-45b6-a713-6ced03e0113a",
+      "inputSha256": "a64a43e01410611f1c7c0121435fb5100aa2c389b9d79d93829f696502bcca77",
+      "outputSha256": "1323141a412e5705ecde834eac15434903833ca8ef31355ce004f1693912a875",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-df097191-2fa8-40d5-a63f-bec5055cd9aa",
+        "lk-3a9c88aa-7a62-43e2-980c-e65e2bf0f35e",
+        "lk-065097bf-9f3f-43ce-acb5-ca36382dd900",
+        "lk-becf57bd-ad68-4ec1-898f-6884ab4d78cb",
+        "lk-2100f673-04e9-455a-a614-13cd9878b0b7",
+        "lk-66967c4a-2c43-4501-8094-ca287970c5e8"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[review a f1] The record bundles the duties of four distinct actors: the principal or design project management (art. 16: appoint a design coordinator, ensure a plan before the site opens), the design coordinator (art. 18: plan and post-intervention file), the principal or execution/control project management (art. 20 organise coordination; art. 21 appoint an execution coordinator), contractors (art. 20 duty to cooperate) and the execution coordinator (art. 22: adapt plan and file, restrict access). The actor field names only the design coordinator while conditions hold other actors' own obligations.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e5", "e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Split per actor: art. 16 (principal or design project management), art. 18 (design coordinator), arts. 20-21 (principal or execution/control project management: organise coordination, appoint execution coordinator), art. 20 last sentence (contractors and others cooperate), art. 22 (execution coordinator). Keep the chapter V entry-into-force note on each.",
+          "resolutionNote": "Verified in arts. 16, 18, 20, 21 and 22: different actors. Split per actor and article: art. 16 lk-df097191-2fa8-40d5-a63f-bec5055cd9aa, art. 18 lk-3a9c88aa-7a62-43e2-980c-e65e2bf0f35e, art. 20 first para lk-065097bf-9f3f-43ce-acb5-ca36382dd900, art. 20 second para lk-becf57bd-ad68-4ec1-898f-6884ab4d78cb, art. 21 lk-2100f673-04e9-455a-a614-13cd9878b0b7, art. 22 lk-66967c4a-2c43-4501-8094-ca287970c5e8; chapter V entry into force (art. 101 note, 1 August 1999) kept on each.",
+          "resolutionEvidence": [
+            "p-bc8310875522ef3bcea8481b",
+            "p-6104fb9b5639815bbabaa8b6",
+            "p-4c4f195cb5b9b3c697127bad",
+            "p-e2ec9ad838dd4c69a257e8b2",
+            "p-7985bb57406b3351fcb0090e",
+            "p-9a83cb625698d79f2bc76141"
+          ],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[review a f2] Title says \"the principal appoints\"; art. 16 puts the design duty on the principal or the design project management and art. 21 on the principal, the execution project management or the control project management, with art. 23, 2° leaving the allocation to the King.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e6", "e11"],
+          "proposedCorrection": "Name the alternative actors as in arts. 16 and 21 and note that the royal decree allocates them.",
+          "resolutionNote": "lk-df097191-2fa8-40d5-a63f-bec5055cd9aa, lk-065097bf-9f3f-43ce-acb5-ca36382dd900 and lk-2100f673-04e9-455a-a614-13cd9878b0b7 name the alternative actors of arts. 16, 20 and 21 and the King's allocation under arts. 19, § 1, 3° and 23, 2°.",
+          "resolutionEvidence": [
+            "p-bc8310875522ef3bcea8481b",
+            "p-793166ac1a66d30500d4ce38",
+            "p-af47c08c9983f10f9ad4547d"
+          ],
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[review a f3] For a contractor the operative duties in the same chapter are arts. 25-28 and 31 (comply with and make subcontractors, self-employed and own workers comply with the measures under arts. 23, 5° and 24); they are not mentioned. The royal decree of 25 January 2001 is archived (royal-decree-2001-01-25) though the record calls it \"not read\".",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "Mention arts. 25-28 and 31 as linked contractor duties (or link their records) and correct the limitation to say the archived royal decree was not read in this package.",
+          "resolutionNote": "lk-becf57bd-ad68-4ec1-898f-6884ab4d78cb mentions the contractor duties of arts. 25-28 and 31 as related context; every successor says the royal decree of 25 January 2001 is archived but was not read for the record.",
+          "resolutionEvidence": ["p-ad174458d5a317071ed3249b", "p-4c4f195cb5b9b3c697127bad"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[review b f1] The record names the design coordinator as actor but puts other actors' own duties in conditions: the principal or design management must appoint a coordinator and ensure a plan exists before opening (art. 16), the principal or execution management must appoint an execution coordinator (art. 21), contractors must cooperate (art. 20, second para) and the execution coordinator must adapt the plan and file and restrict site access (art. 22, 3° and 6°). These are separate obligations with different actors, not prerequisites of the design coordinator's duty, so the Boolean structure is wrong and the title suggests one actor carries them all.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Split into: art. 16 (principal or design management: appoint design coordinator, plan before opening); art. 18 (design coordinator: plan and post-intervention file); art. 20 (coordination organised by the principal or execution/control management; contractors' duty to cooperate); art. 21 (appoint execution coordinator); art. 22 (execution coordinator's tasks, including plan/file adaptation and access to authorised persons). Keep the arts. 19/23 delegations and the art. 101 entry into force as shared limitations or timing.",
+          "resolutionNote": "Same as review a f1; the contractors' cooperation is now its own obligation with a DEPENDS_ON edge to the art. 20 first-paragraph successor, and the execution coordinator's tasks are no longer conditions.",
+          "resolutionEvidence": ["p-4c4f195cb5b9b3c697127bad", "p-7985bb57406b3351fcb0090e"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[review b f3] Art. 18 begins with 'inzonderheid' and lists three tasks, so the list is not exhaustive. The first task, coordinating the application of art. 17 (the general prevention principles during design), is left out.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add art. 18, 1° and say the list is non-exhaustive.",
+          "resolutionNote": "lk-3a9c88aa-7a62-43e2-980c-e65e2bf0f35e adds task 1° (coordinate art. 17) and states that the 'inzonderheid' list is non-exhaustive; lk-66967c4a-2c43-4501-8094-ca287970c5e8 does the same for art. 22.",
+          "resolutionEvidence": ["p-6104fb9b5639815bbabaa8b6", "p-7985bb57406b3351fcb0090e"]
+        },
+        {
+          "id": "f6",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[review b f2] The record calls the royal decree of 25 January 2001 'not read', but it is archived (royal-decree-2001-01-25). Under arts. 19 and 23 that decree decides which sites need a coordinator, plan and file, and who carries the duties.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Link the existing propositions on royal-decree-2001-01-25 as dependencies, or name it as an explicit unresolved dependency rather than calling it unread.",
+          "resolutionNote": "The limitation now names royal-decree-2001-01-25 as archived but not read for these records, an explicit unresolved dependency; no typed edges to its propositions were added because the specific provisions were not verified in this session.",
+          "resolutionEvidence": ["p-793166ac1a66d30500d4ce38", "p-af47c08c9983f10f9ad4547d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6104fb9b5639815bbabaa8b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc8310875522ef3bcea8481b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2ec9ad838dd4c69a257e8b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c4f195cb5b9b3c697127bad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7985bb57406b3351fcb0090e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-793166ac1a66d30500d4ce38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af47c08c9983f10f9ad4547d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d7bdb788b214917922b566a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a83cb625698d79f2bc76141",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad174458d5a317071ed3249b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8ea2f964374b7dad2e0b86b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae825204d1a7aa846ce0439",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58d47721646ab0a598ada710",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-275e1c909dcda59ab5456b44",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into 6 atomic successors (schema 1.2.0, review null, SPLIT_FROM edges); original marked SPLIT with its text kept, a dated LR5 limitation added and its review set to null."
+    },
+    {
+      "propositionId": "lk-1e26acac-3b30-4ca8-a73c-cb650dca10af",
+      "inputSha256": "934b2b0af05274b92a08f0bf3bad6874ba10501d72c9556411ab4d44f899ccea",
+      "outputSha256": "67329d71f4094832230a095e05736a872be33e38027f03ae9a7269da50bf0813",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-cae3745b-3bc2-4571-87b1-69eaf73a44b0",
+        "lk-deb1178f-c50d-4c9d-a04a-fae77829c236"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[review a f1] Art. 6bis lays two obligations on different actors with different triggers: the employer in whose undertaking the work is done must use a recognised undertaking (first paragraph), and the employer that performs the work must itself be recognised (second paragraph). The record merges them into one actor and action.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) commissioning employer: use a recognised undertaking; (b) performing employer: hold recognition; keep the delegation to the King and the 1 January 2005 insertion date on both.",
+          "resolutionNote": "Verified in art. 6bis: paragraph 1 binds the employer in whose undertaking the work is done, paragraph 2 the performing employer. Split into lk-cae3745b-3bc2-4571-87b1-69eaf73a44b0 and lk-deb1178f-c50d-4c9d-a04a-fae77829c236; insertion date (1 January 2005) on both; non-member edge from lk-a77c5244 retargeted to lk-deb1178f-c50d-4c9d-a04a-fae77829c236.",
+          "resolutionEvidence": ["p-3ab1e924d89b64a881e5081a"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[review a f2] \"Significant amounts\" and the recognition procedure are set in the Code on well-being at work asbestos title, which is archived (wellbeing-at-work-code-2017, with the amending royal decree of 19 December 2025 also archived); the record says it was not read, so the trigger threshold is unresolved.",
+          "resolution": "BOUNDED",
+          "evidenceIds": [],
+          "proposedCorrection": "Link or read the Code asbestos provisions on recognition and the work that can release significant amounts of asbestos, as amended by the royal decree of 19 December 2025, and state the trigger they set.",
+          "resolutionNote": "Read Code arts. VI.4-1, 2° and VI.4-2 (as amended by the royal decree of 19 December 2025): they repeat 'belangrijke hoeveelheden' without a quantity and require recognition for the work of art. 6bis; the successors' limitations say so and point to lk-a77c5244 and lk-4c98ce56. No threshold was found, so it stays unknown.",
+          "resolutionEvidence": ["p-8662a5687d6e965715d351ce", "p-4f0a5af4af88f5c5d4aff43c"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[review b f1] Art. 6bis has two duties for two actors. Paragraph 1: an employer for which such work is done in its undertaking must call on a recognised undertaking. Paragraph 2: an employer that itself performs the work must be recognised. The actor field merges both. The action cites only e2 but also states the paragraph 1 duty, which is evidenced by e1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) the client employer's duty to use a recognised undertaking (e1) and (b) the performing employer's duty to be recognised (e2), with the recognition and extension delegations as shared limitations.",
+          "resolutionNote": "Same as review a f1: lk-cae3745b-3bc2-4571-87b1-69eaf73a44b0 cites only the first paragraph, lk-deb1178f-c50d-4c9d-a04a-fae77829c236 only the second.",
+          "resolutionEvidence": ["p-3ab1e924d89b64a881e5081a"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[review b f2] The 'condition' is a power given to the King (to set recognition conditions and, by decree deliberated in the Council of Ministers, to extend the duty). It is not a prerequisite for the duty to apply.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Move it to limitations or a dependency note, and mention the Council of Ministers requirement for an extension.",
+          "resolutionNote": "The King's powers, including the Council of Ministers requirement for an extension, are now a limitation in both successors, not a condition.",
+          "resolutionEvidence": ["p-3ab1e924d89b64a881e5081a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ab1e924d89b64a881e5081a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c984489b05c2b8df2b5ed20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3b004e1ab151490adc1c667",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8662a5687d6e965715d351ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f0a5af4af88f5c5d4aff43c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into 2 atomic successors (schema 1.2.0, review null, SPLIT_FROM edges); original marked SPLIT with its text kept, a dated LR5 limitation added and its review set to null."
+    },
+    {
+      "propositionId": "lk-58bace81-94ed-48d3-acdc-9f162115f53b",
+      "inputSha256": "4934ade1254ae0cb1cf2beba9a3ab8bb88af0a9f66545f0327c96bb498b2f9d5",
+      "outputSha256": "9afe156ccb0cabcf260bd3f920597d757dacb435d805857d9573469614b8c7bf",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-744a41ec-86d2-4a8c-9fd1-f9e313f4fdef",
+        "lk-d74305e6-b6df-4265-b0f9-9b6873030461"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[review a f1] The actor adds the § 2 undertakings on adjacent or neighbouring workplaces in one building, but the action gives them the full § 1 duties (cooperate on well-being measures, coordinate, exchange information on risks and first aid, fire and evacuation). § 2 only requires them to cooperate and coordinate on the use and, where relevant, management of the shared equipment and access, evacuation or rescue facilities; it imposes no information duty. Different actor and trigger, so it is also an atomicity defect.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Restrict this record to § 1 (undertakings active at the same workplace where workers work) and create a separate record for § 2 with its narrower duty; mention the King's power under § 3.",
+          "resolutionNote": "Verified: § 2 only requires cooperation and coordination on the use and management of shared equipment and facilities, with no information duty. Split into lk-744a41ec-86d2-4a8c-9fd1-f9e313f4fdef (§ 1) and lk-d74305e6-b6df-4265-b0f9-9b6873030461 (§ 2); § 4 exception and § 3 power on both.",
+          "resolutionEvidence": ["p-6df9a80ffa65e9559281e9fc"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[review b f1] The actor includes the § 2 undertakings (adjacent or neighbouring workplaces in one building with shared equipment or access, evacuation or rescue facilities). The action then gives them all the § 1 duties (cooperation on well-being measures, coordination, and mutual information on risks, first aid, fire-fighting and evacuation). Under § 2 they must only cooperate and coordinate on the use and, where relevant, the management of the shared equipment and facilities. The scope of § 2 is therefore overstated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Limit this record to § 1 (same workplace), and create a successor for § 2 with its narrower duty. The § 4 exception applies to both.",
+          "resolutionNote": "Same as review a f1: lk-d74305e6-b6df-4265-b0f9-9b6873030461 records the narrower § 2 duty.",
+          "resolutionEvidence": ["p-6df9a80ffa65e9559281e9fc"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[review b f2] § 3 lets the King set how the information is given and the detailed rules for cooperation and coordination. This is not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the § 3 delegation as a limitation.",
+          "resolutionNote": "The § 3 delegation is a limitation in both successors.",
+          "resolutionEvidence": ["p-6df9a80ffa65e9559281e9fc"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6df9a80ffa65e9559281e9fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3b004e1ab151490adc1c667",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0c2fe3c6d800b124d3f9be8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into 2 atomic successors (schema 1.2.0, review null, SPLIT_FROM edges); original marked SPLIT with its text kept, a dated LR5 limitation added and its review set to null."
+    },
+    {
+      "propositionId": "lk-6d62c761-8987-439a-b6eb-4a9cfdd507a2",
+      "inputSha256": "a715a091df7ee089e94b2f3a86a9a6805da6e0c20ca003e7a1a95c8394cd68d8",
+      "outputSha256": "0b37ed4f2d0fb1c35599c8fbf0096d4d7bd861815e7106472c28639173cae5d2",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-ae00e934-09d6-4380-9376-fcafc3df0624",
+        "lk-108078b3-fac7-4d31-a02e-d41ebea25fdf",
+        "lk-08a92606-5648-4f8a-9d6f-f45694b72200"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[review a f1] The title and action say every serious work accident must be reported immediately. The King's criteria are archived in the Code: art. I.6-2 defines a serious accident (death; or an accident linked to a listed deviation or object causing either permanent injury or a listed temporary injury), and art. I.6-3 limits the immediate notification to the inspectorate to accidents under I.6-2, 1° and 2°, a) (fatal or permanent injury), by a technologically suitable means with listed data. Accidents with only a listed temporary injury are serious (investigation and report within ten days) but are not subject to immediate notification. The record left these criteria unread and so overstates the reporting trigger.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e6"],
+          "proposedCorrection": "Read and cite Code arts. I.6-2 and I.6-3: immediate notification only for fatal and permanent-injury serious accidents, with the content required by I.6-3; the investigation and ten-day report apply to all serious accidents under I.6-2.",
+          "resolutionNote": "Verified in Code arts. I.6-2 and I.6-3: immediate notification only for accidents under I.6-2, 1° and 2°, a). lk-ae00e934-09d6-4380-9376-fcafc3df0624 states that trigger, the means and the required data, and that temporary-injury serious accidents are not notified under I.6-3; lk-108078b3-fac7-4d31-a02e-d41ebea25fdf applies the investigation and ten-day report to all I.6-2 accidents.",
+          "resolutionEvidence": [
+            "p-9cf3691478be5d4e346367b6",
+            "p-3f877ed8226495ca3167a7f1",
+            "p-b3e53353226c6835eeca06fd"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[review a f2] The record merges three obligations with different actors and triggers: immediate notification by the victim's employer (art. 94nonies, Code I.6-3), investigation and detailed report within ten days by the victim's employer (art. 94ter § 1), and the joint duty of all employers, contractors, subcontractors and others on chapter IV or V workplaces (art. 94ter § 2) with contract clauses (art. 29 agreement on sites).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e8"],
+          "proposedCorrection": "Split into notification (94nonies/I.6-3), investigation and report (94ter § 1, I.6-4 to I.6-6) and shared-workplace cooperation (94ter § 2); link as successors.",
+          "resolutionNote": "Split into notification lk-ae00e934-09d6-4380-9376-fcafc3df0624 (art. 94nonies, I.6-3; DEPENDS_ON lk-f9a7bb47), investigation and report lk-108078b3-fac7-4d31-a02e-d41ebea25fdf (art. 94ter, §§ 1, 3, 4; I.6-4, I.6-6) and shared-workplace cooperation lk-08a92606-5648-4f8a-9d6f-f45694b72200 (art. 94ter, § 2).",
+          "resolutionEvidence": [
+            "p-b6c49241c4edcebdf3bb9d82",
+            "p-b3e53353226c6835eeca06fd",
+            "p-9142c973ab519ae51f0a8330",
+            "p-6a5754650798b90d9916b142"
+          ],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[review a f3] Art. 94septies (duty to cooperate with prevention advisers or the expert, and conservatory measures taken on temporary or mobile sites by or under the execution project management) is in the same chapter and directly relevant to construction sites, but is not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Mention or link art. 94septies in the shared-workplace successor.",
+          "resolutionNote": "lk-08a92606-5648-4f8a-9d6f-f45694b72200 mentions art. 94septies (cooperation with the investigators; conservatory measures by the execution project management on temporary or mobile sites) as a related duty.",
+          "resolutionEvidence": ["p-6bcea3418e5f38dc5d54386b"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[review b f1] Art. 94nonies requires immediate notification only of serious accidents 'dat aan de door de Koning vastgestelde criteria voldoet'. Code art. I.6-3 (archived) limits immediate notification to the accidents in art. I.6-2, 1° and 2°, a): fatal accidents, and accidents with permanent injury linked to a listed deviation or object. Serious accidents with only a listed temporary injury (I.6-2, 2°, b) still need investigation and a detailed report but no immediate notification. The title and action ('Report every serious work accident ... immediately') therefore overstate the notification duty. I.6-3 also sets the method (a technologically appropriate means) and the required content (employer name and enterprise number, victim, date, place, presumed consequences, short description).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e6"],
+          "proposedCorrection": "Base the notification trigger on Code arts. I.6-2 and I.6-3: death, or permanent injury with a listed deviation or object. Exclude temporary-injury serious accidents from immediate notification, and add the I.6-3 method and content.",
+          "resolutionNote": "Same as review a f1.",
+          "resolutionEvidence": ["p-9cf3691478be5d4e346367b6", "p-3f877ed8226495ca3167a7f1"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[review b f2] The record joins three obligations with different actors and triggers: immediate notification by the victim's employer (art. 94nonies and I.6-3); investigation and a detailed report within ten days by the victim's employer (art. 94ter § 1, I.6-4 and I.6-5); and the joint duty on chapter IV or V workplaces of all parties involved to cooperate and send the report to all of them (art. 94ter § 2). The provisional report (I.6-6) belongs to the report duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e9"],
+          "proposedCorrection": "Split into notification, the report under § 1, and joint investigation and report on shared or construction workplaces under § 2. Link the conservatory-measures duty of art. 94septies § 2 (on construction sites, the execution project management) as a related record.",
+          "resolutionNote": "Same as review a f2; I.6-6 stays with the report duty.",
+          "resolutionEvidence": ["p-b6c49241c4edcebdf3bb9d82", "p-6a5754650798b90d9916b142"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f6",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "[review b f3] The timing entry says the chapter is 'in force 1 January 2005' and also that 'the King sets the entry into force'. Section 7 (art. 94nonies) and art. 94ter carry Justel markers of 1 January 2005, and art. 94bis one of 1 July 2003. Art. 94octies, 5° is a power to set dates, and no date set under it is cited. The two statements should be reconciled.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e14"],
+          "proposedCorrection": "Give the marker date for each article and state that no separate royal decree on entry into force was verified.",
+          "resolutionNote": "Each successor gives the Justel marker of its own article (94nonies and 94ter: 1 January 2005; 94ter's reference to art. 9 from 2 August 2007); E2 states that no date set under art. 94octies, 5° was verified.",
+          "resolutionEvidence": [
+            "p-b3e53353226c6835eeca06fd",
+            "p-b6c49241c4edcebdf3bb9d82",
+            "p-bf01e4f270abdd14d1ea32d1"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b3e53353226c6835eeca06fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6c49241c4edcebdf3bb9d82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dad03413d7ef4f0ccb5e0e52",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a5754650798b90d9916b142",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf01e4f270abdd14d1ea32d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bcea3418e5f38dc5d54386b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cdc090040ed14f3b996c1c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-388743e58a22f1bc8bcdb98f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65f701d9b9cb30a504674285",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60267084e562c3e2a29c67f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f375e4679b69ade79c4434f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cf3691478be5d4e346367b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f877ed8226495ca3167a7f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9142c973ab519ae51f0a8330",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into 3 atomic successors (schema 1.2.0, review null, SPLIT_FROM edges); original marked SPLIT with its text kept, a dated LR5 limitation added and its review set to null."
+    },
+    {
+      "propositionId": "lk-ae17c398-4419-4c09-a0b3-60d657af0ef7",
+      "inputSha256": "7c209b545513d5522e0c107f8e8f1b55f6c5c0c5e9fbc938b4b0440d94baf1fd",
+      "outputSha256": "77524ff75028efd8df6e08f5d7d153381594eca6745a076c625a955395b95940",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "successorIds": [
+        "lk-9a41d914-6244-4dbf-8912-6f00d4878111",
+        "lk-c1b77fef-a360-4e2d-8f71-e555e5558a05",
+        "lk-414be885-3f13-4380-a80f-c2229376c6fc"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[review a f1] The record mixes a model connection regulation (contractual conditions approved by CWaPE, sections IV.k, VIII.c, VII.d) with the binding R.T. GAZ (Walloon government decree, arts. 99 and 100). Art. 100 has its own trigger (non-conformity with the R.T. GAZ causing damage or nuisance to the GRD or other users), its own deadline set by the GRD, a registered formal notice and a ten-working-day interruption right; it is not a condition of the regulation's conformity duty but a separate statutory obligation of higher authority. Art. 99 § 1 (pre-1 December 2004 installations) is an exception to R.T. GAZ conformity, and its relation to the contractual duty is admitted to be unsettled.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split: (a) R.T. GAZ art. 100 as its own binding obligation with art. 99 § 1 as its exception (and add art. 100 § 1 shortening on request of injured users and good-faith negotiation); (b) the regulation IV.k/VIII.c conformity duty with the GRD's disconnection or suspension right as consequence; record the authority difference.",
+          "resolutionNote": "Verified: art. 100 is binding R.T. GAZ with its own trigger, deadline, notice and interruption; art. 99, § 1 is its exception. Split into contractual lk-9a41d914-6244-4dbf-8912-6f00d4878111 (IV.k, VIII.c), binding lk-c1b77fef-a360-4e2d-8f71-e555e5558a05 (art. 100 with § 1 shortening and good-faith negotiation, art. 99, § 1 exception) and the VII.d notice lk-414be885-3f13-4380-a80f-c2229376c6fc.",
+          "resolutionEvidence": [
+            "p-2334025e7b01506b7593ae38",
+            "p-99ab236dafb925380e36e58b",
+            "p-af5a13140ca2359189496037",
+            "p-f443b0cd4173d649f7cbee85",
+            "p-f4a1d964c898aff9ed9a0a95"
+          ],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[review a f2] VII.d is a notice (\"L'attention de l'URD ... est attirée\") that the network user, as employer and professional user, is supposed to master and respect the safety rules applying to its installations and that the GRD cannot guarantee it against resulting liability. It is neither a condition of the conformity duty nor an obligation of the regulation; the title presents it as an expectation-based duty. Likewise the GRD disconnection or suspension right is a consequence, not an exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e1", "e2"],
+          "proposedCorrection": "Move VII.d to limitations or a separate informational note (no new obligation); recast the GRD right in IV.k and VIII.c as a consequence of non-compliance rather than an exception.",
+          "resolutionNote": "VII.d is recorded as an information notice of kind 'reference' in lk-414be885-3f13-4380-a80f-c2229376c6fc; in lk-9a41d914-6244-4dbf-8912-6f00d4878111 the GRD's disconnection or suspension right is stated as a consequence of non-compliance, not an exception.",
+          "resolutionEvidence": [
+            "p-c3559a434cb36770f19725d4",
+            "p-2334025e7b01506b7593ae38",
+            "p-99ab236dafb925380e36e58b"
+          ],
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[review b f1] The record joins provisions from two instruments of different authority. The first is the CWaPE-approved connection regulation (contractual): IV.k and VIII.c on conformity works and disconnection or suspension, and the VII.d notice. The second is the Walloon R.T. GAZ decree (binding), arts. 99 and 100. Art. 100 has its own trigger (non-conformity with the R.T. GAZ that causes damage or nuisance), its own deadline mechanism (a period set by the GRD, a registered formal notice, then interruption after ten working days) and its own cost rule. It is entered as a 'condition'. Art. 99 § 1, the pre-1 December 2004 grandfathering, is an exception to R.T. GAZ conformity, but it is attached to the contractual duty on protection of persons and property, so the logic is wrong. The GRD's power to disconnect or suspend is a remedy, not an exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into (a) the contractual URD conformity duty with the GRD disconnection or suspension remedy (IV.k, VIII.c), (b) R.T. GAZ art. 100 with its deadline, formal notice and interruption, with art. 99 § 1 as its exception, and (c) the VII.d notice as an information record without an independent duty. Also record that § 1 of art. 100 lets injured URDs ask for a shorter period, which the parties negotiate in good faith.",
+          "resolutionNote": "Same as review a f1.",
+          "resolutionEvidence": [
+            "p-af5a13140ca2359189496037",
+            "p-f4a1d964c898aff9ed9a0a95",
+            "p-c3559a434cb36770f19725d4"
+          ],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[review b f2] VIII.c, which is cited (p-de276f42559add4c0b62e38b), also requires the URD to give a work permit ('autorisation de travail') to whoever maintains the appliances. That is directly relevant to contractors who work on such installations, and it is not recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a separate record or a limitation noting the URD's work-permit duty in VIII.c.",
+          "resolutionNote": "lk-9a41d914-6244-4dbf-8912-6f00d4878111 has a limitation quoting the VIII.c work-permit sentence (p-de276f42559add4c0b62e38b); no separate record was created.",
+          "resolutionEvidence": ["p-de276f42559add4c0b62e38b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2334025e7b01506b7593ae38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99ab236dafb925380e36e58b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3559a434cb36770f19725d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af5a13140ca2359189496037",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad42a56c0659fab59dd9e1fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cd70462400670c5012fb18f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f443b0cd4173d649f7cbee85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a1d964c898aff9ed9a0a95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0272cff2c6afc453f32f4a51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2271aa708929aba8d8290710",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de276f42559add4c0b62e38b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-258e6d52c00040df850d076f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c208382b045bcc819b7d6e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b076a30d27b4784040e133c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95a74b485ddf6f0a386e5a9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e687cbb9a8da0abcfae7fb38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-263c0b51e916e4f7cb7fca87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb06f21f46cc69c17760c92f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb5aaed3bbdf1c65eb3ec1e0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Split into 3 atomic successors (schema 1.2.0, review null, SPLIT_FROM edges); original marked SPLIT with its text kept, a dated LR5 limitation added and its review set to null."
+    },
+    {
+      "propositionId": "lk-a77c5244-0880-4e46-9f1f-5a1721a8707d",
+      "inputSha256": "b8a65642a085c73b6c9e1b89ce02deb084fbd6149b5a1b192384fc099fd80cce",
+      "outputSha256": "e8776ced29f49da584514d55210d0e3208b4e842dafc963766cadbba5d29d7cc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [],
+      "notes": "Graph maintenance only: the DEPENDS_ON edge that pointed at lk-1e26acac (split in this run) now points at its successor lk-deb1178f-c50d-4c9d-a04a-fae77829c236. No wording changed. Item added by the orchestrator so the revision chain is recorded.",
+      "passages": []
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21,
+      "detail": "exit 0; 6464 propositions; 75 pre-existing version-status or graph warnings, none on the edited or new records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6464 records, 430 edges: 0 errors, 4 warnings (UNRESOLVED_REFERENCES on non-member records), 0 dependency cycles; register 0 errors, 0 warnings"
+    }
+  ],
+  "effort": {
+    "toolCalls": 70
+  },
+  "notes": "Findings of INITIAL reviews run-lr5-opus-w3-7214-a and -b verified against the archived texts; none dismissed. 18 successors created. Only non-member edit: lk-a77c5244-0880-4e46-9f1f-5a1721a8707d DEPENDS_ON retargeted from the split lk-1e26acac to its successor lk-deb1178f-c50d-4c9d-a04a-fae77829c236 (its review was already null). Existing lk-f9a7bb47 (Code art. I.6-3) reused via DEPENDS_ON, not duplicated."
+}

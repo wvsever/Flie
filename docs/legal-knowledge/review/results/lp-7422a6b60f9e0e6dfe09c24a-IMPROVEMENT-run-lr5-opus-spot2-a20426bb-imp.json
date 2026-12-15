@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7422a6b60f9e0e6dfe09c24a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-spot2-a20426bb-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e21e2f628bc7660545e52edaea4a1bd12fe6be8f",
+  "startedAt": "2026-12-11T22:20:31Z",
+  "completedAt": "2026-12-11T22:22:21Z",
+  "assigned": ["lk-44b538b8-f7ee-4d5f-8d4d-6da301ee38c1"],
+  "items": [
+    {
+      "propositionId": "lk-44b538b8-f7ee-4d5f-8d4d-6da301ee38c1",
+      "inputSha256": "162d67f62370fe1aa9c04255be563db5c8e4b0055d9d261583140f5f43583de2",
+      "outputSha256": "3fb6ad3565cb752dfa1b3f0be9282ae1ac05f77ee2ac0571e85ef67db912649e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Actor drops the 'tijdens het semester van inwerkingtreding' qualifier for starters and title/actor omit the art. 23bis/1-23bis/2 scope (companies subject to Belgian corporate or non-resident tax performing art. 30bis, § 1, 1°, a) works; self-employed persons performing such works).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Narrow actor and title to the art. 23bis/1 and 23bis/2 scope and the semester-of-entry-into-force starters; cite the scope passages.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Actor, title and conditions now state the art. 23bis/1 and 23bis/2 scope and the starters-during-the-semester qualifier; scope passages cited as e3-e6.",
+          "resolutionEvidence": [
+            "p-5294aead765ac16d3fcd1313",
+            "p-ab88a441f6e72d3673616af4",
+            "p-79e03f34c9e05ef215393aee"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Title and actor read as all companies with working partners and all self-employed persons with helpers; arts. 23bis/1 and 23bis/2 of royal decree no. 38 limit the registration to companies subject to Belgian corporate or non-resident tax performing art. 30bis, § 1, 1°, a) works and to self-employed persons performing such works, with entry in the KBO. Fails the SELF_CONTAINED probe.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Limit actor and title to the art. 23bis/1 and 23bis/2 scope, cite those articles, state the KBO destination, add definitions as conditions, state the historical 31 December 2024 deadline as inference; consider splitting §§ 1 and 2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived consolidation of royal decree no. 38 (arts. 23bis/1 and 23bis/2, inserted by arts. 69-70 of the Programme Act, Justel in force 1 July 2024). Actor, title, action (KBO) and three conditions corrected; e3-e6 quote the scope; DEPENDS_ON added to lk-eaed5143 (art. 23bis/1: definitions, data items, ordinary timing) and lk-e56a6027 (art. 23bis/2). Possible royal extension to other sectors recorded as unknown; negative scenario added. Not split: one transitional trigger and deadline, historical rule; justification in limitations.",
+          "resolutionEvidence": [
+            "p-ab88a441f6e72d3673616af4",
+            "p-79e03f34c9e05ef215393aee",
+            "p-b0609055748760742e101aa4",
+            "p-5294aead765ac16d3fcd1313"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5294aead765ac16d3fcd1313",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab88a441f6e72d3673616af4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79e03f34c9e05ef215393aee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0609055748760742e101aa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9a192b1149e2e4c883e550f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd19196207bd85e22342d353",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-85e730cb-2391-4fba-b812-63f2c58e0cab": "f0cf27efc7fc5af078eebe27511a02037b5577ec8f17cb232d084d9c5f79ce18",
+        "lk-eaed5143-e23d-4a30-8b76-016ae9e6b671": "70f0b50024fbac1ee38f112ab307f67f6fdf1f5a48790d644050071e8a420070",
+        "lk-e56a6027-9a83-4511-8447-c6457d227bc3": "756c6ac284e672f2ad9351627f28c69235debbddb9575304a405f9d0f671073a"
+      },
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: scope narrowed to arts. 23bis/1-23bis/2 of royal decree no. 38 (art. 30bis construction works), starters qualifier restored, scope evidence and DEPENDS_ON edges added, review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": { "toolCalls": 14 }
+}

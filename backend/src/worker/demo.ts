@@ -1,3 +1,5 @@
+import type { ReviewerDeps } from '../application/demo-reviewers';
+import type { IssuedSession } from '../application/identity';
 import type { Env } from './env';
 
 /**
@@ -29,6 +31,18 @@ export const DEMO_DISABLED = 'demo-disabled';
 export type DemoMode = 'none' | 'public' | 'authenticated' | 'misconfigured';
 
 let demoEntry = false;
+
+type CiExchange = (env: Env, request: Request, deps: ReviewerDeps) => Promise<IssuedSession | null>;
+let ciExchange: CiExchange | null = null;
+
+/** Registered only by demo-entry.ts, never by the normal Worker or Node host. */
+export function registerDemoCiSignIn(exchange: CiExchange): void {
+  ciExchange = exchange;
+}
+
+export function demoCiSignIn(env: Env): CiExchange | null {
+  return demoEntry && env.DEMO_CI_REPOSITORY && env.DEMO_CI_REPOSITORY_ID ? ciExchange : null;
+}
 
 /**
  * Called by the demo Worker's own entry (`demo-entry.ts`), the deployment guard for the

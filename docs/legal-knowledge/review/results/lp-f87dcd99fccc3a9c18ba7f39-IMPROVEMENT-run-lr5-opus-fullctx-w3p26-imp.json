@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f87dcd99fccc3a9c18ba7f39",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w3p26-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "612580d355c70007d8a7f6ca9d0ea61421a2e601",
+  "startedAt": "2026-12-11T23:26:48Z",
+  "completedAt": "2026-12-11T23:29:46Z",
+  "assigned": ["lk-cec56ed6-a256-4e25-8a79-29a19e5f77d6"],
+  "items": [
+    {
+      "propositionId": "lk-cec56ed6-a256-4e25-8a79-29a19e5f77d6",
+      "inputSha256": "9347d1f5eb24a99125cc6d4671c2d4f55e7cf20ad57922b918898a779c8c7127",
+      "outputSha256": "27965f26dd88969ddbb95864b6512c2a0e4601d7bd6e2548cf87531dcf118ae5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The title, action and quantities give 'eight hours a day or 40 hours a week' as the normal working-time limit. The archived FOD WASO guidance (fod-waso-working-time-and-reduction, section 'De wettelijke vermindering van de arbeidsduur tot 38 uur') states that since 1 January 2003 the maximum weekly working time is reduced to 38 hours by the Act of 10 August 2001 on reconciling employment and quality of life, either as an average over a reference period with compensating rest days or as an effective 38 hours, and that for companies without a 38-hour arrangement on 1 January 2003 it became 38 hours effective by law. Art. 19 itself still reads 40 in the consolidation because the reduction sits outside the Labour Act. The record does not mention it (only lower limits by collective agreement under art. 28). A company configuring a 40-hour weekly norm from this record without compensating rest days (e.g. the PC 124 ADV days) would understate exceedances and overtime. The binding 2001 Act is not archived, so the 38-hour rule rests here on guidance and must be stated as unverified, not as the record's own law.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep the art. 19 quotes, but retitle as 'Labour Act art. 19 text: 8 hours a day or 40 hours a week (weekly limit reduced to 38 hours by the Act of 10 August 2001, not archived); working time is time at the employer's disposal'. Add a limitation: FOD WASO guidance (not law) reports that since 1 January 2003 the maximum weekly working time is 38 hours under the Act of 10 August 2001, as an average with compensating rest days or as an effective weekly limit; the Act was not archived or read; archive it and add a dependency before using 40 hours as a weekly limit. Also note art. 3, \u00a7 3 (managerial or trust positions designated by the King, domestic workers, sales representatives are outside section 2) and RD 213 art. 7 (construction: art. 19 limits may be exceeded by up to 180 hours a calendar year).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against the archived FOD WASO guidance passage (38-hour reduction since 1 January 2003 by the Act of 10 August 2001). Title and quantities now qualify the 40-hour weekly figure, the guidance is cited as e7 (INSTRUCTION, not law), a limitation states the 2001 Act is not archived and the 38-hour figure is unverified, and the Act is recorded as an unresolved DEPENDS_ON. Art. 3 exclusions and RD 213 art. 7 added as exceptions.",
+          "resolutionEvidence": ["e7", "p-5096c8720dbebb96c8c05841", "e5", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title, action and quantities present 8 hours a day or 40 hours a week as the working-time limit. Art. 19 still reads 40 hours in the archived Justel text, but the Act of 10 August 2001 on reconciling employment and quality of life reduced the maximum weekly working time to 38 hours from 1 January 2003 (either effectively 38 hours, or a higher effective week, e.g. 40 hours, averaged down to 38 hours by extra rest days; companies that had not reduced it by that date were brought to 38 hours effective by operation of law). This is stated in the archived FOD WASO guidance (fod-waso-working-time-and-reduction, 'De wettelijke vermindering van de arbeidsduur tot 38 uur': 'Sinds 1 januari 2003 is de maximale wekelijkse arbeidsduur verminderd tot 38 uur ingevolge de wet van 10 augustus 2001'). The 2001 Act itself is not archived. A company reading this record would treat 40 effective hours every week as the general lawful weekly limit, which is wrong unless the reduction to an average of 38 hours is realised through rest days (as in PC 124, see lk-68bff9be-2200-4e42-b2a7-06fc1e98d246). The record's limitation mentions only lower limits under art. 28, not this statutory reduction.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep the art. 19 wording but qualify the title and quantities, e.g. 'Labour Act art. 19: limits of 8 hours a day or 40 hours a week (weekly working time reduced to 38 hours, or an average of 38 hours, since 1 January 2003 by the Act of 10 August 2001)'. Add a limitation that the Act of 10 August 2001 is not archived, that the 38-hour figure is taken from FOD WASO guidance (INSTRUCTION) and must be verified against the Act, and link the PC 124 38-hour-through-rest-days record lk-68bff9be-2200-4e42-b2a7-06fc1e98d246. Record the Act of 10 August 2001 as an unresolved DEPENDS_ON reference.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as Opus a f1: weekly limit qualified with the FOD WASO-reported 38-hour reduction (e7), stated as unverified guidance; Act of 10 August 2001 recorded as unresolved DEPENDS_ON; PC 124 38-hour-through-rest-days record lk-68bff9be-2200-4e42-b2a7-06fc1e98d246 named in the limitation.",
+          "resolutionEvidence": ["e7", "p-5096c8720dbebb96c8c05841"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] Royal decree no. 213 of 26 September 1983, art. 7, \u00a7 1 (archived as royal-decree-213-1983) lets PC 124 construction companies exceed the art. 19 limits by 180 hours a calendar year in summer or periods of intense activity, at most 1 h 30 a day, with union-delegation agreement for the first 130 hours. The record says RD 213 is 'not cited here and must be checked separately' although it is archived and is a direct construction derogation from art. 19. Also, art. 3, \u00a7\u00a7 1 and 3 exclude some workers (e.g. designated executive or trust positions, domestic workers, commercial representatives) from section 2; 'within the scope of the Labour Act' does not show this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name RD 213 art. 7, \u00a7 1 as a construction-specific derogation in exceptions or limitations (or link its record), and mention the art. 3 exclusions from section 2 in the actor or limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "RD 213 art. 7, \u00a7 1 (archived, p-20dca576856104e5d0c74265) added as a construction exception with evidence e6 and a link to lk-23560af8-4e3f-4cb3-9bfb-c9de7e21f77e; art. 3, \u00a7 3 exclusions added to actor and exceptions with evidence e5.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "p-20dca576856104e5d0c74265",
+            "p-a4d828ee38eeebc38b66f114"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cc64248a0e5facaae025e8a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5096c8720dbebb96c8c05841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20dca576856104e5d0c74265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 10 August 2001 on reconciling employment and quality of life (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-11: weekly limit qualified with the guidance-reported 38-hour reduction (2001 Act unresolved DEPENDS_ON); RD 213 art. 7 and Labour Act art. 3 exclusions added as exceptions; schemaVersion 1.2.0; formal review reset to null.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

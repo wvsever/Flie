@@ -112,9 +112,30 @@ describe('which provider a registration belongs to', () => {
       resolveProvider({ ...cleaning, amountExclVatEur: 1, subcontractingLevels: 2 }).kind,
     ).toBe('provider');
     expect(resolveProvider({ ...cleaning, subcontractingLevels: null }).kind).toBe('review');
-    expect(resolveProvider({ ...cleaning, date: '2024-08-31', subcontractingLevels: 0 })).toEqual({
-      kind: 'none',
-      reason: 'before-cleaning-start',
+    expect(
+      resolveProvider({ ...cleaning, amountExclVatEur: 4_999.99, subcontractingLevels: 1 }).kind,
+    ).toBe('none');
+  });
+
+  it('starts cleaning with the 2022 chapter on 1 January 2024 and CIaO with its decree on 1 September 2024', () => {
+    // Programme Act of 26 December 2022, art. 48; royal decree of 15 May 2024, art. 13.
+    const day = (date: string) =>
+      resolveProvider({
+        ...base,
+        activity: 'cleaning',
+        amountExclVatEur: 40_000,
+        subcontractingLevels: 0,
+        ciaoStartDate: null,
+        date,
+      });
+    expect(day('2023-12-31')).toEqual({ kind: 'none', reason: 'before-cleaning-start' });
+    // The chapter applied without its decree: a person decides, never "no registration".
+    for (const date of ['2024-01-01', '2024-08-31'])
+      expect(day(date)).toEqual({ kind: 'review', reason: 'cleaning-before-decree' });
+    expect(day('2024-09-01')).toEqual({
+      kind: 'provider',
+      provider: 'ciao',
+      model: 'start-end-breaks',
     });
   });
 

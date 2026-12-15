@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-3efbdb56-5f90-4baa-ac2f-b08ae1b688ae",
+  "kind": "exception",
+  "title": "VLAREMA art. 5.4.2 (version from 8 April 2024): the owner of an accessible construction with a risk construction year need not hold a valid asbestos inventory certificate if its ground surface (the horizontal projection of the roof measured at the outside) is below 20 m2, summed over several such constructions; a part below 20 m2 that belongs to a larger accessible construction of 20 m2 or more still needs a certificate",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-a7e51d92849ecc4672494e6d",
+      "versionId": "1499414",
+      "versionStart": "2024-04-08",
+      "versionEnd": "",
+      "quote": "De eigenaar van een toegankelijke constructie met risicobouwjaar hoeft niet te beschikken over een geldig asbestinventarisattest als de grondoppervlakte van die constructie kleiner is dan 20 m2. Als meerdere toegankelijke constructies met risicobouwjaar aanwezig zijn, moet de som van de grondoppervlaktes kleiner dan 20 m2 zijn. Onder grondoppervlakte wordt verstaan: de loodrechte, horizontale projectie op het maaiveld van het dak gemeten aan de buitenzijden."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-a7e51d92849ecc4672494e6d",
+      "versionId": "1499414",
+      "versionStart": "2024-04-08",
+      "versionEnd": "",
+      "quote": "Als meerdere toegankelijke constructies met risicobouwjaar aanwezig zijn, moet de som van de grondoppervlaktes kleiner dan 20 m2 zijn. Onder grondoppervlakte wordt verstaan: de loodrechte, horizontale projectie op het maaiveld van het dak gemeten aan de buitenzijden."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-a7e51d92849ecc4672494e6d",
+      "versionId": "1499414",
+      "versionStart": "2024-04-08",
+      "versionEnd": "",
+      "quote": "Onder grondoppervlakte wordt verstaan: de loodrechte, horizontale projectie op het maaiveld van het dak gemeten aan de buitenzijden."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-a7e51d92849ecc4672494e6d",
+      "versionId": "1499414",
+      "versionStart": "2024-04-08",
+      "versionEnd": "",
+      "quote": "In afwijking van het eerste lid moet een eigenaar van een toegankelijke constructie met risicobouwjaar met een grondoppervlakte kleiner dan 20 m², die deel uitmaakt van een grotere toegankelijke constructie met een grondoppervlakte gelijk aan of groter dan 20 m², beschikken over een asbestinventarisattest."
+    }
+  ],
+  "actor": {
+    "text": "The owner of an accessible construction with a risk construction year.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Is exempt from holding a valid asbestos inventory certificate when the ground surface of the construction is less than 20 m2.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "With several accessible constructions with a risk construction year, the sum of their ground surfaces must be below 20 m2.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Ground surface means the perpendicular horizontal projection of the roof onto ground level, measured at the outer sides.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "A construction below 20 m2 that is part of a larger accessible construction of 20 m2 or more still needs an asbestos inventory certificate.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Threshold: ground surface below 20 m2 (summed where several constructions exist).",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "limitations": [
+    "Archived Codex Vlaanderen open-data consolidation of VLAREMA (flemish-vlarema-2012, SHA-256 b36642e6…ab20b5a); art. 5.4.2 is shown in its version 'vanaf 2024-04-08'. The underlying duty to hold an asbestos inventory certificate, its deadlines and the definition of risk construction year are in the Materials Decree (chapter on asbestos) and were not read here.",
+    "The duty lies on the owner, not on the contractor; the federal duty of an employer to identify asbestos before works (Codex well-being at work art. VI.3-10, see lk-c00e6613) is separate.",
+    "For Flie: a renovation site could record whether the client supplied an asbestos inventory certificate; Flie must not compute surfaces or conclude that none is needed.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-c4e859dd-c13b-4b7a-86ef-1b5f9bdae740",
+    "propositionSha256": "d7cfa2aa87ce19a6f814455d8ad7ee83014d0ff383ba0f58b8ade3fde51d0a3a",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: VLAREMA art. 5.4.2 (version from 8 April 2024) was read in full and the quotes match. The exemption binds the owner; it concerns a construction company as owner of its own buildings and when it checks whether a client must hold an asbestos inventory certificate."
+  }
+}

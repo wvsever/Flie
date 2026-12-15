@@ -1,0 +1,952 @@
+{
+  "schemaVersion": "1.0.0",
+  "protocolVersion": "1.0.0",
+  "packageId": "lp-30cf10dd82e2fcd797d3e3d8",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Sonnet",
+    "sessionId": "run-imp-30cf10dd-a4b9e217",
+    "assignedBy": "orchestrator-session_01J1edSHpbsmeEQRfwcwy69y"
+  },
+  "baseCommit": "ad1cbf14e8619768747ca98b8ebf3047d51fae9e",
+  "finalCommit": "d31e49614ecc21b90e6457ffaf3a2476332e417c",
+  "startedAt": "2026-12-10T14:26:58Z",
+  "completedAt": "2026-12-10T15:06:58Z",
+  "assigned": [
+    "lk-cac3c222-329a-44f3-9796-ba332ae18595",
+    "lk-80e0eba0-01d0-41d6-871e-47eb74b488ea",
+    "lk-b9fead0b-a2de-416c-b2d2-c74fd023fe64",
+    "lk-5d027672-41b9-46a9-bd9a-e68d07721508",
+    "lk-19c1db3b-6189-4221-94b5-e61f5046f56e",
+    "lk-95942fdc-06ba-48f3-825e-056b16107724",
+    "lk-05eeba3d-7f20-4ad9-8703-a5d491127a00",
+    "lk-3d1e5e0a-e48b-4dbd-bf2b-07c8f33c3a47",
+    "lk-73e1b533-c34c-4485-aa7c-d700c24a3066",
+    "lk-09f4cb19-8b34-4711-95a8-30fc9262e2cb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-cac3c222-329a-44f3-9796-ba332ae18595",
+      "inputSha256": "8cc495625783b7499310d472f86878e93e2dd354233217769ba8222cbd3f8204",
+      "outputSha256": "08227fef30a7d6214edc6ae55f7b9bc8af02cb7ac6fcb6b2dc593f292c0c8d57",
+      "digestVersion": "2",
+      "disposition": "CONFLICT",
+      "findings": [
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "proposedCorrection": "Add an exception/condition citing art. 28 § 4: for art. 26bis the applicable weekly working time is the one fixed by the collective agreement applicable in the company (even if not generally binding), so the average must not exceed that working time where it is lower than 40 hours; reword title and quantity to '40 hours a week, or the lower working time set by the applicable collective agreement (art. 28 § 4)'. Also note that the general 38-hour weekly limit (Act of 10 August 2001, not in this archive) was not checked against art. 26bis.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "Labour Act art. 28 § 4 (passage p-0eee8e198ce7f5e34d6a54a9, read but not cited); Act of 10 August 2001 on the 38-hour week (not archived, not read)",
+          "id": "f1",
+          "explanation": "[Opus] Labour Act art. 28 § 4 (same act, read in the archived Justel text) provides that for the application of arts. 26bis and 29 account is taken of the working time set by the collective agreement applicable in the company, even if not made generally binding. The 40-hour figure in art. 26bis § 1 is therefore not the operative average where a company or sector agreement sets a lower weekly working time (e.g. 38 hours, or the PC 124 sector working time). The proposition states 'Average 40 hours per week' as the threshold and nowhere mentions art. 28 § 4; the limitation on PC 124 sector agreements points only to sector texts, not to this statutory cross-reference. Using 40 hours could understate exceedances of the internal limit. Improver: Art. 28 § 4 added as an exception with exact quotes (e9, e10) and a limitation recording both readings; the text says only that account is taken of the collective agreement working time, so whether it replaces the 40-hour average is left to the company and its advisor (disagreement with the other reviewer recorded, CONFLICT).",
+          "resolution": "BOUNDED"
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "proposedCorrection": "Add 'rest days fixed by or under a collective agreement' and quote the full list.",
+          "rootCause": "EXTRACTION",
+          "evidenceIds": ["e6"],
+          "id": "f2",
+          "explanation": "[Opus] Art. 26bis § 1 counts as working time the rest days fixed by the Public Holidays Act 'as well as by or under a collective agreement', the suspension periods under the Contracts of Employment Act and art. 29 § 4 rest days. The condition omits rest days fixed by or under a collective agreement (relevant for PC 124 sector rest days), and e6 quotes only the tail of the sentence, not the list. Improver: Rest days fixed by or under a collective agreement added with the full list quoted (e8).",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "proposedCorrection": "Reword to 'does not exceed an average of 40 hours a week'.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e1"],
+          "id": "f3",
+          "explanation": "[Opus] 'stays at 40 hours a week' reads as an exact level; the text says the average must not exceed ('niet langer dan') 40 hours. Improver: Title and quantity reworded to an average not exceeding 40 hours.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Write: 'Rest days under the Public Holidays Act of 4 January 1974 and rest days set by or under a collective agreement, contract suspensions under the Act of 3 July 1978 and rest days under art. 29, § 4 count as working time for the average.'",
+          "rootCause": "MISREAD_TEXT",
+          "id": "f4",
+          "explanation": "[Fable] Art. 26bis § 1, seventh paragraph counts as working time the rest days under the Public Holidays Act of 4 January 1974 'alsmede door of krachtens een collectieve arbeidsovereenkomst' (rest days set by or under a collective agreement), the suspension periods under the Act of 3 July 1978 and the rest days under art. 29 § 4. The condition names only 'public holidays', omitting the rest days granted by or under a collective agreement (relevant for PC 124 rest days). Improver: Same correction as the Opus f2: condition and evidence e8 now include rest days by or under a collective agreement.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/limitations/4",
+          "proposedCorrection": "Add 'unless art. 20bis is used at the same time; the King may set a higher number or a longer period'.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f5",
+          "explanation": "[Fable] The limitation on § 3 (65 hours with catch-up rest within three months) omits the text's proviso 'voor zover er niet gelijktijdig gebruik wordt gemaakt van de afwijking bedoeld bij artikel 20bis' and that the King may set a higher number of hours or a longer period. Not material because the limitation only points the reader to § 3. Improver: Limitation added for the art. 20bis proviso and the King's power to raise the hours.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/evidence/0",
+          "id": "f6",
+          "explanation": "[Fable] The archived consolidation shows § 1bis third paragraph repealed by the Act of 18 May 2026 (in force 1 April 2026) and § 1 eighth paragraph repealed in 2013; neither affects the claims made. Version fields are empty; the limitation correctly says current wording is not independently verified. Improver: No change required; the limitation already says current wording is not independently verified.",
+          "resolution": "RESOLVED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0eee8e198ce7f5e34d6a54a9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "CONFLICT on severity: Opus MAJOR (art. 28 § 4 replaces the 40 hours by the lower collective working time), Fable PASS. The archived text of art. 28 § 4 says only that account is taken of the working time set by the collective agreement applicable in the company for arts. 26bis and 29; it does not say in terms that the 40-hour average of art. 26bis § 1 is replaced. Both readings are kept in a limitation and art. 28 § 4 is recorded as an exception with exact quotes; the effect on the figure is left to the company and its advisor. Review set to null."
+    },
+    {
+      "propositionId": "lk-80e0eba0-01d0-41d6-871e-47eb74b488ea",
+      "inputSha256": "f1c9f5b8ff2e9aa7cce39f0a737be1510211e66914062ad124ff5cd45cecaa5a",
+      "outputSha256": "ab6befa0764595f884428791531085010f8385fe2483f17c7ec84fac1200afb0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "proposedCorrection": "Title: '... at least pro rata of the periods employed (entry, exit, category change) and, on suspension, at least the paid days, holiday-suspension days and assimilated days'.",
+          "rootCause": "COMPOUND",
+          "id": "f1",
+          "explanation": "[Opus] The title folds § 3 (suspension: at least the days paid or suspended under art. 28, 1°) into 'pro rata of the periods employed', which is the § 1 rule. They are distinct calculation bases in the same article. Improver: Title now separates § 1/§ 2 (pro rata) from § 3 (suspension).",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "proposedCorrection": "Say 'incapacity days covered by guaranteed-pay allowances under CAO 12bis/13bis'.",
+          "rootCause": "OVERGENERALISED",
+          "evidenceIds": ["e5", "e6"],
+          "id": "f2",
+          "explanation": "[Opus] 'guaranteed-pay sickness days' narrows CAO 12bis/13bis cover, which is incapacity from illness, ordinary accident, work accident or occupational disease. Improver: Title and the assimilation condition now speak of incapacity days covered by an allowance under CAO 12bis/13bis, not only sickness.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add an evidence item quoting art. 9 ('Zij treedt in werking op dezelfde dag als de bepalingen van het koninklijk besluit tot invoeging van een artikel 19quater ...').",
+          "rootCause": "EXTRACTION",
+          "id": "f3",
+          "explanation": "[Fable] The claim that the original rule entered into force together with art. 19quater of the RSZ royal decree rests on art. 9 of the annexed agreement (2009 Gazette text, passage p-09e8d20d1e90c7302fe01e7d), which is not cited; the attached e7 only shows the generally binding declaration. Improver: Art. 9 of the annexed agreement quoted as e15 and cited for the original entry into force.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Title: '(as amended by 98bis for eco-cheques issued from 1 January 2011)'.",
+          "rootCause": "OVERGENERALISED",
+          "id": "f4",
+          "explanation": "[Fable] Title says 'as amended by 98bis from 1 January 2011'. Art. 6 of 98bis: the agreement enters into force on 1 January 2011 except arts. 2 and 3 (the two changes to art. 6), which apply to eco-cheques issued (afgegeven) from 1 January 2011. The timing field states this correctly; the title shortens it to an entry-into-force date. Improver: Title now says eco-cheques issued from 1 January 2011.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "id": "f5",
+          "explanation": "[Fable] The record bundles art. 6 § 1 (pro rata for joiners and leavers), § 2 (category change) and § 3 (suspension days and assimilated days). They share one actor and one consequence (calculation floor) and were amended together by 98bis, so a split is not required; noted only. Improver: Kept as one record (same actor and consequence); limitation says so.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/conditions/2",
+          "id": "f6",
+          "explanation": "[Fable] The inclusion of youth and senior holiday allowance periods comes from the commentary attached to the agreement, not from the article text; the condition says 'per the commentary', which is correct labelling. Improver: No change required; the condition already labels the commentary.",
+          "resolution": "RESOLVED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b89479c0846d006c68adc35c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-645a626208329011953d9970",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca01f3724b1f31c26668eb19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9967b8fb2f8602d2ba767ce0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a34097b7b3ca0860d51fd29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c645a61b5706043d231463a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f064015c3def3e5ce308fdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43b41a0812ed56aa7fc19e24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a01a0aaed1e574c4e1986115",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc293823a1f946e1ed1a76ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09e8d20d1e90c7302fe01e7d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Findings applied with minimal churn; record changed in claims, so review set to null (PROPOSED); secondOpinions untouched."
+    },
+    {
+      "propositionId": "lk-b9fead0b-a2de-416c-b2d2-c74fd023fe64",
+      "inputSha256": "adb1237a3d00ce02be5eb88aa953673e99fe2dafe3698b6faf59f0e3c8667847",
+      "outputSha256": "c3e32a0632da13dc29bfeb1756cf8506ffb965dc63a9ea5c4e8f60cd1d48dda6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "proposedCorrection": "Add a quote from the art. 23 opening sentence (passage p-f11cc6629cceb4b3786db3c8).",
+          "rootCause": "EXTRACTION",
+          "id": "f1",
+          "explanation": "[Opus] 'for the time spent on those works' is supported by the opening sentence of art. 23 and the last paragraph of art. 24 (supplements due only for the time the works are actually performed), neither of which is quoted. Improver: Art. 24 last paragraph quoted as e10 and cited for the action.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "QUANTITY",
+          "severity": "INFO",
+          "path": "/quantities/0",
+          "proposedCorrection": "State that the unit (% of the normal wage) is inferred from art. 24.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e8"],
+          "id": "f2",
+          "explanation": "[Opus] The art. 23 table prints bare numbers under 'Toe te kennen loonbijslag'; the percentage-of-normal-wage reading is inferred from art. 24 ('50% van het normale loon'). Reasonable, but it is an inference. Improver: Limitation states that the percentage reading is inferred from Art. 24.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "code": "LOGIC",
+          "severity": "INFO",
+          "path": "/conditions/0",
+          "proposedCorrection": "Optionally add: no cumulation with other art. 23 items (lists A or B).",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e9"],
+          "id": "f3",
+          "explanation": "[Opus] Because lists A and B both sit in art. 23, art. 24 bars cumulation between any list-B item and any list-A item; only cumulation with art. 22 items is possible. The condition is correct but this consequence could be made explicit. Improver: Condition now spells out that Art. 23 items cannot be cumulated with each other.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "evidenceIds": ["e2", "e3", "e6", "e7"],
+          "proposedCorrection": "Add an evidence item from the Gazette annex header '(pct.)' and say in a limitation that art. 23 does not state the base of the percentage.",
+          "rootCause": "EXTRACTION",
+          "id": "f4",
+          "explanation": "[Fable] The cited deposited PDF gives bare numbers under 'Toe te kennen loonbijslag' with no unit in the extracted table; the percent reading is not shown by e2-e7. I checked the Gazette annex of the binding decree (pc124-conditions-cao-2011-binding-2012-09-20-a), whose header reads 'Toe te kennen loonbijslag (pct.)', so the percentages are right, but the base of the percentage (hourly wage of the worker) is not stated in art. 23 itself; art. 24 speaks of 'het normale loon' only for the cap. Improver: Limitation states the unit is inferred and the base is not stated; the Gazette annex header was not added as evidence.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "proposedCorrection": "Cite the art. 23 opening sentence (deposited PDF page 18) or the art. 24 third paragraph.",
+          "rootCause": "EXTRACTION",
+          "id": "f5",
+          "explanation": "[Fable] 'For the time spent on those works' is correct (art. 23 first paragraph: 'alleen maar verschuldigd voor de tijd waarin bedoelde werken worden uitgevoerd'; repeated in art. 24 third paragraph) but no cited quote carries it. Improver: Same as the Opus f1: e10.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Say: 'Two art. 23 supplements (lists A and B) cannot be cumulated; an art. 23 supplement can in some cases be cumulated with an art. 22 supplement, the total not exceeding 50% of the normal wage.'",
+          "rootCause": "OTHER",
+          "id": "f6",
+          "explanation": "[Fable] 'Not within the same article' is exact, and it has a consequence the record leaves implicit: list B items (all in art. 23) cannot be cumulated with each other or with list A items of art. 23; cumulation is only between an art. 22 and an art. 23 supplement, 'in bepaalde gevallen', up to 50% of the normal wage in total. Improver: Same as the Opus f3.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "id": "f7",
+          "explanation": "[Fable] No later archived text on these works was found (searched all archived PC 124 PDFs and HTML for 'thermische lans' / 'hinderlijke of lastige': only the 2011 agreement and its two Gazette copies). Currency after 2014 therefore remains unverified, as the limitation says. Improver: Currency after 2014 stays unverified, as the first limitation says.",
+          "resolution": "BOUNDED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-059ff60975efac927b35cc80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-673ecefdd10aa02f08382ee5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c4296cc60e5c5d07cb8d749",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Findings applied with minimal churn; record changed in claims, so review set to null (PROPOSED); secondOpinions untouched."
+    },
+    {
+      "propositionId": "lk-5d027672-41b9-46a9-bd9a-e68d07721508",
+      "inputSha256": "58576f617ddb70d1d26c6bb59b5c3d0132a604e0ecb56c1940be28232d4fdfbd",
+      "outputSha256": "eed0bcafe67356a3b5a8023774e0159ba0108a84da6d7814838ebefdfa4e1459",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "proposedCorrection": "Remove the stale status words.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1",
+          "explanation": "[Opus] Stale note: says 'PROPOSED, review null' while the record carries a RESEARCH_REVIEWED review. Improver: Stale status words removed.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "proposedCorrection": "Update the cross-reference note.",
+          "rootCause": "STALE_NOTE",
+          "id": "f2",
+          "explanation": "[Opus] States that lk-df7970ae-cc93-4ff3-b7e8-aa0c6708e87c marks the 2019 generally binding decree as not verified; that proposition now records the 23 June 2019 decree as read (Art. 1 read). Improver: Cross-reference updated: lk-df7970ae now records the 2019 decree as read.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "proposedCorrection": "None.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e7", "e8"],
+          "id": "f3",
+          "explanation": "[Opus] Verified: the Dutch annex of the royal decree of 23 June 2019 (archived) carries the corrected fifth paragraph on bad-weather stamps and the 'eindejaarspremie, kerstpremie of 13de maand' wording. Improver: Verification only; no change required.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "proposedCorrection": "Replace with the current status wording.",
+          "rootCause": "STALE_NOTE",
+          "id": "f4",
+          "explanation": "[Fable] Limitation says 'PROPOSED, review null' while the record carries review.decision RESEARCH_REVIEWED. Improver: Stale status words removed.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "proposedCorrection": "Update the note; consider reducing this record to the erratum (title already leads with it).",
+          "rootCause": "STALE_NOTE",
+          "id": "f5",
+          "explanation": "[Fable] Says lk-df7970ae-cc93-4ff3-b7e8-aa0c6708e87c marks the generally binding decree as not verified. That proposition now records the royal decree of 23 June 2019 as read (its limitations and review notes), so this proposition's added value is the erratum only; the binding status is duplicated between the two records. Improver: Note updated; the record is not reduced to the erratum, the binding status is stated as recorded in both.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Attach e9 or a quote from art. 1 to the actor.",
+          "rootCause": "EXTRACTION",
+          "id": "f6",
+          "explanation": "[Fable] Actor claims 'in particular foreign employers posting workers' with e7/e8, which only show the binding declaration and the agreement's title. The scope (PC 124 employers and workers) is in art. 1 of the 2019 agreement (p-3394423aebe19728bd0da889) and the foreign-employer focus in art. 1 third paragraph and art. 2; neither is cited for the actor. Improver: Actor now cites art. 1 of the agreement (e10) and art. 2 (e9).",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "id": "f7",
+          "explanation": "[Fable] What the erratum changed relative to the deposited text: the French fourth paragraph gains 'prime de Noël' (deposited French column reads 'prime de fin d'année ou 13e mois'); for the Dutch fifth paragraph I did not read the uncorrected deposited wording (page 3 continuation not in the packet), so I cannot say what changed there. The paraphrase of both corrected paragraphs matches the erratum text. Improver: Limitation says what the erratum changed in the Dutch text was not compared.",
+          "resolution": "BOUNDED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd6aae74a481e7fe38faf00b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a566f78a4df8425b3790f178",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2837441aa5b614180ada3f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09f29ea23ef097b3738792f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3394423aebe19728bd0da889",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Findings applied with minimal churn; record changed in claims, so review set to null (PROPOSED); secondOpinions untouched."
+    },
+    {
+      "propositionId": "lk-19c1db3b-6189-4221-94b5-e61f5046f56e",
+      "inputSha256": "1b2c31be30f6118bc3374ba4391387992b49ed1f141c8cdf449dfa2b13ddd5c7",
+      "outputSha256": "c9920a4d9be499167dba9c136576b110909ebea921b416e174f9deda99233b41",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "proposedCorrection": "Add to the action/title: 'and for mentor tracks concluded in that period, for their duration (art. 75)'.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e7"],
+          "id": "f1",
+          "explanation": "[Opus] The action dates the rule '1 September 2021 - 31 December 2022', but art. 41 sits in Title III, Chapter 5 (master-mentor scheme), and art. 75 keeps the agreement in effect for the duration of agreements concluded under Title II and Title III Chapter 5 during that period. The limitation states this survival; action and title omit it. Improver: Title and action now mention the art. 75 survival (quote e17).",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "proposedCorrection": "Title: 'absent for six continuous weeks (Dutch) or more than six weeks (French)'.",
+          "rootCause": "TRANSLATION",
+          "evidenceIds": ["e5", "e16"],
+          "id": "f2",
+          "explanation": "[Opus] Title and action state the Dutch reading ('six continuous weeks') as the rule while timing and limitations record that French reads 'more than six weeks' and both Gazette texts keep the difference. The headline should not pick one reading. Improver: Title names both readings (Dutch six, French more than six).",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "proposedCorrection": "Consider splitting if the successor art. 48 proposition is split the same way.",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "explanation": "[Opus] Two duties with different triggers (same-workplace placement; replacement and notice after an absence). Acceptable within one historical article, but they are independently amendable. Improver: Kept as one historical proposition; limitation records it.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "evidenceIds": ["e5", "e6", "e14", "e16"],
+          "proposedCorrection": "Quantity: 'Six weeks of continuous absence (Dutch) / more than six weeks (French); unresolved'. Title: '... absent for (more than) six continuous weeks'.",
+          "rootCause": "TRANSLATION",
+          "id": "f4",
+          "explanation": "[Fable] Quantity (and title and action) state only the Dutch reading 'six weeks of continuous absence'. The French text, deposited and Gazette, says 'plus de six semaines' (more than six weeks) and adds 'absent de l'entreprise'. Both official language versions of the generally binding text stand, so the boundary (at six weeks vs after six weeks) is open; timing/0 and the limitations record this well, but the three headline fields read as if the threshold were settled. Improver: Quantity, title and action now state both language readings.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "id": "f5",
+          "explanation": "[Fable] Art. 41 holds two duties of the same employer (same workplace; replace and inform Constructiv). One article, one actor; a split is not needed for a historical record. Improver: Kept as one historical record.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/title",
+          "id": "f6",
+          "explanation": "[Fable] '(historical, 2021-2022)' is shorthand: art. 75 second paragraph keeps the agreement's effects for the duration of agreements concluded under Title II and Chapter 5 of Title III during that period, so art. 41 could still govern a mentor track started before 2023. The limitation says so. Improver: Title and action now state the art. 75 survival.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/review",
+          "id": "f7",
+          "explanation": "[Fable] review is null: the record has no formal review; the last limitation says so and is consistent. Improver: Record has review null; it stays so after the change.",
+          "resolution": "BOUNDED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-054a5e0c9242b579be43934f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e70c505d1ebf27a9aeb4366",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-296626c037ed8c1874779e40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a0fc4c9de80002889a0f837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31ae32217acf978e6150811a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Findings applied with minimal churn; record changed in claims, so review set to null (PROPOSED); secondOpinions untouched."
+    },
+    {
+      "propositionId": "lk-95942fdc-06ba-48f3-825e-056b16107724",
+      "inputSha256": "1fd02ddde339755252eebd455cf50b45028f8bdf57565c2655760d2ae43f13f7",
+      "outputSha256": "b38916cee16642ae8d564468ed9461e38fe8a7f7f765144241b313c59ad44a6e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "proposedCorrection": "Remove the stale status words.",
+          "rootCause": "STALE_NOTE",
+          "id": "f1",
+          "explanation": "[Opus] Stale note: 'PROPOSED, review null' while the record carries a RESEARCH_REVIEWED review. Improver: Stale status words removed.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "proposedCorrection": "Recheck after a 2027 agreement is archived.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e5"],
+          "id": "f2",
+          "explanation": "[Opus] Verified the 2026 extension agreement (binding decree of 27 August 2026): art. 4 adds art. 42/1 and replaces art. 82 § 1 (expiry 31 December 2026); art. 26 is not amended. The rule expires in three weeks of the review date; what applies from 1 January 2027 is unknown, as recorded. Improver: Recheck once a 2027 agreement is archived; limitation added.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "proposedCorrection": "Replace with the current status wording.",
+          "rootCause": "STALE_NOTE",
+          "id": "f3",
+          "explanation": "[Fable] Limitation says 'PROPOSED, review null' while review.decision is RESEARCH_REVIEWED. Improver: Stale status words removed.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "MODALITY",
+          "severity": "INFO",
+          "path": "/action/text",
+          "id": "f4",
+          "explanation": "[Fable] Dutch 'dienen een veiligheidsopleiding te kunnen volgen' / French 'doivent pouvoir suivre': an opportunity that must exist, with no named debtor. The record keeps this modality and the limitation says no employer duty is stated; correct. Dutch 'voorziet in een gefaseerde invulling' is firmer than the French 'prévoir la possibilité d'être complété de manière échelonnée'; the record follows the French ('can be completed in phases'), a harmless difference. Improver: Modality difference recorded in a limitation.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/actor",
+          "id": "f5",
+          "explanation": "[Fable] French column says 'ouvriers entrant dans le secteur'; 'blue-collar' is supported by the French text and by the agreement's scope, not by the Dutch 'sectorintreders' alone. Improver: Blue-collar basis recorded in a limitation.",
+          "resolution": "BOUNDED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-25e088715bef206eaaddba10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c100c88cccbc40878edc7d1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Findings applied with minimal churn; record changed in claims, so review set to null (PROPOSED); secondOpinions untouched."
+    },
+    {
+      "propositionId": "lk-05eeba3d-7f20-4ad9-8703-a5d491127a00",
+      "inputSha256": "f7b4784bea1fb180676ac007609e3480867432d41138c6ae846029424ca1b19f",
+      "outputSha256": "0a91ae0bec4d416a61470ebc9ca4e18416ff113a4f12370953725b591a90e104",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "proposedCorrection": "Title: 'by 1 December 2025 (union agreement) or before 1 December with posting before 15 December 2025 (no delegation)'.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e7", "e10"],
+          "id": "f1",
+          "explanation": "[Opus] Title says 'before 1 and 15 December 2025' for both routes; with a union delegation the text says 'tegen 1 december 2025' / 'pour le 1er décembre 2025' (by), while the no-delegation decision is 'voor/avant' 1 December. The conditions get this right; the title blurs it. Improver: Title distinguishes by 1 December (union agreement) from before 1 December plus posting before 15 December (no delegation).",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "proposedCorrection": "Add: 'Brussels establishment units follow art. 2/2 instead'.",
+          "rootCause": "OTHER",
+          "id": "f2",
+          "explanation": "[Opus] Art. 2/1 applies only to units under regime A or B by region; Brussels units follow the separate art. 2/2 procedure (decision before 15 December, also on failure to agree with the delegation). The actor wording excludes Brussels implicitly; an explicit note would help. Improver: Actor now says Brussels units follow art. 2/2.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e6", "e7", "e10", "e12"],
+          "proposedCorrection": "Title: '... by 1 December 2025 (written union agreement) or employer decision before 1 December posted before 15 December 2025 ...'.",
+          "rootCause": "OVERGENERALISED",
+          "id": "f3",
+          "explanation": "[Fable] Title says 'before 1 and 15 December 2025' for both routes. With a union delegation the text says 'tegen 1 december 2025' / 'pour le 1er décembre 2025' (by 1 December, date included on the ordinary reading); only the no-delegation route says 'voor' / 'avant' (before) 1 December, with posting before 15 December. The conditions state the difference correctly. Improver: Same as the Opus f1.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/actor",
+          "id": "f4",
+          "explanation": "[Fable] Art. 2/1 applies only where regime A or B applies by region under art. 2 (Flemish or Walloon establishment units, as far as read); Brussels units choose under art. 2/2 with different dates (decision before 15 December 2025). The actor text is limited correctly; the Brussels route is not covered here. Improver: Same as the Opus f2.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/1",
+          "id": "f5",
+          "explanation": "[Fable] The amending agreement enters into force on 1 January 2026 (art. 7) while the deadlines it sets lie in December 2025, and it was made generally binding only on 5 March 2026 per the limitation. The record reports both dates faithfully; what binds a non-signatory employer for a December 2025 step is not analysed. Improver: Limitation records that the binding effect for a December 2025 step was not analysed.",
+          "resolution": "BOUNDED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07eb2cd67a2076f555a9aba0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-614668f932fd2b12c3858033",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59b4db834bf4e76cc18fd38e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0219c10de99ece440716d7c0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Findings applied with minimal churn; record changed in claims, so review set to null (PROPOSED); secondOpinions untouched."
+    },
+    {
+      "propositionId": "lk-3d1e5e0a-e48b-4dbd-bf2b-07c8f33c3a47",
+      "inputSha256": "08eefce29ed8c06fdbb6b1960ca7ff7624ec2386d4caceeb8fd1ef3d1fbb921e",
+      "outputSha256": "99b675a06eccbcef8965d71147e65027292636ec97ebad4c034003c88aa4f930",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "proposedCorrection": "Cite 2019 CAO art. 2 § 2 for the employer's duty and update the limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "pc124-cao-2019-09-30-travel art. 2 § 2 (read for this review, not cited)",
+          "id": "f1",
+          "explanation": "[Opus] The amending text is passive ('geven aanleiding tot tussenkomsten'); the employer as payer follows from art. 2 § 2 and art. 3 of the 2019 travel CAO ('De werkgever moet tussenkomen'), which is not cited. The limitation says who bears the cost was not checked, but the 2019 text answers it for the employer's payment. Improver: Employer duty: 2019 CAO not in the package sources and not cited; limitation says the payer follows from the 2019 rules by reference only.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "proposedCorrection": "Move it to limitations or a related-proposition link.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e11"],
+          "id": "f2",
+          "explanation": "[Opus] The unemployment-allowance credit-day rule is context from another agreement, not a condition of the travel entitlement. Improver: Unemployment credit-day rule moved from conditions to limitations.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "proposedCorrection": "None.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e9"],
+          "id": "f3",
+          "explanation": "[Opus] Art. 6 second paragraph: art. 4 (bicycle allowance) enters into force 1 October 2026; does not affect art. 3, which is from 1 January 2026 as stated. Improver: No change required; limitation notes it.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Move it to limitations as a cross-reference, or record it as its own proposition.",
+          "rootCause": "COMPOUND",
+          "id": "f4",
+          "explanation": "[Fable] The 'condition' is not a prerequisite of the travel rule: it is a separate rule of another agreement (supplementary unemployment allowances, art. 5 § 2: construction allowances paid during scheduled winter training are not deducted from the 60 credit days), with its own source and binding decree. It is labelled 'Context' but sits in conditions. Improver: Same as the Opus f2.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add 'under the 2019 agreement's rules (employer as debtor per its arts. 4-5, not cited here)' or cite those articles.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f5",
+          "explanation": "[Fable] The inserted paragraph is passive ('geven aanleiding tot tussenkomsten ... overeenkomstig de regels en voorwaarden zoals bepaald in deze collectieve arbeidsovereenkomst') and names no debtor. That the employer pays follows from the 2019 agreement's arts. 4-5, which are not cited here; the limitation already says who bears the final cost was not checked. Improver: Limitation names the 2019 CAO as the likely source of the employer as payer; its articles are not cited.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "id": "f6",
+          "explanation": "[Fable] Art. 6 second paragraph delays only art. 4 (bicycle allowance) to 1 October 2026; art. 3, the subject here, is in force from 1 January 2026 as stated. Improver: Noted in a limitation.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/limitations/3",
+          "id": "f7",
+          "explanation": "[Fable] Confirmed on the archive: no royal decree making 198496/CO/124 generally binding is archived (the number appears only in pc124-deposit-notice-2026-04-01.html). The limitation is accurate. Improver: No change required.",
+          "resolution": "RESOLVED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b1e1b74edfb9dc667719693",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8aa833bce7307c9268be136",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Findings applied with minimal churn; record changed in claims, so review set to null (PROPOSED); secondOpinions untouched."
+    },
+    {
+      "propositionId": "lk-73e1b533-c34c-4485-aa7c-d700c24a3066",
+      "inputSha256": "a5b418ea2845b159b43ff6c9bc024ddf7a4dd992ec18ed47692ccaa302d54544",
+      "outputSha256": "e6d9e402c643549633d9e09bdab8d18a750ab6cd6fb4126b175dc6155c3ec330",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "proposedCorrection": "Rephrase: 'A third party (not a person under art. 2 § 1) who deals with workers in their work but acts outside his own professional activity cannot claim the flat amount, only proven damage.'",
+          "rootCause": "TRANSLATION",
+          "evidenceIds": ["e14", "e15"],
+          "id": "f1",
+          "explanation": "[Opus] The exclusion mirrors the Dutch word order and can be misread as limiting the flat amount to art. 2 § 1 persons. Meaning: third parties (not art. 2 § 1 persons) who come into contact with workers in the course of the workers' work and act outside their own professional activity cannot obtain the flat amount; they keep the proven-damage route. Improver: Exception rephrased: third party outside his professional activity cannot get the flat amount.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "proposedCorrection": "Move to limitations or a separate proposition.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e5", "e6", "e13"],
+          "id": "f2",
+          "explanation": "[Opus] Cessation order (§ 2) and measures against the employer (§ 3) are separate remedies, not conditions of the damages claim under § 1/1. Improver: Cessation order and measures moved to a limitation.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "proposedCorrection": "Write: '§ 1/1 was inserted by the Act of 28 March 2014, in force 1 September 2014 (footnote 1 in the following passage); the words \"het bevoegde rechtscollege\" by the Act of 7 April 2023, in force 1 June 2023.'",
+          "rootCause": "MISREAD_TEXT",
+          "id": "f3",
+          "explanation": "[Fable] The limitation attributes § 1/1 to an 'Act of 28 February 2014' and says the footnotes are outside the extracted passage and unverified. The footnotes are in the next passage of the same article (p-0bd94333ce3284fcebfb48f2): marker [1 ...]1 is <W 2014-03-28/21, art. 2; in force 01-09-2014>, i.e. the Act of 28 March 2014, and marker [2 ...]2 ('het bevoegde rechtscollege') is the Act of 7 April 2023, in force 1 June 2023. 28 February 2014 is the Act that amended art. 32nonies. Improver: Footnote dates (Act of 28 March 2014, Act of 7 April 2023) verified in the following passage and written into the limitation.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "evidenceIds": ["e5", "e6", "e13"],
+          "proposedCorrection": "Move to limitations as related remedies or to a separate proposition.",
+          "rootCause": "COMPOUND",
+          "id": "f4",
+          "explanation": "[Fable] The cessation order by the president of the labour court (§ 2) and the measures against the employer (§ 3) are separate remedies, not conditions of the damages claim of § 1/1. § 2 also names who may apply (the person claiming to be the victim, or the organisations of art. 32duodecies), which is left out. Improver: Same as the Opus f2; applicants under § 2 named in the limitation.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "INFO",
+          "path": "/exceptions/0",
+          "id": "f5",
+          "explanation": "[Fable] The exception follows the Dutch sentence word for word and keeps its ambiguity. Its sense: persons other than those of art. 2 § 1 (third parties in contact with workers) cannot be awarded the flat amount when they act outside their professional activity, i.e. the exclusion concerns such third parties as claimants. The review note reads it that way; a plainer wording would help. Improver: Same as the Opus f1.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "SCOPE",
+          "severity": "INFO",
+          "path": "/title",
+          "id": "f6",
+          "explanation": "[Fable] Title omits that damages cover material and moral damage and that the six-month cases are alternative (a, b or c); conditions/0 has the alternatives right. Improver: Title now names material and moral damage; limitation notes the alternative six-month cases.",
+          "resolution": "RESOLVED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7dbe508e45f3314c9c6a2f61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bd94333ce3284fcebfb48f2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Footnotes of art. 32decies"
+        }
+      ],
+      "notes": "Findings applied with minimal churn; record changed in claims, so review set to null (PROPOSED); secondOpinions untouched."
+    },
+    {
+      "propositionId": "lk-09f4cb19-8b34-4711-95a8-30fc9262e2cb",
+      "inputSha256": "a0f371547815d7fad07d89f3c01ffdfd7baaefefbe49c3121ae0defa80e3f664",
+      "outputSha256": "a0f371547815d7fad07d89f3c01ffdfd7baaefefbe49c3121ae0defa80e3f664",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "proposedCorrection": "Split into two propositions: (a) art. I.2-25, actor employer, condition impossibility of contact and danger to own or others' safety, considering the worker's knowledge and means, exception rash act or gross fault; (b) art. I.2-26, protection of the worker who leaves, with the worker's duty to inform the hierarchy and internal service immediately, no fault exception. Link art. I.2-24 (employer instructions allowing workers to stop and leave) as related.",
+          "rootCause": "COMPOUND",
+          "evidenceIds": ["e1", "e3", "e5", "e6"],
+          "id": "f1",
+          "explanation": "[Opus] Two independently amendable rules from two articles are combined: art. I.2-25 (employer ensures that a worker who cannot reach the hierarchy or internal service may take measures; protection unless rash or gross fault) and art. I.2-26 (worker leaving a workstation or danger zone in an unavoidable danger is protected and must inform at once). They differ in trigger, actor (employer duty vs worker protection and worker notice duty), exception and consequence; the actor field has to name both and the I.2-26 notice duty is filed under timing. Improver: Split into one record per article; successors created.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "proposedCorrection": "Lead with the employer's duty in the title of the I.2-25 part.",
+          "rootCause": "OTHER",
+          "evidenceIds": ["e1", "e2"],
+          "id": "f2",
+          "explanation": "[Opus] Title frames I.2-25 as a worker permission ('may take appropriate measures'); the text is an employer duty to ensure the worker can do so ('De werkgever zorgt ervoor dat ...'). Improver: Successor title leads with the employer duty.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Split into one proposition per article, or keep and state in the actor field which duty belongs to whom (employer: enable; worker: notify).",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "explanation": "[Fable] The record joins two articles with different actors and triggers: art. I.2-25 (employer ensures the worker can take measures when the hierarchy or internal service cannot be reached; protection unless rash or gross fault) and art. I.2-26 (worker who leaves in an unavoidable danger is protected; worker must notify at once). Each field does keep the two apart and the exception is expressly limited to art. I.2-25, so the meaning is right, but the two are independently amendable. Improver: Split into one record per article.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Title: 'Employer ensures that a worker who cannot reach ... can take appropriate measures, within his knowledge and means, without disadvantage unless ...'.",
+          "rootCause": "OVERGENERALISED",
+          "id": "f4",
+          "explanation": "[Fable] Title frames art. I.2-25 as a worker's permission ('may take appropriate measures'); the text imposes a duty on the employer to make sure the worker is able to ('De werkgever zorgt ervoor dat elke werknemer ... kan nemen'), within the worker's technical knowledge and means. The action field has it right. Improver: Successor title leads with the employer duty.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "code": "ACTOR",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "id": "f5",
+          "explanation": "[Fable] 'Supervisor' stands for 'het bevoegde lid van de hiërarchische lijn' (competent member of the hierarchical line); acceptable shorthand. The notification is to both that person and the internal service (cumulative), as stated. Improver: Supervisor shorthand explained in a limitation of the art. I.2-26 successor.",
+          "resolution": "BOUNDED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9431969197b7494dcf29eb47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63ef3bb4b25786522038ba19",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-e4b2319f-9bb4-4cb2-99a1-2bbd5f6a87ad",
+        "lk-78f74d7f-d632-41a6-85af-c15f413ff009"
+      ],
+      "notes": "Both reviewers recommended the split (Opus SPLIT, Fable PASS with split recommended). Original kept with its review and unchanged digest (migrated to 1.2.0, lifecycle SPLIT); successors lk-e4b2319f (art. I.2-25, employer duty) and lk-78f74d7f (art. I.2-26, worker protection and notice) carry SPLIT_FROM edges, review null, own evidence. Claims unchanged (digest identical), review kept."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py fill",
+      "result": "PASS",
+      "detail": "filled 0 propositions",
+      "seconds": 62
+    },
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "detail": "exit 0, 5986 propositions (3 at schema 1.2.0)",
+      "seconds": 18
+    },
+    {
+      "command": "graph.check_graph over docs/legal-knowledge/propositions/*.json",
+      "result": "PASS",
+      "detail": "0 errors",
+      "seconds": 1
+    }
+  ],
+  "notes": "lk-cac3c222 recorded as CONFLICT (art. 28 § 4 effect on the 40-hour average). lk-09f4cb19 split by article into lk-e4b2319f-9bb4-4cb2-99a1-2bbd5f6a87ad and lk-78f74d7f-d632-41a6-85af-c15f413ff009. Evidence quotes removed only where a moved statement left them unused (lk-3d1e5e0a e11; lk-73e1b533 e5, e6, e13). No register links changed; the regulatory register may list lk-09f4cb19 and should be checked for the successors by its owner."
+}

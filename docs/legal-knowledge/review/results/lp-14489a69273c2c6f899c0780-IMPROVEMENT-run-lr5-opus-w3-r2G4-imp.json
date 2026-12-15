@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-14489a69273c2c6f899c0780",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-r2G4-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2e6adb0bdc5a04632063afb96e0504ed82270a15",
+  "startedAt": "2026-12-12T00:55:33Z",
+  "completedAt": "2026-12-12T00:58:47Z",
+  "assigned": ["lk-046c8194-62a1-49c9-9536-bca293a6d447"],
+  "items": [
+    {
+      "propositionId": "lk-046c8194-62a1-49c9-9536-bca293a6d447",
+      "inputSha256": "22b28a877e46c806e50f90bc0d25699e4f2c3c0a5fcaaa6e3c7d3b62c296a2f6",
+      "outputSha256": "0005fe2e7e62bb2d1fc42017cf68163ea9a47bd9cda4ed7765dcba4c4207a317",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The actor limits the duty to 'workplaces within the art. III.1-1 scope' without quoting the scope rule or stating its exclusions. Art. III.3-1 (p-136bf54f67c1ab78226412ff) applies title 3 (fire prevention), including art. III.3-22, only to the workplaces of art. III.1-1. Art. III.1-1 (p-aa0e03bae59da47b0a11d80b) covers places in the buildings and on the grounds of the undertaking or establishment, and its second paragraph excludes, among others, temporary or mobile construction sites (2°) and means of transport used outside the undertaking (1°). For a construction company, this exclusion decides whether the yearly fire-equipment checks apply to a site or only to its offices and depot. The title and actor do not say so, so the self-contained and negative-scenario probes fail.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a quoted condition or exception from art. III.3-1 ('Deze titel is van toepassing op de arbeidsplaatsen bedoeld in artikel III.1-1.') and art. III.1-1, second paragraph, 2° ('tijdelijke of mobiele bouwplaatsen'), with 1° (transport means used outside the undertaking). State as the negative scenario that the duty applies to the company's own buildings and grounds (office, depot, workshop) and not, under this article, to temporary or mobile construction sites. Note in the limitations that fire-protection duties on sites come from other provisions (Book V title 2 / RD 25 January 2001), which were not checked for this record. Also align the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived text: art. III.3-1 applies title 3 to the workplaces of art. III.1-1, and art. III.1-1, second paragraph, excludes transport means used outside the undertaking (1°) and temporary or mobile construction sites (2°). Added quotes e12-e16, a scope condition, an exception for the exclusions, an actor stating the company's own premises (office, depot, workshop), an aligned title, a DEPENDS_ON link to the III.1-1 exception record lk-b2553af0 and a limitation that site fire duties come from other provisions not checked.",
+          "resolutionEvidence": ["p-136bf54f67c1ab78226412ff", "p-aa0e03bae59da47b0a11d80b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-082933e7ebb4fdaa8e9b285f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b54f46d8c81414dc87c6c8fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-136bf54f67c1ab78226412ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Added the art. III.3-1 / III.1-1 scope and its exclusions of temporary or mobile construction sites and transport means outside the undertaking (e12-e16), actor limited to the company's own premises, title aligned, DEPENDS_ON lk-b2553af0; review stays null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "6522 records, 508 edges: 0 error(s), 4 warning(s), 0 dependency cycle(s)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w3/stage-imp/run-lr5-opus-w3-r2G4-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 12
+  }
+}

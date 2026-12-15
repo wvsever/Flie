@@ -1,0 +1,546 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ace5a88978b9641480598176",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w1p02-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f",
+  "startedAt": "2026-12-11T22:40:50Z",
+  "completedAt": "2026-12-11T22:43:31Z",
+  "assigned": [
+    "lk-51c5407f-502c-4548-b249-c351142e7a03",
+    "lk-55e520df-e7c9-4dfb-baa9-4d809f04534d",
+    "lk-60f82e7a-466e-4130-808b-d53e7b2c1840",
+    "lk-714e98fc-fb82-4ab6-91a1-3952f34bbd92",
+    "lk-8e96ee32-b28b-4cc0-a92c-d8ffc8ae219e",
+    "lk-92944cfc-e776-4ed7-be45-9fa888a27c35",
+    "lk-9a89874f-aa27-4171-a24e-8f5a687d0e5a",
+    "lk-abe0e395-7735-4f33-80c0-8308ea63866e",
+    "lk-b381ba07-d1af-448c-9fe0-e15c7f169a14",
+    "lk-b5b70724-e258-4736-b8bb-5c9d82a94ef0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-51c5407f-502c-4548-b249-c351142e7a03",
+      "inputSha256": "63ca6949fc2aae2c0495f717ecaa673e67e477d51ab3e2ddea2f8c2d284bbbe8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 64, 6°, b) allows 'de verdeling in halve dagen van drie dagen van de vierde vakantieweek': three days of the fourth week split into half days (six half days). The title's 'three half days of the fourth week' can be read as one and a half days. The quantities field states it correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Title: '... except listed cases, including splitting three days of the fourth week into half days at the worker's request (employer may object if it would disturb work)'.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0fb7dea9cf960da2579317a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a6b6819cf7134e8e15dd991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58dd5f4cd45ca801a01a3195",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "63ca6949fc2aae2c0495f717ecaa673e67e477d51ab3e2ddea2f8c2d284bbbe8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 1967 annual holidays royal decree applies to employers and workers subject to the coordinated annual holidays laws, including Belgian construction companies (PC 124 manual workers, white-collar staff).",
+        "blind": true
+      },
+      "notes": "Art. 64 read whole with arts. 63, 65 and 69; the opening words make 6° bind collective measures and individual agreements alike. No later amendment of 6° found in the archive (2013 insertion of a/1 already reflected; 2023 decree only added 1°/1)."
+    },
+    {
+      "propositionId": "lk-55e520df-e7c9-4dfb-baa9-4d809f04534d",
+      "inputSha256": "567593a221d1cbba208708f0f78cc6a2fd95cb912fd54618b99bd5a53ca3a83d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 72 requires naming 'het vakantiefonds waarbij hij aangesloten is'; affiliation to a holiday fund concerns employers of manual workers (title II, art. 22: holiday pay paid through the fund the employer is affiliated with), whereas white-collar holiday pay is paid by the employer itself (art. 38). The record states the duty for every employer without that presupposition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition: applies where the employer is affiliated to a holiday fund (in practice an employer of manual workers or apprentice manual workers); a company employing only white-collar staff has no fund to name.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-84b213d8ea46f93aac0dadcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86ae03a30f4919ad89c83615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34f77c9d099b8444c508206e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "567593a221d1cbba208708f0f78cc6a2fd95cb912fd54618b99bd5a53ca3a83d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 1967 annual holidays royal decree applies to employers and workers subject to the coordinated annual holidays laws, including Belgian construction companies (PC 124 manual workers, white-collar staff).",
+        "blind": true
+      },
+      "notes": "Art. 72 sits in title V (control and sanctions), applicable to all titles; art. 73 makes breaches punishable under arts. 54-61 of the coordinated laws. The Act of 17 July 2023 amends art. 6 of the Work Rules Act on illness during holiday, not this duty."
+    },
+    {
+      "propositionId": "lk-60f82e7a-466e-4130-808b-d53e7b2c1840",
+      "inputSha256": "621a771e2cb82ab038528366a87c24abc4593313f036c1ea26c6880bb6dc814b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Arts. 41 and 42 are in title III (white-collar workers), whose holiday pay the employer pays itself (art. 38); no holiday fund calculates it. '(or holiday fund)' in the actor is unsupported by the cited text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Actor: 'The employer calculating the holiday pay of a white-collar worker ...' (drop 'or holiday fund').",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43f4dc9d875626f8c4b75e87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e9a709e494e9fef14afc885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4001b1c613d01c71646293f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eba856fa8160e154d0de8ee3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7744cbff5037a04a46fdcf6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae015b05e67ae1587cd732cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25bc857620e632a8490f3651",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e288770ea066c995a51ac26e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9384db6978a1ffaa695e515",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "621a771e2cb82ab038528366a87c24abc4593313f036c1ea26c6880bb6dc814b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 1967 annual holidays royal decree applies to employers and workers subject to the coordinated annual holidays laws, including Belgian construction companies (PC 124 manual workers, white-collar staff).",
+        "blind": true
+      },
+      "notes": "Arts. 41 17° and 42 second paragraph verified against the decree and Programme Act arts. 177-178 (Gazette copy too); in force 1 January 2007 for departure pay paid after 31 December 2006. The royal decree of 28 September 2023 (new arts. 46 § 2, 9°, 48, 49) changes how attested days are paid at the new employer but did not amend arts. 41 17° or 42."
+    },
+    {
+      "propositionId": "lk-714e98fc-fb82-4ab6-91a1-3952f34bbd92",
+      "inputSha256": "adcc2b80e173c3c23a71b939cffd3dc4fb9a8bd6522c0721c63a2f79076cf827",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cf326c25c4ce9f8c0c8da0e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b5b3a3f2ffee5294af38ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-135c3e974ac2e183399bf239",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac81728172f63823068fcd1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0da397854cb62fbaab4e2f97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce43c2d256dfac7a6f19a66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c566286af668f1d5dff945b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4180ee6ebb75fbd9c394d94d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2cc7a0a071f3a419cbba012",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5800bd7dc0bf984dfd2a36c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5672cab91f1014977e01cf8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3f42e3e4a06e79e0f13e73f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e97480c933a72d5f696f1967",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70a7ce9f545d6f1cfdfd9b95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c9931ca088087dbd3792716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c29d8b7ca7f840b0151338a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-378e8b4626db794f096daec4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5e541b622e6949e066ea435",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5987d035575725f53a15fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-713efade2b2108166422b111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4be42df2de7fbf5dae671720",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "adcc2b80e173c3c23a71b939cffd3dc4fb9a8bd6522c0721c63a2f79076cf827",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 1967 annual holidays royal decree applies to employers and workers subject to the coordinated annual holidays laws, including Belgian construction companies (PC 124 manual workers, white-collar staff).",
+        "blind": true
+      },
+      "notes": "Arts. 37quinquies to 37decies, 22, 23, 33 and 14 (15.38%) verified; art. 37decies applies arts. 22, 23 §§ 3-4, 24, 33 and 34. No later amendment of these articles in the archive; the 2026 Act on art. 18 of the coordinated laws changes a contribution rate only."
+    },
+    {
+      "propositionId": "lk-8e96ee32-b28b-4cc0-a92c-d8ffc8ae219e",
+      "inputSha256": "55caeaf1686111380bb4493704c45b26358ef488a004c3a0c1fd523e9eae3fe7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 64, 1°/1 (royal decree of 8 February 2023, in force 1 January 2023) lets holiday not taken because of the listed suspensions (illness, accident, maternity, paternity, etc.) be taken within 24 months after the end of the holiday year, 'onverminderd de bepaling onder 1°'. The record mentions it only in limitations; the title and exceptions state the twelve-month rule without that carve-out, so a reader of the claim fields alone could treat such days as forfeited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add an exception (with an edge to the 1°/1 carry-over proposition): days not taken because of a suspension listed in art. 64, 1°/1 may be taken within the 24 months after the end of the holiday year; qualify the title accordingly.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0fb7dea9cf960da2579317a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a6b6819cf7134e8e15dd991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58dd5f4cd45ca801a01a3195",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "55caeaf1686111380bb4493704c45b26358ef488a004c3a0c1fd523e9eae3fe7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 1967 annual holidays royal decree applies to employers and workers subject to the coordinated annual holidays laws, including Belgian construction companies (PC 124 manual workers, white-collar staff).",
+        "blind": true
+      },
+      "notes": "Art. 64 1° to 5° read whole with arts. 63, 65, 67bis and 69; the 1°/1 carry-over is disclosed in limitations, so the omission is not material. Collective (PC/works council) arrangements remain bound by these guarantees."
+    },
+    {
+      "propositionId": "lk-92944cfc-e776-4ed7-be45-9fa888a27c35",
+      "inputSha256": "f61460e3ec73387fe03bf89c073fe45eef8b0e0262ca5d38cd1b5d23aedeb224",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b563d7be23efc5f483a5a830",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e72a9447833bca47e7aa0279",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c38cbd5dfab7430dd23601f9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f61460e3ec73387fe03bf89c073fe45eef8b0e0262ca5d38cd1b5d23aedeb224",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 1967 annual holidays royal decree applies to employers and workers subject to the coordinated annual holidays laws, including Belgian construction companies (PC 124 manual workers, white-collar staff).",
+        "blind": true
+      },
+      "notes": "Art. 20 checked item by item against art. 16 (2°-4°, 15°, 16°, 18°, 19°, 23°, 24°) and art. 21 § 3; unsummarised items 7° to 9° are disclosed in limitations."
+    },
+    {
+      "propositionId": "lk-9a89874f-aa27-4171-a24e-8f5a687d0e5a",
+      "inputSha256": "278bdf917e547d74b2efba7633298701fce690672d45b30dcff28fcfc4217a46",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1e9a709e494e9fef14afc885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4001b1c613d01c71646293f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eba856fa8160e154d0de8ee3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7744cbff5037a04a46fdcf6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82a74463b703cbd51669b7ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "278bdf917e547d74b2efba7633298701fce690672d45b30dcff28fcfc4217a46",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 1967 annual holidays royal decree applies to employers and workers subject to the coordinated annual holidays laws, including Belgian construction companies (PC 124 manual workers, white-collar staff).",
+        "blind": true
+      },
+      "notes": "Arts. 41 (19° to 23°), 42 and 43 verified, with art. 44 (proof only for 6°-11°, 14°, 15°) and arts. 61, 62quater, 62sexies; the 17° special rule is covered by lk-60f82e7a."
+    },
+    {
+      "propositionId": "lk-abe0e395-7735-4f33-80c0-8308ea63866e",
+      "inputSha256": "929ddfb2b859f666eff976937eb7d5cc9f133251e137a50e3fb3a3d94b82df5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e7f62625578fea8ae7a1b4e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b563d7be23efc5f483a5a830",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e72a9447833bca47e7aa0279",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "929ddfb2b859f666eff976937eb7d5cc9f133251e137a50e3fb3a3d94b82df5a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 1967 annual holidays royal decree applies to employers and workers subject to the coordinated annual holidays laws, including Belgian construction companies (PC 124 manual workers, white-collar staff).",
+        "blind": true
+      },
+      "notes": "Art. 19 §§ 1-2 verified; art. 1 § 4 (artists) derogates from § 1 a but does not concern construction; the art. 16, 5° 30-day variant is disclosed in limitations."
+    },
+    {
+      "propositionId": "lk-b381ba07-d1af-448c-9fe0-e15c7f169a14",
+      "inputSha256": "a4e6a8349977199fde0bb9998879c3fa9711360d8f863834bae31d422e2ff795",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record dates the replaced art. 49 only by the Justel annotation 'in force 1 January 2023'. Art. 4 of the archived amending royal decree of 28 September 2023 says it 'heeft uitwerking met ingang van 1 januari 2023 en is voor de eerste keer van toepassing op het vakantiejaar 2024, vakantiedienstjaar 2023', so the flat 90% method first governs holiday taken in 2024.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a timing entry citing holiday-royal-decree-2023-09-28 art. 4: effect from 1 January 2023, first applied to holiday year 2024 (service year 2023); earlier holiday years follow the former art. 49.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd9a290e39acb66cf66f57fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56987bf24b6df849c53404e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-095f7ad0064a182bc2470f9f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a4e6a8349977199fde0bb9998879c3fa9711360d8f863834bae31d422e2ff795",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 1967 annual holidays royal decree applies to employers and workers subject to the coordinated annual holidays laws, including Belgian construction companies (PC 124 manual workers, white-collar staff).",
+        "blind": true
+      },
+      "notes": "Art. 49 compared with art. 3 of the archived royal decree of 28 September 2023 (identical wording) and with the parallel art. 48."
+    },
+    {
+      "propositionId": "lk-b5b70724-e258-4736-b8bb-5c9d82a94ef0",
+      "inputSha256": "8060d5e70807a7e729900460cfc90a8a13d60e042122f9e6816a8465aab76d9b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c38cbd5dfab7430dd23601f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e97480c933a72d5f696f1967",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70a7ce9f545d6f1cfdfd9b95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd695a8eae795d1f432dd1c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5e68ef60a65925295f74e91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2acf779e02f5e3d7af1e1f17",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8060d5e70807a7e729900460cfc90a8a13d60e042122f9e6816a8465aab76d9b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 1967 annual holidays royal decree applies to employers and workers subject to the coordinated annual holidays laws, including Belgian construction companies (PC 124 manual workers, white-collar staff).",
+        "blind": true
+      },
+      "notes": "Art. 21 § 3 verified; the DmfA guidance is labelled as guidance and the 'kwartaalstaat = DmfA' link is stated as inference, so no guidance is presented as law."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

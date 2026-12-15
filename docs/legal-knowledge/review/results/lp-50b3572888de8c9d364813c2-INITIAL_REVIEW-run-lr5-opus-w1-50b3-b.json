@@ -1,0 +1,866 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-50b3572888de8c9d364813c2",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w1-50b3-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f580540eb453535fd69d898932ead0bb788b072e",
+  "startedAt": "2026-12-11T22:06:56Z",
+  "completedAt": "2026-12-11T22:09:44Z",
+  "assigned": [
+    "lk-33cdd59a-d89f-4e80-9b11-b4b2cf43089c",
+    "lk-86fe1719-b458-4464-8664-3f41dd6c894b",
+    "lk-951e3238-8357-4e29-9c60-4abca79371c0",
+    "lk-9a4da931-4426-4ac5-87c2-a235d6236a83",
+    "lk-a13034c0-0404-4b51-b573-34a8116ca389",
+    "lk-c3417750-f65e-4015-b5cd-b6cf03225173",
+    "lk-d885f416-3b43-4c83-b5b8-b0ec1affc278",
+    "lk-da7e7b51-a2a2-422b-85b0-c9b03019e7fe",
+    "lk-e258fab1-61b2-4dd3-997f-cbb327f247f1",
+    "lk-ee1a482c-c1b6-4391-9932-d61462887b58"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-33cdd59a-d89f-4e80-9b11-b4b2cf43089c",
+      "inputSha256": "17d71848ee8d3a7283280f152fa49b4b23ba32156999a847974ec27445bec3d6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions is empty and the title says 'every recognised person ... submits each year by 31 May proof of payment of the supervision fee' and 'holds civil-liability insurance'. Art. 34, § 3, second sentence, derogates for training centres ('In afwijking hiervan zijn de opleidingscentra verzekerd voor de ongevallen, schade en de burgerrechtelijke aansprakelijkheid van leraren en studenten'). The § 9 duty is tied to the fee of art. 54/1, § 2, which by art. 54/1, § 3 does not apply to training centres (art. 6, 4°) and inspection bodies (art. 6, 8°), by § 4 not to listed cases (e.g. technicians for MVAC in motor vehicles, art. 6, 2°, i), GII extensions), by § 6 can be waived individually, and is only due from the year after the recognition/certificate was obtained (art. 54/1, § 2, 1° and 3°). The blanket 'every recognised person' overstates both duties.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e6"],
+          "proposedCorrection": "Record the § 3 training-centre derogation as an exception; for § 9 state that it applies to holders liable for the supervision fee under art. 54/1, § 2 (cite art. 54/1, §§ 2-4 and 6, versions to 31 December 2026 and from 1 January 2027), first due in the year after the recognition or certificate was obtained, with the categorical exemptions of § 3 and § 4.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "One record bundles at least seven independently amendable duties with different triggers and consequences: quality/independence (§ 1), codes of good practice (§ 2), insurance (§ 3), content and signature of documents (§ 4), event-triggered notification without delay (§ 5), annual 31 May fee proof tied to art. 54/1 (§ 9) and an on-request identity duty limited to natural persons (§ 10). Distinct triggers (event, annual date, client request) and a distinct actor subset (natural persons) should be separate records so that each can carry its own exceptions and dates.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into at least: (a) §§ 1, 2 and 4 general quality and document duties; (b) § 3 insurance with the training-centre derogation; (c) § 5 notification of changes and duty to provide information and follow instructions; (d) § 9 annual fee-proof deadline linked to art. 54/1; (e) § 10 identity document for natural persons. Keep this record as the SPLIT composite with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Title cites §§ 1 to 5, but the second subparagraph of § 5 (make all requested information and documents available to the competent division and follow the instructions of the division and the supervisors) is neither stated nor listed as excluded; the limitation only excludes §§ 6-8.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add § 5, second subparagraph, or list it explicitly as not covered."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63cc7b45f86e0cae2ea3795a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3af26d0ba52f236b3a814d07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ad96d5f4cea9525ba9de3f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cabcf5037bb0ca9ff8ae2a0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e200da6cd8f0918fc99ba6cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e22cf4dc78f6fa7dcfc732f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3803fc36e4a3f4bb1c657a4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9866c9806d67bd164138d519",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66b20a1590c4e70a716abf75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-973ef77545704b99a006f985",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2e52a9041e9e6698f0693f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-374cb3122c23187ce7b96d3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb4a33de1209b7572b17229a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f4fd8383f69e5caead85efd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the VLAREL amendments (only the Codex consolidation is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "17d71848ee8d3a7283280f152fa49b4b23ba32156999a847974ec27445bec3d6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 34 binds every holder of a Flemish environmental recognition, including technicians employed by construction or installation companies working in the Flemish Region.",
+        "blind": true
+      },
+      "notes": "Text accurately quoted; art. 34 wording from 2022-11-26 has no later version in the archive. Exceptions in art. 34 § 3 and art. 54/1 §§ 3-4, 6 omitted; composite record should be split."
+    },
+    {
+      "propositionId": "lk-86fe1719-b458-4464-8664-3f41dd6c894b",
+      "inputSha256": "1f06773bdd676bcf9efa5cd72ad2e4fde9c9acbc10d9bc34cffc43ea82e96575",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 55, § 4 ('De bevoegde afdeling brengt de persoon op de hoogte van de schorsing of het verval van rechtswege') is a duty of the authority after the fact. Recording it under conditions makes the lapse appear conditional on notification, whereas §§ 1 and 2 make the lapse occur by right ('van rechtswege') when the refresher is not followed or the test not passed in time. Read as a prerequisite it would postpone the loss of recognition status until notice.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Move § 4 out of conditions (e.g. to timing or limitations) and state that it is an information duty of the competent division and that the lapse takes effect by right regardless of that notice.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "§ 1 (any recognition lapses on the day the holder notifies cessation) has a different actor scope and trigger from § 2 (refresher-based lapse for art. 6, 1°, f) and 2°, a), b), d)). Bundling it under an actor limited to airco experts and heating/tank technicians blurs its general scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move § 1 to its own record (or to the art. 34 § 5 notification record) with actor 'any recognition holder'."
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "'five-yearly' is not in art. 55; it comes from art. 39/1, first subparagraph, 6° (airco-energy expert) and art. 40, first subparagraph, 3° (technicians a, b, d: 'volgt vijfjaarlijks de bijscholing'), which are not cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite art. 39/1, 6° and art. 40, 3° for the five-year periodicity."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a2f55c5bc4aae5cbaf3e09c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c0e5a6f5f41863bec3dea4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74af18caec36e0f8648a9ff1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90bb5697c77a526a3d608f02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-703c7f8145ff1a2b35f861e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6c6164ef053fcbf5348a2cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-838bfd55a70c736453870119",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1f06773bdd676bcf9efa5cd72ad2e4fde9c9acbc10d9bc34cffc43ea82e96575",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 55 applies to recognised heating and fuel-oil tank technicians and airco-energy experts in the Flemish Region, roles a construction or installation company may employ.",
+        "blind": true
+      },
+      "notes": "Quotes, actor labels (art. 6 lettering) and the claim that the 2027 version keeps §§ 1-4 verified in the archive."
+    },
+    {
+      "propositionId": "lk-951e3238-8357-4e29-9c60-4abca79371c0",
+      "inputSha256": "f00a4ad332e53192b9006300a08caf8d89628233bc97e6fe2ecf97f7dde03fa9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Paraphrase 'more than five years older than the date the exam was passed' garbles 'ouder is dan vijf jaar na de datum van het slagen voor het examen'. Note also that art. 40, second subparagraph, measures five years from the issue date on the certificate for the bar on using the recognition by right.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Write 'If more than five years have passed since the date the exam was passed' and note the art. 40 issue-date reference."
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The composition of the exam (art. 43, § 1) is an obligation of the training centre, not a condition for the technician.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Move the exam composition to limitations or a training-centre record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-45e8a7f3f8ff9be486288012",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc930ebbf9c2aa058e2e4f90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526068b0af03f07f67f4407e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdbec172faf38469268285e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39ded1b0d6304d78e4d5a29a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e037c76115c398a01b18c8e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3055dffbba9b9d5451d8814c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43c656f01510132aba3e3a4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51b97d46d0a78c39a0e3e32e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eec6b26d15613f505dd4f0a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1921b3b3cb2c3beb7a945231",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed0c7883cb3b61c89f0314b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88290070ae0c9d89f8471381",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92f439ed280ca7994923da4a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 8 December 2006 on maintenance and inspection of heating appliances (referenced, not archived/read)"
+      ],
+      "attestation": {
+        "propositionSha256": "f00a4ad332e53192b9006300a08caf8d89628233bc97e6fe2ecf97f7dde03fa9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Recognition by right of liquid-fuel technicians applies in the Flemish Region to workers a heating or installation company employs.",
+        "blind": true
+      },
+      "notes": "Arts. 14, 32 §§ 2-3 and 8 read; art. 8 summary correct; 2027 art. 32 version verified unchanged for 1°, start-date subparagraph and § 3; art. 26 exclusion of chapter procedure consistent."
+    },
+    {
+      "propositionId": "lk-9a4da931-4426-4ac5-87c2-a235d6236a83",
+      "inputSha256": "a7bd05e73fa304fc26c805a58134d8b6a348ead5578250378b08602a379eb5b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "For gaseous fuel the asbestos item sits in the module GI programme (annex 1, chapter 3, section 2, subsection 2, point 5° c)); module GII and the refresher programmes do not repeat it. Title says 'gaseous-fuel technicians' generally.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Specify 'module GI' for the gaseous-fuel training."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eec6b26d15613f505dd4f0a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1921b3b3cb2c3beb7a945231",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62024b489daedb4a09c78691",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b814c505a155fb26bf559d29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc89f6459e3f72dfe019f4ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51b97d46d0a78c39a0e3e32e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a7bd05e73fa304fc26c805a58134d8b6a348ead5578250378b08602a379eb5b9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Training content for Flemish heating technicians is context for companies that employ them; it imposes no duty on the company.",
+        "blind": true
+      },
+      "notes": "Full-text grep of the archive for 'asbest' confirms only the two training items and laboratory packages; reference record, accurate."
+    },
+    {
+      "propositionId": "lk-a13034c0-0404-4b51-b573-34a8116ca389",
+      "inputSha256": "716f7e66bd07be826dabf084ee412c963f2fdb5c962854fa6087f4288beeb505",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Conditions mix the technician's recognition prerequisite with descriptive scope of GI/GII levels, a training-centre admission rule (art. 43/1, § 2) and a fee exemption (art. 54/1, § 4, 4°), none of which are conditions of recognition by right.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e6", "e9"],
+          "proposedCorrection": "Move GI/GII description, the admission rule and the fee exemption to limitations or separate records."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-45e8a7f3f8ff9be486288012",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc930ebbf9c2aa058e2e4f90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526068b0af03f07f67f4407e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39ded1b0d6304d78e4d5a29a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e037c76115c398a01b18c8e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21e809de639142ac5015ab75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5fe110411e083fc57ed8e63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97721c61eeada040bc64d944",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea942948a3fdd96ef940c996",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7196979316f5f175752d82a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53b4b7d16024dca435d0ee0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88bf4082bcd167614e7fba81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1921b3b3cb2c3beb7a945231",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62024b489daedb4a09c78691",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b814c505a155fb26bf559d29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ffdbd49b3cf6a7806733f38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aed38ff61fc47a975f6c7f93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f18698fe15aea237113d4cd9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 8 December 2006 on maintenance and inspection of heating appliances (decides which appliances a GI technician may service)"
+      ],
+      "attestation": {
+        "propositionSha256": "716f7e66bd07be826dabf084ee412c963f2fdb5c962854fa6087f4288beeb505",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Recognition by right of gaseous-fuel technicians applies in the Flemish Region to workers a heating or installation company employs.",
+        "blind": true
+      },
+      "notes": "Arts. 15, 32 § 2 2°, 43/1 and annex 1 introduction verified; 2027 versions of arts. 32 and 54/1 keep the quoted wording."
+    },
+    {
+      "propositionId": "lk-c3417750-f65e-4015-b5cd-b6cf03225173",
+      "inputSha256": "5fd022faa48025b497bd94bf04be522798833b7ea96b1cd0ed9dce597cf1c17d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 58/1, § 1 is a discretionary power of the competent division over central heating appliances (technicians a) and b)); it is not a condition of the technician's duties and does not cover fuel-oil tanks (that is § 3). Annex 6 calibration is a duty rather than a condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12", "e8"],
+          "proposedCorrection": "Move the art. 58/1 control to limitations or a separate authority-power record, note § 3 for tanks, and move annex 6 calibration into action/timing."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46b3e575b85bf330373e3693",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af7dd40d0e5faf6aaef94a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed0c7883cb3b61c89f0314b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0349e7e666dd78e636e4e654",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad1c217b5235e790957a9802",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3c0fe062280f40d25a164fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3caf20b1616d3c6ce8fc069b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b45c4a293b17f42b460d83d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91228dfe74eae1f76ecdf5db",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 8 December 2006 on maintenance and inspection of heating appliances (arts. 12, 13, 15 referenced)"
+      ],
+      "attestation": {
+        "propositionSha256": "5fd022faa48025b497bd94bf04be522798833b7ea96b1cd0ed9dce597cf1c17d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 40 binds recognised heating and fuel-oil tank technicians working in the Flemish Region, roles a construction or installation company may employ.",
+        "blind": true
+      },
+      "notes": "Art. 40 (from 2024-07-01, no later version) and annex 6 quotes verified; single-article composite kept as one actor and trigger."
+    },
+    {
+      "propositionId": "lk-d885f416-3b43-4c83-b5b8-b0ec1affc278",
+      "inputSha256": "034abf75e61c8214df860698a6b0b8dc0ac5703e6b8fd6d776e0670b91af0a8a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "'may extend this once by at most thirty days' adds 'once'; art. 29, § 2 says only 'met maximaal dertig dagen verlengen' and requires the applicant to be informed before the normal term expires (omitted).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Drop 'once' (or say the total extension is at most thirty days) and add the duty to inform the applicant of the extension before the normal term expires."
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 26 ('Dit hoofdstuk is niet van toepassing op erkenningen van rechtswege') is only in limitations; it is an exception to the procedure that matters for heating technicians recognised by right.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Record art. 26 as an exception with its passage."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-76ae5e191c08787c798f1f2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f1ab0b86c51f5c9cc91e005",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4231c24754e7bbb6c900f1ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb67d00fbd14f563e246a333",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a147df33c14acbed9ef6e2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfe03cf9301d75f9a4ba137d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57fe9d67e6164d2be1c509e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bec3f23ff7c74fa209f2f831",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b1e53c1fb8f6c3a9f603c17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bff4906aba0bcfe29f3f59ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac782eee8cc7e6de59027777",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "034abf75e61c8214df860698a6b0b8dc0ac5703e6b8fd6d776e0670b91af0a8a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General VLAREL procedure applies to applicants for Flemish environmental recognitions, including laboratories or experts a construction company hires.",
+        "blind": true
+      },
+      "notes": "Arts. 2, 7, 26 and 29 read; art. 29 version from 2019-10-01 has no later version."
+    },
+    {
+      "propositionId": "lk-da7e7b51-a2a2-422b-85b0-c9b03019e7fe",
+      "inputSha256": "d67f09751e000b4ca9e8920df5648befaad4c953b8139e2bc39ee5ffa919b6d3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Title lists three grounds as if exhaustive; § 1, 4° (agricultural soil laboratory without a ring-test-qualified employee) and the § 6 effect on technicians' certificates are omitted (disclosed only in limitations). Record also overlaps lk-3fee5683-ec16-4cbb-ad2b-70a8efb37bea.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say 'grounds include' or add § 1, 4°; consider merging with the overlapping record."
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The art. 8 bars are measured backwards from the date of a new recognition application ('in de periode van twee/drie jaar die de erkenningsaanvraag voorafgaat'), and via art. 32, § 3 also exclude recognition by right; the three-year bar concerns the applicant and named natural persons. Wording 'bars ... for two years' is acceptable but loses the reference point.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "State the reference point (the two/three years before the application) and the art. 32, § 3 effect on recognition by right."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e30776d889927fab9d82cd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae1f52b55da279a3a17f2396",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80e0b26354211fc3aac84364",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53bfc4f6df7696101519460c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-372c0053abd539cade670461",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e03ca736addc830c6cb9b60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-929aa433a5e0418aa5ada22d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a638b41063392e22465d023",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-396accb1a31fa2a2c575874f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8e0d81f68f9bcd790a21191",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b20cf43ad91d55180370518",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d67f09751e000b4ca9e8920df5648befaad4c953b8139e2bc39ee5ffa919b6d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 54 governs suspension or withdrawal of any Flemish environmental recognition, including those held by technicians or hired experts relevant to construction work.",
+        "blind": true
+      },
+      "notes": "Art. 54 (from 2022-11-26, no later version) and art. 8 quotes verified."
+    },
+    {
+      "propositionId": "lk-e258fab1-61b2-4dd3-997f-cbb327f247f1",
+      "inputSha256": "08aefe27cf2750c86e22393b1fe87c123c82060a4c15d48d9b5736b343690f57",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bc89f6459e3f72dfe019f4ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-845b0f007a8dcbd78183f0e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-308148606eb1e7f5dcd435ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II annex 5.53.1 (drilling report content; not part of this source)"
+      ],
+      "attestation": {
+        "propositionSha256": "08aefe27cf2750c86e22393b1fe87c123c82060a4c15d48d9b5736b343690f57",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 53/6 binds recognised drilling companies in the Flemish Region, which are construction-sector companies.",
+        "blind": true
+      },
+      "notes": "Points 1° to 6° verified in the versions to 31 December 2026 and from 1 January 2027 (only 11° added); 2° alternatives correctly read as OR; scope limited to 1°-6° stated in title."
+    },
+    {
+      "propositionId": "lk-ee1a482c-c1b6-4391-9932-d61462887b58",
+      "inputSha256": "39db4571457801944502be5b3faa9923bb6d8a75568688f275b96da7d2ad92c2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The competent-authority designation (art. 4, 43°, a)) and the art. 58/1, § 3 inspection power are not conditions of recognition by right.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Move both to limitations or separate records."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6c6164ef053fcbf5348a2cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-249bc6a48b44d16b96006a10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-418a79f396dce43d026840f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e037c76115c398a01b18c8e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21e809de639142ac5015ab75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d664c85229c7e0f3cec31bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e8a7f3f8ff9be486288012",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc930ebbf9c2aa058e2e4f90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526068b0af03f07f67f4407e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ac68192c4242feb91982df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f74e9e4c95cd430f64135d4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc6019a34d12a819c34a36c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91228dfe74eae1f76ecdf5db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c57a4c977ef2c4e79620047",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51b97d46d0a78c39a0e3e32e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II art. 6.5.6.3 and chapter 5.17 (which tanks need a fuel-oil tank technician; not archived in this source)"
+      ],
+      "attestation": {
+        "propositionSha256": "39db4571457801944502be5b3faa9923bb6d8a75568688f275b96da7d2ad92c2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Recognition by right of fuel-oil tank technicians applies in the Flemish Region to workers an installation company employs.",
+        "blind": true
+      },
+      "notes": "Arts. 6, 2° d), 17, 32 § 2 4°, 4 43° a) and 58/1 § 3 verified, including art. 6 version from 2026-12-11 and 2027 versions."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20.2,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.1,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-a1455d25-04e9-474b-8b17-39a2f715c56d",
+  "kind": "obligation",
+  "title": "VLAREMA art. 5.2.8.6 (version from 1 June 2012): in devices with mineral oil that may reasonably have been contaminated with PCBs during production or use, the PCB content of the oil must be measured when the device is opened for maintenance or repair, when its operating address or holder changes and when it is taken out of use; above 0.005 % PCBs by weight the device counts as a PCB-containing device",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-95f3e2616b1a54dab182fd4f",
+      "versionId": "1191422",
+      "versionStart": "2012-06-01",
+      "versionEnd": "",
+      "quote": "Bij toestellen met minerale olie waarvan redelijkerwijs mag worden aangenomen dat er tijdens de productie of het gebruik van de toestellen een verontreiniging van de minerale olie met pcb's is opgetreden, moet in de volgende situaties het pcb-gehalte in de minerale olie worden gemeten :\n1° bij het openen van de toestellen voor onderhouds- of herstellingswerkzaamheden;\n2° bij het veranderen van exploitatieadres van de toestellen;\n3° bij het veranderen van houder;\n4° bij het buiten gebruik stellen van de toestellen."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-95f3e2616b1a54dab182fd4f",
+      "versionId": "1191422",
+      "versionStart": "2012-06-01",
+      "versionEnd": "",
+      "quote": "Als de meting, vermeld in lid 1, aantoont dat de minerale olie van een toestel meer dan 0,005 gewichtsprocenten pcb's bevat, moet het toestel worden beschouwd als een pcb-houdend apparaat."
+    }
+  ],
+  "actor": {
+    "text": "Not named in the article; read as the holder of the device, and in practice relevant to whoever opens it for maintenance or repair.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Have the PCB content of the mineral oil measured in the listed situations.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Applies to devices with mineral oil for which it may reasonably be assumed that the oil was contaminated with PCBs during production or use.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Triggers: opening for maintenance or repair, change of operating address, change of holder, taking out of use.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "At the moment of each listed event.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "More than 0.005 % PCBs by weight in the mineral oil makes the device a PCB-containing device.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of VLAREMA (SHA-256 b36642e6…); art. 5.2.8.6 is shown in a single version (Codex version 1191422, from 1 June 2012, no end date recorded). Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
+    "Who must arrange the measurement is not stated; the reading that it is the holder is an inference. Whether a maintenance contractor carries its own duty is not established by this text.",
+    "Measurement methods and laboratory requirements are outside this passage and were not checked.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "propositionSha256": "5d343a5a56a12e1e8a0d1fccea42b17b14227ee459e8a02fae260897e7efeb3a",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: PCB measurement rule matches the text; the actor is an inference and is flagged as such."
+  }
+}

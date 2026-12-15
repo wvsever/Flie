@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-60984008cdfb63eff0a2ea0c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-imp-r7",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fe6f623822ddeebc5f3b0ac15ccf499e88cc7610",
+  "startedAt": "2026-12-10T21:16:56Z",
+  "completedAt": "2026-12-10T21:19:01Z",
+  "assigned": ["lk-6afcd544-60ba-4302-90b2-77d469514e3b"],
+  "items": [
+    {
+      "propositionId": "lk-6afcd544-60ba-4302-90b2-77d469514e3b",
+      "inputSha256": "f1954fe08462e346cba49e4416c28a95356f16119621303ab36ea373d69a6475",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[reviewer a, f1] The record has no exceptions and states the training, written-instruction and information duties for every employer of workers exposed to biological agents. Art. VII.1-18, first paragraph (replaced by the royal decree of 6 October 2024, in force 31 October 2024; passage p-edf28d32bf0df7f72e2dab72) provides that where the risk analysis shows the activity does not involve a deliberate intention to work with or use a biological agent but may involve unintentional exposure, the employer applies arts. VII.1-10 to VII.1-13, VII.1-15 to VII.1-17 and VII.1-33 to VII.1-81 'tenzij uit de risicobeoordeling blijkt dat dit niet noodzakelijk is'. Arts. VII.1-36, VII.1-39 and VII.1-40 fall in that range. Construction exposure (sewers, waste water, demolition with animal droppings, mould) is unintentional, so for a construction company the duties apply unless its risk assessment shows them unnecessary. Art. VII.1-17 (group 1 agents without identifiable health risk: good safety and hygiene principles) is related context.",
+          "missingSource": "Codex art. VII.1-18 (p-edf28d32bf0df7f72e2dab72) and art. VII.1-17 (p-ee077b1b70ee34f7e9520e45), archived but not cited.",
+          "proposedCorrection": "Add an exception citing art. VII.1-18, first paragraph: for activities with only unintentional exposure (indicative list incl. waste processing and waste-water treatment), arts. VII.1-36, VII.1-39 and VII.1-40 apply unless the risk assessment shows this is not necessary (wording in force since 31 October 2024). State the scope from art. VII.1-1 in the actor or conditions, and mention art. VII.1-17 as context. Move the VII.1-40 information duty into the action as well as the timing.",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived art. VII.1-18, first paragraph (p-edf28d32bf0df7f72e2dab72): where the risk analysis shows no deliberate intention to work with or use a biological agent but possible unintentional exposure, the employer applies arts. VII.1-10 to VII.1-13, VII.1-15 to VII.1-17 and VII.1-33 to VII.1-81 'tenzij uit de risicobeoordeling blijkt dat dit niet noodzakelijk is'. The text carves an exception out of the duty for that case, so it was added as an exception with verbatim evidence e10 and e11; the in-force date 31 October 2024 is stated in the archived amendment note (e12, 'KB 2024-10-06/03, art. 1, 031; Inwerkingtreding : 31-10-2024'). Construction is not named in the non-exhaustive indicative list; the limitation says the employer's risk analysis decides. Per the assignment no other change was made: the art. VII.1-1 scope condition, the art. VII.1-17 note and the action wording were not edited.",
+          "resolutionEvidence": ["p-edf28d32bf0df7f72e2dab72", "e10", "e11", "e12"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[reviewer b, f1] Art. VII.1-18 (replaced by royal decree of 6 October 2024, in force 31 October 2024): where the risk analysis shows the activity does not involve a deliberate intention to work with biological agents but may cause unintentional exposure, the employer applies arts. VII.1-10 to VII.1-13, VII.1-15 to VII.1-17 and VII.1-33 to VII.1-81 'tenzij uit de risicobeoordeling blijkt dat dit niet noodzakelijk is'. Arts. VII.1-36, VII.1-39 and VII.1-40 fall in that range. Construction exposure (demolition, sewers, contaminated soil, moulds) is unintentional exposure, so for a construction company these duties apply unless its risk assessment shows them unnecessary. The record states them unconditionally with empty conditions and exceptions. Art. VII.1-17 (group 1 agent without identifiable health risk: good occupational safety and hygiene principles) is also not mentioned.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add evidence from art. VII.1-18 (p-edf28d32bf0df7f72e2dab72) and an exception: for activities with only unintentional exposure, these duties apply unless the risk assessment shows them unnecessary. Add a scope condition from art. VII.1-1 (p-5a8148887b3828d1b19372f6: activities where workers are or may be exposed to biological agents through their work), and a limitation on art. VII.1-17 (p-ee077b1b70ee34f7e9520e45). Reflect the qualifier in the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same defect as reviewer a's f1, confirmed against p-edf28d32bf0df7f72e2dab72 and resolved by the same exception (e10 to e12, in force 31 October 2024 per the archived amendment note). The further suggestions (art. VII.1-1 scope condition, art. VII.1-17 limitation, title qualifier) were outside this assignment, which allowed only the art. VII.1-18 addition; the exception carries the qualifier.",
+          "resolutionEvidence": ["p-edf28d32bf0df7f72e2dab72", "e10", "e11", "e12"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[reviewer b, f2] The record joins three duties with different triggers: training at the start of the work, standing written instructions, and incident notification (VII.1-40). The notification duty appears in the title and timing but not in the action.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add to the action: 'inform workers and Committee members immediately of a possible release and as soon as possible of any accident or serious incident, its causes and the measures', or split art. VII.1-40 into its own record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24cb3e6af08192803e42b43b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-313b5b0c043fce25b63a8ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-972d7ecd33390a2304ec0ce1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5847f44b5dd9af406d03742f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b493694d273dbb5da7430c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a830ae57adb1306a5ce5577",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9970137737a6eb60099c5dfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee077b1b70ee34f7e9520e45",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. VII.1-17: group 1 agents without identifiable risk."
+        },
+        {
+          "passageId": "p-edf28d32bf0df7f72e2dab72",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. VII.1-18: unintentional-exposure exception, now cited as e10 to e12."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications after the archived Justel consolidation (text updates to 3 June 2026): force on the review date not verified"
+      ],
+      "notes": "Added the art. VII.1-18 unintentional-exposure exception with verbatim evidence and its archived in-force date; no other change. Reviewer b's MINOR atomicity finding left OPEN. Formal review set to null.",
+      "outputSha256": "8c24a799610ffd605b33fcc2e898dd0c206da397c1dd4fb7a85f12b7c1f215f4",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16,
+      "detail": "exit 0; lk-6afcd544 validates as PROPOSED with digest 8c24a799...; warnings only for other propositions' version status"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6173 records, 67 edges: 0 errors, 0 warnings, 0 dependency cycles, 0 unresolved dependencies"
+    }
+  ],
+  "effort": {
+    "toolCalls": 18
+  }
+}

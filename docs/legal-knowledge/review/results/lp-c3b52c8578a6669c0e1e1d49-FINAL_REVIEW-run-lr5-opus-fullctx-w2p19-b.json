@@ -1,0 +1,690 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c3b52c8578a6669c0e1e1d49",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w2p19-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c170cb73938953165a03cd68775eeb1c3c2dd2d3",
+  "startedAt": "2026-12-11T22:59:23Z",
+  "completedAt": "2026-12-11T23:02:09Z",
+  "assigned": [
+    "lk-510c865b-c1e9-480f-b076-0cf8d9f5900f",
+    "lk-66bbbcdc-b294-48ec-ba83-12b5c7bcdb2f",
+    "lk-6fc5fae8-b5e7-45e8-af87-c1b9d86b8a94",
+    "lk-7e293d99-5592-4fee-b8ea-f24ea75483a6",
+    "lk-86541588-24e4-4a89-8af1-bf61d911611e",
+    "lk-a05aabf4-fae8-46f0-bb33-38899d9405c4",
+    "lk-b259b0eb-17ad-41bd-8635-a1bd48450724",
+    "lk-d8ef46e3-9f4c-4240-9f55-51cb14b0be07",
+    "lk-ed2734d3-221d-4e7d-acb5-d4229fc4d207"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-510c865b-c1e9-480f-b076-0cf8d9f5900f",
+      "inputSha256": "53222784817bb814d2054765b3ea63cbb1b510b2cb9473b75dbfab0df58a6d07",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The record says the category wages in force 'are not set by an archived binding instrument'. The wage-scale agreement of 12 June 2014 (123027/CO/124, pc124-cao-2014-06-12-wage-scales, made binding by pc124-wage-scales-cao-binding-2015-04-10) is archived: art. 4 sets the category I to IV base wages at 1 July 2014 and art. 5 the quarterly health-index adjustment; later amending agreements and decrees are archived too (e.g. pc124-wage-scales-cao-binding-2026-09-15, which does not touch category wages). The euro figure in force still depends on index values that are not archived, so 'unknown here' stands, but the reason given is inaccurate. The binding 10% rule, the arithmetic (1.10 x 22.561 = 24.817 > 24.790; 1.20 x 22.561 = 27.073 > 27.003) and the 1 July 2014 binding date check out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e14", "e22"],
+          "proposedCorrection": "Replace 'are not set by an archived binding instrument' with: 'follow from arts. 4 and 5 of the binding wage-scale agreement 123027 (base wages at 1 July 2014 and quarterly health-index adjustment) and its amendments; the index values needed to compute the current euro amount are not archived, so the minimum in euro is unknown here.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-477c493de4364d36d50e2b60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b42c5c5e1624312c1f06590e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5667e278739321fae39d34b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3e6aa8505422bb9cbdec621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9465024ee3ca76d85f4b172c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96fb8e07d1421538dc84a3f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a870c1b45e7d3a0799c769cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7e1aa2f4aacb1961feeb337",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f121f79560c13055d43ef34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5de34b6f9f8ab9ab550d87ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4450e199c96195c8fbfb7918",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-217e707b42c30b48cca0c5cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb71579dab24306c596eab3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7c24ccf32523a0794b6c081",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b3f3f55c4cf977d0fece055",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4962b864d41cbe12267d8ccc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8c1742789f3c973337305d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3ae467862c992d21a3236fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7887b7561a443442f336a316",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fc211e347dba439be36ab2a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Health-index values needed to compute the current PC 124 category wages (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "53222784817bb814d2054765b3ea63cbb1b510b2cb9473b75dbfab0df58a6d07",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 1 of agreement 123570 (as annexed to the binding royal decree of 10 April 2015) applies it to all PC 124 employers and their manual workers, so it binds a Belgian construction company employing a manual team leader.",
+        "blind": true
+      },
+      "notes": "Art. 14 of 123570 (binding RD 10/04/2015, MB 29/04/2015, art. 32 Act 1968) verified in NL/FR; posting-sheet amounts correctly treated as guidance; FR sheet 2009 date error correctly flagged. Only a minor inaccuracy about the archived wage-scale agreement."
+    },
+    {
+      "propositionId": "lk-66bbbcdc-b294-48ec-ba83-12b5c7bcdb2f",
+      "inputSha256": "74cfa8aa2872172dc64f1891e43e4ee0f7817b6e7bf86c91a7351f14544f65a2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The title and quantity state that the lost wage is taken into account 'up to EUR 104.1568 a day from 1 September 2026', as if this were the ceiling actually applied. Art. 237 of the same royal decree (as amended by KB 2026-11-12/07, art. 11, in force 1 September 2026) says that the amounts in art. 223bis, § 1 (and arts. 212, 215noviesdecies, 219/1, 223ter, § 1, 223quinquies, § 1) are linked to the pivot index 103.14 in force on 1 June 1999 (base 1996 = 100) and are increased or decreased under the Act of 2 August 1971. EUR 104.1568 is therefore the base amount at the 1999 pivot index, not the ceiling payable in 2026; the ceiling applied is that amount multiplied by the indexation coefficient in force (not archived), and art. 237 also limits the index adjustment to beneficiaries whose reference period began before the adjustment date. A reader would understate the ceiling and the benefit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "State in the title and quantity that EUR 104.1568 (from 1 September 2026) is the amount linked to pivot index 103.14 (1 June 1999) under art. 237 of the royal decree of 3 July 1996 and is indexed under the Act of 2 August 1971, so the ceiling applied in euro is unknown here (the current index coefficient is not archived). Cite art. 237 (p-d750e1693af8e43dbc16d05f) as evidence and add a DEPENDS_ON or limitation for it.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e4f89c4cb0d06da5a79c5d96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aee04f01c77c03989f35e77e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd8cfa1b92d58275522806e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b10fc13a6f64d1d363ca44e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32c9c58e199dddc19d845599",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Indexation coefficient applied to amounts linked to pivot index 103.14 (Act of 2 August 1971; not archived)",
+        "Royal decree of 10 June 2001 on the average daily wage (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "74cfa8aa2872172dc64f1891e43e4ee0f7817b6e7bf86c91a7351f14544f65a2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The benefit concerns any employee of a Belgian employer, including construction workers, who takes birth leave under art. 30, § 2 of the Employment Contracts Act; it is paid by the health insurer, not by the company.",
+        "blind": true
+      },
+      "notes": "17 days, 82%, scope and termination-indemnity exception verified against consolidated art. 223bis and art. 30, § 2 ECA (3 + 12 + 5 = 20 days). Ceiling misstated: art. 237 links it to pivot index 103.14."
+    },
+    {
+      "propositionId": "lk-6fc5fae8-b5e7-45e8-af87-c1b9d86b8a94",
+      "inputSha256": "5640be362f31066177f03fc59d711e2e0c440741dc1e699e4216c72657fc8b72",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says the employer owes 'normal pay for the coinciding days'. Art. 31/2, second paragraph, grants the normal wage 'overeenkomstig de artikelen 52, 70, 71 en 112', i.e. within the guaranteed-wage rules: for days of incapacity beyond the guaranteed-wage period (or where that period is already used up) the employer owes nothing under this provision, and for manual workers art. 52 does not give full normal wage throughout. The action says so, but the title alone overstates the obligation. The consolidated ECA (employment-contracts-act-1978, art. 31/2) confirms the wording is unchanged since 1 January 2024.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle: 'Illness during annual holiday: employer owes guaranteed wage (arts. 52, 70, 71, 112 ECA) for the coinciding incapacity days', and drop the limitation that current consolidated wording was not checked (art. 31/2 in employment-contracts-act-1978 matches).",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07285b1e31ec79ee3ef1dbf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cecfbf768664ea7e02bb2cce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d039277dbb8ac7ede8c0d711",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5640be362f31066177f03fc59d711e2e0c440741dc1e699e4216c72657fc8b72",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 31/2 of the Employment Contracts Act applies to every Belgian employer and employee, including construction manual workers.",
+        "blind": true
+      },
+      "notes": "Wording checked against the amending act and the consolidated ECA art. 31/2 (in force 1 January 2024, no later change). Minor title overstatement only."
+    },
+    {
+      "propositionId": "lk-7e293d99-5592-4fee-b8ea-f24ea75483a6",
+      "inputSha256": "3cfcc1df422bccd924a1c3091c5e6da1afc57a63d12c950911b71229119b5512",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record gives no deadline for the certificate. Art. 31/2, third paragraph, refers to presenting the certificate 'overeenkomstig artikel 31, § 2, derde lid', and art. 31, § 2 of the consolidated ECA (archived) sets it: within two working days from the day of incapacity, unless a collective agreement or the work rules set another term; force majeure excepted. The limitation saying art. 31, § 2 was not read can be resolved from the archive.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Add a timing entry citing art. 31, § 2 ECA (employment-contracts-act-1978, p-2400fd446a6de41f5c360b48): certificate within two working days of the start of incapacity unless a CAO or the work rules set another term; and note that art. 31/2 (consolidated) is unchanged since 1 January 2024.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07285b1e31ec79ee3ef1dbf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cecfbf768664ea7e02bb2cce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d039277dbb8ac7ede8c0d711",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98fad5db12597ff6fceb89fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a11a4cc80c07e2a1b8a973d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fe06a836c213e4ab490f716",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59fde3d83431dcf34e4eb767",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3cfcc1df422bccd924a1c3091c5e6da1afc57a63d12c950911b71229119b5512",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 31/2 of the Employment Contracts Act applies to every employee of a Belgian employer, including construction workers.",
+        "blind": true
+      },
+      "notes": "Address notice, certificate always required (derogating from art. 31, § 2 second paragraph and § 2/1), content and force-majeure exception verified; consolidated text unchanged."
+    },
+    {
+      "propositionId": "lk-86541588-24e4-4a89-8af1-bf61d911611e",
+      "inputSha256": "507c7fc81a078d7e9d9e64e75e47e195d95a90b4ef18241acd2c6846d7361c54",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-07285b1e31ec79ee3ef1dbf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cecfbf768664ea7e02bb2cce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d039277dbb8ac7ede8c0d711",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "507c7fc81a078d7e9d9e64e75e47e195d95a90b4ef18241acd2c6846d7361c54",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 31/2, third paragraph of the Employment Contracts Act applies to every employee of a Belgian employer, including construction workers.",
+        "blind": true
+      },
+      "notes": "Deadline 'uiterlijk' with the certificate and the 'onverminderd' saving of coinciding days verified; consequence of a late request rightly left open. Consolidated art. 31/2 unchanged."
+    },
+    {
+      "propositionId": "lk-a05aabf4-fae8-46f0-bb33-38899d9405c4",
+      "inputSha256": "ab176adad08dce9ff448ea7f9948bdb782a7a2e142878204d26402d806f6e367",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "The record says art. 67, second paragraph of the 1967 decree (the amount) is not in the source and leaves quantities empty. The consolidated 1967 decree is archived (annual-holidays-royal-decree-1967, art. 67, p-7ba48c78433638cc862e43df): the normal wage for the untaken days on the basis of the December wage, plus, if double holiday pay was not (fully) paid, 92% of the December salary divided by 24, 20, 16, 12, 8 or 4 by weekly regime, times the untaken days. Consolidated art. 67bis matches the 2023 wording.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a quantity citing consolidated art. 67, second paragraph (p-7ba48c78433638cc862e43df) and replace the limitation that art. 67 is not in the source.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0f4fde06ab12dc2d087da695",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7792b33dde848ab2afa314a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3639e9ff974d419d9b63640",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4edf0dc2274eff73ac02eb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51c37268078c24d8468082ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1aabfb8ddcf874cdce62ad4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ab176adad08dce9ff448ea7f9948bdb782a7a2e142878204d26402d806f6e367",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company only for its white-collar employees (bedienden); its manual workers are outside art. 67bis, as the record states.",
+        "blind": true
+      },
+      "notes": "Art. 67bis verified in the amending decree and the consolidated 1967 decree; art. 64, 1°/1 causes and the 2023/2024 application date (art. 9) confirmed."
+    },
+    {
+      "propositionId": "lk-b259b0eb-17ad-41bd-8635-a1bd48450724",
+      "inputSha256": "4c414838854323ba3764e4eedbbf0d6c1ab515c4865dd265f0fe9e411ac9c07e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e7792b33dde848ab2afa314a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3639e9ff974d419d9b63640",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7b4c5d1b66217eff4bef0f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bcef85e0d9be6b78bd7e6e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7f5498825f7d8b505997501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1927fe4aad9b750dc8dff03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51c37268078c24d8468082ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1aabfb8ddcf874cdce62ad4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d98e549f71a8e13b9850bb08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f0e0d908d8fa23046b9e859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ab884bc9d2aba340bc2ff02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e6e9490249a872a6830db26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3b345445c098451124d5f48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1c7894082b53cdb63c9edbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1667f3c115106c9eb61dc4d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4c414838854323ba3764e4eedbbf0d6c1ab515c4865dd265f0fe9e411ac9c07e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 68 of the 1967 holiday decree applies to all employees under the Belgian annual-holiday scheme, including construction manual and white-collar workers.",
+        "blind": true
+      },
+      "notes": "Art. 68, 2° a) and b) verified against the amending decree and consolidated art. 68; numbered points checked against consolidated arts. 16 and 41 (a: 16, 1°-4°, 10°, 15°, 18°, 19°, 22°, 24°; b: lock-out, mandates, maternity removal, breastfeeding)."
+    },
+    {
+      "propositionId": "lk-d8ef46e3-9f4c-4240-9f55-51cb14b0be07",
+      "inputSha256": "f802dc16a21060be64c8bae28d310cd525cde2b9597eef7c92beb8ef4e4220ad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0bcef85e0d9be6b78bd7e6e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7f5498825f7d8b505997501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1927fe4aad9b750dc8dff03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1aa2abd54b719ffb28e93e40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f4fde06ab12dc2d087da695",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7792b33dde848ab2afa314a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3b345445c098451124d5f48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1c7894082b53cdb63c9edbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1667f3c115106c9eb61dc4d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43f4dc9d875626f8c4b75e87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e9a709e494e9fef14afc885",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4001b1c613d01c71646293f3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f802dc16a21060be64c8bae28d310cd525cde2b9597eef7c92beb8ef4e4220ad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns any female employee of a Belgian employer fully removed from work for maternity protection, including in construction where such removal is common.",
+        "blind": true
+      },
+      "notes": "12-month rule confirmed in operative art. 66, a) (arts. 16, 16° and 41, 14°); the 24-month medical-proof case is correctly labelled as a statement of the report to the King, not operative text."
+    },
+    {
+      "propositionId": "lk-ed2734d3-221d-4e7d-acb5-d4229fc4d207",
+      "inputSha256": "cfb36b6086df2c39739d5a6c8e8914bd70017075ec55e3cb942012aa94442ec6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bbabe9bb750ae5f5a3afea98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1aa2abd54b719ffb28e93e40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f4fde06ab12dc2d087da695",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7792b33dde848ab2afa314a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bcef85e0d9be6b78bd7e6e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7f5498825f7d8b505997501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1927fe4aad9b750dc8dff03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7d0cea1885509385b273f1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-886dfd97b29824576ad18c24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4edf0dc2274eff73ac02eb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51c37268078c24d8468082ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3639e9ff974d419d9b63640",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7b4c5d1b66217eff4bef0f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-543f759d35dca2aaa04ad1dd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cfb36b6086df2c39739d5a6c8e8914bd70017075ec55e3cb942012aa94442ec6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 64, 1°/1 and 66 of the 1967 holiday decree apply to all Belgian employees, blue- and white-collar, including construction workers.",
+        "blind": true
+      },
+      "notes": "24-month carry-over and the listed causes verified against consolidated arts. 64, 66, 16 and 41; the 12-month rule for the art. 66, a) causes and the first application (holiday year 2024) confirmed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

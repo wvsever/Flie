@@ -158,7 +158,13 @@ interface Outcome {
               </ul>
             </div>
           }
-          <div class="table-scroll">
+          <!-- A wide table scrolls inside its box, never the page; keyboard users can scroll it too. -->
+          <div
+            class="table-scroll"
+            tabindex="0"
+            role="region"
+            [attr.aria-label]="i18n.t('invoiceExport.listTitle')"
+          >
             <table data-invoice-list>
               <caption class="small">
                 {{

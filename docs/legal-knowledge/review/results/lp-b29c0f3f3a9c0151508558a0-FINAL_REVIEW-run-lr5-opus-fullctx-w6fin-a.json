@@ -1,0 +1,444 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b29c0f3f3a9c0151508558a0",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w6fin-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d959e5c172618ac8c3582baf063f0df16a1f6d22",
+  "startedAt": "2026-12-12T00:59:04Z",
+  "completedAt": "2026-12-12T01:03:17Z",
+  "assigned": [
+    "lk-0b8817b7-678b-4a9c-bb8c-24a81bdb7d03",
+    "lk-1fa9d88c-d368-4d76-b1ba-3a1b01dc88aa",
+    "lk-24ca045a-49c6-4a52-8e8b-182f70caabc7",
+    "lk-5c2a9c8f-ea53-46e0-a27c-35bd080df9ac",
+    "lk-84cae946-c9b8-42c1-9ded-911c2b0151e8",
+    "lk-af28442c-efe7-45ce-b7b3-15ea6f595905"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b8817b7-678b-4a9c-bb8c-24a81bdb7d03",
+      "inputSha256": "076d7c5f72a0b6ce42218a52e679c3f4d2c94e571cee7cc94ce896be63c8e519",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d23edd388901c431da9d016f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1db3c3d98a6293750a5dd983",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08d687e7c48e9bba1e238134",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75a485429338605511a09961",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a410b15810918ced20ab331",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-696a06c294f2f991fee4aa35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8e86bf24c49b52c1ad940b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20dca576856104e5d0c74265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b60b0cb5a9bb563c4311a5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ba80df940dd8236e42b830c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Acts amending Wage Protection Act art. 9 (1971-03-01, 1985-06-27) and RD 213 art. 7 (2008-06-08, 2015-04-23) are not archived; consolidated Justel text used."
+      ],
+      "attestation": {
+        "propositionSha256": "076d7c5f72a0b6ce42218a52e679c3f4d2c94e571cee7cc94ce896be63c8e519",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 9 binds every employer of a Belgian construction company; RD no. 213 art. 1 extends the art. 7 derogation to PC 124 employers and their manual workers.",
+        "blind": true
+      },
+      "notes": "Correction checked against art. 9, 9bis, 9ter, 9quinquies, 9sexies, 11 of the Act, RD 213 arts. 1 and 7 (consolidated with 2010, 2015 and 2021 amendments) and RD 5 March 1986 art. 2; all quotes match the archive and no missed derogation found in the full context."
+    },
+    {
+      "propositionId": "lk-1fa9d88c-d368-4d76-b1ba-3a1b01dc88aa",
+      "inputSha256": "1ce92855927e35a505e6c4ded0e2a61d7875b11d8ae643b0ee87aff95549d4d0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "The § 8 chain is triggered only by a sum claimed from a subcontractor under art. 54, §§ 1 and 2. Art. 55, § 4 of the Recovery Code (archived recovery-code-art-55) says that where the 15 pct. withholding and payment were made correctly on every payment, the art. 54, §§ 1 and 2 liability is not applied, and otherwise the amounts paid over are deducted. The record does not mention this, nor that art. 55, § 4 is silent on whether an upstream party's own correct withholding shields it from the § 8 chain liability. Also, the actor cites 'article 53, 3°, a' where the text says 'artikel 53, eerste lid, 3°, a'.",
+          "proposedCorrection": "Add a context note: under art. 55, § 4 correct withholding by the subcontractor that engaged the defaulting party means no §§ 1-2 claim arises, so no § 8 chain; the Code does not say that an upstream party's own correct withholding excludes its § 8 liability (unknown). Write 'article 53, first paragraph, 3°, a'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db38d9a6a5ee242177fc6071",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2972ee5f2782dd611601d0cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54dfe4105857b24085801843",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "French text and authentic Gazette text of the Recovery Code not archived."
+      ],
+      "attestation": {
+        "propositionSha256": "1ce92855927e35a505e6c4ded0e2a61d7875b11d8ae643b0ee87aff95549d4d0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 53, 1° a covers works under art. 20, § 2 VAT RD no. 1, which are construction works carried out by Belgian construction companies as contractors or subcontractors.",
+        "blind": true
+      },
+      "notes": "§ 7 and art. 58 exceptions verified against the archived arts. 54 and 58; definitions of art. 53 and arts. 55-57 and 59 read; no exclusion missed that changes the § 8 rule."
+    },
+    {
+      "propositionId": "lk-24ca045a-49c6-4a52-8e8b-182f70caabc7",
+      "inputSha256": "902869280d3703c53807cccd15e718626e2ee8cdd13ab0251e0f13ccb566a385",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e12"],
+          "explanation": "The record states without qualification that an agency contract not in writing by the start falls under the open-ended contract rules (art. 8 § 3) so the art. 5 trial period is not available, and its negative scenario says an agency worker who starts without a written or validly e-signed contract cannot be dismissed in the first three days under art. 5. But art. 8 § 3, second paragraph (same passage p-e04a92885deedab6ceea2b3f) says 'Het vorige lid is evenwel niet van toepassing' when cumulatively (2°) the agency sent an electronic draft contract before the start that the worker did not sign by the start, (3°) the worker began at the user at the time in the draft and (4°) the agency made the Dimona declaration at the latest when work began (item 1° repealed by the Act of 18 May 2026, art. 26, from 11 June 2026). 'Het vorige lid' is the whole first paragraph, including the open-ended consequence, not only the worker's seven-day exit right; the dependency lk-3d5fe835 itself records that 'the open-ended consequence does not apply' in that case. So in that case the text does not take away the art. 5 trial period, and the negative scenario is wrong for it. The limitation's reading that the carve-out concerns only the seven-day exit right is a misreading.",
+          "proposedCorrection": "In conditions and exceptions, add: for agency contracts, the open-ended consequence of art. 8 § 3, first paragraph, does not apply where the cumulative conditions of art. 8 § 3, second paragraph, 2° to 4°, are met (electronic draft sent before the start and not signed, work started at the time in the draft, Dimona made at the latest at the start), so the art. 5 trial period is then not excluded by art. 8 § 3. Narrow the negative scenario to an agency worker without a writing outside that carve-out (for example no electronic draft sent before the start), cite the second-paragraph wording as evidence, and correct the limitation sentence that ties the carve-out only to the seven-day exit right.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3c05ae97a4d6be648e8c1bcb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e04a92885deedab6ceea2b3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d048651c742be8156407bc54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eddad8ff3baf7756a324d0fa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Earlier Justel version of art. 8 showing the repealed § 2 first paragraph and § 3 item 1° is not archived; NAR/PC 322 agreements not read."
+      ],
+      "attestation": {
+        "propositionSha256": "902869280d3703c53807cccd15e718626e2ee8cdd13ab0251e0f13ccb566a385",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies hire temporary workers and use agency workers (art. 23 forbids a general sector ban), so the trial-period rule can reach their workforce.",
+        "blind": true
+      },
+      "notes": "Arts. 4, 5, 6, 8 (with the 2026 amendments), 8ter and 20ter and the amending acts were read; the 2022 and 2013 amendments of art. 5 are rendered correctly. Only the art. 8 § 3 carve-out is missed.",
+      "dependencyDigests": {
+        "lk-1a8dd339-ff40-47c9-9824-77aeb099ac62": "9011c593edb070386f6a58be7b7fa47cf740655cd9b9e9d67e69ae5b0fa097ba",
+        "lk-3d5fe835-508b-4c6f-b068-1dd0a3313a18": "ca1ec4bfc358d0fb938268cb315a47668e0d499c1bb618a425b28d92443165d8"
+      }
+    },
+    {
+      "propositionId": "lk-5c2a9c8f-ea53-46e0-a27c-35bd080df9ac",
+      "inputSha256": "4749cc381f453b3982c49c53f0712eef60d333642f063839c1938b22742d4fd6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6351960701595729fabbfa77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b288f306174d95be2235327",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10d5d216c57db84506d3ed7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02893c9d9d5bcbbfb842842",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6d7aa774c8c5d647972f888",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68390c1a6cd21b2ae1e8f0d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-914ef690f303c9b0135d8c17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f4ee4c3eddcd42a66f77c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-084acffcfe1b269ad170f585",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c53ebad1717a1858902885b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5ababe5f83bce3283636483",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b329a3d546e3e5d554a6434c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a69b4039acd31f4d4a276269",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3dc2c4bcb7313d4faed831d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5361f062f926b56d3ab0dac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-849202d769a2bd0bd21c1405",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58aaff95c440fed03e42dc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-788a66f170b4c1bff6b79ec1",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees under Labour Act art. 26bis § 2bis and art. 38 § 4 not archived/read; whether the PC 124 agreement of 22 December 2005 was declared generally binding is not established."
+      ],
+      "attestation": {
+        "propositionSha256": "4749cc381f453b3982c49c53f0712eef60d333642f063839c1938b22742d4fd6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 11 binds a construction employer with a works council when drawing up or amending its work rules.",
+        "blind": true
+      },
+      "notes": "Art. 11 as amended by the Act of 18 May 2026 (arts. 3 and 27), arts. 12, 12bis, 12ter, 12ter/1, 6/1, 14 and the Labour Act arts. 20bis/1, 26bis, 36, 38 and Act of 27 December 2006 art. 209 checked; quotes match. Other citing texts in the full context (CAO 68 art. 9, Act of 26 March 2018 art. 16, RD of 27 December 2007 art. 5) use the art. 11 procedure and do not derogate from it."
+    },
+    {
+      "propositionId": "lk-84cae946-c9b8-42c1-9ded-911c2b0151e8",
+      "inputSha256": "36d711512077fe32089c47e4e3e5d91a2e65b9c80ddd5d5022f539dab1e2829a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fd92ecc085d585d5e7f887f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a87745043ee071a5a07da9ba",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 18 April 2017 arts. 62-63 cited only through other records; not re-read here."
+      ],
+      "attestation": {
+        "propositionSha256": "36d711512077fe32089c47e4e3e5d91a2e65b9c80ddd5d5022f539dab1e2829a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies tender for classic-sector public works contracts and are candidates or tenderers subject to art. 68.",
+        "blind": true
+      },
+      "notes": "The EUR 30,000 limitation from art. 92 is right. The Act was searched for derogations from art. 68: art. 66 § 2, the negotiated procedure without prior publication (which excludes only arts. 69 and 71 below the European threshold), arts. 42 and 124 § 2 keep art. 68. No missed exclusion.",
+      "dependencyDigests": {
+        "lk-c10cd665-85bb-40c7-8577-7a3355503ccb": "8e6ab376c2ad2d8b1b871b4968f34ba782590511e9fd408d9bdfafa3d98137dd"
+      }
+    },
+    {
+      "propositionId": "lk-af28442c-efe7-45ce-b7b3-15ea6f595905",
+      "inputSha256": "d74106787cd8cb096dd6df25d9ebf3480d6c7c6de91cb42d7d56e6325f71bf77",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12", "e13"],
+          "explanation": "The record says the KB/WIB 92 text before 1 April 2022 is not archived and that later changes to art. 95/2, § 3, c), 7°/4 are not verified. Both are archived. itc-royal-decree-art-95-2-historical shows that before the royal decree of 19 May 2022 the § 5 entry under 7° was a flat negative amount of 3, 6 and then 18 pct. of the qualifying remuneration, with no cap at the withholding tax withheld. So for remuneration before 1 April 2022 the cap rests on the circular alone, and the regulation did not set it; 'unknown' can become 'no cap in the regulation'. itc-royal-decree-art-95-2-income-2026 and -income-2027 show the current 7°/4: the lower of 18 pct. of the remuneration 'met uitsluiting van de premies, het dubbel vakantiegeld, de eindejaarspremie en de achterstallige bezoldigingen' and the withholding tax withheld. It now excludes premiums and only double holiday pay, where the 2022 wording recorded says 'het vakantiegeld'. The cap is unchanged, so the effect is limited (manual workers' holiday pay comes from the holiday fund).",
+          "proposedCorrection": "Cite itc-royal-decree-art-95-2-historical for the pre-April 2022 7° wording (flat 18 pct., no cap) and itc-royal-decree-art-95-2-income-2026/2027 for the current 7°/4 base (premiums and double holiday pay, end-of-year bonus and arrears excluded; cap kept). Replace the 'not archived/not verified' statements and note the gap between 'dubbel vakantiegeld' in the decree and 'vakantiegeld' in § 5 itself.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "explanation": "The base counts only the remuneration of workers who spend at least one third of their working time in the month on team works in immovable property on location (consolidated § 5). The record states this only in a limitation and leaves conditions empty, so the action alone suggests a broader base.",
+          "proposedCorrection": "Add the one-third-of-working-time-per-month condition, and the bar on applying another art. 275/5 exemption to the same remuneration, as conditions citing the consolidated § 5 passage.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32c278e0d843876193942920",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89d32cf1a1c6ec516fdee619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb6c49377876ce144a0ee430",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1e112499b5cb78b3bdeef2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42491392f68060728172f5e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61cab2bfb3cd91c7c6803678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-843a38c2327581ca293e6e1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628353f8ba105fb9284908e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55f322ab5f93bc0494595b75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e7ef91816540a1536bef8d5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Gazette texts of the 2018 and 2019 amending acts; royal decree of 22 July 2026 amending art. 95/2 KB/WIB 92 (only reachable through the consolidated income-2026/2027 versions)."
+      ],
+      "attestation": {
+        "propositionSha256": "d74106787cd8cb096dd6df25d9ebf3480d6c7c6de91cb42d7d56e6325f71bf77",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 275/5, § 5 WIB 92 is a withholding-tax measure for undertakings doing team works in immovable property on location, which covers Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "The correction is right: the royal decree of 19 May 2022, art. 1 (7°/4) and art. 4 make the cap binding from 1 April 2022. The correction-factor values and the 1 January 2027 statutory cap were checked against the Programme Act of 30 May 2026, arts. 19, 24 and 33. Art. 34 (shift premium definition, from 1 June 2026) concerns § 1 and § 3 only."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.0,
+      "detail": "run once by the orchestrator at d959e5c172618ac8c3582baf063f0df16a1f6d22 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at d959e5c172618ac8c3582baf063f0df16a1f6d22 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 48
+  }
+}

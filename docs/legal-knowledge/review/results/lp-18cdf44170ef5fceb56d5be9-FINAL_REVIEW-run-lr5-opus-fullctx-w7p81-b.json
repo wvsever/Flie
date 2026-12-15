@@ -1,0 +1,300 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-18cdf44170ef5fceb56d5be9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w7p81-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ab70bb7bd3ef2cba9c137c07b66bef472591f205",
+  "startedAt": "2026-12-12T01:15:38Z",
+  "completedAt": "2026-12-12T01:17:46Z",
+  "assigned": [
+    "lk-11c370e7-2006-40c7-83fa-e2c76c81b333",
+    "lk-133d59f1-62ad-4916-9fea-162b34de40c2",
+    "lk-94396d73-d772-4f24-80c5-d89f938bab5a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-11c370e7-2006-40c7-83fa-e2c76c81b333",
+      "inputSha256": "5b13bc18c3d67cb5a5a9c87913c6ede5788a6cf7e54523cd4f1cf001a2556b96",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 35/8 of the same Act (replaced by the Act of 15 May 2024, art. 158, in force 1 July 2025; archived wage-protection-act-1965 passage p-71ad8c03c400db214f5238df) provides: 'In afwijking van de afdelingen 1, 1/1 en 1/2 van dit hoofdstuk, wordt de hoofdelijke aansprakelijkheid in geval van tewerkstelling van een illegaal verblijvende onderdaan van een derde land in Belgie door deze afdeling geregeld.' So for wages owed to an illegally staying third-country national employed by the direct (sub)contractor, section 1/1 does not apply; section 2 governs, with a different rule: the contractor/intermediate contractor is liable unless it holds a written declaration that the direct subcontractor does not and will not employ illegally staying third-country nationals (art. 35/9), and the principal is liable only from knowledge (art. 35/11), not automatically. The record presents section 1/1 (liability unless the FPS-website/payment declaration) as the rule for all workers of the direct contractor and lists no such derogation; a company relying on it would hold the wrong declaration and misjudge the principal's position in that scenario.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exception: 'Art. 35/8 (in force 1 July 2025): joint liability for wages owed to an illegally staying third-country national is governed exclusively by section 2 (arts. 35/7 to 35/13), not by section 1/1; there the contractor is exempt only with a declaration that the subcontractor does not employ such nationals (art. 35/9) and the principal is liable only from knowledge (art. 35/11).' Cite p-71ad8c03c400db214f5238df and link or create the section 2 record.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 35/6/3, para. 3 equates the liable persons with the employer for arts. 3 to 6, 10 (interest), 13 to 16, 18 and 23; this consequence is not recorded. The title also says 'jointly liable for its direct contractor's wages' where the text concerns the wages owed to the direct contractor's workers.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. 35/6/3, para. 3 equation with the employer (including art. 10 interest) and reword the title to 'wages owed to its direct contractor's workers'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-477ee77ee1ebe7f5952ea077",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d547d9837a930b09b7cb8436",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08cfdeda32c2e168b23f75e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eca5808de5888934ed7d9daf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-433d4c863fb9dd2bd1537b1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86e701ad5c57d198f3e831a4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5b13bc18c3d67cb5a5a9c87913c6ede5788a6cf7e54523cd4f1cf001a2556b96",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Section 1/1 applies by its own definition to construction activities within the PC 124 competence, so it reaches Belgian construction companies acting as principal or (intermediate) contractor.",
+        "blind": true
+      },
+      "notes": "Section 1/1 reading, declaration exemption, 14-working-day knowledge rule, private natural-person exclusion and definitions verified against the archived Justel text. Open MAJOR: the art. 35/8 derogation for illegally staying third-country nationals (section 2) is missing. Act of 15 May 2024 checked: it does not amend arts. 35/6/1 to 35/6/5."
+    },
+    {
+      "propositionId": "lk-133d59f1-62ad-4916-9fea-162b34de40c2",
+      "inputSha256": "db53c77f47016fd322946e30c531d8b625eed121a10f25353f631cccc343b822",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Social Penal Code art. 171/2 (p-1104989a7cbaa0ceb831b6ef) punishes failure to post under art. 35/4 with a level 3 sanction (W 2024-05-15/19, in force 1 July 2024); the record does not mention the sanction. The title's 'notified principals' is narrower than art. 35/4, second paragraph, which covers every recipient of the notice (principals, contractors, subcontractors); the actor field is correct.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the level 3 sanction of Social Penal Code art. 171/2 as context and say 'notified principals and contractors' in the title."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0825a276545db2d160f51212",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-884bfd70ec0612316e6a6395",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-120f6559aab1deded16c9559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fc8f4ce92b65fa1747b88b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08cfdeda32c2e168b23f75e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e34ea3dbf9bf6a18984deb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-433d4c863fb9dd2bd1537b1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-434a30c22d22821c1eb07926",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d9f7cc291904d3bd1a2dce65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da27e6aa3bdbf33fe16372f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aa2b635b43ec2060672ff7c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-477ee77ee1ebe7f5952ea077",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d547d9837a930b09b7cb8436",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "db53c77f47016fd322946e30c531d8b625eed121a10f25353f631cccc343b822",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 2013 royal decree designates PC 124 construction works for section 1, so an art. 49/1 notice and the art. 35/4 posting duty can reach a Belgian construction employer or its principal.",
+        "blind": true
+      },
+      "notes": "Posting duty, actors, art. 35/5 exclusion and the section 1 / section 1/1 overlap reading verified; the overlap is properly labelled as a reading. Art. 35/8 concerns liability, not posting, and does not affect this record."
+    },
+    {
+      "propositionId": "lk-94396d73-d772-4f24-80c5-d89f938bab5a",
+      "inputSha256": "ef18e7fef181b05134509d2aabd202127993b462c067c57e80f827bb3526bc56",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 35/8 (in force 1 July 2025, p-71ad8c03c400db214f5238df) also derogates from section 1: joint liability in case of employment of an illegally staying third-country national is governed by section 2 (arts. 35/7 to 35/13). The record lists the section 1/1 derogation but not this one. Lower impact than for section 1/1 because section 1 liability is triggered only by an inspection notice, but worth an edit.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exception: 'Art. 35/8: for wages owed to an illegally staying third-country national, section 2 (arts. 35/7 to 35/13) governs instead of section 1.'",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 35/6 also equates the summoned liable party with the employer for arts. 3 to 6, 13 to 16, 18 and 23; only the interest sentence is recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the equation with the employer from art. 35/6, first sentence."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-22343d68d3e75b7ac8e3811e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31e7c9571f21f9d0ae9f951d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e34ea3dbf9bf6a18984deb67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-884bfd70ec0612316e6a6395",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-433d4c863fb9dd2bd1537b1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08cfdeda32c2e168b23f75e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-120f6559aab1deded16c9559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9f7cc291904d3bd1a2dce65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da27e6aa3bdbf33fe16372f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fc8f4ce92b65fa1747b88b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39d0d6820583596981ad297f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0825a276545db2d160f51212",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-477ee77ee1ebe7f5952ea077",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d547d9837a930b09b7cb8436",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-434a30c22d22821c1eb07926",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-8aa2b635b43ec2060672ff7c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees of 17 August 2013 for other sectors (metal, electricity, cleaning, upholstery and woodworking): not archived; not needed for PC 124 construction"
+      ],
+      "attestation": {
+        "propositionSha256": "ef18e7fef181b05134509d2aabd202127993b462c067c57e80f827bb3526bc56",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 17 August 2013 designates PC 124 construction works as section 1 activities, so the notice-based liability can reach a Belgian construction company as principal or contractor.",
+        "blind": true
+      },
+      "notes": "Trigger (art. 49/1 notice), period (from 14 working days after the notice, max one year), scope of liability on summons by a worker or the inspection, construction decree values, art. 35/5 exclusion and art. 35/6/2 carve-out verified. Only MINOR findings."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

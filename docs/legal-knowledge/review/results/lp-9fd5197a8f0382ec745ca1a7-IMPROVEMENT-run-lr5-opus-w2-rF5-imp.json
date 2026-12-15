@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9fd5197a8f0382ec745ca1a7",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-rF5-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e71ecdc395252a0ae278037bc3c77f96477d5fe2",
+  "startedAt": "2026-12-11T23:31:02Z",
+  "completedAt": "2026-12-11T23:35:48Z",
+  "assigned": ["lk-99bd0fe1-42a0-466c-849c-52d017d18fbd"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20.0,
+      "detail": "run by the improver after editing, exit 0"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  },
+  "items": [
+    {
+      "propositionId": "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd",
+      "inputSha256": "38b3ed528aaa03bd122a1412d8e3aaeabc63daef68c2aced72994382e4b98eb3",
+      "outputSha256": "d255e0e07771f693b2cc664ad8688dd7ff5c594b847123cee2d7524e2be21c91",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The record gives the form's two ways to meet the no-cooling condition as sufficient: the unit cannot cool by default, or an option was bought and installed that permanently stops it cooling. The binding ministerial decree of 25 February 2026 (mvp-technical-ministerial-decree-2026, art. 2, 1°, c), version from 1 March 2026; archived but not read) narrows this. The active cooling function must be irreversibly disabled, and this 'can only be shown' by 'reversible' being a product option not provided in the unit, or by the unit being non-reversible as standard. A software or other temporary limitation does not count as irreversible. The form's 'option bought and installed' route is not among the decree's ways of proof. Point 1°, i), 10) and 11) also requires a technical sheet showing that the unit cannot cool, or a declaration on sole central heating and fossil-free status, with proof such as the decommissioning of an oil tank or a sealed gas connection. As written, a company could rely on a route the law appears not to accept.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e21", "e22", "e23", "e25"],
+          "proposedCorrection": "Add the decree's art. 2, 1°, c) and d) as the binding rule: irreversible disabling can only be shown by a missing 'reversible' product option or a unit that is non-reversible as standard, and software limits do not count. Record the difference from the form's 'option bought and installed' wording as a form/law divergence with both readings (D-047877e9), defaulting to the decree.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against mvp-technical-ministerial-decree-2026 art. 2, 1°, c), d) and i), 10)-11) (version 1539776 from 1 March 2026). Condition 0 now states the decree as law and the default: irreversible disabling can only be shown by a missing 'reversible' product option or a unit non-reversible as standard; software or temporary limits do not count; the file holds the technical sheet or the sole-heating/fossil-free declaration. The form's 'option bought and installed' route is labelled form wording (guidance), not among the decree's proofs, with the decree as default (D-047877e9); linked to lk-5f137c2a rather than repeated.",
+          "resolutionEvidence": [
+            "e26",
+            "e27",
+            "e28",
+            "e29",
+            "e30",
+            "e31",
+            "e23",
+            "p-0606e474f00fe97d63a01b4a",
+            "p-64acc00a6cb6cabdeb957933"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b f2] The record says RESCERT certification is not archived and the legal basis was not read. The 2026 decree (art. 2, 1°, g), h) and i) 9)) is archived. It requires the person who validates the quality of the installation to hold a certificate of competence under Energiebesluit art. 8.5.1, § 1, 6° (or 7° for geothermal), which is archived, and requires that person's certification number. It also confirms that the air-water heat pump is the sole central heating and that the emission temperature is at most 55°C as law.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e17", "e24"],
+          "proposedCorrection": "Cite the 2026 decree art. 2, 1° for the installer certificate (art. 8.5.1, § 1, 6°/7°), sole central heating and 55°C, and revise the limitation saying the legal basis was not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: decree art. 2, 1°, g), h) and i), 9) require the validating person to hold the certificate of competence of Energiebesluit art. 8.5.1, § 1, 6° (7° for geothermal) and give its number; art. 8.5.1, § 1, 6° (version 1536406) quoted. Actor, action and limitations 0 and 2 revised; air-water sole central heating (a)) and 55°C (f)) now cited as law in condition 1.",
+          "resolutionEvidence": [
+            "e32",
+            "e33",
+            "e34",
+            "e35",
+            "e36",
+            "e37",
+            "p-0606e474f00fe97d63a01b4a",
+            "p-5deac2a72663e3285c32b6ec"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The binding ministerial decree of 25 February 2026, art. 2, 1°, c)-d) (mvp-technical-ministerial-decree-2026 p-0606e474f00fe97d63a01b4a, from 1 March 2026), says the active cooling of an air-air heat pump must be irreversibly disabled. It adds that this can only be shown by 'reversible' being a product option the unit does not have, or by the unit not being reversible by default, and that a software or other temporary limitation does not count. The form's wording ('an option bought and installed that permanently stops cooling') is quoted without this binding limit. That limit is already held in lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e22", "e23", "e25"],
+          "proposedCorrection": "Add a condition or limitation pointing to lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1: under the 2026 ministerial decree, software or temporary limitation of cooling does not count as irreversible, and proof is by the absence of the reversible option or a non-reversible default.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as the MAJOR finding: decree art. 2, 1°, c)-d) proof limits stated as law in condition 0, form wording labelled guidance, and lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1 referenced instead of duplicated.",
+          "resolutionEvidence": ["e26", "e27", "e28", "e29", "p-0606e474f00fe97d63a01b4a"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus a f2] 'RESCERT certification of installers is not archived' overstates the gap. The 2026 decree, art. 2, 1°, g)-h), requires the validating person to hold the certificate of competence under Energiebesluit art. 8.5.1 § 1, 6° (7° for geothermal), and that article is archived, including its § 2 equivalence for certificates from other regions or member states. The same decree, art. 2, 1°, b), defines the hybrid as a new electric air-water heat pump with a new or existing gas condensing boiler on one emission system and common control. That partly answers the open point in conditions[1]. The form's question on whether the building can be connected to the gas grid (not needed for hybrids) is also omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite Energiebesluit art. 8.5.1 § 1, 6°-7° and § 2 and decree art. 2, 1°, b) and g)-h) as the legal basis of the RESCERT and hybrid points, keeping the installer list itself as unread; mention the gas-grid question.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Energiebesluit art. 8.5.1, § 1, 6° and decree art. 2, 1°, g)-h) cited for the certificate (the RESCERT list itself stays unread; § 2 equivalence noted as not read); decree art. 2, 1°, b) hybrid definition added in condition 1; the form's gas-grid question and the decree's i), 14) no-gas-network declaration added, with their mapping left unknown.",
+          "resolutionEvidence": [
+            "e32",
+            "e33",
+            "e35",
+            "e38",
+            "e39",
+            "e40",
+            "p-0606e474f00fe97d63a01b4a",
+            "p-64acc00a6cb6cabdeb957933",
+            "p-3edebdce9ebb881983cb75b4",
+            "p-5deac2a72663e3285c32b6ec"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4daaeb61aa2d5006eeec9837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3edebdce9ebb881983cb75b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38203f32f22fc10aa9d90864",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b51dce9c47e1c882511a81b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-090ed91dbb140ed9acb081a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcebdeac8779e3b4ee6eb8d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b03c2375566a5d3c82f5fb81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ae78f30e0408e3636616760",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0606e474f00fe97d63a01b4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64acc00a6cb6cabdeb957933",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-542f259396ebc80ab4022127",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa56dc47560e88587ecd0d80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a368c615cde2faa6a35632cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2928962c9debe07e05ffe779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b0036df3de498e8edde146c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a8be6dfb13e8b591321e4e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) No 626/2011 (not archived)",
+        "EN 14511 (not archived)",
+        "RESCERT installer list (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-11: binding 2026 decree art. 2, 1° and Energiebesluit art. 8.5.1, § 1, 6° added; decree's narrower proof of irreversibly disabled cooling stated as default, form's 'option bought and installed' route labelled form wording (D-047877e9); hybrid definition, 55°C and gas-grid question added; decree conditions linked to lk-5f137c2a. The superseded decree of 26 June 2025, art. 3 (p-4a8be6dfb13e8b591321e4e4), accepted a standard product option to disable cooling, which may explain the form wording; not relied on.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ]
+}

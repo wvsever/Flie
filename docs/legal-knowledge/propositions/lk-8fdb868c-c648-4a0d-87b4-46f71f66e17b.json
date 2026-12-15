@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-8fdb868c-c648-4a0d-87b4-46f71f66e17b",
+  "kind": "obligation",
+  "title": "Sibelga 2024 proposal for the Brussels gas technical regulation, new art. 22bis: save duly justified exceptional circumstances, a planned service postponed by the DSO is rescheduled on the first following working day with priority for the network user, who may claim compensation under the Civil Code if the DSO did not warn them on the working day before the service and the postponement is attributable only to the DSO",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "sibelga-gas-technical-regulation-proposal-2024",
+      "sourceSha256": "dac9a24576589702985e545097a34d6a9a05aec975e5b64bd283f0023a877d06",
+      "passageId": "p-01c84f9b1322ad4c1dbe5f29",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Sauf circonstance exceptionnelle dûment justifiée par le gestionnaire du réseau de distribution, tout\nreport d’une prestation planifiée du fait du gestionnaire du réseau de distribution fait l’objet d’une\nreplanification dans le premier jour ouvrable qui suit."
+    },
+    {
+      "id": "e2",
+      "sourceId": "sibelga-gas-technical-regulation-proposal-2024",
+      "sourceSha256": "dac9a24576589702985e545097a34d6a9a05aec975e5b64bd283f0023a877d06",
+      "passageId": "p-01c84f9b1322ad4c1dbe5f29",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "l’utilisateur du réseau de distribution peut demander, sur la base des dispositions pertinentes du Code\ncivil, une indemnisation pour le report visé à l’alinéa 1er, si le gestionnaire du réseau de distribution n’a\npas averti l’utilisateur du réseau de distribution dans le jour ouvrable qui précède la prestation et que\nce report n’est attribuable qu’au gestionnaire du réseau de distribution."
+    },
+    {
+      "id": "e3",
+      "sourceId": "sibelga-gas-technical-regulation-proposal-2024",
+      "sourceSha256": "dac9a24576589702985e545097a34d6a9a05aec975e5b64bd283f0023a877d06",
+      "passageId": "p-01c84f9b1322ad4c1dbe5f29",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Lors de la replanification visée à l’alinéa 1er, le gestionnaire du réseau de distribution donne priorité à\nl’utilisateur du réseau de distribution concerné et l’informe, le cas échéant, de sa possibilité visée à\nl’alinéa 2."
+    }
+  ],
+  "actor": {
+    "text": "The Brussels gas DSO, for a planned service (for example a connection or meter appointment) it postpones.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Reschedules the postponed service on the first following working day, gives the network user priority and informs them of the possible compensation claim.",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "The postponement is caused by the DSO.",
+      "evidenceIds": ["e1"]
+    },
+    {
+      "text": "Compensation may be claimed under the Civil Code only if the DSO did not warn the user on the working day before the service and the postponement is attributable solely to the DSO.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Exceptional circumstances duly justified by the DSO.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "timing": [
+    {
+      "text": "Rescheduling within the first following working day; warning needed by the working day before the service to avoid a compensation claim.",
+      "evidenceIds": ["e1", "e2"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Source: Sibelga proposal of 2024 to amend the Brussels gas distribution technical regulation, as published by Brugel (archived PDF SHA-256 dac9a245…; Poppler text extraction). This is a PROPOSAL by the distribution system operator, not the text in force and not binding law per se: whether Brugel approved it, with or without changes, and what the Brussels gas technical regulation in force on 9 December 2026 says was not verified.",
+    "The proposal's own Article 20 states an entry into force on 1 April 2024 (context passage p-11fee40916afff0be83fe8b4); that date is the proposed one and was not confirmed against a published approval.",
+    "'Utilisateur du réseau de distribution' is the network user at the connection point, normally the occupant or owner; a construction company is concerned only for its own premises or when it handles the meter or connection on a client's behalf.",
+    "Passage label 'Art. 8' is the article of the amending proposal that inserts art. 22bis; the article numbering in the regulation actually in force may differ. Flie may use this only as an informational planning note for a client's gas appointment, never to promise compensation.",
+    "Research proposition only (PROPOSED, review null): not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": {
+    "decision": "REJECTED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "propositionSha256": "63f65235979e7df770bfdc0ab6e5f1921a173a71572c270d2ab8404aefa633c8",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: the source is a proposal not shown to be in force and its rules bind the gas network operator, not a construction company."
+  }
+}

@@ -1,0 +1,462 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-269f108e64ead861822a6823",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r24-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0309d534c109434f55d77dba671919c9a5d4946f",
+  "startedAt": "2026-12-10T23:33:42Z",
+  "completedAt": "2026-12-10T23:36:47Z",
+  "assigned": [
+    "lk-b6fbd989-bdd3-4cb9-b7eb-818cbad1d7ac",
+    "lk-7914444d-08c2-42bc-9745-c5131d69cde4",
+    "lk-af28442c-efe7-45ce-b7b3-15ea6f595905"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b6fbd989-bdd3-4cb9-b7eb-818cbad1d7ac",
+      "inputSha256": "e2ec8b2569ac27da82cf3ad5593e255ce0b5b682cd8e4990d913fd79f67f688d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The 1 April to 9 December 2022 condition says the replaced § 1 norm (Act of 28 March 2022, art. 10, 1°) applied to construction team work 'as read by the circulars', but circulars 2020/C/38 and 2021/C/99 predate that replacement and cannot have read it. The replaced § 1 norm is also worded for 'De in deze paragraaf bedoelde vrijstelling', and the legislature added a § 5 norm of its own by the Act of 20 November 2022, so its application to § 5 in that period is an inference that is not settled. Condition 1 marks this as unsettled; condition 3 does not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e19", "e20"],
+          "proposedCorrection": "In conditions[2], replace 'as read by the circulars' with 'by inference from the circulars' reading of the earlier § 1 (guidance)', and add that whether the replaced § 1 norm applied to § 5 between 1 April and 9 December 2022 is unsettled.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The circular's own date is 16.11.2021 (e18), and it enters into force on publication in FisconetPlus (e17). The archived text has no separate publication date, so 'its publication on 16 November 2021' equates the two dates without saying so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e17", "e18"],
+          "proposedCorrection": "Say 'dated 16 November 2021 and in force on its publication in FisconetPlus (publication date taken as the circular's date)'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47ba75e2fcb0b5b5a7c9aba1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3283763616e650de594f425d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d20b50cacc897b59edaa19f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0fe7b2ba960b90ab893cc41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74576ec6720b900045a6828d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4500cac5b5f4a47e21e163d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e67ee0e9ea68f8ac2f18d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5df3128b5bbbadbb8420ed5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1a37b2a7564d7994f7fa4e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fc6eecc39d4fc0066e4fe66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-301df47b394214f008612653",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5faa41b7d15c0bd78de7ff1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0aa0eaf49c8a3796dbdc04f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-039fb0b7577a7852610495b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ab6d7866b68153d9d9b566d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-943f579cb25197a054d3a7a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ee59ea2849ecd2a10535bf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-672fc47719ba69b5ba8196ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f063f58156e46bcdaf8b45b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5125036e2e6fad014319bce3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d33a9806f1d14bd50a854294",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47b07e8685923f89bdbd3373",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89bf71bfcc0c77bbf25cbde2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb85e7202888c0ce7a6df8cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38d72679daca25c9a48854c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e43eb37feaca9948fea86ed3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f7df6a98444426300e937db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44389d98086169c76c7e194c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61e1a0c915575e104e90ca40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f8317ed8a91c93a96c1a516",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12a45cce2b233597887e9bf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a5ec38c403ee0b17b14bc10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6fd16608e845c031fabbc0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-209c7adcc66c025ad4dcd6a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e2ec8b2569ac27da82cf3ad5593e255ce0b5b682cd8e4990d913fd79f67f688d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 275/5, § 5 WIB 92 targets undertakings doing team works in immovable property, the core activity of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Checked the statutory § 5 norm against Act 20.11.2022 art. 50, 4°. Art. 53 gives no special date for art. 50, so it commences with the act on 10.12.2022. Checked the pre-2022 § 1 paid-suspension wording, the replacement by Act 28.03.2022 art. 10, 1° with art. 11, and the guidance labels. The handling of the statute/guidance conflict follows D-047877e9. Only minor wording issues remain."
+    },
+    {
+      "propositionId": "lk-7914444d-08c2-42bc-9745-c5131d69cde4",
+      "inputSha256": "eaa08a53b9a48c05c788c77300e6864756fbad5901a9af5ca380fe8877330442",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "From 10 December 2022 the Act of 20 November 2022, art. 50, 1° (tax-financial-provisions-act-2022-11-20, p-0aa0eaf49c8a3796dbdc04f4) rewrote the introductory sentence of § 5, first paragraph. Undertakings now qualify only if they owe the withholding tax under art. 270, first paragraph, 1° on the remuneration concerned and withhold it in full. The definition moves the RSZ-declaration condition into its conditions but gives this statutory definitional condition only in the limitations' cross-check. Under the earlier text the full-withholding requirement already followed from § 1, so the change is not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add a dated condition: from 10 December 2022 (Act of 20 November 2022, art. 50, 1°), the undertaking owes the withholding tax under art. 270, first paragraph, 1° on the remuneration concerned and withholds it in full.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4529c306344d95b0fb5d1df8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3caac336d74bbadc9ab94ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d113a8a680a544027efd127c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f331ef9ded151e3365c2e05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89d32cf1a1c6ec516fdee619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a93c42ba04f64b9e369ae16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8792875c46fbe584f8ba55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-650cfa7ff621856bf6509bde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afb838c4f27f3aca14778f9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4500cac5b5f4a47e21e163d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e67ee0e9ea68f8ac2f18d59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5df3128b5bbbadbb8420ed5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-943f579cb25197a054d3a7a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ee59ea2849ecd2a10535bf0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-672fc47719ba69b5ba8196ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f063f58156e46bcdaf8b45b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5125036e2e6fad014319bce3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "eaa08a53b9a48c05c788c77300e6864756fbad5901a9af5ca380fe8877330442",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The § 5 definition of team work for works in immovable property within art. 20, § 2 of VAT royal decree no. 1 covers construction undertakings.",
+        "blind": true
+      },
+      "notes": "The team definition matches § 5 (2018 text and consolidated 2026 text). The circular-only conditions (same schedule, all members doing works in immovable property, on location) are labelled as guidance. Checked the RSZ condition against Act 28.03.2022 art. 10, 7°; art. 11 applies it to remuneration from 01.04.2022, and art. 10 falls under afdeling 3."
+    },
+    {
+      "propositionId": "lk-af28442c-efe7-45ce-b7b3-15ea6f595905",
+      "inputSha256": "97b003c9b2d56e3a71ee310578be6ee076ab017f03b3c15217ec22433ec701cf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The statute (§ 5) excludes 'de premies, het vakantiegeld, de eindejaarspremie en de achterstallige bezoldigingen'. The added 'and supplements' (toeslagen) comes only from circular 2020/C/38, FAQ 18 (e4), but the exception text attributes only the termination and loss-of-remuneration indemnities to the circular.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Write 'Excluded (statute): premiums other than the shift premium, holiday pay, end-of-year bonus and arrears; per circular 2020/C/38, FAQ 18 (guidance) also supplements, termination indemnities and compensation for temporary loss of remuneration.'",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d113a8a680a544027efd127c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32c278e0d843876193942920",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909115e5d634a1c6f3e64552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f331ef9ded151e3365c2e05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89d32cf1a1c6ec516fdee619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a93c42ba04f64b9e369ae16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50068e189c17fd06c144ced6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb6c49377876ce144a0ee430",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1e112499b5cb78b3bdeef2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be9a75684acc2399f2128642",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-260e749426cb893288df202a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42491392f68060728172f5e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05c5ecaf689b1bf8e6a66cf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec7e0263051baca8ca966a03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61cab2bfb3cd91c7c6803678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcc2247ea4d832d23a7bdd4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae224c4bc5a63caee9ecc33c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-843a38c2327581ca293e6e1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7b9aaff7925d29e36e66bf8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "97b003c9b2d56e3a71ee310578be6ee076ab017f03b3c15217ec22433ec701cf",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The calculation base of the § 5 exemption applies to Belgian construction employers whose teams do works in immovable property on location.",
+        "blind": true
+      },
+      "notes": "Checked the base against Act 26.03.2018 art. 74, 4° (as quoted in circular 2020/C/38) and consolidated § 5. Checked the statutory cap and correction factor against Programme Act 30.05.2026 art. 24, 5°. Art. 33 brings afdeling 3 (arts. 19-33, which contains art. 24) into force on 01.01.2027. The value of the correction factor is correctly left unknown."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

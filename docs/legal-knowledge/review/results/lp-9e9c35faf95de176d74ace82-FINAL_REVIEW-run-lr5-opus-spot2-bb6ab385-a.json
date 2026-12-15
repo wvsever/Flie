@@ -1,0 +1,447 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9e9c35faf95de176d74ace82",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-spot2-bb6ab385-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f580540eb453535fd69d898932ead0bb788b072e",
+  "startedAt": "2026-12-11T22:03:42Z",
+  "completedAt": "2026-12-11T22:05:59Z",
+  "assigned": [
+    "lk-1b7354a2-db77-4b8c-ab44-2eb0514bba00",
+    "lk-1f161aa2-3220-4a8b-989a-ada973200ea3",
+    "lk-2c4fa429-644c-4c9a-b6f1-ab4a39aa997e",
+    "lk-2ea600c0-942b-45ed-8db8-b2770dcc9c5e",
+    "lk-31d9f301-4c14-4917-a7f6-a0544345db0b",
+    "lk-61851787-f495-4337-98dd-7d7ab90e3825",
+    "lk-63cca143-8f82-4f71-9fe3-bd3a731f6dc3",
+    "lk-7c9dc345-e1ee-4633-bda8-9234cb2c0e9d",
+    "lk-7e31c352-99f5-4c33-b5fa-30fb9d494e71",
+    "lk-c53a394b-c673-48db-abbd-352eef4d81d3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1b7354a2-db77-4b8c-ab44-2eb0514bba00",
+      "inputSha256": "da2a96003c4dc1e5a49527cb2e8bbb2eac962c8026fca2481303a258f7f904d7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitations say the agreement's full content is unverified and that the arrangement content is not in the notice, but the deposited text of 199091 is archived (pc124-cao-2026-03-19-ready-mixed-amendment, with no binding royal decree found on 8 December 2026) and summarised in lk-c04b75c5, lk-ec04a31e and lk-fe4d8919. The note is stale, not wrong in what the notice says.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the 'full content unverified' limitation with a pointer to source pc124-cao-2026-03-19-ready-mixed-amendment and propositions lk-c04b75c5-817c-4236-9627-4ad593b13db5, lk-ec04a31e-7bfc-435a-895a-9afa1c95cc1c and lk-fe4d8919-8ee5-46cf-829b-7e29a02ff86d; keep 'not generally binding by royal decree (none found 8 December 2026)'.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4ed2da57cb0153f1f146da6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d2c84fc3e7501fffe8a074b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-304f2149250b39257009546a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "da2a96003c4dc1e5a49527cb2e8bbb2eac962c8026fca2481303a258f7f904d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction or field-service employer may fall within this joint committee's scope; the record is a reference to a deposited agreement, not an obligation.",
+        "blind": true
+      },
+      "notes": "Notice entry (scope, subject, amended 080435, validity from 1 April 2026, 199091) matches the passage; art. 26 statement checked against collective-agreements-act-1968."
+    },
+    {
+      "propositionId": "lk-1f161aa2-3220-4a8b-989a-ada973200ea3",
+      "inputSha256": "673eeb965fd06cee4ecffb47f97d9637a3e023c7984bfa6cc68d1e6865db57a8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The title, exception and timing concern only 199077 (minimum hourly wage), but the action also identifies 199078 (amendment of the 2017 purchasing-power annual premium agreement, from 1 January 2026), which is an independent agreement with its own subject; the title does not reveal it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Either name 199078 in the title and add its timing (indefinite from 1 January 2026), or move 199078 to its own reference record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-97c22ac8b0fdcb6374cbc68c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35ca40bb0667cdf436a7123d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-693ed3ac2732522e6efd4ae0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "text of the deposited agreement itself (not archived; only the Gazette deposit notice was read): 199077 and 199078 (PC 100)"
+      ],
+      "attestation": {
+        "propositionSha256": "673eeb965fd06cee4ecffb47f97d9637a3e023c7984bfa6cc68d1e6865db57a8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant only to a field-service employer whose manual workers fall under PC 100; PC 124 construction employers are outside it, as the record says.",
+        "blind": true
+      },
+      "notes": "Entries, dates, replaced 175235 and family-undertaking exclusion match the notice."
+    },
+    {
+      "propositionId": "lk-2c4fa429-644c-4c9a-b6f1-ab4a39aa997e",
+      "inputSha256": "c0af71becf3092de4d28cbc2d17195e826d9693b1d2cff0d0fdaab2524e7f7b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-268e4e7c606331d718fdd231",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1588274c9dfc7eaff091b962",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bab55cdd9b7b09caa372ba17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a39805c3a99a35483090cead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74e31cb2e473c6167c8e9559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f60d37d51281f983ec1ccac5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "French text of COBRACE (not compared)",
+        "Justel consolidation after 28 March 2025 (later amendments not checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "c0af71becf3092de4d28cbc2d17195e826d9693b1d2cff0d0fdaab2524e7f7b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company with more than one hundred own employees on one Brussels site (e.g. its head office or depot) is covered; its workers present >10 days a month on a client's site enter that client's diagnosis.",
+        "blind": true
+      },
+      "notes": "Checked arts. 2.3.1 (definitions of site, bedrijf, werknemers), 2.3.22-2.3.29 in the archived consolidation: threshold, average count, joint plans, school exemption (in force 1 Nov 2018), diagnosis 2 (others' workers and self-employed >10 days/month counted in diagnosis only, consistent with the werknemers definition), advice requirement (ORD 2024-03-07, in force 1 Apr 2024) and completion request are accurately stated. Omitted public-sector consultation alternative of 2.3.25 1 2 is irrelevant to private contractors. Negative scenario: a contractor with 100 or fewer own workers on every Brussels site is not subject."
+    },
+    {
+      "propositionId": "lk-2ea600c0-942b-45ed-8db8-b2770dcc9c5e",
+      "inputSha256": "121b5adbaf94507a3da6699b9394d5ddebddbc7e6cdedadd32e4ff947bb75e18",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation states flatly that 199088 'ends the 2023 sector eco-cheque agreement 181687 on 31 March 2026' and that 181687 was generally binding by the royal decree of 12 September 2024, without the consequence drawn in the linked lk-30cb5482: the end is established only for employers bound by 199088 (art. 19 of the 1968 Act), and is unknown for other PC 124 employers while no repeal of the 2024 decree (art. 33) is archived. A reader of this record alone could stop eco-cheques where that is not established.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add: 'The end of eco-cheques is established for employers bound by 199088; for other PC 124 employers it is unknown while the royal decree of 12 September 2024 making 181687 generally binding is not shown repealed (see lk-30cb5482-0dde-44c4-8039-0b2ab66c28fa).'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-84e7a997708db3c0f5b5373e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4ed2da57cb0153f1f146da6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d2c84fc3e7501fffe8a074b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "121b5adbaf94507a3da6699b9394d5ddebddbc7e6cdedadd32e4ff947bb75e18",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction or field-service employer may fall within this joint committee's scope; the record is a reference to a deposited agreement, not an obligation.",
+        "blind": true
+      },
+      "notes": "Notice entry (exclusion of students and flexi-job workers, repeal of 181687, validity from 1 April 2026, 199088) matches; cross-referenced propositions exist and their titles agree."
+    },
+    {
+      "propositionId": "lk-31d9f301-4c14-4917-a7f6-a0544345db0b",
+      "inputSha256": "dbbcd270d98a54d11b510eedeef3c1e31a58bc2dc3633b2f067e5b24631d75c5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f1c2cef976fdd4e8592bfae4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9826725a4a6b2df2609045f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f3684be46b33186f3665cc8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "text of the deposited agreement itself (not archived; only the Gazette deposit notice was read): CAO 43/18 of the National Labour Council"
+      ],
+      "attestation": {
+        "propositionSha256": "dbbcd270d98a54d11b510eedeef3c1e31a58bc2dc3633b2f067e5b24631d75c5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Cross-sector minimum income for full-time adult employees applies to any Belgian employer, construction included.",
+        "blind": true
+      },
+      "notes": "Scope, student exclusion, amended 020666, dates and 198963 match. Art. 1 3 of the 1968 Act counts the National Labour Council as a paritair orgaan, so the art. 26 limitation applies to it too. 'Sector scales normally higher' is unsupported commentary but harmless."
+    },
+    {
+      "propositionId": "lk-61851787-f495-4337-98dd-7d7ab90e3825",
+      "inputSha256": "0fcc48099b4f257815d0729314e31e59aedde6fdbc45aab738c4e414363d1d8e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-122d9885c548002599a6d196",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75072585d51f96525ed93e55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d86f2bfe2c0534cf8c4a1f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "text of the deposited agreement itself (not archived; only the Gazette deposit notice was read): 183589 and 183590 (PSC 149.01)"
+      ],
+      "attestation": {
+        "propositionSha256": "0fcc48099b4f257815d0729314e31e59aedde6fdbc45aab738c4e414363d1d8e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Electrical installation field-service companies fall under PSC 149.01; PC 124 companies do not.",
+        "blind": true
+      },
+      "notes": "Both entries and dates match; 183590 has expired (31 Dec 2024); successor 199074 confirmed in the 2026 notice passage p-97c22ac8b0fdcb6374cbc68c."
+    },
+    {
+      "propositionId": "lk-63cca143-8f82-4f71-9fe3-bd3a731f6dc3",
+      "inputSha256": "3755df95f27f28310c5e85c09a29cb5ff3f904bb616b5e05c05c0edb21913b9b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8926815dfd205cebb2487f8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b17eb49c051ff9c4e90c8d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ad0e7a32104a9e91a4502c5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3755df95f27f28310c5e85c09a29cb5ff3f904bb616b5e05c05c0edb21913b9b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A publication-level reference; it imposes nothing on a construction company.",
+        "blind": true
+      },
+      "notes": "Header statements of the notice accurately paraphrased; the generic 'whether the agreement is generally binding' limitation fits poorly a notice-level record but is harmless."
+    },
+    {
+      "propositionId": "lk-7c9dc345-e1ee-4633-bda8-9234cb2c0e9d",
+      "inputSha256": "59327e5d20e6997933fd51b564d84749289179129dfac34a3b4b9f5396836664",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a7470766299776fe83ff3631",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-223ef70bab11ccc32e565a7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d028f9ec1a4b05b54823d619",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "text of the deposited agreement itself (not archived; only the Gazette deposit notice was read): 183494 (PC 124)"
+      ],
+      "attestation": {
+        "propositionSha256": "59327e5d20e6997933fd51b564d84749289179129dfac34a3b4b9f5396836664",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction or field-service employer may fall within this joint committee's scope; the record is a reference to a deposited agreement, not an obligation.",
+        "blind": true
+      },
+      "notes": "Subject, replaced 181693, dates and validity 2025-2026 match; validity ends 31 Dec 2026 as the record warns."
+    },
+    {
+      "propositionId": "lk-7e31c352-99f5-4c33-b5fa-30fb9d494e71",
+      "inputSha256": "bf15e3c906fba65aa198256a730caef96672650353066316b916257efa93015c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-223ef70bab11ccc32e565a7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d028f9ec1a4b05b54823d619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10de4f8baeabfc96ab093ef3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a374b4baa71645bd9ce41de",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "text of the deposited agreement itself (not archived; only the Gazette deposit notice was read): 183497 and 183498 (PC 111)"
+      ],
+      "attestation": {
+        "propositionSha256": "bf15e3c906fba65aa198256a730caef96672650353066316b916257efa93015c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Steel-structure and bridge erectors fall under PC 111 for these agreements; both have expired.",
+        "blind": true
+      },
+      "notes": "Scope, metal-processing exclusion (both wordings), extended agreements, dates and expiry match."
+    },
+    {
+      "propositionId": "lk-c53a394b-c673-48db-abbd-352eef4d81d3",
+      "inputSha256": "e7730fc0a339d3f2fe5e3bccc0f64a37c8d371f9ea89114e17e03c6d339092e3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-223ef70bab11ccc32e565a7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d028f9ec1a4b05b54823d619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10de4f8baeabfc96ab093ef3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "text of the deposited agreement itself (not archived; only the Gazette deposit notice was read): 183495 and 183496 (PC 124)"
+      ],
+      "attestation": {
+        "propositionSha256": "e7730fc0a339d3f2fe5e3bccc0f64a37c8d371f9ea89114e17e03c6d339092e3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction or field-service employer may fall within this joint committee's scope; the record is a reference to a deposited agreement, not an obligation.",
+        "blind": true
+      },
+      "notes": "Both entries match; the 2026 amendment 199090 of 174204 from 1 April 2026 confirmed in the 2026 notice passage p-c4ed2da57cb0153f1f146da6/p-6d2c84fc3e7501fffe8a074b."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.0,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.6,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

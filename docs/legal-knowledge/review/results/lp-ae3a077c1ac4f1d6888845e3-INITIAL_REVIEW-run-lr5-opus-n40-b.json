@@ -1,0 +1,1013 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-ae3a077c1ac4f1d6888845e3",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n40-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "18368b06020beb3a74305721097768417a5fa1d6",
+  "startedAt": "2026-12-11T03:41:29Z",
+  "completedAt": "2026-12-11T03:47:06Z",
+  "assigned": [
+    "lk-089925d6-a310-4dcf-a56e-be4af99422ac",
+    "lk-125c40eb-b386-405a-9584-104d13e65065",
+    "lk-15934573-18dc-469b-a8f9-f0729e81531d",
+    "lk-2735bb1c-3c81-4de3-ace1-32452d976540",
+    "lk-3642b7cf-be2f-4b7a-af7c-c09294afad29",
+    "lk-5c310816-4b14-4b71-a387-b8a6f34ce1ab",
+    "lk-c04bf0f5-75ac-45ea-b58e-a18a073c3092",
+    "lk-cdffb593-366c-409e-911e-eeb19ccc4d3f",
+    "lk-d03882f8-bb29-492e-a7de-9e1d0e1bcd09",
+    "lk-fd548e1d-ba45-4533-8685-b737b49715e9",
+    "lk-883c1b44-21a8-4a67-810e-20df01428899",
+    "lk-acf396ee-61f0-4885-9c8e-2e95433f5aff",
+    "lk-afc888a5-90d9-47d0-b5c3-f628d8bf37a7",
+    "lk-d1a54e9d-2830-4d28-8511-f8f2046ec70d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-089925d6-a310-4dcf-a56e-be4af99422ac",
+      "inputSha256": "6104c3c66c96022cd8a6cd4b91269004b092f5293e98138ac03d30b845e8586f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action labels the quoted scale A and B amounts a historical rule for 1 July 2014 - 30 November 2019, and the limitation says the date of the next rail-tariff adaptation was not verified. The archived PC 124 CAO of 11 February 2016 (pc124-cao-2016-02-11-travel-baremas, 132620/CO/124) states in Art. 4 that, under Art. 4 para. 4 of the 2014 agreement, the reimbursement amounts are adapted to the SNCB tariffs of 1 February 2016 and annexes new Baremas A and B valid from 1 February 2016; Art. 5 puts it in force on 1 February 2016. The weekly amounts change (e.g. Barema A 1 km EUR 10.00 -> 10.05, 39 km 35.50 -> 36.00, 40 km 37.00 -> 37.80). The 2014 weekly reimbursement amounts therefore applied at most from 1 July 2014 to 31 January 2016, not until 30 November 2019. The per-km mobility allowance rows read in Barema A (e.g. 5 km 0.4350, 39 km 3.3930) are unchanged in 2016.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e10", "e11"],
+          "proposedCorrection": "Bound the weekly reimbursement amounts of scales A and B to 1 July 2014 - 31 January 2016 (replaced by the Baremas annexed to the CAO of 11 February 2016, Art. 4-5, in force 1 February 2016), keep 30 November 2019 only for the agreement and its Art. 5 mobility-allowance rates, and replace 'date not verified' in the limitation with this source.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says no royal decree making the 2014 travel agreement generally binding is archived. The archive holds pc124-travel-cao-binding-2015-04-10: royal decree of 10 April 2015 (Belgian Official Gazette 6 May 2015), Art. 1 declares the CAO of 12 June 2014 on travel-cost contributions generally binding, with the agreement annexed.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Replace the sentence with: made generally binding by the royal decree of 10 April 2015 (source pc124-travel-cao-binding-2015-04-10, Gazette 6 May 2015).",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 5 of the 2014 agreement makes the mobility allowance due only where the actual total daily distance is at least 10 km (scale B rows 1-9 carry the footnote 'not applicable if the actual total distance per day is less than 10 km' for the passenger amount), while the driver's corrected allowance (EUR 0.1316/km) applies from the first km; the scale B passenger rate is tiered by distance band (EUR 0.0516 to 0.0723 per km). Conditions is empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add the 10 km threshold for the mobility allowance (Art. 5 para. 1) and state that the passenger per-km rate depends on the Art. 5 distance band."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2915084e2999628771dc720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-898cb4f327f3aeec17cd45a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb953e0223bae1ca12747afc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1de0a7cd0f5d4ab3345aca0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0ea48442ee14171b99df837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-344805c7d936145f8fadf482",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc63660dd74ac4e85b3ad652",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9772399d12572ad1713f5a78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f32f7c0a44a75a87f71056cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f624e23e0d5b024bb56954d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-664b2434aba0520cbf3661b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e8dde5fe722d1d9baaf9d54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34864a1bd102d17355c5c8cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ca44147e1c289952297b466",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be2c307eb6d3483f0ed41c93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c36141a460258fe6960ebc1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cde4f4cd86750c5c4a783438",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5964dbcefd8aa2e8183ba3ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29dfb0b5a05f8afdff3cc23d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07f0db36812b0bcb7993d3c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6104c3c66c96022cd8a6cd4b91269004b092f5293e98138ac03d30b845e8586f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical PC 124 sector rule for blue-collar construction workers' travel costs, relevant for back-pay review of 2014-2019 periods.",
+        "blind": true
+      },
+      "notes": "Scale rows quoted are correct and the daily amounts recompute from the Art. 5 band rates (e.g. 272 km x 0.0723 = 19.6656, x 0.1316 = 35.7952). The validity period of the weekly amounts is wrong."
+    },
+    {
+      "propositionId": "lk-125c40eb-b386-405a-9584-104d13e65065",
+      "inputSha256": "efa338b0390913c62f74c74d72763d0f1a56604082d5f800fb32ea523a5608aa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The registration and special-declaration rule of Art. 4 para. 2 concerns employers and workers not subject to the quarterly DmfA. Art. 1 para. 2 of the stamps agreement as replaced from 1 January 2019 by Art. 2 of the archived CAO of 14 February 2019 (pc124-cao-2019-02-14-stamps, generally binding by the royal decree of 23 June 2019) provides that the provisions on payment of contributions and issue of bad-weather stamps do not apply to foreign employers and the workers they temporarily employ in Belgium, and that those on fidelity stamps do not apply to an EU-established foreign employer whose workers already enjoy comparable benefits; Art. 1 para. 3 (added by Art. 3) makes the foreign employer's registration duty met by the Limosa declaration. The proposition states an unconditional duty to register before works start and to declare quarterly, with an empty exceptions array; the limitation mentions only the Limosa registration route. The contribution basis that the special declaration serves may therefore not exist for part of the actor group.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Add exceptions citing pc124-cao-2019-02-14-stamps Art. 2 (Art. 1 para. 2 as replaced: no bad-weather contribution provisions for foreign employers; no fidelity contribution provisions for EU employers with a comparable benefit, subject to the collection body's assessment and inspection findings) and Art. 3 (Art. 1 para. 3: registration met through Limosa), and state that the registration-before-start rule in Art. 4 para. 2 is read with those provisions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09ce2ace8ac3091c69eb5092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68b84edbd3256fabbaeca251",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7274968af4976245b559960",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any PC 124 agreement amending the 12 September 2013 stamps agreement after 14 February 2019 (none archived; currency of the cited articles beyond 2019 not verifiable)"
+      ],
+      "attestation": {
+        "propositionSha256": "efa338b0390913c62f74c74d72763d0f1a56604082d5f800fb32ea523a5608aa",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 stamps agreement, generally binding, applies to construction employers; the special-declaration route concerns employers outside the DmfA.",
+        "blind": true
+      },
+      "notes": "Quotes and the end-of-month-after-quarter deadline match Art. 4 para. 2."
+    },
+    {
+      "propositionId": "lk-15934573-18dc-469b-a8f9-f0729e81531d",
+      "inputSha256": "9526403a868157f9398fc9e8714c603e370720afff8363fb9e320b90063ac12a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The proposition presents the mobility-plan duty as a HISTORICAL rule that applied until replaced from 1 December 2019, and the limitation says whether later travel agreements keep it was not verified. The archived replacing agreement pc124-cao-2019-09-30-travel restates it word for word in Art. 11 (companies draw up a company-level mobility plan in consultation with the union delegation and workers; the employer sets principles for transporting workers to sites, taking into account site location, residence and skills); it is in force from 1 December 2019 for an indefinite period (Art. 12) and generally binding by the royal decree of 6 September 2020. The archived amending agreements of 26 June 2023 and 5 February 2026 contain no change to the mobility plan. The obligation therefore continues; reading the record as ended understates a current P0 duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "State that the same obligation continues from 1 December 2019 under Art. 11 of the CAO of 30 September 2019 (cite its passage) and either extend this record to the current text or add a current successor record linked by a replacement edge; remove 'whether later travel agreements keep this obligation was not verified'.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The archived royal decree of 10 April 2015 (pc124-travel-cao-binding-2015-04-10, Gazette 6 May 2015) makes the 2014 travel agreement generally binding; the limitation says none is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite pc124-travel-cao-binding-2015-04-10 as the binding royal decree.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34b15f19e5fb6ddd3504e932",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2915084e2999628771dc720",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-898cb4f327f3aeec17cd45a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9526403a868157f9398fc9e8714c603e370720afff8363fb9e320b90063ac12a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to PC 124 construction companies; the same duty continues under the 2019 agreement.",
+        "blind": true
+      },
+      "notes": "Art. 10 wording quoted correctly."
+    },
+    {
+      "propositionId": "lk-2735bb1c-3c81-4de3-ace1-32452d976540",
+      "inputSha256": "ab6d72936ad4e6350392c282c802a705c32ca970ea418e7e8e80ae823971862e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a0ac0d9e8a9b0ba3c39fd1b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a9a894e8480564bd766f427",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9a21578915f7b5af45d0d58",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any PC 124 agreement amending the 12 September 2013 stamps agreement after 14 February 2019 (none archived; currency of the cited articles beyond 2019 not verifiable)"
+      ],
+      "attestation": {
+        "propositionSha256": "ab6d72936ad4e6350392c282c802a705c32ca970ea418e7e8e80ae823971862e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 24 binds PC 124 employers and agencies under the generally binding stamps agreement.",
+        "blind": true
+      },
+      "notes": "Art. 24 read in both languages; content of the instructions correctly left open."
+    },
+    {
+      "propositionId": "lk-3642b7cf-be2f-4b7a-af7c-c09294afad29",
+      "inputSha256": "e1b9d139e1032992e77b5153f4ecfcd1f9e295785b14e1e60ae87646841a689e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-898952e792fb026a51b9d2c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e73b13cfd96eeeb6f8c4bba6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57200b9ccafdb4d5dc6ab68c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4ddcc05045f1f43fe4ef40f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any PC 124 agreement amending the 12 September 2013 stamps agreement after 14 February 2019 (none archived; currency of the cited articles beyond 2019 not verifiable)"
+      ],
+      "attestation": {
+        "propositionSha256": "e1b9d139e1032992e77b5153f4ecfcd1f9e295785b14e1e60ae87646841a689e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Quarterly stamp contributions are owed by PC 124 employers and agencies under Art. 2-3 and 7.",
+        "blind": true
+      },
+      "notes": "Art. 7 deadline, payment channel and Art. 8 10% surcharge plus social-security-rate interest match the text. Art. 6 (context) names OPOC/PDOK as the collection body. Art. 9 gives social secretariats 20 working days to forward contributions received in time; this does not move the employer's deadline."
+    },
+    {
+      "propositionId": "lk-5c310816-4b14-4b71-a387-b8a6f34ce1ab",
+      "inputSha256": "3e02c50be363dd81514574c5b63a7b6e80bbe215bcebebea1790e82db12995ee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The scope record lists only the student exclusion. Art. 1 para. 2 as replaced from 1 January 2019 (pc124-cao-2019-02-14-stamps Art. 2) excludes foreign employers from the bad-weather contribution and stamp provisions and EU employers with a comparable benefit from the fidelity provisions. The limitation names the replacement but not its effect.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the foreign-employer carve-outs of Art. 1 para. 2 as replaced in 2019 as an exception, citing the 2019 agreement."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e3cfd789c1b168bfd6f9e8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87219bd53a58b6fc85c2ecfa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4559eda960173cb7f0cdb102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-206e94735a37712e7e019199",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc1d96d38dc79a178d98b200",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fb56fdf832ee502b54b5b18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29a693436467980c32bf0ae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8853fa094cd01972aa43f72",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any PC 124 agreement amending the 12 September 2013 stamps agreement after 14 February 2019 (none archived; currency of the cited articles beyond 2019 not verifiable)"
+      ],
+      "attestation": {
+        "propositionSha256": "3e02c50be363dd81514574c5b63a7b6e80bbe215bcebebea1790e82db12995ee",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian PC 124 employers and their blue-collar and agency workers fall within Art. 1 para. 1.",
+        "blind": true
+      },
+      "notes": "Art. 1 para. 1, student exclusion and Art. 2-3 rates (9.12%, 2.10% for category A 024 / B 054) match the text."
+    },
+    {
+      "propositionId": "lk-c04bf0f5-75ac-45ea-b58e-a18a073c3092",
+      "inputSha256": "66d34c0ebc3b0a323e539c4c6d5223a25ae4e5aefc6fe24f06b8a496a0441313",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fac020676ab1e47bab2a969e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eba264ac26e15e54d8017a3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-899aa20b7d039fd3d00875f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22e8117ab476a7242836c248",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-057cf4107e1ce7828284160a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any PC 124 agreement amending the 12 September 2013 stamps agreement after 14 February 2019 (none archived; currency of the cited articles beyond 2019 not verifiable)"
+      ],
+      "attestation": {
+        "propositionSha256": "66d34c0ebc3b0a323e539c4c6d5223a25ae4e5aefc6fe24f06b8a496a0441313",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Worker recourse under the PC 124 stamps agreement; relevant to PC 124 employers as counterpart.",
+        "blind": true
+      },
+      "notes": "Art. 16-17 read. The Art. 14 cross-reference in Art. 15-16 does point to dates set in Art. 13 (Art. 14 derogates for posted workers); the limitation flags this correctly."
+    },
+    {
+      "propositionId": "lk-cdffb593-366c-409e-911e-eeb19ccc4d3f",
+      "inputSha256": "3210d803be092e0b016f82d4a6699dfbbbd704d4e74b026dbddd85dbe9f77a64",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f6ea749d90d316010203ffb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f58a2035c307a5ee432ba00d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29f822022c4dcec698463269",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any later PC 124 agreement amending or replacing chapters 10 or 13 of the CAO of 13 October 2011 (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "3210d803be092e0b016f82d4a6699dfbbbd704d4e74b026dbddd85dbe9f77a64",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 28 of the generally binding 2011 PC 124 working-conditions agreement applies to PC 124 employers and blue-collar workers.",
+        "blind": true
+      },
+      "notes": "Art. 28 matches. Checked that the 12 June 2014 agreements replace chapters 2, 5-8 (wage scales), 3, 4, 9 (worker categories), 11, 14, 16, 17 (board and lodging, not listed in the limitation) and 15 (travel), not chapter 13; the 2012 binding decree (-a) names 106851/CO/124; art. 19 and 27 of the Act of 18 May 2026 repeal art. 4, 1 of the 1960 Act from 1 June 2026."
+    },
+    {
+      "propositionId": "lk-d03882f8-bb29-492e-a7de-9e1d0e1bcd09",
+      "inputSha256": "229d537d3071b27ae0a3c91c987dfd4c00244c14902d7e967e54e3ffb554c248",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The gutter rows are merged as '10% for gutter work on suspended ladders, walkways, bridges or scaffolds by plasterers, painters and plumbers-zinc workers'. In Art. 22 the painters' row is work at gutters with a hook ladder ('dakgootladder') where the gutter is at least 15 m above ground, not suspended equipment; the plasterers' row has no height condition; only the plumbers-zinc row requires suspended equipment over a void and more than 15 m.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "List the three gutter rows separately with their own conditions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-260fefe7b37975f05dfcb867",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbdbf67a4dc461a13f79b000",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e7c493c57440a8a6299238d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e52c3f4d3317dfed09b0e9f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf37263c5a070647126622bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-857149795cfe569f168147c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d839e7c2edddee3bafef8f7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f85f47c66c24b91a7a0b6b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c4296cc60e5c5d07cb8d749",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-277fe6d490c8b20243106362",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any later PC 124 agreement amending or replacing chapters 10 or 13 of the CAO of 13 October 2011 (none archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "229d537d3071b27ae0a3c91c987dfd4c00244c14902d7e967e54e3ffb554c248",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 22 of the generally binding 2011 PC 124 agreement applies to PC 124 blue-collar workers on the listed works.",
+        "blind": true
+      },
+      "notes": "Percentages checked against the Art. 22 table; Art. 24 cumulation rule (not within one article, total cap 50%) correct; chapter 10 not replaced by the 2014 agreements."
+    },
+    {
+      "propositionId": "lk-fd548e1d-ba45-4533-8685-b737b49715e9",
+      "inputSha256": "a0f635eee5cf0232970db0c7a830c8f964eab405acc90c0cef490bf9b1c26723",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-68b84edbd3256fabbaeca251",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7274968af4976245b559960",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-898952e792fb026a51b9d2c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Any PC 124 agreement amending the 12 September 2013 stamps agreement after 14 February 2019 (none archived; currency of the cited articles beyond 2019 not verifiable)"
+      ],
+      "attestation": {
+        "propositionSha256": "a0f635eee5cf0232970db0c7a830c8f964eab405acc90c0cef490bf9b1c26723",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5 of the PC 124 stamps agreement binds the employer to provide information to the collection body.",
+        "blind": true
+      },
+      "notes": "Art. 5 read; matches."
+    },
+    {
+      "propositionId": "lk-883c1b44-21a8-4a67-810e-20df01428899",
+      "inputSha256": "41fb4980ce6402669b5396fac94b8614bd9d86f1008bccfb5660f62bdf32e528",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c0f2017e5c781754fcb167da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61f2e0d234069b6ac9b02bf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b153d12455d58d2ada9e42d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b4bec81a6f29b54a9e07fb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea9a12fc8486400494fa0966",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e01ff46dd78e982d372cd5bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54991d22ac6b49efed965e34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85e1ff983ebe350eaf48ef56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd1c4091ef3c8f16ee1e6d27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1b48c3367ead4ddac11371f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58aaff95c440fed03e42dc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0583a6602a169e2ac122523",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20dca576856104e5d0c74265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9fbc1d0454f447ff2b0bcef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f434cf5c2271793cda31e142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cbccd595557cf3aa1728443",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fae96c201b46df57eaa899fc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 24 September 2006 said by the FOD WASO posting sheet to make the CAO of 22 December 2005 generally binding (not archived)",
+        "Text of art. 7 of royal decree no. 213 as it stood before 26 June 2008 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "41fb4980ce6402669b5396fac94b8614bd9d86f1008bccfb5660f62bdf32e528",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 11 of the PC 124 working-time CAO applies to PC 124 employers of full-time manual workers (art. 5); binding force beyond signatories unverified and stated.",
+        "blind": true
+      },
+      "notes": "Art. 5, 9, 11 and 58 of the 2005 CAO and art. 7 of RD 213 as consolidated (replaced 26 June 2008; 1h30/day wording, 20% or rest at worker's choice, 130-hour prior agreement) read and match. Amendment chain (2009 art. 54, 2014 art. 53bis, 2023 art. 53bis/54) checked."
+    },
+    {
+      "propositionId": "lk-acf396ee-61f0-4885-9c8e-2e95433f5aff",
+      "inputSha256": "f45eead4c0d6a4cdee86c8d695fb5d6edaf7b6c8533b02a95a48a7cbef3aa418",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-13b09560f1ab1d8787bbded3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1de8b83df9bf153836d7bebf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4722a4a5a9950d808c06d5d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5c056a7dfb5d1b566f24184",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1b48c3367ead4ddac11371f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58aaff95c440fed03e42dc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0583a6602a169e2ac122523",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f434cf5c2271793cda31e142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cbccd595557cf3aa1728443",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fae96c201b46df57eaa899fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e2672651bd0c1030ac0dcd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3bbac31fd30bbde2ace9ece",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85e756603e1922d816b60b99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76ba830dd18525c1bbaad57c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-478bf5d4b733f9310fa538a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c102377645fc933f9e8f671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-986609faabbe7913c762783c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-971950b6d9bd33b7075df9f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe1d1ca5e81626ec3fc990c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 24 September 2006 said by the FOD WASO posting sheet to make the CAO of 22 December 2005 generally binding (not archived)",
+        "Text of art. 7 of royal decree no. 213 as it stood before 26 June 2008 (not archived)",
+        "Text of art. 4, 1 and art. 4bis of the Act of 6 April 1960 before their repeal on 1 June 2026 (the archived consolidation shows only the repeal notes)"
+      ],
+      "attestation": {
+        "propositionSha256": "f45eead4c0d6a4cdee86c8d695fb5d6edaf7b6c8533b02a95a48a7cbef3aa418",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 55 applies to PC 124 undertakings and full-time manual workers; its effect after 1 June 2026 is correctly left unknown.",
+        "blind": true
+      },
+      "notes": "Art. 55 para. 1-2 match; repeal by arts. 19, 20 and 27 of the Act of 18 May 2026 confirmed in both archived texts. The archived 1997 PC 124 CAO on the same 06:00-19:00 limits (binding RD 17 January 2002) expired on 31 August 1999 and does not change this."
+    },
+    {
+      "propositionId": "lk-afc888a5-90d9-47d0-b5c3-f628d8bf37a7",
+      "inputSha256": "dc5a14d7968bb2d89d1d9a33594ffbe5286b787287ab6b65e3259af58dfc10c5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5b4bec81a6f29b54a9e07fb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea9a12fc8486400494fa0966",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e01ff46dd78e982d372cd5bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c603a1be3a8cc33ef0680fda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0f2017e5c781754fcb167da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61f2e0d234069b6ac9b02bf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54991d22ac6b49efed965e34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85e1ff983ebe350eaf48ef56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd1c4091ef3c8f16ee1e6d27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1b48c3367ead4ddac11371f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58aaff95c440fed03e42dc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0583a6602a169e2ac122523",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20dca576856104e5d0c74265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9fbc1d0454f447ff2b0bcef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f434cf5c2271793cda31e142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cbccd595557cf3aa1728443",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fae96c201b46df57eaa899fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c6444b488166fbcc6140a58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-920f95048c6992602c4a3b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f84901b25f47bcff4ec264d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 24 September 2006 said by the FOD WASO posting sheet to make the CAO of 22 December 2005 generally binding (not archived)",
+        "Text of art. 7 of royal decree no. 213 as it stood before 26 June 2008 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "dc5a14d7968bb2d89d1d9a33594ffbe5286b787287ab6b65e3259af58dfc10c5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 10 of the PC 124 working-time CAO and art. 7 of RD 213 apply to PC 124 employers using the extra-hours regime.",
+        "blind": true
+      },
+      "notes": "Both readings are shown, the instrument in force (RD 213 art. 7 as consolidated) is the default, and art. 51 of the Act of 5 December 1968 supports the ranking; Flie approves no regime, so the conflict changes no behaviour and needs no open-question entry under D-047877e9."
+    },
+    {
+      "propositionId": "lk-d1a54e9d-2830-4d28-8511-f8f2046ec70d",
+      "inputSha256": "c9e61f282935bbfe33e34f5158c716dfc7310bd7caafecb5d7539d887f9639e1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-849202d769a2bd0bd21c1405",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e30c0204028d7a496562ce2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b4bec81a6f29b54a9e07fb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fae96c201b46df57eaa899fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54991d22ac6b49efed965e34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85e1ff983ebe350eaf48ef56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd1c4091ef3c8f16ee1e6d27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1b48c3367ead4ddac11371f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58aaff95c440fed03e42dc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0583a6602a169e2ac122523",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f434cf5c2271793cda31e142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cbccd595557cf3aa1728443",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 24 September 2006 said by the FOD WASO posting sheet to make the CAO of 22 December 2005 generally binding (not archived)",
+        "Text of art. 7 of royal decree no. 213 as it stood before 26 June 2008 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "c9e61f282935bbfe33e34f5158c716dfc7310bd7caafecb5d7539d887f9639e1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 7 para. 2 of the PC 124 working-time CAO applies to PC 124 employers of full-time manual workers.",
+        "blind": true
+      },
+      "notes": "Art. 5 and 7 read; 24-hour notice and exceptional-situations carve-out match."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18,
+      "detail": "exit 0, 0 errors; 6233 propositions; no warning names a package proposition"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6233 records, 151 edges: 0 errors, 2 warnings (unrelated records), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 64
+  }
+}

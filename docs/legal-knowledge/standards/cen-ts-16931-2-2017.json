@@ -1,0 +1,146 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "cen-ts-16931-2-2017",
+  "document": {
+    "reference": "CEN/TS 16931-2:2017",
+    "title": "Electronic invoicing - Part 2: List of syntaxes that comply with EN 16931-1",
+    "type": "Technical Specification",
+    "committee": "CEN/TC 434 Electronic invoicing",
+    "approvedByCen": "2017-04-17",
+    "approvalNote": "Approved for provisional application; validity initially limited to three years, with a review after two years on conversion into a European Standard.",
+    "validFromNbn": "2017-06-30",
+    "mandate": "Standardisation request under Article 3(1) of Directive 2014/55/EU (Commission Implementing Decision C(2014) 7912 of 10 December 2014)",
+    "access": "Free of charge from NBN; access sponsored by the European Commission",
+    "readFrom": "NBN copy licensed to one user; not kept in the repository",
+    "readOn": "2026-12-09"
+  },
+  "normativeReferences": [
+    "EN 16931-1:2017 (semantic data model of the core elements of an electronic invoice)",
+    "ISO/IEC 19845:2015 (UBL 2.1)",
+    "UN/CEFACT Cross Industry Invoice, XML Schemas 16B (SCRDM - CII)"
+  ],
+  "syntaxes": [
+    {
+      "id": "ubl-2.1",
+      "name": "OASIS UBL invoice and credit note",
+      "baseSyntax": "XML 1.0",
+      "version": "UBL 2.1, as ISO/IEC 19845:2015",
+      "complies": true,
+      "clause": "6.3, 7"
+    },
+    {
+      "id": "cii-16b",
+      "name": "UN/CEFACT Cross Industry Invoice",
+      "baseSyntax": "XML 1.0",
+      "version": "XML Schemas 16B (SCRDM - CII)",
+      "complies": true,
+      "clause": "6.1, 7"
+    },
+    {
+      "id": "edifact-invoic-d14b",
+      "name": "UN/EDIFACT INVOIC",
+      "baseSyntax": "ISO 9735 (UN/EDIFACT) syntax version 4",
+      "version": "Directory D14B",
+      "complies": false,
+      "clause": "6.2"
+    },
+    {
+      "id": "iso20022-financial-invoice-v01",
+      "name": "ISO 20022 Financial Invoice",
+      "baseSyntax": "XML 1.0",
+      "version": "FinancialInvoiceV01",
+      "complies": false,
+      "clause": "6.4",
+      "reasonSummary": "Not all core model elements can be mapped, it is rarely used outside the financial sector, and no further maintenance is planned."
+    }
+  ],
+  "codeListVersions": {
+    "clause": "4, table 1",
+    "appliesTo": "all syntaxes",
+    "unCefactBased": "D16B or later",
+    "isoBased": "2015 or later",
+    "otherNew": "2016 or later",
+    "unEceRecommendation20": "Revision 12",
+    "unEceRecommendation21": "Revision 9"
+  },
+  "assessmentCriteria": {
+    "clause": "5, table 2",
+    "source": "Criteria set by the standardisation request, summarised in Flie's own words",
+    "items": [
+      { "id": 1, "summary": "Complies with the EN 16931-1:2017 semantic model" },
+      { "id": 2, "summary": "International, open and free to use" },
+      { "id": 3, "summary": "Has a governance and sustainability model" },
+      { "id": 4, "summary": "Part of a coherent set of e-procurement or e-invoicing standards" },
+      { "id": 5, "summary": "Widely used in the EU or worldwide" },
+      { "id": 6, "summary": "Used in production by both public and private sectors" },
+      { "id": 7, "summary": "Built on well-accepted, current technology" },
+      { "id": 8, "summary": "Freely available guidelines, code lists and validation tools" },
+      {
+        "id": 9,
+        "summary": "Official, freely available validation artefacts (XML Schema or Schematron)"
+      },
+      {
+        "id": 10,
+        "summary": "Official versioning strategy with backward compatibility and customisation guidelines"
+      }
+    ]
+  },
+  "directiveNotes": {
+    "clause": "7",
+    "summary": [
+      "Directive 2014/55/EU does not prescribe which syntax a sender uses; other syntaxes may continue to be used.",
+      "Contracting authorities and entities must receive and process an invoice that follows EN 16931-1 in any syntax on the list published in the Official Journal; they may not choose among the listed syntaxes."
+    ]
+  },
+  "documentSet": [
+    { "reference": "EN 16931-1:2017", "subject": "Semantic data model", "costFreeAccess": true },
+    { "reference": "CEN/TS 16931-2:2017", "subject": "List of syntaxes", "costFreeAccess": true },
+    {
+      "reference": "CEN/TS 16931-3-1:2017",
+      "subject": "Methodology for syntax bindings",
+      "costFreeAccess": false
+    },
+    {
+      "reference": "CEN/TS 16931-3-2:2017",
+      "subject": "Syntax binding for UBL 2.1 invoice and credit note",
+      "costFreeAccess": false
+    },
+    {
+      "reference": "CEN/TS 16931-3-3:2017",
+      "subject": "Syntax binding for UN/CEFACT CII D16B",
+      "costFreeAccess": false
+    },
+    {
+      "reference": "CEN/TS 16931-3-4:2017",
+      "subject": "Syntax binding for UN/EDIFACT INVOIC D16B",
+      "costFreeAccess": false
+    },
+    {
+      "reference": "CEN/TR 16931-4:2017",
+      "subject": "Interoperability at the transmission level",
+      "costFreeAccess": false
+    },
+    {
+      "reference": "CEN/TR 16931-5:2017",
+      "subject": "Sector or country extensions",
+      "costFreeAccess": false
+    },
+    {
+      "reference": "CEN/TR 16931-6",
+      "subject": "Testing methodology (in preparation in 2017)",
+      "costFreeAccess": false
+    }
+  ],
+  "forFlie": {
+    "status": "Interpretation by the agent, not legal validation; not built",
+    "points": [
+      "Peppol BIS Billing 3.0 is expressed in UBL 2.1, a listed syntax, so the BC38 send route needs no other syntax.",
+      "A Belgian customer may agree to another format (royal decree no. 1, art. 13ter); CII 16B is the only other listed syntax, so receiving CII is a candidate for a later slice, not a requirement found here.",
+      "The code-list minimum versions apply to every invoice Flie produces; the actual lists come from the Peppol release in force."
+    ]
+  },
+  "attribution": {
+    "statement": "This is an implementation of CEN/TS 16931-2:2017. Reproduction is with the permission of CEN and NBN as copyright owners.",
+    "disclaimer": "CEN and NBN bear no liability from the use of the content and implementation of this derivative application and give no warranties expressed or implied for any purpose of such implementation. In case of doubt, refer to the official authoritative text made available by NBN."
+  }
+}

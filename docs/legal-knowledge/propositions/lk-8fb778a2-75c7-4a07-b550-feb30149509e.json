@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-8fb778a2-75c7-4a07-b550-feb30149509e",
+  "kind": "obligation",
+  "title": "VLAREL art. 34, § 10 (wording from 26 November 2022): a recognised natural person shows a valid identity document when the client asks for it",
+  "actor": {
+    "text": "A recognised natural person (not a recognised legal person such as a company).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Show a valid identity document at the client's request.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The client asks to see an identity document.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Not triggered: a recognised company (legal person) is not covered, and without a request from the client there is no duty under § 10.",
+    "LR5 improvement 2026-12-11: split from the compound record lk-33cdd59a-d89f-4e80-9b11-b4b2cf43089c, which two blind Opus initial reviews of package lp-50b3572888de8c9d364813c2 (sessions run-lr5-opus-w1-50b3-a and -b, 11 December 2026) found joined independently amendable provisions with different actors or triggers. This record carries only art. 34, § 10, whose actor (natural persons only) and trigger (client request) differ from the other paragraphs; the original keeps its text, evidence and history.",
+    "Archived Codex Vlaanderen consolidation of VLAREL (decree of the Flemish Government of 19 November 2010, source flemish-vlarel-2010, SHA-256 a93b4ad3…), plain text without version IDs; the article heading in the passage gives the start (and, where shown, end) date of the cited wording. Later amendments and the authentic text in the Belgian Official Gazette were not checked.",
+    "Research proposition only, not legal advice and not an executable rule; it does not establish that a company, worker or installation is covered, that anyone holds a valid recognition, or that anyone complies. Empty arrays do not establish the absence of conditions, exceptions or deadlines."
+  ],
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarel-2010",
+      "sourceSha256": "a93b4ad34e576417b70404ecc6c267af58a070f3c5ab278c72c2b28a518bb27f",
+      "passageId": "p-973ef77545704b99a006f985",
+      "versionId": "",
+      "versionStart": "2022-11-26",
+      "versionEnd": "",
+      "quote": "§ 10. De erkende natuurlijke persoon toont op verzoek van de klant een geldig identiteitsbewijs."
+    }
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-33cdd59a-d89f-4e80-9b11-b4b2cf43089c",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor for art. 34, § 10."
+    }
+  ],
+  "review": null
+}

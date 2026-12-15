@@ -1,0 +1,551 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-190a0126672f6a5edaf7f8f1",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-190a-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "22ad07c502e794f31a6ae049391c67b82c444e42",
+  "startedAt": "2026-12-10T20:58:29Z",
+  "completedAt": "2026-12-10T21:03:34Z",
+  "assigned": [
+    "lk-142d8f47-64ae-4bfb-ba61-ba39c15c7cc7",
+    "lk-1bd810b9-2e18-4806-bb5e-09238ad94274",
+    "lk-24408323-d8ea-4863-bf50-2b201af34679",
+    "lk-25d1425c-41a5-43fd-b946-44c12c8365d3",
+    "lk-2f6e6e02-cf40-4c6f-8db2-2b7d4a361f63",
+    "lk-3207f2db-aa03-433b-9a2d-46a343529e03",
+    "lk-32193c22-fd30-45be-a27c-93517e34b6f8",
+    "lk-3809a75d-2e02-474e-baf9-ac8efc4d44db",
+    "lk-3a9f5bf7-5c62-4c8e-a45d-c83e8abadd98",
+    "lk-44b7be03-a5a8-4183-abfb-8233d92cfc95"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-142d8f47-64ae-4bfb-ba61-ba39c15c7cc7",
+      "inputSha256": "68bae1da0e199abe6c2b524ecaf7c4190cb8403687b54425070e3a1e7ae9b8e8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. X.2-11 par. 2 first sentence makes the person in charge of reception perform the tasks of art. I.2-11, second paragraph, 9 (p-3fc67eed0a3aa60eeebd906a): organise the reception of the starting worker, designate an experienced worker to accompany him, and sign under his own name a document showing that the information and instructions were given. The proposition only says the workstation sheet or a register may serve as that document and its limitation says art. I.2-11 was not read, although it is in the same archived source.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add to the action: the reception person organises the reception, designates an experienced worker to accompany the agency worker and signs a document under his name that the information and instructions were given (art. I.2-11, second paragraph, 9, cited from p-3fc67eed0a3aa60eeebd906a); keep the workstation sheet or register as the permitted form of that document; drop 'Art. I.2-11 was not read' from the limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f40b2c7d1a27abe42b5ffefe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04fca2c22aca0347d32e240c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96abc1599e236e48d373ee35",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications amending the Code on well-being at work after the archived Justel update of 3 June 2026 (force on 10 December 2026 not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "68bae1da0e199abe6c2b524ecaf7c4190cb8403687b54425070e3a1e7ae9b8e8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title X.2 applies to any user undertaking of agency workers under chapter II of the 1987 Act (art. X.2-1), including a construction company using agency workers.",
+        "blind": true
+      },
+      "notes": "Actor split (designated line member for par. 1-2, user for par. 3) is reflected in the title. Read I.2-11 and X.2-1/X.2-2 in the archived source."
+    },
+    {
+      "propositionId": "lk-1bd810b9-2e18-4806-bb5e-09238ad94274",
+      "inputSha256": "34130ff9baeec00fab552040b3632cf7cab89c75c8aac3079721f0e4ff4e3a6e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-09b6008e51af2a9473e64f65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-690dc0e78e656e6b099b5ee3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82f621a833e856a9a8297de7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications amending the Code on well-being at work after the archived Justel update of 3 June 2026 (force on 10 December 2026 not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "34130ff9baeec00fab552040b3632cf7cab89c75c8aac3079721f0e4ff4e3a6e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book IV title 5 chapter III governs the use, erection, dismantling and alteration of scaffolds, which construction employers commonly do.",
+        "blind": true
+      },
+      "notes": "Text entails the claims; the employer's duty to allow only trained workers is a fair reading of the impersonal 'mogen' together with art. IV.5-14. The scheme and instruction note exist under arts. IV.5-9 and IV.5-10 (read)."
+    },
+    {
+      "propositionId": "lk-24408323-d8ea-4863-bf50-2b201af34679",
+      "inputSha256": "8909ecf8f6e22f7b83aa3650054a253cb26b04e161824234d347ff6e1e2f6966",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The first-paragraph list of art. X.3-8 is introduced by 'zoals' (such as) and is illustrative; the title reads it as the definition of dangerous work ('may not do dangerous work: work beyond ...'). The action text keeps 'such as'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "In the title write 'may not do work considered dangerous, such as work beyond ...'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-99eee061294d1ca3cbfbc025",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-756750023d19028d94712db4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62176f84d4d93e814357c1a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c802d3517209b09f3bb7fae9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa4e8f1464556d357cdbae32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-016aa41f3613553dd0a09e31",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Codex annex X.3-1 points A, B and C (not in the archived consolidation)",
+        "Belgian Official Gazette publications amending the Code on well-being at work after the archived Justel update of 3 June 2026 (force on 10 December 2026 not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "8909ecf8f6e22f7b83aa3650054a253cb26b04e161824234d347ff6e1e2f6966",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The ban binds any employer of young workers as defined in art. X.3-2, which includes construction employers taking on apprentices, trainees or student workers.",
+        "blind": true
+      },
+      "notes": "Exceptions summarised correctly with a pointer to arts. X.3-10 and X.3-11; point 2 of the second paragraph is repealed and correctly omitted. Art. X.3-11/1 (separate ban on powered handling equipment for student workers) is outside this proposition."
+    },
+    {
+      "propositionId": "lk-25d1425c-41a5-43fd-b946-44c12c8365d3",
+      "inputSha256": "bd82f52b062b730d5313959e70f949c7debc153c81a4ededd53c9f22626a097c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9bdfe54b7477dce46f54f860",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b3efcbca2017300606e02d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42ac1e244335c3fd1f87d323",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications amending the Code on well-being at work after the archived Justel update of 3 June 2026 (force on 10 December 2026 not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "bd82f52b062b730d5313959e70f949c7debc153c81a4ededd53c9f22626a097c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. VIII.4-1 applies to every employer for every activity performed standing; the measures depend on the employer's risk analysis.",
+        "blind": true
+      },
+      "notes": "Quantities (a quarter of an hour per half day, after 1.5 h at the earliest and 2.5 h at the latest) and the occupational physician's power to set other times match the text. Arts. VIII.4-3 and VIII.4-4 read as context."
+    },
+    {
+      "propositionId": "lk-2f6e6e02-cf40-4c6f-8db2-2b7d4a361f63",
+      "inputSha256": "bd41ac9a286786a12f5dc95d57d78ce12b7aac47f5942691288b7f4f576bd935",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a6f652a7a51d176f772a0374",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42c791a6c365cf8cddaeafe4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3efe93665db50b16e59e7454",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08684a2605397fb155124b6a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications amending the Code on well-being at work after the archived Justel update of 3 June 2026 (force on 10 December 2026 not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "bd41ac9a286786a12f5dc95d57d78ce12b7aac47f5942691288b7f4f576bd935",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "'De bouwnijverheid' is listed in art. II.1-2 par. 1, third paragraph, 2, k, so the reduced thresholds apply to a construction employer, subject to its own sector classification.",
+        "blind": true
+      },
+      "notes": "Thresholds and headcount formula match the text. For construction group C in effect covers fewer than 50 workers; the technical business unit sentence is omitted but does not change the stated thresholds. Boundary at exactly 50 or 200 is correctly left unverified."
+    },
+    {
+      "propositionId": "lk-3207f2db-aa03-433b-9a2d-46a343529e03",
+      "inputSha256": "7f596bc18e721f99340764318cfa71b86e994e2f9a860a58d287cfa6c056d32a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. X.4-3 still lists art. X.3-9, but art. X.3-9 was repealed by royal decree 2019-05-22/18, art. 2, in force 30 June 2019 (p-fa4e8f1464556d357cdbae32). The action reproduces the reference without saying it is now empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add after the list: 'art. X.3-9 has been repealed since 30 June 2019, so that reference no longer adds anything' citing p-fa4e8f1464556d357cdbae32.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56cafdfa486867570ea6d84a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a285b3ee1871242eaedecc3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b22f32fe7feb1573585ff89a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-697c2f04c62733f0f55cd0c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edfe05816aedea4d060a41fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-358d534f264d2e6bf245f868",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications amending the Code on well-being at work after the archived Justel update of 3 June 2026 (force on 10 December 2026 not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "7f596bc18e721f99340764318cfa71b86e994e2f9a860a58d287cfa6c056d32a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title X.4 binds any employer taking on a pupil or student under an educational institution's learning programme, which construction companies do.",
+        "blind": true
+      },
+      "notes": "Related duties not covered here and needing their own propositions if wanted: inform the school of the risk-analysis results (X.4-4), health surveillance (X.4-6, X.4-7) and reception (X.4-8). Chapter IV (X.4-10, X.4-11) enters into force on a date set by the King (X.4-12)."
+    },
+    {
+      "propositionId": "lk-32193c22-fd30-45be-a27c-93517e34b6f8",
+      "inputSha256": "a285c20667e024e4413c3a1a1f1805682a37b5511533982a1429dbb1d0c37c1e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action includes workstation-specific training for each worker but cites only e2 (art. I.2-18); e1 (art. I.2-21, first paragraph) is the evidence for that part. The limitation says training time 'counts as working time'; the text only says the training is given during working time and its costs may not be charged to workers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e8"],
+          "proposedCorrection": "Add e1 to action.evidenceIds and rephrase the limitation: 'the training is given during working time (art. I.2-21, last paragraph); its pay treatment is not stated here'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f85bf077645efb1a5210a7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78371a851de590b83746f40c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b97827b282790da8b81e5c70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de486a62cdf95d388347d609",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e090d76653949122e4e0272e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c1ca3ae335d66a9dd86f76b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications amending the Code on well-being at work after the archived Justel update of 3 June 2026 (force on 10 December 2026 not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "a285c20667e024e4413c3a1a1f1805682a37b5511533982a1429dbb1d0c37c1e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. I.2-18 and I.2-21 bind every employer under the Code, including construction employers.",
+        "blind": true
+      },
+      "notes": "Moments of training are given with 'inzonderheid' (in particular); the timing text says so."
+    },
+    {
+      "propositionId": "lk-3809a75d-2e02-474e-baf9-ac8efc4d44db",
+      "inputSha256": "5a047026a66d128cf3bc04a58388e8695bfbcac8be8a67f86cb297096b854a07",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. II.7-30 sits in chapter IV of title II.7. Art. II.7-1, second paragraph (p-2b9d7dc4fecae0bc5a4a3273), derogates from art. I.1-3, 14: for chapters IV and V 'Comité' means only the Committee for Prevention and Protection at Work, not the trade-union delegation or the workers themselves. Such a Committee is set up in undertakings that usually employ on average at least 50 workers (Welfare Act art. 49, p-4ebbb5d030129a22cc5405a5). The proposition states no such condition, so the right could be read as extending to union delegates or workers in smaller construction companies.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition with evidence from p-2b9d7dc4fecae0bc5a4a3273 and welfare-act-1996 p-4ebbb5d030129a22cc5405a5: applies only where a Committee for Prevention and Protection at Work exists (as a rule from an average of 50 workers); in chapter IV 'Comité' does not include the union delegation or the workers themselves.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The text grants worker representatives a right and says the training may not be at their expense; it does not name the employer as the party who provides or pays. 'Employer, towards the worker representatives' and kind 'obligation' are an inference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "State in the actor that the text confers an entitlement on worker representatives and that the employer as provider or payer is the researcher's inference."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-56a7bd86069e25e6b3262b4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba6e255f775875324446db50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a9fed3271e0d7cd79c67a88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b9d7dc4fecae0bc5a4a3273",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications amending the Code on well-being at work after the archived Justel update of 3 June 2026 (force on 10 December 2026 not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "5a047026a66d128cf3bc04a58388e8695bfbcac8be8a67f86cb297096b854a07",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it has a Committee for Prevention and Protection at Work, as a rule from an average of 50 workers (Welfare Act art. 49).",
+        "blind": true
+      },
+      "notes": "Quote and timing match; the only material defect is the missing Committee-existence condition."
+    },
+    {
+      "propositionId": "lk-3a9f5bf7-5c62-4c8e-a45d-c83e8abadd98",
+      "inputSha256": "587e8d0e342802ec15fde046c306effe5b3d839f2aba106d5bdbf14aa64c7dd0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The collective-agreement clause of art. IX.3-3 opens with 'Zonder afbreuk te doen aan dit artikel' (without prejudice to this article); the condition omits it, so it can be read as letting an agreement or allowance replace the employer's duty to provide the clothing free of charge, renew it and remain its owner.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Begin the condition with 'Without prejudice to the employer's duties in this article, a collective labour agreement may ...'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-420c1171c6e51b8783b725d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2a0708a07465d43696a1539",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-734670898330594a72b68665",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d00fbcc373fc1768252c4a41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-164ac1f41e2e040aee5046e2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 collective agreements on work clothing (not checked)",
+        "Belgian Official Gazette publications amending the Code on well-being at work after the archived Justel update of 3 June 2026 (force on 10 December 2026 not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "587e8d0e342802ec15fde046c306effe5b3d839f2aba106d5bdbf14aa64c7dd0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book IX title 3 applies to every employer whose workers do soiling work, which covers most construction work not requiring protective clothing.",
+        "blind": true
+      },
+      "notes": "The cleaning and maintenance duty (art. IX.3-4) is a separate article, outside this proposition. Amendment dates are correctly presented as annotations."
+    },
+    {
+      "propositionId": "lk-44b7be03-a5a8-4183-abfb-8233d92cfc95",
+      "inputSha256": "6440e997e76bdd6c63bfcdde420fcafbfdeeee7cd6fc0f154ac03fe9f3773534",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Title III.1 of the Code, which contains arts. III.1-60 and III.1-61, applies to places of work in buildings of the undertaking and other places on its grounds and does not apply to temporary or mobile construction sites (art. III.1-1, second paragraph, 2, p-aa0e03bae59da47b0a11d80b). The title states the duty without that limit, and the actor's 'for its own premises' cites no evidence. On sites a different rule applies: royal decree of 25 January 2001, annex III part A point 15 (rest areas or accommodation where the nature of the work, the number of workers or the remoteness of the site requires it; otherwise other facilities for breaks).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a scope condition citing p-aa0e03bae59da47b0a11d80b: applies to workplaces in the undertaking's buildings and on its grounds, not to temporary or mobile construction sites. Put the same limit in the title. Leave the site rule (royal decree of 25 January 2001, annex III part A point 15) to a separate proposition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa1f56790a630683192bb86e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baca40cafc8fd46cd00d1c54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73bd2121d39f9470dea8614f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3373b0c25772573d32fb690",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publications amending the Code on well-being at work after the archived Justel update of 3 June 2026 (force on 10 December 2026 not verified)"
+      ],
+      "attestation": {
+        "propositionSha256": "6440e997e76bdd6c63bfcdde420fcafbfdeeee7cd6fc0f154ac03fe9f3773534",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company's own buildings and grounds (offices, depot, workshop) but not to its temporary or mobile construction sites (art. III.1-1).",
+        "blind": true
+      },
+      "notes": "Conditions list (introduced by 'inzonderheid') and the furniture rules match the text; only the scope limit is missing."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

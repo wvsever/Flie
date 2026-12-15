@@ -1,0 +1,520 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e830db47046a4f64deeadaf3",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w8p84-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d92914a828182fd2bfb01abb92365007cdb39ed2",
+  "startedAt": "2026-12-12T01:49:08Z",
+  "completedAt": "2026-12-12T01:52:08Z",
+  "assigned": [
+    "lk-7c9dc345-e1ee-4633-bda8-9234cb2c0e9d",
+    "lk-7e31c352-99f5-4c33-b5fa-30fb9d494e71",
+    "lk-c53a394b-c673-48db-abbd-352eef4d81d3",
+    "lk-0ba184ee-a28e-4e2f-9bfa-3fde7490b8e8",
+    "lk-1b7354a2-db77-4b8c-ab44-2eb0514bba00",
+    "lk-1f161aa2-3220-4a8b-989a-ada973200ea3",
+    "lk-2ea600c0-942b-45ed-8db8-b2770dcc9c5e",
+    "lk-31d9f301-4c14-4917-a7f6-a0544345db0b",
+    "lk-98279092-9e92-4b6f-aee1-e7c93205052c",
+    "lk-e67804d1-3e1d-4dbc-bbc1-d842a7a70134"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7c9dc345-e1ee-4633-bda8-9234cb2c0e9d",
+      "inputSha256": "59327e5d20e6997933fd51b564d84749289179129dfac34a3b4b9f5396836664",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a7470766299776fe83ff3631",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-223ef70bab11ccc32e565a7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d028f9ec1a4b05b54823d619",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Text of PC 124 agreement 183494 (12 October 2023, exemption from adapted availability 2025-2026), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "59327e5d20e6997933fd51b564d84749289179129dfac34a3b4b9f5396836664",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 agreement listed for the construction joint committee; reference record only, scope stated by the notice.",
+        "blind": true
+      },
+      "notes": "Quotes match p-223ef70bab11ccc32e565a7d (PC 124, 183494/CO/1240000, replaces 181693, 1 Jan 2025-31 Dec 2026). No later notice in the archive (2022, 2023, 2026-04, 2026-08 notices grepped) replaces or ends 183494. The art. 26 summary in the limitations omits the written contrary individual-clause reservation; immaterial for this reference record."
+    },
+    {
+      "propositionId": "lk-7e31c352-99f5-4c33-b5fa-30fb9d494e71",
+      "inputSha256": "bf15e3c906fba65aa198256a730caef96672650353066316b916257efa93015c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-223ef70bab11ccc32e565a7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d028f9ec1a4b05b54823d619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10de4f8baeabfc96ab093ef3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a374b4baa71645bd9ce41de",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Texts of PC 111 agreements 183497 and 183498, not archived"],
+      "attestation": {
+        "propositionSha256": "bf15e3c906fba65aa198256a730caef96672650353066316b916257efa93015c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 111 agreements for bridge and metal-frame assembly undertakings; relevant only to such construction-adjacent employers, as the record states.",
+        "blind": true
+      },
+      "notes": "Quotes match p-d028f9ec1a4b05b54823d619 and p-10de4f8baeabfc96ab093ef3 (183497 extends 173795 and 174554; 183498 purchasing-power premium; both exclusions of metal processing). Both expired per stated validity; record says so. Construction-adjacent only."
+    },
+    {
+      "propositionId": "lk-c53a394b-c673-48db-abbd-352eef4d81d3",
+      "inputSha256": "e7730fc0a339d3f2fe5e3bccc0f64a37c8d371f9ea89114e17e03c6d339092e3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "severity": "MINOR",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "code": "CURRENCY",
+          "path": "/limitations/1",
+          "explanation": "The limitation says whether the agreement is generally binding and its content are unverified, but the archive holds the 14 September 2023 basic-safety agreement (pc124-cao-2023-09-14-basic-safety, deposit 183496) and the royal decree of 21 February 2024 making it generally binding (pc124-basic-safety-cao-binding-2024-02-21, Gazette 6 March 2024, NUMAC 2024200697). The later amendment 199090 is archived too (pc124-cao-2026-03-19-safety-refresher, a mandatory refresher every 10 years) with its binding decree of 3 September 2026 (pc124-safety-cao-binding-2026-09-03). The 183495 promotion-allowance text is not archived. The art. 26 summary also omits the written contrary individual-clause reservation of collective-agreements-act-1968 art. 26. Not material: the record is a reference with no executable rule and already tells the reader to verify the consolidated obligations.",
+          "proposedCorrection": "Replace the stale limitation for 183496 with pointers to pc124-cao-2023-09-14-basic-safety and the binding royal decree pc124-basic-safety-cao-binding-2024-02-21, and for 199090 to pc124-cao-2026-03-19-safety-refresher and pc124-safety-cao-binding-2026-09-03; keep 183495 as not verified; state art. 26 with its contrary-written-clause reservation.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-223ef70bab11ccc32e565a7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d028f9ec1a4b05b54823d619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10de4f8baeabfc96ab093ef3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Text of PC 124 agreement 183495 (promotion allowance), not archived"],
+      "attestation": {
+        "propositionSha256": "e7730fc0a339d3f2fe5e3bccc0f64a37c8d371f9ea89114e17e03c6d339092e3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 agreements for construction employers and workers; reference record only.",
+        "blind": true
+      },
+      "notes": "Quotes match p-d028f9ec1a4b05b54823d619 (183495 promotion allowance, implements 072150, replaces 155203, from 1 Jan 2023; 183496 amends 174204, from 15 Apr 2023). 199090 (amends 174204 from 1 Apr 2026) confirmed in cao-deposit-notice-2026-04-23. The limitation that general binding force and content are unverified is stale: the archive holds the 183496 text and its binding royal decree."
+    },
+    {
+      "propositionId": "lk-0ba184ee-a28e-4e2f-9bfa-3fde7490b8e8",
+      "inputSha256": "986f20d7c16c1bbb811407512d29be2d17051a5b875c308a3800ee54f4954b65",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-664e6f1c5e1c55e1c0fab0b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9320b1da518dc0c7b8915b98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a231cf63d9211762fbeb98bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "986f20d7c16c1bbb811407512d29be2d17051a5b875c308a3800ee54f4954b65",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 sector agreement, generally binding by royal decree of 22 October 2026, applying to PC 124 employers and their manual workers.",
+        "blind": true
+      },
+      "notes": "Quote matches p-9320b1da518dc0c7b8915b98. Verified in pc124-frost-allowance-cao-binding-2026-10-22: art. 1 makes the 5 Feb 2026 agreement generally binding; annex art. 2 periods 1 Oct 2024-30 Apr 2025 and 1 Oct 2025-30 Apr 2026, art. 3 EUR 6.00 gross a day (6-day week), art. 4 payment June 2026 and June 2027 with EUR 15 minimum, art. 7 term 1 Oct 2025-30 Sep 2027 and repeal of 181716 from 1 Oct 2025. Art. 26 summary matches collective-agreements-act-1968 art. 26."
+    },
+    {
+      "propositionId": "lk-1b7354a2-db77-4b8c-ab44-2eb0514bba00",
+      "inputSha256": "da2a96003c4dc1e5a49527cb2e8bbb2eac962c8026fca2481303a258f7f904d7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "severity": "MINOR",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "code": "CURRENCY",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the agreement's content and binding status are unverified and that the arrangement content is not in the notice, but the deposited text of 199091 is archived (pc124-cao-2026-03-19-ready-mixed-amendment), whose registry title records no binding royal decree in the FOD WASO search of 8 December 2026; the amended 2006 agreement and its binding decrees are archived as well (pc124-cao-2006-06-22-ready-mixed-work-regimes, pc124-ready-mixed-work-regimes-cao-binding-2008-05-18). The art. 26 summary omits the written contrary individual-clause reservation. Not material for a reference record with no executable rule.",
+          "proposedCorrection": "Point the limitation to pc124-cao-2026-03-19-ready-mixed-amendment as the archived agreement text (no binding royal decree found as of 8 December 2026) and to the archived 2006 agreement it amends; state art. 26 with its contrary-written-clause reservation.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4ed2da57cb0153f1f146da6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d2c84fc3e7501fffe8a074b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-304f2149250b39257009546a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "da2a96003c4dc1e5a49527cb2e8bbb2eac962c8026fca2481303a258f7f904d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 agreement limited to undertakings producing or delivering ready-mix concrete; applies only to such construction-sector employers.",
+        "blind": true
+      },
+      "notes": "Quote matches p-6d2c84fc3e7501fffe8a074b (199091, ready-mix concrete scope, amends 080435, from 1 Apr 2026 save contrary provisions). The limitation that the content is unverified is stale: the agreement text is archived."
+    },
+    {
+      "propositionId": "lk-1f161aa2-3220-4a8b-989a-ada973200ea3",
+      "inputSha256": "673eeb965fd06cee4ecffb47f97d9637a3e023c7984bfa6cc68d1e6865db57a8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-97c22ac8b0fdcb6374cbc68c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35ca40bb0667cdf436a7123d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-693ed3ac2732522e6efd4ae0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Text of PC 100 agreement 199077 and any binding royal decree, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "673eeb965fd06cee4ecffb47f97d9637a3e023c7984bfa6cc68d1e6865db57a8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies only to manual workers under PC 100, not PC 124; the record limits it accordingly.",
+        "blind": true
+      },
+      "notes": "Quotes match p-35ca40bb0667cdf436a7123d (199077 PC 100 minimum hourly wage, family-undertaking exclusion, from 1 Jan 2026; 199078 amends 142983). Timing lists only 199077; acceptable as 199078 is secondary. Applicability conditional on PC 100 classification, as stated."
+    },
+    {
+      "propositionId": "lk-2ea600c0-942b-45ed-8db8-b2770dcc9c5e",
+      "inputSha256": "121b5adbaf94507a3da6699b9394d5ddebddbc7e6cdedadd32e4ff947bb75e18",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-84e7a997708db3c0f5b5373e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4ed2da57cb0153f1f146da6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d2c84fc3e7501fffe8a074b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Royal decree making 199088 generally binding, if any; not archived"],
+      "attestation": {
+        "propositionSha256": "121b5adbaf94507a3da6699b9394d5ddebddbc7e6cdedadd32e4ff947bb75e18",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 agreement for construction manual workers, excluding students and flexi-job workers.",
+        "blind": true
+      },
+      "notes": "Quote matches p-c4ed2da57cb0153f1f146da6. Limitation claims checked in pc124-cao-2026-03-19-meal-vouchers (eco-cheques end 31 March 2026, last grant May 2026 for 1 Apr 2025-31 Mar 2026, meal vouchers from 1 Apr 2026, in force 1 Apr 2026) and cao-deposit-notice-2026-08-17 (200904 implements 199088 from 1 Jul 2026). No binding royal decree for 199088 found in the archive, as the record says."
+    },
+    {
+      "propositionId": "lk-31d9f301-4c14-4917-a7f6-a0544345db0b",
+      "inputSha256": "dbbcd270d98a54d11b510eedeef3c1e31a58bc2dc3633b2f067e5b24631d75c5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f1c2cef976fdd4e8592bfae4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9826725a4a6b2df2609045f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f3684be46b33186f3665cc8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Text of NAR CAO 43/18 and any binding royal decree, not archived"],
+      "attestation": {
+        "propositionSha256": "dbbcd270d98a54d11b510eedeef3c1e31a58bc2dc3633b2f067e5b24631d75c5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Cross-sector NAR agreement on the guaranteed minimum monthly income, applying to adult full-time employees including those of construction companies.",
+        "blind": true
+      },
+      "notes": "Quotes match p-9826725a4a6b2df2609045f3. Note: the limitation calls art. 26 a rule for joint-committee agreements; collective-agreements-act-1968 art. 1, 3. defines paritair orgaan to include the National Labour Council, so art. 26 also covers this NAR agreement; the summary also omits the written contrary-clause reservation. Not material for a reference record whose binding force is stated as unverified. Whether CAO 43/18 is made generally binding is not archived."
+    },
+    {
+      "propositionId": "lk-98279092-9e92-4b6f-aee1-e7c93205052c",
+      "inputSha256": "50b054ee942da986626dafdb4c26781d4b86d55b4b9944348519fd654bf0591f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-725f4ac054966056f5748d35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40a6a37640c33dbc9e200d3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbad506bf35204ea1c32cb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13c703deb02a8b788fd7a325",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-235750abc91642c022a11f6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f074b874c5ac6b2294b36c8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-110ad9d1ee03692425fae3d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-639eca220ece6a8bcc570024",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448779aab39c9265d543089e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2038e2e8972b70182d315992",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3883239461c3b1c952b8288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63b169359d11cbfbcdf0eac7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3367abac23e995b395d3ab57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a62ff239e6c55974866a86b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75436baed82338201ac0123a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9dd56119e0b82140fac7b3fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e431a5f1bd5624a42e13c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f91db5fb3a0f703c6d3fa9bc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Programme Act of 22 December 2023 as published (only its consolidation into royal-decree-38-1967 was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "50b054ee942da986626dafdb4c26781d4b86d55b4b9944348519fd654bf0591f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The withholding duty covers works within art. 30bis § 1, 1°, a), i.e. construction works, so it bears on Belgian construction companies as principals and contractors.",
+        "blind": true
+      },
+      "notes": "Quotes match the cited report passages; e4/e5 are in the minister's reply (p-13c703deb02a8b788fd7a325 context), e7-e10 are members' questions. Cross-checks verified: royal-decree-38-1967 art. 15/1 § 1, 1° takes works from art. 30bis § 1, 1°, a) of the 1969 Act (VAT RD 1 art. 20 § 2 plus ready-mix concrete delivery), § 7 excludes natural-person principals for strictly private purposes; inserted by the Act of 22 December 2023, art. 65, in force 1 July 2024 per Justel. Art. 15/1 § 1 also contains a statutory power to extend the scope to other sectors after advice of the Hoge Raad voor de Zelfstandigen en de KMO; the record mentions only the minister's statement and the absence of an extending decree, which suffices for a reference record. Guidance is labelled as guidance."
+    },
+    {
+      "propositionId": "lk-e67804d1-3e1d-4dbc-bbc1-d842a7a70134",
+      "inputSha256": "77090aa59421ec8c7585f72100217715360bbef4cfbf5fb33e40afe93232fe1e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5120472ffe190183744f2aba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e57f9c0d5395d24ade267b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70254f8d67756d2787036707",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63b169359d11cbfbcdf0eac7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3367abac23e995b395d3ab57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e3d1c47aa5313afa583b4d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f074b874c5ac6b2294b36c8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-110ad9d1ee03692425fae3d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1bdc8a7ecfefc702c02df03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ae6a0d12dcbaf57ba7e93ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c09272bc861a80994af26ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e80713ba711c67a5f01ed69b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097f9b453c80f48f32e947f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-235750abc91642c022a11f6c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Programme Act of 22 December 2023 as published (only its consolidation into royal-decree-38-1967 was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "77090aa59421ec8c7585f72100217715360bbef4cfbf5fb33e40afe93232fe1e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The withholding fine applies to principals and contractors of construction works, which includes Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Quotes match the report passages. Statutory cross-checks verified in royal-decree-38-1967 (PDF pp. 13-18): art. 15/1 § 6 withholding 15% of the amount owed excluding VAT; art. 17bis § 1quinquies fine equal to the § 6 amount per infringement capped at EUR 2,232.14 linked to the art. 14 § 1 index; § 2 allows going below to not less than 40%; § 2/1 doubles the § 6 amount on repetition within a year (no cap stated); §§ 1ter/1quater EUR 500-4,000 with directors or managers jointly liable under § 1ter. Arithmetic 2,232.14 x 676.50/142.75 = 10,578.23 and 558.55 x same = 2,647.00 reproduced. The reconciliation of 10,000 vs 2,223.14 is labelled as inference; the DLPA joint-liability claim is correctly subordinated to the law text."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.0,
+      "detail": "run once by the orchestrator at d92914a828182fd2bfb01abb92365007cdb39ed2 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.9,
+      "detail": "run once by the orchestrator at d92914a828182fd2bfb01abb92365007cdb39ed2 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

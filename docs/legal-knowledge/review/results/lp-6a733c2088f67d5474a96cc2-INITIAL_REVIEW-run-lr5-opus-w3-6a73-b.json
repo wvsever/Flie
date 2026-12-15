@@ -1,0 +1,582 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6a733c2088f67d5474a96cc2",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-6a73-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1d69acce052f6e38e4627fe563cc1c7e3ec144aa",
+  "startedAt": "2026-12-12T00:09:02Z",
+  "completedAt": "2026-12-12T00:11:19Z",
+  "assigned": [
+    "lk-4430b8ac-d39c-4b97-ba5a-d560736d9621",
+    "lk-45f5326a-3892-4b16-a9e1-2176338c4427",
+    "lk-46822d0a-2ab2-4f5b-b3a1-aa2969a6a7cb",
+    "lk-4708d252-dc6d-4d32-8617-fff3523b0bef",
+    "lk-487c535e-9dba-4308-a985-84e8373f5404",
+    "lk-499530af-8ce4-4c11-af76-f9bfe7da3360",
+    "lk-49fedd88-d46a-4c97-9070-6dd2eae2d758",
+    "lk-4a4f12aa-154b-4ac5-ad46-d40888b7f627",
+    "lk-4b234454-a645-4b75-bb52-cb2f97ff4378",
+    "lk-4b2344a6-d32a-4867-98a7-16c9261c50cc"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4430b8ac-d39c-4b97-ba5a-d560736d9621",
+      "inputSha256": "93199da078bfd6d09cf1767c05760f9f67801329e2d519a525ed8609ae016c84",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. VIII.3-5 requires the employer to adopt the risk analysis and prevention measures of arts. VIII.3-2 to VIII.3-4 after obtaining the advice of the competent prevention adviser, the occupational physician and the Committee; this procedural step for the same risk analysis is not mentioned or linked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation or linked record: the risk analysis and measures are adopted after the advice of the competent prevention adviser, the prevention adviser-occupational physician and the Committee (art. VIII.3-5); training and information duties are in art. VIII.3-7.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-59dfc82d5fbbaab6cd74bbd5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc01a420ea9825a64b2e4b67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd93665df07f2ffa71b96c27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-775b658c9ba44fef40be8e37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-044a3916da8156f99cd36d90",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "93199da078bfd6d09cf1767c05760f9f67801329e2d519a525ed8609ae016c84",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Code on well-being at work applies to all employers with workers in Belgium, including construction companies.",
+        "blind": true
+      },
+      "notes": "Evidence matches arts. VIII.3-2 and VIII.3-3; factor list and avoidance duty correct. VIII.3-1 definition limits scope to handling that carries risk, especially back injury."
+    },
+    {
+      "propositionId": "lk-45f5326a-3892-4b16-a9e1-2176338c4427",
+      "inputSha256": "98901980689a6372bea8bda893d3ea31d9f7f6da7f68d48b989b509bf1c1acc1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception and a limitation say art. IX.2-12 was not read, but its text is archived next to the passage: 2° is the requirement that supplements and accessories meet the most suitable recognised rules of good workmanship; 3° is additional requirements indispensable for the aims of art. 5 of the Act and arts. I.2-6 and I.2-7. For a repeat order of identical PPE the procedure therefore still applies to the 2° aspects only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e8"],
+          "proposedCorrection": "Replace '(its content was not read)' with the content of art. IX.2-12, first paragraph, 2° (supplements and accessories meet recognised rules of good workmanship) and drop the limitation saying IX.2-12 was not read.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. IX.2-15 (neighbouring) requires the documents of this section (delivery declaration, report) to be communicated to the Committee and kept available to the inspector; not recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation or linked record: the documents are communicated to the Committee and kept available for the labour inspector (art. IX.2-15).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-23bf49b17851a49baad86ad4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0da17e32edefc0c348e250ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a665475faf211b83486f8a5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df6733568c4183b1f0d53b92",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "98901980689a6372bea8bda893d3ea31d9f7f6da7f68d48b989b509bf1c1acc1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Code on well-being at work applies to all employers with workers in Belgium, including construction companies.",
+        "blind": true
+      },
+      "notes": "Core duty, actors, report authorship, physician's advice and repeat-order exception correctly read."
+    },
+    {
+      "propositionId": "lk-46822d0a-2ab2-4f5b-b3a1-aa2969a6a7cb",
+      "inputSha256": "5af4fdbf52fef6df1d32633dbb5aaf398fa97819422fe9dc1fe7852f7a0d3c53",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. V.4-2, 4° defines compressed-air caisson work as work in horizontal and vertical hyperbaric caissons 'die een tijdelijke of mobiele bouwplaats vormen' within art. 2, para. 1 of the royal decree of 25 January 2001. Being a temporary or mobile construction site is a defining condition of caisson work under this title, not a legal consequence. The title and action turn it into a deeming rule ('caisson work is a temporary or mobile construction site'), which could wrongly trigger construction-site obligations for any caisson work and hides that caisson work outside a construction site falls outside the definition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Title and action: 'compressed-air caisson work means work in horizontal or vertical hyperbaric caissons that forms a temporary or mobile construction site within art. 2, para. 1 of the royal decree of 25 January 2001'.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "Diving work is itself defined (art. V.4-2, 3°) as work in a hyperbaric environment by workers with breathing apparatus under a liquid surface; the exclusion in V.4-1, 2° refers to 'atmosferische druk' rather than local atmospheric pressure. Minor precision only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add the definition of diving work (V.4-2, 3°) to the action.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f4bf29715aa989ba4ddc3dac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c04b582ad29de4d07eb17bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb5183f7320336d2c4aea9d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cedee06916a7047087278aa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5af4fdbf52fef6df1d32633dbb5aaf398fa97819422fe9dc1fe7852f7a0d3c53",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Code on well-being at work applies to all employers with workers in Belgium, including construction companies.",
+        "blind": true
+      },
+      "notes": "Scope, exclusions and 100 hPa threshold correct; caisson definition element misrendered as a consequence."
+    },
+    {
+      "propositionId": "lk-4708d252-dc6d-4d32-8617-fff3523b0bef",
+      "inputSha256": "c0397495018941315e50042ac561b554c279b49b7954ec2939f3fef8627f7042",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Part B says methods are used 'bij voorkeur, in de volgorde' (preferably, in this order); the action says 'Choose measurement methods in the order', dropping the preference qualifier. Part B also lists European standards to use where relevant.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "'Preferably use methods in the order reference, standardised, published by occupational-hygiene bodies, in-house validated, and the listed European standards where relevant.'",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title cites parts B to D but part C (pump flow calibration before and checking after sampling, at least six observations, relative standard deviation at most 2.5 %, before/after difference at most 5 %) and item 11° of part D (any additional data needed to interpret the results) are not recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Either cite parts B and D only, or add part C's pump calibration requirements and item 11° in a limitation or separate record.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-461162a8f360ff127ab22a54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86aed881f92d52ad031b329a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61ba61891c816dffa450336c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d557f8372962c513911f7e82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad7eb694cd48c5cfc8c5ce4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c0397495018941315e50042ac561b554c279b49b7954ec2939f3fef8627f7042",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Code on well-being at work applies to all employers with workers in Belgium, including construction companies.",
+        "blind": true
+      },
+      "notes": "Report contents and confidence-interval rule correctly read; annex from royal decree of 25 May 2026, in force 13 June 2026."
+    },
+    {
+      "propositionId": "lk-487c535e-9dba-4308-a985-84e8373f5404",
+      "inputSha256": "ad12611ca516d481bd25bdcf8581adb83f0fcc2fc1866d61e49cb4e4093c3dfc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. IV.5-11, para. 3, second subparagraph: where the configuration of the structure or the equipment does not allow the gap to be respected, the fall risk is prevented by protective measures giving priority to collective over personal protection. The record states 'no dangerous gaps' absolutely and omits this alternative. Para. 2 also requires floor dimensions, shape and position suited to the work and loads; para. 1 a base firm enough to prevent deformation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add as exception: where the configuration does not allow it, the fall risk at the gap is prevented by protective measures, collective before personal (art. IV.5-11, para. 3, second subparagraph).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Fall and falling-object protection at every level during erection, dismantling, alteration and use is an obligation (para. 5), not a condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e10"],
+          "proposedCorrection": "Move it into the action.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a5ca6069ff4bf4ca455861f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-504b8df9f35876ab7eac7f76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72bcc49e845ab20b290e21b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ad12611ca516d481bd25bdcf8581adb83f0fcc2fc1866d61e49cb4e4093c3dfc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Code on well-being at work applies to all employers with workers in Belgium, including construction companies.",
+        "blind": true
+      },
+      "notes": "Scaffold requirements correctly quoted; omitted alternative for gaps does not loosen the duty."
+    },
+    {
+      "propositionId": "lk-499530af-8ce4-4c11-af76-f9bfe7da3360",
+      "inputSha256": "0b53ba90c6fe574d8d0eb5284030d325e030cc668059062cfa9ee9380bce9342",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception infers from welfare act art. 13 that art. I.3-43 does not cover temporary or mobile construction sites. Art. I.3-43 refers to chapter IV section 1 of the Act only to identify the outside-firm worker; its legal basis is the psychosocial section of the Act, art. 32bis, third paragraph (the King sets the rules for applying that section to workers of outside firms permanently present in the host's establishment). Art. 13 only disapplies the provisions of chapter IV section 1 (arts. 8-12) on construction sites; it does not by its words exclude a Code provision made under art. 32bis. The exclusion is unsupported inference recorded as an exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e1"],
+          "proposedCorrection": "Delete the exception. In limitations: 'Legal basis welfare act art. 32bis, third paragraph. Whether the rule reaches outside workers on a temporary or mobile construction site is not settled by the text: art. 13 disapplies only chapter IV section 1 of the Act, and the rule requires permanent work in the host employer's establishment; unknown.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1111cf0b7c6a00b9cd3dd0c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09168745a720e46dc0295782",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff9a9fbbe8b5e39e7e2ad275",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-555623145705440f99c1cd7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd27312152f83e440c7424aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c1d31203c99b5f9b2d28e56",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0b53ba90c6fe574d8d0eb5284030d325e030cc668059062cfa9ee9380bce9342",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Code on well-being at work applies to all employers with workers in Belgium, including construction companies.",
+        "blind": true
+      },
+      "notes": "Main rule correct; construction-site exclusion is unsupported. Checked art. 32bis in archived welfare-act-1996."
+    },
+    {
+      "propositionId": "lk-49fedd88-d46a-4c97-9070-6dd2eae2d758",
+      "inputSha256": "038365186d2402bfcd564f25041051d99d977edee7c6b50ae70972bcbb74db07",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. V.4-29, 3° c) (all information indispensable for treating possible decompression sickness) is omitted from the register list; art. V.4-30 adds further entries when the recompression chamber is used; V.4-28 puts the work plan in the same register. The 1° list derogates from art. V.4-12, second paragraph, 5°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add 'information needed to treat decompression sickness' to the list and a limitation pointing to arts. V.4-28 and V.4-30.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b61d926b60844c29a440bcfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-986291d3ed20205c24aecedd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34fc9c268e6e9a8268a08fb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f9f4d430f9b852281e4f277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07dadfc0f13c9e86c38338d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "038365186d2402bfcd564f25041051d99d977edee7c6b50ae70972bcbb74db07",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Code on well-being at work applies to all employers with workers in Belgium, including construction companies.",
+        "blind": true
+      },
+      "notes": "Compartments, chief appointment and register items correctly read."
+    },
+    {
+      "propositionId": "lk-4a4f12aa-154b-4ac5-ad46-d40888b7f627",
+      "inputSha256": "d6240ba5f7bd08d1cdf02e6392db743a870cbaf7117b1874bb2568bdca572b10",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Definition 9° defines the inventory expert as a person with thorough current knowledge of asbestos materials and applications and of risk control during sampling, 'met name' (in particular) the three listed persons. The title presents the three categories as the definition and omits the knowledge requirement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "'an asbestos inventory expert is a person with thorough current knowledge of asbestos materials and risk control during sampling, in particular a competent person of an approved laboratory, an occupational hygiene prevention adviser or a person competent under regional rules'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6fac31ca15e05925591276a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aef756fd49661ab3563aaa0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fd27f0124239f38da31999f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d6240ba5f7bd08d1cdf02e6392db743a870cbaf7117b1874bb2568bdca572b10",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Code on well-being at work applies to all employers with workers in Belgium, including construction companies.",
+        "blind": true
+      },
+      "notes": "Definitions, limit value and transitional values correct; 0.01 f/cm3 applies on review date; future version removing 4/1 from 21 Dec 2029 noted."
+    },
+    {
+      "propositionId": "lk-4b234454-a645-4b75-bb52-cb2f97ff4378",
+      "inputSha256": "599f7e21beb80197d13bda370cbc02bff06a6d16143a4c84c82a3d1014a466e3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. II.7-24 also requires sending the annual report at least fifteen days before the February meeting (2°), the health-surveillance report a month before (3°), informing the external prevention adviser of date and agenda (4°), posting the action plan and annual report (8°) and sending monthly and annual reports to the works council and union delegation within thirty days (10°); the invitation must state place, date, hour and agenda with the monthly report. Recorded deadlines are correct.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e8"],
+          "proposedCorrection": "Add the 15-day, one-month and 30-day deadlines of items 2°, 3° and 10° or note in limitations that they are recorded elsewhere.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5787a4e4d0465118b2f5801c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-841f60ab80da856a00504a34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5e2a3c5f9f1d1b9d9c2f4e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4fcc67a8fed14142bd57136",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "599f7e21beb80197d13bda370cbc02bff06a6d16143a4c84c82a3d1014a466e3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Code on well-being at work applies to all employers with workers in Belgium, including construction companies.",
+        "blind": true
+      },
+      "notes": "Deadlines correct; art. II.7-1 confirms chapter IV applies only to an actual Committee (companies with 50+ workers)."
+    },
+    {
+      "propositionId": "lk-4b2344a6-d32a-4867-98a7-16c9261c50cc",
+      "inputSha256": "c2920a7d9974f84e479e4eb853dc2be52cde7792b528efe35875e72858195199",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/evidenceIds",
+          "explanation": "The action's first part (information on risks and prevention measures needed for tasks or protection of well-being) rests on e1, but only e2 is linked; the timing entry is an amendment note, not a timing rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Link e1 to the action and move the amendment note to limitations.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be8d3a87017a6faabd5ab53c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9da3ee6fa33518e97f69299",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e090d76653949122e4e0272e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c2920a7d9974f84e479e4eb853dc2be52cde7792b528efe35875e72858195199",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Code on well-being at work applies to all employers with workers in Belgium, including construction companies.",
+        "blind": true
+      },
+      "notes": "Information duty correctly read from art. I.2-16."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.8,
+      "detail": "run once by the orchestrator at 1d69acce052f6e38e4627fe563cc1c7e3ec144aa for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.3,
+      "detail": "run once by the orchestrator at 1d69acce052f6e38e4627fe563cc1c7e3ec144aa for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

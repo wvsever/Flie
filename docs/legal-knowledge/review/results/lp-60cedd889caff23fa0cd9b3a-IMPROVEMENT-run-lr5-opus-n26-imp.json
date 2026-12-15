@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-60cedd889caff23fa0cd9b3a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n26-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2b9f3a30e620532c4e60c4e97f36e3fb5ca53f3d",
+  "startedAt": "2026-12-11T02:31:49Z",
+  "completedAt": "2026-12-11T02:35:19Z",
+  "assigned": ["lk-cfdcc921-b497-4f0d-915d-88ced2d735ef"],
+  "items": [
+    {
+      "propositionId": "lk-cfdcc921-b497-4f0d-915d-88ced2d735ef",
+      "inputSha256": "f4d7e3eecc0c3b1862dd053e4f6d9de79d6ec8770a17f83c417e3a9fb9ce7712",
+      "outputSha256": "4c3ba5a93c4345ff92becbdc81a78794ef6e6801c765e7c803a2461803468dd4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/quantities/3",
+          "explanation": "[Opus b f1] A definition proposition (art. 34bis of the 2001 working-time definitions decree) also carries the employee's entitlement and notice duty (art. 30, § 2 and § 3/1 Employment Contracts Act), the employer's three days of wage, and the health-insurance benefit (art. 223bis of the 1996 decree: seventeen days, 82%, EUR 104.1568 ceiling from 1 September 2026). These are different actors (employer, worker, insurer) and three independently amended instruments; the ceiling is indexed and was amended in 2026, so one digest would go stale whenever any part changes.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6", "e8", "e11", "e12", "e13"],
+          "proposedCorrection": "Keep this proposition to the art. 34bis definition (ten days raised to fifteen and twenty, e1 to e5). Move art. 30, § 2 and § 3/1 (entitlement, choice within four months, prior notice, three days of employer wage) to one proposition and art. 223bis (insurer benefit for the last seventeen days at 82% up to the ceiling) to another, each with its own effective-date notes.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against the archived texts: art. 34bis of the royal decree of 10 June 2001 (working-time-definitions-royal-decree-2001, p-7895a4da) only defines 'vaderschapsverlof of geboorteverlof' for working-time data; art. 30, §§ 2 and 3/1 of the Act of 3 July 1978 (p-2b10fc13) gives the worker the right, the choice within four months, the prior notice and the three days of wage; art. 223bis of the royal decree of 3 July 1996 (p-aee04f01) sets the insurance benefit with its own 2026 amendments (KB 2026-04-24/05 in force 1 April 2026; KB 2026-11-12/07 in force 1 September 2026). Three instruments, three roles: the compound finding holds (reviewer a's PASS did not address granularity). Split: the original is SPLIT with successors lk-2195fd7a-ba44-43a5-bdbd-e965d98bb4c1 (art. 34bis definition, evidence e1-e5 plus the 2016 insertion note) and lk-66bbbcdc-b294-48ec-ba83-12b5c7bcdb2f (art. 223bis benefit, evidence e9, e11-e16 plus the termination-indemnity exception and the maternity-benefit conditions of § 2). No art. 30, § 2 successor was created: the existing record lk-d1d917fc-3001-4f3d-a944-fd0f66d54f2a already states the twenty days, four months, prior notice, three days of employer wage and insurance payment from the same passage p-2b10fc13; the overlap is recorded in the original's lifecycle reason and limitations, and the definition successor has an evidenced DEPENDS_ON edge to it ('in uitvoering van artikel 30, § 2'). All evidence of the original is kept.",
+          "resolutionEvidence": [
+            "p-7895a4da956eb0d46bb37ebf",
+            "p-2b10fc13a6f64d1d363ca44e",
+            "p-aee04f01c77c03989f35e77e",
+            "e1",
+            "e2",
+            "e8",
+            "e11",
+            "e13",
+            "e15",
+            "e16"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] Actor and action say employers 'declare' the leave, but art. 34bis only defines a term for social-security working-time data; the limitations themselves say it creates no duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the action as a definition: 'paternity or birth leave' means the period of absence under art. 30, § 2 or equivalent rules, for the purposes of the decree.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Correct: art. 34bis says 'Onder \"vaderschapsverlof of geboorteverlof\" wordt verstaan ...' and imposes no duty to declare. The definition successor lk-2195fd7a-ba44-43a5-bdbd-e965d98bb4c1 states actor 'no actor duty' and the action as the definition. The SPLIT original keeps its historical text unchanged per the split rules.",
+          "resolutionEvidence": ["e1", "p-7895a4da956eb0d46bb37ebf"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c12923820620baecb1c81966",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7895a4da956eb0d46bb37ebf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37808dfc4873cf9a69efb9ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b10fc13a6f64d1d363ca44e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32c9c58e199dddc19d845599",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4f89c4cb0d06da5a79c5d96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aee04f01c77c03989f35e77e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd8cfa1b92d58275522806e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Wording of art. 223bis of the royal decree of 3 July 1996 before the 2026 amendments and earlier ceilings: not archived (consolidated current text only)",
+        "Royal decree of 10 June 2001 on the average daily wage (gederfd loon) and the maternity-benefit conditions applied by art. 223bis, § 2: not read"
+      ],
+      "successorIds": [
+        "lk-2195fd7a-ba44-43a5-bdbd-e965d98bb4c1",
+        "lk-66bbbcdc-b294-48ec-ba83-12b5c7bcdb2f"
+      ],
+      "notes": "Arbitration: reviewer b's SPLIT upheld from the texts; reviewer a's PASS checked figures only, which remain correct and are carried unchanged into the successors. New records: lk-2195fd7a-ba44-43a5-bdbd-e965d98bb4c1 (digest eb349b2f37b870833e6502df63cd7d8f10c3344f0d2571d0cacf2b6303e63c0d) and lk-66bbbcdc-b294-48ec-ba83-12b5c7bcdb2f (digest 74cfa8aa2872172dc64f1891e43e4ee0f7817b6e7bf86c91a7351f14544f65a2), both PROPOSED with review null. The original's formal review no longer binds its new digest and is set to null. Q-e694eb3e (10- versus 15-day base) respected as documentation only; register not edited."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18,
+      "detail": "exit 0; 6226 propositions; version-status warnings only, none for this package"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "seconds": 1,
+      "detail": "335 valid result files, 0 invalid"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6226 records, 139 edges: 0 errors, 1 warning (unrelated lk-65cd6283), 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER",
+      "seconds": 1,
+      "detail": "guard: ok; 483 changed files checked"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  },
+  "notes": "Claim fence 268. Edited only lk-cfdcc921 and created its two successors; proposition navigation index (propositions/README.md) not regenerated, left to the orchestrator because another improver works concurrently."
+}

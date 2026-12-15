@@ -1,0 +1,551 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-d1079858b2c94c6f095a037a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-d107-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fe6f623822ddeebc5f3b0ac15ccf499e88cc7610",
+  "startedAt": "2026-12-10T21:16:58Z",
+  "completedAt": "2026-12-10T21:21:34Z",
+  "assigned": [
+    "lk-8260b0de-b775-43c4-bb62-bb3c10b0fddf",
+    "lk-872f3f50-a38c-4d1e-b1c4-07e7112315c8",
+    "lk-91b76a25-a7b3-4df1-a714-c5fc54c989d0",
+    "lk-933e74e0-8b43-485b-a879-9b69ce4d5f39",
+    "lk-a3fea9c4-80e8-4fce-a244-a4f677898e3e",
+    "lk-a77c5244-0880-4e46-9f1f-5a1721a8707d",
+    "lk-a9bbe44e-d9d7-48ce-a6d8-243ad6e1b0b1",
+    "lk-aac767c2-7875-4d8d-8fc2-8a50166202c5",
+    "lk-b19a4df1-f63d-472e-9110-060c55cfdaa8",
+    "lk-b775567a-c5d0-4056-9001-7078b1bfd2c6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8260b0de-b775-43c4-bb62-bb3c10b0fddf",
+      "inputSha256": "8dd6674ae080f2a3586529406a2b90fc475850a3e359710dd805ecede5933c44",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. I.5-9, first paragraph, presumes competence only for workers who successfully completed training and yearly refresher in both the basic knowledge and skills and the specific knowledge and skills needed for first aid (art. I.5-8, third paragraph: specific knowledge for accidents linked to risks inherent in a specific activity of the employer where basic knowledge is insufficient), at a body on the HUA list. The 15-hour minimum and the 4-hour refresher in art. I.5-10 are organisational conditions on bodies that train for the basic knowledge only. The title equates 'a course of at least 15 teaching hours at a listed body' with the presumption and omits the specific-knowledge element, which matters for construction risks. The 15 hours also exclude breaks.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e7", "e8"],
+          "proposedCorrection": "Title: 'A worker who successfully completed, at a body on the HUA list, training and a yearly refresher in the basic and, where the employer's risks require it, the specific first-aid knowledge is presumed competent; listed bodies' basic course is at least 15 teaching hours excluding breaks (3+6+6) and the refresher at least 4 hours; ...'. Add a condition citing art. I.5-9 for the specific knowledge and note in quantities that the 15/4-hour minima bind training bodies for the basic course (art. I.5-10).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73b1ec21f7e7314ecf4c0d33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-953841121bb82aa2e2c87252",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42c53349af4fdadf6603c768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d08e8df0dfcf4cfbef7f4e59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26cbdf92570b3570bc6b7533",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddb6969417bd8f0cd764342b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fc080a4b663b863891f67a7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Also read annex I.5-1 (three objectives of the basic knowledge). Numbers, 12-month make-up and two-year derogation are accurately quoted."
+    },
+    {
+      "propositionId": "lk-872f3f50-a38c-4d1e-b1c4-07e7112315c8",
+      "inputSha256": "7991f6902466c21f239cff6869861775aaa8bf5693ec178be14380bc5dccbb51",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Art. III.1-62 belongs to Book III, Title 1 (workplaces). Art. III.1-1, second paragraph, 2°, states that this title does not apply to temporary or mobile construction sites. For a construction company the duty therefore concerns its own premises (offices, depots, workshops), not its construction sites; the proposition states no such scope and could be read as a site obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Art. III.1-1 (p-aa0e03bae59da47b0a11d80b) not cited",
+          "proposedCorrection": "Add a condition or limitation citing art. III.1-1: Book III, Title 1 applies to workplaces in the buildings and on the grounds of the undertaking and not to temporary or mobile construction sites; facilities on construction sites are governed elsewhere and were not read.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. I.5-5, § 2 allows the first-aid room to serve as the room for pregnant and breastfeeding workers after advice of the prevention adviser-occupational physician; art. III.1-39 requires that location, layout and equipment be set after advice of that physician and the Committee.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Mention art. I.5-5, § 2 and art. III.1-39, second paragraph, as context.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a3373b0c25772573d32fb690",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baca40cafc8fd46cd00d1c54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f23eb317ab6e507670a3812",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Generally binding NAR collective agreement on breastfeeding breaks (not archived in this bundle)"
+      ],
+      "notes": "Wording of the room duty itself is accurate; the defect is the missing exclusion of construction sites."
+    },
+    {
+      "propositionId": "lk-91b76a25-a7b3-4df1-a714-c5fc54c989d0",
+      "inputSha256": "04e09ddcf7b566603603869504bea965e09af626de969ca26e8ef91dfe546df1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The consultation procedure of art. I.3-18, § 2 applies only in undertakings where a Committee or a union delegation exists; the title states the consultation without that condition (the action text has it). The extension of up to three months applies when the employer carries out the risk analysis of art. I.3-4.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e8"],
+          "proposedCorrection": "Title: '... consults the Committee or union delegation where one exists ...'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ece96dffae6f05f9b430b78f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d88de9cb7024fc39b5582b97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b12075effa657f2c5dd53207",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b57b3a900cd2c2a0c40b96af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c6bd9534bb1a7399d8c0c5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e7d44936de778a00d4429ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a33e5c879520f16e42840ea6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67161068c8cbe7479fdfc216",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Art. I.3-20 (adviser's interim proposals, employer applies them as soon as possible) is a separate duty not covered here."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "04e09ddcf7b566603603869504bea965e09af626de969ca26e8ef91dfe546df1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code on well-being at work applies to every Belgian employer, including construction companies.",
+        "blind": true
+      },
+      "notes": "Also read art. I.3-4 (specific risk analysis). Deadline, recipients and exclusion of violence/harassment requests (art. I.3-13, § 2) are correctly stated."
+    },
+    {
+      "propositionId": "lk-933e74e0-8b43-485b-a879-9b69ce4d5f39",
+      "inputSha256": "75eb4852692c3a71f3d6a62db609884ee28b63a37a00e28ed0df06b2c19a49d9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Two independent rules with different triggers (art. V.4-18: return within 12 hours after decompression after medium or heavy work at relative overpressure above 1,200 hPa; art. V.4-19: weekly 48-hour rest for regular work at absolute overpressure above 1,200 hPa) are combined. The action text also drops 'medium' work from the readmission rule. Scope exclusions of art. V.4-1 (diving without breathing apparatus, pressure-resistant suits) are not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Optionally split into two propositions; in the action say 'hyperbaric environment or heavy or medium work'; mention the scope of art. V.4-1 (diving and compressed-air caisson works).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47f36fc23b1835e765ca1d44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-444a980b5e9180fe44cd4c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae1e8c3ca12d197ca7c4ad45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60054fd6a397ab82fee7ba0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "75eb4852692c3a71f3d6a62db609884ee28b63a37a00e28ed0df06b2c19a49d9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book V, Title 4 covers diving and compressed-air caisson works, which art. V.4-2, 4° defines as temporary or mobile construction sites.",
+        "blind": true
+      },
+      "notes": "Also read arts. V.4-1 and V.4-2. Relative/absolute wording reproduced as in the text."
+    },
+    {
+      "propositionId": "lk-a3fea9c4-80e8-4fce-a244-a4f677898e3e",
+      "inputSha256": "89e9d3ae86907b1c2091c0bf4fb2e1fd7e1c5afe86847fe13e7480315c2282d1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. IV.3-7 lists five independent rules (1° trained drivers, 2° traffic rules in work zones, 3° keeping pedestrians out or protected, 4° riding only on safe places with speed adapted, 5° enough safe air for combustion engines). The proposition puts rules 2° to 5° in 'conditions' of the training duty, so the structure reads as if the training duty applied only when those rules are met. They are separate, unconditional employer duties, not prerequisites.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split: keep this proposition for 1° (training of drivers of self-propelled mobile work equipment) with empty conditions, and record 2° to 5° as one or more separate propositions with their own actions (the employer takes the necessary measures). Include in 4° the duty to adapt speed where work is done during movement.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32b2b19009bb24d4edb37aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29fca285325490240506693a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad10a47392abdb9656cf827e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Quotes are exact; the defect is structural."
+    },
+    {
+      "propositionId": "lk-a77c5244-0880-4e46-9f1f-5a1721a8707d",
+      "inputSha256": "3e5b35732e7e603aef5c26bda89b279712bc00bf744f319601246116c0c18476",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Chapter I of Book VI, Title 4 concerns works 'waarbij belangrijke hoeveelheden asbest kunnen vrijkomen' (art. VI.4-1, 2°; art. 6bis of the Welfare Act, read in welfare-act-1996). The proposition states neither this definition nor the alternative route since 22 December 2025: the simple-operations technique may also be carried out by companies on the list of art. VI.4-23 or by employers working only in their own company after notification (art. VI.3-50, second paragraph; art. VI.4-20). A construction company could read the title as requiring recognition for every asbestos removal.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e14"],
+          "missingSource": "Arts. VI.4-1 (p-8662a5687d6e965715d351ce), VI.3-50 and VI.4-20 not cited; art. 6bis of the Welfare Act (welfare-act-1996) not cited",
+          "proposedCorrection": "State the scope from art. VI.4-1, 2° and art. 6bis (demolition or removal where significant quantities of asbestos may be released) and add an exception or graph link to lk-a9bbe44e-d9d7-48ce-a6d8-243ad6e1b0b1: simple operations (art. VI.3-54) may instead be done by listed companies or own-company employers under arts. VI.3-50 and VI.4-20.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title combines the recognition duty (VI.4-2), twelve recognition conditions (VI.4-4) and the application procedure (VI.4-5). The own-company restriction is a restriction, not an exception. Conditions 7° to 12° overlap with lk-370dc726-e0bf-4284-b1b0-f8cf59f32248 per the limitation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Consider separating the procedure (VI.4-5) and recording the own-company limit as part of the action; link or merge with the overlapping proposition.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f0a5af4af88f5c5d4aff43c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-255f3e3cc540e047213b6c92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45a98a69b63c4a1f4588852e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8662a5687d6e965715d351ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-978a7f39c401646ab7c828c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cd3cdbc6e3098192a3d1c97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3769324eb1928cbc0aaf20f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annexes VI.4-1 and VI.4-2 (quality system and reference framework) not read"
+      ],
+      "notes": "Twelve conditions and the 22 December 2025 insertion verified against the Code and the archived amending royal decree (art. 64: in force 22 December 2025)."
+    },
+    {
+      "propositionId": "lk-a9bbe44e-d9d7-48ce-a6d8-243ad6e1b0b1",
+      "inputSha256": "68048e2f863ea44905fbc65f84368126aa8f1f55263cd4187d7fb70c69e7715a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. VI.4-21, 8° forbids using 'ter beschikking gestelde werknemers' for the works. The title and action render this as 'no agency workers'. The Act of 24 July 1987 (temporary-work-act-1987) separates agency work (chapter II) from the making available of workers to users (chapter III, art. 31 and following); the Code does not define the term here. 'Agency workers' narrows the prohibition, so a construction company could think borrowed workers from another employer are allowed. Agency workers are in any case banned from asbestos removal by art. X.2-16.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Translate as 'no workers made available by another employer (ter beschikking gestelde werknemers)' in title and action, and state that whether the term covers every form of making workers available was not verified; link to art. X.2-16 (lk-b775567a-c5d0-4056-9001-7078b1bfd2c6).",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Title lists eleven conditions plus the own-company derogation; acceptable as one eligibility test but long. Simple operations are limited to the cases of annex VI.3-2, A (art. VI.3-54), not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Shorten the title and mention art. VI.3-54 / annex VI.3-2, A as scope.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-72e97cdb7fbaa679f6b0c058",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26b62002128c9ed1198f9185",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-815fa7730379833a757b4fd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e2318c5150cb3df83bb4440",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Annexes VI.3-2, VI.4-2 and VI.4-3 not read"],
+      "notes": "Verified the 22 December 2025 entry into force and the absence of a transitional rule for simple operations in the archived amending royal decree of 19 December 2025 (arts. 26, 56, 59-64)."
+    },
+    {
+      "propositionId": "lk-aac767c2-7875-4d8d-8fc2-8a50166202c5",
+      "inputSha256": "3429d3aab02cd3d4a89877d3c87a329b66b6d2c4de76c11877547fb785cab15c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a529772133db06f0e25e2f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea27eb23e5f559702cf5732b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdc27900721e58b7c59b49d6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annex X.2-1 (model workstation sheet) and art. 17 of the Act of 24 July 1987 not read, as the limitation states"
+      ],
+      "attestation": {
+        "propositionSha256": "3429d3aab02cd3d4a89877d3c87a329b66b6d2c4de76c11877547fb785cab15c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book X, Title 2 applies to any user of agency workers under chapter II of the Act of 24 July 1987, which includes construction companies.",
+        "blind": true
+      },
+      "notes": "All eight items, the cooperation with the prevention adviser and occupational physician, the Committee advice and transmission to the agency match art. X.2-3. Art. X.2-17 (ban without a sheet) is a related separate rule."
+    },
+    {
+      "propositionId": "lk-b19a4df1-f63d-472e-9110-060c55cfdaa8",
+      "inputSha256": "8eba8a01188521b99ce311c42e488bb6a907d241c93f8aab21979dd36bf66f43",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. II.3-21 provides that the employer, after giving the external service written notice of default for not performing the services of art. II.3-16, does not owe the flat-rate minimum contribution of art. II.3-15 if the service manifestly remains in default. The exceptions array is empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "Art. II.3-21 of the Code not cited",
+          "proposedCorrection": "Add an exception citing art. II.3-21: the contribution is not owed where the external service, after written notice of default, manifestly still fails to perform the services of art. II.3-16 (copy of the notice to the advisory committee of art. II.3-22).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title presents EUR 41.50 to 112.00 and EUR 35.50 to 95.00 as the amounts owed. Art. II.3-20 links them to the consumer price index with a base pivot index of 101.02 and adjusts them every 1 January, so these are base amounts, not the amounts payable in a given year.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e2", "e3", "e5", "e6"],
+          "proposedCorrection": "Title: '... (base amounts EUR 41.50 to 112.00; EUR 35.50 to 95.00 for employers with at most five workers on 30 November of the previous year), indexed every 1 January to the pivot index (base 101.02) ...'; cite the third and fourth paragraphs of art. II.3-20 (p-ed3a2f92096baed1c8e8220e).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-39f217fa064c235d8866e495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06fad1d9b98f1f8943e2126a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed3a2f92096baed1c8e8220e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Remaining paragraphs of art. II.3-20 (base pivot index 101.02, yearly 1 January adjustment) not used by the proposition."
+        },
+        {
+          "passageId": "p-637233e14ba8cc05032b3eb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc07b1aa3c3ff5bdbab54d35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b84d02040f40b16653c25047",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annex II.3-1 (tariff groups by main activity) not read; tariff group of construction unknown"
+      ],
+      "notes": "Base amounts, the five-worker threshold, Dimona pro-rata and the full amount on individual service are accurately quoted."
+    },
+    {
+      "propositionId": "lk-b775567a-c5d0-4056-9001-7078b1bfd2c6",
+      "inputSha256": "1c4a1f31abb1ff23f1b2d9461014cf0e408099d70e0e386c0e7c06a08026ef68",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c5017784164864b3b219f11c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d95737bb46d6bb5a767da25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00bca84a22204d18aa770113",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 14 January 1992 on fumigation not read (only its title is referenced)"
+      ],
+      "attestation": {
+        "propositionSha256": "1c4a1f31abb1ff23f1b2d9461014cf0e408099d70e0e386c0e7c06a08026ef68",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. X.2-16 applies to agency work under chapter II of the Act of 24 July 1987 at any user, including construction companies doing asbestos removal.",
+        "blind": true
+      },
+      "notes": "The ban is unqualified (no significant-quantities limit) and is correctly stated; related conditions in arts. VI.4-4, 10° and VI.4-21, 8°."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 42
+  }
+}

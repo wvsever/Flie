@@ -1,0 +1,601 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-e17b9b4c9998e2331430d976",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r13-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "191d109daafae4cb65f0dbcba67051d030071b1b",
+  "startedAt": "2026-12-10T22:25:37Z",
+  "completedAt": "2026-12-10T22:29:43Z",
+  "assigned": [
+    "lk-04523751-5894-47a2-b9ed-f4882673993e",
+    "lk-0f3b885e-c3f3-425e-85b4-ee98087bbd00",
+    "lk-17dafe54-91e7-4bfd-a923-c98085dd6e06",
+    "lk-43d6e13a-6804-4c36-8dba-924f704aadf3",
+    "lk-6bb085be-f14a-4607-8377-04acd857dc07",
+    "lk-dcd39e1f-d108-4488-87e9-2ded9f293bc5",
+    "lk-94ad8a63-4a81-46ca-8477-2859624c323b",
+    "lk-ebb90f10-f233-4f93-9f1b-eebd9bf42b5a",
+    "lk-e071eb6f-aa48-4112-bd4a-ea72324bf43f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-04523751-5894-47a2-b9ed-f4882673993e",
+      "inputSha256": "895ef960a995346d9ddba1b4c28da96a90a42ab46d34bbcc4b00608ccdfdc886",
+      "outputSha256": "895ef960a995346d9ddba1b4c28da96a90a42ab46d34bbcc4b00608ccdfdc886",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/exceptions/0",
+          "explanation": "[reviewer b, f1] The employee-pays arrangement of art. 21(2) is not a derogation from art. 21(1): the employer's underlying obligations remain ('zonder afbreuk te doen aan de onderliggende verplichtingen'). The text already says so; listing it under exceptions is a structural choice, not an error. Art. 21 is unchanged in the 2018 and 2026 consolidations (checked p-70b15b178a2a19a5767b210d) and is not amended by Regulation (EU) 2026/2359.",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f23605b328c347b9a884294",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03652d63c24e17e44ded7747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88d6852cc617fc31e09fdd1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76d2dec0c43b7eb6fbbd5c66",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-bcf8c9f9d9ee50354c493b2f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Not edited: one INFO finding, structural, left open."
+    },
+    {
+      "propositionId": "lk-0f3b885e-c3f3-425e-85b4-ee98087bbd00",
+      "inputSha256": "f8ae6ee5b8a4525e1c23c9bf879cd23f58d5b75c19fb73ad50d5e8bbdfb2184f",
+      "outputSha256": "1fc8c4b185e60d4014bda1454880f7492b9315b62905128c3821868a8e15a99c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "[reviewer b, f1] Art. 6(4) makes the institution found competent retroactively competent 'uiterlijk vanaf de datum van voorlopige aansluiting of van de eerste voorlopige betaling van de uitkeringen'. The claim gives only the date of provisional affiliation and drops the alternative date of the first provisional payment of benefits; e6 does not quote the date phrase.",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "State 'at the latest from the date of provisional affiliation or of the first provisional payment of benefits' and quote that phrase of art. 6(4).",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 6(4) of the archived 2009 text (p-715bb64ee0b37e69eef44b58) read: the retroactive competence runs 'uiterlijk vanaf de datum van voorlopige aansluiting of van de eerste voorlopige betaling van de uitkeringen'. timing/1 now gives both dates, quoted in new evidence e22.",
+          "resolutionEvidence": ["e22", "p-715bb64ee0b37e69eef44b58"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[reviewer b, f2] Art. 5 (immediately before art. 6) makes documents issued by another State's institution, such as the portable document on applicable legislation, binding until withdrawn and has its own dialogue and Administrative Commission referral procedure (art. 5(2) to (4)). For a construction company posting workers with such a document this is the main case in which the implementing regulation 'provides otherwise'; the limitation says such cases were not searched. Regulation 2026/2359 point 9 replaces art. 5(2) to (4) (p-8607ebdc1162202b040bc029; application date not checked here).",
+          "evidenceIds": ["e17"],
+          "proposedCorrection": "Add a limitation or exception noting that where a document under art. 5 has been issued, its binding effect and the art. 5 procedure govern before art. 6, and that art. 5 is amended by Regulation 2026/2359 with an application date to be checked.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-715bb64ee0b37e69eef44b58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce93b4a0d284cbe75a4ed617",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fb49c2744268ccbae96b5ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03652d63c24e17e44ded7747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-600a581b14f26c68031ffba2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36c34636f9d88308efa9443d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee6bec69bc0253d4e5cd211f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb7114633553b51a97f22a24",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Art. 6(4) alternative date added; art. 5 coverage finding left open (not searched)."
+    },
+    {
+      "propositionId": "lk-17dafe54-91e7-4bfd-a923-c98085dd6e06",
+      "inputSha256": "1dc9d9dd70030ab2a9ce4c1dce56e03bd04a5d9e3c95623ca6f715916ab1a8b8",
+      "outputSha256": "1dc9d9dd70030ab2a9ce4c1dce56e03bd04a5d9e3c95623ca6f715916ab1a8b8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[reviewer a, f1] The timing array gives the start (1 January 2008) but no end of validity; the end is only partly in the limitations. The consolidated royal-decree-2007-12-27 shows arts. 4 to 18 repealed by royal decree of 3 August 2012 (in force 1 September 2012) and chapter II section 2 heading repealed and art. 3 replaced (meat sector) by royal decree of 22 October 2013 (in force 1 November 2013); the limitation says art. 3 'now concerns the meat sector' without that date. A consumer reading timing alone could take the registration application rules as current.",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "Add a timing entry, with evidence from royal-decree-2007-12-27, stating that contractor registration ended on 1 September 2012 (arts. 4 to 18 repealed by royal decree of 3 August 2012; social-security-act-1969 art. 30bis § 1, 5° repealed) and that art. 2 § 5 and art. 3 were replaced or repealed by royal decree of 22 October 2013 in force 1 November 2013, so the proposition is historical only.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[reviewer b, f1] The proposition describes a repealed historical rule but its timing gives only the start (1 January 2008). The end of validity of arts. 2 and 3 is not evidenced: the limitation cites repeal of arts. 4 to 18 and notes that art. 3 now concerns the meat sector; the consolidated copy marks art. 3 as 'Hersteld bij KB 2015-12-16/09' (p-5e7b6fdc69fb80c7804dd495), implying an earlier repeal whose date is not quoted.",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a timing entry with the repeal date of arts. 2 § 5 and 3 as shown in the consolidated copy, or state that the end date of these articles was not verified.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c9f2d89aa0822ffe7376690",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1970196a4b92568123f0d381",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4b412cdf72881d38420fedd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b74ad4a3ac742c2d167ca9b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-630755c4783a8d3868fec2d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c945e4f62eed0315ba621c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36eec66f7039f2e84b3645d6",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-1e042a3fb934e2d5665145cc",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ba125c8a346a8813a4c243da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc00c2c49022fdb24a8d0bef",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-7b8825f6ded670931aa1e7e7",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "notes": "Not edited in this round: the end-of-validity findings (MINOR) were not assigned and stay open."
+    },
+    {
+      "propositionId": "lk-43d6e13a-6804-4c36-8dba-924f704aadf3",
+      "inputSha256": "7da2b49334460e697868913e841d273f6d6126a6027c633238caf602de2b4c2e",
+      "outputSha256": "7da2b49334460e697868913e841d273f6d6126a6027c633238caf602de2b4c2e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[reviewer a, f1] Art. 332, 1) reserves art. 2 § 1, 1° and 3° of the Acts of 27 June 1969 and 29 June 1981 and art. 3 §§ 1 and 2 of royal decree No. 38 (the self-employed scheme) and measures based on them; the exception calls these only 'extensions of the employee social security scheme' and no evidence quote covers point 1).",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Reword as: 'Requalification is without prejudice to art. 2 § 1, 1° and 3° of the Act of 27 June 1969 and of the Act of 29 June 1981, art. 3 §§ 1 and 2 of royal decree No. 38 and any provision taken on their basis, and to any legal provision that imposes or irrebuttably presumes employee or self-employed status for a profession or activity', and add a quote from point 1) of p-2542891bfe8e68a5d419cf3b.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[reviewer b, f1] Art. 332, 1) reserves art. 2 § 1, 1° and 3° of the Acts of 27 June 1969 and 29 June 1981 and art. 3 §§ 1 and 2 of Royal Decree No. 38 (the self-employed statute), and provisions taken under them. The claim calls these only 'extensions of the employee social security scheme', which omits the Royal Decree No. 38 reservation; e11 quotes only point 2).",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Describe point 1) as the reserved provisions of art. 2 § 1, 1° and 3° of the 1969 and 1981 Acts and art. 3 §§ 1 and 2 of Royal Decree No. 38 (and measures taken under them), and quote it.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-efa88c85d531298a25132d7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35080e5fd3af6b1dd9983fbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2542891bfe8e68a5d419cf3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-736657f412beaebc455f0103",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a9152357ed0b70cc4e34ec4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbb7a9dd7aab92f4d7790515",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-62ea9e1cfd2b743e1ff9543a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b107e101ff5aad96986d1305",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "notes": "Not edited in this round: the art. 332, 1) exception finding (MINOR) was not assigned and stays open."
+    },
+    {
+      "propositionId": "lk-6bb085be-f14a-4607-8377-04acd857dc07",
+      "inputSha256": "8b4b93021903ba830fb971b8cfd160b5f948d499da1c85c192285c5339459b6b",
+      "outputSha256": "29fba71d844a8009537034ceeb82bce947662ae7d561320ec4e4fe29d0aedb1b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[reviewer b, f1] Art. 343, second paragraph, lets the King set an earlier entry-into-force date for art. 337/2 §§ 1 and 2 than 1 January 2013. Whether such a decree was made is not stated or checked.",
+          "evidenceIds": ["e14", "e15"],
+          "proposedCorrection": "Add that the King could set an earlier date (art. 343, second paragraph) and that whether he did was not verified.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 343, second paragraph (p-9eb04eef86ec9d283eeb5a83) read and quoted (e35, e36); timing/0 now states the King's power to set an earlier date, and a limitation says whether a royal decree used it was not checked.",
+          "resolutionEvidence": ["e35", "e36", "p-9eb04eef86ec9d283eeb5a83"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "[reviewer b, f2] The action names four of the nine statutory criteria ('including'); criteria b), c), d), e) and h) are not listed. Not wrong, but a full list would better serve the self-assessment aid the limitation describes.",
+          "evidenceIds": ["e4"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36b798a508a2a69aa05bf051",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5ea0ab9f4a550c0ddaf3a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9eb04eef86ec9d283eeb5a83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37d321e1b3a0b0cca9f045b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06af2bb9e340670d7f591f89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fda8de635dd50658c7f425a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46bc135223c6fec54420a15c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7108203ffceec1c9d0494415",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f41d707a3b87d586a891fcb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7703eab45d89716f788bdc62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71e905d61bbc49066f9a951c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99ed02cb476a0226e91e353f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-71c9f12b0696dcd733a5e372",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-dd0f8836e7f8069299c1bf02",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-dc00b2de2b37863536feddda",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Art. 343 earlier-start power added; the full list of nine criteria (INFO) left open."
+    },
+    {
+      "propositionId": "lk-dcd39e1f-d108-4488-87e9-2ded9f293bc5",
+      "inputSha256": "55bcae84d989d97bbc80af9ffcc4820667e3e42d36b9315eb056855a46da7f3c",
+      "outputSha256": "cbd2bc4e479c9a2da1a2f00e6d9e9cf89106386d298aad13d7b3e8828428375c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[reviewer b, f1] The prior-consent rule ('Het inzetten van andere onderaannemers is onderworpen aan de voorafgaande toestemming van de aanbesteder') is the second paragraph of art. 12 § 2 and follows the two cases in which the contractor must use predetermined subcontractors. The proposition's action ('uses predetermined or imposed subcontractors where required and obtains the authority's prior consent for others') and title read as a general duty to obtain consent for any other subcontractor in every public contract. The report to the King on art. 12 (p-353c8434811d0f53ec748a8e) explains the consent as the condition for choosing another subcontractor than the one relied on for selection (or named in the offer); it is guidance, but consistent with the structure of § 2. Over-broad, the claim would make every subcontracting in public works subject to consent.",
+          "evidenceIds": ["e2", "e4", "e9", "e3"],
+          "proposedCorrection": "State that in the two cases of art. 12 § 2 (reliance on the subcontractor's capacity for the selection criteria on qualifications or experience, or a subcontractor imposed by the authority), the contractor must use those subcontractors and may use other subcontractors only with the authority's prior consent; add a limitation that art. 12 sets no general consent requirement for other subcontracting outside §§ 2 and 3, subject to the contract documents.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Settled from the archived text, not by vote. In art. 12 the consent sentence is the second paragraph of § 2, immediately after the two cases in which the contractor must use predetermined subcontractors; 'andere onderaannemers' has a referent only against those predetermined or imposed subcontractors, the next paragraph refers back to 'het eerste lid, onder 2°' of § 2, § 1 contemplates subcontracting without any consent, and § 3 gives its own separate consent rule for subcontractors named in the offer. The report to the King on art. 12 (p-353c8434811d0f53ec748a8e, quoted as e10 and e11; guidance written for the 2013 wording) explains the consent as the condition for choosing another subcontractor than the one relied on for selection, and extends the reasoning to named and imposed ones. Title, action and condition 0 now bound the consent rule to the two § 2 cases and state that art. 12 sets no consent requirement outside §§ 2 and 3. Whether in those cases consent is needed only for replacing or also for adding subcontractors for other parts of the work is not settled and is recorded as open in a limitation.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e9",
+            "e10",
+            "e11",
+            "p-0f7eb757a5509d7280571874",
+            "p-353c8434811d0f53ec748a8e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0f7eb757a5509d7280571874",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02f587b72371cba856ebadbf",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-49626168acd18c7d4c043347",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Consent rule bounded to the two art. 12 § 2 cases (MAJOR resolved from the decree text and the report to the King).",
+      "unreadSources": [
+        "royal decrees on classic sectors, special sectors and defence and security (not archived)"
+      ]
+    },
+    {
+      "propositionId": "lk-94ad8a63-4a81-46ca-8477-2859624c323b",
+      "inputSha256": "6ff6a49045f29503cd9b6d93898423d3359e4cefbcda99d53c0ccb8124522596",
+      "outputSha256": "35987d2c3337414a75cf878061538197d42a85d3e16d31756ab0911a0dead9ad",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[reviewer b, f1] The limitation says which sectors are fraud-sensitive 'is defined elsewhere and not stated here'. Art. 2, 25° of the same decree (p-4189327186275384cdffaeff, inserted by royal decree of 22 June 2017, in force 30 June 2017) defines 'opdracht in een fraudegevoelige sector' as (a) any works contract or (b) service contracts for the activities of art. 35/1 of the Act of 12 April 1965. So every public works contract is in a fraud-sensitive sector. The mandatory immediate check therefore applies to every public works contract at or above the European thresholds.",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add that, under art. 2, 25° of the same decree, every works contract is a contract in a fraud-sensitive sector.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 2, 25° (p-4189327186275384cdffaeff) read: a contract in a fraud-sensitive sector is (a) a works contract or (b) a services contract for the activities of art. 35/1 of the Act of 12 April 1965; inserted by royal decree of 22 June 2017, in force 30 June 2017. Added as a condition with evidence e21 to e24.",
+          "resolutionEvidence": ["e21", "e22", "e23", "e24", "p-4189327186275384cdffaeff"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-041a695ad852bd4638844e55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49626168acd18c7d4c043347",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94cd42a1a71ea52b01e0aabf",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Art. 2, 25° definition of fraud-sensitive sector added."
+    },
+    {
+      "propositionId": "lk-ebb90f10-f233-4f93-9f1b-eebd9bf42b5a",
+      "inputSha256": "aadf78af01e4ad7fee31ccfcd9a31346e826c1dea515c37c7f55ee69d1d7e95a",
+      "outputSha256": "380dbf8ef848142e2065985530fac7968c5043caa8fc02ba5b13dd9d38fad954",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[reviewer b, f1] The limitation says which sectors are fraud-sensitive is defined elsewhere and not stated. Art. 2, 25° of the same decree (p-4189327186275384cdffaeff, inserted by royal decree of 22 June 2017, in force 30 June 2017) defines 'opdracht in een fraudegevoelige sector' as (a) any works contract or (b) service contracts for the activities of art. 35/1 of the Act of 12 April 1965. So every public works contract is in a fraud-sensitive sector. The chain limits therefore apply to every public works contract placed by a contracting authority; the footnote for the 2018 amendment of the penalty base is in the next passage (p-7395662c4aeb2fd583ec1204: royal decree of 15 April 2018, in force 28 April 2018).",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add that every works contract is in a fraud-sensitive sector (art. 2, 25°) and give the 2018 amendment date from the adjoining footnote.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 2, 25° (p-4189327186275384cdffaeff) read and added as a condition with new evidence; the limitation that the definition was 'defined elsewhere and not stated' now names only the art. 35/1 activities as not stated. The 2018 footnote in the next passage was not added; the limitation keeps its existing wording on it.",
+          "resolutionEvidence": ["e25", "e26", "e27", "e28", "p-4189327186275384cdffaeff"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-94cd42a1a71ea52b01e0aabf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-041a695ad852bd4638844e55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7395662c4aeb2fd583ec1204",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Art. 2, 25° definition of fraud-sensitive sector added."
+    },
+    {
+      "propositionId": "lk-e071eb6f-aa48-4112-bd4a-ea72324bf43f",
+      "inputSha256": "af81a3da659d85ae3d50d365f11176dec67b22aa233ed7168f3188c426ab411b",
+      "outputSha256": "ab099c49a5dc8787bfebd2a05e67a43a80240b6e6bd7261e3a14f676ce2bb26c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[reviewer b, f1] The limitation says which cases 'artikel 62, eerste lid, 2° tot 4°' covers was not settled. Art. 62 of the same decree (p-081bf695a782c16c38659bec) lists in its first paragraph 2° to 4° the contractor being placed under guardianship for prodigality, declared incapable or under provisional administration, or placed under observation or internment; 1° (exclusion grounds) is not referred to. The archived text settles the reference.",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State that 1° refers to art. 62, first paragraph, 2° to 4° of the same decree (incapacity, guardianship and internment situations of the subcontractor).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. 62 of the same decree (p-081bf695a782c16c38659bec) read: first paragraph 2° bijstandstelling wegens verkwisting, 3° onbekwaamverklaring, voorlopige onderbewindstelling or voogdijstelling wegens zwakzinnigheid, 4° observatiestelling or internering. Added as condition 1 with new evidence; the limitation now reads the reference as art. 62 of the same decree.",
+          "resolutionEvidence": ["e11", "e12", "e13", "p-081bf695a782c16c38659bec"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2321aedffdbf42a43692c929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0c73a3fc3b838cfec5c04fe",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-303342de4410c2021ee7d6a8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Art. 62, first paragraph, 2° to 4° cases stated from the same decree."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; all quotations found in their cited passages"
+    },
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "6202 records, 105 edges: 0 errors, 0 warnings; register 0 errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base HEAD --worktree",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "guard: ok with this result file; also ok against origin/main"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

@@ -1,0 +1,455 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f28e242e2c96adaf44f7b433",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w2p14-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c170cb73938953165a03cd68775eeb1c3c2dd2d3",
+  "startedAt": "2026-12-11T22:54:43Z",
+  "completedAt": "2026-12-11T22:57:16Z",
+  "assigned": [
+    "lk-9e0d5d2f-2d72-4a4c-8673-045928ef8be1",
+    "lk-a5bb68c1-4028-4e89-96b0-b049cb98868c",
+    "lk-ab77fcd7-98a0-4660-902d-74fa3babb4a2",
+    "lk-ac16d17a-5a40-4e3e-bf15-72269f4e045d",
+    "lk-ac46c8cb-a732-4f71-bf22-404980f5a7ac",
+    "lk-b1388be4-9947-404f-a859-d782b12fab45",
+    "lk-b142ce78-f8e2-4431-973e-53baa9fdfe83",
+    "lk-b3824891-1ad6-4824-9c25-b5c417771008",
+    "lk-b8b65fa7-4f4b-4bde-bb63-08e6354ecd73",
+    "lk-ba3844cf-21ed-4b5c-a91a-1e3f9d1da61d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9e0d5d2f-2d72-4a4c-8673-045928ef8be1",
+      "inputSha256": "7265930c41ae9e80aa62638f6d13f5e06cdba267419ce946aadc1c859d25343a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "'Must hire the worker open-ended at the end' omits that the duty arises only if the transition path was completed, that failing it the user owes an indemnity of half the path's term in current wages, that worker and user may end the path early by notice under art. 37/2, and that the employer pays the user's wage (or its own if higher). Art. 39ter, § 3, third paragraph, also removes paid absence for employability measures during the path. The limitation's 'attendance and site obligations sit with the user' goes beyond art. 19 of the 1987 Act, which covers labour regulation and protection rules at the workplace.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the completion condition and the half-term indemnity, the early-termination right, the pay rule, and the link to art. 39ter, § 3; describe the user's role as art. 19 of the 1987 Act states it.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9dd265bc52b4f2290a72384",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd32149e6d41c206bf808a2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbe667d63b9b5fd6590b23c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7265930c41ae9e80aa62638f6d13f5e06cdba267419ce946aadc1c859d25343a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to employment contracts of Belgian private-sector employers, including construction companies.",
+        "blind": true
+      },
+      "notes": "Text matches art. 37/13; omissions are minor."
+    },
+    {
+      "propositionId": "lk-a5bb68c1-4028-4e89-96b0-b049cb98868c",
+      "inputSha256": "af8aa8c801f8cd51322226b5549b5f864ec06759198b4d55816e1b59ecd923f6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 20, 1° makes the duty to provide help, tools and materials apply 'zo de omstandigheden dit vereisen en behoudens strijdige bepaling' (where circumstances require and unless otherwise agreed). The title and action state it as unconditional, which matters where construction workers bring their own tools.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add 'where circumstances require and unless otherwise agreed' to the tools-and-materials duty.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fabf00aeff98e132c05b5dc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c34db15efbda775644131ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfbcf3cb7046b79a69839825",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "af8aa8c801f8cd51322226b5549b5f864ec06759198b4d55816e1b59ecd923f6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to employment contracts of Belgian private-sector employers, including construction companies.",
+        "blind": true
+      },
+      "notes": "Duties match art. 20; one qualifier missing."
+    },
+    {
+      "propositionId": "lk-ab77fcd7-98a0-4660-902d-74fa3babb4a2",
+      "inputSha256": "5bcea126b9b7ada1904f0f87e94dcad6ece0142d0e98abe503bd0f1e88cae464",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The record states the budget as a fixed EUR 1,800 (title and quantity). Art. 131 of the same Act, as amended by the Act of 15 May 2024, art. 140 (in force 1 April 2025 per the archived footnote), indexes the budget set by or under art. 39ter, § 1 every year to the index of conventional salaries, with the new amount in force on 1 January of the following year. The archived FOD WASO page on amounts at 1 January 2026 gives EUR 1,840 from 1 January 2026. A company or worker reading the record would use the wrong current amount; EUR 1,800 is only the base amount in the article.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State EUR 1,800 as the base amount in art. 39ter, § 1, indexed every year under art. 131 (as amended by the Act of 15 May 2024, art. 140, in force 1 April 2025), with the indexed amount published in the Belgian Official Gazette and in force on 1 January of the next year; cite art. 131 (passage p-64839e5c2bc0c718cd0ff6dd) and note the FOD WASO figure of EUR 1,840 from 1 January 2026 as guidance pending the Gazette publication. Drop the fixed amount from the title or mark it as the base amount.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says the budget is financed by contributions on 'the last third of notice'. § 2 sets the financed part as the theoretical notice beyond two thirds, with a minimum of 26 weeks (for a 30-week notice: the last 4 weeks, not the last 10). The quantity text is closer but still ambiguous.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Say 'employer contributions on the part of the theoretical notice beyond two thirds of it, and in any case beyond 26 weeks'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ea7c083b2db29a66dfed7fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20783b362f9a378287671cab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4d34dbfd942098e8af3e421",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette notice of the indexed art. 39ter budget for 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "5bcea126b9b7ada1904f0f87e94dcad6ece0142d0e98abe503bd0f1e88cae464",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to employment contracts of Belgian private-sector employers, including construction companies.",
+        "blind": true
+      },
+      "notes": "Indexation under art. 131 missed; the 1,800 figure is the base amount only."
+    },
+    {
+      "propositionId": "lk-ac16d17a-5a40-4e3e-bf15-72269f4e045d",
+      "inputSha256": "544467ff08cc7ba1e055d2d2d404c5a77e1052a598886a7709e33ed9eaa0a8c1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cfbcf3cb7046b79a69839825",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-716c1f815dffb732a083133e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35f0a8a41e4a3be370ccacd2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "544467ff08cc7ba1e055d2d2d404c5a77e1052a598886a7709e33ed9eaa0a8c1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to employment contracts of Belgian private-sector employers, including construction companies.",
+        "blind": true
+      },
+      "notes": "Claims match the archived article and the linked context; no material omission found."
+    },
+    {
+      "propositionId": "lk-ac46c8cb-a732-4f71-bf22-404980f5a7ac",
+      "inputSha256": "c1e9145bcf8ea773a132bd77f9b5294bd274d89a7ed60c6c51e962547877d417",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 71, second paragraph also applies art. 52, § 6 to white-collar employees hired for less than three months; the actor names only art. 52 manual workers and art. 70 employees.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add employees on contracts under three months (art. 71, applying art. 52, § 6).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e40b69505aba3fa2f9381171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9caaca4f9d198e00dbe85e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41a4f362b8056ac07e725614",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d23906ceec946edee0900ec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Royal decree of 28 August 1963 on short leave (art. 2, 5°)"],
+      "attestation": {
+        "propositionSha256": "c1e9145bcf8ea773a132bd77f9b5294bd274d89a7ed60c6c51e962547877d417",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to employment contracts of Belgian private-sector employers, including construction companies.",
+        "blind": true
+      },
+      "notes": "Rule and conditions match art. 52 § 6 and art. 70."
+    },
+    {
+      "propositionId": "lk-b1388be4-9947-404f-a859-d782b12fab45",
+      "inputSha256": "5ac93ee21243e37e51b36649d5e4b8473a01d27f6ba82de470466db376d64485",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4c15880ec25e279d52c8e44e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8408803fc5dd9e64775541e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2ba37cc7b9cb002d54603b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5ac93ee21243e37e51b36649d5e4b8473a01d27f6ba82de470466db376d64485",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to employment contracts of Belgian private-sector employers, including construction companies.",
+        "blind": true
+      },
+      "notes": "Claims match the archived article and the linked context; no material omission found."
+    },
+    {
+      "propositionId": "lk-b142ce78-f8e2-4431-973e-53baa9fdfe83",
+      "inputSha256": "dd9e11ceba15ba4cd0713113c2e92ba9a84dd41e758e1033f1814ea19ab58d28",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-48db36317e5d7756c02bcdec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39beb5ef41a41f434b5ce2b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e61844f8077ddb2905fab5e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-856f01a076de808c8f0e307c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-204db68025dc91e7fa88a320",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dd265bc52b4f2290a72384",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dd9e11ceba15ba4cd0713113c2e92ba9a84dd41e758e1033f1814ea19ab58d28",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to employment contracts of Belgian private-sector employers, including construction companies.",
+        "blind": true
+      },
+      "notes": "Claims match the archived article and the linked context; no material omission found."
+    },
+    {
+      "propositionId": "lk-b3824891-1ad6-4824-9c25-b5c417771008",
+      "inputSha256": "a64ee7df3bc0d670d1fd47be3da13dbe5ee840d3fc97732a12f8954b9eb022d9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0db8b87f75a395f4ba491d6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd67086c57570ba91f50d38d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e88dd1cc1efc333a5abf3ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a64ee7df3bc0d670d1fd47be3da13dbe5ee840d3fc97732a12f8954b9eb022d9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to employment contracts of Belgian private-sector employers, including construction companies.",
+        "blind": true
+      },
+      "notes": "Claims match the archived article and the linked context; no material omission found. Art. 18 of the Act of 15 January 2018 (employer-run archive) is not in force (art. 24 ties it to a royal-decree date), so the archived § 3 holds."
+    },
+    {
+      "propositionId": "lk-b8b65fa7-4f4b-4bde-bb63-08e6354ecd73",
+      "inputSha256": "6191485bd665a7eee4cc9b73367faf4ac05bc89a1c67d4ce6fbb19f60fe30fe0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-843c0aaa7c8cd9222253362a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b08e756e6df44a641e37579",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-444497f8c536a59fe5c208af",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6191485bd665a7eee4cc9b73367faf4ac05bc89a1c67d4ce6fbb19f60fe30fe0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to employment contracts of Belgian private-sector employers, including construction companies.",
+        "blind": true
+      },
+      "notes": "Claims match the archived article and the linked context; no material omission found."
+    },
+    {
+      "propositionId": "lk-ba3844cf-21ed-4b5c-a91a-1e3f9d1da61d",
+      "inputSha256": "e8b1f77b6039fd58e9201108fb66980f87baa1523ab4898b1714ead8ce95eede",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-01e2236eda6aa43a6844a5cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f77167a08001748b66b18ced",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b909ef42984111f801179c22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e8b1f77b6039fd58e9201108fb66980f87baa1523ab4898b1714ead8ce95eede",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 applies to employment contracts of Belgian private-sector employers, including construction companies.",
+        "blind": true
+      },
+      "notes": "Claims match the archived article and the linked context; no material omission found. Section 2 of the Act of 18 May 2026 is in force 1 June 2026 (art. 27). The Justel \"onbepaald\" note on the 1996 work-rules words is stale: art. 51 of the 1996 Act put chapter V in force by 1 May 1997 at the latest."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

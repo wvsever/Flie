@@ -103,7 +103,12 @@ test('a missing qualification warns on the plan until it is recorded, and never 
   await form.getByLabel('Qualification').selectOption('first-aid');
   await form.getByLabel('Obtained on').fill('2026-02-01');
   await form.getByRole('button', { name: 'Add' }).click();
-  await expect(block.locator('flie-safety-qualifications')).toContainText('First aid');
+  // The select already contains a First aid option before the save completes.
+  // Wait for the persisted record in the list, which is populated by the dossier reload.
+  const records = block.locator('flie-safety-qualifications');
+  await expect(records.locator('ul.rows > li').filter({ hasText: 'First aid' })).toHaveCount(1);
+  // A reload can recreate the disclosure; reopen it if the saved record closed it.
+  if (!(await form.isVisible())) await block.getByText('Add a safety qualification').click();
 
   // An exemption from basic safety training, with a ground from the decree that needs proof.
   await form.getByLabel('Qualification').selectOption('basic-safety');
@@ -111,13 +116,12 @@ test('a missing qualification warns on the plan until it is recorded, and never 
   await form.getByLabel('This is an exemption').check();
   await form.getByLabel('Ground (optional)').selectOption('experience');
   await expect(form.getByLabel('Why exempt')).toHaveValue(
-    'Five years of site experience in the last ten (art. 50bis § 2), needs proof',
+    'At least five years’ experience of work on temporary or mobile construction sites in the last ten (art. 50bis § 2), needs proof',
   );
   await form.getByLabel('Exempt from').fill('2026-02-01');
   await form.getByRole('button', { name: 'Add' }).click();
-  const records = block.locator('flie-safety-qualifications');
-  await expect(records).toContainText(
-    'exempt: Five years of site experience in the last ten (art. 50bis § 2), needs proof',
+  await expect(records.locator('ul.rows')).toContainText(
+    'exempt: At least five years’ experience of work on temporary or mobile construction sites in the last ten (art. 50bis § 2), needs proof',
   );
   // Not marked as a PC 124 blue-collar worker: the sector's refresher is not known to apply.
   await expect(records).toContainText('PC 124 refresher: not known to apply.');
@@ -127,8 +131,9 @@ test('a missing qualification warns on the plan until it is recorded, and never 
     .filter({ has: page.getByLabel('PC 124 blue-collar worker') });
   await profile.getByLabel('PC 124 blue-collar worker').check();
   await profile.getByRole('button', { name: 'Save' }).click();
+  // The decree's experience ground is not one of art. 6 of the PC 124 agreement: no § 3 date.
   await expect(records).toContainText(
-    'First PC 124 refresher due: unknown, depends on when the worker entered the sector.',
+    'PC 124 refresher: unknown, the recorded exemption ground is not one of art. 6 of the PC 124 agreement.',
   );
   await expectNoAxeViolations(page);
   await page.goto('/plan');
@@ -158,7 +163,7 @@ test('a missing qualification warns on the plan until it is recorded, and never 
     'true',
   );
   await expect(samSite).toContainText(
-    'The royal decree asks for this on a temporary or mobile construction site: Basic safety training',
+    'The royal decree asks for this for workers carrying out construction work on a temporary or mobile construction site: Basic safety training',
   );
   await expect(samSite).toContainText('Royal decree of 25 January 2001, arts. 50bis to 50septies');
   await expect(samSite).toContainText('AI reading of the saved text, not legal advice.');

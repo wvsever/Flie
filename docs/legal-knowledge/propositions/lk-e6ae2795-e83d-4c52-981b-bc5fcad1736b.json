@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-e6ae2795-e83d-4c52-981b-bc5fcad1736b",
+  "kind": "exception",
+  "title": "Flemish stationary electricity storage quota deductions",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-883643dd6a8a7fb2e7bd4929",
+      "versionId": "1540849",
+      "versionStart": "2026-03-21",
+      "versionEnd": "2027-10-31",
+      "quote": "§ 3/1. In afwijking van paragraaf 2 wordt voor de afnamepunten van stationaire elektriciteitsopslagfaciliteiten die rechtstreeks op het elektriciteitsdistributienet, het plaatselijk vervoernet van elektriciteit of het transmissienet zijn aangesloten en voor zover deze elektriciteitsopslagfaciliteit als enige aangesloten is op dit toegangspunt, de factor Ev, vermeld in paragraaf 2, verminderd met 100% van de hoeveelheid elektriciteit die in n-1 werd afgenomen op het afnamepunt van de betrokken elektriciteitsopslagfaciliteiten en die via het toegangspunt van de betrokken elektriciteitsopslagfaciliteiten gedurende de periode in het jaar n-1 waarvan de certificaatplichtige, vermeld in paragraaf 1, toegangshouder was, terug werd geïnjecteerd in het net."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-4203c9bf685781684bb463ff",
+      "versionId": "1540850",
+      "versionStart": "2026-03-21",
+      "versionEnd": "2027-10-31",
+      "quote": "§ 2/2. In afwijking van paragraaf 2 wordt voor de afnamepunten van stationaire elektriciteitsopslagfaciliteiten die rechtstreeks aan het elektriciteitsdistributienet, het plaatselijk vervoernet van elektriciteit of het transmissienet zijn aangesloten en voor zover deze elektriciteitsopslagfaciliteit als enige aangesloten is op dit toegangspunt, de factor Ev, vermeld in paragraaf 2, verminderd met 100% van de hoeveelheid elektriciteit die in n-1 werd afgenomen op het afnamepunt van de betrokken elektriciteitsopslagfaciliteiten en die via het toegangspunt van de betrokken elektriciteitsopslagfaciliteiten gedurende de periode in het jaar n-1 waarvan de certificaatplichtige, vermeld in paragraaf 1, toegangshouder was, terug werd geïnjecteerd in het net."
+    }
+  ],
+  "actor": {
+    "text": "Certificate-liable access holder for qualifying stationary electricity storage facilities.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Article 7.1.10(3/1) and 7.1.11(2/2) reduce Ev by 100% of qualifying prior-year offtake reinjected into the grid through the relevant access point during the registered access-holder period. The facility must be directly connected to a specified network and alone connected at that access point.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "P1-011 package rq-f2ece3b5471b70290ab4e27ed2907510; archived Codex versions beginning 21 March 2026. Verify authentic current version and date conditions.",
+    "Not a blanket battery deduction or subsidy. Establish dedicated access point, eligible network, period and metered reinjection; check the two distinct legal versions.",
+    "Independent review required. No executable rule; empty collections do not imply absence."
+  ],
+  "review": {
+    "decision": "REJECTED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-4819b631-7f3c-4896-8dbc-69b6f477665c",
+    "propositionSha256": "e80feb2569909da7f6fa776d4d43d00c5e8d061740a2e8e10b0ee77aa1f1743e",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: arts. 7.1.10, § 3/1 and 7.1.11, § 2/2 of the Energy Decree were read and the quotes are exact, but the storage deduction concerns the certificate quota of access holders, that is energy suppliers. Rejected as of no use to a company running Flie."
+  }
+}

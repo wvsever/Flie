@@ -1,0 +1,310 @@
+# Legal research P1 — batch 076
+
+[Back to assignment index](README.md) · [Research protocol](../README.md)
+
+Batch identity: `rb-47f6204dbdfb4a51c5670b45`
+Packages: 10. Research priority: Actionable signals.
+
+Product relevance: Contracts, liability insurance, public procurement and contractor recognition; Regional and municipal permits, road works, utility plans, low-emission zones, waste, soil and renovation premiums.
+
+Claim this batch through the orchestrator before working. Before writing, run `python3 scripts/legal-context.py --package <package ID>` and read the bundle: the whole article, its neighbours, scope and definition articles, and the articles and other archived texts that refer to it, amend it or derogate from it. Read the original source and surrounding provisions; write evidence-backed propositions with review set to null. Report completion separately. This is an unreviewed research assignment, not a legal conclusion.
+
+## rq-a906fa5f4e77277f71d6dda824bd845e
+
+- Source: [public-procurement-act-2016](../generated/sources/public-procurement-act-2016.md)
+- Archived SHA-256: `55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 120
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-b240f044288134b19f3fa1c1`
+- `p-783b4a8e8adaef0e499da8c6`
+- `p-0be882d220ff3cb7966bc0dc`
+- `p-10e1f82a8c9f490d0f1248f2`
+- `p-1c421f6123a78a36093099b3`
+- `p-f9c389abb3b43386224c8a45`
+- `p-72ab15899be4f24d97996412`
+- `p-54603a9c7f5461bfa7d53c06`
+- `p-a97ae5f5b7190caf397e644a`
+- `p-65fe763c324c5b7e1a3ecb03`
+- `p-fa2f2eeb14707c2cfdf4961b`
+- `p-be28406ccd74432f5b5947c9`
+- `p-5c8e3f1d0ebf2e9b6c4a6952`
+- `p-085f416429408b468a5cda2c`
+- `p-ac4296f2065c28338a35f51c`
+- `p-57ac0e5e397c3ad6b08c98dd`
+- `p-e5d7d26a0a5d788b95688974`
+- `p-d2446c610aa4be25a6213cdd`
+- `p-8b0bce031c923b5792abc4c8`
+- `p-8d409594d3837d1cd5617de5`
+
+## rq-81c1ec0e2346e387bee68c82ddccba4a
+
+- Source: [public-procurement-act-2016](../generated/sources/public-procurement-act-2016.md)
+- Archived SHA-256: `55e5e8de82f172620eeb24bfce2ea61b2bf6dafcb33558b33566e3fd358b8a48`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 14; candidate signals: 81
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-96ff6c9a6f88198736ed9d2d`
+- `p-ce55c6cc5633e1edb66c5bc6`
+- `p-9bee65ebdc82a292a5ee8ae0`
+- `p-4d33ff4369b92fe151669e06`
+- `p-441b4e320a1d1bff9c69b458`
+- `p-4e04bfbae8f57bf69e25bde0`
+- `p-eb0ea95e6fa165dbf6e4d118`
+- `p-0322e44e34f9e8bcce01d5a9`
+- `p-b601aed6c8f3060fbb71d124`
+- `p-12950f4a755d443510aa050f`
+- `p-ab9f4fc0af9f049ca57ecc3c`
+- `p-4cb1d444b2024f1a1dd3399f`
+- `p-299ef0982557ba4175dab33c`
+- `p-bb0aae157b5e822fe28fe070`
+
+## rq-e5cfc3b2be2c2fc66be8bf0a6ec27559
+
+- Source: [ten-year-liability-insurance-act-2017](../generated/sources/ten-year-liability-insurance-act-2017.md)
+- Archived SHA-256: `da2461a6dbb2264cd9877a3230cdcab4552b2b483a356782d7e98f0acc09b81c`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 12; candidate signals: 61
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-1483bd9845a33ecda1a8f72f`
+- `p-5be9be1bc982d0615d1d9626`
+- `p-d87a78c3d14a5479465333df`
+- `p-59a3a09c342fa6efc29dc8be`
+- `p-b4835131da07dd18bf451c27`
+- `p-2f01ab8d53b836685936fa7c`
+- `p-c3a5d10aed5edf6ffc7b318a`
+- `p-9f8ac7bb0d4007ea55ffbb9a`
+- `p-8d8af8f09169ad230105d279`
+- `p-5542c9b0c09b04dd8da4b1fd`
+- `p-e4ad247b3e3582782e36e8e1`
+- `p-cfb8434f6b28a7693cba052f`
+
+## rq-080cf3e16f608c5f4bbdd97dd35b701f
+
+- Source: [flemish-vlarem-ii-1995](../generated/sources/flemish-vlarem-ii-1995.md)
+- Archived SHA-256: `1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 48
+
+Topic hints: REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-7e631734c5de845c07153c18`
+- `p-854f1cd9bdea3018ad6722f7`
+- `p-807c9b4f2b37d04fbf5e4f9e`
+- `p-e40ba8319afc6f0d3790d8be`
+- `p-32d1b431df1f0da22c14111f`
+- `p-9648e4f076aec008c66d34ab`
+- `p-879662def1aa7a77cbb79392`
+- `p-de097f91043df45d9feee1bd`
+- `p-6937b77f7161c1fc4e674c44`
+- `p-fdabaaee85bfd7b510c24669`
+- `p-6b1a3007808b00a8ed942f4f`
+- `p-68572476d17c4d9ba5304937`
+- `p-1ed3bcb0a51027be493e87d6`
+- `p-d15fdfc696453e4a8bd87437`
+- `p-15047a5f9366cd5b4e58eebd`
+- `p-dc4bcae803995649c203c09d`
+- `p-439a89ecba7445141384afe4`
+- `p-72127f41952114ad4b7d25bb`
+- `p-fb846eaf64575c5f802f5e24`
+- `p-df1b18d5c0ea1d0f195f7bc0`
+
+## rq-faf1abda2252ee835eea9d23ef5f0c28
+
+- Source: [flemish-vlarem-ii-1995](../generated/sources/flemish-vlarem-ii-1995.md)
+- Archived SHA-256: `1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 38
+
+Topic hints: REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-635be7c797ac38d08940a051`
+- `p-8d3a8fa821bb1e8f83d24c62`
+- `p-455587dafdeb791022639b88`
+- `p-1147764d8164cd66316bfa5a`
+- `p-9db5ad364014d01d1734947c`
+- `p-61a4a8608f1498cf33128be7`
+- `p-20820f72f66c1efe8ebc2759`
+- `p-7ef1ee4bf6630feaff4e47a4`
+- `p-9b9fa7dba18623d3496f118d`
+- `p-2181f82f79fbba40859a38e3`
+- `p-cdad1b6c4e029314e68ec0e0`
+- `p-dc522c70fd0efb61ee8b4163`
+- `p-97f0d11803e507e6577cc9cf`
+- `p-a67af95d87a711ac008a31de`
+- `p-d6a7e8fafa54ac42988045b5`
+- `p-a76551817553f076b06888ab`
+- `p-6b16e164c0c6bbd2b1f81640`
+- `p-027f14623d71120e1613bdf4`
+- `p-9f2791a0017355e8f15e4520`
+- `p-7649292d37be25d27b7f54cf`
+
+## rq-f287fa52ef79a922bf2f8ab7beb9bbfa
+
+- Source: [flemish-vlarem-ii-1995](../generated/sources/flemish-vlarem-ii-1995.md)
+- Archived SHA-256: `1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 41
+
+Topic hints: REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-55ea2d56f57996e582ee9789`
+- `p-a09d775e0d726cf78d1f0be8`
+- `p-c4f477ffe48b3d7d0a1d6e2f`
+- `p-c04ce5be9b597b494b6e582b`
+- `p-e5c3a0f612cf788e32acbd4d`
+- `p-772f34c6c40993a3887dbd47`
+- `p-bcbdc7f037c5b3c6092033c9`
+- `p-befc2d55fa30aa7d18836b80`
+- `p-1a18ef2a19f30046602e172b`
+- `p-bf13c30d719e6eceddc97e97`
+- `p-8fdd51f437acee42a09e556f`
+- `p-22f3f762139f7fc1072bb227`
+- `p-bd79acb8b16ec50968d6c9bf`
+- `p-e8b83401d97fa00c81dfe5af`
+- `p-a0649d6b6fa10acd6ef4d3a1`
+- `p-ddc626fbf041f60e5bb4b9ce`
+- `p-bcca06834e13ad4b03ffe0bd`
+- `p-14cf742db5ac7a7d3d77e02c`
+- `p-f580537c1385afa1daaa62d2`
+- `p-ed1652185547b786b202daa0`
+
+## rq-d26a414677bf322734a79609a0a81c2f
+
+- Source: [flemish-vlarem-ii-1995](../generated/sources/flemish-vlarem-ii-1995.md)
+- Archived SHA-256: `1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 41
+
+Topic hints: REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-b77a3e0b4197fc70d4f47d32`
+- `p-43ab7caa49cc8ccf375deee9`
+- `p-a5156d41ebd3e6da1db24da6`
+- `p-8c70b49305c2333419bf8086`
+- `p-8ae32d01e3a80c2813e00cc9`
+- `p-ca6c7af25307497f1d18e144`
+- `p-18a99e077b1447624b2a0df3`
+- `p-20ec49bc63c9389cdf2453ad`
+- `p-8534bd3a596dafa4d1bfa1f6`
+- `p-11ef4e5b084038057d3b97f3`
+- `p-d94eb9c360833d85f398bc9a`
+- `p-afd60d08eff808c550b6129a`
+- `p-2ec7e7191d0d59deab49c333`
+- `p-dbf5401fbd54165ae74e12f2`
+- `p-5e93f69dd3dd6be4ef525657`
+- `p-32b5c599d84c08b45933f3ee`
+- `p-84ecb5d4db921eb35516143b`
+- `p-91c609539b108d7c0f00a9dd`
+- `p-a1545a823b3567db4a29171e`
+- `p-2f79e69a97e4eebf3cddbdf1`
+
+## rq-259c441c50621c0a5d2816fe988c9b71
+
+- Source: [flemish-vlarem-ii-1995](../generated/sources/flemish-vlarem-ii-1995.md)
+- Archived SHA-256: `1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 49
+
+Topic hints: REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-01c2862185cfbd5966cef0da`
+- `p-307ff046238ba978aa6a6200`
+- `p-7929e8d665315f7184575ce8`
+- `p-35efeb35e67041f52113e718`
+- `p-5bfd8d32d1b4a4e22d56cd9f`
+- `p-67b4fd871e7a41881562e40b`
+- `p-675a7afb2b07d1c19df7301a`
+- `p-2c7b6a67623db7e3a545d8a5`
+- `p-ea9ab0d7eae71c795ca5c7fe`
+- `p-46e2ce7aa00528977700a465`
+- `p-725d3be7cea043a96f83f818`
+- `p-c95f94623091fbb170644ac9`
+- `p-f6cf3fc6f6bfceae585dfc22`
+- `p-f6f858134707e5e1cb40db86`
+- `p-15ee343565c1707d15c89e98`
+- `p-bee594c8960f46eefb0ac3c4`
+- `p-649d866b336ad9a41afbab96`
+- `p-6c54e4370f60f4aaef96fcf0`
+- `p-3743e7c6c9bf6a91ad382c95`
+- `p-1b06730cd694f940b59687e3`
+
+## rq-909e52951776994073f655216f026d05
+
+- Source: [flemish-vlarem-ii-1995](../generated/sources/flemish-vlarem-ii-1995.md)
+- Archived SHA-256: `1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 44
+
+Topic hints: REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-dc5e1941140cc8f0a12fc568`
+- `p-93c9b9b5b4471048e858da67`
+- `p-0fb78314a2090b65b7fb07c7`
+- `p-a9aad9aa4d7b3081fa194954`
+- `p-5d35c7a7ffed7d836edd8b74`
+- `p-d8f95aa09bd87634dd5c3548`
+- `p-167dd16973c32b1952423b53`
+- `p-8a303ea66f35dcb5381556bc`
+- `p-e5c4e7415ef40f975dcce135`
+- `p-52d6648192db4dbfbaa855c2`
+- `p-a905443c0e3d84a20201a055`
+- `p-e71ac5f16b14e83028904ad4`
+- `p-98993f127e95a478c5156952`
+- `p-f6df048f90349605555df6a1`
+- `p-33b6a5fc927998409fe219e4`
+- `p-53ee43f6fcb80024e31d4b10`
+- `p-fff77a5fef9309cf120cefc9`
+- `p-67b182fca9a97ce56a40df7f`
+- `p-8803a9e824143d14cb592c24`
+- `p-8958501432259cfea65a5c0a`
+
+## rq-28ca7eba18d987ea8040cd4d0c270e70
+
+- Source: [flemish-vlarem-ii-1995](../generated/sources/flemish-vlarem-ii-1995.md)
+- Archived SHA-256: `1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c`
+- Authority: LEGISLATION; extraction: EXTRACTED
+- Passages: 20; candidate signals: 52
+
+Topic hints: REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c.
+
+Exact passage IDs (open the source navigation page or retrieve with legal-index.py):
+
+- `p-726f5876da29eef62f50039f`
+- `p-8a29ff4eb0c06f74425c6c22`
+- `p-38c7a8ac6ceff7d7a8e312cd`
+- `p-bc69a2454045a6d6d0ac0960`
+- `p-322556d2b25c6df2a10c9fbb`
+- `p-d3e5e96c4d2f52f4e0269500`
+- `p-22dbdf059371007c6dffd68d`
+- `p-d51fd6186062ac49b70d3044`
+- `p-0205281167faa0134763f3d0`
+- `p-cd3e8bb39790352da74d9f9e`
+- `p-a178c1146f977dc1d9de53fc`
+- `p-d30be45c06176820483c39cc`
+- `p-7d87b3a6fd7c46ebd1fa74dd`
+- `p-d88a03ba9371552451f18b4f`
+- `p-a7ef7246179c632e2bb55eb7`
+- `p-7f0e83adb993ba255d9e45e9`
+- `p-64430018cc1b899cc2ae7747`
+- `p-31f13c4a5203fc2ddb9e3f08`
+- `p-26b9d5b7c84b12b49d7b3d97`
+- `p-e792cbcc4d06a6fe1de8fa3b`

@@ -1,0 +1,524 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ad694e91167fe799d097b828",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w1p00-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f",
+  "startedAt": "2026-12-11T22:40:50Z",
+  "completedAt": "2026-12-11T22:43:26Z",
+  "assigned": [
+    "lk-2aac1156-e69c-45af-b1bc-4f62f3c7cfce",
+    "lk-c51b2965-6a0b-4883-a8c7-72f4e4777864",
+    "lk-17304a14-eb60-4553-a00a-3ab63deb3822",
+    "lk-1e4b853c-8a5a-4037-ba42-c2f9bb5d4c43",
+    "lk-3c4cda48-264d-4540-9200-07570b9f7052",
+    "lk-4c7fac24-d0f4-4401-a80c-9b328b423ee5",
+    "lk-7935ebef-444b-4410-8d6b-f4875e9213c6",
+    "lk-940eabd5-7ee8-43fb-96c4-59edc7d3d2f2",
+    "lk-94810186-055a-4d8a-a7c7-746f658d6a32",
+    "lk-cf94bf78-dc99-4186-9dc2-42884293a717"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2aac1156-e69c-45af-b1bc-4f62f3c7cfce",
+      "inputSha256": "919b4fbce1355d9bc198b05d3ff44e80e9c751495b3b0e54c674c5a7c16165c0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record says the royal decree designating light work was not found and that the 9 January 2026 date was not verified. Both are archived. light-work-royal-decree-2026-04-19 (published 4 May 2026, in force 14 May 2026), art. 1 § 1, limits light work to non-industrial light work needing no specific training and not done with or on mechanical equipment, and gives a closed list: reception and cloakroom help, shelf filling, retail sales assistant, logistics (receipt, storage, weighing, packing, labelling, order preparation, stock, dispatch), light cleaning and light tasks in the care sector. Art. 1 § 2 adds that the work may not harm safety, health, development or schooling. So no light work could be designated before 14 May 2026, and building-site work falls outside the list. The consolidated labour-act-1971 shows art. 7.15 with the marker 'Ingevoegd bij W 2025-12-18/06, art. 122; Inwerkingtreding : 09-01-2026'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the 'not found' and 'not verified' limitations: cite light-work-royal-decree-2026-04-19 art. 1 (closed list of non-industrial light work, without mechanical equipment; in force 14 May 2026) as the content of the condition in e1, and the Justel marker in labour-act-1971 for the 9 January 2026 in-force date. State that site construction work is not on the list, while a construction company's warehouse logistics or light cleaning could be.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-061a7dba723a7892c0049455",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61e3ead0b2b9e15a5ae5469e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a75b24105c572df84faf1043",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0b89f0149efe48f6ae5f0bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5e3e915cc623baad2d5f707",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-accc52ffb5293a03bfac7c3a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "919b4fbce1355d9bc198b05d3ff44e80e9c751495b3b0e54c674c5a7c16165c0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 7.15 Labour Act binds any Belgian employer, including a construction company, that has a 15-year-old in full-time compulsory education do light work.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 122 and the consolidated Labour Act (art. 7.15 inserted, in force 9 January 2026). Limitations are stale: the implementing royal decree and the consolidated Labour Act are archived."
+    },
+    {
+      "propositionId": "lk-c51b2965-6a0b-4883-a8c7-72f4e4777864",
+      "inputSha256": "310272f75f1269c93252cdbb38b0bad0b7a5331ee7dd7196c7d23736f015464b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the matching social-security exemption (RD 28 November 1969, art. 19bis) was not read. It is archived (rsz-royal-decree-1969). In art. 19bis § 2, 5°, the employer contribution may be at most '8,91 euro' per voucher, and vouchers above that are treated as wages. Footnote 9 reads 'KB 2025-11-10/01, art. 1; Inwerkingtreding : 01-01-2026'. So the social-security ceiling was raised to the same amount from the same date. Citing it would also support the unverified description of EUR 8.91 as the employer-contribution ceiling.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Replace the 'not read' limitation with a citation of rsz-royal-decree-1969 art. 19bis § 2, 5° (EUR 8.91 ceiling on the employer contribution, RD of 10 November 2025, in force 1 January 2026), as a separate social-security claim or a cross-reference.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bc710fa268707803f4dfccf2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51997a248d0a861b387b1e58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9728c7f5af28da2cfdb1fac9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424762d470c076fd307c328c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90ad9cad82aa1a2a3da7b084",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Income Tax Code 1992 arts. 38/1 and 53 (consolidated) not archived"],
+      "attestation": {
+        "propositionSha256": "310272f75f1269c93252cdbb38b0bad0b7a5331ee7dd7196c7d23736f015464b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The income-tax treatment of electronic meal vouchers applies to any Belgian employer that grants them, construction companies included (PC 124 has a meal-voucher CAO).",
+        "blind": true
+      },
+      "notes": "Arts. 111-113 are quoted correctly. The commencement (31 December 2025, vouchers granted from 1 January 2026) is correct. The social-security counterpart is archived but the record says it was not read."
+    },
+    {
+      "propositionId": "lk-17304a14-eb60-4553-a00a-3ab63deb3822",
+      "inputSha256": "9228e605d84b482f6a814c90e51857f209be88a2e35defe35113e35b3bfd3bbf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 2ter of the same laws (p-f1fa640e9528b2542b5f049e, in force 1 December 2015) says that for these laws a flexi-job worker within art. 3, 3°, of the Act of 16 November 2015 'beschouwd als hoofdarbeider'. So the art. 18 § 1 exception for hoofdarbeiders also covers flexi-job manual workers: their holiday pay is not financed by the quarterly contribution through the RJV or a special fund. It is the flexi-holiday pay of art. 9 § 2 and art. 5 § 3 of the 2015 Act. Construction is now affected. The Act of 28 June 2026 (flexi-job-amendment-act-2026-06-28, art. 5, in force 1 July 2026) opens flexi-jobs to all sectors unless they are excluded. PC 124's CAO of 16 July 2026 (pc124-cao-2026-07-16-flexi-jobs, arts. 3-4) excludes only work on temporary or mobile sites, with a derogation for experienced pensioners, and allows flexi-jobs for every other activity. The record's actor ('employers of workers other than white-collar workers ..., e.g. employers of manual workers') and its product inference that blue-collar holiday pay is never an employer payment would give the wrong result for a construction company's flexi-job manual workers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add art. 2ter (p-f1fa640e9528b2542b5f049e) as evidence. Add to the exception: 'flexi-job workers (art. 3, 3°, Act of 16 November 2015), who count as hoofdarbeiders under art. 2ter, whatever their manual or white-collar status'. Narrow the actor to employers of manual workers other than flexi-job workers. Limit the Flie inference accordingly, noting that flexi-jobs are possible in PC 124 outside site work since the 2026 reform (CAO of 16 July 2026; check whether it has been made generally binding or included in the exclusion royal decree).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fbf832bc071a218a617506dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d97215a073559b56563ca16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ee590dbec949f5451d6fd3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f74582756d59661f5b26cf04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d156190044495989f6b7546f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cdeada9c0b69d8bc7c95f07",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9228e605d84b482f6a814c90e51857f209be88a2e35defe35113e35b3bfd3bbf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Holiday-pay financing for non-white-collar workers concerns construction employers of manual workers, including flexi-job manual workers allowed in PC 124 since the 2026 reform.",
+        "blind": true
+      },
+      "notes": "Art. 18 § 1 is quoted correctly. The exception list misses art. 2ter (a flexi-job worker counts as a hoofdarbeider), which now matters in construction."
+    },
+    {
+      "propositionId": "lk-1e4b853c-8a5a-4037-ba42-c2f9bb5d4c43",
+      "inputSha256": "9b350e4fc18e24587098254a5e4a1c2b8629df8c84a277867f73214a4b435179",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0c283cdc0063b1fcf42f9577",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d221035e1c5fdc54647b372",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79149387101701d4544feb11",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9b350e4fc18e24587098254a5e4a1c2b8629df8c84a277867f73214a4b435179",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 2 covers every employee within art. 1 of the coordinated laws, including construction workers.",
+        "blind": true
+      },
+      "notes": "The quotes match art. 2. Art. 1 exclusions are context only and do not change the waiver prohibition. No amendment marker after 1982."
+    },
+    {
+      "propositionId": "lk-3c4cda48-264d-4540-9200-07570b9f7052",
+      "inputSha256": "42980f46c2c97217940418d83de8149f1a0d690cba6538e63a02423b2082370c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The record leaves out art. 9 § 2 and calls it 'not relevant to construction'. § 2 (inserted by W 2015-11-16/05, in force 1 December 2015) derogates from § 1: the flexi-holiday pay of art. 3, 6°, of the Act of 16 November 2015 is set under art. 5 § 3 of that Act, not as the percentage fixed by the King under § 1. Art. 2ter also makes flexi-job workers hoofdarbeiders for these laws. Since 1 July 2026 (flexi-job-amendment-act-2026-06-28, art. 5), flexi-jobs apply to all sectors unless excluded. PC 124's CAO of 16 July 2026 excludes only site work (with a derogation for pensioners) and allows flexi-jobs as a manual worker for other activities. A construction company relying on this record and the 15.38% figure in its limitation would apply the wrong holiday-pay basis to flexi-job workers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add an exception citing art. 9 § 2: for flexi-job workers, flexi-holiday pay is determined under art. 5 § 3 of the Act of 16 November 2015 and not under § 1 (cite art. 2ter as well). For occasional hotel workers, art. 41bis of RD 28 November 1969 applies. Remove 'not relevant to construction' and note that flexi-jobs are possible in PC 124 outside site work since the 2026 reform.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-936e0c5bb5e3dd7f9fde7d2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-567b0b5bb6ff7c0d176ee65a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0d6f6dd9798d7c19cdc3a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "42980f46c2c97217940418d83de8149f1a0d690cba6538e63a02423b2082370c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The holiday-pay basis concerns construction employers. The flexi-holiday-pay derogation in § 2 now reaches construction flexi-jobs outside site work.",
+        "blind": true
+      },
+      "notes": "Art. 9 § 1 is quoted correctly. The limitation calling § 2 (flexi-holiday pay) 'not relevant to construction' is wrong since the 2026 flexi-job reform."
+    },
+    {
+      "propositionId": "lk-4c7fac24-d0f4-4401-a80c-9b328b423ee5",
+      "inputSha256": "737fd7bc749d55d09c60b541d7281b5f5da0642e882c236cdd5f51790a81b63b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says art. 21 does not apply to 'manual construction workers whose holiday pay is financed through the holiday funds'. Under art. 2ter (p-f1fa640e9528b2542b5f049e), a flexi-job worker, including a manual flexi-job worker now possible in PC 124 outside site work, counts as a hoofdarbeider for these laws, so art. 21 covers them. The practical effect is small because flexi-holiday pay is paid with the wage, but the statement is too broad.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the actor or limitation: 'including flexi-job workers, who count as hoofdarbeiders under art. 2ter'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f74582756d59661f5b26cf04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d156190044495989f6b7546f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cdeada9c0b69d8bc7c95f07",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "737fd7bc749d55d09c60b541d7281b5f5da0642e882c236cdd5f51790a81b63b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 21 binds construction employers for their white-collar staff and for workers treated as such.",
+        "blind": true
+      },
+      "notes": "Art. 21 is quoted correctly. The limitation should add that art. 2ter treats flexi-job workers as hoofdarbeiders."
+    },
+    {
+      "propositionId": "lk-7935ebef-444b-4410-8d6b-f4875e9213c6",
+      "inputSha256": "11bd0e8dafdf87de0420f4dc13d37ad39add873314222389ec2a29db477c0356",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f1fa640e9528b2542b5f049e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb49f6570902d07fba1f17bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62d71eed1e0a64c3d695d67e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd340a8e769e47b16d5a57e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bfdf5154124abaf07759d96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a22b2add1fc955db05fc77f8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "11bd0e8dafdf87de0420f4dc13d37ad39add873314222389ec2a29db477c0356",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 3 sets the legal holiday length for all employees within the coordinated laws, construction workers included.",
+        "blind": true
+      },
+      "notes": "The quotes match art. 3. The FOD WASO guidance is labelled as guidance, not law, and is consistent with RD 1967 art. 35 as noted in the follow-up. Art. 4 (the King may increase) is context only."
+    },
+    {
+      "propositionId": "lk-940eabd5-7ee8-43fb-96c4-59edc7d3d2f2",
+      "inputSha256": "44e45483d2a1820d7260f7c91db2d985796128956bf22b22a22660c2953c02f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f8ecbcefe86d33fed61fba10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5ba60d7d03478dd87bfd251",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5430d384cd60c8644bce1526",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "44e45483d2a1820d7260f7c91db2d985796128956bf22b22a22660c2953c02f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The three-year limitation applies to holiday-pay claims of manual construction workers against the holiday funds.",
+        "blind": true
+      },
+      "notes": "The art. 46bis quotes match. Art. 46ter (white-collar workers, also three years) is next to it. The recovery periods in paras. 2-3 are outside the claim and need no change."
+    },
+    {
+      "propositionId": "lk-94810186-055a-4d8a-a7c7-746f658d6a32",
+      "inputSha256": "97922d05eccac0dddc60fa67b4f1383500ace90b6df29bc715037f7725e9428d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-854a518a695a7dc0d9d63e83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-236b7dc551bd03967a8ef356",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-117e1743ebdb58517a591beb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12b2555e2867fd05ad9698a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf85679bcf39073977dd561e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ab24d4b209466e0e18d27b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Royal decree using the art. 65 § 2 power (not archived)"],
+      "attestation": {
+        "propositionSha256": "97922d05eccac0dddc60fa67b4f1383500ace90b6df29bc715037f7725e9428d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 65 § 2 concerns only employers liable to contribute to the construction workers' subsistence fund.",
+        "blind": true
+      },
+      "notes": "Art. 65 § 2 and decree-law art. 3 § 2 c) (6%) are read correctly. The enabling nature and the unread royal decree are properly limited."
+    },
+    {
+      "propositionId": "lk-cf94bf78-dc99-4186-9dc2-42884293a717",
+      "inputSha256": "860166cd936122a4803342cff8f54cd5a0ade8c59f818fb5af7d6cd5a797281f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-579c11f2245f20510339a5fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbf832bc071a218a617506dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d97215a073559b56563ca16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86134ec69646b0ed06219fce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65da66fa58cbab6683f4e04a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a43dfaf5965ebda9f0d42810",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d3b82aeb947f93f35941e04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd340a8e769e47b16d5a57e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bfdf5154124abaf07759d96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a22b2add1fc955db05fc77f8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "860166cd936122a4803342cff8f54cd5a0ade8c59f818fb5af7d6cd5a797281f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The supplementary holiday on starting or resuming work applies to construction employees who meet the conditions.",
+        "blind": true
+      },
+      "notes": "The art. 17bis quotes match. The RSZ and FOD WASO material is labelled as guidance, not law, and the binding detail (RD 1967) is named."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

@@ -1,0 +1,825 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-01687abde0e35927782fbad7",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-0168-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2b0969b93edaa8ccb047d6568b7ececccc04fc78",
+  "startedAt": "2026-12-11T00:13:12Z",
+  "completedAt": "2026-12-11T00:22:16Z",
+  "assigned": [
+    "lk-08fab884-fb5a-4549-81c3-2440e1767fe0",
+    "lk-0f8a2b7a-15e8-45c7-aa25-03acbfd87071",
+    "lk-11d64c79-134a-466e-877c-cc60acf721e9",
+    "lk-177442f5-965f-49d0-8615-f2000ddd5676",
+    "lk-5e5dea03-dea9-439e-bda4-7d7273b4def7",
+    "lk-90720c23-a27b-45e2-84ec-7ec14f0e62b7",
+    "lk-a306012f-a61e-44cb-8120-efdb5cc5503b",
+    "lk-ac6abf37-43f5-46e0-8ab2-c676aa24bb50",
+    "lk-c222a952-5f98-4c11-8c0d-0926ac62074e",
+    "lk-c77637b9-2eb2-4d8a-8f4d-cc1496233ad9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-08fab884-fb5a-4549-81c3-2440e1767fe0",
+      "inputSha256": "6d0eb6ecddc75e76e6a31db40cdc4e3110ecd5eedbddac0565b17859bd56812f",
+      "outputSha256": "c75e2147f93f5ecc40f24d4ac31d5a32ad9afc7e2463635b0edee793f0f27646",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus a f1] The claim rests only on RSZ guidance, but the binding text is archived: art. 30bis, § 3/1, second paragraph, of the Act of 27 June 1969 (social-security-act-1969, p-07a31f6a647d23be01194a45; French text social-security-act-1969-fr p-d494e57133babfae7c465f8c) states that a PC 124 employer is not a debtor towards a Fund when all gross-pay data of the 'arbeiders' up to the penultimate elapsed quarter are available to PDOK and it owes not more than EUR 70.00 in loyalty and weather stamp contributions. The guidance agrees with the law, so the claim is correct; the limitation that asks to verify against § 3/1 is now answerable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add art. 30bis, § 3/1, second paragraph (p-07a31f6a647d23be01194a45) as LEGISLATION evidence and replace the 'verify the EUR 70.00 figure' limitation with the confirmed law text ('arbeiders', not 'werknemers').",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added art. 30bis § 3, seventh paragraph, and § 3/1, second paragraph, as LEGISLATION evidence (e4-e7); replaced the 'verify the EUR 70.00 figure' limitation; action uses 'arbeiders' and 'employer'.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "p-2e81f493b150b2b7a3791242",
+            "p-07a31f6a647d23be01194a45"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] The actor includes the foreign undertaking of the third guidance bullet (e3), but the action lists only the two factors of e1 and e2. The third bullet is a scope statement (foreign PC 124 undertakings liable for stamp contributions are covered), not a separate debt factor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State in the action or a condition that the two factors also apply to a foreign undertaking with a foreign identification number that falls under PC 124 for stamp contributions, or drop e3 from the actor.",
+          "resolutionNote": "Foreign-undertaking item is now stated in the action as a separate guidance-only item; no archived law text states it.",
+          "resolutionEvidence": ["e3"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus b f1] The two fund-debt factors (data up to the penultimate quarter; more than EUR 70.00 in stamp contributions) are confirmed by the archived law, art. 30bis § 3, seventh paragraph, and § 3/1, second paragraph, of the Act of 27 June 1969 (social-security-act-1969, context passage p-07a31f6a647d23be01194a45), which the proposition does not cite; the law speaks of an employer and of the gross pay of 'arbeiders', the guidance of an undertaking and 'werknemers'. The third guidance item (foreign undertaking with a foreign identification number) is a separate factor in the guidance list but is folded into the actor; no archived law text states it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Add the law passages as evidence for e1/e2, use 'employer' and 'manual workers (arbeiders)' as in the law, and keep the foreign-undertaking item as a separate, guidance-only factor in the action.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Law passages cited (e4-e7), 'employer' and 'manual workers (arbeiders)' used, foreign-undertaking item kept as a separate guidance-only item.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e3",
+            "p-2e81f493b150b2b7a3791242",
+            "p-07a31f6a647d23be01194a45"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ee4bffe381d021be804e4ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: law evidence added (art. 30bis § 3 and § 3/1); foreign-undertaking item guidance-only.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-0f8a2b7a-15e8-45c7-aa25-03acbfd87071",
+      "inputSha256": "76c548326f20e2f72e4a524c653a2333ae95c19f09680e766e4ad79f00863fe1",
+      "outputSha256": "ae92a544c6df3d06184373a6302345e94a3ac1258d111ad27d3426c9a01e440c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f1] The quantities give 'Surcharge equal to the withholding amount; 100% or 50% exemption', taken from RSZ guidance (e2, e3) that rests on art. 28 of the royal decree of 27 December 2007, which the proposition itself says was repealed from 12 November 2020. The instrument in force, art. 30bis, § 5 of the Act of 27 June 1969 (e4, e5, e6; wording by the Act of 28 February 2022, in force 12 November 2020), has no 50% exemption: it allows a 'vermindering tot 20 procent' and a full exemption for force majeure or where the parties had no social debts when the surcharge is applied. Under D-047877e9 and register Q-e694eb3e conflict 38, the law is the default and guidance never sets it; the quantities field states the guidance value as the amount.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Quantities: 'Surcharge equal to the amount to be paid over (art. 30bis, § 5). Law: reduction 'tot 20 procent' of the original surcharge, or full exemption for force majeure or no social debts of both parties when applied. RSZ guidance (outdated, conflict 38): full exemption or 50% exemption.' Cite e1, e4, e5, e6.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Quantities now state the law in force as default (surcharge equal to the amount to be paid over; 'vermindering tot 20 procent' with both conflict-38 readings; full exemption for force majeure or no social debts) and the RSZ 100%/50% exemption only as conflicting guidance; exceptions relabelled as guidance-only. D-047877e9, Q-e694eb3e conflict 38.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "e6",
+            "e9",
+            "p-d256381376ae461ceb970f84",
+            "p-22bc64a23a8a803ded8ca268"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "[Opus a f2] The law exception and the 2026-12-10 limitation give only one reading ('reduce the surcharge to 20% of its original amount'). Register Q-e694eb3e conflict 38 records that 'vermindering tot 20 procent' / 'réduction jusqu'à 20 pourcent' can be read as reduced to 20% or reduced by at most 20%, and that both language versions allow both readings.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Say that the text allows two readings (reduced to 20% / reduced by up to 20%), as recorded in conflict 38, and do not state either as settled.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Exception and quantity show both readings (to 20% / by at most 20%) per conflict 38; the earlier single reading is withdrawn in a dated limitation.",
+          "resolutionEvidence": ["e4", "e6"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f3] Art. 30bis, § 5 (e4 passage) also gives the principal or contractor 30 days after notification to submit defences and sets a 3-month appeal deadline on pain of forfeiture; timing is empty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add timing: defences within 30 days of notification of the decision; appeal within 3 months of notification (art. 30bis, § 5).",
+          "resolutionNote": "Timing adds the 30-day defence period and the three-month appeal period.",
+          "resolutionEvidence": ["e10", "e11"]
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/2",
+          "explanation": "[Opus b f1] The proposition reads art. 30bis § 5 'vermindering tot 20 procent van het oorspronkelijke bedrag' and 'réduction jusqu'à 20 pourcent du montant originel' only as a reduction down to 20% and states that the French text agrees. The open-question register Q-e694eb3e conflict 38 (Fable review, 10 December 2026) records that both language versions allow two readings: reduced to 20%, or reduced by at most 20%. Under D-047877e9 both readings must be shown; the proposition commits to one.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "State both readings of 'vermindering tot 20 procent' / 'réduction jusqu'à 20 pourcent' (reduced to 20% of the surcharge, or reduced by at most 20%), cite Q-e694eb3e conflict 38, and drop the claim that the French text settles the reading.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Both readings of 'vermindering tot 20 procent' / 'réduction jusqu'à 20 pourcent' are shown with conflict 38; the claim that the French text settles the reading is withdrawn.",
+          "resolutionEvidence": [
+            "e4",
+            "e6",
+            "p-d256381376ae461ceb970f84",
+            "p-22bc64a23a8a803ded8ca268"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f2] The quantities field gives only the guidance figures (100% or 50% exemption), which the proposition itself says are superseded by the law in force; the law's figures (reduction per f1; full exemption for force majeure or no social debts) are missing there. The law's 30-day defence period and three-month appeal period in the same paragraph are also not recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Put the law's figures in quantities and mark the 50% exemption as guidance only; add the 30-day defence and three-month appeal periods to timing.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Law figures in quantities, 50% exemption marked as guidance only, timing added.",
+          "resolutionEvidence": ["e4", "e5", "e10", "e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4510cd41d374c3d56a5f88c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22bc64a23a8a803ded8ca268",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40118ea9112b643eccb7f27c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: law in force is the default in quantities; both conflict-38 readings shown; guidance exemptions labelled as conflicting; timing added.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-11d64c79-134a-466e-877c-cc60acf721e9",
+      "inputSha256": "9c5df491512713c1f13929224d3ad185cdcda835e67293f868b4f54257364ca4",
+      "outputSha256": "02dab30b474da65dd23de8c2b80ad240512a005d1dfee37a9bb39cd4b9918b6d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus a f1] Claims rest only on RSZ guidance, but the law is archived and agrees: art. 393, § 2 CIT 92 (income-tax-code-art-393, p-356c3025394cc8e9456234bb) doubles the amount due as an administrative fine when the art. 55 Recovery Code payment was not made, and the King may set reduction conditions; art. 54 Recovery Code makes a principal or contractor jointly liable when the co-contractor has tax and non-tax debts at contract conclusion (and debts arising during execution, § 6), capped at 35% of the price excl. VAT (§ 4), disapplied when the withholding was correctly made at each payment (art. 55, § 4). The 35% cap in the limitation is confirmed by art. 54, § 4.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add art. 393, § 2 CIT 92 and art. 54, §§ 1, 2, 4 and art. 55, § 4 Recovery Code as LEGISLATION evidence; add the 35% cap as a quantity and the release by correct withholding as an exception.",
+          "resolutionNote": "Added art. 393 § 2 ITC 1992, Recovery Code art. 54 §§ 1, 4, 6 and art. 55 § 4; 35% cap as quantity; release by correct withholding as exception.",
+          "resolutionEvidence": ["e4", "e5", "e6", "e7", "e8", "e9"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus b f1] The claims rest on RSZ guidance only, but the archived law confirms them: art. 393, § 2 of the Income Tax Code 1992 (income-tax-code-art-393, in force 1 January 2020) doubles the amount not paid over and assesses it as an administrative fine on the offender, and lets the King set reductions; art. 54 of the Recovery Code (recovery-code-art-54) gives the tax joint liability, capped at 35% of the price excluding VAT (§ 4), for debts at contract conclusion and those arising during performance (§ 6), and art. 55, § 4 excludes it where withholding was correctly made. The limitation still says the 35% cap is 'per the register'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add art. 393 § 2 ITC 1992 and Recovery Code arts. 54-55 as evidence; replace 'per the register' with the art. 54 § 4 citation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Law evidence added; 'per the register' limitation replaced by the art. 54 § 4 citation.",
+          "resolutionEvidence": ["e4", "e6", "e7", "e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69258e4b53712e762acc1313",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39724ffff6e0abd8e3c59e11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-356c3025394cc8e9456234bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5998899fe58a59894274c8f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0ba965b5ddf336a82b0af03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee3900eb7aca95b2eaf67fd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: art. 393 § 2 ITC 1992 and Recovery Code arts. 54-55 added; 35% cap and release added.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-177442f5-965f-49d0-8615-f2000ddd5676",
+      "inputSha256": "fed9ac0668f7e60713152b64004f3a84e2f750675be6734f1decc67df67984e9",
+      "outputSha256": "80367d1c58182aa08f7a187de41c12f33b798ea4213da5ff0100c73ca6c9ae4c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The law ties the duty to the debt status at the moment of each payment ('op het ogenblik van de betaling', art. 30bis, § 4; art. 55, §§ 1-2 Recovery Code; art. 15/1, § 6 of royal decree no. 38), and the FAQ context says to consult at contract signature and before each invoice payment. The condition 'has debts as published' has no time anchor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Condition: 'The (sub)contractor has social or tax debts, as shown in the public database, at the moment of the payment.' Add law evidence (art. 30bis, § 4; art. 55 Recovery Code; art. 58 Recovery Code and art. 30bis, § 10 for the private-person exception).",
+          "resolutionNote": "Condition and timing now anchor the debt test at the moment of each payment; law evidence added including the private-person exclusions.",
+          "resolutionEvidence": ["e5", "e7", "e9", "e13", "e14", "e15"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] An obligation proposition evidenced only by RSZ guidance although the binding texts are archived: art. 30bis § 4 of the Act of 27 June 1969 (35%), art. 55 of the Recovery Code (15%) and art. 15/1, § 6 of royal decree no. 38 (15%). The law's trigger is a payment of part or all of the price to a co-contractor that has debts at the moment of that payment, with the withholding made at that payment and limited to the amount of the debts; the 'must check' duty is guidance wording, not a statutory duty (the law gives the public databases probative force). The condition 'has debts as published' omits the moment-of-payment test that Q-f4b4d169 records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite the three legal provisions; reword the action as: at each payment of part or all of the price, withhold and pay over where the co-contractor has debts at the moment of payment (35% social RSZ/fund, 15% RSVZ, 15% tax, excluding VAT, limited to the debts); mark the check-before-contract-and-payment step as guidance.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Action restated from the law: at each payment, withhold and pay over where the co-contractor has debts at the moment of payment (35% RSZ, 15% tax, 15% RSVZ, excl. VAT, limited to the debts); 'moeten nagaan' marked as guidance wording; the databases' probative force cited (Q-f4b4d169).",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-07a31f6a647d23be01194a45",
+            "p-0092b24d6492a5a0f04cfbbd",
+            "p-b318df032fa7a5a808cf9e5c"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] Art. 30bis § 4 also excludes the social withholding for a contractor that is an employer not established in Belgium, without social debts in Belgium, whose workers all hold a valid posting certificate; the scope (works in immovable property, ready-mixed concrete, and other sectors) is left as 'covered activities'.",
+          "resolution": "BOUNDED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the posted-workers exclusion and the scope of art. 30bis § 1 / art. 53 Recovery Code.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Posted-workers exclusion of art. 30bis § 4 added (e16); the scope of 'covered works' is not restated and a limitation says so.",
+          "resolutionEvidence": ["e16"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82748d2754e0597e53edb95b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e97c5d518e9031e741e504a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54dfe4105857b24085801843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: law trigger (debts at the moment of each payment) stated from art. 30bis § 4, Recovery Code art. 55, art. 15/1 § 6 RD 38; must-check marked as guidance.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-5e5dea03-dea9-439e-bda4-7d7273b4def7",
+      "inputSha256": "1289320b2d41513e453df926f393f3086e7b697ef4bed707718519c37bf33ca4",
+      "outputSha256": "f49e0c6da9eb250b47533fe87e1d19ceb5832bd912df19d85b4d02dca0ca5bf6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The action and title read 'for the tax part an attestation must be requested from FOD Financiën' as a general proof-of-consultation duty. In context (p-15bee4ef2a912785b70b9baa: 'U moet een attest aanvragen bij de FOD Financiën en de inhouding betalen met de gestructureerde mededeling die in dit attest wordt vermeld'; overview p-b2539731b4a7b85ab392e8a0), the FOD attestation belongs to paying a tax withholding that the database shows is due; the FAQ answer refers to 'de stappen die bij het fiscale luik worden vermeld'. The law gives the FOD's public database itself evidential force for arts. 54 and 55 (art. 55, § 5 Recovery Code), so no general certificate duty for proof follows from the law. The proposition omits the condition and states an obligation from guidance alone.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Action: 'Need not keep a copy or screenshot; for the social part the RSZ database has evidential value and the consultation reference can be used. For the tax part, when a withholding is due, RSZ guidance says to request an attestation from FOD Financiën and pay with its structured communication.' Add art. 55, § 5 Recovery Code (FOD database has evidential force) and art. 12, § 2 / 30bis, § 4 of the 1969 Act for the social database; mark the attestation step as guidance.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Action no longer states a general FOD certificate duty: the FOD database has probative force by law (Recovery Code art. 55 § 5); the attestation is described as the guidance's step for paying a tax withholding, with a condition, from its context (e5, e6).",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "p-2bba2ae34f1f7d38f95a79c2",
+            "p-15bee4ef2a912785b70b9baa"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/3",
+          "explanation": "[Opus a f2] e4 ('Neen.') duplicates part of e1 and adds nothing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Remove e4."
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The proposition presents 'for the tax part an attestation must be requested from FOD Financiën' as the proof requirement for the consultation. Art. 55, § 5 of the Recovery Code (recovery-code-art-55) gives FOD Financiën's public database probative force for arts. 54 and 55, as art. 30bis § 4 does for RSZ's; Q-f4b4d169 (closed) records that each database has probative force and no text requires a kept copy. The neighbouring FAQ text (p-15bee4ef2a912785b70b9baa) and the overview (p-b2539731b4a7b85ab392e8a0) show the FOD attestation serves to obtain the structured payment communication. Guidance is stated as a legal proof obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "State that for both parts the public database has probative force by law (art. 30bis § 4; Recovery Code art. 55 § 5); describe the FOD attestation as a guidance payment step that yields the structured communication; cite Q-f4b4d169 and note that RSZ/RSVZ may ask for documents afterwards.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Probative force of both databases stated from the law (art. 30bis § 4; Recovery Code art. 55 § 5); FOD attestation described as a guidance payment step; Q-f4b4d169 cited in the limitation.",
+          "resolutionEvidence": [
+            "e7",
+            "e8",
+            "e6",
+            "p-07a31f6a647d23be01194a45",
+            "p-2bba2ae34f1f7d38f95a79c2"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] Combines a permission (no copy needed), a social-part evidence statement and a tax-part step; 'obligation' kind fits only the last.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Split or reclassify as a definition/evidence proposition.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15bee4ef2a912785b70b9baa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: FOD attestation reframed as a guidance payment step; both databases have probative force by law. Minor findings (duplicate e4, atomicity) left open.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-90720c23-a27b-45e2-84ec-7ec14f0e62b7",
+      "inputSha256": "d0475f02db1a0f59f77147013b2aae1d73177e9a80619fa3957c122687129cf1",
+      "outputSha256": "d0475f02db1a0f59f77147013b2aae1d73177e9a80619fa3957c122687129cf1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/3",
+          "explanation": "[Opus a f1] e4 quotes two list items, the second of which is also e5; the action splits them correctly, but the evidence overlaps.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Trim e4 to the foreign-construction-undertaking line."
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] The list is RSZ guidance on who may be published. Art. 30bis § 3 supports the non-employer contractor or principal listed after 30 days of a registered notice for joint-liability debts (e3) and art. 15/1 of royal decree no. 38 the self-employed (e5); no archived text states the two-year deregistration window (e2) or the PDOK foreign-undertaking item (e4).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Add a limitation that the two-year window and the foreign-undertaking item have no archived legal basis.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1110af1bbcfa3b670675303f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No change; minor findings left open (not in the improvement scope)."
+    },
+    {
+      "propositionId": "lk-a306012f-a61e-44cb-8120-efdb5cc5503b",
+      "inputSha256": "55aca6a4f7330568501d10a5ab42d46b742df677d6d329761c89bd958ef7e89f",
+      "outputSha256": "55aca6a4f7330568501d10a5ab42d46b742df677d6d329761c89bd958ef7e89f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-15bee4ef2a912785b70b9baa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66f6339d9ef92c4c4a52dab9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b47ea8befe15ace3cfdb5c0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-ac6abf37-43f5-46e0-8ab2-c676aa24bb50",
+      "inputSha256": "9199e810eccbef479e1a2c6155cdc05397b417c8cfbe3bd96c3564dd8a78009b",
+      "outputSha256": "a5869bbec9a6b072aafc12e8be5782eceeeec8538cbb12a6d2ace0cdab1f7b2a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The guidance condition differs from the archived law. Social part: art. 12, § 3, second paragraph, of the Act of 27 June 1969 (social-security-act-1969, Art. 12) disregards debts for which a payment plan was obtained from RSZ or a Fund 'zonder gerechtelijke procedure noch dwangbevel' or by a final court decision, 'en het bewijs levert dat de opgelegde termijnen strikt worden nageleefd': strict compliance applies to both branches, and a plan after a writ ('dwangbevel') does not count. Tax part: art. 53 Recovery Code excludes sums under a correctly respected payment plan and debts suspended during judicial reorganisation (Code of Economic Law, book XX). The proposition requires compliance only for the court branch, omits the writ exclusion and the judicial-reorganisation case, and presents it as an exemption that 'can be granted' whereas the law says such debts are not counted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Cite art. 12, § 3 of the 1969 Act and art. 53 Recovery Code as LEGISLATION. Social: debts under a payment plan obtained without court proceedings or writ, or by a final court decision, are not counted, provided the terms are strictly respected. Tax: sums under a correctly respected payment plan and debts suspended in judicial reorganisation are not debts. Keep the RSZ wording as guidance and record the difference (documentation only, Flie reads the published status).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Law cited as LEGISLATION (art. 12 § 3 of the 1969 Act; Recovery Code art. 53): social and tax conditions stated separately, including the writ exclusion, strict compliance for both branches and the judicial-reorganisation case; RSZ wording kept as a guidance reading. The difference is not in the register: a row is needed.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-62f5b1b07e136da829f175aa",
+            "p-8bce7cf4f3abf43d13f95723"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] 'Can be exempted' suggests a discretionary grant; the law excludes such debts from the debt test.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Action: 'Such debts are not taken into account to decide whether the undertaking has debts for the withholding.'",
+          "resolutionNote": "Action uses the law's 'not taken into account / not debts'; 'kan worden vrijgesteld' attributed to guidance.",
+          "resolutionEvidence": ["e4", "e5"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] For the tax part the archived law states a different rule: art. 53, 5°, last paragraph, of the Recovery Code (recovery-code-art-53) says that sums covered by a correctly respected payment plan, and debts suspended during judicial reorganisation (Code of Economic Law book XX), are not debts for arts. 54 to 59. The guidance's 'deferral without court proceedings' / 'strictly respecting a final court decision' and its 'can be exempted' modality do not match; the judicial-reorganisation case is missing. The social-part basis is not cited and was not found in the archived texts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the Recovery Code art. 53, 5° rule for the tax part as the law in force (automatic exclusion from 'debts', payment plan and reorganisation suspension), keep the RSZ wording as guidance, and record the social-part basis as unknown.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Tax part: Recovery Code art. 53 rule added (correctly respected payment plan; judicial-reorganisation suspension). Social part: basis found in art. 12 § 3, second paragraph, of the Act of 27 June 1969 (current version; same wording from 1 January 2027), so it is not unknown.",
+          "resolutionEvidence": [
+            "e4",
+            "e5",
+            "p-62f5b1b07e136da829f175aa",
+            "p-8bce7cf4f3abf43d13f95723"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-41e4c0f75b643f196b2721e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62f5b1b07e136da829f175aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bce7cf4f3abf43d13f95723",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: law conditions (art. 12 § 3 of the 1969 Act; Recovery Code art. 53) and guidance reading shown separately; register row needed for the guidance/law difference.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c222a952-5f98-4c11-8c0d-0926ac62074e",
+      "inputSha256": "6bd0a736275c9cbe51c985b2e6be763606932664d200b3142855ac3366cf9e31",
+      "outputSha256": "08396bc47e7d3247f86874cbefc2b3ad9b03483c1f8f4221064e9102602d2439",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Exceptions are empty, but art. 30bis, § 4, fourth and fifth paragraphs, of the Act of 27 June 1969 (p-07a31f6a647d23be01194a45) provide that the § 3 joint liability is not applied when the withholding and payment were correctly made at each payment to a contractor with social debts, and otherwise amounts paid are deducted; § 10 excludes a natural-person principal for strictly private purposes. Art. 30bis, § 3 also extends liability to debts arising during execution of the contract. These change the financial consequence materially.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add exceptions: no joint liability where the 35% withholding was correctly made at each payment (art. 30bis, § 4); amounts withheld are deducted otherwise; not applicable to a natural person for private purposes (§ 10). Add a condition that debts arising during execution are also covered. Cite art. 30bis, §§ 3, 4 and 10 as LEGISLATION.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Exceptions add the § 4 release where withholding was correctly made at each payment and the § 10 private-person exclusion; quantities add the deduction of amounts paid over; condition adds debts arising during performance; law cited.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "p-2e81f493b150b2b7a3791242",
+            "p-07a31f6a647d23be01194a45",
+            "p-424476065e5497d5fae724d0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f2] The 65% cap refers to art. 402, § 4 ITC 1992 (guidance wording); the archived art. 30bis, § 3 now refers to art. 54, § 4 of the Recovery Code. The limitation flags this only as possibly outdated; the law confirms it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Quantities: '65% where the joint liability of art. 54, § 4 Recovery Code (formerly art. 402 ITC 1992) is applied to the same party.'",
+          "resolutionNote": "65% cap cites Recovery Code art. 54 § 4 (formerly art. 402 § 4 ITC 1992).",
+          "resolutionEvidence": ["e9", "e10"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 30bis of the Act of 27 June 1969 (archived) makes the joint liability inapplicable where withholding and payment were correctly made at each payment (§ 4, fourth paragraph) and deducts any sums paid over otherwise (§ 4, fifth paragraph); it also extends the liability to debts arising during performance (§ 3) and to the partners of temporary and internal partnerships, and excludes private natural-person principals (§ 10). None is recorded, and the condition limits the debts to those at contract conclusion.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the § 4 safe harbour and deduction, the debts arising during performance, the § 10 exclusion and the § 3/2 cascade, citing art. 30bis.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Safe harbour, deduction, debts during performance and § 10 exclusion added from art. 30bis; the § 3/2 cascade and the partners' liability are named in a limitation as not modelled here (separate claims).",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "p-2e81f493b150b2b7a3791242",
+            "p-07a31f6a647d23be01194a45",
+            "p-424476065e5497d5fae724d0"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f2] The 65% cap cross-reference in the law in force is art. 54, § 4 of the Recovery Code, not art. 402, § 4 ITC 1992 (art. 30bis § 3, amended by the Act of 13 April 2019, in force 1 January 2020).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Replace the cross-reference with Recovery Code art. 54 § 4.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Cross-reference replaced by Recovery Code art. 54 § 4.",
+          "resolutionEvidence": ["e9", "e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4510cd41d374c3d56a5f88c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39724ffff6e0abd8e3c59e11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: § 4 release, § 10 exclusion, debts during performance and art. 54 § 4 cross-reference added from the law.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c77637b9-2eb2-4d8a-8f4d-cc1496233ad9",
+      "inputSha256": "cf40ae6a0c7bf071249b0c06e3ff93507fa7d1dad646acd48cdc8c27d1b3d291",
+      "outputSha256": "b9777d5b0d41bc4e59b0c547334580be6f8b5f34421f56e73cc4b07cb0b26b3f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] Condition and quantity state the guidance boundary ('hoger dan 7143 euro (excl. btw)'). The instrument in force, art. 30bis, § 4, sixth paragraph, of the Act of 27 June 1969 (p-07a31f6a647d23be01194a45), reads 'hoger dan of gelijk aan 7 143,00 euro' and states no VAT basis. Register Q-e694eb3e row 25 records this as a company value with the law as default. The limitation mentions it, but the condition itself states the guidance value, contrary to D-047877e9 (default is the instrument in force; guidance never sets it).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Condition/quantity: 'Law: invoice amount equal to or higher than EUR 7,143.00 (art. 30bis, § 4), VAT basis not stated; RSZ FAQ: above EUR 7,143 excl. VAT (conflict 25, company value if built).' Cite art. 30bis, § 4 as LEGISLATION.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Condition and quantity state the law in force as default ('hoger dan of gelijk aan 7 143,00 euro', no VAT basis) and the RSZ FAQ boundary as a second reading, citing Q-e694eb3e conflict 25 (company value if built).",
+          "resolutionEvidence": ["e7", "e1", "p-07a31f6a647d23be01194a45"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] In the law the principal or contractor, on seeing a withholding duty, invites the co-contractor to present the certificate; if the co-contractor confirms higher debts or does not present it within a month, 35% of the invoice is withheld. The proposition describes only the guidance flow.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add the law's flow and the one-month consequence (art. 30bis, § 4, sixth paragraph).",
+          "resolutionNote": "Action and timing add the law's flow: payer invites the certificate; 35% of the invoice withheld if higher debts confirmed or no certificate within the month.",
+          "resolutionEvidence": ["e6", "e8", "e10"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The condition and quantity state the guidance boundary ('hoger dan 7143 euro (excl. btw)') as the rule. Art. 30bis § 4, sixth paragraph, of the Act of 27 June 1969 (law in force, archived) reads 'hoger dan of gelijk aan 7 143,00 euro' and states no VAT basis; Q-e694eb3e conflict 25 records this. Under D-047877e9 the default is the law's value (inclusive) and both readings must be shown.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Condition: invoice amount of EUR 7,143.00 or more (art. 30bis § 4; inclusive; VAT basis not stated); guidance reading: above EUR 7,143 excluding VAT; cite conflict 25. Add the law's consequence: if the co-contractor confirms higher debts or gives no certificate within a month, 35% of the invoice is withheld.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Law value (inclusive, no VAT basis) is the default; guidance reading shown; conflict 25 cited; the one-month consequence added.",
+          "resolutionEvidence": ["e7", "e8", "e1", "p-07a31f6a647d23be01194a45"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15bee4ef2a912785b70b9baa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-950a1d0cbbf0d17303d83c3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: law threshold (EUR 7,143.00 or more, VAT basis not stated) is the default; FAQ reading shown (conflict 25); law flow added.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "seconds": 1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "FAIL",
+      "kind": "OTHER",
+      "detail": "7 problems, all on lk-2b09051b, lk-309c8e54, lk-30c9c4b6, lk-66525bae, lk-66bdf050, lk-779d3696 and lk-e93bd9f2, edited in the worktree by another concurrent session whose result is not yet written; none on this package records."
+    }
+  ],
+  "effort": {
+    "toolCalls": 62
+  }
+}

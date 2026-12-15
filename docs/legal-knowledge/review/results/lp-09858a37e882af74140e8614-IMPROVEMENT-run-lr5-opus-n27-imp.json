@@ -1,0 +1,390 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-09858a37e882af74140e8614",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n27-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fdd9a563c1c0223aeb924699864084e88b10deb1",
+  "startedAt": "2026-12-11T02:36:04Z",
+  "completedAt": "2026-12-11T02:40:21Z",
+  "assigned": [
+    "lk-0751ac2f-79d3-4d63-b3c0-cc1401ffbd1e",
+    "lk-6b68e949-2db0-47b8-b717-900467974ffb",
+    "lk-8b0a87cc-42ef-4b49-a13b-c027e380c181"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0751ac2f-79d3-4d63-b3c0-cc1401ffbd1e",
+      "inputSha256": "a9b11cd4812b1cbd3f2caba4d28039cf5747300ad57175d30f48b42cd4c23681",
+      "outputSha256": "09e8e97a7b1511f22d16fa8b96ec27b9823d46e96c37252febc086e2aaf8eeb2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] The exception says the committee is not competent for undertakings assimilated to logistics-only undertakings, but omits the proviso in the same sentence of art. 1 (KB 2007-05-07/45, art. 2): 'behalve als deze activiteiten een onlosmakelijk onderdeel vormen van een productie- of handelsactiviteit'. No cited quote supports the logistics part at all: e8 quotes only the 2021 white-collar exclusion in the next sentence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add an evidence quote from p-4d46ac4c70ccc09d24e8b2dc for the logistics exclusion and state its proviso: the exclusion does not apply where the logistics activities are an inseparable part of a production or trading activity.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in p-4d46ac4c70ccc09d24e8b2dc: the logistics sentence (KB 2007-05-07/45, art. 2, in force 10-06-2007) ends 'behalve als deze activiteiten een onlosmakelijk onderdeel vormen van een productie- of handelsactiviteit'. Added verbatim quotes e10 and e11 (the latter including the 2007 amendment marker) and restated the exception with its proviso as its own item; the white-collar exclusion is a separate exception with footnote (2) (e13).",
+          "resolutionEvidence": ["e10", "e11", "e13", "p-4d46ac4c70ccc09d24e8b2dc"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] Art. 1, 3° (wooden objects for the construction industry where that is the undertaking's main activity, with the working conditions of the construction committee applying to workers fitting them) is the provision most relevant to a construction company and is not mentioned or cross-referenced; the timing claim about the 2021 change rests on footnote (1) in p-4d46ac4c70ccc09d24e8b2dc, which is not quoted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Name art. 1, 3° in the action or link the separate border proposition; add the footnote '(1)<KB 2021-03-28/03, art. 1, 006; Inwerkingtreding : 01-04-2021>' as evidence for the timing.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 1, 3° (p-44b867ececa1090eb17ca268) quoted as e14/e15 and stated in the action with its main-activity condition and the construction working conditions for fitters, cross-referenced to lk-54a13d0e; footnote (1) of the 2021 decree quoted as e12 for the timing.",
+          "resolutionEvidence": ["e14", "e15", "e12", "p-44b867ececa1090eb17ca268"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Art. 1, 3° (p-44b867ececa1090eb17ca268) puts making wooden objects for the building trade under this committee only where that is the undertaking's main activity, and applies the construction committee's working conditions to workers fitting those objects. This is the item most relevant to a construction company and is not in the 'among them' list.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add art. 1, 3° with its main-activity condition and the proviso that construction working conditions apply to the fitters, or reference the separate border proposition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as reviewer a f2: art. 1, 3° added to the action with its condition and proviso, quoted verbatim (e14, e15).",
+          "resolutionEvidence": ["e14", "e15", "p-44b867ececa1090eb17ca268"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] The logistics exclusion (KB 2007-05-07, p-4d46ac4c70ccc09d24e8b2dc) has no quote of its own (e8 covers only the white-collar exclusion of 2021) and leaves out its exception: 'behalve als deze activiteiten een onlosmakelijk onderdeel vormen van een productie- of handelsactiviteit'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Quote the logistics sentence from p-4d46ac4c70ccc09d24e8b2dc and add 'unless these activities are an inseparable part of a production or trading activity'; date the white-collar exclusion 1 April 2021 (footnote 2).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as reviewer a f1: logistics exclusion quoted (e10, e11) with its proviso; white-collar exclusion dated 1 April 2021 by footnote (2) (e13).",
+          "resolutionEvidence": ["e10", "e11", "e13", "p-4d46ac4c70ccc09d24e8b2dc"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a74c224de0380077f9dbcac7",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-44b867ececa1090eb17ca268",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6053895cd1aba1a1757b0c7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d46ac4c70ccc09d24e8b2dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8326da865d05c730c1d7cff0",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-23ee5baef45aabfe2937b550",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f738530bc066ed30459a3480",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c51e3a6f54f56908317daf9c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current Justel consolidation of the scope decree after the archived update (amendments after the archived date not verified)",
+        "Royal decree of 18 May 1973 amendments after 1 April 2021: not verified",
+        "Royal decree of 28 March 2021 amending the 1973 decree: not archived; the 2021 dating rests on Justel footnotes"
+      ],
+      "notes": "Both reviews upheld from p-4d46ac4c and p-44b867ec; reviewer a's MAJOR is right that the proviso was missing and uncited. Formal review reset to null (bound the old digest)."
+    },
+    {
+      "propositionId": "lk-6b68e949-2db0-47b8-b717-900467974ffb",
+      "inputSha256": "ede53db7bfeafef11b4435432747c134828683616fd028f9d30a138159aece8f",
+      "outputSha256": "1902a1173d44750c3d48f089bca8ec1272ebac5608b68e6274e14b2a82abf9f9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Art. 49 as replaced (p-c63f90f97839e0e02b7b7316) states 'De bovenstaande berekeningswijze laat het recht van de werkgever om een werkelijke inhouding per verlofdag toe te passen onverlet.' The proposition presents the flat 90% deduction as the only method and omits the employer's right to apply an actual deduction per holiday day, which changes the amount paid.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add as an exception or alternative: the employer may instead apply an actual deduction per holiday day (art. 49, fifth paragraph as replaced), with a quote.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 49 as replaced (p-c63f90f97839e0e02b7b7316) and the archived consolidated royal decree of 30 March 1967, art. 49 (p-56987bf24b6df849c53404e2, footnote KB 2023-09-28/06, art. 3, in force 01-01-2023) both say 'De bovenstaande berekeningswijze laat het recht van de werkgever om een werkelijke inhouding per verlofdag toe te passen onverlet.' Added as e6/e7, stated in the action and as an exception.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e10",
+            "p-c63f90f97839e0e02b7b7316",
+            "p-56987bf24b6df849c53404e2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "[Opus a f2] The second timing item (inform the worker of the calculation method on hiring or at the first holiday request) comes only from the article-by-article commentary of the report to the King (p-26112325693922c2284629b5). The operative art. 49 as replaced requires the employer to give a detailed overview only 'op diens verzoek' (on the worker's request). Listing the report's broader duty as a timing element of this financial rule presents non-binding commentary as part of the obligation, and the binding on-request rule is not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Remove the report item from timing; if kept, move it to limitations as non-binding commentary that goes beyond the decree, and state the binding rule: a detailed overview on the worker's request (art. 49 as replaced; see lk-c5c5acb5).",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified: the operative art. 49 says 'De werkgever stelt de bediende, op diens verzoek, ...' (e8); the 'bij de indiensttreding ... of bij zijn eerste vakantieaanvraag' sentence is only in the article-by-article commentary of the Report to the King (p-26112325693922c2284629b5), whose own last paragraph repeats 'op diens verzoek'. timing[1] now states the binding on-request duty and keeps the report's sentence (e5) only as labelled, non-binding guidance that is not an employer duty.",
+          "resolutionEvidence": [
+            "e8",
+            "e5",
+            "p-c63f90f97839e0e02b7b7316",
+            "p-26112325693922c2284629b5"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f3] Art. 49 as replaced also treats overpaid single holiday pay as a cash advance under art. 23 of the Wage Protection Act, which bounds recovery; not mentioned or linked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a reference to the cash-advance rule and to lk-8b0a87cc.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the last paragraph of art. 49 as replaced (overpaid single holiday pay is a cash advance under art. 23 of the Act of 12 April 1965) as e9 to timing[0], with a cross-reference to lk-8b0a87cc.",
+          "resolutionEvidence": ["e9", "p-c63f90f97839e0e02b7b7316"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Art. 49 as replaced (p-c63f90f97839e0e02b7b7316; also in the archived consolidated royal decree of 30 March 1967) says: 'De bovenstaande berekeningswijze laat het recht van de werkgever om een werkelijke inhouding per verlofdag toe te passen onverlet.' The proposition presents the flat 90% deduction as the only method. The employer may instead deduct the actual amount per holiday day.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception, quoted from p-c63f90f97839e0e02b7b7316: the flat method does not affect the employer's right to apply an actual deduction per holiday day.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as reviewer a f1; the consolidated 1967 decree is archived (text updated to 18-10-2023) and quoted as e7.",
+          "resolutionEvidence": ["e6", "e7", "p-56987bf24b6df849c53404e2"]
+        },
+        {
+          "id": "f5",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "explanation": "[Opus b f2] The second timing item comes from the article-by-article commentary of the Report to the King (p-26112325693922c2284629b5): 'Bij de indiensttreding ... of bij zijn eerste vakantieaanvraag informeert de nieuwe werkgever'. The operative art. 49 instead obliges the employer to give a detailed overview 'op diens verzoek' (on the worker's request). Stating the report's proactive duty as an employer step treats guidance as an obligation and contradicts the binding text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Remove timing[1]. If kept, move it to limitations as a non-binding report statement and point to the binding on-request duty in art. 49 (see lk-c5c5acb5-ac16-4274-b895-3655b20c7bb8).",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same as reviewer a f2: report statement kept only as labelled guidance; binding on-request duty stated (e8).",
+          "resolutionEvidence": ["e8", "e5", "p-26112325693922c2284629b5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c63f90f97839e0e02b7b7316",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfcf92a98e2e2a957f464807",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b4ebe04115c3db58f1b9e17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26112325693922c2284629b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea508dfe678e3cd1c68b9b26",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later consolidated versions of the royal decree of 30 March 1967 after 18 October 2023",
+        "Royal decree of 30 March 1967 (annual holidays), consolidated arts. 15, 38, 39, 46 to 49 as currently in force: not archived; only the amending decree of 28 September 2023 was read"
+      ],
+      "notes": "Both MAJOR findings upheld from art. 49 as replaced and the archived consolidated 1967 decree. Formal review reset to null."
+    },
+    {
+      "propositionId": "lk-8b0a87cc-42ef-4b49-a13b-c027e380c181",
+      "inputSha256": "e1e09feab1a0205173ef48c9e62a8e015510b7ac31b46d63e1f619ae3cb5588e",
+      "outputSha256": "2f850a33c46c0472b2d15045120a1c1584dbbb974b2cb775d62a4aa6e46530e4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The spreading over two months and the express-agreement exception come only from the report to the King (p-9b4ebe04115c3db58f1b9e17, p-26112325693922c2284629b5), yet they remain in the action, exceptions and quantities ('spread over two months' is unlabelled in quantities). They are not in arts. 48 and 49 as replaced nor in art. 23 of the Wage Protection Act, and the consent exception departs from art. 23, whose one-fifth cap per payment yields only for fraud or voluntary departure before settlement of the 3° indemnities, not for the worker's agreement. Under D-047877e9 the commentary is not a value and cannot set the default; the title also attributes the one-fifth limit, which binds through art. 23, to the report.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e6", "e7", "e8"],
+          "proposedCorrection": "Retitle on the binding rule (overpaid single holiday pay is a cash advance; total deductions at most one fifth of the cash pay due at each payment, net of tax and social-security deductions, art. 23); move the two-month spreading and the consent exception out of action, exceptions and quantities into limitations as non-binding commentary that differs from art. 23; record the difference as a documentation-only row under Q-e694eb3e (Flie computes no holiday pay).",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified: arts. 48 and 49 as replaced (p-bd6827b9b3b661ca8f3fab1f, p-c63f90f97839e0e02b7b7316; consolidated p-56987bf24b6df849c53404e2) contain only the cash-advance rule; art. 23 of the archived Wage Protection Act (p-3f69170cd77c1eb8dee69627) caps the total of its deductions at one fifth of the cash pay due at each payment, net of tax, social-security and supplementary-benefit deductions, and lifts the cap only for fraud or voluntary termination before settlement of the 3° compensation. The two-month spreading and consent exception appear only in the Report to the King (p-9b4ebe04115c3db58f1b9e17, p-26112325693922c2284629b5). Title, actor, action, exception and quantity restated on art. 23 and arts. 48/49; the report's points kept only as a labelled second, non-binding reading in the action, with art. 23 as the default under D-047877e9. Flie computes no holiday pay, so the difference changes no behaviour (documentation only); the register was not edited.",
+          "resolutionEvidence": [
+            "e5",
+            "e9",
+            "e10",
+            "e6",
+            "e7",
+            "e11",
+            "e12",
+            "e13",
+            "e2",
+            "e3",
+            "p-3f69170cd77c1eb8dee69627",
+            "p-c63f90f97839e0e02b7b7316",
+            "p-9b4ebe04115c3db58f1b9e17"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus a f2] Art. 23 lifts the one-fifth limit also where the worker voluntarily ended the employment before settlement of the 3° indemnities; and the net-of-deductions base is in art. 23 itself, not only 'per the report'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Quote the full last paragraph of art. 23 and attribute the net base to art. 23.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Exception now states both cases of art. 23's last paragraph (fraud; voluntary termination before settlement of the art. 23, first paragraph, 3° compensation), quoted e8 and e13; the net base is attributed to art. 23 itself (e12).",
+          "resolutionEvidence": ["e8", "e13", "e12", "p-3f69170cd77c1eb8dee69627"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f1] The quantity says 'spread over two months' without the report-only qualifier that the action and the exception carry. It also attributes the 'after tax, social security and supplementary-benefit deductions' basis to the report, although art. 23, last-but-one paragraph, of the archived Wage Protection Act states it. The one-fifth cap also applies to all art. 23 deductions together, not to the holiday recovery alone.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e7"],
+          "proposedCorrection": "Write the quantity as: at most one fifth of the cash pay due at each payment, after tax, social-security and supplementary-benefit deductions, for all art. 23 deductions together (art. 23). Mark the two-month spreading as stated only in the report, not binding.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Quantity rewritten on art. 23 alone (e7, e11, e12): one fifth of the cash pay due at each payment, net of tax, social-security and supplementary-benefit deductions, for the total of art. 23 deductions; the two-month spreading removed from the quantity and kept only as the labelled report reading in the action.",
+          "resolutionEvidence": ["e7", "e11", "e12", "p-3f69170cd77c1eb8dee69627"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd1f6f19fab35994cfa9c27f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b4ebe04115c3db58f1b9e17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26112325693922c2284629b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea508dfe678e3cd1c68b9b26",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-455d52c16fc22e8f99cfd63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6820c2ee390f9b19f28d8d95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0404465a7ac9a9661b7e265c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd6827b9b3b661ca8f3fab1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c63f90f97839e0e02b7b7316",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60af25f9313e0b864898ba9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f69170cd77c1eb8dee69627",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b75928abddb5d21c000b01",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later consolidated versions of the royal decree of 30 March 1967 after 18 October 2023",
+        "Royal decree of 30 March 1967 (annual holidays), consolidated arts. 15, 38, 39, 46 to 49 as currently in force: not archived; only the amending decree of 28 September 2023 was read"
+      ],
+      "notes": "Arbitration: reviewer a's MAJOR AUTHORITY upheld over b's MINOR, because the report's spreading and consent exception shaped the title, exception and quantity and the consent exception departs from art. 23. Art. 23 is archived (wage-protection-act-1965). A documentation-only row under Q-e694eb3e is warranted (guidance vs art. 23; no Flie behaviour); register not edited."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "OTHER"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  },
+  "notes": "Claim fence 273. Edited only lk-0751ac2f, lk-6b68e949 and lk-8b0a87cc; no splits; register and proposition navigation index not edited."
+}

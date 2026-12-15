@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6216967efb752952ee96207e",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-fin4-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0af78913f5eb5ea5a6417f2c6660670f2a33d628",
+  "startedAt": "2026-12-11T23:57:33Z",
+  "completedAt": "2026-12-11T23:58:17Z",
+  "assigned": ["lk-665d13f9-75c6-4b88-9208-f98b4789adad"],
+  "items": [
+    {
+      "propositionId": "lk-665d13f9-75c6-4b88-9208-f98b4789adad",
+      "inputSha256": "3d0e909cf64c31228baf7e814058eac132645e9f6752152fa5fc1bf1c9708a4a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cfaff2a37f76a6460d4616f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a99b168a2919a52ecd8190b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4450aeb3965c931ea249e7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b092572db96f23784b2c0091",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c89aff7b2fd61f0b81d33df1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fcebdeac8779e3b4ee6eb8d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa56dc47560e88587ecd0d80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b03c2375566a5d3c82f5fb81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d745bfdae347ea85bedc3c90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a8be6dfb13e8b591321e4e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-057d70cc8161df5b2bdd5efd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac4ba102efbf7ce21290d173",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-366ffa492b817df8c66ea865",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46afd83410b5a3d2fc87313c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c44e5eada698716c7a4b1b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e5aac4d47f95483a12904da",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) No 813/2013 (not archived)",
+        "Regulation (EU) No 206/2012 (not archived)",
+        "EN 14511 (not archived, paid standard)",
+        "RESCERT scheme / Energy Decree art. 8.5.1 (not read)",
+        "Single-desk decree of 4 February 2022, art. 3 (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "3d0e909cf64c31228baf7e814058eac132645e9f6752152fa5fc1bf1c9708a4a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish contractor installing a heat pump in a non-residential building signs this certificate; the record is correctly limited to applications made 1 July 2025 to 28 February 2026.",
+        "blind": true
+      },
+      "notes": "Verified against archived decree of 26 June 2025 (art. 3, 1 deg a, c, d, f, g, h, i 10-16; art. 7; art. 8; annex 2 table incl. COP/2.5 only for air-air >12 kW, 813/2013 and 206/2012 footnotes, 110% hybrid package label with solar-thermal exclusion), decree of 25 February 2026 (Datum 2026-02-25; art. 7 repeal, art. 8 applications before 1 March 2026, art. 9 in force 1 March 2026), 2022 last version art. 3, 2 deg, d) PV condition, form MVP-01-220630 and category page. Values, dates, article numbers and form-vs-decree differences are stated correctly; limitations disclose unread EU regulations and EN 14511. No edit needed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19.9,
+      "detail": "run once by the orchestrator at 0af78913f5eb5ea5a6417f2c6660670f2a33d628 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.1,
+      "detail": "run once by the orchestrator at 0af78913f5eb5ea5a6417f2c6660670f2a33d628 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 11
+  }
+}

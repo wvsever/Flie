@@ -1,0 +1,429 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0e623060e7cea53112593b0b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n31-h-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "038c4b51e3106acc245dda94f47fbd5b07a5c7ed",
+  "startedAt": "2026-12-11T16:36:58Z",
+  "completedAt": "2026-12-11T16:40:04Z",
+  "assigned": [
+    "lk-102a9f81-895e-4602-84de-ee6d79426188",
+    "lk-4483fae1-ff83-45e7-ac26-cd2f30a5bf56",
+    "lk-d29c1a7d-ca66-41bd-9c57-61958c5a0ce6",
+    "lk-df949b75-ce32-4c92-a549-4d69ebc50011",
+    "lk-f82ea037-9697-4344-ae9c-89892ed720d8",
+    "lk-f8f2ee0f-bfc9-46d6-ad1c-09fd3e149665"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-102a9f81-895e-4602-84de-ee6d79426188",
+      "inputSha256": "f827b37ecfef68e4d49c93183b216865fbf961a73e9c1cab0e97f438cbefceee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cf818ff501e3fafd31dd7e68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3c30e0afaa2c1d78b199278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f42677b1622f9fd40545a7c3",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f4c6929ca011b4ef39afadf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a31f939d7d7e2cf30e8639c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-123d59093f571f0d98029c3f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending act behind the Codex future versions with publisher start 3000-01-01 (not archived); commencement unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "f827b37ecfef68e4d49c93183b216865fbf961a73e9c1cab0e97f438cbefceee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the permit applicant, which a construction company is when it applies itself (developer, design-and-build); future text with unknown commencement, correctly marked as not current law.",
+        "blind": true
+      },
+      "notes": "Diffed current art. 5.4.1 (v1455665) against future v1513604 from the archive: the only change is art. 81 -> art. 87 in exemption 6 deg, as the record says. Current art. 81 par. 1 and future art. 87 par. 1 of the Permit Decree define the regularisation permit in identical words (p-87cb5851, p-f3c30e0a). Conditions cumulative ('en'), 'louter' preserved, commencement kept unknown."
+    },
+    {
+      "propositionId": "lk-4483fae1-ff83-45e7-ac26-cd2f30a5bf56",
+      "inputSha256": "fc8d33291c58208d0c9a688ab373b13f47ca698cad90b627014050b7bd35ca5d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 5.4.9, second paragraph (p-7eabe0505115ef06a717755c, version from 1 January 2023) and art. 5.4.17, second paragraph (p-900af9c7c772191bdd534479) provide that the agency or recognised heritage municipality is deemed to have taken acknowledgement ('geacht akte te hebben genomen') when the fifteen-day term is exceeded. The condition speaks only of a note 'acknowledged under art. 5.4.9/5.4.17' and the negative scenario mentions refusal, so a reader may miss that a tacitly acknowledged note also triggers the deeming. The agency may also attach conditions in the acknowledgement (same paragraphs), which the record mentions as not researched.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the condition: 'including a note deemed acknowledged because the agency or recognised heritage municipality did not respond within fifteen days (art. 5.4.9, second paragraph; art. 5.4.17, second paragraph)', citing those passages.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-807c5b5f940d34543805490c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c346ea6f00868d0223edb87c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78768a8689465dd99a200a69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7eabe0505115ef06a717755c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-900af9c7c772191bdd534479",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fc8d33291c58208d0c9a688ab373b13f47ca698cad90b627014050b7bd35ca5d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "An earth-moving or construction company carrying out works described in an acknowledged note relies on the deeming; the record keeps the unresolved scope of 'de werken' explicit.",
+        "blind": true
+      },
+      "notes": "Quote exact; second sentence correctly separated from the grantor's duty (lk-df949b75). Art. 5.4.9 fourth paragraph summary verified. Future version identical. Uncertainty about the reach of 'de werken' properly preserved rather than resolved."
+    },
+    {
+      "propositionId": "lk-d29c1a7d-ca66-41bd-9c57-61958c5a0ce6",
+      "inputSha256": "d24b3920e6c3713f9fffce10b4b8df27e83d42b8108c64b8f02ac11c4c14c2e1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation calls the reuse rule 'art. 5.4.1, fourth paragraph'. In the archived Codex text (legal-sources JSON, ArtikelVersies/182) paragraphs are separated by blank lines: first = situations 1-3, second = land without cadastral number, third = exemptions 1-9 (confirmed by 'In het derde lid wordt verstaan'), fourth = 'De Vlaamse Regering kan de nadere regels voor deze vrijstellingen bepalen.', fifth = reuse of an acknowledged note, sixth = definition. The reuse rule is the fifth paragraph.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "Replace 'art. 5.4.1, fourth paragraph (reuse of an already acknowledged note' with 'art. 5.4.1, fifth paragraph (reuse of an already acknowledged note'; mention the fourth paragraph (delegation to the Flemish Government for the exemptions).",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/4",
+          "explanation": "'vernieuwbouw' is rendered as 'new construction replacing existing buildings', which reads like full demolition and rebuilding (herbouw). The Decree does not define the term and the archived texts were not shown to define it; a looser gloss avoids overstating the exemption's scope. Impact is limited because the exemption also requires no additional permit-bound soil intervention, and the Dutch term is kept.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Translate as 'alteration works or renovation-rebuild works (verbouwingswerken of vernieuwbouw; the latter term is not defined in the Decree)'.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d887400c37a314050e1a07d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-949e318595c906f4f5fefea2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3265583087cc27982e4b2f8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-855eb990a7ed614d6472ab4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb84cc4a554a6b08d51e4faa",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e262affa7c0a5adcb7319a23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cbfb509860fc3fa49aebb6b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-95941c6eabb820cc45d941a7",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-c9270579c13eed2df6674696",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-15112970e2b09bb85b733f6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c76b200a7d9d339d7e7a9254",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Established inventory of archaeological zones and list of protected archaeological sites",
+        "Agency GIS layers (areas without expected heritage; municipal exemptions)",
+        "Municipal regulations under exemption 9 deg",
+        "Date of first entry into force of art. 5.4.1 (for Government Decree art. 13.3.10)"
+      ],
+      "attestation": {
+        "propositionSha256": "d24b3920e6c3713f9fffce10b4b8df27e83d42b8108c64b8f02ac11c4c14c2e1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds the applicant for an urban-planning permit, which a construction company is when it applies itself; otherwise its client, as the record states.",
+        "blind": true
+      },
+      "notes": "All 18 quotes match the archived current version. Situations are alternative, conditions within each cumulative; thresholds inclusive ('of meer') and exemption thresholds exclusive ('minder dan') correctly kept. Government Decree arts. 5.4.1, 5.4.1/1, 13.3.10 and Decree art. 10.3.1 verified. Non-split of the nine exemptions is justified: one actor, one trigger set, one consequence; the future change to 6 deg is split out."
+    },
+    {
+      "propositionId": "lk-df949b75-ce32-4c92-a549-4d69ebc50011",
+      "inputSha256": "aed2128cdd5e3f9eddd4be2d1999d0e832ae83495b7649a7fbd411e232d9ff37",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The obligation binds only the permit-granting authority; no construction company is its addressee. A company is affected only indirectly, as holder of (or contractor under) a permit carrying the condition. The record says this in a limitation marked as inference, but the relevance classification should make clear that this is not an obligation of the company.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in the relevance limitation: 'No construction-company obligation: authority-only duty; indirect effect through the permit condition binding the permit holder.'",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-807c5b5f940d34543805490c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d887400c37a314050e1a07d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e262affa7c0a5adcb7319a23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c346ea6f00868d0223edb87c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78768a8689465dd99a200a69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb84cc4a554a6b08d51e4faa",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ef9588df22ca4bfffe325d9b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "aed2128cdd5e3f9eddd4be2d1999d0e832ae83495b7649a7fbd411e232d9ff37",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty is addressed to the permit-granting authority; a construction company is affected only indirectly through permit conditions.",
+        "blind": true
+      },
+      "notes": "Paragraph references verified against the archived JSON: art. 5.4.1 third paragraph = exemption list; art. 5.4.2 fourth = exemptions, fifth = adjustment of subdivision permit under arts. 85-86. Future version paragraphs 1-2 identical."
+    },
+    {
+      "propositionId": "lk-f82ea037-9697-4344-ae9c-89892ed720d8",
+      "inputSha256": "372494d59f72c1bed0dd3459fef215294f982b2fd6bf8d0219b67b76988e2bf3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 5.4.4, third paragraph is addressed to the permit-granting authority ('De verlener ... kan ... alleen maar een beslissing nemen'); the applicant's delivery is a condition of the authority's power to decide, and the applicant's own duty to deliver is in (future) art. 5.4.3, third paragraph (p-f4c6929ca011b4ef39afadf6). The title states this correctly, but the actor/action fields recast it as an applicant duty with the deadline 'before the permit is granted', which differs from the applicant's actual deadline (before the decision period expires, future Permit Decree art. 37, par. 2). The timing entries mitigate this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Actor: the permit-granting authority in first or last administrative instance. Action: may decide on an application with a notified archaeology note within the periods of arts. 34 and 62 only if the applicant has delivered the acknowledgement before the permit is granted. Mention the applicant's effect (refusal under future art. 37, par. 2) as consequence.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-512517ad10fca0575061b2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8272a3f5438c0494b1c7ab2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a31a067aac3eccf5e125fa3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4c6929ca011b4ef39afadf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58bf64f399030bf743c535d0",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-4e5298d1066d0bf71a7927ce",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a678cfcebd14c953e7fb94f9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5f4c07a122b6062643a89a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30734181c74f29637e8abf3f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-311fed2871f52784174f0792",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending act behind the Codex future versions with publisher start 3000-01-01 (not archived); commencement unknown"
+      ],
+      "attestation": {
+        "propositionSha256": "372494d59f72c1bed0dd3459fef215294f982b2fd6bf8d0219b67b76988e2bf3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Affects a construction company when it is itself the permit applicant (refusal if the acknowledgement is late); future text with unknown commencement, kept as not current law.",
+        "blind": true
+      },
+      "notes": "Diff current vs future art. 5.4.4 confirmed: only the third-paragraph cross-references change. Future Permit Decree arts. 34 par. 1 and 62 (sixty days with extensions), 37 par. 2 and 62 third paragraph verified."
+    },
+    {
+      "propositionId": "lk-f8f2ee0f-bfc9-46d6-ad1c-09fd3e149665",
+      "inputSha256": "ae296caaa51014348ee0439529ceff8271d92cae15f5f573a9c1abfeca1d5ae7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title and the version limitation call the reuse rule 'art. 5.4.1, fourth paragraph'. The archived Codex text (legal-sources JSON, ArtikelVersies/182 and ToekomstigeArtikelVersies/2) separates paragraphs by blank lines: the third paragraph is the exemption list (confirmed by 'In het derde lid wordt verstaan'), the fourth is 'De Vlaamse Regering kan de nadere regels voor deze vrijstellingen bepalen.', and the reuse rule is the fifth paragraph. The quotes themselves are exact.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace 'fourth paragraph' with 'fifth paragraph' in the title and in the version limitation.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says the archive does not show section and subsection headings so 'onderafdeling 7' could not be confirmed. The archived JSON (legal-sources/flemish-heritage-decree-2013.json) does carry the heading 'Onderafdeling 7 Procedure bij de onmogelijkheid of de onwenselijkheid om voorafgaand aan het aanvragen van de vergunning een archeologisch vooronderzoek met ingreep in de bodem uit te voeren', containing arts. 5.4.12 to 5.4.19 (not 5.4.12 to 5.4.17 as guessed).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State that subsection 7 (procedure where preliminary research with soil intervention before the application is impossible or undesirable) comprises arts. 5.4.12 to 5.4.19 in the archived Codex structure.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d887400c37a314050e1a07d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb84cc4a554a6b08d51e4faa",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e262affa7c0a5adcb7319a23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf818ff501e3fafd31dd7e68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ae296caaa51014348ee0439529ceff8271d92cae15f5f573a9c1abfeca1d5ae7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns the permit applicant, which a construction company is when it applies itself; contractors are affected on phased projects.",
+        "blind": true
+      },
+      "notes": "Substance correct: cumulative conditions (same parcels AND matching soil intervention), excavation/report prerequisites. Only the paragraph locator and the subsection statement need an edit."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.3,
+      "detail": "run once by the orchestrator at 038c4b51e3106acc245dda94f47fbd5b07a5c7ed for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.2,
+      "detail": "run once by the orchestrator at 038c4b51e3106acc245dda94f47fbd5b07a5c7ed for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

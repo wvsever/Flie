@@ -1,0 +1,433 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-78192d43e2a58f8e5fc1c77a",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w5p52-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4fa7e800d88518a050a3980656499f58d63c5176",
+  "startedAt": "2026-12-12T00:12:48Z",
+  "completedAt": "2026-12-12T00:15:21Z",
+  "assigned": [
+    "lk-29e349ed-9058-46d9-b9e7-bf8926cee4be",
+    "lk-c0fe1091-ab57-4673-82f8-90c6bcf65f53",
+    "lk-c22c285b-037f-49e7-a6b1-a942e23e4bd5",
+    "lk-d4e8a11a-f733-4494-a923-8320d15de70b",
+    "lk-77b1d2b0-fd0b-4430-ad48-62972250ecde",
+    "lk-c9bcbdb4-8936-4522-8434-3b2cf0e07ba1",
+    "lk-d44b074c-8444-458d-be65-07d7493c2c86",
+    "lk-d62da0e5-763b-435a-9863-50f8a1043969"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-29e349ed-9058-46d9-b9e7-bf8926cee4be",
+      "inputSha256": "a5ef1fe0ece398b515b8004cabbd580fd763af9dfb2b2a3513aee88dac80b789",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The Act of 4 January 1974 art. 15 (public-holidays-act-1974, archived) releases the employer wholly or partly from paying holiday pay in sectors with a fund for security of subsistence, to the extent a generally binding CAO charges the fund with that obligation (unless the King designates other institutions). Construction (PC 124) has such a fund. The title and actor state flatly that 'the employer still pays'; the record does not mention this cross-instrument release. No archived PC 124 CAO charging the fund with post-contract holiday pay was found, so this is a limitation to add, not a demonstrated error.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation: 'Act of 4 January 1974 art. 15: where a generally binding CAO charges a fund for security of subsistence with the holiday pay, the employer is released to that extent; whether a PC 124 agreement does so for art. 14 holidays was not checked.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a3a0aea0b02f5cc1199aad9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eaa5a941b4d0181223921aff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8644b7f4f5d8ce5d4fd1e20e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees of 23 March 1989 and 25 May 1999 amending art. 14 (not archived)",
+        "PC 124 generally binding agreements on public-holiday pay by the Fund for Security of Subsistence (not identified in the archive)"
+      ],
+      "attestation": {
+        "propositionSha256": "a5ef1fe0ece398b515b8004cabbd580fd763af9dfb2b2a3513aee88dac80b789",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 14 applies to any employer bound by the public-holidays rules, including a Belgian construction employer whose employment contract with a worker ends.",
+        "blind": true
+      },
+      "notes": "Art. 14 claims, 14/30-day windows, service conditions, serious-cause and strike carve-outs and new-employer stop all match the archived text. Act of 4 January 1974 art. 15 (Fund for Security of Subsistence may take over the pay under a binding CAO) is not mentioned; MINOR."
+    },
+    {
+      "propositionId": "lk-c0fe1091-ab57-4673-82f8-90c6bcf65f53",
+      "inputSha256": "36a6c1bb204fc5136e1e2a7ecdb7580a518da11d7e4f1106f5aa694d5e000159",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c1350d64abdc0d32c40f32d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e799380183306ec5f30bb9b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db7e52db2677454f22c87610",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b339fa4ead9d3403e6bd58c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc4c193a9bbd16927ad85d89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8d77d7092eecf5d04fad503",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bb3f827087fe27af07f8232",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 9 January 1975 inserting the lock-out ground (not archived); current successors of the 1963 unemployment decree and 1973 credit-hours Act not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "36a6c1bb204fc5136e1e2a7ecdb7580a518da11d7e4f1106f5aa694d5e000159",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 10-11 apply to every employer and worker under the public-holidays rules, including construction workers absent around a public holiday.",
+        "blind": true
+      },
+      "notes": "Eight justification grounds, the 12-day cap with CAO extension and the warning deadline (day before / day of return) match art. 11; art. 10 consequence correctly cited. Successor laws for 7-8 are bounded in limitations."
+    },
+    {
+      "propositionId": "lk-c22c285b-037f-49e7-a6b1-a942e23e4bd5",
+      "inputSha256": "cbb507ad1e0e021bd243bd0c0f1bc1fe7203d2c971f73478bc797493e811f7a9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fce5811fb01679579b25d22f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4be8c88b9873a8fc07ccee37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-281b12b68ebb9a0235507e31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc4c193a9bbd16927ad85d89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8d77d7092eecf5d04fad503",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bb3f827087fe27af07f8232",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cbb507ad1e0e021bd243bd0c0f1bc1fe7203d2c971f73478bc797493e811f7a9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction employer only where workers are paid by the piece or by the task; the condition is explicit in the title.",
+        "blind": true
+      },
+      "notes": "Four-week earnings divided by days worked, the King's power for other methods and the home-worker rules match art. 5; art. 2 context (premiums, benefits in kind, year-end premiums excluded) is pointed to in limitations."
+    },
+    {
+      "propositionId": "lk-d4e8a11a-f733-4494-a923-8320d15de70b",
+      "inputSha256": "9181b4d9f9c9e40f75e54f935746362eeb8e7fc92ef0e6d11ab18afe6de518ee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0c05b3c83652a755e4414404",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b3a1692cbb2a2497a896fb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1350d64abdc0d32c40f32d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc4c193a9bbd16927ad85d89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8d77d7092eecf5d04fad503",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bb3f827087fe27af07f8232",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9181b4d9f9c9e40f75e54f935746362eeb8e7fc92ef0e6d11ab18afe6de518ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers of employees paid wholly or partly by commission, e.g. office or sales staff of a construction company; not to site workers on hourly pay.",
+        "blind": true
+      },
+      "notes": "Divisor 25, 20% uplift for five-day week applied to cases 1 and 2 only, month-of-hire rule, exclusion of incomplete or low months and of bonuses/end-of-year premium all match art. 8; consistent with art. 2."
+    },
+    {
+      "propositionId": "lk-77b1d2b0-fd0b-4430-ad48-62972250ecde",
+      "inputSha256": "1978850ea89fafc56a98afa31f466cf016c6d5837b2125791c94446a6d92468b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c94e7c80b503d64e1dd8b522",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14076ff1293f4eedae72d238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20dca576856104e5d0c74265",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 12 August 2000 (art. 170) amending art. 6 (not archived); current RSZ instructions on how the 2.6% is integrated in PC 124 contribution codes not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "1978850ea89fafc56a98afa31f466cf016c6d5837b2125791c94446a6d92468b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree no. 213 art. 1 limits it to employers under the Joint Committee for Construction and their manual workers.",
+        "blind": true
+      },
+      "notes": "2.6% of wages raised to 108%, Q4 previous year plus Q1-Q3, quarterly collection with social security contributions, transfer to the Fund, declaration of art. 5 flat-rate wages and applicability of collection rules match art. 6. Historical rates and the 1985-86 CAO carve-out are correctly treated as historical. No later amendment found in archived 2026 acts."
+    },
+    {
+      "propositionId": "lk-c9bcbdb4-8936-4522-8434-3b2cf0e07ba1",
+      "inputSha256": "8af116d350d6e4e5bca6e396ba7b9c6975571d627ee476f76fca864c40c7b6f7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6db6d9cfe8a30502780155aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6b99715eb9397849c7d7684",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec7a6f5d7af3d6827faa1955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c94e7c80b503d64e1dd8b522",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6a960a2b8d164dbc8397e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6abca1e49b4b060d49b716c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-011b65d5711e77fdf19fa14b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ba80df940dd8236e42b830c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4655a331c9706d5497f381e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f3cf7a65a691c3402f999da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23188aa46b3355190fdeb038",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amendments to royal decree no. 213 after 10 January 2022 not checked beyond the archived Acts of 18 May 2026, which do not amend it"
+      ],
+      "attestation": {
+        "propositionSha256": "8af116d350d6e4e5bca6e396ba7b9c6975571d627ee476f76fca864c40c7b6f7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree no. 213 art. 1 limits it to PC 124 employers and their manual workers; Social Penal Code art. 156 sanctions breaches.",
+        "blind": true
+      },
+      "notes": "Ban, the two exceptions (Labour Act art. 12 Sunday work; customer service at building-materials traders) and six-week compensatory rest match arts. 3-4. The open scope question (static reference to art. 2 second paragraph versus post-2000 days) is correctly preserved, not resolved; annual decree of 4 October 2026 confirms it relies on art. 2 sixth paragraph only."
+    },
+    {
+      "propositionId": "lk-d44b074c-8444-458d-be65-07d7493c2c86",
+      "inputSha256": "a173fc173b15f0f4401b6eede3a6c9ea9c0c45e402365eb816e5d96ec092375c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-260db1982738258eb4f75030",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ba80df940dd8236e42b830c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db6d9cfe8a30502780155aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6b99715eb9397849c7d7684",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec7a6f5d7af3d6827faa1955",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c94e7c80b503d64e1dd8b522",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14076ff1293f4eedae72d238",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6a960a2b8d164dbc8397e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6abca1e49b4b060d49b716c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-011b65d5711e77fdf19fa14b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a173fc173b15f0f4401b6eede3a6c9ea9c0c45e402365eb816e5d96ec092375c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree no. 213 art. 1 limits it to PC 124 employers and their manual workers.",
+        "blind": true
+      },
+      "notes": "Six rest days per year after 2000, dates by the King after joint-committee advice, assimilation to working days for social security match art. 2 as amended by the Act of 12 August 2000; art. 5 flat-rate pay correctly marked as context."
+    },
+    {
+      "propositionId": "lk-d62da0e5-763b-435a-9863-50f8a1043969",
+      "inputSha256": "1d682c9541cae90a4ee73fd417b1bb87d91c2fe76247153db8d7832ace0821c7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-14076ff1293f4eedae72d238",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20dca576856104e5d0c74265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9fbc1d0454f447ff2b0bcef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Act of 23 April 2015 amending art. 7 (not archived)"],
+      "attestation": {
+        "propositionSha256": "1d682c9541cae90a4ee73fd417b1bb87d91c2fe76247153db8d7832ace0821c7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to PC 124 employers without a union delegation that use the Saturday-work scheme of art. 7 § 2 or the 50 hours above 130 under § 1.",
+        "blind": true
+      },
+      "notes": "Protocol with at least one worker, co-signature by regional union secretaries, 14-day term, conciliation route, one-year validity with tacit renewal match art. 7 § 2 fourth to sixth paragraphs; the § 1 link to those paragraphs for hours 131-180 is correct. The Saturday ban of the Act of 6 April 1960 art. 4, 2° still stands (only 1° repealed by the Act of 18 May 2026), so the scheme remains relevant."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

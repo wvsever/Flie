@@ -1,0 +1,577 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-f44988a9ad65d082903ae6de",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n13-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "eba5c0b0add6a991ba7cf451af30cbf729d05754",
+  "startedAt": "2026-12-11T01:17:07Z",
+  "completedAt": "2026-12-11T01:20:18Z",
+  "assigned": [
+    "lk-0168b515-024a-48a5-bad9-49993df9b7bd",
+    "lk-042f87eb-a061-40cf-b0d0-143c00d0d6e0",
+    "lk-058db9fe-0956-4c07-ac48-2d51d3fc5964",
+    "lk-314efe34-7305-40a1-a776-a3e3875e9034",
+    "lk-371f255e-45f2-42fe-afd7-792b08a1b634",
+    "lk-45a68c5e-4e1d-496e-8dfa-7b1d806a03eb",
+    "lk-a152829a-8c45-46fc-bb89-cc7000f202b0",
+    "lk-a737f6c1-ce47-48ab-839e-67a4e89d8b45",
+    "lk-c03b8859-b6b8-4bd6-ba52-5a53312477cb",
+    "lk-debdbbd9-636a-471e-990f-5332f03f8214"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0168b515-024a-48a5-bad9-49993df9b7bd",
+      "inputSha256": "ed22a4c1e3cb67508ba42367b0448d73613bb8b8793163d7e3a7d654918bf301",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says passages p-ca3e5c94aee5faaab252d0cf and p-2fdfba92833b0ebbe21c9624 (arts. 1 and 5) were read only as neighbouring context and are not in the package, but both are cited as evidence e1, e2, e5 and e6 and appear as cited passages in the bundle. The note is stale and contradicts the evidence list.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Drop the sentence about arts. 1 and 5 being neighbouring context only; keep the art. 6 remark. Optionally note that the archived agreement of 19 March 2026 (199672/CO/124) only adds art. 4, § 1, 16° to the statutes and leaves the name and art. 3 untouched.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca3e5c94aee5faaab252d0cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76b3c22be7aa27aa9a3d613d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fdfba92833b0ebbe21c9624",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7467ca990aaca1a3720079df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82448328046340b73b44212b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa00074e7e0cff7ed9e1fa51",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ed22a4c1e3cb67508ba42367b0448d73613bb8b8793163d7e3a7d654918bf301",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company under PC 124 employing manual workers is within art. 1 of the 2016 agreement and deals with the fund named Constructiv.",
+        "blind": true
+      },
+      "notes": "Art. 3 § 1 reference rule and statutes art. 1 § 2 name change read correctly; in force 1 October 2016 for an indefinite period (art. 5). The 2026 statutes amendment (archived) does not change these points. Constructiv statutes as amended by the agreement of 19 March 2026 (archived; it only adds art. 4, § 1, 16°) were read; no royal decree making the 2016 or 2026 agreement generally binding is archived."
+    },
+    {
+      "propositionId": "lk-042f87eb-a061-40cf-b0d0-143c00d0d6e0",
+      "inputSha256": "5877131b387acd7097a3b9616aca91b0ecc309ddb96e697c6cb70155c691e745",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4b23c9f0177075da41d696ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffd5b64ded0b67d5c52ca873",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5294988411f1501e59beb78a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 24 July 1987 on temporary work, art. 12 (not read for this proposition)"
+      ],
+      "attestation": {
+        "propositionSha256": "5877131b387acd7097a3b9616aca91b0ecc309ddb96e697c6cb70155c691e745",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company using agency manual workers needs to know the sector contributions for them are owed by the recognised agency under statutes art. 27 § 2.",
+        "blind": true
+      },
+      "notes": "Art. 27 § 2 read against the original PDF: recognised agencies pay, for the arbeiders they place with construction firms, the contributions valid for those firms per § 1. The agreement of 7 May 2026 (art. 1) also applies to agencies, consistent. Art. 12 of the Act of 24 July 1987 is not read; stated as a limitation. Constructiv statutes as amended by the agreement of 19 March 2026 (archived; it only adds art. 4, § 1, 16°) were read; no royal decree making the 2016 or 2026 agreement generally binding is archived."
+    },
+    {
+      "propositionId": "lk-058db9fe-0956-4c07-ac48-2d51d3fc5964",
+      "inputSha256": "fe1524d72fefc7d7eb8540548bff57f15c4abf3cbbbff44596abf9f45734728e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The only condition is the 2002 Report to the King's remark that the wording allows future use of the enterprise number. That is explanatory commentary, not a condition of the obligation. Meanwhile the relevant context for a construction employer, art. 5 (PC 124 employers add further data together with the art. 4 data), is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move the Report remark to limitations (explanatory, not operative). Add a limitation or cross-reference that PC 124 employers must also send the art. 5 data with the art. 4 data (passage p-9da2fa795c9dced0061bb348).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-637d76a352a16fd09b16a8c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-207bd2b3a680052df7190ed8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2c80bb76d8701858e8d451f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9da2fa795c9dced0061bb348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cd62201e494caf667eca4e2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amendments to the Dimona royal decree after 31 March 2022 (Justel copy not later than that date)"
+      ],
+      "attestation": {
+        "propositionSha256": "fe1524d72fefc7d7eb8540548bff57f15c4abf3cbbbff44596abf9f45734728e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer files Dimona and must send the art. 4 basic data for each worker it hires.",
+        "blind": true
+      },
+      "notes": "Art. 4, 1° to 7° is summarised correctly against the consolidated text (updated to 31 March 2022). Kind 'definition' for what is an obligation is tolerable. Scope exclusions of art. 3 are covered by 'within the decree's scope'."
+    },
+    {
+      "propositionId": "lk-314efe34-7305-40a1-a776-a3e3875e9034",
+      "inputSha256": "26c08968200bb7c840117fa6de35e49a4c9c55cd2a5a2e0b49bb3cdb9d83b7e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 6 § 2 has two parts: at hiring under an open-ended agency contract (art. 8ter of the 1987 Act) the agency sends the art. 4 and 5 data at the latest when work starts, and then, for each assignment of that worker, it sends the worker's identification number and the § 1 data except those the institution already holds. The proposition only states the first part, so it reads as if the user-company data are never needed for open-ended agency workers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to timing or action: for each assignment of a worker on an open-ended agency contract, the agency sends the worker's identification number and the § 1 data (user dates, user number, agency joint committee), except data the institution already holds (art. 6 § 2, second paragraph; inserted by the Act of 30 September 2017, in force 16 October 2017).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-64104650f21c35c487e74712",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98327094f52e4ba9f19b720b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05e73db9aed7743d13a7601d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1b07d6d360e4e5b819fcb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32343b9ac5a45ae8f23be148",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 24 July 1987, art. 8ter (referred to, not read here)",
+        "Amendments to the Dimona royal decree after 31 March 2022"
+      ],
+      "attestation": {
+        "propositionSha256": "26c08968200bb7c840117fa6de35e49a4c9c55cd2a5a2e0b49bb3cdb9d83b7e0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies using agency workers are the 'gebruiker' whose registration number the agency must report in Dimona.",
+        "blind": true
+      },
+      "notes": "Art. 6 § 1 1° to 5° summarised correctly; § 1 6° (hotel, agriculture, horticulture occasional workers) is irrelevant to construction. The Flie note that the user's own registration obligations are separate is consistent with the open-question register's closed answer on agency numbers."
+    },
+    {
+      "propositionId": "lk-371f255e-45f2-42fe-afd7-792b08a1b634",
+      "inputSha256": "49d1ebb063fadfdc389bf00679f18516335ed26f081839857e951e7db98ab93c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1a7c4230f3c9646a2f203401",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c1e111815a9cc647d72a4f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e239e6e98f296aad5dfaad76",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Amendments to the Dimona royal decree after 31 March 2022"],
+      "attestation": {
+        "propositionSha256": "49d1ebb063fadfdc389bf00679f18516335ed26f081839857e951e7db98ab93c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction employer filing Dimona receives the institution's notice and has five working days to contest it.",
+        "blind": true
+      },
+      "notes": "Art. 11: notice at the latest ten working days after receipt, contest within five working days after the notice is sent, uncontested data final save material error and proof of the declaration; form set by the institution. Matches the text. Art. 10 (immediate Dimona number) read as context."
+    },
+    {
+      "propositionId": "lk-45a68c5e-4e1d-496e-8dfa-7b1d806a03eb",
+      "inputSha256": "ce5b6835d25fd515caf0e106959e11870624213260770fd55c7499075e78992b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-af848962cc9e76066b951561",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad198b86d5ec869709fced76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a63f2ab013b8268ceac5ef5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5a147b874f611703a4082a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8710bd1bcf1b30a33ebc6605",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 27 June 1969 interest rate provisions (rate not researched)",
+        "Separate generally binding agreement on collection of art. 29, 1° contributions (art. 33)"
+      ],
+      "attestation": {
+        "propositionSha256": "ce5b6835d25fd515caf0e106959e11870624213260770fd55c7499075e78992b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A PC 124 employer owes the art. 29, 1° contributions (weather and fidelity stamps) collected under art. 33 and is exposed to the art. 35 surcharge.",
+        "blind": true
+      },
+      "notes": "Checked against the original PDF: art. 30 assigns collection of art. 29, 2° to 6° to RSZ under its own rules; art. 33 assigns art. 29, 1° to the art. 12 body (Patronale Dienst); art. 4 § 1 9° is weather and fidelity stamps; art. 35 10% surcharge and interest at the social-security rate from expiry of the art. 34 term to payment. Scope limitation to art. 29, 1° is correct. Constructiv statutes as amended by the agreement of 19 March 2026 (archived; it only adds art. 4, § 1, 16°) were read; no royal decree making the 2016 or 2026 agreement generally binding is archived."
+    },
+    {
+      "propositionId": "lk-a152829a-8c45-46fc-bb89-cc7000f202b0",
+      "inputSha256": "403b264cedfbeff8e9041bb87ef2e5529c0efd774b1ae5c5e7ff1fe5b0678b89",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 28 § 1 is not an exception to the art. 27 obligation: it removes a defence (nullity of the employment contract) and so reinforces the obligation. Listing it under exceptions inverts its logic for any reader or later rule extraction.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Move the art. 28 § 1 text to conditions (or a limitation) phrased as: the obligation applies even where the employment contract is null, including through breach of labour police rules; leave exceptions empty.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffd5b64ded0b67d5c52ca873",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5294988411f1501e59beb78a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b23c9f0177075da41d696ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0ac010e995acf3a9139700e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f08b538c951fd7ea03bb2605",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "403b264cedfbeff8e9041bb87ef2e5529c0efd774b1ae5c5e7ff1fe5b0678b89",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company under PC 124 must pay the Constructiv contributions for its manual workers by category.",
+        "blind": true
+      },
+      "notes": "Art. 27 § 1 read correctly against the original PDF. Rates and categories sit in separate binding agreements, as the limitation says. Constructiv statutes as amended by the agreement of 19 March 2026 (archived; it only adds art. 4, § 1, 16°) were read; no royal decree making the 2016 or 2026 agreement generally binding is archived."
+    },
+    {
+      "propositionId": "lk-a737f6c1-ce47-48ab-839e-67a4e89d8b45",
+      "inputSha256": "2df359d5a6f6b76e2f2e245e973763401198422e8c471509234023fab1ae7c4c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fd789a0d37a62ef7fddcb624",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a871ff6d1e2bc50489419c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5a147b874f611703a4082a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd6e71ea3892b096e1166bd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47fd283ef72a6d1286e832cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6e090a2fe34a6d408c84186",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18c4f2daec81123e2e6acfac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61ed627d52f6cd5d0651970d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb8c96eaf2c2fdf5a73fa4d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a87b4e59f736235def3aa39f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a63f2ab013b8268ceac5ef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-684397030b681d19795b0ccb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Agreement of 3 June 2004 (72150/CO/124) on the flat-rate contribution",
+        "Royal decree making 200169/CO/124 generally binding, if any",
+        "Flat-rate contribution agreements for quarters after 30 September 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "2df359d5a6f6b76e2f2e245e973763401198422e8c471509234023fab1ae7c4c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 employers owe the art. 29 contributions; the quarterly flat-rate amounts and categories apply to them and to agencies placing workers with them.",
+        "blind": true
+      },
+      "notes": "Art. 29 1° to 6° mapping checked against the original PDF (1°: art. 4 §1 9°; 2°: §1 8°; 3°: §1 10°; 4°: §1 15°; 5°: §3 3°; 6°: flat-rate for the other benefits). Q3 2026 amounts (644/633/633/553; 444/433/433/353 for under-25 hires after 30 June 2007, first quarter plus 7) and the 1 July to 30 September 2026 term match the 7 May 2026 agreement; the limitation correctly bars use as a current rate. Note: the French art. 29 says 'employeurs visés à l'article 14' where the Dutch says art. 27; the Dutch reading used is the coherent one and changes no behaviour. Constructiv statutes as amended by the agreement of 19 March 2026 (archived; it only adds art. 4, § 1, 16°) were read; no royal decree making the 2016 or 2026 agreement generally binding is archived."
+    },
+    {
+      "propositionId": "lk-c03b8859-b6b8-4bd6-ba52-5a53312477cb",
+      "inputSha256": "44fdc5d655353d8393252729d35c52aac1166cc975de0716f08c4ee3d70fcf11",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fe1d1ca5e81626ec3fc990c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a53ac31fc13dec29f4f3b1f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-786add300069e82447109033",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-986609faabbe7913c762783c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3bbac31fd30bbde2ace9ece",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76ba830dd18525c1bbaad57c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c57da9b23a6f8e43487692d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b8d738afd672004d74faf9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-971950b6d9bd33b7075df9f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c102377645fc933f9e8f671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66615fc5718399624c7d620f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df5fbebc44bc66b44d5a9b63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85e756603e1922d816b60b99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e2672651bd0c1030ac0dcd7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Labour Act of 16 March 1971, arts. 24 and 25 (referred to only)",
+        "Amendments after the Justel copies' update date of 1 June 2026"
+      ],
+      "attestation": {
+        "propositionSha256": "44fdc5d655353d8393252729d35c52aac1166cc975de0716f08c4ee3d70fcf11",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company carrying out covered works on a Saturday, Sunday or public holiday under a working-time derogation must give the notice unless the regime is in its work rules.",
+        "blind": true
+      },
+      "notes": "Act art. 5 (notice unless the regime is in the work rules; no derogation without work rules on site) and decree art. 2 (letter to the district social inspector the day before, or within 24 hours of start where impossible) read correctly. Verified in the archived HTML of the Act of 18 May 2026 that Onderafdelingen 4 and 5 (arts. 19 to 21) sit in Afdeling 4, so art. 27 brings them into force on 1 June 2026. Scope exclusions of Act art. 3 are covered by 'covered construction works'."
+    },
+    {
+      "propositionId": "lk-debdbbd9-636a-471e-990f-5332f03f8214",
+      "inputSha256": "946b6f8136cc99e680332f32dab5d91f8bec874a471dcecb62b0744c661c0167",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ad198b86d5ec869709fced76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a63f2ab013b8268ceac5ef5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af848962cc9e76066b951561",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5a147b874f611703a4082a7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Separate generally binding agreement on collection of art. 29, 1° contributions (art. 33)"
+      ],
+      "attestation": {
+        "propositionSha256": "946b6f8136cc99e680332f32dab5d91f8bec874a471dcecb62b0744c661c0167",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A PC 124 employer owing the art. 29, 1° contributions must pay them within the month after each quarter.",
+        "blind": true
+      },
+      "notes": "Art. 34 read correctly; its scope is limited to art. 33 contributions (art. 29, 1°), and art. 30 sends 2° to 6° to RSZ, both verified in the original PDF. Constructiv statutes as amended by the agreement of 19 March 2026 (archived; it only adds art. 4, § 1, 16°) were read; no royal decree making the 2016 or 2026 agreement generally binding is archived."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 26
+  }
+}

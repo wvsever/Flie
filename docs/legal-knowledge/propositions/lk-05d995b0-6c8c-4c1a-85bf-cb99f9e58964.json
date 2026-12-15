@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-05d995b0-6c8c-4c1a-85bf-cb99f9e58964",
+  "kind": "deadline",
+  "title": "Flemish certificate database publication and personal-data retention",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4819b631-7f3c-4896-8dbc-69b6f477665c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-e3eaad15925407f74be605a1",
+      "versionId": "1540847",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "Jaarlijks wordt door de Vlaamse Nutsregulator uiterlijk op 31 januari het aantal groenestroomcertificaten en warmte-krachtcertificaten dat gedurende het vorige kalenderjaar aan rechtspersonen is toegekend, actief openbaar gemaakt."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-e3eaad15925407f74be605a1",
+      "versionId": "1540847",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "De Vlaamse Nutsregulator is de verwerkingsverantwoordelijke, vermeld in artikel 4, 7), van de algemene verordening gegevensbescherming."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-e3eaad15925407f74be605a1",
+      "versionId": "1540847",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "De persoonsgegevens die in het kader van het toekennen van groenestroomcertificaten of warmte-krachtcertificaten worden verwerkt, worden bewaard tot één jaar na het verstrijken van de periode waarin de groenestroomcertificaten of warmte-krachtcertificaten geldig zijn als bedoeld in artikel 7.1.5."
+    }
+  ],
+  "actor": {
+    "text": "Flemish Utilities Regulator as controller for the certificate database.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Article 7.1.4 requires annual public disclosure by 31 January of certificates awarded to legal persons in the previous calendar year. Personal data processed for certificate awards are retained until one year after the relevant certificate validity period expires.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Annual disclosure by 31 January; personal-data retention until one year after validity expiry.",
+      "evidenceIds": ["e1", "e3"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "P1-011 package rq-f2ece3b5471b70290ab4e27ed2907510; archived Codex versions beginning 21 March 2026. Verify authentic current version and date conditions.",
+    "Disclosure relates to legal persons and the statutory list of fields. Retention rule applies to the regulator's certificate processing, not Flie customer records.",
+    "Independent review required. No executable rule; empty collections do not imply absence."
+  ],
+  "review": {
+    "decision": "REJECTED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-4819b631-7f3c-4896-8dbc-69b6f477665c",
+    "propositionSha256": "ebf231ba3e4e6b67525c5ddecfb760058beabfa2bc1476ec81c23485937dcaa1",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: Energy Decree art. 7.1.4 (from 21 March 2026) is quoted correctly; it concerns the regulator's certificate database, its yearly publication and retention. It binds only the regulator."
+  }
+}

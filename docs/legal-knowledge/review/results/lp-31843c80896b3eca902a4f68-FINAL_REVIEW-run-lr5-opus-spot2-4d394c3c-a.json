@@ -1,0 +1,502 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-31843c80896b3eca902a4f68",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-spot2-4d394c3c-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f580540eb453535fd69d898932ead0bb788b072e",
+  "startedAt": "2026-12-11T22:14:57Z",
+  "completedAt": "2026-12-11T22:16:50Z",
+  "assigned": [
+    "lk-1546a5c3-a206-439a-8fb8-4fda384a9db8",
+    "lk-1837e2dd-49a1-4c13-b28a-555ac25d9555",
+    "lk-1fc2cee0-c114-444d-9aed-bf836178dd1c",
+    "lk-24f81270-21fa-4cce-97f3-4c6fc0ee5925",
+    "lk-26180a6f-3f31-484e-b4f5-a7f9f05fb71b",
+    "lk-29ce1a3e-476f-4e7f-97f7-e1b9974304e3",
+    "lk-3692d547-32e8-417e-a116-60ece3355997",
+    "lk-520bc2fa-da5c-47fc-8302-c4b667390ee4",
+    "lk-77bda091-5e7d-4363-8746-dedbe7612fcc",
+    "lk-af0174e9-e412-49cc-bb8d-41705be70fb7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1546a5c3-a206-439a-8fb8-4fda384a9db8",
+      "inputSha256": "573fd6fe34c6134615a1bacfb39c9d286065db068503e070989a20004723ac8b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8c59a69275ce0872c76d984c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a201ff99408246dee5b063e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75f6dabfc8467678c2641bb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a90c90f8f573fecc04505a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "573fd6fe34c6134615a1bacfb39c9d286065db068503e070989a20004723ac8b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Wellbeing Code applies to every employer within the Act of 4 August 1996, including Belgian construction companies; the duty is not sector-limited.",
+        "blind": true
+      },
+      "notes": "I.4-9 first paragraph and I.4-10 (as replaced by RD 12 May 2024, in force 20 June 2024) read; list of requested assessments matches (periodic assessment correctly not listed). Scope I.4-3 read. Non-triggering: a worker not under health surveillance gets no I.4-9 first-paragraph notice."
+    },
+    {
+      "propositionId": "lk-1837e2dd-49a1-4c13-b28a-555ac25d9555",
+      "inputSha256": "fe453a6ebc25a573978f3a3668b93093debe1e1c2be4bfc3f94f2cdda682e8c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Title says health-surveillance examinations generally take place in working hours and that all preventive acts are at the employer's expense. Art. I.4-11 § 1 covers only periodic, return-to-work, continued, extended and maternity-protection examinations (not the prior health assessment of a candidate, I.4-10), and § 3 says the preventive acts may cause the worker no expense rather than naming who pays. The actor text is correct, so the defect is limited to the title.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Title: \"Periodic, return-to-work, continued, extended and maternity-protection examinations take place during working hours, are paid as working time with travel costs borne by the employer, cost the worker nothing, and a summons outside working hours or during suspension is absolutely void (Code art. I.4-11)\".",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a201ff99408246dee5b063e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75f6dabfc8467678c2641bb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02543eec17c52c624f03a9f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fe453a6ebc25a573978f3a3668b93093debe1e1c2be4bfc3f94f2cdda682e8c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Wellbeing Code applies to every employer within the Act of 4 August 1996, including Belgian construction companies; the duty is not sector-limited.",
+        "blind": true
+      },
+      "notes": "All four parts of I.4-11 read; § 2 derogation correctly limited to § 1 second paragraph. Non-triggering: a candidate's prior health assessment is outside § 1."
+    },
+    {
+      "propositionId": "lk-1fc2cee0-c114-444d-9aed-bf836178dd1c",
+      "inputSha256": "724e07db12d6f2696f760be4cd65b2826e9467f8743389c9a7e4af5a30ba2adb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Combines three actors: the employer's yearly reminder (I.4-9 second paragraph), the worker's entitlement to a spontaneous consultation and the physician's duty to notify and assess within ten working days (I.4-37). Content is accurate (I.4-74 still concerns the reintegration plan in the archived text), but the employer duty is independently amendable and would read better as its own record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "proposedCorrection": "Optionally split into (a) employer yearly reminder to all workers (I.4-9 second paragraph, from 21 June 2019) and (b) worker entitlement and physician procedure (I.4-37), linked by DEPENDS_ON.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a90c90f8f573fecc04505a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c59a69275ce0872c76d984c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a201ff99408246dee5b063e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a198063b42da57dc35ba171e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca548439e40a0db9f3f08cff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-480bcb860c9eb67790537d3a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "724e07db12d6f2696f760be4cd65b2826e9467f8743389c9a7e4af5a30ba2adb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Wellbeing Code applies to every employer within the Act of 4 August 1996, including Belgian construction companies; the duty is not sector-limited.",
+        "blind": true
+      },
+      "notes": "I.4-9, I.4-37 and I.4-74 read; ten working days and the worker-objection carve-out are correct."
+    },
+    {
+      "propositionId": "lk-24f81270-21fa-4cce-97f3-4c6fc0ee5925",
+      "inputSha256": "6c329ecd0fd506a266d5af24cdd0476773b1c9b5b5097ab710b9653191d2190c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ec08be3b2bb02b0975b313d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2f4b3dadc2c68ad4b4723c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6c329ecd0fd506a266d5af24cdd0476773b1c9b5b5097ab710b9653191d2190c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis § 7 declaration of works concerns contractors carrying out § 1 works (construction), so the amended assimilation rule bears on Belgian construction companies and their clients.",
+        "blind": true
+      },
+      "notes": "Art. 205 wording matches the consolidated art. 30bis § 7 fifth paragraph b) (annotation 14, in force 1 April 2022 per art. 206). Ambiguity whether \"no economic activity\" qualifies every listed body is preserved as in the text. Non-triggering: a private developer building for resale stays assimilated under a)."
+    },
+    {
+      "propositionId": "lk-26180a6f-3f31-484e-b4f5-a7f9f05fb71b",
+      "inputSha256": "322ecfc9f01ac74538658e6b47f996e727c6d24f4a06808e34ba48e6d0d5fe22",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bef61f793356aa137274f7af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ede12bc7b82b80db8e001f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b67d2651638e52f1dd8b7916",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "322ecfc9f01ac74538658e6b47f996e727c6d24f4a06808e34ba48e6d0d5fe22",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Wellbeing Code applies to every employer within the Act of 4 August 1996, including Belgian construction companies; the duty is not sector-limited.",
+        "blind": true
+      },
+      "notes": "I.4-4 §§ 2-3 read; alternative grounds correct; § 3 is a means duty (\"neemt de nodige maatregelen\"), which the action states. No amendment after 2019 in the archived text, including after the RD of 17 December 2025."
+    },
+    {
+      "propositionId": "lk-29ce1a3e-476f-4e7f-97f7-e1b9974304e3",
+      "inputSha256": "cb59908d86742c735de5349d3b24af71bfa4852ed56556853b80737fe9449f2c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9d4962d4f1f47897d048447e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39be859d5fa10df36c3d8d33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-129446ddbf8be24ffa04c06a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e973d331f6ba81f33f3f0096",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2ccec3880456e06204156cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b97acb5ed674d24b62476bfe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02d65746d8bb6bf349f2f645",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-075400cfd85e849c087911a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-119270b42376ae94f319fa92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cff09d857b9eee8915077a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cb59908d86742c735de5349d3b24af71bfa4852ed56556853b80737fe9449f2c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The generally binding PC 124 agreement binds every employer under the construction joint committee for its manual workers.",
+        "blind": true
+      },
+      "notes": "Decree art. 1, annex arts. 1, 3 and 5, Gazette 7 October 2026 and Act 1968 arts. 30-33 read; retroactive binding effect from 1 April 2026 is within the one-year limit of art. 32. Non-triggering: white-collar employees (PC 200) are outside annex art. 1."
+    },
+    {
+      "propositionId": "lk-3692d547-32e8-417e-a116-60ece3355997",
+      "inputSha256": "f1fb010d48f7036ae10510232fee09076fef28979144d60c6d524e7dc3a37a1c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Title \"evaluates exposure risks for pregnant or breastfeeding employees\" can be read as triggered by a notified pregnancy. Art. 41 requires the evaluation for all activities with a specific exposure risk, in advance (Code X.5-4 to X.5-6 make it part of the risk analysis and require informing all female workers); art. 41bis makes only arts. 42-44 depend on notification. Actor and action are correct.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Title: \"Labour Act art. 41: for every activity with a specific exposure risk, the employer evaluates in advance, with its prevention service, the risks to pregnancy, breastfeeding and the child and determines general measures (not dependent on a notified pregnancy)\".",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0465b9ea7747191e34329882",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-334bcb8a1bdca3ad7ce53505",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-556855eba5bccfe33a59db75",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f1fb010d48f7036ae10510232fee09076fef28979144d60c6d524e7dc3a37a1c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Labour Act of 16 March 1971 maternity-protection chapter applies to private-sector employers and their female workers, including construction companies (Code art. X.5-1 confirms the scope).",
+        "blind": true
+      },
+      "notes": "Art. 41, 41bis and Code X.5-1, X.5-4 to X.5-7 read. Annex X.5-1 not read."
+    },
+    {
+      "propositionId": "lk-520bc2fa-da5c-47fc-8302-c4b667390ee4",
+      "inputSha256": "0cc3adece72fa4ff52144abbd00d17ab49161017fdfc5bebee4aeddcb687cfb5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9bdf5f20376c001a03a4afce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5da024104fd972fcea367939",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfefbe4c84cc587e828a584e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0cc3adece72fa4ff52144abbd00d17ab49161017fdfc5bebee4aeddcb687cfb5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Labour Act of 16 March 1971 maternity-protection chapter applies to private-sector employers and their female workers, including construction companies (Code art. X.5-1 confirms the scope).",
+        "blind": true
+      },
+      "notes": "Art. 43bis read with arts. 41bis, 42, 43 and Code X.5-9; the duty is the employee's, the employer request role is in I.4-10, as the limitation says. Non-triggering: a worker who gave birth without any art. 42/43 measure is outside art. 43bis."
+    },
+    {
+      "propositionId": "lk-77bda091-5e7d-4363-8746-dedbe7612fcc",
+      "inputSha256": "aacc0358eff9b587eb225375d89d0e07957d1ce8a18247e19d9210695041fb99",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says the date from which the generally binding effect runs was not analysed. The archived RD of 15 September 2026 (Gazette 7 October 2026) with arts. 31-32 of the Act of 5 December 1968 settles it: binding on all PC 124 employers from 1 April 2026, as recorded in lk-29ce1a3e. Also \"Art. I.4-11 ... was not read\" is stale now that lk-1837e2dd records it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Replace the stale notes with: generally binding from 1 April 2026 by RD 15 September 2026 (see lk-29ce1a3e-476f-4e7f-97f7-e1b9974304e3); statutory basis recorded in lk-1837e2dd-49a1-4c13-b28a-555ac25d9555.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-88cb85192d6c6d462b3ebea6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-079976db765c7d8375289568",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f48dd69719f144b2775c294",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f88a903671b318cb5bebb6b6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "aacc0358eff9b587eb225375d89d0e07957d1ce8a18247e19d9210695041fb99",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 agreement for manual workers of construction-committee employers, generally binding from 1 April 2026.",
+        "blind": true
+      },
+      "notes": "Deposited text checked against the Gazette annex wording; OCR fragments match. Art. 8/1 covers all health surveillance of arbeiders, broader than I.4-11 § 1."
+    },
+    {
+      "propositionId": "lk-af0174e9-e412-49cc-bb8d-41705be70fb7",
+      "inputSha256": "93ebc78f4967bc6ce88ad66de0e32e2fe780cbce6914af9651e5e562d172bf6c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-556855eba5bccfe33a59db75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18982cf9c145b3edc33bfa04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bdf5f20376c001a03a4afce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-334bcb8a1bdca3ad7ce53505",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "93ebc78f4967bc6ce88ad66de0e32e2fe780cbce6914af9651e5e562d172bf6c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Labour Act of 16 March 1971 maternity-protection chapter applies to private-sector employers and their female workers, including construction companies (Code art. X.5-1 confirms the scope).",
+        "blind": true
+      },
+      "notes": "Art. 42 §§ 1-3 with art. 41bis and Code X.5-7 read; graduated measures, alternative triggers, immediate application for prohibited exposures and resumption rule correct. Non-triggering: no notification of pregnancy or breastfeeding means art. 42 does not yet apply."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.0,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.6,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

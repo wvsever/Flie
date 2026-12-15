@@ -1,0 +1,1303 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-a1e1cdc14fdaf7e0a94ecfb5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n54-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "082fd67ddb17f85abe8ff45bb2656c17d6fa8cf3",
+  "startedAt": "2026-12-11T05:26:17Z",
+  "completedAt": "2026-12-11T05:36:04Z",
+  "assigned": [
+    "lk-1d03b9ac-7087-448d-8b51-6aa666b3bead",
+    "lk-27d24a82-b8a7-42bf-b30d-ad16d5dae8c0",
+    "lk-33d17f42-06f7-4089-a4cc-99aaca8bf209",
+    "lk-69851fdc-ced9-456e-86f0-5c1685dc143d",
+    "lk-8b66ad3e-e77a-4eea-9afc-831601c0d947",
+    "lk-94d596fb-056f-43bc-9cf3-7ff96b214452",
+    "lk-a33bf5cb-9ff2-4a63-8ada-4e5db6e00fd9",
+    "lk-cb7e2891-6887-4608-8c4d-09d70f2db3af",
+    "lk-d8a8fb64-b07e-462c-8db5-cf4247636ed1",
+    "lk-fe18a541-36b3-48e0-8188-5f2ab590fd72"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1d03b9ac-7087-448d-8b51-6aa666b3bead",
+      "inputSha256": "dfbf464ff8f67c816d79e8a7be939555d632027644176d8dfd34516171b2f767",
+      "outputSha256": "dfbf464ff8f67c816d79e8a7be939555d632027644176d8dfd34516171b2f767",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5872aa79f2686d24bb20b939",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2b8c5b88e47eeee9a034075",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00407e8b060a8b7ea89297ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99713c8655cb1befaf26bedd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-069a7d65cf9989efc6ed0de6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6926ea9932cf28451ca813cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5eba4aea34d80da9eaa7685",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efd654be7d561dbf05b1eae7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39ac4e92aa0e38a268a17fbc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 5 December 1968: archived consolidation is updated to 27 January 2023 only; any later amendment of art. 32 was not read."
+      ],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-27d24a82-b8a7-42bf-b30d-ad16d5dae8c0",
+      "inputSha256": "666baa05f87d405678087267ef9cd835c3a9d311d232aaa07cb6f6a84664aabb",
+      "outputSha256": "e54b6aad693a57ae9af6f0843d85c24932218e93f837dfb1eb9534e39b843f1e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "STALE_LIMITATION",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f1] The first limitation still says the 2011 agreement 'has very likely been amended or replaced' and that the current version was not verified, and the third and fourth limitations call the 2015 binding decree unverified/not archived; later notes supersede these. The rule itself is unchanged: art. 13 of 123570 in the Gazette annex of 29 April 2015 repeats art. 20 of the 2011 text word for word, and the 2019, 2020 and 2022 amendments touch only arts. 5, 6 and 11bis (checked in the archived decrees of 6 March 2020, 22 June 2020 and 14 October 2022).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "Rewrite the first, third and fourth limitations into one current statement (2011 art. 20 is history from 1 July 2014; the same rule is art. 13 of 123570, generally binding from 1 July 2014) and consider marking the title as the 2011 text continued in art. 13.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The first limitation and the follow-up of 2026-12-09 were corrected in place (marked 'corrected LR5 2026-12-11' with the earlier wording kept): the rule continues word for word as art. 13 of 123570 (Gazette annex of 29 April 2015, e8), generally binding from 1 July 2014, untouched by the 2019, 2020 and 2022 amendments; an LR5 limitation records the change. Title left as is (it does not claim a date).",
+          "resolutionEvidence": ["p-4962b864d41cbe12267d8ccc", "p-97e942f67aa2d19acfc56197"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] The limitations contradict each other: the first still says the 2011 agreement 'has very likely been amended or replaced' and the current version 'was not verified', and the follow-up of 9 December says 'historical text only; do not use as the current rule', while the update of 9 December and the timing entries correctly show that art. 13 of 123570/CO/124 (Gazette annex of the royal decree of 10 April 2015, generally binding from 1 July 2014) repeats art. 20 of the 2011 text word for word, and that the amendments 155214, 157427 and 172483 change only arts. 5 and 6 and add art. 11bis. The rule stated in actor, action and quantities is therefore the rule in force.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e8", "e14"],
+          "proposedCorrection": "Replace the first and fourth limitations with one line: the 2011 art. 20 wording is cited as origin; the same rule is in force as art. 13 of 123570/CO/124 (generally binding from 1 July 2014, untouched by the 2019, 2020 and 2022 amendments).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Same correction as the other review: one current statement replaces the contradictory notes; arts. 5, 6 and 11bis are the only amended provisions (archived decrees of 6 March 2020, 22 June 2020 and 14 October 2022).",
+          "resolutionEvidence": ["p-4962b864d41cbe12267d8ccc", "p-97e942f67aa2d19acfc56197"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d7d1d9797b3e0ed7cefedb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85809bdb7d406f58fe05f6a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90c779544b3dee3c80f784c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fc211e347dba439be36ab2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4962b864d41cbe12267d8ccc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96e003066a128ab2a4de4261",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-627ec4fcdbb885d3c86f02c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a63ae6a49cbc3c1df1ce297",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17104f53c206fbaf2713a53e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22999a4469bac289f2390aff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba8afcf862e55dadc8dc80f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13d771029f473ad6c454af37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad5c41d5de691f84b0cb7a60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a76bfce169f3edcfbba54941",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97e942f67aa2d19acfc56197",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fea81d1ee1ffa7ef86d4108",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 5 December 1968: archived consolidation is updated to 27 January 2023 only; any later amendment of art. 32 was not read."
+      ],
+      "notes": "Stale limitations aligned with the timing entries; claims unchanged."
+    },
+    {
+      "propositionId": "lk-33d17f42-06f7-4089-a4cc-99aaca8bf209",
+      "inputSha256": "b9b3cc043cb5f858fbc59f93160ee254811036c9ad79d374a813782ba114055a",
+      "outputSha256": "8dd575e001130fd42f8b4c76e5036f56aea531d5f130db9147758b494cd8f041",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "STALE_LIMITATION",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus a f1] The last limitation says the royal decree binding the 30 September 2019 amendment (155214) is not archived and the first says later replacement was not verified. That decree is archived (pc124-cao-binding-2020-03-06-worker-categories-155214, Gazette 13 May 2020); its only amending article (art. 3) adds an indent to art. 5, and the 2020 and 2022 amendments touch only arts. 5, 6 and 11bis, so art. 14 (team leader) is unchanged. Art. 14 of the Gazette annex (29 April 2015) matches the deposited text cited in e5 to e8.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e9"],
+          "proposedCorrection": "Replace the 'Still open' sentence with the 2020 decree reference and the statement that no archived amendment touches art. 14; optionally cite the Gazette annex art. 14 (passage p-84506925f001df52996d2eb0) instead of the deposited text.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The 'Still open' sentence and the 'later replacement was not verified' sentence were corrected in place: the royal decree of 6 March 2020 binding 155214 is archived (Gazette of 13 May 2020) and only adds an indent to art. 5; no archived amendment touches art. 14. The Gazette annex art. 14 passage is named but not quoted.",
+          "resolutionEvidence": [
+            "p-627ec4fcdbb885d3c86f02c3",
+            "p-97e942f67aa2d19acfc56197",
+            "p-84506925f001df52996d2eb0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] The last limitation says the royal decree binding the amendment of 30 September 2019 (155214) is not archived and the first says later replacement was not verified. The decree of 6 March 2020 is archived (pc124-cao-binding-2020-03-06-worker-categories-155214, Gazette 13 May 2020); its art. 3 only adds an indent to art. 5. The archived amendments 157427 (art. 5) and 172483 (art. 6 asbestos indent, art. 11bis) do not touch art. 14, so the stated rule is current.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e13"],
+          "proposedCorrection": "Update the limitations: all four binding decrees (10 April 2015, 6 March 2020, 22 June 2020, 14 October 2022) are archived and none amends art. 14 of 123570.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Limitations now state that all four binding decrees (10 April 2015, 6 March 2020, 22 June 2020, 14 October 2022) are archived and none amends art. 14 (checked: 157427 amends art. 5; 172483 art. 6 and adds art. 11bis).",
+          "resolutionEvidence": [
+            "p-627ec4fcdbb885d3c86f02c3",
+            "p-7f56deffafe90406ae35edb6",
+            "p-d5274df2ba7ffa17e903f607"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a33c5a0540da3c6601520d67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63d566f513e3286a09301489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc77b9ad1279c86dde911ccf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb71579dab24306c596eab3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4450e199c96195c8fbfb7918",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-217e707b42c30b48cca0c5cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 5 December 1968: archived consolidation is updated to 27 January 2023 only; any later amendment of art. 32 was not read."
+      ],
+      "notes": "Stale notes on the 2020 decree corrected; claims unchanged."
+    },
+    {
+      "propositionId": "lk-69851fdc-ced9-456e-86f0-5c1685dc143d",
+      "inputSha256": "6f1de0e78452847deba6e000944b7a655c8847a505b569ee38d50ed6c69adf37",
+      "outputSha256": "c24fcbc41501ce197502fff56b67d8a24c88afe1bc6bf98f6938e696e6f63cdf",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 6 of the annexed agreement 172483 (Gazette 22 December 2022, passage p-edac956af605e33e22b2572b, in the bundle) adds a transitional rule that the proposition omits: asbestos workers referred to in art. 3 who were in service on 1 December 2021 and had not yet obtained the person's certificate had to be enrolled in a certificate training before 1 April 2023, failing which they moved automatically to category II A at that moment. This changes the category (and wage) of workers hired before 1 December 2021.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e12"],
+          "proposedCorrection": "Add an exception/timing entry quoting art. 6 of the annexed agreement: workers in service on 1 December 2021 without the certificate must be enrolled before 1 April 2023, otherwise they move automatically to category II A at that moment.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added an exception and a timing entry quoting art. 6 of 172483 (Gazette annex of 14 October 2022), Dutch and French: workers in service on 1 December 2021 without the person's certificate had to be enrolled in a certificate training before 1 April 2023, otherwise automatic move to category II A at that moment.",
+          "resolutionEvidence": ["p-edac956af605e33e22b2572b", "p-4f2e07555a145042635f2497"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] Art. 4 of 172483 (passage p-7ed1494b280638212ee21ad5, in the bundle) inserts art. 11bis into 123570: the categorisation rules for asbestos demolition and removal workers also apply to workers active in the processing and removal of weakly bound asbestos waste ('zwak gebonden asbestafval'). The actor and condition cover only demolition/removal workers, so the scope of the IIA/III progression is understated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Extend actor and condition with art. 11bis (workers processing and removing weakly bound asbestos waste), quoting passage p-7ed1494b280638212ee21ad5; same in-force date (1 December 2021, generally binding from 22 December 2021).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Actor and a new condition now cover art. 11bis (added by art. 4 of 172483): the category rules for asbestos demolition/removal workers also apply to workers processing and removing weakly bound asbestos waste, in force 1 December 2021; lk-e9100432 is cross-referenced. Whether the art. 6 transitional rule also reaches the art. 11bis workers is stated as unknown.",
+          "resolutionEvidence": ["p-7ed1494b280638212ee21ad5", "p-4f2e07555a145042635f2497"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f3] Actor, action, condition and exception cite only the FPS posting sheet (guidance, e1 to e8). The binding text is archived: art. 6 of 123570 in the Gazette annex of 29 April 2015 (pc124-worker-categories-cao-binding-2015-04-10) lists the same category II functions, and the asbestos rule is quoted from the 2022 Gazette annex (e13 to e15) but only under timing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e13"],
+          "proposedCorrection": "Cite the Gazette annex art. 6 of 123570 for the category II list and e13 to e15 for the condition and exception; keep the sheet as secondary.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Actor and action now cite art. 6 of 123570 in the Gazette annex of 29 April 2015 (definition and function list, compared and in agreement with the sheet) and the replaced asbestos indent of 172483; the condition and exception cite the 2022 Gazette annex (e13 to e15); the sheets stay as secondary evidence.",
+          "resolutionEvidence": ["p-7947a0d752725f55200be318", "p-d5274df2ba7ffa17e903f607"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 6 of agreement 172483/CO/124 (Gazette annex of the royal decree of 14 October 2022, passage p-edac956af605e33e22b2572b) adds a transitional rule that the record omits: workers covered by art. 3 who were in service on 1 December 2021 and had not yet obtained the person's certificate had to be enrolled in a certificate training before 1 April 2023, failing which they moved automatically to category II A at that moment. The record states only the new-entrant rule (automatic II A after one year), which does not cover workers already employed on 1 December 2021, so it misstates the category and minimum wage of that group.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e15"],
+          "proposedCorrection": "Add an exception or timing entry quoting art. 6 of 172483: workers in service on 1 December 2021 without the certificate and not enrolled before 1 April 2023 move automatically to category II A on that date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same fix as the other review: exception and timing entry quoting art. 6 of 172483.",
+          "resolutionEvidence": ["p-edac956af605e33e22b2572b"]
+        },
+        {
+          "id": "f5",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] Art. 4 of the same agreement adds art. 11bis to 123570: the asbestos category rules also apply to workers processing and removing weakly bound asbestos waste. This widens the actor of the asbestos rule and is stated in lk-e9100432-4505-45e0-8f68-dbe1270807b8, which the record does not link.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Add a limitation that the asbestos category rule extends to weakly bound asbestos waste under art. 11bis (lk-e9100432-4505-45e0-8f68-dbe1270807b8).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 11bis added to actor and as a condition, quoting art. 4 of 172483, with a cross-reference to lk-e9100432-4505-45e0-8f68-dbe1270807b8 (no typed relationship added: schema 1.1.0 record).",
+          "resolutionEvidence": ["p-7ed1494b280638212ee21ad5"]
+        },
+        {
+          "id": "f6",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f3] The general category II definition and the list of functions are cited only from the FPS posting sheets (guidance). The binding Gazette annex of 123570 (pc124-worker-categories-cao-binding-2015-04-10, art. 6) holds the same definition and list, which was compared and agrees; the limitation says this comparison is still open.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Cite art. 6 of the Gazette annex of 123570 (royal decree of 10 April 2015) for the definition and the function list; keep the sheet as secondary.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Gazette annex art. 6 of 123570 now cited for the definition and function list; the open comparison in the 2026-12-09 update is closed in the LR5 limitation.",
+          "resolutionEvidence": ["p-7947a0d752725f55200be318"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-96761786145ddd590996d53a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a6513328c3023e00887e720",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2e1a4df97b6e1e79fd13dcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37a6eca33d8a2caebf6c1505",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ab1757ed6127977b723a616",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d463442ba358d170b7a9b928",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d97cf598863e8beab37bc425",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db02e47b4ea6e71e7522cf8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e179d7d73ca70c0243586f34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ea26f519e1685aa3a5966e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24216094460bde8cffb9b40e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f55e6a8b622e2d2ada6db90b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ed1494b280638212ee21ad5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f2e07555a145042635f2497",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edac956af605e33e22b2572b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1422bea9150c247e10453058",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5274df2ba7ffa17e903f607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa3f24ea4fc3ae1b631f8777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 5 December 1968: archived consolidation is updated to 27 January 2023 only; any later amendment of art. 32 was not read."
+      ],
+      "notes": "Transitional rule (art. 6 of 172483) and art. 11bis extension added from the Gazette annex; category II list now cited from the binding text."
+    },
+    {
+      "propositionId": "lk-8b66ad3e-e77a-4eea-9afc-831601c0d947",
+      "inputSha256": "c2924e5d4e3422a8c1efc40854bdfce7b1e82961cdcec27cd1d210313315cecc",
+      "outputSha256": "d33d5709a058569968bfece0ad06140fdd731be958a3a919b9c0d9e03a47d818",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f1] The timing entry for the 2014 agreement has no end; art. 12, § 2 of the 2019 travel agreement (generally binding by the decree of 6 September 2020) replaces 123377 from 1 December 2019, stated only in the limitations, and the title reads as a current rule. Also, the 2012 binding decree of the 2011 text was published on 11 October 2012, so by art. 32 its general binding effect ran from 11 October 2011 at the earliest, not from 1 January 2011.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13", "e14", "e15"],
+          "proposedCorrection": "Add 'until 30 November 2019' to the 2014 timing entry with the 2019 replacement clause, and mark the title as historical (2011 and 2014 texts).",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Timing now has an entry for the end of the 2014 agreement on 30 November 2019 (art. 12, §§ 1-2, of 156421 in the Gazette annex of the royal decree of 6 September 2020, Gazette 7 October 2020) and one for the 2011 text binding generally only from 11 October 2011 (art. 32; Gazette of 11 October 2012; art. 35 in force 1 January 2011); the title and action are marked historical.",
+          "resolutionEvidence": [
+            "p-f225974f6fee2172acb7043b",
+            "p-f0ca026f5264d89acb617943",
+            "p-b7fa779292bd989a25679cc1",
+            "p-9c80802500f02a3c75c49c3c",
+            "p-0bdd4ed71d11f396d4bbc92d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] From 1 July 2014, art. 6 of the travel agreement 123377/CO/124 (Gazette annex of the royal decree of 10 April 2015) gives a worker who cycles a bicycle allowance instead of the travel-cost reimbursement and mobility allowance of arts. 4 and 5. The current agreement of 30 September 2019 keeps this in art. 6, which the 2023 amendment replaced (CAO no. 164 rate; binding decree of 1 September 2024). The record's action (scale B for any other own means) and its timing statement that the 2014 agreement 'keeps' scale B omit this exception. For the period until 30 June 2014 it also omits art. 30, § 3, of the 2011 text: the employer was exempt when the actual total daily distance was below 10 km, except for train trips and the mobile-site case.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Add exceptions: (a) from 1 July 2014, cyclists receive the bicycle allowance instead of scales A and B (art. 6 of 123377; now art. 6 of 156421 as replaced); (b) until 30 June 2014, no reimbursement below 10 km actual total daily distance, except for train trips and the mobile-site case (art. 30, § 3, 2011).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Two exceptions added: (a) bicycle allowance instead of reimbursement and mobility allowance from 1 July 2014 (art. 6 of 123377, Gazette annex of 10 April 2015) and from 1 December 2019 (art. 6 of 156421, Gazette annex of 6 September 2020), with the 2023 replacement named in a limitation; (b) until 30 June 2014, exemption below 10 km actual total daily distance, not applicable to the reimbursement for train travel nor, from 1 January 2012, to travel from home to a mobile site with own means at the employer's request (art. 30, § 3, 2011 text).",
+          "resolutionEvidence": [
+            "p-14e191b543b3daaed826bb53",
+            "p-cced9b5fcab7ed9996a0ea7d",
+            "p-150b85320014a83cf4898dfc"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f2] The title and action read as a current obligation, and the timing ends with the 2016 scales. Only the limitations record that the 2014 agreement was replaced from 1 December 2019 by the agreement of 30 September 2019 (art. 12, § 2, of 156421, archived binding decree of 6 September 2020), whose art. 4 keeps scales A and B from the first kilometre.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Add a timing entry: the 2014 text applied until 30 November 2019 and was replaced by art. 4 of 156421 (lk-9747ec07-467f-4889-8ef5-66d5a5dcd787); mark the title as the 2011 to 2019 text.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Timing entry for the replacement from 1 December 2019 added, pointing to lk-9747ec07-467f-4889-8ef5-66d5a5dcd787; title reads as the 2011 text and 2014 agreement until 30 November 2019.",
+          "resolutionEvidence": ["p-f225974f6fee2172acb7043b", "p-f0ca026f5264d89acb617943"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-150b85320014a83cf4898dfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-605abf84e2d27269a214178b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a124631df4b1cfc024252cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24ff730dd2565320c7e476ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0aa82286abc791a91a873144",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9f4596174759da3571e8d14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92c5224ff56643e9da7c8f5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b9e9ab7b1f1726c8ca23618",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d75b395b1f6d6ae1e89a6564",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f75dff7ef885f5e110c7999e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4746db85f08f33c27ef4746f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67b327980df3f5b98664e477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-299fe52dcba03a63b09da961",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4cff17a2a082e1f1c296475",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-410d04a0d55473da687e6bcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree making the PC 124 travel-scales agreement of 11 February 2016 (132620/CO/124) generally binding: not archived; the 2016 timing entry rests on the deposited text.",
+        "Act of 5 December 1968: archived consolidation is updated to 27 January 2023 only; any later amendment of art. 32 was not read.",
+        "Royal decree making the 2016 scales agreement (132620/CO/124) generally binding: not archived; the 2016 scales are cited from the deposited text only."
+      ],
+      "notes": "Bicycle exception (2014 and 2019 art. 6) and the 2011 under-10-km exemption added; end on 30 November 2019 and the 2011 binding date added to timing; title and action marked historical."
+    },
+    {
+      "propositionId": "lk-94d596fb-056f-43bc-9cf3-7ff96b214452",
+      "inputSha256": "240042864b18e7b41fd97873b60ceb10c70fadf789b762506b49534e758dc07f",
+      "outputSha256": "14b004737089ed10bd0c0726ab3de13fa3e7fc8961b8477fab3e29fb6a8bb3a3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Title and action state a quarterly detail without qualification, but it applied only until 30 June 2014; from July 2014 art. 9 of 123377 (Gazette annex) requires a monthly detail, and the 2014 agreement was itself replaced from 1 December 2019. The second timing entry has no end date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Mark the title and action as the 2011 text (until 30 June 2014) and add 'until 30 November 2019' to the 2014 timing entry; also note art. 9's reconfirmation of company-level exemptions by 30 September 2014.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Title and action mark the quarterly detail as the 2011 rule (first quarter 2012 to 30 June 2014) and point to the monthly rule (lk-4cdca7b6, lk-c065dfa8); a timing entry quotes the end of the 2014 agreement on 30 November 2019 and art. 9 of 156421 (monthly detail); the 2014 timing entry now records the 30 September 2014 reconfirmation.",
+          "resolutionEvidence": [
+            "p-da2947ab39f84a772225ea2c",
+            "p-f225974f6fee2172acb7043b",
+            "p-f0ca026f5264d89acb617943",
+            "p-aa57b5f23eae2327da3cbbb4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The title and action state a quarterly written detail as a present obligation. Quarterly delivery applied only from the first quarter of 2012 until 30 June 2014 (art. 30, § 8, 2011 text). From 1 July 2014, art. 9 of 123377/CO/124 requires a monthly detail delivered with the pay slip, and art. 9 of the current agreement of 30 September 2019 (156421/CO/124, Gazette annex of the royal decree of 6 September 2020) keeps the monthly detail. Read on its own, the record gives the superseded frequency as the rule; the schema has no lifecycle field to mark it historical.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e5", "e7"],
+          "proposedCorrection": "Retitle and reword the action as the 2011 text for Q1 2012 to 30 June 2014 (historical), point to the monthly rule (lk-4cdca7b6-f3cc-464e-8882-cf817b56965f, lk-c065dfa8-d7d3-4033-aba4-daff86430744), or supersede the record by them.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Retitled and reworded as historical with the period and the monthly successors lk-4cdca7b6-f3cc-464e-8882-cf817b56965f (2014-2019) and lk-c065dfa8-d7d3-4033-aba4-daff86430744 (current) cross-referenced; not superseded, because the successors state a different (monthly) rule and the record keeps the 2011 history.",
+          "resolutionEvidence": [
+            "p-dc6d5b648a364277e62c2b3a",
+            "p-da2947ab39f84a772225ea2c",
+            "p-aa57b5f23eae2327da3cbbb4"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "[Opus b f2] The timing says the 2014 art. 9 keeps 'the same possibility of exemption'. The 2014 text also requires existing company-level agreements, individual or collective, to be reconfirmed or replaced by a new agreement by 30 September 2014.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the 30 September 2014 reconfirmation requirement to the 2014 timing entry.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The 2014 timing entry now says existing company-level agreements had to be reconfirmed or replaced by 30 September 2014, quoting art. 9 of 123377.",
+          "resolutionEvidence": ["p-da2947ab39f84a772225ea2c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b92962cd635dd71ede4cbcab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc6d5b648a364277e62c2b3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27888d2c0a0489815e29e4f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc7564fdbddba77a59f3f445",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da2947ab39f84a772225ea2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-299fe52dcba03a63b09da961",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f75dff7ef885f5e110c7999e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4746db85f08f33c27ef4746f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67b327980df3f5b98664e477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4cff17a2a082e1f1c296475",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-410d04a0d55473da687e6bcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 5 December 1968: archived consolidation is updated to 27 January 2023 only; any later amendment of art. 32 was not read."
+      ],
+      "notes": "Retitled and reworded as the historical quarterly rule (first quarter 2012 to 30 June 2014), with the monthly successors cross-referenced; end of the 2014 agreement and the 30 September 2014 reconfirmation added."
+    },
+    {
+      "propositionId": "lk-a33bf5cb-9ff2-4a63-8ada-4e5db6e00fd9",
+      "inputSha256": "224a5186c0386ae82d6228c1cf94751beb75fb4ac73ab6c1930fdbb957bcc4f7",
+      "outputSha256": "bc83ee602db5339716b6a70e56263b6d31088325fa3e07d3fff889b1efb24626",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations/5",
+          "explanation": "[Opus a f1] The limitation says the amended company-vehicle table, bicycle allowance and mobility-day threshold apply to all PC 124 employers from 1 September 2023 by this decree, and limitation 3 says the date of binding effect was not verified. Art. 32 of the Act of 5 December 1968 is archived (collective-agreements-act-1968, p-0bdd4ed71d11f396d4bbc92d): a binding decree takes effect from the agreement's entry into force but never more than one year before its publication. The decree was published on 7 January 2025 (e9) and the agreement entered into force on 1 September 2023 (e7), more than a year earlier, so the general binding effect runs from 7 January 2024. Between 1 September 2023 and 6 January 2024 the agreement bound only under arts. 19 and 26 of the Act.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e9"],
+          "proposedCorrection": "Add a timing entry quoting art. 32: generally binding from 7 January 2024 (one year before publication on 7 January 2025); correct limitation 5 and delete the 'not verified' sentence in limitation 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a timing entry quoting art. 32 (and art. 19) of the Act of 5 December 1968: in force 1 September 2023, published 7 January 2025, so generally binding by the decree from 7 January 2024. The 'For Flie' limitation and the 'not verified' sentence were corrected in place (earlier wording kept in brackets); the title states the binding date. The art. 26 position of non-members before 7 January 2024 depends on the unarchived art. 25 deposit notice and is stated as unknown.",
+          "resolutionEvidence": [
+            "p-ec08af7588c73f51f927e13e",
+            "p-c35d901a488c4c48d9861cb4",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus a f2] The later agreement of 5 February 2026 (198496/CO/124, deposited text archived as pc124-cao-2026-02-05-travel) also amends art. 1 of the 2019 agreement (art. 3: trips to and from scheduled winter trainings give rise to travel reimbursement and mobility allowance), not only arts. 6 and 10; it is in force on 1 January 2026, its art. 4 (bicycle EUR 0.32/km) on 1 October 2026.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Name the art. 1 amendment in the later-amendment limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the deposited 2026 agreement: its art. 3 adds a fourth paragraph to art. 1 of the 2019 agreement (trips to and from scheduled winter trainings give rise to reimbursement and mobility allowance); named in the later-amendment limitation.",
+          "resolutionEvidence": ["p-5b1e1b74edfb9dc667719693"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] The limitation 'For Flie ... apply to all PC 124 employers from 1 September 2023 by this decree' conflicts with art. 32 of the Act of 5 December 1968 (collective-agreements-act-1968, p-0bdd4ed71d11f396d4bbc92d). That article says a binding decree never takes effect more than one year before its publication. The decree was published on 7 January 2025, so its general binding effect starts on 7 January 2024 at the earliest, not on 1 September 2023. For 1 September 2023 to 6 January 2024 the agreement binds signatory members and, under art. 26, other employers in scope 15 days after the art. 25 deposit notice unless the individual contract contains a contrary written clause; that notice is not archived. The limitation also says the start of the binding effect 'was not verified from the Act's text', although art. 32 is archived. This changes, for four months, the mobility table, the bicycle allowance and the mobility-day threshold for non-member employers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e9"],
+          "proposedCorrection": "Add a timing entry quoting art. 32: the agreement is in force from 1 September 2023, generally binding from 7 January 2024 (one year before the 7 January 2025 publication). State the 1 September 2023 to 6 January 2024 position as limited (art. 19 / art. 26; deposit-notice date not archived). Correct the 'For Flie' limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same fix as the other review: art. 32 timing entry (7 January 2024), the period 1 September 2023 to 6 January 2024 limited to signatory members (art. 19) with the art. 26 position unknown, and the For Flie limitation corrected; the double comma was also removed.",
+          "resolutionEvidence": [
+            "p-ec08af7588c73f51f927e13e",
+            "p-c35d901a488c4c48d9861cb4",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bf5a564835d225cf78d2f020",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e48e5738f9a37663b00c4bf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2546be1be955c0f2a6e3c91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48f90d63dc4170dea69a6f19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e05501551ca4f67864fda369",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f10d37be0057b8e753a4cd24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6891b8ffff0f71a68f016629",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-764f2e088b03c8b93b717d9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec08af7588c73f51f927e13e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c35d901a488c4c48d9861cb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9161992e2d90cd627b15edb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree (if any) making the PC 124 travel agreement of 5 February 2026 (198496/CO/124) generally binding: not archived.",
+        "Gazette deposit notice under art. 25 of the Act for agreement 181686/CO/124: not archived (relevant to the art. 26 position before 7 January 2024).",
+        "Act of 5 December 1968: archived consolidation is updated to 27 January 2023 only; any later amendment of art. 32 was not read.",
+        "Gazette deposit notice (art. 25 Act of 5 December 1968) for agreement 181686/CO/124: not archived; needed for the art. 26 date."
+      ],
+      "notes": "General binding effect corrected to 7 January 2024 under art. 32; 1 September 2023 to 6 January 2024 position for non-members stated as unknown; 2026 art. 1 amendment named."
+    },
+    {
+      "propositionId": "lk-cb7e2891-6887-4608-8c4d-09d70f2db3af",
+      "inputSha256": "ff2b51eeca181542679533228ff6948808d81de52e6f607904b932b98c80e801",
+      "outputSha256": "ff2b51eeca181542679533228ff6948808d81de52e6f607904b932b98c80e801",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1451bf3bdfa57e2783cc87ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5eb778782f9f6537dd20f24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96761786145ddd590996d53a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ecfcfdbc0f61a3e6a642827",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5949c77240f8785fc55561c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58cee29776f0a9f979466860",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58984f4370748d1aac169c9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfae0d117c38193d269bd3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcf32a6264ab20ddcd18d31a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e32b843d513904262b4b26ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8cb2c3db9302475c07b874e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1bf62a76edab3db64df4fe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 5 December 1968: archived consolidation is updated to 27 January 2023 only; any later amendment of art. 32 was not read."
+      ],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-d8a8fb64-b07e-462c-8db5-cf4247636ed1",
+      "inputSha256": "9a22099458f9e3296e3852ffbe4a837a51c108b458614ad1f72acea6875fe6df",
+      "outputSha256": "a24060edb2138b1a1cdd5964e411bbf32006e5849fae85bde690148c2602e058",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The action also includes the handover of the bad-weather and loyalty stamp cards (e9), which the title omits and which the overlap limitation assigns to lk-ec262ecf-1e1b-43e0-a0b6-aebccd539101; this duplicates an independently amendable sentence of art. 6.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Drop the stamp-card clause and e9 (covered by lk-ec262ecf), or name it in the title and the overlap note.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The reviewers' second option was taken: the stamp-card handover is named in the title and an LR5 limitation names lk-ec262ecf-1e1b-43e0-a0b6-aebccd539101 as the primary record; the clause and e9 are kept (no evidence deleted).",
+          "resolutionEvidence": ["p-e2b8c5b88e47eeee9a034075"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The action adds the handover of the bad-weather and loyalty stamp cards, which is not in the title. lk-ec262ecf-1e1b-43e0-a0b6-aebccd539101 already records it from the same art. 6, as lk-1d03b9ac-7087-448d-8b51-6aa666b3bead also notes, so the claim is duplicated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Drop the stamp-card clause from the action (keep it in lk-ec262ecf) or add it to the title and link the overlap.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same: named in the title, overlap with lk-ec262ecf cross-referenced; clause and evidence kept.",
+          "resolutionEvidence": ["p-e2b8c5b88e47eeee9a034075"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5872aa79f2686d24bb20b939",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2b8c5b88e47eeee9a034075",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00407e8b060a8b7ea89297ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99713c8655cb1befaf26bedd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-069a7d65cf9989efc6ed0de6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6926ea9932cf28451ca813cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5eba4aea34d80da9eaa7685",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efd654be7d561dbf05b1eae7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39ac4e92aa0e38a268a17fbc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 5 December 1968: archived consolidation is updated to 27 January 2023 only; any later amendment of art. 32 was not read.",
+        "Current stamp-card rules (PC 124 agreement of 12 September 2013 as amended): not read for whether paper cards still exist."
+      ],
+      "notes": "Stamp-card clause named in the title and cross-referenced to lk-ec262ecf; evidence kept."
+    },
+    {
+      "propositionId": "lk-fe18a541-36b3-48e0-8188-5f2ab590fd72",
+      "inputSha256": "6eaf08e1c7d740ddd7663439b23b49b8c855acb9be96f42a575148640ce11c69",
+      "outputSha256": "043319f0ddc5a47058b691d007916c8cf7e1227301219de20867653d3c7d47d9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f1] The 2011 amounts are stated as applying from 1 January 2011, but the decree making the 2011 agreement generally binding was published on 11 October 2012 (Numac 2012012040), so by art. 32 its general effect ran from 11 October 2011 at the earliest; the 2011 amounts were generally binding only from that date to 31 December 2011.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Note in timing that the 2011 text binds generally from 11 October 2011 (art. 32) and before that only under arts. 19 and 26 of the Act.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Timing entry added: in force 1 January 2011 (art. 35), Gazette of 11 October 2012, so generally binding from 11 October 2011 under art. 32; before that only signatory members (art. 19), art. 26 position not established.",
+          "resolutionEvidence": [
+            "p-9c80802500f02a3c75c49c3c",
+            "p-b7fa779292bd989a25679cc1",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The 10 km minimum is referenced to art. 30, § 3, of the 2011 text, which also states that the exemption below 10 km does not apply to train travel nor (from 1 January 2012) to a worker who, without collective transport, travels from home directly to a mobile site with his own vehicle at the employer's request; these exceptions are not recorded (historical text only).",
+          "resolution": "DISMISSED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the two § 3 exceptions (context passage p-150b85320014a83cf4898dfc) as historical exceptions, or state that they were not assessed.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Not added as exceptions: art. 30, § 3, says 'Deze vrijstelling geldt niet voor de terugbetaling van de reiskosten', so the train and mobile-site cases are exceptions to the under-10-km exemption for the travel-cost reimbursement only, not for the mobility allowance this record states. An LR5 limitation explains this and points to lk-8b66ad3e, where they are now recorded.",
+          "resolutionEvidence": ["p-150b85320014a83cf4898dfc"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f1] The timing entry for the 2014 agreement says art. 5 keeps the 10 km condition and the 2012 rates. From 1 July 2014, art. 6 of 123377 replaces both the reimbursement and the mobility allowance of arts. 4 and 5 with a bicycle allowance for workers who cycle. The 2011 text had no such exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e16"],
+          "proposedCorrection": "Add to the 2014 timing entry: cyclists receive the bicycle allowance instead (art. 6 of 123377).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The 2014 timing entry now notes the bicycle allowance of art. 6 of 123377 that replaces the reimbursement and the mobility allowance for cyclists from 1 July 2014.",
+          "resolutionEvidence": ["p-14e191b543b3daaed826bb53"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f2] The 2011 amounts are given 'from 1 January 2011'. The royal decree of 20 September 2012 making the 2011 agreement binding was published on 11 October 2012 (archived page), so under art. 32 its general binding effect cannot start before 11 October 2011. Before that date the 2011 amounts bound non-members only through art. 26.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e17", "e18"],
+          "proposedCorrection": "Note that the 2011 rates bound all PC 124 employers through the binding decree only from 11 October 2011 (art. 32).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as the other review: timing entry for general binding effect from 11 October 2011.",
+          "resolutionEvidence": ["p-b7fa779292bd989a25679cc1", "p-0bdd4ed71d11f396d4bbc92d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-605abf84e2d27269a214178b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a124631df4b1cfc024252cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84ef1c28f35ee93a2936a3f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9f4596174759da3571e8d14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86ce34c41bf059fa55b0816c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9690e14723a534efa59fd75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35eb8cbe9a74438b62dc567b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f75dff7ef885f5e110c7999e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4746db85f08f33c27ef4746f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67b327980df3f5b98664e477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-299fe52dcba03a63b09da961",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4cff17a2a082e1f1c296475",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-410d04a0d55473da687e6bcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 5 December 1968: archived consolidation is updated to 27 January 2023 only; any later amendment of art. 32 was not read."
+      ],
+      "notes": "2011 binding date (11 October 2011) and the 2014 bicycle exception added to timing; art. 30 § 3 exceptions explained as concerning travel-cost reimbursement only."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

@@ -1,0 +1,1530 @@
+{
+  "schemaVersion": "1.0.0",
+  "protocolVersion": "1.0.0",
+  "packageId": "lp-55b055ba34870a661780f1d3",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-4f47d5a6-e9b6-44b2-8073-81b0f622ef4b",
+    "assignedBy": "orchestrator-session_01J1edSHpbsmeEQRfwcwy69y"
+  },
+  "baseCommit": "722200c400466da4dfb0e74e53050550120808ce",
+  "startedAt": "2026-12-10T14:51:37Z",
+  "completedAt": "2026-12-10T14:56:28Z",
+  "assigned": [
+    "lk-967f1df8-7ac8-4563-b2f0-690eba381d53",
+    "lk-20919dea-8500-4819-9a2e-71005602170c",
+    "lk-2165a54e-e51f-460e-835f-105accf21097",
+    "lk-5654ec6f-922a-4032-b790-9da26377e845",
+    "lk-8d7baf6b-7460-4915-a0c6-1e3b01f91630",
+    "lk-cf89ab43-cf9f-41dc-9a4a-80ceeb34b4d6",
+    "lk-d27f9f02-4bbc-4aff-9622-51fc2c67052b",
+    "lk-38d3de0b-d1fb-4004-ac00-42b3322d7405",
+    "lk-18eb0da5-0bed-40c7-bf5d-0eec2917f220",
+    "lk-93775fe1-ceef-4825-9d10-0a111c8e9360",
+    "lk-afe1853b-9049-4d80-aa73-173dbe78ea04",
+    "lk-a93c4693-b249-4546-8700-a35d53b47d5e",
+    "lk-f63431b6-3151-4d97-b396-72b7e7b1a205"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-967f1df8-7ac8-4563-b2f0-690eba381d53",
+      "inputSha256": "8d0d34e3c4fb1d4fc68106a1bc2eab9fae5b8b862f87f8a5967395acb3ffc252",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e14"],
+          "explanation": "rsz-ciao-who says employees ('Werknemers') report an error to their employer within 30 days; self-employed persons contact RSZ, and an employer asks RSZ for changes within 30 days with evidence (neighbouring passage p-487602b358727ca124d4c4dc). The action attributes reporting to the employer to every 'person' in the actor list, which includes self-employed persons.",
+          "proposedCorrection": "Say: an employee reports an error in his registration to the employer within 30 days of the registration date; a self-employed person contacts RSZ (RSZ guidance, practice, not law).",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e7", "e8", "e9", "e13", "e14"],
+          "explanation": "The action bundles the worker's own-registration duty with the employer's optional automatic registration, the consultation right, the 30-day error-reporting practice and the (sub)contractor's duty to make check-out possible; the condition adds the REST message content and 10-minute acceptance limit. These are independently amendable statements with different actors.",
+          "proposedCorrection": "Consider splitting the error-correction practice and the REST technical acceptance rules into their own propositions, or keep them only as linked context.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/title",
+          "evidenceIds": ["e3"],
+          "explanation": "The title leads with the guidance date 1 April 2027. The binding commencement is 1 January 2027 (royal decree of 16 September 2026 art. 8; Programme Act 2026 arts. 129 and 131, read). The title labels the date as RSZ guidance and the limitations record the conflict with both readings, so this is bounded; under the project rule the default is the legal instrument's date.",
+          "proposedCorrection": "Optionally add to the title: '(royal decree: 1 January 2027)'.",
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c43acfdf6305fef06f305ec1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-0641e6d451465f0caf204963",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-1bf8629313e90e92cfb2937d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-73690db743d47a0ba420829d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-4edcc0eb2095a8d3b70bae2e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-adb995d376d6050a86c68b41",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-e269421b5f32aa4a895c40c4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-487602b358727ca124d4c4dc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-1a5c618601d342f94901b74c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-bfa84f645166527572e18812",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-907c9b5d1e34a8a465c4765a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-2eb271f344e826ff4c94173c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-fcc6baffc68bf812b21c946c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-97a1cba0740e7e32089681ac",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-e07971dba20d4822bfd7ac02",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-2dba88609328825894a05e79",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-b278fda4a3de262f73aafe01",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-04779ecbd71dc9f6868c6033",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-c9c319f46a54253e2f99066f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-5c94717b14946d7c5d8bf3b7",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-04504bc7505f89f235039925",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-e443d6b05121348681387164",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-f2d5dd83c742baa894a3013d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-c1ece5c8a28d3fb7504db1c8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-a963f7f824dae890095d9816",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-1926ae2ebd268f41dcf50512",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-8f50e2c9980143797eee9e2d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-8682cab9d0bf2bdcb82cb559",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-72772a730fffdeb02506a31c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-382351b3d3131cc0fede9024",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-b4bdfe12e05e792dfd89132c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-7fc486dba6e7deb19aa02d81",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-17a42a1dbe7ff4068b314c8f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-159ec6f84c25fb86a640d588",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-14de450289fcedef93825c7e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read in archived source (programme-act-2026): art. 126 (contractor enables registration before entering or leaving)"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read in archived source (programme-act-2026): art. 127 (each arrival and departure; own registration means with the online application)"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read in archived source (programme-act-2026): art. 129 (date set by the King, at the latest 1 January 2027)"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read in archived source (welfare-act-1996, Justel consolidated): art. 31sexies with 2026 annotations"
+        },
+        {
+          "passageId": "p-d8919dc1c0c81555db9cadb4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read in archived source (welfare-act-1996, Justel consolidated): art. 31quinquies"
+        }
+      ],
+      "notes": "Own reading: the guidance texts say what is attributed to them and are labelled as guidance; the limitation's account of the Act (arts. 126, 127) matches the archived Programme Act 2026 and the Justel welfare act. The rsz-ciao-who page was read in full context: it covers cleaning now and other immovable works from 1 April 2027 (guidance).",
+      "registerLinks": ["REG-2c4bad74-a7af-4510-89b3-81d0c6065a48"]
+    },
+    {
+      "propositionId": "lk-20919dea-8500-4819-9a2e-71005602170c",
+      "inputSha256": "9d602f0af0065832d21f6dc876eddad03eea17c9c868347fa9cc704bed0cf6a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e3", "e4"],
+          "explanation": "The bill's delegation to the King also requires the prior advice of the Commission for the Protection of Privacy and a decree deliberated in the Council of Ministers; the action omits these procedural conditions. Not material for a background reference.",
+          "proposedCorrection": "Optionally add 'after the advice of the Commission for the Protection of Privacy, by decree deliberated in the Council of Ministers'.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fabb9ea35eb692d7109edf93",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-c020a246d0b245b7d3fba42c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-5d037db8a1061f73b9c62fb7",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-719b8592e071d3428bcef9b7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-6c74bc426594fc00257ceb62",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-85c2dba64e4410dc3f6f2e86",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-c9ca07d7a9c79f450a1c3afc",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-6eddf8dc2ad33f508b1def90",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-515e119f883aea33f7932606",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-fd58771d2eff8f8c5d5849a5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read in archived source (welfare-act-1996, Justel consolidated): art. 31septies current and 2027 wording confirms the limitation"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read in archived source (programme-act-2026): art. 128 replaces the authorisation wording"
+        }
+      ],
+      "notes": "Own reading: bill art. 12 (proposed art. 31septies) and the memorandum are rendered correctly; the 2026-12-08 cross-check limitation on the 2027 wording was verified against the welfare act and Programme Act 2026 art. 128.",
+      "registerLinks": [
+        "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
+        "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd"
+      ]
+    },
+    {
+      "propositionId": "lk-2165a54e-e51f-460e-835f-105accf21097",
+      "inputSha256": "cba214cc1ad7a41b0946952404d67593ff96e687a0da44da9cb1ea00ff599928",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ebd362fb1cd8f44a34dc4e57",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-8a50088125dbae02b75e66ef",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-065fbcaee2f2b924d1cd7453",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-6f9d2040dcd2634bf5589203",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-bb962a39b21e1779f50d1ad1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-6bee544de8e7c9f546bf7bac",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-288761481dea5a42ace13bdb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-1c2191cd7f824baff8e07e48",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-b4d7af14796e85cf4f061236",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-d729e93dd7714a42844520fe",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-3df4045f901824e48d4aed58",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-09599c0e1ded748326109d49",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-3420b51f0b29b7a11ee99075",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-0a978ce583b264ee5827224a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-86dc6e007fe2bba44ae0837d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-9479f47d14636fdbf65f4e8d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-c5fdd0b396b8f19ae3dcacf3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read in archived royal-decree-2007-12-27 (pdftotext): art. 31, EUR 30,000 / EUR 5,000 excluding VAT, confirms the limitation"
+        }
+      ],
+      "notes": "Own reading: bill art. 2, 3° gives the King a power (not a duty) to limit §§ 7 and 8 above two amounts, not applicable to § 1, 1°, b) works; matches. The current art. 30bis § 9 in social-security-act-1969 (read) has the same wording plus the future cleaning/maintenance sentence noted in the limitations.",
+      "registerLinks": ["REG-8bdcdf61-234c-4ec6-9741-8523cefe7819"]
+    },
+    {
+      "propositionId": "lk-5654ec6f-922a-4032-b790-9da26377e845",
+      "inputSha256": "8c9a127581bd8f36bc176eab2df55b76c0a87697feaedf7560ac6ae1f204604a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e9", "e10"],
+          "explanation": "Items (a) and (b) of the bill are limited to works referred to in § 1, 1°, a) (the VAT immovable works); the action states (b) as 'any contractor performing works for its own account' without that qualifier.",
+          "proposedCorrection": "Write '(b) any contractor performing for its own account the works referred to in § 1, 1°, a)'.",
+          "rootCause": "OVERGENERALISED",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ebd362fb1cd8f44a34dc4e57",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-8a50088125dbae02b75e66ef",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-065fbcaee2f2b924d1cd7453",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-aa8f6e21ec2c4a1534a3052f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-25aeb60f50ddd24fa46afff4",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-bb962a39b21e1779f50d1ad1",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-6bee544de8e7c9f546bf7bac",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-288761481dea5a42ace13bdb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-35a48c8d266ef13e653ab1cc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-b4d7af14796e85cf4f061236",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-d729e93dd7714a42844520fe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-2f8f03a2be305ce6318ae767",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-fa45bc888d690c3544b6d9a8",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-51f87849a6b8bfed755d8674",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-2f1a6b72d9902b3b0a5294fa",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-6a9f5a248ae3763f398aac1d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        }
+      ],
+      "notes": "Own reading: the three assimilated categories and the memorandum's purpose are rendered correctly. Page 23 to 24 of DOC 53 3053/001 was confirmed to be the avant-projet (heading 'AVANT-PROJET DE LOI soumis a l'avis du Conseil d'Etat' on page 22-23), so the drafting-history condition is right.",
+      "registerLinks": ["REG-8bdcdf61-234c-4ec6-9741-8523cefe7819"]
+    },
+    {
+      "propositionId": "lk-8d7baf6b-7460-4915-a0c6-1e3b01f91630",
+      "inputSha256": "00d1d875c9524d035d328865e6a7f1e1dc330dd7fe25244019304ba93e310991",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e2", "e3"],
+          "explanation": "Bill art. 16 § 2 literally lets the King set the date for chapters II and III, while § 1 fixes 1 January 2014 for chapter II; the action mentions only chapter III for § 2. The inconsistency is recorded in the limitations, and the adopted Act art. 16 (read) fixes 1 January 2014 for arts. 2-5 and 1 April 2014 for arts. 6-14.",
+          "rootCause": "OTHER",
+          "resolution": "BOUNDED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d51a88beb71dba4e3345bcbe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-50ffcf6b9ba5a07808ef478a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-85330ec90ba1a647764d614d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-9cd8685ab303c5014178e295",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-e6301fd7b46d18a4f5bfae86",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-bb0f785fe868cc05f65fbf28",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-7e41a0586297e37c9c4580a3",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-b358518c0823e9567c47da15",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-c5418dee14aac38f4d65cd35",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-8e580e6cb367a2b33e83e626",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-dad4c71f48f81b06a2585811",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read in archived presence-registration-act-2013-12-08: art. 16"
+        },
+        {
+          "passageId": "p-9fb7cf3eb66de4358913f285",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read in archived royal-decree-2014-02-11: art. 18, 1 April 2014"
+        }
+      ],
+      "notes": "Own reading matches; adopted dates in the limitations verified.",
+      "registerLinks": [
+        "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
+        "REG-8bdcdf61-234c-4ec6-9741-8523cefe7819"
+      ]
+    },
+    {
+      "propositionId": "lk-cf89ab43-cf9f-41dc-9a4a-80ceeb34b4d6",
+      "inputSha256": "11bbe45ee8fef6f7846040e4598012ad10fde8d8553191cb5bea0f25f8f03ea0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e11", "e15", "e16", "e7"],
+          "explanation": "Bill arts. 4 and 5 repeal art. 21, 2° and art. 23, 3° of the Welfare Act. Art. 23, 3° (annex, e15/e16) is the King's power to set the cases in which the prior notice of art. 21, 2° must be given and its content, not a notice itself; the memorandum explains the repeal as removing a separate empowerment. 'Repeals the separate prior notice of site opening in articles 21, 2° and 23, 3°' conflates the notice and the empowerment.",
+          "proposedCorrection": "Write: 'repeals art. 21, 2° (the separate prior notice) and art. 23, 3° (the King's power to define when that notice is due and its content)'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7d400e28cd846aa34c2305f2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-b7572f537ea41a4a3ef9f995",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-2624dbdeef7e7f6b5b70c25d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-89da4db7a0f16d4de349b084",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-167fcf30754e7be16126880c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-aa8f6e21ec2c4a1534a3052f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-25aeb60f50ddd24fa46afff4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-288761481dea5a42ace13bdb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-1c2191cd7f824baff8e07e48",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-523d48ea031aefb9daa79f4f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-1a5e3ba4d8413c9ec7228e8e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-e626b9242284e2b317d1823b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-5d358aa374746869ddce0486",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-3d95cb4517bc33386d9d5e22",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-ebd362fb1cd8f44a34dc4e57",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-8a50088125dbae02b75e66ef",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-6f9d2040dcd2634bf5589203",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-98409e6a1e3e24cd923e09ca",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-6be2b8f492ffc34a249d78f5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-2e6439f2b8b9abc5be29cc9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-6738961770472e1ba698b869",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-35a48c8d266ef13e653ab1cc",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-b4d7af14796e85cf4f061236",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-85330ec90ba1a647764d614d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-9cd8685ab303c5014178e295",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-72a43bd6128175722151b9e0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-5703dec74153ecb52059d5ae",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-432568414b0f1b3517f4fc76",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-edf91a6ad4f71ce05af26898",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-5f11ff6af5f09a1cdc21e01a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-17b596c56bad6a0a06909ef8",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-ab2ccc55f79bef536cbb667c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-799cac4ddeaca6968140a77f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-68540b305e1ed5ccdc4907be",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-1b4860ec83b64236d8c7490c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        }
+      ],
+      "notes": "Own reading: the summary, memorandum and bill arts. 2-5 support the claims as the bill's text and stated aim; whether one declaration discharges the royal decree of 25 January 2001 prior notice stays open as the limitations say (not re-read here).",
+      "registerLinks": ["REG-8bdcdf61-234c-4ec6-9741-8523cefe7819"],
+      "unreadSources": [
+        "royal-decree-2001-01-25 arts. 45-46: not re-read in this review; the limitation relies on it"
+      ]
+    },
+    {
+      "propositionId": "lk-d27f9f02-4bbc-4aff-9622-51fc2c67052b",
+      "inputSha256": "9416e38219643c7694d852f857df36b68870ef602b5fcd20f8b64e3e529daadb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/title",
+          "evidenceIds": ["e1", "e3"],
+          "explanation": "The bill obliges each person in scope 'who presents himself' on a site to register immediately and daily; 'on arrival' in the title is a fair paraphrase but not the wording.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c72b01a35c280c10ba8e305",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-7b6e36923be69ce5e564b658",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-952b56f6c6975de8ab80b15a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-7204870ac59734d036634a3a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-217734d849b8355f07c6f763",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-88f86a7a1f2b5bfa4c56bf72",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-a737d603da2feb68ec895ec6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-50979f4bb1bd747bfff41914",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-6c74bc426594fc00257ceb62",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-e0feaf5ee280b23672ece7f2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-fabb9ea35eb692d7109edf93",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-c020a246d0b245b7d3fba42c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read in archived source (welfare-act-1996, Justel consolidated): art. 31sexies shows 'en dagelijks' and § 3 removed from 1 January 2027 and does not display 'bij elke aankomst en vertrek'"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "CONTEXT_ONLY",
+          "note": "read in archived source (programme-act-2026): art. 127, 1° to 4°"
+        }
+      ],
+      "notes": "Own reading matches; the 'daily' and § 3 contradiction lines in the limitations were verified against the archived welfare act and Programme Act 2026 art. 127.",
+      "registerLinks": ["REG-2c4bad74-a7af-4510-89b3-81d0c6065a48"]
+    },
+    {
+      "propositionId": "lk-38d3de0b-d1fb-4004-ac00-42b3322d7405",
+      "inputSha256": "a7b621d4e113c3415229ee36b6aa8c5306bd79bc2ab9939b3805b78f5acf9a77",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/conditions/0",
+          "evidenceIds": ["e12", "e13", "e14", "e15"],
+          "explanation": "The RSZ guidance read-back fields are corroboration, not a condition of art. 8, and 'this matches the decree's derived information' is the author's inference; the claim is correctly marked as guidance.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-05589211e3b61fe065fc616f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-d09c68cacab759c5260617ca",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-cc87c613fed49858e80450a0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-8277d5f64c7644bb84f890c4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-f546d0b63c25d6d5a5e07ee9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-4ee23068a98e01805696b683",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-d5b36c8d95586fed9cdd8a1f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-58a882a36626cf89fd8e3060",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-98b23182f24e79625c7b15d8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-50448e0cddc6d6b5e135d684",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-68ff7c556e98df0f784ab6a0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-49fb52ccdb1b96151cf17087",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-22a7fc9a1fe8fc55b1ac4e79",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-08256e122ca28d6ea4e0212b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-c4d9f8f7caa2883fb6a3ebde",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        }
+      ],
+      "notes": "Own reading: art. 8, 1° to 6° and the replacement of 6° by art. 4 of the royal decree of 16 September 2026 (in force 1 January 2027 by its art. 8) are rendered correctly.",
+      "registerLinks": ["REG-2c4bad74-a7af-4510-89b3-81d0c6065a48"]
+    },
+    {
+      "propositionId": "lk-18eb0da5-0bed-40c7-bf5d-0eec2917f220",
+      "inputSha256": "fc13228c8ca23755d555470dde2f558c92b1e4094fc6f8a1dc0f84d878a4ae67",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "INFO",
+          "path": "/quantities/0",
+          "evidenceIds": ["e1"],
+          "explanation": "'minstens 3 jaar en hoogstens 11 jaar in geval van fraude' is read as 'at least 3 years; at most 11 years in case of fraud'. That is the natural reading; a reading in which the whole 3-to-11-year range applies in case of fraud is grammatically possible. It concerns only RSZ's own database.",
+          "rootCause": "OTHER",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-946893e47b54672a0914c1b9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-95932d6cf94cbe1ff6d35a8d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-55e01744a8f9f2e5db68f3ca",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        }
+      ],
+      "notes": "Own reading matches; cleaning regime only, not transposed to construction, as the limitations say.",
+      "registerLinks": [
+        "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
+        "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd"
+      ]
+    },
+    {
+      "propositionId": "lk-93775fe1-ceef-4825-9d10-0a111c8e9360",
+      "inputSha256": "5907a83bb503d516a98078880a6a196896688df328cd5da617ce0b9f4b82c9b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-971fc297d1ed247a2000ce8d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-1f28e9376a85a3ca085e3fd0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-287fe3173ff59e845a0b5e40",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-930ded451a7a0f02c3f5c921",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-dbf311161c031ea68e7eb3f6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-5818f45a79f5b339e9ffdf82",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-347c4f7d87d464b6cf420a08",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        }
+      ],
+      "notes": "Own reading: art. 13 and the Justel title block give 1 September 2024; the RSZ tolerance period is correctly kept as guidance that does not move the date.",
+      "registerLinks": ["REG-2c4bad74-a7af-4510-89b3-81d0c6065a48"]
+    },
+    {
+      "propositionId": "lk-afe1853b-9049-4d80-aa73-173dbe78ea04",
+      "inputSha256": "c213380b1f7d6e24880588499e3086f785394e3d67700e418253e20d377ed58d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "evidenceIds": ["e1", "e37", "e38", "e39", "e40", "e41", "e42"],
+          "explanation": "The title states 'employee's overtime tax reduction of 24.75%'. 24.75% is the rate written in art. 154bis, second paragraph, but art. 63/19 KB/WIB 92 (royal decree of 3 June 2007, ratified with retroactive effect by the Act of 24 July 2008, art. 12 per the Justel note read) raises it to 66.81% for an hour with a 20% statutory premium and 57.75% for an hour with a 50 or 100% premium. The quantities claim says so, but the title presents 24.75% as the reduction, which would understate the amount for a reader who relies on the title.",
+          "proposedCorrection": "Title: '... employee's overtime tax reduction (24.75% in the Act, raised by art. 63/19 KB/WIB 92 to 66.81% or 57.75% by premium rate) ...'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e1", "e18"],
+          "explanation": "The exceptions list only the income-2026 and income-2027 exclusions. The income-2025 version also excludes overtime qualifying for art. 38, § 1, first paragraph, 30°, and overtime taxed at a reduced rate under arts. 155 or 156; all versions cap the reduction at the State tax on the net remuneration of art. 30, 1°, taxed under art. 130. These limits are in the cited passages but not claimed.",
+          "proposedCorrection": "Add the income-2025 exclusions (art. 38 § 1 30°; arts. 155-156) and the cap at the State tax on net remuneration for all versions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e18", "e19"],
+          "explanation": "'point a) applies to overtime performed from 1 April 2026' overstates the change: the exclusion for art. 38 § 1 30° already existed in the income-2025 version; the Act of 15 July 2026 added 29°/1 to point a) with effect for overtime from 1 April 2026.",
+          "proposedCorrection": "Say that the 29°/1 addition to point a) applies to overtime performed from 1 April 2026; the 30° exclusion applied already.",
+          "rootCause": "MISREAD_TEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/conditions",
+          "explanation": "One proposition carries three versions of the article, four ceilings, the effective rates, withholding-tax rules and fiche guidance. Consistent with the recorded legal chain, but hard to amend one part independently.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9a454a626b374c263eaa3d4b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-bd5564e7bd99a335b4e4526d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-4d5df833993fc858c5ad4607",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-35121709d459f320b5bdbdd0",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-8f51c4d254188891ed8d1d75",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-980a8e01e7306a54855f5784",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-ff31efde1626f3f3401068be",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-afcde47aa5ecb7c400c805c6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-811de9cd5127e512dff09065",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-08acbc123e5fd3613dc8e95c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-2303f7ae247ef50a738430c4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-668fec4074fd33185ff93162",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-46ae91778c1f0d43b9a1cf44",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-e8c16bfe77501d07fd9d988e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-5a0f78537c8ef18cce341fa8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-04f4eae0bc2ba70c50e1eb45",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-594274be144c094d750e107e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-cfb5cfa4366023ef50f94122",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-a5d637cd1f7eee6062f5dcbf",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-9fb3f1f5d5fac5b4c7af032b",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-c83fc3f5589388ce99b2bdee",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-ddf9b30fa8128f7e76ddc784",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-af2abed6f4c83e0e998ef3cb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-0c1bac979f2179df77bb909f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-4e0078011b25912abfd88bcb",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-bea7f67a54af61edaa9fa887",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-94a0dd1733abe485aebb82e7",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-12d0667663bae88f93a24b65",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-7a00610c43514f7df964ca2c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-16ff33c3d635299451d6792a",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-e8423a37abc00e5bb73bf12d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-26242d071d76b898b7a76723",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-8cd3794a56b5bb88120d330f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-ac076f2346391004b686c29e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-0b2ba3b985205b4e593fb1a4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-68a1bc1ff81acf5fdabf13a9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-d8ec13402d2675427262e47e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-000a604e23270292a42cb06b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-904ed118342857aa267dceea",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-fa294d72b998338a7615efe1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-c4a58f715d789a081de4b71c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-d832065191867d7d9993b566",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-341cfb54b8a62127c6573d6c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-099f1005484ad9b5a1718916",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        }
+      ],
+      "notes": "Own reading of the three art. 154bis versions, Programme Act 18 July 2025 arts. 65 and 69, royal decree 18 August 2025, royal decree 12 December 2024, art. 63/19, the 2007 decree and its ratification note, the 2017 reference update, the 2019 and 2021 Acts and the fiche 281.10 notice: the ceilings, dates and the open point on 2025 overtime paid in 2026 are stated correctly and bounded; only the findings above need correction.",
+      "registerLinks": [
+        "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
+        "REG-f8914123-76ae-408a-ad42-755998d8c635"
+      ],
+      "unreadSources": [
+        "Act of 31 July 2023 (numac 2023044881): not archived, as the proposition itself states",
+        "Act of 15 July 2026 (arts. 44-54): not archived as a separate source; only the FisconetPlus annotations were read"
+      ]
+    },
+    {
+      "propositionId": "lk-a93c4693-b249-4546-8700-a35d53b47d5e",
+      "inputSha256": "3b376edbaf6e5e1716e9d0bf28bf1be339fa431b247c77914fe1f9009dfb769e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8e9bd7ac6be1801242e271d9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-fd58771d2eff8f8c5d5849a5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-47634b600e5998c07f35c260",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-f912da2f754f71af75f9143b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-2e8ae3f48a88e0b23afd6aae",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-6308b1783fcaa4e9c3dc3a29",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-91d278f8b0e1fb6715456796",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-7d8f1e7afa149161d40947d5",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-542d885a357180b4099052f8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        }
+      ],
+      "notes": "Own reading: art. 31septies, third paragraph (Justel, read in full in the archived source) and the inserting Act art. 12 support the claims; art. 17 of the royal decree of 11 February 2014 indeed names no route for the client (31septies, 2°), as the limitation says.",
+      "registerLinks": [
+        "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
+        "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd"
+      ]
+    },
+    {
+      "propositionId": "lk-f63431b6-3151-4d97-b396-72b7e7b1a205",
+      "inputSha256": "a2d450bc0d969ba196831a50b3cc41fc5576d4ec36e368a4cc794ec3a4b6ae00",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/review/notes",
+          "explanation": "The recorded review note says 'Art. 30bis § 9 matches', but this proposition claims only the § 1, 1° definition of works and the § 7 assimilation (with art. 16 timing); § 9 is not among its claims. The note does not describe what was reviewed.",
+          "proposedCorrection": "Rewrite the review note to describe the § 1, 1° and § 7 claims and art. 16, 1°.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a136d7fea7a45ddb4588105c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-aa38bac53d8adf9100f616be",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-8254dc035bf2edfce7a8f664",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-684e757d7515ff91cb3daf66",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        },
+        {
+          "passageId": "p-dad4c71f48f81b06a2585811",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "cited; read in packet"
+        },
+        {
+          "passageId": "p-b1a5018998a2debb80b4a6d2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "neighbouring passage read for context"
+        }
+      ],
+      "notes": "Own reading: the adopted Act art. 2, 1° and 2° and art. 16, 1° match the claims.",
+      "registerLinks": [
+        "REG-8bdcdf61-234c-4ec6-9741-8523cefe7819",
+        "REG-d2071c64-671b-403c-ba2f-cf46b0781181"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 -c \"...protocol.validate_result(...)\" <result file>",
+      "result": "PASS",
+      "detail": "schema validation of this result file before hand-off"
+    }
+  ],
+  "effort": {
+    "wallSeconds": 291.0
+  },
+  "notes": "Independent Opus initial review. Earlier reviewers' reports in docs/legal-knowledge/research-results/ were not read. Context read beyond the packets: welfare-act-1996 arts. 31quinquies-31septies, programme-act-2026 arts. 124-131, social-security-act-1969 art. 30bis § 9, royal-decree-2007-12-27 art. 31, presence-registration-act-2013-12-08 art. 16, royal-decree-2014-02-11 art. 18, rsz-ciao-who full page, overtime-relief-royal-decree-2007-06-03 title note, and the avant-projet heading of chamber-doc-53-3053-001."
+}

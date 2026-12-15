@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-859b96d9a38bf9765cb9e049",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r40-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c24e92fae30ce2440d5202995151844ab0c32533",
+  "startedAt": "2026-12-11T02:38:25Z",
+  "completedAt": "2026-12-11T02:43:39Z",
+  "assigned": ["lk-e11cb0c4-2797-40af-99f6-90beb350cc67"],
+  "items": [
+    {
+      "propositionId": "lk-e11cb0c4-2797-40af-99f6-90beb350cc67",
+      "inputSha256": "ca98e6011d2a7a5b1ea3173d98f3a0ded1bbdc29297afff3892fe2be9dba6977",
+      "outputSha256": "8d8eb223e24f86156122360672ceb774884558f0184e0a2fa9f485da3324c2cd",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[Opus a f1, Opus b f1] The record joins two independent derogations from art. 8 of CLA 78810 with different actors, triggers, conditions and amendment histories: art. 53 (six-day spread for tide-dependent, interrupted or maintenance work, any PC 124 employer, by agreement with the union delegation or the worker; never amended) and art. 54 (Saturday work in building-materials trading firms with worker agreement and Joint Committee authorisation, compensatory rest; replaced in 2009 and completed in 2023 with delivery and the category II floor). Art. 54 is already recorded atomically in lk-beeeaf8e-832c-4e0d-afe2-508c519f9396 and lk-8d11ab0d-fdc4-4460-86a0-bbcbdcb0bed0.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e10", "e21"],
+          "proposedCorrection": "Split: one atomic art. 53 successor citing the deposited CLA 78810 art. 53 as primary evidence; art. 54 not repeated where lk-beeeaf8e/lk-8d11ab0d state it; mark the original as replaced with back-edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against the archived texts. Art. 53 (pc124-cao-2005-12-22-working-time p-1cb175964a2c8a4ba378d5e7) is a separate article with its own actor and trigger; a search of the archived amending agreements of 8 October 2009, 12 June 2014, 11 September 2014 and 26 June 2023 found no change to it (they replace art. 54 or insert/amend art. 53bis). Art. 54 as replaced by agreement 96322 art. 3 (p-185983b95ce1a685f9468f56, p-dcbce402e73e173f235012f8, in force 1 October 2009 per art. 4) and completed by agreement 181723 art. 5 (p-05855a55006c11c994b3134c, in force 1 July 2023 per art. 8) was compared clause by clause with the existing records: lk-beeeaf8e states the worker agreement and Joint Committee authorisation, the request procedure (to the chair via a signatory employers' organisation or directly, on a special form), and the compensatory rest of equal duration on a fixed day the next week or per 8 hours as full days on a Monday; lk-8d11ab0d states the Saturday delivery derogation by specific authorisation under the same procedure and conditions (2nd and 3rd paragraphs), the ready-mixed concrete exclusion and the category II wage floor for Saturday customer-service workers in undertakings that actually deliver on Saturday. Nothing of art. 54 in this record is missing there, so no art. 54 successor was created (no third copy). New atomic successor lk-ec2e9579-63cc-4886-8a11-073f70136469 for art. 53 with a SUPERSEDES back-edge and an evidenced EXCEPTION_TO edge to lk-9408cb62-ece6-4817-b360-74149f2fa0da (art. 8). Deviation from the SPLIT_FROM rule, stated openly: a SPLIT needs at least two successors carrying SPLIT_FROM back-edges, and the only other candidates (lk-beeeaf8e, lk-8d11ab0d) may not be edited in this claim, so the original is marked SUPERSEDED with one successor and the art. 54 overlap is recorded in its lifecycle reason and a dated limitation. The orchestrator may convert this to SPLIT by adding SPLIT_FROM edges on lk-beeeaf8e/lk-8d11ab0d in a later package. All evidence and text of the original are kept unchanged; schemaVersion raised to 1.2.0 to carry lifecycle.",
+          "resolutionEvidence": [
+            "p-1cb175964a2c8a4ba378d5e7",
+            "p-185983b95ce1a685f9468f56",
+            "p-dcbce402e73e173f235012f8",
+            "p-05855a55006c11c994b3134c",
+            "e1",
+            "e4",
+            "e10",
+            "e11",
+            "e16",
+            "e17",
+            "e21",
+            "e22",
+            "e23"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus b f2; also in Opus a f1 proposedCorrection] Art. 53 is cited only from the posting sheets (guidance; the EN 'should be spread' is a translation error), although the deposited CLA 78810 art. 53 is archived (pc124-cao-2005-12-22-working-time p-1cb175964a2c8a4ba378d5e7: 'mag worden gespreid' / 'peut s'effectuer').",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7", "e8"],
+          "proposedCorrection": "Cite the deposited CLA 78810 art. 53 as primary evidence for the art. 53 claim.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Correct. The successor lk-ec2e9579-63cc-4886-8a11-073f70136469 cites the deposited agreement art. 53 (p-1cb175964a2c8a4ba378d5e7, 15 Dutch/French line quotes), art. 8 (p-5b4bec81a6f29b54a9e07fb5), art. 5 full-time scope (p-4cbccd595557cf3aa1728443) and art. 58 entry into force 1 January 2006, indefinite duration (p-58aaff95c440fed03e42dc72) as primary evidence; the EN/FR/NL sheet quotes are kept as secondary evidence and the 'should be spread' translation error is noted. The general-binding royal decree reported by the sheet (24 September 2006) is not archived and stays unverified.",
+          "resolutionEvidence": [
+            "p-1cb175964a2c8a4ba378d5e7",
+            "p-5b4bec81a6f29b54a9e07fb5",
+            "p-4cbccd595557cf3aa1728443",
+            "p-58aaff95c440fed03e42dc72"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1cb175964a2c8a4ba378d5e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b4bec81a6f29b54a9e07fb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cbccd595557cf3aa1728443",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58aaff95c440fed03e42dc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa030808effcd61b2fe65905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3cd47dc5842fea1640a2a858",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0bf13452eb16c89cd3e5949",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a4a6acde2616fc0174c6872",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-185983b95ce1a685f9468f56",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-dcbce402e73e173f235012f8",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-05855a55006c11c994b3134c",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-986609faabbe7913c762783c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe1d1ca5e81626ec3fc990c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 24 September 2006 declaring CLA 78810 generally binding (reported by the posting sheet): not archived",
+        "Royal decree of 25 December 2023 declaring CLA 181723 generally binding: not archived"
+      ],
+      "successorIds": ["lk-ec2e9579-63cc-4886-8a11-073f70136469"],
+      "notes": "Both reviews' SPLIT upheld in substance. New record lk-ec2e9579-63cc-4886-8a11-073f70136469 (digest 9a668ee8a3ed2b3324ba365b4fba863ce4bc60882c58771215989870fee40417), PROPOSED with review null; it adds a limitation that the interplay of art. 53 with the Saturday ban of the Act of 6 April 1960 art. 4, 2° (art. 5 keeps working-time derogations) is unresolved. Original marked SUPERSEDED (not SPLIT) because only one new successor was warranted and lk-beeeaf8e/lk-8d11ab0d could not be edited; their digests are unchanged (675a75ee…, 436cd490…). Register not edited."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18,
+      "detail": "exit 0; 6227 propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "seconds": 1,
+      "detail": "342 valid result files, 0 invalid"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6227 records, 141 edges: 0 errors, 1 warning (unrelated lk-65cd6283), 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "FAIL",
+      "kind": "OTHER",
+      "seconds": 1,
+      "detail": "2 problems, both outside this package (lk-1cc7d8c6-2a62-42dd-9002-17da462ae31d and lk-a19ef8e2-a0e9-4ec5-80e2-8b6f7c025204: digest changed without a matching IMPROVEMENT result in the worktree; not edited by this improver); nothing reported for lk-e11cb0c4 or lk-ec2e9579"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  },
+  "notes": "Claim fence 274. Edited only lk-e11cb0c4 and created lk-ec2e9579. The other members' MINOR findings (lk-856f12eb, lk-61abf022, lk-980fb672) were outside this improver's assignment and stay OPEN for the orchestrator. Proposition navigation index not regenerated because another improver works concurrently."
+}

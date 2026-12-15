@@ -1,0 +1,422 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8273e0a89a917c922c6b9eea",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n31-fin-s2-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cbf3ac1f8d5f1eb2c702d6ea05e885169a5c78cb",
+  "startedAt": "2026-12-11T16:49:24Z",
+  "completedAt": "2026-12-11T16:51:05Z",
+  "assigned": [
+    "lk-101215c9-7205-41a6-877d-2d51e4fc48ae",
+    "lk-50adef83-ba29-4a8b-a881-01c7ac6e2b5f",
+    "lk-7dec08d7-a6ed-4501-b50f-67640de4adba",
+    "lk-8bb33908-f61d-4dad-b179-d3ffab6be519",
+    "lk-942e4985-7993-482d-bbd0-b412ae9d27d1",
+    "lk-d2cbefe3-b05b-43bd-8e32-ba4a2fea2b23"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-101215c9-7205-41a6-877d-2d51e4fc48ae",
+      "inputSha256": "7be50fad5719865d85c90c4902f5365b7a5ffc9705e26f40cc48d72e50854b59",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception refers to the art. 23 exemption scheme generally, but its evidence e3 quotes only art. 23, § 1 (operator, applied to the user). The summoned person may be the owner (art. 23, § 2), and art. 23, § 3 (p-f3ecca7de2875d3d2b33a305) keeps the summoned person liable where OVAM shows a legal predecessor caused the contamination or it arose while a predecessor operated, used or owned the land. Neither is cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Name art. 23, § 2 for an owner and add 'subject to art. 23, § 3 (legal predecessor)' to the exception, citing p-7dbe95c7eaeb0dff7894f8cc and p-f3ecca7de2875d3d2b33a305.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text and the amending act(s) behind the Codex future versions 1429111-1429135 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7be50fad5719865d85c90c4902f5365b7a5ffc9705e26f40cc48d72e50854b59",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds a Belgian construction company in Flanders when OVAM has summoned it under art. 22 as operator of a classified installation on its yard or depot, as user (lease or other right) or as owner of land with historical contamination.",
+        "blind": true
+      },
+      "notes": "Verified current art. 22 last paragraph (1510477) word for word; future 1429111 identical. Exception and revival of OVAM's power correctly stated. One MINOR: art. 23 evidence only quotes the operator/user exemption (§ 1) and omits § 3 (predecessor rule)."
+    },
+    {
+      "propositionId": "lk-50adef83-ba29-4a8b-a881-01c7ac6e2b5f",
+      "inputSha256": "b29a390e8e12d37019bbe42d8610a332bf144e616ab2921daac144bcdff91754",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3ecca7de2875d3d2b33a305",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text and the amending act(s) behind the Codex future versions 1429111-1429135 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b29a390e8e12d37019bbe42d8610a332bf144e616ab2921daac144bcdff91754",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds a Belgian construction company or developer that owns land in Flanders where historical contamination arose, when no non-exempted operator or user bears the duty.",
+        "blind": true
+      },
+      "notes": "Verified 3° and art. 23, § 2 (all three paragraphs) against the archive; mixed operator/user case correctly left unknown; negative scenario sound."
+    },
+    {
+      "propositionId": "lk-7dec08d7-a6ed-4501-b50f-67640de4adba",
+      "inputSha256": "79c92f5459c0c2489527a56348574fceb25a3cbed304f05063c38b90b6994be4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-266d10bbe0f0f19cfcd7d3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53dd62b63b61ec9bcb5c5ac7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f563fcf7ba6b179abe10b634",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3847c27972f799ab846e156d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8216975785347a3ad5c7212",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5de7875164d08857e122c621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5408cb239e2e969b008a49f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c26be11adefede3cedf536d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text and the amending act(s) behind the Codex future versions 1429111-1429135 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "79c92f5459c0c2489527a56348574fceb25a3cbed304f05063c38b90b6994be4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns a construction company summoned under art. 22 only once the future versions commence (unknown); recorded as a pending, undated change, not current law.",
+        "blind": true
+      },
+      "notes": "Compared current 1510477 and future 1429111 block by block: only the appeal paragraph is dropped; future arts. 153-155 (1429133-1429135) read '...'. Later current versions of arts. 154-155 (20 Aug 2026) and art. 132 (6 Dec 2026) still refer to the appeal; the record correctly leaves the fate of the pending removal unknown."
+    },
+    {
+      "propositionId": "lk-8bb33908-f61d-4dad-b179-d3ffab6be519",
+      "inputSha256": "cf1a628eaf55b752bf7e76cee1c47a1e02cc723deaabcc7bd4f5c572a264d758",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text and the amending act(s) behind the Codex future versions 1429111-1429135 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "cf1a628eaf55b752bf7e76cee1c47a1e02cc723deaabcc7bd4f5c572a264d758",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds a Belgian construction company in Flanders holding a real or personal right (e.g. a lease) on land where historical contamination arose, absent a non-exempted operator; contractor-on-client-land status correctly kept unknown.",
+        "blind": true
+      },
+      "notes": "Verified 2°, art. 2, 17° (a and b) and art. 23, § 1 last paragraph (mutatis mutandis for the user)."
+    },
+    {
+      "propositionId": "lk-942e4985-7993-482d-bbd0-b412ae9d27d1",
+      "inputSha256": "01126fad5e874cd4cd8d97bd49652f928dcd6274e27362fd17f82f8b2f28b0bf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-947cea77898d49958aee24c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60d959765e9fd812090cc1a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5d0c1bcb437888ef9852571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77e160a1c0cd4549bcb8e9b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text and the amending act(s) behind the Codex future versions 1429111-1429135 (not archived)",
+        "Earlier versions of Soil Decree arts. 154-155 before 20 August 2026 and any Flemish Government implementing rules under art. 154, § 1 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "01126fad5e874cd4cd8d97bd49652f928dcd6274e27362fd17f82f8b2f28b0bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company in Flanders summoned under art. 22 (as operator, user or owner) is an interested party that may use this appeal under the current versions.",
+        "blind": true
+      },
+      "notes": "Verified art. 153 (non-suspensive, exception for arts. 146-152), art. 154, § 1 (form, 30 days, copy, further documents) and art. 155, § 1 (full vs marginal review, stated as reading). Composite procedural record is justified as one appeal route. Pre-20 August 2026 versions correctly flagged unverified."
+    },
+    {
+      "propositionId": "lk-d2cbefe3-b05b-43bd-8e32-ba4a2fea2b23",
+      "inputSha256": "71890e4f08f35f3611ddfebb491c327a52b60a833113c2c4d2535596f1bec56e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0aa21fcb5abc9e7848961a3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b6e341ccf1ce13227159a0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c997bb60f1c5e309e620a24b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c4ae7e49f97483b568cafa2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efab74f12874401c32b08165",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be03bb96565b3f776998d094",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b310363f8e6cd87ad77ae885",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text and the amending act(s) behind the Codex future versions 1429111-1429135 (not archived)",
+        "VLAREM/omgevingsvergunning classification list (indelingslijst) and earlier DABM art. 5.1.1 versions (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "71890e4f08f35f3611ddfebb491c327a52b60a833113c2c4d2535596f1bec56e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds a Belgian construction company that operates a permit- or notification-bound classified installation or activity (e.g. on its own yard) on Flemish land where historical contamination arose; site-activity cases correctly kept unknown.",
+        "blind": true
+      },
+      "notes": "Verified 1°, art. 19, §§ 1-2, art. 2, 7°, art. 23, § 1 and DABM art. 5.1.1, 4°, 5° and 11° (temporary construction-site installations up to one year). Contractor-as-operator limits stated as unknown."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.5,
+      "detail": "run once by the orchestrator at cbf3ac1f8d5f1eb2c702d6ea05e885169a5c78cb for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.3,
+      "detail": "run once by the orchestrator at cbf3ac1f8d5f1eb2c702d6ea05e885169a5c78cb for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 16
+  }
+}

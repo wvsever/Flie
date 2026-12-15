@@ -1,0 +1,340 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0439d12591725f445042337e",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-0439-imp2",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "85757d7982de9576137be6f22ac74c4dd44c7845",
+  "startedAt": "2026-12-12T00:46:17Z",
+  "completedAt": "2026-12-12T00:49:47Z",
+  "assigned": [
+    "lk-046c8194-62a1-49c9-9536-bca293a6d447",
+    "lk-0daa8481-855d-4867-9969-d36a7ff18f1a",
+    "lk-14d182b3-c92d-45ad-b839-e1b1bdba664a",
+    "lk-1906088e-04a8-4773-b054-afee42c51fbc"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-046c8194-62a1-49c9-9536-bca293a6d447",
+      "inputSha256": "74224477867cf0c30fb34b695869d316271ff96f7552ff92e79e29afa264d0d4",
+      "outputSha256": "22b28a877e46c806e50f90bc0d25699e4f2c3c0a5fcaaa6e3c7d3b62c296a2f6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[0439 a f1] Art. III.3-22 §1 first sentence makes the employer apply art. IX.1-19 (archived in the same instrument, record lk-01cf4b2d) to fire-protection means even if they are not CBM: checks by competent persons, results recorded in writing and kept for an appropriate period, special checks after exceptional events. The record says IX.1-19 was not read and omits this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the action that art. IX.1-19 applies to the check and maintenance of fire-protection means and link lk-01cf4b2d-a259-4075-b9c4-f04be5839b7c; drop the 'not read' limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same fix as the coverage finding: action now states the IX.1-19 application (e11) and links lk-eddbca6c-957a-4b7f-8860-d5fe8cd2001c, the IX.1-19 successor of the split lk-01cf4b2d; the 'not read' limitation was replaced.",
+          "resolutionEvidence": ["p-082933e7ebb4fdaa8e9b285f", "p-b54f46d8c81414dc87c6c8fe"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[0439 b f1] The limitation says art. IX.1-19 was not read, but it is archived (p-b54f46d8c81414dc87c6c8fe) and art. III.3-22 §1 makes it apply to fire-protection means even if they are not CBM: checks by competent persons, results recorded in writing and kept available to the inspector for an appropriate time, special checks after exceptional events (conversion, accidents, natural phenomena, long disuse), and proof of the last check when used outside the undertaking.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a condition that art. IX.1-19 applies to fire-protection checks and maintenance (competent persons, written results, special checks after exceptional events) and remove the 'not read' statement; link record lk-01cf4b2d-a259-4075-b9c4-f04be5839b7c.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. III.3-22 § 1 first sentence (p-082933e7ebb4fdaa8e9b285f) makes the employer apply art. IX.1-19, which is archived (p-b54f46d8c81414dc87c6c8fe) and was read. Added the application of art. IX.1-19 to the action with quote e11, a DEPENDS_ON link to lk-eddbca6c (the atomic successor of the split lk-01cf4b2d that records the IX.1-19 duties), and replaced the 'not read' limitation with a summary of what IX.1-19 adds; the § 3 keeping duty was moved from conditions into the action.",
+          "resolutionEvidence": ["p-082933e7ebb4fdaa8e9b285f", "p-b54f46d8c81414dc87c6c8fe"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[0439 b f2] Keeping and making available the dates and findings (§3) is an independent obligation, not a prerequisite; fire-protection means (§1) and technical installations (§2) are also separate duties.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e8"],
+          "proposedCorrection": "Move the record-keeping duty into the action (or split §1, §2 and §3) rather than listing it as a condition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: § 3 (keeping dates and findings for the Committee and inspectors) is an independent duty. Moved it from conditions into the action; the § 2 order of rules for installation checks stays a condition. A full split of §§ 1-3 was not made: all three paragraphs are one article on periodic checks and the title already names each duty.",
+          "resolutionEvidence": ["p-082933e7ebb4fdaa8e9b285f", "p-b54f46d8c81414dc87c6c8fe"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[finF4 a f1] Art. III.3-22 para 1 first sentence makes the employer apply art. IX.1-19 when checking and maintaining fire-protection means, even if they are not CBM. IX.1-19 is in the archive (context bundle) and adds checks by competent persons, written results kept for the inspector for an appropriate time, and special checks after exceptional events. The record only notes IX.1-19 as 'not read'. Also the record-keeping duty of para 3 is filed under conditions though it is a separate duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add to action (with a quote of the first sentence of para 1) that the employer applies art. IX.1-19 to these checks and maintenance, and update the limitation to say IX.1-19 was read; move the para 3 keeping duty from conditions to action.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. III.3-22 § 1 first sentence (p-082933e7ebb4fdaa8e9b285f) makes the employer apply art. IX.1-19, which is archived (p-b54f46d8c81414dc87c6c8fe) and was read. Added the application of art. IX.1-19 to the action with quote e11, a DEPENDS_ON link to lk-eddbca6c (the atomic successor of the split lk-01cf4b2d that records the IX.1-19 duties), and replaced the 'not read' limitation with a summary of what IX.1-19 adds; the § 3 keeping duty was moved from conditions into the action.",
+          "resolutionEvidence": ["p-082933e7ebb4fdaa8e9b285f", "p-b54f46d8c81414dc87c6c8fe"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-082933e7ebb4fdaa8e9b285f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b54f46d8c81414dc87c6c8fe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Added the art. IX.1-19 application (e11) with DEPENDS_ON lk-eddbca6c, moved the § 3 keeping duty into the action, schema 1.2.0 for the relationship; review set to null."
+    },
+    {
+      "propositionId": "lk-0daa8481-855d-4867-9969-d36a7ff18f1a",
+      "inputSha256": "744fbe8e13539e778782e362016fa44ba92c8342ac80a6fd731ea9b16d0897db",
+      "outputSha256": "78f193e93183b6bdcd44955afda3b3b9cb58ad66f18eff6523239927b923fe83",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[0439 a f1] The title lists all eight means of art. VI.1-12, but the action and evidence omit 1° design and organisation of work methods, 2° suitable equipment and maintenance methods and 5° hygiene.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add points 1°, 2° and 5° to the action with quotes from p-b334909cb01b78bd2a65eecc.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified against art. VI.1-12 (p-b334909cb01b78bd2a65eecc): points 1°, 2° and 5° were missing. Added quotes e7 (1°), e8 (2°), e9 (5°, stopping at the garbled 'hygiëne') and e10 (start of 7°, safe handling) and rewrote the action to state all eight points, matching the title.",
+          "resolutionEvidence": ["p-b334909cb01b78bd2a65eecc"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[0439 b f1] The title lists work design and organisation (1°), suitable equipment and maintenance (2°) and hygiene (5°), but the action omits them and no evidence quote supports them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add 1°, 2° and 5° of art. VI.1-12 to the action with quotes, so title and action match.",
+          "resolutionNote": "Verified against art. VI.1-12 (p-b334909cb01b78bd2a65eecc): points 1°, 2° and 5° were missing. Added quotes e7 (1°), e8 (2°), e9 (5°, stopping at the garbled 'hygiëne') and e10 (start of 7°, safe handling) and rewrote the action to state all eight points, matching the title.",
+          "resolutionEvidence": ["p-b334909cb01b78bd2a65eecc"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[finF4 a f1] The title lists all eight means of art. VI.1-12, but the action text and evidence omit 1 (design and organisation of work methods), 2 (suitable equipment and maintenance methods) and 5 (hygiene measures), so the claim block is narrower than the title.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add means 1, 2 and 5 to the action with quotes from p-b334909cb01b78bd2a65eecc.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified against art. VI.1-12 (p-b334909cb01b78bd2a65eecc): points 1°, 2° and 5° were missing. Added quotes e7 (1°), e8 (2°), e9 (5°, stopping at the garbled 'hygiëne') and e10 (start of 7°, safe handling) and rewrote the action to state all eight points, matching the title.",
+          "resolutionEvidence": ["p-b334909cb01b78bd2a65eecc"]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[finF4 b f1] The title lists all eight means of art. VI.1-12 but the action text and evidence omit 1° (design and organisation of work methods), 2° (suitable equipment and maintenance methods) and 5° (hygiene measures), so three title claims have no quote.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add quotes for art. VI.1-12, 1°, 2° and 5° and name them in the action text.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified against art. VI.1-12 (p-b334909cb01b78bd2a65eecc): points 1°, 2° and 5° were missing. Added quotes e7 (1°), e8 (2°), e9 (5°, stopping at the garbled 'hygiëne') and e10 (start of 7°, safe handling) and rewrote the action to state all eight points, matching the title.",
+          "resolutionEvidence": ["p-b334909cb01b78bd2a65eecc"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b334909cb01b78bd2a65eecc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Action now states all eight points of art. VI.1-12 with quotes e7-e10; review set to null."
+    },
+    {
+      "propositionId": "lk-14d182b3-c92d-45ad-b839-e1b1bdba664a",
+      "inputSha256": "ccf83b35719041215ada52e63a983196bd9f571278e7d1444d0308fdff800cff",
+      "outputSha256": "aef7b268e8a9a73a11665c746e7ba37cf9030feb4549ed6bc5b63e8c308f78b9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[0439 b f1] The title says level I is open to 'bachelor holders'; art. II.4-4 §1 requires a university bachelor's degree or a bachelor's degree of higher education at university level, so a professional bachelor is not covered. The action states it correctly.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write 'holders of a university(-level) bachelor's degree' in the title.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified: art. II.4-4 § 1 (e1) admits to level I only holders of a university bachelor's degree or a bachelor's degree of higher education at university level. Title corrected to say so; the action was already correct.",
+          "resolutionEvidence": ["p-7f005dd1eaa9f075c3f7122f", "p-3c63e3c5f622af9d8e2a68c0"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f005dd1eaa9f075c3f7122f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c63e3c5f622af9d8e2a68c0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Title corrected from 'bachelor holders' to the university(-level) bachelor wording of art. II.4-4 § 1; review set to null."
+    },
+    {
+      "propositionId": "lk-1906088e-04a8-4773-b054-afee42c51fbc",
+      "inputSha256": "c293a22af087db30903e47cf9a69a0c64e00212af61b2935bb36f4c6f9b842d5",
+      "outputSha256": "07b65467bc74c92b55e782592a4b5f9d76e09cceac805d1e6fba06ef76bc61a7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[0439 a f1] Posting first-aid instructions (art. III.2-20) is an independent duty, not a condition of the art. III.2-19 knowledge duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the first-aid posting into the action (or a separate record) and leave conditions empty.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. III.2-20 is an independent duty. Moved it from conditions into the action (the title already names both duties); not split, as both articles are short employer duties in the same chapter and no reviewer required a split.",
+          "resolutionEvidence": [
+            "p-15a797a15f72cd0a1a52e74a",
+            "p-1568eb887b01a06a8323000f",
+            "p-2647a1e5eaf6092e2cfcf6f5",
+            "p-578b14f1501bd12570d144d9"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[0439 a f2] Art. III.2-1 covers installations in the buildings or on the grounds of the undertaking or 'inrichting', and art. III.2-2 §1 1° assimilates installations operated by an employer to an inrichting; the limitation that for sites only the royal decree of 25 January 2001 and the AREI apply is not supported as stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State the scope of art. III.2-1 with the art. III.2-2 §1 1° assimilation of installations operated by the employer, and mark site applicability as to be checked rather than excluded.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified: art. III.2-1 covers installations up to 10,000 Hz in the buildings or on the grounds of the employer's undertaking or establishment, and art. III.2-2 § 1, 1° assimilates installations operated by an employer. Added both as a quoted condition (e4, e5) and replaced the limitation that excluded sites with a note that site applicability is to be checked.",
+          "resolutionEvidence": [
+            "p-15a797a15f72cd0a1a52e74a",
+            "p-1568eb887b01a06a8323000f",
+            "p-2647a1e5eaf6092e2cfcf6f5",
+            "p-578b14f1501bd12570d144d9"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[0439 b f1] Posting the first-aid instruction (art. III.2-20) is an independent obligation, not a prerequisite of the art. III.2-19 duty, so it is misclassified as a condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the art. III.2-20 duty into the action (or a separate record) and leave conditions empty.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. III.2-20 is an independent duty. Moved it from conditions into the action (the title already names both duties); not split, as both articles are short employer duties in the same chapter and no reviewer required a split.",
+          "resolutionEvidence": [
+            "p-15a797a15f72cd0a1a52e74a",
+            "p-1568eb887b01a06a8323000f",
+            "p-2647a1e5eaf6092e2cfcf6f5",
+            "p-578b14f1501bd12570d144d9"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[finF4 a f1] The art. III.2-20 duty to post a first-aid instruction is an independent duty, not a prerequisite of the art. III.2-19 knowledge duty, but is filed under conditions. The scope note on art. III.2-1 also omits its 10 000 Hz frequency limit, and the claim that the royal decree of 25 January 2001 and AREI apply on sites is not sourced in this record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the posting duty into the action (or a separate record) and make the scope limitation quote art. III.2-1 (installations up to 10 000 Hz in the employer's buildings or grounds); mark the site-law remark as unverified.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified against arts. III.2-19, III.2-20, III.2-1 (p-2647a1e5eaf6092e2cfcf6f5) and III.2-2 (p-578b14f1501bd12570d144d9): moved the posting duty into the action; the only condition is now the quoted title 2 scope with the 10,000 Hz limit and the assimilation of installations operated by an employer (e4, e5); the unsourced statement that only the 2001 site decree and the AREI apply on sites was replaced by a note that site applicability was not settled and those rules were not checked.",
+          "resolutionEvidence": [
+            "p-15a797a15f72cd0a1a52e74a",
+            "p-1568eb887b01a06a8323000f",
+            "p-2647a1e5eaf6092e2cfcf6f5",
+            "p-578b14f1501bd12570d144d9"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[finF4 b f1] Posting first-aid instructions (art. III.2-20) is an independent duty, not a prerequisite of the art. III.2-19 knowledge duty, but it is placed under conditions. The title states it correctly as a second duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the art. III.2-20 posting duty into the action text (or a separate record) instead of conditions.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified against arts. III.2-19, III.2-20, III.2-1 (p-2647a1e5eaf6092e2cfcf6f5) and III.2-2 (p-578b14f1501bd12570d144d9): moved the posting duty into the action; the only condition is now the quoted title 2 scope with the 10,000 Hz limit and the assimilation of installations operated by an employer (e4, e5); the unsourced statement that only the 2001 site decree and the AREI apply on sites was replaced by a note that site applicability was not settled and those rules were not checked.",
+          "resolutionEvidence": [
+            "p-15a797a15f72cd0a1a52e74a",
+            "p-1568eb887b01a06a8323000f",
+            "p-2647a1e5eaf6092e2cfcf6f5",
+            "p-578b14f1501bd12570d144d9"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15a797a15f72cd0a1a52e74a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1568eb887b01a06a8323000f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2647a1e5eaf6092e2cfcf6f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-578b14f1501bd12570d144d9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Posting duty moved into the action; scope of art. III.2-1 (10,000 Hz) and III.2-2 § 1, 1° added as a quoted condition; unsourced site statement replaced; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "6522 records, 507 edges: 0 error(s), 4 warning(s), 0 dependency cycle(s)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w3/stage-imp/run-lr5-opus-w3-0439-imp2",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

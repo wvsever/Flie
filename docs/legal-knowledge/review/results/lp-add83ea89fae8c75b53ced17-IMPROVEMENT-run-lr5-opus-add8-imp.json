@@ -1,0 +1,804 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-add83ea89fae8c75b53ced17",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-add8-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "8f1dfefd532c540acbd3f6df9622f617fea5bae0",
+  "startedAt": "2026-12-11T00:02:37Z",
+  "completedAt": "2026-12-11T00:05:12Z",
+  "assigned": [
+    "lk-1c2af622-6ad3-4ee2-baf2-0b62adfb314c",
+    "lk-38572eb4-2b58-4da8-8bd2-0fd8012697a2",
+    "lk-581d76b9-3466-41bc-acbe-1a7546151bda",
+    "lk-62e29324-da47-4caf-824c-dee7f27924b9",
+    "lk-839a70e4-2edf-4bfe-9ec9-cdbceebc187c",
+    "lk-9c6785f7-e02f-4dd5-b9c0-fba3340524d0",
+    "lk-9dc20ce4-17cb-46d4-9512-0acbc432b3c8",
+    "lk-9fc8bb3d-e7bf-4d77-a5b9-06c5d30eaf3a",
+    "lk-fb4173c4-70a9-4d37-96b0-5baf78f8b6b1",
+    "lk-fe25892b-3aae-4fc1-90a6-3e5c43fa8e8a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1c2af622-6ad3-4ee2-baf2-0b62adfb314c",
+      "inputSha256": "2561d090c1934df80fe965ecece8fe4d9c5c71e5456b1b3ce294198b06f32028",
+      "outputSha256": "2561d090c1934df80fe965ecece8fe4d9c5c71e5456b1b3ce294198b06f32028",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-36536957895e4e7b599e5155",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81cb17e8ca081ab0a73e28b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb7f929800f8beb7018a62ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0efdaa1f225394d0a34901c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c60dc189dfb88b64912cfc3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c52c3e95f94f083526d91b76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1840598dd2c9adf71bd16672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14a69a76698aa81f86c18665",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c6c87b18309417acc0e3a2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-480d18105e50960318975559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-072f5b1e24ca60449d04edec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "No open finding; unchanged."
+    },
+    {
+      "propositionId": "lk-38572eb4-2b58-4da8-8bd2-0fd8012697a2",
+      "inputSha256": "8b69d9ec25b4c1969329c3564a4789baad7cac6bc7687d08e89bf63049eeebf8",
+      "outputSha256": "e31ac1fdf55cb8ae91d614aea43dccab091de7e3bad0f579a57a2bc8c779178c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 17bis § 2, first paragraph (passage p-072f5b1e24ca60449d04edec, shown as context) lets the art. 17ter official impose, where mitigating circumstances exist, a fine below the § 1quinquies amount but not lower than 40% of it, and § 2 also allows full or partial suspension of payment. The proposition states the amount as fixed and records no exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add an exception: with mitigating circumstances the official may impose less than the § 1quinquies amount, but not below 40% of it, and may suspend payment in whole or part (art. 17bis § 2, royal-decree-38-1967 p-072f5b1e24ca60449d04edec).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "New exception from art. 17bis § 2: with mitigating circumstances the art. 17ter official may impose less than the § 1quinquies amount but not below 40% of it, and may suspend payment in whole or part only if no other fine was imposed in the reference period (e16 to e18).",
+          "resolutionEvidence": ["e16", "e17", "e18", "p-072f5b1e24ca60449d04edec"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] Art. 15/1 § 4 lists only a contractor or subcontractor (aannemer/onderaannemer) in the public database. The law-level sentence that an unpaid fine can lead to listing therefore holds only where the fined principal is itself a contractor or subcontractor of art. 30bis works; the DLPA condition hints at this but the law sentence does not say so.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e7"],
+          "proposedCorrection": "Qualify the action: listing after notice and fifteen calendar days applies only if the fined party is itself a contractor or subcontractor within art. 15/1 § 1 and the unpaid amounts exceed the threshold and fall outside the exclusions.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Action now limits listing in the public database after notice and fifteen calendar days to a fined party that is itself a contractor or subcontractor within art. 15/1 § 1, and only where the threshold and exclusions do not take the amounts out; e19 quotes art. 15/1 § 4 naming 'een aannemer of onderaannemer'.",
+          "resolutionEvidence": ["e8", "e19", "p-128cadafd96d426933a3f9ca"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 17bis § 2, first paragraph (p-072f5b1e24ca60449d04edec, in the bundle) lets the art. 17ter official, in mitigating circumstances, impose less than the § 1quinquies amount but not below 40% of it, and the following paragraphs allow full or partial suspension of payment (five-year reference and probation periods). The proposition states the amount 'equals' the § 6 amount, capped, and lists no exception. Not blocking because the proposition states an upper exposure, labels guidance correctly and Flie computes no fines (open-question conflict 18), but worth an edit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add an exception: in mitigating circumstances the official may impose a fine below the § 1quinquies amount but not below 40% of it, and may grant full or partial suspension of payment (art. 17bis § 2), citing p-072f5b1e24ca60449d04edec.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as Opus a f1: exception added with e16 to e18 from art. 17bis § 2, including suspension of payment and the reference-period condition.",
+          "resolutionEvidence": ["e16", "e17", "e18", "p-072f5b1e24ca60449d04edec"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d8c3fa188694fac07a8deabd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4510cd41d374c3d56a5f88c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69258e4b53712e762acc1313",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c6c87b18309417acc0e3a2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-480d18105e50960318975559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-072f5b1e24ca60449d04edec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36536957895e4e7b599e5155",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81cb17e8ca081ab0a73e28b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb7f929800f8beb7018a62ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0efdaa1f225394d0a34901c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-692043f80134e76e962c7885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0816f0ee3c579c91e09a22ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f368046fac871b02eed15f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cad576cd9653848a9dc1675c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58f81968a90bdee165ffc20f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-234261845802ecc2b5a7d0f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c1d5dff22339172a4742dfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abdb076a6b6c468fc4aefdd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f2ee966dc507a7bc4fe10a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f8b25bafad149baef83f111",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Added art. 17bis § 2 mitigation and suspension as exception; listing limited to fined contractors/subcontractors; review set to null.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-581d76b9-3466-41bc-acbe-1a7546151bda",
+      "inputSha256": "dc2cc1950023cafcb3c11d90c4b0f0d65c512de528b815cc51c67da4aa720d5f",
+      "outputSha256": "7d315fcaa347b540b0946afc2715f5cf0319a3f0d3695f6e2e0df5975de5b86c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The four statutory exclusions are alternatives, each applying 'voor zover' to the amounts concerned, while the threshold applies to the sum. Listed as conditions they can be read as cumulative; only the action's 'in the listed cases' hints otherwise.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e7"],
+          "proposedCorrection": "State that any one of the four statutory exclusions suffices, and that each excludes the amounts concerned to that extent; the threshold test applies to the sum of the amounts.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Action now states that the listed cases are alternatives, not cumulative: any one suffices and each excludes the amounts concerned 'voor zover' it applies; the threshold case tests the sum.",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "p-598ed73ca5f65638c93131da"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f2] The same passage lets the King, by decree deliberated in the Council of Ministers, raise 'het bedrag bedoeld in 5°' to at most EUR 5,000. The threshold quantity omits this, so a later decree changing the threshold is not flagged as a dependency.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the threshold quantity or limitations: the King may raise the amount to at most EUR 5,000 by decree deliberated in the Council of Ministers (art. 15/1 § 1, p-598ed73ca5f65638c93131da); no such decree is archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Threshold quantity now records the King's power to raise 'het bedrag bedoeld in 5°' to at most EUR 5,000 by decree deliberated in the Council of Ministers (e12); no decree using it is cited.",
+          "resolutionEvidence": ["e12", "p-598ed73ca5f65638c93131da"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The four statutory exclusions of art. 15/1 § 1 are alternatives: each one alone takes the amounts out of 'social debts' (each dash starts 'de bedragen bedoeld in het vorige lid, voor zover ...'). They are listed as 'conditions' without saying that any one suffices, which a reader or rule could take as cumulative. The action's 'in the listed cases' points the right way but is not explicit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "State in the action or first condition that the amounts are excluded when any one of the listed cases applies (alternative, not cumulative).",
+          "rootCause": "OTHER",
+          "resolutionNote": "Same as Opus a f1: action states that any one of the listed cases suffices (alternative, not cumulative).",
+          "resolutionEvidence": ["e1", "e2", "e3", "e4", "p-598ed73ca5f65638c93131da"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14a69a76698aa81f86c18665",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-692043f80134e76e962c7885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36536957895e4e7b599e5155",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81cb17e8ca081ab0a73e28b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb7f929800f8beb7018a62ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1c29d4f3fec3af9eb3cc400",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-234261845802ecc2b5a7d0f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c1d5dff22339172a4742dfb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Exclusions stated as alternatives; King's power to raise the threshold to EUR 5,000 added; review set to null.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-62e29324-da47-4caf-824c-dee7f27924b9",
+      "inputSha256": "c2a1cae5ecb9cea861a576f3111329d2ad35ff5cbb232d14664a0f1b4c9e3e2d",
+      "outputSha256": "c2a1cae5ecb9cea861a576f3111329d2ad35ff5cbb232d14664a0f1b4c9e3e2d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-afb09957dc88331aaa99ce81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce1e3209ab973ec87bfae7b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f368046fac871b02eed15f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27d3370f8a41abf19cc4e381",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fed2588a6f6b5177ef4b467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8a6a5ee0f7fb3907eebd075",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8af355c9f039f379825978e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "No open finding; unchanged."
+    },
+    {
+      "propositionId": "lk-839a70e4-2edf-4bfe-9ec9-cdbceebc187c",
+      "inputSha256": "da5c260518e899c4f4ad07706354b253f051c2b56411ebcb20030cb0bff9c842",
+      "outputSha256": "da5c260518e899c4f4ad07706354b253f051c2b56411ebcb20030cb0bff9c842",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d3df61857b34ccc5971cbf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc87e38539ba4a87762e31f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68630e150f3dac5bd771768c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0816f0ee3c579c91e09a22ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "No open finding; unchanged."
+    },
+    {
+      "propositionId": "lk-9c6785f7-e02f-4dd5-b9c0-fba3340524d0",
+      "inputSha256": "6e179fe6cc29bfa653c824a06a00322a02121a3b690b0aaf175b9a5d9ec5f788",
+      "outputSha256": "6e179fe6cc29bfa653c824a06a00322a02121a3b690b0aaf175b9a5d9ec5f788",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1021c54531de4522bf34e157",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18a048a20d4381df95883dd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6871f1e056673b13f961a38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c86bfa37bb258569bb146e84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9843e905de211d1e55aaaf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f73017ee65383cf65a7c6d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc87e38539ba4a87762e31f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68630e150f3dac5bd771768c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-318680cd8e87937aa97864ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c6c87b18309417acc0e3a2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-480d18105e50960318975559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-072f5b1e24ca60449d04edec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36536957895e4e7b599e5155",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81cb17e8ca081ab0a73e28b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb7f929800f8beb7018a62ca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "No open finding; unchanged."
+    },
+    {
+      "propositionId": "lk-9dc20ce4-17cb-46d4-9512-0acbc432b3c8",
+      "inputSha256": "2b0c32cd6ef4be01bece6ce8cdc567ec33f8b23e4d01593f9dfc22fe56db090a",
+      "outputSha256": "f135c459c0affd5cf7deb0a252b5129dcc893d86c9aa738fe42693b1c2e09e19",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "[Opus a f1] Art. 15/1 § 1 also lets the King, by decree deliberated in the Council of Ministers, raise the threshold amount to at most EUR 5,000. The threshold proposition does not mention this power, which is relevant to its conclusion that the 2026 figure is explained by indexation alone.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add: the King may raise the base amount to at most EUR 5,000 by a decree deliberated in the Council of Ministers (p-598ed73ca5f65638c93131da); no such decree is archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Statutory base-amount quantity now records the King's power to raise the amount to at most EUR 5,000 (e18); the 2026 figure stays explained by indexation.",
+          "resolutionEvidence": ["e18", "p-598ed73ca5f65638c93131da"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus b f1] The cited RSVZ page passage p-fc4f6ce8d1e9452c02bf26cd also says the withholding will be introduced in phases by the size of the aggregated social debt, starting with the largest ('De invoering van de inhoudingsplicht zal gefaseerd verlopen in functie van het bedrag van de samengevoegde sociale schuld'). The proposition records RSVZ's phasing by debt type but not this phasing by amount, which likewise has no archived legal basis and affects whether a red status appears.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "Add a timing line: 'RSVZ guidance (not law): introduction phased by the amount of the aggregated social debt, largest first; no archived legal text provides this phasing', citing p-fc4f6ce8d1e9452c02bf26cd.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "New timing line: RSVZ guidance (not law) phases the introduction by the amount of the aggregated social debt, largest first; no archived legal text provides it (e19). The start date and Q-e694eb3e conflict are unchanged.",
+          "resolutionEvidence": ["e19", "p-fc4f6ce8d1e9452c02bf26cd"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d4fe553620b0324611b8bafb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9821f76d7f3ab432c9559aba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a19892e5d747a06f79f40d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50b3ddc74eb1764916032b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ee4bffe381d021be804e4ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1110af1bbcfa3b670675303f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-692043f80134e76e962c7885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a69a76698aa81f86c18665",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36536957895e4e7b599e5155",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81cb17e8ca081ab0a73e28b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb7f929800f8beb7018a62ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3affbc604c201fc2c9a6870d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc4f6ce8d1e9452c02bf26cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afb09957dc88331aaa99ce81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33c8a5fd6c24fb30cebeb275",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1c29d4f3fec3af9eb3cc400",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-234261845802ecc2b5a7d0f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c1d5dff22339172a4742dfb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "King's power to raise the threshold added; RSVZ phasing by debt amount added as guidance only; review set to null.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-9fc8bb3d-e7bf-4d77-a5b9-06c5d30eaf3a",
+      "inputSha256": "3efdcdf6ffb72b2230e176aec211b7bd86a405f5054973fefb3dcc999667370b",
+      "outputSha256": "3efdcdf6ffb72b2230e176aec211b7bd86a405f5054973fefb3dcc999667370b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d3df61857b34ccc5971cbf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc87e38539ba4a87762e31f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68630e150f3dac5bd771768c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0816f0ee3c579c91e09a22ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "No open finding; unchanged."
+    },
+    {
+      "propositionId": "lk-fb4173c4-70a9-4d37-96b0-5baf78f8b6b1",
+      "inputSha256": "0b1f6cc20446996dfb3e6ae9bf81e2eb6010671a140436fa927ad885ab469191",
+      "outputSha256": "70fc5757d151a7b1f71e8581d3c9e9aac08247841feb1b4536f6cd318efdc079",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The paraphrase of art. 15/1 § 1 narrows both definitions. The law defines a contractor as whoever undertakes for a price 'werken uit te voeren of te laten uitvoeren' (to carry out or have carried out), and a subcontractor as whoever undertakes, for a price, 'het aan de aannemer toevertrouwde werk of een onderdeel ervan, uit te voeren of te laten uitvoeren of daartoe werknemers ter beschikking te stellen'. The proposition leaves out 'or have carried out', 'for a price' (for the subcontractor) and the limb on making workers available. Without that limb, a labour provider supplying workers to a contractor would wrongly fall outside the subcontractor definition and outside the withholding.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "Restate: a contractor is whoever undertakes, for a price, to carry out or have carried out works for a principal, and every subcontractor towards the subcontractors after it; a subcontractor is whoever undertakes, directly or indirectly, at any stage, for a price, to carry out or have carried out the work entrusted to the contractor or part of it, or to make workers available for it. Extend e7 to the full sentence, and note that 'social debts' includes the exclusions of art. 15/1 § 1 (threshold, payment term, instalment plan, RSZ and tax debt).",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Condition 0 now restates art. 15/1 § 1, 3° and 4° in full: contractor 'for a price, to carry out or have carried out works'; subcontractor 'directly or indirectly, at any stage, for a price, to carry out or have carried out the work entrusted to the contractor or part of it, or to make workers available for it'. e7 now quotes the whole 4° including 'of te laten uitvoeren of daartoe werknemers ter beschikking te stellen'; social debts gain the art. 93 increases and a pointer to the exclusions (e10 to e12).",
+          "resolutionEvidence": ["e5", "e6", "e7", "p-2568cc1f49a6be9966f4b97e"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The paraphrase of art. 15/1 § 1 truncates the definitions. The subcontractor (4°) is whoever undertakes 'het aan de aannemer toevertrouwde werk of een onderdeel ervan, uit te voeren of te laten uitvoeren of daartoe werknemers ter beschikking te stellen'; the proposition gives only 'to carry out the entrusted work or part of it', dropping 'have it carried out' and 'make workers available for it'. The contractor (3°) likewise drops 'of te laten uitvoeren'. Read as a definition, this excludes labour providers and those who only have the work done, narrowing who counts as a (sub)contractor for the 15% withholding and the § 1quinquies fine. Evidence e7 itself is cut before these words.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Quote the definitions in full: contractor = whoever undertakes for a price to carry out or have carried out works for a client, and every subcontractor towards later subcontractors; subcontractor = whoever undertakes, directly or indirectly, at any stage, for a price to carry out or have carried out the work entrusted to the contractor or part of it, or to make workers available for it. Extend e5 and e7 to include 'of te laten uitvoeren' and 'of daartoe werknemers ter beschikking te stellen'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Same correction as Opus a f1: both definitions restated in full from 3° and 4°, e7 extended to the whole 4° (e5 already quoted 'of te laten\\nuitvoeren' for the contractor).",
+          "resolutionEvidence": ["e5", "e7", "p-2568cc1f49a6be9966f4b97e"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] 'Social debts' in art. 15/1 § 1 includes the increases under art. 93 of the Act of 30 December 1992 and is limited by the four exclusions that follow ('Worden niet beschouwd als sociale schulden'); the summary omits both. The limitation says exceptions are covered elsewhere, but naming the exclusions (or linking lk-581d76b9) would make the reference definition complete.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add 'with the art. 93 increases' and 'subject to the exclusions of art. 15/1 § 1 (see lk-581d76b9)'.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Social debts now include 'de verhogingen bedoeld in artikel 93' and the accessories owed by the company (e11), with the joint-liability limb (e10), and the condition names the four exclusions that follow ('Worden niet beschouwd als sociale schulden', e12) and links lk-581d76b9.",
+          "resolutionEvidence": ["e10", "e11", "e12", "p-2568cc1f49a6be9966f4b97e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2810d4244fa75833f90fb5bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9d6773462014da9695788aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-443122627e71cf3172e5c7c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-692043f80134e76e962c7885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Definitions of contractor, subcontractor (including labour providers) and social debts restated in full from art. 15/1 § 1; review set to null.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-fe25892b-3aae-4fc1-90a6-3e5c43fa8e8a",
+      "inputSha256": "b51b3c920ef05467a2efcb6db95a06be90814b308d09f0f5d98173a32bb2fec1",
+      "outputSha256": "b51b3c920ef05467a2efcb6db95a06be90814b308d09f0f5d98173a32bb2fec1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b9d6773462014da9695788aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-443122627e71cf3172e5c7c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0991cc899676379ce52ffa8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "No open finding; unchanged."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "seconds": 1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "ok after this result file was written; before it, the guard reported the four changed digests as lacking an IMPROVEMENT result, as expected."
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

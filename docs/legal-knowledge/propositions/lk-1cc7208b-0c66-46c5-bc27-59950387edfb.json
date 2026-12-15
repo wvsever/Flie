@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-1cc7208b-0c66-46c5-bc27-59950387edfb",
+  "kind": "threshold",
+  "title": "Omgevingsvergunningsbesluit addenda R53A (groundwater extraction) and R53B question 18 (permanent dewatering), version from 3 November 2026: an application for groundwater extraction belonging to an extraction unit with a total capacity, including the planned extraction, of more than 2,500 m³ per day or 500,000 m³ per year adds a hydrogeological study (addendum RH) and a technical report on the effects, including on nature and the natural environment, on public and private above-ground property; dewatering to carry out works or lay utilities and test dewatering are not counted in the total capacity, and drainage is not part of the extraction unit",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-d6256ca1-cf27-4201-b58a-4f3c6cec447c"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-cd3b0dc342eb58dc77ccffc2",
+      "versionId": "1552759",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "18 Heeft de aanvraag betrekking op de winning van grondwater die behoort tot een grondwaterwinningseenheid met een totale capaciteit, inclusief de geplande grondwaterwinning, van meer dan 2500 m³ per dag of van meer dan 500.000 m³ per jaar?\nDe bemaling voor het verwezenlijken van werken of de aanleg van nutsvoorzieningen, of een proefbemaling, hoeft niet meegeteld te worden in de totale capaciteit. Een drainering behoort niet tot de grondwaterwinningseenheid."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-cd3b0dc342eb58dc77ccffc2",
+      "versionId": "1552759",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "een hydrogeologische studie. Voeg die studie toe als bijlage RH, zoals beschreven in addendum RH;\neen technisch rapport waarin het effect, met inbegrip van de gevolgen op de natuur en het natuurlijk milieu, van de geplande grondwaterwinning op de openbare en private bovengrondse eigendommen is bestudeerd en omschreven."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-permit-government-decree-2015",
+      "sourceSha256": "e59bf004a362ca1fc567824c31ea42270f7ce6cbdb717db23103cd11aaf2955e",
+      "passageId": "p-9866069a63e559d5b7a456a5",
+      "versionId": "1552759",
+      "versionStart": "2026-11-03",
+      "versionEnd": "",
+      "quote": "De bemaling voor het verwezenlijken van werken of de aanleg van nutsvoorzieningen, of een proefbemaling, hoeft niet meegeteld te worden in de totale capaciteit. Een drainering behoort niet tot de grondwaterwinningseenheid."
+    }
+  ],
+  "actor": {
+    "text": "Applicant for a groundwater extraction (R53A) or permanent dewatering (R53B) belonging to a large extraction unit.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Adds a hydrogeological study (addendum RH) and a technical report that studies and describes the effect of the planned extraction, including the consequences for nature and the natural environment, on public and private above-ground property.",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [
+    {
+      "text": "Total capacity of the extraction unit, including the planned extraction, above 2,500 m³ per day or 500,000 m³ per year.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "Dewatering for works or utilities and test dewatering are not counted; drainage is not part of the extraction unit.",
+      "evidenceIds": ["e1", "e3"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "2,500 m³ per day or 500,000 m³ per year.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of the Flemish Government decree of 27 November 2015 implementing the Environmental Permit Decree (Omgevingsvergunningsbesluit, SHA-256 e59bf004…); the quoted text is form text (application or notification form and addenda) included in that consolidation, mechanically labelled by the index, in the version dated from 3 November 2026. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
+    "The quoted text is part of an official form and its addenda; it states what an application or notification must contain and summarises other rules. The underlying obligations sit in the Environmental Permit Decree, VLAREM, the notification and exemption decrees and other instruments that were not checked here.",
+    "The exclusion only concerns counting toward this threshold in the form; it does not exempt a construction dewatering from its own classification or conditions. Passage p-9866069a63e559d5b7a456a5 is in addendum R53A and p-cd3b0dc342eb58dc77ccffc2 in addendum R53B (question 18 applies only to permanent dewatering, rubric 53.5); both attributions were inferred from neighbouring text.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
+    }
+  ],
+  "review": null
+}

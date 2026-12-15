@@ -1,0 +1,738 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9205fb3e3072f7245f700c7b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-9205-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d69372d74b0d34ab942b1ec72ab95c143ba6241a",
+  "startedAt": "2026-12-11T22:54:36Z",
+  "completedAt": "2026-12-11T22:58:49Z",
+  "assigned": [
+    "lk-2d1e0ac2-398b-4963-84ab-3a7f0f53b266",
+    "lk-665d13f9-75c6-4b88-9208-f98b4789adad",
+    "lk-6bd215b1-c2a3-4168-9ee2-faa112fb379f",
+    "lk-82b44d87-c8ca-4864-b5c1-0c2bba39bd64",
+    "lk-912eba7e-74d4-429e-89a9-fc3a44542d12",
+    "lk-ad367c61-e47b-4d90-a445-a3df1371ffcb",
+    "lk-bf37fc01-3a65-47b2-8551-6b77d10c9a12",
+    "lk-e23d3606-fbf6-4630-890a-5b1dbf79150e",
+    "lk-e68b9f45-1fad-476c-b4b4-4363c182b943",
+    "lk-ee82e5af-d0e1-4174-8186-4e53d83d8099"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2d1e0ac2-398b-4963-84ab-3a7f0f53b266",
+      "inputSha256": "73af391dc520e575ce1c33f1b6869839fb1b206a8026c9546f4d9dc8618af306",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The form states it applies to houses, apartments and apartment buildings ('Dit attest geldt voor woningen, appartementen en appartementsgebouwen', p-137b6716) and that the contractor is obliged to sign it; neither is recorded. The guidance also limits the bonus to roof covering or undersheet materials (p-9c39116a), consistent with the record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add a condition: the certificate applies to houses, apartments and apartment buildings, and the contractor must sign it.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17fb2c74c2ca80954a66d410",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eee5042d11f48e0212ca219",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-137b6716a2c4b691c50b33d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b300ee527a0f6db5ae8b17b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa7706679fe0ae2b58f54583",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65a60e0973410a639326d24c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c39116abf9ef958b5eb5f68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "OVAM code of good practice 'Veilig werken met asbestdaken en -gevels' (not archived)",
+        "Asbestcharter voor dakaannemers (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "73af391dc520e575ce1c33f1b6869839fb1b206a8026c9546f4d9dc8618af306",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish contractors removing asbestos roofing for a client applying for Mijn VerbouwPremie sign this form.",
+        "blind": true
+      },
+      "notes": "Form and category page read; declarations, OR-alternative (OVAM code or Asbestos Charter) and person-level certificate wording match the passages; source is correctly labelled form/guidance, not law."
+    },
+    {
+      "propositionId": "lk-665d13f9-75c6-4b88-9208-f98b4789adad",
+      "inputSha256": "727c6d8d6dd61c1c0792c356bb80cbc54ddbd3764c5a340fcb37f5414a3001fa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The form (p-cfaff2a3) states that the statement 'De warmtepomp is de enige centrale verwarming voor het hele gebouw' 'is altijd van toepassing bij een lucht-waterwarmtepomp', and the category page (p-b03c2375) repeats 'De lucht-waterwarmtepomp is de enige centrale verwarming voor het gebouw'. The record only links sole central heating to active cooling and omits that an air-water heat pump must always be the sole central heating of the building, an eligibility condition. The gas-grid question (e4) is recorded without its note that it need not be filled in for a hybrid heat pump.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add: an air-water heat pump must always be the sole central heating of the whole building (form note on p-cfaff2a3; category page p-b03c2375); for other types this applies where the heat pump is used for active cooling. Add that the gas-grid question is not filled in for a hybrid air-water heat pump.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title states the requirements in the present tense although the record's own timing (e15) shows Mijn VerbouwPremie cannot be requested for non-residential buildings since 1 March 2026; a reader of the title alone sees a current requirement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "Prefix the title with 'historical: applications up to 28 February 2026'.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says Regulation (EU) No 811/2013 was not used because the category page does not apply it to non-residential buildings, but the form's own hybrid declaration (p-4450aeb3, e12's passage) requires a package label 'volgens gedelegeerde verordening (EU) nr. 811/2013'. The limitation should say the form itself names 811/2013 for the hybrid package label.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Correct the limitation: the form requires the hybrid package label under Delegated Regulation (EU) No 811/2013; the archived text was not read for this record.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b092572db96f23784b2c0091",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfaff2a37f76a6460d4616f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a99b168a2919a52ecd8190b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4450aeb3965c931ea249e7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87a40191172b92bfbd487d15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fecca6130abf4b5716ed4c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c89aff7b2fd61f0b81d33df1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a368c615cde2faa6a35632cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b03c2375566a5d3c82f5fb81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcebdeac8779e3b4ee6eb8d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa56dc47560e88587ecd0d80",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "RESCERT certification scheme (not archived)",
+        "EN 14511 (paid standard, not archived)",
+        "Regulation (EU) No 813/2013 and No 206/2012 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "727c6d8d6dd61c1c0792c356bb80cbc54ddbd3764c5a340fcb37f5414a3001fa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish heating contractors installing heat pumps in non-residential buildings signed this certificate for premium applications up to 28 February 2026 (historical).",
+        "blind": true
+      },
+      "notes": "Declarations, 55°C, COP/2.5 per EN 14511, 110% hybrid package label and Ns table (air-air 160%/137%) checked against form and category page; the air-water sole-heating condition is missing."
+    },
+    {
+      "propositionId": "lk-6bd215b1-c2a3-4168-9ee2-faa112fb379f",
+      "inputSha256": "f9340dfad8bd5275896fc0fba4cd9e87d17a76525951f3756079f00f95ff995d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The binding rule is archived: Welfare Act art. 33 § 1 (welfare-act-1996) reads 'In de ondernemingen met minder dan twintig werknemers mag de werkgever zelf de functie van preventieadviseur vervullen', and art. 35 sets one service per legal entity/technical business unit with a section per committee. The limitation says the Act was not read and leaves the exactly-twenty case open; the Act's 'minder dan twintig' settles it (at twenty the employer may not act as adviser himself). Art. 33 § 2 also requires an accredited external service where the internal service cannot perform all its tasks, which matters for the 'For Flie' note about a manager acting as his own adviser.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Cite Welfare Act art. 33 § 1 and art. 35 as the binding basis; state that the employer may act as adviser only below twenty workers; add art. 33 § 2 (external service supplement) as a linked limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title's 'above 20 the adviser is always an employee' omits the page's qualifier 'zonder comité', and the page's one-committee and multi-employer technical-business-unit models are not recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Qualify the title: 'without a committee and with more than twenty workers'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-343bd386996623d75b888d39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1417fed987003a33219b35c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8271ac4bc72458f48be1438a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ca01e2aafdc11f17a4ee43f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57285b082a58b1d144fba215",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f9340dfad8bd5275896fc0fba4cd9e87d17a76525951f3756079f00f95ff995d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every Belgian private-sector construction employer must organise an internal prevention service; the small-company rule is directly relevant.",
+        "blind": true
+      },
+      "notes": "Guidance statements match the page and the archived Welfare Act art. 33 § 1 and art. 35; only citation and title precision issues."
+    },
+    {
+      "propositionId": "lk-82b44d87-c8ca-4864-b5c1-0c2bba39bd64",
+      "inputSha256": "9c2767d0fe6de6ac3328d7922db77875d052c96e33742a95edcf040654db05a4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "The record bundles independently amendable requirements with different actors: (a) the client/utility company's repair technique duties (SB 250, sawing, no bituminous reuse, 30 cm responsibility), (b) the Ghent supplementary road-marking rule, which is an 'Aanvullende bepaling Stad Gent' outside 37.1 although the title attributes it to art. 37.1, and (c) a qualification requirement on the persons carrying out category 3 repairs ordered by a utility company or third-party client. Requirement (c) is the one Flie would record per worker and has a different actor and trigger.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e11", "e12", "e13"],
+          "proposedCorrection": "Split into: (1) art. 37.1 repair technique duties of the (utility) client; (2) Ghent supplementary rule on road markings (art. 37 preamble); (3) art. 37.1 qualification: category 3 repairs for a utility company or third-party client other than the City only by persons with a valid 'herstel standaardbestrating puntwerken' certificate. Link the category definition.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Omitted from 37.1: where the trench lies next to the kerb and the kerb is exposed, the City may require the client to re-lay it after cleaning gutters and kerbs; for monolithic paving the repair follows SB 250. The definition of 'categorie 3' works was not read or linked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add the kerb re-laying power and the monolithic-paving rule; link the regulation's definition of category 3 works.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-548792ca6996d5c6362bd068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75986075d44efe85382a5c99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cce4afbed54507ca931e0766",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de581a0ae088f528ecc8275",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "SB 250 standard specification (not archived)",
+        "training scheme 'herstel standaardbestrating puntwerken' (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "9c2767d0fe6de6ac3328d7922db77875d052c96e33742a95edcf040654db05a4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Road and utility contractors repairing trenches on Ghent public domain for utility companies or other clients.",
+        "blind": true
+      },
+      "notes": "Quotes and 1 April 2021 entry into force checked against art. 37 and art. 69; content accurate but compound."
+    },
+    {
+      "propositionId": "lk-912eba7e-74d4-429e-89a9-fc3a44542d12",
+      "inputSha256": "3652f733ebef6770bbd0a2ac634dfe20068093a661a873e4a1dad35a710d7f0c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action states that the service draws up monthly, quarterly and annual reports as if all apply. The archived Codex art. II.1-6 § 1, 2°, a) requires monthly reports for employers of groups A, B and C, and quarterly reports for employers with fewer than 50 workers that are not in group B; the annual report and the accident record sheet (or the accident declaration form under art. I.6-12) apply generally. For small construction employers which report applies depends on group and headcount.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Replace the reporting clause with the Codex rule: monthly reports for groups A, B and C; quarterly reports for employers with fewer than 50 workers not in group B; annual report; accident record sheet or the accident declaration form under art. I.6-12. Cite Codex art. II.1-6.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Codex art. II.1-7 provides that the tasks of arts. II.1-4 to II.1-6 are carried out by the internal or the external service; the page says the same ('kunnen uitgevoerd worden door zowel de interne dienst als een externe dienst'). The action reads as a duty of the internal service alone. The page also lists for group C the workplace examinations and report-related tasks as internal; Codex arts. II.1-8 to II.1-10 give the binding lists, and 'certain accident investigations' are those after an accident causing four or more days of incapacity (art. II.1-10 § 2, 2°).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Name the prevention advisers of the internal or external service as actor; add the group C internal tasks and the four-days-incapacity qualifier, citing Codex arts. II.1-7 to II.1-10.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f7da4f0f49c8fdb77ba15e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4300126222e37ff993f940b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-babe26c95dcfdd4dbb9d5758",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8271ac4bc72458f48be1438a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3652f733ebef6770bbd0a2ac634dfe20068093a661a873e4a1dad35a710d7f0c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every Belgian construction employer's prevention service performs these tasks; group-dependent split with the external service applies to small firms.",
+        "blind": true
+      },
+      "notes": "Guidance checked against the archived Codex arts. II.1-6 to II.1-11; annual examination confirmed (II.1-6 § 1, 1°, c); report types overgeneralised."
+    },
+    {
+      "propositionId": "lk-ad367c61-e47b-4d90-a445-a3df1371ffcb",
+      "inputSha256": "7a938bfea015e9739f0992424e4ae494c9db87fdbae464c3433d22acb4961205",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 50quater of the royal decree of 25 January 2001 (archived) only requires that contractors ensure the training is followed with organisers applying a quality assurance system. The requirement that in-company training needs ISO 9001-type certification is the FPS's interpretation in the FAQ, not in the decree; the record is labelled guidance but the action states it as a rule without citing art. 50quater.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Cite art. 50quater and mark the ISO 9001 condition for in-company training as the FPS's interpretation.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/",
+          "explanation": "Four separate FAQ answers (organiser quality assurance, in-company training, VCA exam rule, assimilated certificates) are combined; each could change independently in a later FAQ version.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Consider splitting the VCA rule and the assimilated certificates into their own records.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9c63edca8bf0522ed2c58ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8594a10ac16e820cd511150",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac1a001ed672470a87c056fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d6a00b7c97bf93eb2fa354a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74f7a1b9f1d1226ea1eeae67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4742e9323a98eed8e1b25211",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3aa944b006aa339856acb18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5233d09e7237b77d13f7fcd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7165c091619bc5cce97aaafc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7a938bfea015e9739f0992424e4ae494c9db87fdbae464c3433d22acb4961205",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction contractors must give workers basic safety training under art. 50bis KB TMB.",
+        "blind": true
+      },
+      "notes": "FAQ answers and 15 April 2023 transition match; decree arts. 50bis to 50septies read for context."
+    },
+    {
+      "propositionId": "lk-bf37fc01-3a65-47b2-8551-6b77d10c9a12",
+      "inputSha256": "fb30a1dcced14532141486608437410ad10436486aa3472f7196092fd9da4e9d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "A level-3 sanction under art. 101 (as in force from 1 September 2026) is one of several penalties: criminal fine, probation sentence, work sentence, advantage-based fine or administrative fine. The record presents only the fines; that fits kind 'financial' but should say other level-3 penalties exist.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add that level 3 also allows a probation sentence, a work sentence or an advantage-based fine (art. 101).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3bec5926abdb9587a6974dd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b834f2e416b68acac4200dbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c9274340d5d4490480358f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff956e1f5040ea3564f20762",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a82d57cfa4ba78d7371d4f6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6542167a0c20fcb63ebddfd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66c5e3de4728d1292c11773a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-621a99075fc591780ef6e9cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1d77c0e52bdc7abce03cc72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18e6e5f2c74ca7c2aeed4e4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-739c3b86722262f5c7dc1e2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa7b17269a71bb96f79837b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5914a66e502a7134388b09ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5d5cfd0758a573963a998bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2af3c7ea6c46fcd72dd5ed20",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Act of 19 December 2025 (amounts from 1 February 2026, not archived)"],
+      "attestation": {
+        "propositionSha256": "fb30a1dcced14532141486608437410ad10436486aa3472f7196092fd9da4e9d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction contractors are subject to Social Penal Code art. 132.",
+        "blind": true
+      },
+      "notes": "Amounts recomputed: 1,600-16,000 x 1.25 = 2,000-20,000; 800-8,000 x 1.25 = 1,000-10,000; art. 102 applies surcharges to administrative fines; arithmetic is labelled as such."
+    },
+    {
+      "propositionId": "lk-e23d3606-fbf6-4630-890a-5b1dbf79150e",
+      "inputSha256": "207c626c6325dd620a2b436ce0d357c678cd7958c6524a2826983566e7c24b96",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 50bis § 4 of the royal decree (archived) requires in any case that the employer informs workers of site risks and measures before they are employed on the site, and art. 50sexies extends the training to self-employed persons and employers who work on the site themselves. Neither changes the FAQ's exclusions, but the record should note that the out-of-scope persons who are employed on site still fall under the § 4 information duty, and that 'bedienden' is read as office staff, not white-collar staff who carry out works.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e8"],
+          "proposedCorrection": "Add a limitation pointing to art. 50bis § 4 and art. 50sexies.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c7ec94b696fc47eddf623670",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-416807014370752277ec5946",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a0b8cf62b7554a7ec9e69f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec4e8b4b30131682289aa920",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-223d637d5d15c786492c3bd4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "207c626c6325dd620a2b436ce0d357c678cd7958c6524a2826983566e7c24b96",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Defines which persons of a Belgian construction contractor need basic safety training.",
+        "blind": true
+      },
+      "notes": "FAQ scope answers (architects, office staff, EDTC, drivers, borings, clean-up) match the passages and the record is labelled guidance."
+    },
+    {
+      "propositionId": "lk-e68b9f45-1fad-476c-b4b4-4363c182b943",
+      "inputSha256": "7785f047632f3304c1afd0ab54661880f8a483088ceb5c0c848817b10f359f89",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "The archived Codex art. II.1-2 § 1 defines the groups: construction ('de bouwnijverheid', third paragraph, 2°, k) lowers group A to employers with more than 200 workers and puts employers with 50 to 200 workers in group B (3°); group C covers all employers with fewer than 200 workers not in groups A and B, so a construction employer with fewer than 50 workers is group C (or group D if fewer than 20 and the employer is the adviser). The record's 'group C: fewer than 200 workers without specific risks' (from the page) suggests construction employers cannot be in group C, which misclassifies the small construction companies Flie targets. The Codex counts by the employer's sector ('van wie de onderneming behoort tot'), not by the number of workers doing risky activities, and § 2 sets the counting method (calendar days in the personnel register over the four preceding quarters divided by 365, part-timers below three quarters counted half).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5", "e6"],
+          "proposedCorrection": "Cite Codex art. II.1-2: group A more than 1,000 (more than 200 for construction); group B 200-1,000 or 50-200 for construction; group C fewer than 200 and not in A or B (including construction employers with fewer than 50 workers); group D fewer than 20 with the employer as adviser; add the § 2 headcount method. Keep the page's wording as guidance only.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8271ac4bc72458f48be1438a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f7da4f0f49c8fdb77ba15e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4300126222e37ff993f940b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7785f047632f3304c1afd0ab54661880f8a483088ceb5c0c848817b10f359f89",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every Belgian construction employer is classified in one of these groups.",
+        "blind": true
+      },
+      "notes": "Checked against the archived Codex art. II.1-2; the page's 'without specific risks' phrase for group C is not in the Codex."
+    },
+    {
+      "propositionId": "lk-ee82e5af-d0e1-4174-8186-4e53d83d8099",
+      "inputSha256": "d6b723325443d3c98f8f9b79f8fdc21a63ad166658764f20c5c39ebaf80f1454",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The binding Welfare Act art. 33 § 1 (archived) puts the duty on 'elke werkgever' and art. 33 § 2 requires an accredited external service where the internal service cannot perform all its tasks. Art. 35 § 4 sets one service for a technical business unit made up of several legal entities, and Codex book II, title 2 allows a common internal service (gemeenschappelijke interne dienst) for several employers. The record's 'every undertaking must set up its own internal service' omits these and cites only the page.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Cite Welfare Act art. 33 § 1 with the employer as actor; add art. 33 § 2 (external service supplement); add as exceptions art. 35 § 4 (one service per multi-entity technical business unit) and the common internal service of Codex book II, title 2.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab675dc9057c9c005b2eacf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a29c377e5d78ef401b7ed96a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2414bb8ef83a297e808b92c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ca01e2aafdc11f17a4ee43f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d6b723325443d3c98f8f9b79f8fdc21a63ad166658764f20c5c39ebaf80f1454",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every Belgian construction employer must set up an internal prevention service.",
+        "blind": true
+      },
+      "notes": "Page statements accurate as guidance; binding Welfare Act arts. 33 and 35 read and add the external-service supplement and alternatives."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 22.1,
+      "detail": "run once by the orchestrator at d69372d74b0d34ab942b1ec72ab95c143ba6241a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.7,
+      "detail": "run once by the orchestrator at d69372d74b0d34ab942b1ec72ab95c143ba6241a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 38
+  }
+}

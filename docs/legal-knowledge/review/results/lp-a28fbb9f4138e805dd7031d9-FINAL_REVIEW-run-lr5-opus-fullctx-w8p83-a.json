@@ -1,0 +1,602 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a28fbb9f4138e805dd7031d9",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w8p83-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d92914a828182fd2bfb01abb92365007cdb39ed2",
+  "startedAt": "2026-12-12T01:49:08Z",
+  "completedAt": "2026-12-12T01:51:25Z",
+  "assigned": [
+    "lk-9bd785b2-358f-4651-84cb-7854d815cefb",
+    "lk-9ecce8e0-f5cd-473e-835f-051eb03886f8",
+    "lk-d771d88f-8d08-40a7-8545-c030ef35749d",
+    "lk-75efdd4b-0fdb-4355-930b-32f15deacb75",
+    "lk-e05d5b78-5cb6-417a-8e41-1c2630b9e728",
+    "lk-03ea1704-403a-4a01-a5a0-d98df80867da",
+    "lk-065ddfdb-a69e-4be7-8071-3813a7cb5d52",
+    "lk-2c4fa429-644c-4c9a-b6f1-ab4a39aa997e",
+    "lk-61851787-f495-4337-98dd-7d7ab90e3825",
+    "lk-63cca143-8f82-4f71-9fe3-bd3a731f6dc3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9bd785b2-358f-4651-84cb-7854d815cefb",
+      "inputSha256": "7310f2568f59d40741493c32d1dc7ae0b1f5991fac79f9413629e8379e049d22",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-572b3e6d637172146b905062",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fa26339daaa23799b7adae9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10d254e55053d7f9ac289109",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c988ba98388af36cf2478ea4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7310f2568f59d40741493c32d1dc7ae0b1f5991fac79f9413629e8379e049d22",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Accidents at Work Act applies to employers and workers of a Belgian construction company; the part-time base-wage rule affects insurer compensation for its part-time workers.",
+        "blind": true
+      },
+      "notes": "Art. 37bis matches the archived text; the art. 37 d) pensioner exclusion and the art. 37ter 'without prejudice' clause were checked in the full context. No missed derogation found."
+    },
+    {
+      "propositionId": "lk-9ecce8e0-f5cd-473e-835f-051eb03886f8",
+      "inputSha256": "403999a3a330c635c61ab540a16be47ce0051a61057079fba19e25a35fc62413",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says 'certain telework accidents are covered'. Art. 7, last paragraph, only creates a rebuttable presumption that a teleworker's accident at the written (or default) place and during the stated (or default) hours happened during performance of the contract; coverage still depends on the other elements of the definition. The conditions field states this correctly, but the title reads as an automatic coverage rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Title: '... accidents caused by a third party because of the contract are covered, and a teleworker's accident at the stated place and time is presumed, unless disproved, to happen during performance of the contract'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-585dbf6767eff317319d1f6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73b058cbe9f191d69c3845b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c1fbed08a351178779ef9ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5913f94b2ed9c87a0e671b3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54a1afb2af3d02befd526561",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e3f355c676558b3b214c873",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "403999a3a330c635c61ab540a16be47ce0051a61057079fba19e25a35fc62413",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 7 defines work accidents for all workers under the federal Act, including construction workers.",
+        "blind": true
+      },
+      "notes": "Definition, presumption, third-party and telework paragraphs match art. 7 and its Justel footnotes. Art. 8 (commuting accidents) is a separate extension. One MINOR title wording point."
+    },
+    {
+      "propositionId": "lk-d771d88f-8d08-40a7-8545-c030ef35749d",
+      "inputSha256": "9c148ead9bee6e1d998cd02e523ac15c481a572e87dfc0ac293e2b3b8fa8eaaf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c988ba98388af36cf2478ea4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-572b3e6d637172146b905062",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fa26339daaa23799b7adae9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9c148ead9bee6e1d998cd02e523ac15c481a572e87dfc0ac293e2b3b8fa8eaaf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any worker of a Belgian employer, including construction workers, who draws a retirement or survivor's pension when the accident happens.",
+        "blind": true
+      },
+      "notes": "Points a) to d) of art. 37 (law of 21 December 2018, in force 27 January 2019) are reproduced accurately; art. 37ter still applies without prejudice to art. 37."
+    },
+    {
+      "propositionId": "lk-75efdd4b-0fdb-4355-930b-32f15deacb75",
+      "inputSha256": "b93fc9caaa66bfdd859e1b4284d103299f3c0d62959f436a855cc6de001440a9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fbf832bc071a218a617506dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d97215a073559b56563ca16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ee590dbec949f5451d6fd3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-291e9791249c92294d6d7a17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0e6e0096930af045ef0dd1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0235f0f23670132d46003379",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-911527d279f57b8f0526d099",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85792fabfe9e0b05cd28b9e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e4c9a2b1142a11778d82be8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c88970572d1529d423dabb79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93573d772f2e6fac88e0339b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b93fc9caaa66bfdd859e1b4284d103299f3c0d62959f436a855cc6de001440a9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Financing rule between ONEM and the holiday fund for blue-collar holiday pay, which covers construction workers temporarily unemployed under arts. 49 to 51; no employer duty.",
+        "blind": true
+      },
+      "notes": "The 10% rate, its replacement of 6% by art. 2 of the Act of 11 February 2026 and the effect from holiday year 2026 (art. 3) were verified against both archived texts."
+    },
+    {
+      "propositionId": "lk-e05d5b78-5cb6-417a-8e41-1c2630b9e728",
+      "inputSha256": "bb1713574ac27c9a1b62f4ff2d1f447d2a7d006cbd549e99504565619bfd8ac7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e72a9447833bca47e7aa0279",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c38cbd5dfab7430dd23601f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e97480c933a72d5f696f1967",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70a7ce9f545d6f1cfdfd9b95",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amending royal decrees of 2004-06-22, 2006-02-14, 2009-12-30, 2010-10-15, 2013-08-30 and 2018-09-06 (not archived; consolidated text used)"
+      ],
+      "attestation": {
+        "propositionSha256": "bb1713574ac27c9a1b62f4ff2d1f447d2a7d006cbd549e99504565619bfd8ac7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The employer of a construction manual worker (under the blue-collar holiday scheme) keeps these supporting documents.",
+        "blind": true
+      },
+      "notes": "The para. 2 list (items 1 to 6) runs on directly from passage p-c38cbd5d to p-e97480c9 (contiguous blocks), so the list is complete. The retention period and the duty to hand over on request match the text."
+    },
+    {
+      "propositionId": "lk-03ea1704-403a-4a01-a5a0-d98df80867da",
+      "inputSha256": "ee08054c6376ce3cd722676aee69364f0e12ab26b79516acfb449c0363fc687e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7369491d43cda0a5e5d451d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-315c51ec6cab8ff62f0daab3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94209ac941dae1ea04ef90b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b71187adbaffdb127bcf4121",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60b78326c55fad5a9e8590ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f75ff931aeaab6924f4fc05a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746fca20efb77037e88be0e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4673e9953f63912e2780462",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68cf8520ac43b9878181fc89",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ee08054c6376ce3cd722676aee69364f0e12ab26b79516acfb449c0363fc687e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction employers removing asbestos using the hermetically sealed zone technique.",
+        "blind": true
+      },
+      "notes": "Art. 36 of the royal decree of 19 December 2025 replaces annex VI.3-4 with annex II; point 3 and 4 wording verified. The repeal provisions (arts. 59 to 63) do not touch point 3 or 4; art. 64 sets entry into force on 22 December 2025."
+    },
+    {
+      "propositionId": "lk-065ddfdb-a69e-4be7-8071-3813a7cb5d52",
+      "inputSha256": "6eafd3aa1a4fab25bb210c2f4f282da50d97f2daeda8fe3d430f357df6ec0c8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-58507b0d92d4972d5cb7cae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a65b2d00d68638a4ec1e2ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-515e720f7f4f9fc6d97859a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d34726c0c99748eabbf6b6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bd427fcd0d3fead26eb1c77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c3f8bee1a54d24470a2503d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c438d3f4110a625f0872ad3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e7e9c625e2bc683e8b5e800",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90bc8687ca550c35b7a6d66a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f20c12e46c9d7c8f42ffd19e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2acf779e02f5e3d7af1e1f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d3b82aeb947f93f35941e04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86134ec69646b0ed06219fce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fb56fdf832ee502b54b5b18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29a693436467980c32bf0ae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8853fa094cd01972aa43f72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66e26472dc0a3b144dce0a0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e97273d9b6875796b1c1dc1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1687a4f55f54c881ed9763ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9dcd3047ed98ece95fd9a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5753c1e1abfaa2c7cc0efbff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd8beaf8bb54f8208a2d809b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f2e3f52dbab2158457bad7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3394423aebe19728bd0da889",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09f29ea23ef097b3738792f7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current PC 124 agreement setting the Construction Workers' Subsistence Fund bad-weather stamp contribution (the 2.10% figure rests on the 2013 agreement; its current rate is not verified, as the record's limitations say)"
+      ],
+      "attestation": {
+        "propositionSha256": "6eafd3aa1a4fab25bb210c2f4f282da50d97f2daeda8fe3d430f357df6ec0c8d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The construction bad-weather first day applies to PC 124 manual workers in the activities listed in art. 1 of the royal decree of 16 December 1981.",
+        "blind": true
+      },
+      "notes": "Art. 23 of the 2001 decree, the Report to the King, arts. 1 to 4 of the 1981 decree, the RSZ instruction (stated as guidance) and the PC 124 agreement fragments match the cited text. Art. 1bis and art. 2 are presented consistently."
+    },
+    {
+      "propositionId": "lk-2c4fa429-644c-4c9a-b6f1-ab4a39aa997e",
+      "inputSha256": "c0af71becf3092de4d28cbc2d17195e826d9693b1d2cff0d0fdaab2524e7f7b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-268e4e7c606331d718fdd231",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1588274c9dfc7eaff091b962",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bab55cdd9b7b09caa372ba17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a39805c3a99a35483090cead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74e31cb2e473c6167c8e9559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f60d37d51281f983ec1ccac5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels government implementing decree on company transport plans (deadlines and forms), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "c0af71becf3092de4d28cbc2d17195e826d9693b1d2cff0d0fdaab2524e7f7b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company with more than 100 workers on one Brussels site is in scope; contractors are counted in a client's diagnosis.",
+        "blind": true
+      },
+      "notes": "Arts. 2.3.22, 2.3.23 and 2.3.25 verified, including the 2024 works-council advice step and the school exemption. Penalty art. 2.6.7 and update duty art. 2.3.27 are outside this record's scope."
+    },
+    {
+      "propositionId": "lk-61851787-f495-4337-98dd-7d7ab90e3825",
+      "inputSha256": "0fcc48099b4f257815d0729314e31e59aedde6fdbc45aab738c4e414363d1d8e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-122d9885c548002599a6d196",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75072585d51f96525ed93e55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d86f2bfe2c0534cf8c4a1f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0fcc48099b4f257815d0729314e31e59aedde6fdbc45aab738c4e414363d1d8e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "PSC 149.01 (electricians) agreements; not PC 124 construction, but relevant to electrical field-service companies.",
+        "blind": true
+      },
+      "notes": "Entries 183589 and 183590 match the notice. The replacement by 199074 from 1 January 2026 was confirmed in cao-deposit-notice-2026-04-23. The art. 26 of the 1968 Act note in the limitations is a simplification but is marked as unverified."
+    },
+    {
+      "propositionId": "lk-63cca143-8f82-4f71-9fe3-bd3a731f6dc3",
+      "inputSha256": "3755df95f27f28310c5e85c09a29cb5ff3f904bb616b5e05c05c0edb21913b9b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8926815dfd205cebb2487f8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b17eb49c051ff9c4e90c8d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ad0e7a32104a9e91a4502c5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3755df95f27f28310c5e85c09a29cb5ff3f904bb616b5e05c05c0edb21913b9b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A reference record about the form of CAO deposit notices, which also list construction-sector agreements.",
+        "blind": true
+      },
+      "notes": "The notice header text matches the passage; no normative claim is made."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.0,
+      "detail": "run once by the orchestrator at d92914a828182fd2bfb01abb92365007cdb39ed2 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.9,
+      "detail": "run once by the orchestrator at d92914a828182fd2bfb01abb92365007cdb39ed2 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

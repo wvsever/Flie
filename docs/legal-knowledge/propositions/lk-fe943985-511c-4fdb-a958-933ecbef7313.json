@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-fe943985-511c-4fdb-a958-933ecbef7313",
+  "kind": "obligation",
+  "title": "Chain-liability data under Flemish art. 12/4: each party is a GDPR controller; personal data kept no longer than needed and at most ten years after the appointment ends",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-780d9ef1-f339-41fe-8732-1c158757b304"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "foreign-workers-act-1999",
+      "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189",
+      "passageId": "p-17de30dafa592b7fe1c5fd10",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "treden elk op als verwerkingsverantwoordelijken als vermeld in artikel 4, 7), van verordening (EU) 2016/679"
+    },
+    {
+      "id": "e2",
+      "sourceId": "foreign-workers-act-1999",
+      "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189",
+      "passageId": "p-17de30dafa592b7fe1c5fd10",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "worden bewaard gedurende de noodzakelijke duur voor de doeleinden, vermeld in artikel 12/4, � 1, tweede, derde en zesde lid, van deze wet, met een maximale bewaartermijn die niet meer mag bedragen dan tien jaar na de be�indiging van de aanstelling van de [4 aannemer of]4 onderaannemer.]3"
+    },
+    {
+      "id": "e3",
+      "sourceId": "foreign-workers-act-1999",
+      "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189",
+      "passageId": "p-ac4635f9c9cf11d58d29efa7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De aannemer, de intermediaire aannemer en de rechtstreekse onderaannemer treden op als verwerkingsverantwoordelijken"
+    },
+    {
+      "id": "e4",
+      "sourceId": "foreign-workers-act-1999",
+      "sourceSha256": "e769f178cecb6ee65e09d1e941459fcc1a13f6525e073a7c15950e9a1ebf3189",
+      "passageId": "p-ac4635f9c9cf11d58d29efa7",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "2� de persoonlijke gegevens, de gegevens over de verblijfsrechtelijke situatie en de gegevens over de tewerkstelling van de buitenlandse werknemers en buitenlandse zelfstandigen van de rechtstreekse onderaannemer."
+    }
+  ],
+  "actor": {
+    "text": "Principal, contractor, intermediate contractor and the direct contractor or subcontractor processing due-diligence data.",
+    "evidenceIds": ["e1", "e3"]
+  },
+  "action": {
+    "text": "Each acts as controller under GDPR art. 4(7) for the personal data supplied (personal, residence and employment data of the subcontractor's foreign workers and self-employed).",
+    "evidenceIds": ["e1", "e3", "e4"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Keep the data only as long as necessary for the due-diligence purposes, with a maximum of ten years after the appointment of the contractor or subcontractor ends.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Maximum retention: 10 years after the end of the appointment.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-a10f6cc08d0d2c3bf99a7bd81385e6f3; Act of 30 April 1999 on the employment of foreign workers, Justel consolidated text (updated to 9 July 2026) with regional variants, Flemish variant of art. 12/4, §1, ninth and tenth paragraphs (current and 'toekomstig recht' versions).",
+    "Current applicability and effective period are unverified beyond the publisher's version metadata cited here; the authentic publication (Belgisch Staatsblad) was not read.",
+    "The archived Justel HTML contains legacy-encoded characters rendered as U+FFFD (and some numeric entities) by the extractor; quotes keep them exactly. Check the original with its declared encoding. The Flemish Region variant (Art. X_VLAAMS_GEWEST) is the text read; federal, Walloon and German-speaking variants differ. Directly relevant to Flie's retention design: a ten-year maximum, not a minimum. The legal basis for processing (art. 6 GDPR) and data-subject information duties were not read.",
+    "No executable rule; empty collections do not imply absence of conditions, exceptions or timing."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-780d9ef1-f339-41fe-8732-1c158757b304",
+    "propositionSha256": "adf294748e913c9bc8d7303e28b28f7ec31417d952c71142fb6979f58301f7ea",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: read both versions of Flemish art. 12/4, § 1 (controllers under GDPR art. 4(7); retention as long as needed and at most ten years after the appointment ends); this binds a construction company that collects subcontractor workers' data for chain due diligence in Flanders."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-031-035-check.md#second-reader-check-foreign-workers-act-1999-flemish-foreign-workers-government-decree-2018-and-its-amendments-flemish-social-supervision-amendment-2023"
+    }
+  ]
+}

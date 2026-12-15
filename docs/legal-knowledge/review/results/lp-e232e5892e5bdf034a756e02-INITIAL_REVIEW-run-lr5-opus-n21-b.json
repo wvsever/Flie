@@ -1,0 +1,701 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-e232e5892e5bdf034a756e02",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n21-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9e5e058d66e9b164c629cdd2ae7e368b0f3d695f",
+  "startedAt": "2026-12-11T01:47:55Z",
+  "completedAt": "2026-12-11T01:50:32Z",
+  "assigned": [
+    "lk-6c692831-196c-4578-9d02-624ca5cb7e9e",
+    "lk-dc990591-30f9-409d-8015-ea42ce9b4218",
+    "lk-de593022-dac8-4286-97ca-44c8d7b64efb",
+    "lk-e53ded3a-6476-4e41-b038-181dc63802c4",
+    "lk-ec41c572-d5bc-4838-b92a-8226f2a8fd04",
+    "lk-ec9b74cb-750b-47e4-bab8-a5a86df4da33",
+    "lk-f3301f6f-5024-499a-a2ca-7d4023749638",
+    "lk-f40eea4f-1ef9-44be-abd9-62dbf8e76da4",
+    "lk-f412646f-964f-4f50-bfb7-511af6a0f6c9",
+    "lk-ff95a101-97b7-423b-ac4e-0a917e9acce0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6c692831-196c-4578-9d02-624ca5cb7e9e",
+      "inputSha256": "4e3d13083aea2811d2cd6e9d616b373c4b2bd8cf7f1824741ee0f9b9901dbdff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 21/1, first paragraph, also says the data are sent 'binnen een door de Koning bepaalde termijn'; the 5th-day limit is in the third paragraph. No implementing royal decree was read, and the text does not say whether the 5 days are calendar or working days. The neighbouring art. 21/2 (from 1 January 2027 optional, from 1 January 2028 mandatory monthly transfer of wage and performance data by the 14th calendar day) is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation: the first paragraph delegates the time limit to the King and no implementing decree was checked; the day count is unspecified; note art. 21/2 as related future monthly data transfer, without a new claim.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e5ec0f9518e38143ae735d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cef6b972d7891dd06e51c068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50a41960f35e6899e3c677ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d63e52d6e4c10e7e1cdb7e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6f5a0242ba0c52a62d3e73c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15ae8ac41759c97e83b5db08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8c2c4c81462d74c4d919076",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b37c0551110c6976e84df86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-333f981a6e34e58d16610be5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eff45fa94dc893726873988",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c98ee97b849e4e100b44a4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8bf1fc0357583b71a5cc000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b58bca995ffbbcec12fc3f6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f96d149865dec9f0607a729",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7298866a6eadbe7abb337dc1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd31282f00801ccb013ac038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b75581616381826aee85d26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b0f6ed37977fcfbed76c1f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4e3db47c08c1d863046aa36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e5fd1d257cf07c94ef1355c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8fbfff853629a0e54116226",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43803c41e23c3814476710f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1240f4a203a0decb3b246ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e94e3231a2fd2049aec1685c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e14c380063eee24b2bc23893",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e2a59ea9e9e8f7313ec3eae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79157afd5e9b7db46ba5f6a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0b328941813338028eb2e5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00a79072881f01be5483358c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0dd85a907d3aa755f5684bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06c0cf11838503d22d364829",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1acae199663bcc13ec02e9b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ac721a6b60ebbfff5bf8fa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bd715d5b2304011c02794fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-392a583df0eace765e5fdd96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac1ff9d36d9eb4e73aeed6b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4667aa2aa34afeee11a7ada",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-360445ae29d66f378a6bf956",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db705241c5996aa45b0ad458",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b89e5a0d356db49b73c46d42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a308c5acea8b3510aa09e02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-def10e3e03c60e253fc4498f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-370723642dec6a3e1d4aba54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-911fa25ed8f1c1f0e3be4805",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff6d88289049ddd57931dc16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf42e845795e588c17b7dfc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-298d563123627eabaf6d1f93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7148357db7f06282180cde17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a23911c037ba3c8ee0e6a138",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8f789237b07cf1cb8cb899f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc929c8e20320e1c90ae2658",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a64cb4ac99c9a9123b0b9c69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-deb2cae32b43a721a85a259f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c85733714548a265aab1e442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f85f7a146ad51b701c895a7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cab3707f2a4dbc3f0b087ef7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-383fd6fa27d169f3295488cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-606a6ec3218f468a22a59a90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa011d5df092221a5d769d93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6008674264da69b33a37f904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07b6008f6f9431ce412c520d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d205a8479b657bcc6e9e69b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-402f4fc8e31602263e1fe3ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd7c54d9d43c96410da25f0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-074a1167b9357cd31c5bece3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-323c783c06d6c4f1ec893b8a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Implementing royal decree (if any) fixing the term under art. 21/1, first paragraph, of the Act of 27 June 1969",
+        "Consolidated Act of 16 November 2015 (flexi-job-act-2015-11-16)",
+        "Royal decree of 18 April 2024 on flexi-job scope (repealed)"
+      ],
+      "attestation": {
+        "propositionSha256": "4e3d13083aea2811d2cd6e9d616b373c4b2bd8cf7f1824741ee0f9b9901dbdff",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer may employ flexi-job workers outside the blue-collar site work excluded by the PC 124 agreement (whose binding effect is the company's value under conflict 9 of Q-e694eb3e), and then the art. 21/1 data deadline applies.",
+        "blind": true
+      },
+      "notes": "Main claim entailed by art. 21/1 (inserted by the Act of 22 December 2023, in force 1 January 2024). Scope conditions checked against the Act of 28 June 2026 (NL/FR), the royal decrees of 30 August and 29 November 2026, the PC 124 agreement and the guidance; authority levels are labelled correctly and conflict 9 of Q-e694eb3e is respected (default unknown, no block)."
+    },
+    {
+      "propositionId": "lk-dc990591-30f9-409d-8015-ea42ce9b4218",
+      "inputSha256": "35b942a68f8c80fa1678412debcfbc3165ac50fbb96a2ddf322e9be38339ca5d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-39e2e9df92a433190e7978c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1402f477e596ee006c5045d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e900bc22f5372b9d493768e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "35b942a68f8c80fa1678412debcfbc3165ac50fbb96a2ddf322e9be38339ca5d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 12 governs proof of every employment contract, including those of Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "Both claims entailed verbatim by art. 12 (second paragraph inserted by the Act of 7 October 2022, in force 10 November 2022)."
+    },
+    {
+      "propositionId": "lk-de593022-dac8-4286-97ca-44c8d7b64efb",
+      "inputSha256": "13c08405522740378976eb627edea511e4ba9ea893ffded38f0b254e47563051",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "The art. 125 copy deadline is combined with the art. 126 civil consequences, which are placed under 'quantities' although they are consequences with their own triggers (no writing under art. 123, missing dates or schedule). The art. 126 second-paragraph consequence belongs with the art. 123/124 writing obligation (lk-ff95a101). The 'no harm' proof applies only to the missing working schedule, not to a missing writing or missing dates; the text says so but could be clearer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Move the art. 126 consequences to a separate proposition or to consequences/conditions linked to lk-ff95a101, stating that the harm proof applies only to the missing schedule or work-rules reference.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b5b566e37a26b625bfd37818",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07d92cd5d30ad2ceba99e8f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de9dc74577365114457ab1a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c275dc6a28bdc368696469ea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree data under art. 38 of the Act of 26 July 1996 (Dimona) referred to by arts. 125 and 126"
+      ],
+      "attestation": {
+        "propositionSha256": "13c08405522740378976eb627edea511e4ba9ea893ffded38f0b254e47563051",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers may hire students under title VII of the 1978 Act.",
+        "blind": true
+      },
+      "notes": "Art. 125 deadline, exemption and receipt copy entailed; the 'onbepaald' entry into force of the 2002 version of art. 126, first paragraph, is correctly flagged."
+    },
+    {
+      "propositionId": "lk-e53ded3a-6476-4e41-b038-181dc63802c4",
+      "inputSha256": "aab971b46063dd344036518030ac230fe426c61dea9fd69fd789f57dbc72e7e5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-de9dc74577365114457ab1a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c275dc6a28bdc368696469ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c86ff20ac22c38d41a6b4147",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "aab971b46063dd344036518030ac230fe426c61dea9fd69fd789f57dbc72e7e5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to student contracts concluded by Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "Art. 127 (2013 and 2022 versions) entailed verbatim."
+    },
+    {
+      "propositionId": "lk-ec41c572-d5bc-4838-b92a-8226f2a8fd04",
+      "inputSha256": "f175c5234bff9fe9182fab0ee0ba11300a5439595816dfe319f26c9cdb1e115f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8fe4466eb53fb568518d1c74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0ad2db6e5d8a0cebf925fca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c81ac5a2bc15b9ad8c438b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f175c5234bff9fe9182fab0ee0ba11300a5439595816dfe319f26c9cdb1e115f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General duty of every employer and employee under the 1978 Act, construction included.",
+        "blind": true
+      },
+      "notes": "Art. 16 entailed verbatim; general clause without executable consequence."
+    },
+    {
+      "propositionId": "lk-ec9b74cb-750b-47e4-bab8-a5a86df4da33",
+      "inputSha256": "54702b98ce6353b98992f67455ff831c40fbbee34e1b7cfeb4034b380a0e3a79",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The quantity says 'six weeks plus phased extra weeks as for adoption' without the numbers. Art. 30sexies, § 1, itself sets the increases: +1 week from 1 January 2019, +2 from 2021, +3 from 2023, +4 from 2025, +5 from 1 January 2027, for the foster parent or both foster parents together (shared between two foster parents), only for requests and leave starting on or after each increase; minimum one week or multiples of a week; doubled for a child with at least 66% incapacity (or the stated points on the medical-social scale); +2 weeks per foster parent for simultaneous placement of several children. 'As for adoption' is not in the cited text. The evidence quoted (e1) supports only the six-week base.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote the phasing paragraph of art. 30sexies, § 1, and state the extra weeks with their dates (six weeks per foster parent plus four extra weeks now and five from 1 January 2027, the extra weeks shared between two foster parents), the sharing between two foster parents, the application only to requests and leave from each date, the week-multiple rule, the doubling and the +2 weeks for several children; drop 'as for adoption'.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The title claims dismissal protection, but the protected period (from two months before to one month after the leave), the exception for reasons unrelated to the leave and the employer's burden of proof (§ 5) are not stated; nor are the notice form (registered letter or signed duplicate, with start and end dates), the shortening of the one-month notice by agreement, and the supporting documents due by the start of leave (§ 4). The lump sum is not cumulable with other special protection indemnities.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add these § 4 and § 5 elements as conditions/exceptions with quotes from p-0106a7dc2c31f62a0b3d9246 and p-6e84e365305c5a137ed37b5f, or split the dismissal protection into its own proposition.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a219d4181e6e7494907924a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0106a7dc2c31f62a0b3d9246",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e84e365305c5a137ed37b5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2400fd446a6de41f5c360b48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "54702b98ce6353b98992f67455ff831c40fbbee34e1b7cfeb4034b380a0e3a79",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any employee of a Belgian construction company appointed foster parent may take this leave.",
+        "blind": true
+      },
+      "notes": "Base right, twelve-month start window, one-month written notice, three months' pay lump sum and the six-month definition are entailed; the extra-week quantities are not."
+    },
+    {
+      "propositionId": "lk-f3301f6f-5024-499a-a2ca-7d4023749638",
+      "inputSha256": "ab424859286fc4b3672f141fe797907529050c0388778bc1e512e5824d3f7f20",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-80a6efc2a312b2e2dc3efff5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aac0d29a697e9e01706c77e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68b0e3a6a809e35a3f9f86e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ab424859286fc4b3672f141fe797907529050c0388778bc1e512e5824d3f7f20",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any contract between a Belgian construction employer and a student under title VII.",
+        "blind": true
+      },
+      "notes": "Art. 121 entailed verbatim; art. 122 (King may exclude categories of students) is context."
+    },
+    {
+      "propositionId": "lk-f40eea4f-1ef9-44be-abd9-62dbf8e76da4",
+      "inputSha256": "c1dce83de3592562245174935e1a3caab5b26ed55e9277516863b6a660e18e4c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-69fcc97c862d58a29ee90970",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e03c260d8c67bd2376e3bd1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c14a7f48a2970b475137b222",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Work Accidents Act of 10 April 1971 and coordinated occupational-disease laws of 3 June 1970 (referred to in art. 54, § 2)"
+      ],
+      "attestation": {
+        "propositionSha256": "c1dce83de3592562245174935e1a3caab5b26ed55e9277516863b6a660e18e4c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction site workers are manual workers (werklieden) under title II, so art. 54 applies to their work accidents and occupational diseases.",
+        "blind": true
+      },
+      "notes": "Art. 54 §§ 1-3 entailed; art. 50 (bad weather) and art. 51 (economic causes) labels checked in the archived text."
+    },
+    {
+      "propositionId": "lk-f412646f-964f-4f50-bfb7-511af6a0f6c9",
+      "inputSha256": "8fbed434efad1109649d2b3e15222195283c54822c6a8679c9141af25ae977b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b0ad2db6e5d8a0cebf925fca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c81ac5a2bc15b9ad8c438b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb7fcbc704b29d2f528c793a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8fbed434efad1109649d2b3e15222195283c54822c6a8679c9141af25ae977b2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General duties of every employee of a Belgian construction company under the 1978 Act.",
+        "blind": true
+      },
+      "notes": "Art. 17 (1°-5°, 3° as replaced in 2018) entailed; limitation correctly says no recording obligation follows."
+    },
+    {
+      "propositionId": "lk-ff95a101-97b7-423b-ac4e-0a917e9acce0",
+      "inputSha256": "42dd91127245f04acef7054d3bf653f37c0cc58eeec738beec5ee7e3775f161f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-68b0e3a6a809e35a3f9f86e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f037d3b3e6ba41e0e443398",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ad197333388febbdcc13622",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5b566e37a26b625bfd37818",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07d92cd5d30ad2ceba99e8f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "42dd91127245f04acef7054d3bf653f37c0cc58eeec738beec5ee7e3775f161f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to student contracts of Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "Arts. 123 and 124 (item 20° from 10 November 2022) entailed; the list of particulars is presented as non-exhaustive ('include')."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

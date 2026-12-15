@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-be5de4aa4ac3489be94f71a4",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n14-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "cab0f0ef257a8401f3b8dabc37db0bae531f7004",
+  "startedAt": "2026-12-11T01:25:39Z",
+  "completedAt": "2026-12-11T01:29:40Z",
+  "assigned": ["lk-e4957e58-817e-4dd6-b01e-abfd13b62785"],
+  "items": [
+    {
+      "propositionId": "lk-e4957e58-817e-4dd6-b01e-abfd13b62785",
+      "inputSha256": "8cbe12d6d74473698c1c7727c947d02379adeb82cd4bceb270f5172057b835f6",
+      "outputSha256": "eb40c495ef0554855b46979c057865cb613e918c91c6f37364c7e4a3daa872ae",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Data item 1° of art. 5 refers to the cards of art. 137, para. 4, second subparagraph of the royal decree of 25 November 1991. The archived unemployment decree (consolidated to 14 October 2026) shows para. 4 repealed ('[11 ...]11') by the royal decree of 9 July 2024, art. 3, 4° ('paragraaf 4 wordt opgeheven'), in force 1 January 2025; that decree (archived as temporary-unemployment-control-card-royal-decree-2024-07-09) introduces the mandatory electronic control card and does not amend the Dimona decree. The proposition states the card-number item as a current obligation of PC 124 employers. Its object no longer exists, and whether Dimona still asks for it after 1 January 2025 cannot be shown from the archive, whose Dimona text stops at 31 March 2022.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Keep the obligation for the art. 4 data and for item 2°, but state that item 1° refers to art. 137, para. 4 of the royal decree of 25 November 1991, repealed from 1 January 2025 by art. 3, 4° of the royal decree of 9 July 2024 (cite that source), so the item has had no current object since then and its present status is unknown. Narrow the title, or split item 1° into a historical proposition. Replace the limitation that says this was not verified.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Confirmed in the archive: art. 137, para. 4 of the unemployment regulation shows '[11 ...]11' with note (11) KB 2024-07-09/07, art. 3, in force 01-01-2025; art. 3, 4° of the royal decree of 9 July 2024 reads 'paragraaf 4 wordt opgeheven' and its art. 7 § 1 sets 1 January 2025, with a transitional rule (art. 7 §§ 2-4) keeping the former art. 137 for paper-control-card cases until 30 June 2025 (movable to no later than 31 December 2025). Action, title and timing no longer state item 1° as a current obligation: they give the archived Dimona wording, the repeal and its date, and say that whether Dimona still requires item 1° is unknown, without inferring that the duty ended or continues. Stale 'not read' limitation replaced; record kept whole rather than split because item 1°'s status is unknown, not ended.",
+          "resolutionEvidence": [
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "p-fa5594792b199fce636e992f",
+            "p-57d9ed6000c604059b6d5265",
+            "p-ad82bdd618fcca0120e2e2fd",
+            "p-65314ef2051f38a3b72de3a2"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] Item 2° concerns persons referred to in art. 4 of the royal decree of 28 November 1969. In the archived 1969 decree these are apprentices, for whom the social-security law applies only to annual holidays until 31 December of the year they turn 18. The proposition leaves the category unexplained, and apprentices matter for construction.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Say that item 2° concerns apprentices referred to in art. 4 of the royal decree of 28 November 1969 (cite rsz-royal-decree-1969), and drop that article from the 'not read' limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: archived art. 4 of the royal decree of 28 November 1969 (as replaced from 1 July 2015) limits the law to the annual-holiday scheme for apprentices (leerlingen) until 31 December of the year they turn 18. Action and a new condition now say item 2° concerns apprentices; the 1969 article was removed from the 'not read' limitation.",
+          "resolutionEvidence": ["e13", "e14", "p-5a267ed9c0bc49212df1983b"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Operative art. 5 (2006 version) names the employer under the Joint Committee for construction without the words 'for their manual workers'; that restriction comes from the 2002 report on the original art. 5. It matches PC 124's competence over manual workers in practice, but the basis should be stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Base the actor on operative art. 5 and explain that the restriction to manual workers follows from PC 124's scope, citing the report only as context.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Actor now follows operative art. 5 (e2): the employer under the Joint Committee for construction, with no restriction to manual workers stated by the text. The Report to the King wording ('waar het hun arbeiders betreft', e1) is kept as evidence and labelled explanatory guidance in the actor and a limitation. No claim is made about PC 124's competence, since that was not read here.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "p-9da2fa795c9dced0061bb348",
+            "p-8cd62201e494caf667eca4e2"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8cd62201e494caf667eca4e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9da2fa795c9dced0061bb348",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57d9ed6000c604059b6d5265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9751d0a51633fe1f252ccadd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad82bdd618fcca0120e2e2fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a267ed9c0bc49212df1983b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31eb33aa4714c070f7f2c9a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7eaf4da05e9ae92efb99919",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amendments to the Dimona royal decree after its archived consolidation of 31 March 2022 (not archived)",
+        "RSZ/ONSS Dimona instructions and current technical contract (not archived)",
+        "Former wording of art. 137, para. 4 of the royal decree of 25 November 1991 before its repeal (not in the archived consolidation)"
+      ],
+      "notes": "LR5 improvement 2026-12-11: item 1° marked as referring to a provision repealed from 1 January 2025 with unknown current Dimona status; item 2° identified as apprentices; actor aligned with operative art. 5. Formal review set to null.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

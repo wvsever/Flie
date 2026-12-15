@@ -1,0 +1,496 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f28e242e2c96adaf44f7b433",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w2p14-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c170cb73938953165a03cd68775eeb1c3c2dd2d3",
+  "startedAt": "2026-12-11T22:54:44Z",
+  "completedAt": "2026-12-11T22:57:31Z",
+  "assigned": [
+    "lk-9e0d5d2f-2d72-4a4c-8673-045928ef8be1",
+    "lk-a5bb68c1-4028-4e89-96b0-b049cb98868c",
+    "lk-ab77fcd7-98a0-4660-902d-74fa3babb4a2",
+    "lk-ac16d17a-5a40-4e3e-bf15-72269f4e045d",
+    "lk-ac46c8cb-a732-4f71-bf22-404980f5a7ac",
+    "lk-b1388be4-9947-404f-a859-d782b12fab45",
+    "lk-b142ce78-f8e2-4431-973e-53baa9fdfe83",
+    "lk-b3824891-1ad6-4824-9c25-b5c417771008",
+    "lk-b8b65fa7-4f4b-4bde-bb63-08e6354ecd73",
+    "lk-ba3844cf-21ed-4b5c-a91a-1e3f9d1da61d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9e0d5d2f-2d72-4a4c-8673-045928ef8be1",
+      "inputSha256": "7265930c41ae9e80aa62638f6d13f5e06cdba267419ce946aadc1c859d25343a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The note that \"attendance and site obligations then sit with the user (art. 19 of the 1987 Act)\" is an inference. Art. 19 makes the user responsible for workplace labour-protection rules (working time, H&S, work rules, part-time controls etc.); it does not mention presence registration (Checkinatwork), and the RSZ who-registers guidance for interim workers relies on the agency/user Dimona link, which a transition path (worker stays employed by the dismissing employer) does not have. Who registers presence for a transition-path worker is not established by the cited texts.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Reword: the user-employer applies the workplace labour-protection rules listed in art. 19 of the 1987 Act; who must register presence (Checkinatwork) for a transition-path worker is not settled by these texts and is unknown.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "\"Must hire the worker open-ended at the end\" omits that the duty applies only if the transition path was completed (\"Indien het transitietraject voleindigd werd\"; not after early termination by notice), and omits the consequence of breach (indemnity equal to the running wage for half the path) and the wage rule during the placement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "State the hiring duty applies when the path is completed; add the half-term wage indemnity for breach; mention employer pays the higher of user wage or own wage, partly compensated by the user.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9dd265bc52b4f2290a72384",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd32149e6d41c206bf808a2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbe667d63b9b5fd6590b23c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree setting the minimum duration of the art. 37/13 transition path (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7265930c41ae9e80aa62638f6d13f5e06cdba267419ce946aadc1c859d25343a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Act of 3 July 1978 applies to the employment contracts of a Belgian construction employer (art. 1); art. 37/13 applies to any employer dismissing with notice and to a construction company acting as user-employer.",
+        "blind": true
+      },
+      "notes": "Art. 37/13 (in force 20-11-2022) read whole, with arts. 19 and 31 of the 1987 Act and art. 39ter § 3 (no paid employability absence during a transition path). Core claim correct."
+    },
+    {
+      "propositionId": "lk-a5bb68c1-4028-4e89-96b0-b049cb98868c",
+      "inputSha256": "af8aa8c801f8cd51322226b5549b5f864ec06759198b4d55816e1b59ecd923f6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 20, 1° makes provision of help, tools and materials conditional: \"zo de omstandigheden dit vereisen en behoudens strijdige bepaling\" (where circumstances require and unless otherwise agreed). The title and action state it as unconditional, which would wrongly suggest a contract cannot make workers bring their own tools.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the qualifier: help, tools and materials where circumstances require and unless otherwise agreed; optionally note the art. 119.3 derogation for home workers.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fabf00aeff98e132c05b5dc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c34db15efbda775644131ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfbcf3cb7046b79a69839825",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "af8aa8c801f8cd51322226b5549b5f864ec06759198b4d55816e1b59ecd923f6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Act of 3 July 1978 applies to the employment contracts of a Belgian construction employer (art. 1); art. 20 binds every employer; art. 119.3 (home workers) is the only derogation found and is marginal for construction.",
+        "blind": true
+      },
+      "notes": "Art. 20 read whole; referring arts. 21, 77/3, 104, 119.3, 137 checked. Art. 119.3 replaces art. 20 for home workers (not recorded; marginal)."
+    },
+    {
+      "propositionId": "lk-ab77fcd7-98a0-4660-902d-74fa3babb4a2",
+      "inputSha256": "5bcea126b9b7ada1904f0f87e94dcad6ece0142d0e98abe503bd0f1e88cae464",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "Art. 131 of the same Act (as amended by the Act of 15 May 2024, art. 140, in force 01-04-2025) adds \"het budget bepaald door of krachtens artikel 39ter, § 1\" to the amounts indexed each year to the conventional-wage index, new amounts taking effect on 1 January after publication. The record presents EUR 1,800 as fixed (only noting that the King may change it); from 2026 the applicable amount may differ. Not MAJOR because the employer does not pay the budget (RVA reimburses) and the employer-side financing rule is unaffected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add: the EUR 1,800 is indexed annually under art. 131 (new amounts published in the Belgian Official Gazette, in force 1 January); the current indexed amount is unknown in the archive.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ea7c083b2db29a66dfed7fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20783b362f9a378287671cab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4d34dbfd942098e8af3e421",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Indexed amount of the art. 39ter budget published under art. 131 (not archived)",
+        "Royal decree on the art. 39ter application modalities (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "5bcea126b9b7ada1904f0f87e94dcad6ece0142d0e98abe503bd0f1e88cae464",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Act of 3 July 1978 applies to the employment contracts of a Belgian construction employer (art. 1); art. 39ter applies to dismissals by any private employer with theoretical notice of at least 30 weeks, outside a Generation Pact restructuring.",
+        "blind": true
+      },
+      "notes": "Art. 39ter (2024 wording, in force 01-04-2025; 2026 amendment in force 11-06-2026) read whole; Labour Act 2026 art. 10 and 2024 Act arts. 139-142 checked. Art. 131 indexes the budget annually."
+    },
+    {
+      "propositionId": "lk-ac16d17a-5a40-4e3e-bf15-72269f4e045d",
+      "inputSha256": "544467ff08cc7ba1e055d2d2d404c5a77e1052a598886a7709e33ed9eaa0a8c1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "\"On paper or electronically\" is stated without its conditions. Art. 3ter of the same Act governs electronic sending of art. 21 documents: only by mutual agreement (at least for the calendar year) and with a copy sent to a qualified electronic archiving provider (free for the worker, kept at least five years). Existing record lk-b3824891-1ad6-4824-9c25-b5c417771008 covers this but is not linked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition that electronic delivery requires the art. 3ter agreement and archiving, and link lk-b3824891-1ad6-4824-9c25-b5c417771008.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cfbcf3cb7046b79a69839825",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-716c1f815dffb732a083133e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35f0a8a41e4a3be370ccacd2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "544467ff08cc7ba1e055d2d2d404c5a77e1052a598886a7709e33ed9eaa0a8c1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Act of 3 July 1978 applies to the employment contracts of a Belgian construction employer (art. 1); art. 21 applies to every employer at the end of a contract.",
+        "blind": true
+      },
+      "notes": "Art. 21 read; art. 3ter (electronic sending of art. 21 documents) and art. 21/1 checked."
+    },
+    {
+      "propositionId": "lk-ac46c8cb-a732-4f71-bf22-404980f5a7ac",
+      "inputSha256": "c1e9145bcf8ea773a132bd77f9b5294bd274d89a7ed60c6c51e962547877d417",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 71, second paragraph (as amended 2022) applies art. 52 §§ 1, 6 and 7 to white-collar employees on contracts under three months; the actor lists only manual workers (art. 52) and employees under art. 70, so short-contract employees are missing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add employees under art. 71 (fixed-term or specific work under three months), to which art. 52 § 6 applies by reference.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e40b69505aba3fa2f9381171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9caaca4f9d198e00dbe85e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41a4f362b8056ac07e725614",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d23906ceec946edee0900ec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Royal decree of 28 August 1963 on short leave, art. 2, 5° (not archived)"],
+      "attestation": {
+        "propositionSha256": "c1e9145bcf8ea773a132bd77f9b5294bd274d89a7ed60c6c51e962547877d417",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Act of 3 July 1978 applies to the employment contracts of a Belgian construction employer (art. 1); arts. 52 § 6 and 70 apply to manual workers (incl. PC 124) and white-collar employees of a construction employer.",
+        "blind": true
+      },
+      "notes": "Arts. 52 and 70 read whole (2021 and 2023 insertions); arts. 31, 53, 71, 73, 112 checked. Rule and conditions correct."
+    },
+    {
+      "propositionId": "lk-b1388be4-9947-404f-a859-d782b12fab45",
+      "inputSha256": "5ac93ee21243e37e51b36649d5e4b8473a01d27f6ba82de470466db376d64485",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The note \"Relevant for apprentices and students only\" is not supported: art. 43 lets a minor conclude an ordinary employment contract with parental authorisation, and art. 44 applies to any minor worker's wages.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace with: relevant to any worker under 18, including ordinary employment, students and apprentices.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c15880ec25e279d52c8e44e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8408803fc5dd9e64775541e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2ba37cc7b9cb002d54603b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5ac93ee21243e37e51b36649d5e4b8473a01d27f6ba82de470466db376d64485",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Act of 3 July 1978 applies to the employment contracts of a Belgian construction employer (art. 1); art. 44 applies whenever a construction employer pays wages to a minor worker.",
+        "blind": true
+      },
+      "notes": "Art. 44 read with arts. 43 and 45. Operative claim correct."
+    },
+    {
+      "propositionId": "lk-b142ce78-f8e2-4431-973e-53baa9fdfe83",
+      "inputSha256": "dd9e11ceba15ba4cd0713113c2e92ba9a84dd41e758e1033f1814ea19ab58d28",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-48db36317e5d7756c02bcdec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39beb5ef41a41f434b5ce2b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e61844f8077ddb2905fab5e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-856f01a076de808c8f0e307c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-204db68025dc91e7fa88a320",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dd265bc52b4f2290a72384",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 3 May 2007 on SWT, chapter VII, and the art. 37/11 implementing decree (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "dd9e11ceba15ba4cd0713113c2e92ba9a84dd41e758e1033f1814ea19ab58d28",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Act of 3 July 1978 applies to the employment contracts of a Belgian construction employer (art. 1); arts. 37/5 and 37/11 can apply to a construction employer and its employees; 37/11 only with recognised difficulty or restructuring.",
+        "blind": true
+      },
+      "notes": "Arts. 37/5 and 37/11 read whole; neighbours 37/4, 37/6, 37/10, 37/12 checked; no later amendment found. Two independent rules in one record (justified only as a reference grouping); not worth a split."
+    },
+    {
+      "propositionId": "lk-b3824891-1ad6-4824-9c25-b5c417771008",
+      "inputSha256": "a64ee7df3bc0d670d1fd47be3da13dbe5ee840d3fc97732a12f8954b9eb022d9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0db8b87f75a395f4ba491d6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd67086c57570ba91f50d38d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e88dd1cc1efc333a5abf3ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a64ee7df3bc0d670d1fd47be3da13dbe5ee840d3fc97732a12f8954b9eb022d9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Act of 3 July 1978 applies to the employment contracts of a Belgian construction employer (art. 1); art. 3ter applies to any employer that sends art. 21 end-of-contract documents electronically.",
+        "blind": true
+      },
+      "notes": "Art. 3ter read whole (2022 § 1, 2016 Book XII archiving), with art. 3bis. Claims correct."
+    },
+    {
+      "propositionId": "lk-b8b65fa7-4f4b-4bde-bb63-08e6354ecd73",
+      "inputSha256": "6191485bd665a7eee4cc9b73367faf4ac05bc89a1c67d4ce6fbb19f60fe30fe0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-843c0aaa7c8cd9222253362a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b08e756e6df44a641e37579",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-444497f8c536a59fe5c208af",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6191485bd665a7eee4cc9b73367faf4ac05bc89a1c67d4ce6fbb19f60fe30fe0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Act of 3 July 1978 applies to the employment contracts of a Belgian construction employer (art. 1); art. 9 applies to fixed-term and specific-work contracts concluded by a construction employer.",
+        "blind": true
+      },
+      "notes": "Art. 9 read whole; art. 132 (expired six-month 1978 transitional derogation), arts. 10, 11, 11ter checked. Claims correct."
+    },
+    {
+      "propositionId": "lk-ba3844cf-21ed-4b5c-a91a-1e3f9d1da61d",
+      "inputSha256": "e8b1f77b6039fd58e9201108fb66980f87baa1523ab4898b1714ead8ce95eede",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "\"Extendable to one year by agreement or work rules\" is ambiguous: art. 11bis allows extension only by a collective labour agreement under the Act of 5 December 1968 or, failing that, the work rules (or by the King for those outside that Act), not by individual agreement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Write \"by a collective labour agreement or, failing one, the work rules\".",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01e2236eda6aa43a6844a5cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f77167a08001748b66b18ced",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b909ef42984111f801179c22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e8b1f77b6039fd58e9201108fb66980f87baa1523ab4898b1714ead8ce95eede",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Act of 3 July 1978 applies to the employment contracts of a Belgian construction employer (art. 1); art. 11bis applies to part-time contracts of a construction employer.",
+        "blind": true
+      },
+      "notes": "Art. 11bis read whole; Labour Act of 18 May 2026 arts. 5, 8, 27 read in the archived HTML: \"derde\" replaced by \"tiende\", in force 1 June 2026, no transitional rule; the derogation decree of 21 Dec 1992 remains."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

@@ -1,0 +1,1788 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-defbad2f895db423d10a7426",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n52-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d83c6a038684f0a817e5699d3510f37cfde28955",
+  "startedAt": "2026-12-11T05:07:30Z",
+  "completedAt": "2026-12-11T05:14:02Z",
+  "assigned": [
+    "lk-22b3506c-875f-4360-bc2d-943a2526e9ad",
+    "lk-2d23fe78-1ae2-4d27-b4f4-3738baead418",
+    "lk-31f532fd-c2d3-4e0f-b8de-e5086754a1e4",
+    "lk-336aed9e-f962-4e2c-999a-349d58774457",
+    "lk-514f7002-db09-4d42-bf1f-9cc89d7bfd5b",
+    "lk-51c6054a-1ade-4048-b70d-b61128cc1b66",
+    "lk-56491fea-1aad-4d88-b659-589244004378",
+    "lk-5a1c27b8-3bfc-4500-8b91-8058ca83e1bf",
+    "lk-684a2e0a-a34e-43bc-96f9-35140f02993c",
+    "lk-72b6266c-dd27-41f2-ab5f-db19907c521e",
+    "lk-849c8580-7c9d-4845-a986-e24a5e657d3e",
+    "lk-6ec025e0-e318-4bb7-8d97-4bf0acaaecef",
+    "lk-c0965c31-8f32-40eb-ba2a-b3f804540976",
+    "lk-e5258927-66b3-4b7f-942d-c765c6683d7a",
+    "lk-2a2135ab-95dd-433b-9218-856ea3d5789a",
+    "lk-3444686b-c6ee-4aa4-a0d2-77a210357e0e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-22b3506c-875f-4360-bc2d-943a2526e9ad",
+      "inputSha256": "00e14fedf0796a0e0c01501c047ec5eadbfe2114258da4492ed3862c02b9c445",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The timing claims say the agreement is generally binding by the royal decree of 7 October 2022 and state the rule as applying from 1 September 2021, without the limit of art. 32 of the Act of 5 December 1968 (collective-agreements-act-1968, archived): a binding decree takes effect from the agreement's entry into force but never more than one year before its publication. The decree was published on 30 January 2023, so its general binding effect starts on 30 January 2022, not 1 September 2021; before that date the agreement (and the retroactive amending agreement of 12 May 2022) bound the signatory organisations and their members (art. 19). Lk-56491fea in the same package applies this rule; these records should too. Not material for fund schemes run by Constructiv, hence MINOR.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Add to the binding-status timing: under art. 32 of the Act of 5 December 1968 the general binding effect runs from 30 January 2022 (one year before the Gazette of 30 January 2023); from 1 September 2021 to 29 January 2022 the agreement bound only the signatory organisations and their members (art. 19).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the French Gazette text could not be read (ejustice rejected the scripted request), but the French Gazette text of the same royal decree is archived as pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr (status VERIFIED); its annex 1 and annex 2 (art. 37 replacement, art. 75) match the Dutch text on the points this record relies on.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the sentence on the unread French text by a reference to pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr, which is archived and agrees with the Dutch annex on the cited articles.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-054a5e0c9242b579be43934f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cabef91df7cc445049761c0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9694f4efcf23882c2452d92a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "00e14fedf0796a0e0c01501c047ec5eadbfe2114258da4492ed3862c02b9c445",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 sectoral agreement for employers and blue-collar workers of the construction industry (art. 1), stated as historical 2021-2022 with art. 75 survival; applies to a Belgian construction company only for that period.",
+        "blind": true
+      },
+      "notes": "Claims entailed by the deposited CAO and by annex 1 of the binding royal decree (Dutch and French Gazette text compared); art. 75 survival, Title III chapter 5 placement and the art. 37 replacement by the CAO of 12 May 2022 checked. Two MINOR edits only."
+    },
+    {
+      "propositionId": "lk-2d23fe78-1ae2-4d27-b4f4-3738baead418",
+      "inputSha256": "4ec864ab1b36754c3951a7378c776d1409a4deba1a91478118388fb49a817c64",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The timing claims say the agreement is generally binding by the royal decree of 7 October 2022 and state the rule as applying from 1 September 2021, without the limit of art. 32 of the Act of 5 December 1968 (collective-agreements-act-1968, archived): a binding decree takes effect from the agreement's entry into force but never more than one year before its publication. The decree was published on 30 January 2023, so its general binding effect starts on 30 January 2022, not 1 September 2021; before that date the agreement (and the retroactive amending agreement of 12 May 2022) bound the signatory organisations and their members (art. 19). Lk-56491fea in the same package applies this rule; these records should too. Not material for fund schemes run by Constructiv, hence MINOR.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "Add to the binding-status timing: under art. 32 of the Act of 5 December 1968 the general binding effect runs from 30 January 2022 (one year before the Gazette of 30 January 2023); from 1 September 2021 to 29 January 2022 the agreement bound only the signatory organisations and their members (art. 19).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the French Gazette text could not be read (ejustice rejected the scripted request), but the French Gazette text of the same royal decree is archived as pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr (status VERIFIED); its annex 1 and annex 2 (art. 37 replacement, art. 75) match the Dutch text on the points this record relies on.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the sentence on the unread French text by a reference to pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr, which is archived and agrees with the Dutch annex on the cited articles.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17241c4631c28f49475dd3f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f7747f87da9b471522389b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fab9266d2f37d46d4061b51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dfb87f66e82bfde4e6bc596",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44bc9a532521fa46c0273ac3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6ec923666cf5e909b3a7840",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "4ec864ab1b36754c3951a7378c776d1409a4deba1a91478118388fb49a817c64",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 sectoral agreement for employers and blue-collar workers of the construction industry (art. 1), stated as historical 2021-2022 with art. 75 survival; applies to a Belgian construction company only for that period.",
+        "blind": true
+      },
+      "notes": "Claims entailed by the deposited CAO and by annex 1 of the binding royal decree (Dutch and French Gazette text compared); art. 75 survival, Title III chapter 5 placement and the art. 37 replacement by the CAO of 12 May 2022 checked. Two MINOR edits only."
+    },
+    {
+      "propositionId": "lk-31f532fd-c2d3-4e0f-b8de-e5086754a1e4",
+      "inputSha256": "d57846ddf560bd6b2de00356b07aec7a7463570480a14f6c8fb7d79655ef3685",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The timing claims say the agreement is generally binding by the royal decree of 7 October 2022 and state the rule as applying from 1 September 2021, without the limit of art. 32 of the Act of 5 December 1968 (collective-agreements-act-1968, archived): a binding decree takes effect from the agreement's entry into force but never more than one year before its publication. The decree was published on 30 January 2023, so its general binding effect starts on 30 January 2022, not 1 September 2021; before that date the agreement (and the retroactive amending agreement of 12 May 2022) bound the signatory organisations and their members (art. 19). Lk-56491fea in the same package applies this rule; these records should too. Not material for fund schemes run by Constructiv, hence MINOR.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Add to the binding-status timing: under art. 32 of the Act of 5 December 1968 the general binding effect runs from 30 January 2022 (one year before the Gazette of 30 January 2023); from 1 September 2021 to 29 January 2022 the agreement bound only the signatory organisations and their members (art. 19).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the French Gazette text could not be read (ejustice rejected the scripted request), but the French Gazette text of the same royal decree is archived as pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr (status VERIFIED); its annex 1 and annex 2 (art. 37 replacement, art. 75) match the Dutch text on the points this record relies on.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the sentence on the unread French text by a reference to pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr, which is archived and agrees with the Dutch annex on the cited articles.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-de3b9b5f9c91bed4f2911e1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f13288f8beaabddfc8a2ddc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4e80f620d18249fd0cbd841",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd28753feee47b36bf29cc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16097ccd07911e2f09efefd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6266986032ed9b460f95ccf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "d57846ddf560bd6b2de00356b07aec7a7463570480a14f6c8fb7d79655ef3685",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 sectoral agreement for employers and blue-collar workers of the construction industry (art. 1), stated as historical 2021-2022 with art. 75 survival; applies to a Belgian construction company only for that period.",
+        "blind": true
+      },
+      "notes": "Claims entailed by the deposited CAO and by annex 1 of the binding royal decree (Dutch and French Gazette text compared); art. 75 survival, Title III chapter 5 placement and the art. 37 replacement by the CAO of 12 May 2022 checked. Two MINOR edits only."
+    },
+    {
+      "propositionId": "lk-336aed9e-f962-4e2c-999a-349d58774457",
+      "inputSha256": "fce789cb56d74e565b3e5fd98907e1855cc2b2310d88233788ab1eac8c848d35",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The timing claims say the agreement is generally binding by the royal decree of 7 October 2022 and state the rule as applying from 1 September 2021, without the limit of art. 32 of the Act of 5 December 1968 (collective-agreements-act-1968, archived): a binding decree takes effect from the agreement's entry into force but never more than one year before its publication. The decree was published on 30 January 2023, so its general binding effect starts on 30 January 2022, not 1 September 2021; before that date the agreement (and the retroactive amending agreement of 12 May 2022) bound the signatory organisations and their members (art. 19). Lk-56491fea in the same package applies this rule; these records should too. Not material for fund schemes run by Constructiv, hence MINOR.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "Add to the binding-status timing: under art. 32 of the Act of 5 December 1968 the general binding effect runs from 30 January 2022 (one year before the Gazette of 30 January 2023); from 1 September 2021 to 29 January 2022 the agreement bound only the signatory organisations and their members (art. 19).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the French Gazette text could not be read (ejustice rejected the scripted request), but the French Gazette text of the same royal decree is archived as pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr (status VERIFIED); its annex 1 and annex 2 (art. 37 replacement, art. 75) match the Dutch text on the points this record relies on.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the sentence on the unread French text by a reference to pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr, which is archived and agrees with the Dutch annex on the cited articles.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8cfdaa60b914490ed133fda5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d04da4d86608d92cf6b479c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4142a0de03cd6a59fdde64a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da070d52527e8f0f112e3eb7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-054a5e0c9242b579be43934f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "fce789cb56d74e565b3e5fd98907e1855cc2b2310d88233788ab1eac8c848d35",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 sectoral agreement for employers and blue-collar workers of the construction industry (art. 1), stated as historical 2021-2022 with art. 75 survival; applies to a Belgian construction company only for that period.",
+        "blind": true
+      },
+      "notes": "Claims entailed by the deposited CAO and by annex 1 of the binding royal decree (Dutch and French Gazette text compared); art. 75 survival, Title III chapter 5 placement and the art. 37 replacement by the CAO of 12 May 2022 checked. Two MINOR edits only."
+    },
+    {
+      "propositionId": "lk-514f7002-db09-4d42-bf1f-9cc89d7bfd5b",
+      "inputSha256": "aa60302e42bc924f83ef49b6b542b2e6128cff603dc29e7b20370d3073a91737",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The timing claims say the agreement is generally binding by the royal decree of 7 October 2022 and state the rule as applying from 1 September 2021, without the limit of art. 32 of the Act of 5 December 1968 (collective-agreements-act-1968, archived): a binding decree takes effect from the agreement's entry into force but never more than one year before its publication. The decree was published on 30 January 2023, so its general binding effect starts on 30 January 2022, not 1 September 2021; before that date the agreement (and the retroactive amending agreement of 12 May 2022) bound the signatory organisations and their members (art. 19). Lk-56491fea in the same package applies this rule; these records should too. Not material for fund schemes run by Constructiv, hence MINOR.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e13"],
+          "proposedCorrection": "Add to the binding-status timing: under art. 32 of the Act of 5 December 1968 the general binding effect runs from 30 January 2022 (one year before the Gazette of 30 January 2023); from 1 September 2021 to 29 January 2022 the agreement bound only the signatory organisations and their members (art. 19).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the French Gazette text could not be read (ejustice rejected the scripted request), but the French Gazette text of the same royal decree is archived as pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr (status VERIFIED); its annex 1 and annex 2 (art. 37 replacement, art. 75) match the Dutch text on the points this record relies on.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the sentence on the unread French text by a reference to pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr, which is archived and agrees with the Dutch annex on the cited articles.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the CAO of 16 December 2021 on risk groups (art. 27) is not archived and was not read. It is archived (pc124-cao-2021-12-16-risk-groups, deposited text, and pc124-risk-groups-binding-royal-decree-2022-05-01, binding decree). Its art. 27 grants the employer EUR 1,000 per young worker meeting art. 13 where the art. 12 contract is concluded between 1 January 2021 and 31 December 2022, paid at the earliest in the 7th month; this confirms the non-cumulation exception as stated.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the not-archived note by a reference to pc124-cao-2021-12-16-risk-groups art. 27 (growth-job premium of EUR 1,000, contracts concluded 1 January 2021 to 31 December 2022).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f48cc3b9071087234b4a5cfb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97cf4ef9bf02cb59cfaae34f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef9f186acb43d7a2ccb549b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "aa60302e42bc924f83ef49b6b542b2e6128cff603dc29e7b20370d3073a91737",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 sectoral agreement for employers and blue-collar workers of the construction industry (art. 1), stated as historical 2021-2022 with art. 75 survival; applies to a Belgian construction company only for that period.",
+        "blind": true
+      },
+      "notes": "Claims entailed by the deposited CAO and by annex 1 of the binding royal decree (Dutch and French Gazette text compared); art. 75 survival, Title III chapter 5 placement and the art. 37 replacement by the CAO of 12 May 2022 checked. Two MINOR edits only."
+    },
+    {
+      "propositionId": "lk-51c6054a-1ade-4048-b70d-b61128cc1b66",
+      "inputSha256": "470f12e6bc15f224875086a0495e62b87128276d3034fc86fa0c1c3097ccf150",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The timing claims say the agreement is generally binding by the royal decree of 7 October 2022 and state the rule as applying from 1 September 2021, without the limit of art. 32 of the Act of 5 December 1968 (collective-agreements-act-1968, archived): a binding decree takes effect from the agreement's entry into force but never more than one year before its publication. The decree was published on 30 January 2023, so its general binding effect starts on 30 January 2022, not 1 September 2021; before that date the agreement (and the retroactive amending agreement of 12 May 2022) bound the signatory organisations and their members (art. 19). Lk-56491fea in the same package applies this rule; these records should too. Not material for fund schemes run by Constructiv, hence MINOR.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e13"],
+          "proposedCorrection": "Add to the binding-status timing: under art. 32 of the Act of 5 December 1968 the general binding effect runs from 30 January 2022 (one year before the Gazette of 30 January 2023); from 1 September 2021 to 29 January 2022 the agreement bound only the signatory organisations and their members (art. 19).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the French Gazette text could not be read (ejustice rejected the scripted request), but the French Gazette text of the same royal decree is archived as pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr (status VERIFIED); its annex 1 and annex 2 (art. 37 replacement, art. 75) match the Dutch text on the points this record relies on.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the sentence on the unread French text by a reference to pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr, which is archived and agrees with the Dutch annex on the cited articles.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says art. 20 § 2, from which art. 38 § 2 derogates, was not read. Art. 20 § 2 is in the same archived source (each programme in the company training plan lasts at least 4 and at most 140 hours; passage p-16097ccd07911e2f09efefd0, cited by lk-31f532fd in this package). The derogation therefore lets the master-mentor programme set its own in-company hours with an 80-hour minimum over 12 months instead of the 4-140 hour per-programme frame.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the content of art. 20 § 2 (4 to 140 hours per programme) as the rule art. 38 § 2 derogates from, instead of saying it was not read.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07d30d3877be51d2c053ee34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a39785f9b7637e4b03f8009e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-471f9886df5d2ccab04cbb5d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cfdaa60b914490ed133fda5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d04da4d86608d92cf6b479c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dd1950edb2ecf2a1ca7dbe3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e267c82eba7f15ff45852ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39af250876e80decda994766",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76a41a3a7130d26b0509b0a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-837a39978a7c5635efc4e7da",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "470f12e6bc15f224875086a0495e62b87128276d3034fc86fa0c1c3097ccf150",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 sectoral agreement for employers and blue-collar workers of the construction industry (art. 1), stated as historical 2021-2022 with art. 75 survival; applies to a Belgian construction company only for that period.",
+        "blind": true
+      },
+      "notes": "Claims entailed by the deposited CAO and by annex 1 of the binding royal decree (Dutch and French Gazette text compared); art. 75 survival, Title III chapter 5 placement and the art. 37 replacement by the CAO of 12 May 2022 checked. Two MINOR edits only."
+    },
+    {
+      "propositionId": "lk-56491fea-1aad-4d88-b659-589244004378",
+      "inputSha256": "6dffd8c576046c6ef2ca3c63b51c1524f883bfd9a483988085d1092b1f18d32f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "conditions[3] records the under-26 limit of the FPS-subsidised supplementary projects (royal decree of 26 November 2013) and says itself that it is not part of art. 13 and must not be merged with the art. 13 access condition. Placed in conditions, a consumer of the record can still read it as a prerequisite of the art. 27 premium. The same holds, to a lesser degree, for conditions[2] (the under-27 reading drawn from Constructiv's page and the sector reports, which is interpretation, not a condition).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e24", "e25", "e49", "e52"],
+          "proposedCorrection": "Move conditions[3] (and the interpretive part of conditions[2]) to limitations, keeping in conditions only the art. 13 conditions, the contract-date window of art. 27 and the available-means proviso of arts. 27 and 29.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/1",
+          "explanation": "Checked independently: the CAO of 11 December 2025 (royal decree of 30 March 2026, pc124-extension-cao-2025-12-11-binding-2026-03-30) and the CAO of 5 February 2026 (pc124-cao-2026-02-05-employment-training-extension and its binding decree of 27 August 2026) do not mention 181718/CO/124; only art. 9 of 194542/CO/124 and art. 3 of 195667/CO/124 touch it, each replacing art. 34 first paragraph only. Art. 27 still reads 1 January 2023 to 31 December 2024 in the binding text. The 30 March 2026 decree is not named in the limitation; adding it would close the archived-text search.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6c8d1eeb6166d0c9fe329da5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb8782b2e8bc5a9cbe0d66f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-981de224a04364ba79716598",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7480e153730b8e8947fa8593",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-377d57373dfa7d43ac99d27e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dda3abc352c529028ac1108a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3f7fabb4e83466b5a025803",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e042799da20885b8ee09287",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b7477abf95385c37c611533",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-510004ed0c6a21c0c2078ca1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cf3df1988690493e70ca831",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7141e923b414266cf421027",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a815b99e2f90cf284a7ec7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41e784ab45053183673cf315",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-276f1c1f40aff34de171f669",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c541631da02576d867cb7e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a82e3ae114d5c87239a4e63e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9d5d35cce2d9385c77b69ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d103fa7eb0fd0dfe3eb40964",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb0fa1ec871c6f0fa68e8ce7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b97260c142e946090724ad6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c9372cc4ca22bdb8ec441a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18d2c7d78f865b65be92e071",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-348d93cc279a971b078d3810",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d52b6dec0c4696a11a3c567a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acc77c030c96fadb81cc4ef0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50e13060f2a3238e254e3f4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7895989651c844a32b896aa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54cf18bd56f48578d23a0006",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-415097eaf53c5dd599b937b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70e3f863756ffbb8b06a42c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af923a77f2a23d1c5a9b66d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0d2c7b7bf0edeaac13fa7f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a42980514874b26bbc2ebcc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c38040d78925b267d2ab0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e39f9f3a98f0cac211e980ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f82cd81eb2787f933881088",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb90aa45c8054be3bfc17d87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65c1d07edcbe73d640c3d66d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c7805e72dcf562ed0f384d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-716b5626e4992c22b9b423c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b214824d56bee09f12edd1bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a2f984b91859ddad67bdafb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d53eb93eaaca4b4d8f34df91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8220d9e19788b00445e04ddd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72f270dfdf7203208cea3a5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a77e2baf103be1ce379f10a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16b4a3361fcc2a71681672f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-caa7f428c03d0b47c716371a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6631ec8f40c1d033e4fe3c75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3d68839f36f579d443862a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a474c81f35e3a57cc450f0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e96fa22b6ab8798c2662104",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ce2cba87c5ff006130c095f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68804330f526c7afae3fcf4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-498ad707767bf5c378b9f4f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b10d5f842b0659541ed73c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b019e22d015bd1fa56a2f8e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f55c26028e39b3b4b62806cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746828d62bf2ba65bbc8a421",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e063deac923e5475cde63d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Constructiv management-committee decisions on payment arrangements of the art. 27 premium (not published)",
+        "Final report on the 2024-2025 PC 124 supplementary risk-groups project (not published)",
+        "Amendments after 6 May 2014 of the royal decree of 19 February 2013 (art. 189, fourth paragraph): only the 2014 consolidation is archived; context only"
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "6dffd8c576046c6ef2ca3c63b51c1524f883bfd9a483988085d1092b1f18d32f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter 5 of the PC 124 risk-groups CAO 181718/CO/124, generally binding, applies to PC 124 employers hiring young blue-collar workers; the premium is a fund subsidy to a Belgian construction employer.",
+        "blind": true
+      },
+      "notes": "Arts. 12, 13, 27, 29 and 34 checked in the annex to the royal decree of 25 January 2024; art. 34 replacements by 194542 art. 9 and 195667 art. 3 checked; art. 32 of the Act of 5 December 1968 checked (binding from 13 February 2023). Guidance (Constructiv page, reports) is labelled as such and does not set the default; the contract-date window of the instrument in force is the stated default. No open-question entry is cited and none is needed: Flie does not claim the premium."
+    },
+    {
+      "propositionId": "lk-5a1c27b8-3bfc-4500-8b91-8058ca83e1bf",
+      "inputSha256": "03f5ccd4a53bc01210d839e38321182746cccca958efacc0291ece13c3dc852c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 1 § 2 (as replaced by the CAO of 14 February 2019, pc124-stamps-cao-binding-2019-06-23) exempts a foreign employer established in another EU Member State from the provisions on payment of the contributions where its posted workers already enjoy comparable advantages; art. 4 § 2 sets a different base (a special declaration to the collection body) for employers and workers not subject to the quarterly DmfA. Neither is stated, while the title and action present the DmfA base as the only one. For a Belgian construction company the DmfA base is the relevant one, so this does not change the rule for Flie's audience.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the foreign-employer exemption of art. 1 § 2 (2019 wording) and the art. 4 § 2 special-declaration base to exceptions or limitations, or narrow the actor to employers subject to the DmfA.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "INFO",
+          "path": "/quantities",
+          "explanation": "The 9.12% and 2.10% rates are correctly read from the 2014 binding text; the 2013 agreement is open-ended (art. 26) and the only archived amendment (14 February 2019) replaces art. 1 § 2. Whether a later PC 124 agreement changed arts. 2-4 cannot be verified from the archive (the RSZ subsistence-fund tables do not list the stamp contributions, which PDOK/OPOC collects); the limitation states this. The 2026 flat-contribution CAO (200169/CO/124) uses construction codes 024/224 and 054/254, while art. 3 names only 024 and 054 by reference to the 2001 CAO, which is archived only as a scanned PDF without text; how codes 224 and 254 relate to art. 3 is unverified.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3225c4af9b6ef6a930554311",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e95e3a7d1f0bdd36b33230ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9b1e9865fdddb8948c9df9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31707deff862c801a993673a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbbfd004b1bb9fd6d0c72915",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5eb2f120467431459045c8c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c7d6cfbf113ba5f296173bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f06f5131033f6a84e4ac64cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e002f06e9f3260723bac734d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a2c0a2ca99ff4acae8d7bf9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d10d46e958a471bce2ddb2db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5040f5c90ba411d942d3ec3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "PC 124 CAO of 5 July 2001 (58062/CO/124) defining categories A 024 and B 054: archived as a scanned PDF with no text layer (extraction MANUAL_REVIEW)",
+        "Any PC 124 agreement after 14 February 2019 amending 117345/CO/124 arts. 2-4: none archived; current PDOK/OPOC rates not verified"
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "03f5ccd4a53bc01210d839e38321182746cccca958efacc0291ece13c3dc852c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The stamps CAO covers employers and blue-collar workers of PC 124 undertakings and agencies placing workers there; contributions are due by a Belgian construction employer through the DmfA.",
+        "blind": true
+      },
+      "notes": "Arts. 1, 2, 3, 4 § 1 and 26 checked in the annex to the royal decree of 28 April 2014 (Gazette 19 August 2014; binding effect from 1 September 2013 falls within the one-year limit of art. 32). 2019 amendment read."
+    },
+    {
+      "propositionId": "lk-684a2e0a-a34e-43bc-96f9-35140f02993c",
+      "inputSha256": "6308e72cae03bb2e802503c1ab462de837be74a2a6da0560bbf59bacdc08aa51",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The agreement is valid from 1 July 2025, but the binding royal decree of 15 September 2026 was published on 7 October 2026; under art. 32 of the Act of 5 December 1968 its general binding effect cannot reach back further than 7 October 2025. From 1 July to 6 October 2025 the agreement bound only the signatory organisations and their members (art. 19), and other employers only under art. 26. The record states the validity and the binding decree but not this start of the binding effect.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e7"],
+          "proposedCorrection": "Add: generally binding from 7 October 2025 (art. 32 of the Act of 5 December 1968), agreement valid from 1 July 2025.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-664e6f1c5e1c55e1c0fab0b9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-9320b1da518dc0c7b8915b98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a231cf63d9211762fbeb98bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3814198bbd8a916ea18cc203",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-03278e7473ef1a459dc11485",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-856723367ca35130e24da9d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2f7df8c9a4c79654a8dfd7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6765519db709e65265f43f35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa9530e0ee3298dba839e8dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-329a9af00daf696d667f1e18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ace070b8041b840114a18cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-811f4d6e6ac2efc2cc081080",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4867c8ee7756d3530dc4f0ba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Consolidated NLC collective agreement no. 103 (motives of art. 4 and its current version): not read; the record does not summarise it"
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "6308e72cae03bb2e802503c1ab462de837be74a2a6da0560bbf59bacdc08aa51",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A PC 124 agreement for employers and blue-collar workers of construction undertakings, generally binding; it applies to a Belgian construction company until 31 December 2026.",
+        "blind": true
+      },
+      "notes": "Deposit notice entry (199119) and the annex of the royal decree of 15 September 2026 (arts. 1, 3, 4) checked; repeal of 181695 except chapters I and III confirmed. NLC CAO 103 itself not summarised, as the record says."
+    },
+    {
+      "propositionId": "lk-72b6266c-dd27-41f2-ab5f-db19907c521e",
+      "inputSha256": "5622d322da78c83236becaf98b560d318010fbf1a5be2b25abf8422c1913b551",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The timing claims say the agreement is generally binding by the royal decree of 7 October 2022 and state the rule as applying from 1 September 2021, without the limit of art. 32 of the Act of 5 December 1968 (collective-agreements-act-1968, archived): a binding decree takes effect from the agreement's entry into force but never more than one year before its publication. The decree was published on 30 January 2023, so its general binding effect starts on 30 January 2022, not 1 September 2021; before that date the agreement (and the retroactive amending agreement of 12 May 2022) bound the signatory organisations and their members (art. 19). Lk-56491fea in the same package applies this rule; these records should too. Not material for fund schemes run by Constructiv, hence MINOR.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Add to the binding-status timing: under art. 32 of the Act of 5 December 1968 the general binding effect runs from 30 January 2022 (one year before the Gazette of 30 January 2023); from 1 September 2021 to 29 January 2022 the agreement bound only the signatory organisations and their members (art. 19).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the French Gazette text could not be read (ejustice rejected the scripted request), but the French Gazette text of the same royal decree is archived as pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr (status VERIFIED); its annex 1 and annex 2 (art. 37 replacement, art. 75) match the Dutch text on the points this record relies on.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the sentence on the unread French text by a reference to pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr, which is archived and agrees with the Dutch annex on the cited articles.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad1aa5a00544f4043f15c72d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1545778ab61106865117c066",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf0463d41abfed834c083a36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4e83977ae0cf4c963569d58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c8636933c496f96385c8696",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab3d13a4ed9a1ff9bfc35116",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95db7a1671508ce653c0b498",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0613d01be4c6951ec818f51c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-403ab7e8ec6d66c1fd6a6116",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d34e974b62911e2f818487f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6a9334d45901d53efca8c5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "5622d322da78c83236becaf98b560d318010fbf1a5be2b25abf8422c1913b551",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 sectoral agreement for employers and blue-collar workers of the construction industry (art. 1), stated as historical 2021-2022 with art. 75 survival; applies to a Belgian construction company only for that period.",
+        "blind": true
+      },
+      "notes": "Claims entailed by the deposited CAO and by annex 1 of the binding royal decree (Dutch and French Gazette text compared); art. 75 survival, Title III chapter 5 placement and the art. 37 replacement by the CAO of 12 May 2022 checked. Two MINOR edits only."
+    },
+    {
+      "propositionId": "lk-849c8580-7c9d-4845-a986-e24a5e657d3e",
+      "inputSha256": "f72ef062f0dfe92c618a8be31e65e9e611851637aa25752092fc6e19eec625aa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The record calls the annexed agreement 'made generally binding' by the royal decree of 20 September 2012 and states the rule as applied from 1 January 2009 to 31 December 2010. The decree was published in the Gazette of 16 October 2012 (Numac 2012012039). Under art. 32 of the Act of 5 December 1968 (collective-agreements-act-1968, archived) a binding decree takes effect from the agreement's entry into force but can never reach back more than one year before its publication, so not before 16 October 2011; under art. 33 a decree on a fixed-term agreement stops having effect when that term ends, here 31 December 2010. The general binding effect of this decree therefore covers no part of 2009-2010. For that period the agreement (concluded 13 October 2011, retroactive to 1 January 2009) bound the signatory organisations and their member employers (art. 19); whether it reached other PC 124 employers through art. 26 for past periods, and what the replaced agreements of 21 June 2007 and 14 May 2009 and their own binding decrees provided, was not established. Lk-56491fea in this package applies the same art. 32 rule. The omission misstates the legal status of an employer pay obligation for non-member employers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "missingSource": "PC 124 agreements of 21 June 2007 and 14 May 2009 on working conditions and their binding decrees; Gazette deposit notice of 106850/CO/124",
+          "proposedCorrection": "In timing and the source limitation, state that the royal decree of 20 September 2012 (Gazette 16 October 2012) could under arts. 32 and 33 of the Act of 5 December 1968 take effect no earlier than 16 October 2011, after the agreement expired on 31 December 2010, so it gave no general binding effect for 2009-2010; the agreement bound the signatory organisations and their members (art. 19), and its effect on other PC 124 employers for that period is unknown. Do not describe the amounts as generally binding for 2009-2010.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c374e5b2223a6ab3f38cda67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c43150ef7933588ce4664905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae6897cb1eee89d4cde37bbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1141c34aa668671e87f6589",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-726327e3332f7b2666196682",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27500b15bb47e5557b584b78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5447b9a1501850c1f4d35b94",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "PC 124 agreements of 21 June 2007 and 14 May 2009 on working conditions (replaced by art. 35) and their binding decrees: not archived",
+        "French Gazette text of the royal decree of 20 September 2012 with the 2009-2010 annex: not archived"
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "f72ef062f0dfe92c618a8be31e65e9e611851637aa25752092fc6e19eec625aa",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 agreement for employers and blue-collar workers of construction undertakings, historical 2009-2010; binding status for non-member employers in that period is the open point.",
+        "blind": true
+      },
+      "notes": "Text of the cited articles checked in the annex to the royal decree of 20 September 2012 (Dutch Gazette text); the substance matches. Open MAJOR on the binding status for 2009-2010 (arts. 32-33 of the Act of 5 December 1968)."
+    },
+    {
+      "propositionId": "lk-6ec025e0-e318-4bb7-8d97-4bf0acaaecef",
+      "inputSha256": "011b761f4b6826ee050064b53d9933ed79ac2ded7cf5f6a9e2ce43a9227ab978",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The record calls the annexed agreement 'made generally binding' by the royal decree of 20 September 2012 and states the rule as applied from 1 January 2009 to 31 December 2010. The decree was published in the Gazette of 16 October 2012 (Numac 2012012039). Under art. 32 of the Act of 5 December 1968 (collective-agreements-act-1968, archived) a binding decree takes effect from the agreement's entry into force but can never reach back more than one year before its publication, so not before 16 October 2011; under art. 33 a decree on a fixed-term agreement stops having effect when that term ends, here 31 December 2010. The general binding effect of this decree therefore covers no part of 2009-2010. For that period the agreement (concluded 13 October 2011, retroactive to 1 January 2009) bound the signatory organisations and their member employers (art. 19); whether it reached other PC 124 employers through art. 26 for past periods, and what the replaced agreements of 21 June 2007 and 14 May 2009 and their own binding decrees provided, was not established. Lk-56491fea in this package applies the same art. 32 rule. The omission misstates the legal status of an employer pay obligation for non-member employers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "missingSource": "PC 124 agreements of 21 June 2007 and 14 May 2009 on working conditions and their binding decrees; Gazette deposit notice of 106850/CO/124",
+          "proposedCorrection": "In timing and the source limitation, state that the royal decree of 20 September 2012 (Gazette 16 October 2012) could under arts. 32 and 33 of the Act of 5 December 1968 take effect no earlier than 16 October 2011, after the agreement expired on 31 December 2010, so it gave no general binding effect for 2009-2010; the agreement bound the signatory organisations and their members (art. 19), and its effect on other PC 124 employers for that period is unknown. Do not describe the amounts as generally binding for 2009-2010.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ae6897cb1eee89d4cde37bbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5447b9a1501850c1f4d35b94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7d89355588ceffcccb2da26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "PC 124 agreements of 21 June 2007 and 14 May 2009 on working conditions (replaced by art. 35) and their binding decrees: not archived",
+        "French Gazette text of the royal decree of 20 September 2012 with the 2009-2010 annex: not archived"
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "011b761f4b6826ee050064b53d9933ed79ac2ded7cf5f6a9e2ce43a9227ab978",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 agreement for employers and blue-collar workers of construction undertakings, historical 2009-2010; binding status for non-member employers in that period is the open point.",
+        "blind": true
+      },
+      "notes": "Text of the cited articles checked in the annex to the royal decree of 20 September 2012 (Dutch Gazette text); the substance matches. Open MAJOR on the binding status for 2009-2010 (arts. 32-33 of the Act of 5 December 1968)."
+    },
+    {
+      "propositionId": "lk-c0965c31-8f32-40eb-ba2a-b3f804540976",
+      "inputSha256": "6180bdc9e156a3d3634af3992b54bf0834674ab8ab09652e6ff8044fbadc7834",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The record calls the annexed agreement 'made generally binding' by the royal decree of 20 September 2012 and states the rule as applied from 1 January 2009 to 31 December 2010. The decree was published in the Gazette of 16 October 2012 (Numac 2012012039). Under art. 32 of the Act of 5 December 1968 (collective-agreements-act-1968, archived) a binding decree takes effect from the agreement's entry into force but can never reach back more than one year before its publication, so not before 16 October 2011; under art. 33 a decree on a fixed-term agreement stops having effect when that term ends, here 31 December 2010. The general binding effect of this decree therefore covers no part of 2009-2010. For that period the agreement (concluded 13 October 2011, retroactive to 1 January 2009) bound the signatory organisations and their member employers (art. 19); whether it reached other PC 124 employers through art. 26 for past periods, and what the replaced agreements of 21 June 2007 and 14 May 2009 and their own binding decrees provided, was not established. Lk-56491fea in this package applies the same art. 32 rule. The omission misstates the legal status of an employer pay obligation for non-member employers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11"],
+          "missingSource": "PC 124 agreements of 21 June 2007 and 14 May 2009 on working conditions and their binding decrees; Gazette deposit notice of 106850/CO/124",
+          "proposedCorrection": "In timing and the source limitation, state that the royal decree of 20 September 2012 (Gazette 16 October 2012) could under arts. 32 and 33 of the Act of 5 December 1968 take effect no earlier than 16 October 2011, after the agreement expired on 31 December 2010, so it gave no general binding effect for 2009-2010; the agreement bound the signatory organisations and their members (art. 19), and its effect on other PC 124 employers for that period is unknown. Do not describe the amounts as generally binding for 2009-2010.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action combines the art. 29 A tool-wear allowance with the separate art. 29 B obligation of shell-construction firms to supply tools to earthworkers and steel fixers (different actor duty and trigger). The title also says the allowance depends on owning the full tool list, which does not hold for 7° (white-stone sawyers and sculptors working with their own tools, no list).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split art. 29 B into its own record or move it to limitations; qualify the title for 7°.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee090cfdca404488847aa2e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a779b891fc0aace5e1de871",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f818e33ccb88efcb4e78851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "PC 124 agreements of 21 June 2007 and 14 May 2009 on working conditions (replaced by art. 35) and their binding decrees: not archived",
+        "French Gazette text of the royal decree of 20 September 2012 with the 2009-2010 annex: not archived"
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "6180bdc9e156a3d3634af3992b54bf0834674ab8ab09652e6ff8044fbadc7834",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 agreement for employers and blue-collar workers of construction undertakings, historical 2009-2010; binding status for non-member employers in that period is the open point.",
+        "blind": true
+      },
+      "notes": "Text of the cited articles checked in the annex to the royal decree of 20 September 2012 (Dutch Gazette text); the substance matches. Open MAJOR on the binding status for 2009-2010 (arts. 32-33 of the Act of 5 December 1968)."
+    },
+    {
+      "propositionId": "lk-e5258927-66b3-4b7f-942d-c765c6683d7a",
+      "inputSha256": "7ff2d77282ac9eedb3b4911211066ba8ae9dab918e1082e7db45be3eeec60aba",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The record calls the annexed agreement 'made generally binding' by the royal decree of 20 September 2012 and states the rule as applied from 1 January 2009 to 31 December 2010. The decree was published in the Gazette of 16 October 2012 (Numac 2012012039). Under art. 32 of the Act of 5 December 1968 (collective-agreements-act-1968, archived) a binding decree takes effect from the agreement's entry into force but can never reach back more than one year before its publication, so not before 16 October 2011; under art. 33 a decree on a fixed-term agreement stops having effect when that term ends, here 31 December 2010. The general binding effect of this decree therefore covers no part of 2009-2010. For that period the agreement (concluded 13 October 2011, retroactive to 1 January 2009) bound the signatory organisations and their member employers (art. 19); whether it reached other PC 124 employers through art. 26 for past periods, and what the replaced agreements of 21 June 2007 and 14 May 2009 and their own binding decrees provided, was not established. Lk-56491fea in this package applies the same art. 32 rule. The omission misstates the legal status of an employer pay obligation for non-member employers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e19", "e20"],
+          "missingSource": "PC 124 agreements of 21 June 2007 and 14 May 2009 on working conditions and their binding decrees; Gazette deposit notice of 106850/CO/124",
+          "proposedCorrection": "In timing and the source limitation, state that the royal decree of 20 September 2012 (Gazette 16 October 2012) could under arts. 32 and 33 of the Act of 5 December 1968 take effect no earlier than 16 October 2011, after the agreement expired on 31 December 2010, so it gave no general binding effect for 2009-2010; the agreement bound the signatory organisations and their members (art. 19), and its effect on other PC 124 employers for that period is unknown. Do not describe the amounts as generally binding for 2009-2010.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a779b891fc0aace5e1de871",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f818e33ccb88efcb4e78851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebbbbf60f47739c35d6b29ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12d5efe218a700c3a7f6f7d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84cc046cd1651c18646e7a28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-027d85355172236bd79669ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbdc65da98e08760d0f47616",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8a3eb8ebfedafa01f601243",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17d8709ab9f8c7cc0a4eb835",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1faa9c33028c2e0ef7d9d32d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5eb559f06afd76bed146dd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-786e805b009e4fdab2fc40f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-799243b4fad5c01f519fb8ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-230a09cf5286a360dd30e414",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-281f185e4acb9a6f71a21801",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96bee57af2769aa29afad7d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9b4f0f18d5ffd8ea7c57d2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "PC 124 agreements of 21 June 2007 and 14 May 2009 on working conditions (replaced by art. 35) and their binding decrees: not archived",
+        "French Gazette text of the royal decree of 20 September 2012 with the 2009-2010 annex: not archived"
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "7ff2d77282ac9eedb3b4911211066ba8ae9dab918e1082e7db45be3eeec60aba",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 agreement for employers and blue-collar workers of construction undertakings, historical 2009-2010; binding status for non-member employers in that period is the open point.",
+        "blind": true
+      },
+      "notes": "Text of the cited articles checked in the annex to the royal decree of 20 September 2012 (Dutch Gazette text); the substance matches. Open MAJOR on the binding status for 2009-2010 (arts. 32-33 of the Act of 5 December 1968)."
+    },
+    {
+      "propositionId": "lk-2a2135ab-95dd-433b-9218-856ea3d5789a",
+      "inputSha256": "8d288c20cd54b19dda767034878fc5a0fbce65fd13e4d3678601552d037e2287",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The record calls the annexed agreement 'made generally binding' by the royal decree of 20 September 2012 and states the rule as applied from 1 January 2009 to 31 December 2010. The decree was published in the Gazette of 16 October 2012 (Numac 2012012039). Under art. 32 of the Act of 5 December 1968 (collective-agreements-act-1968, archived) a binding decree takes effect from the agreement's entry into force but can never reach back more than one year before its publication, so not before 16 October 2011; under art. 33 a decree on a fixed-term agreement stops having effect when that term ends, here 31 December 2010. The general binding effect of this decree therefore covers no part of 2009-2010. For that period the agreement (concluded 13 October 2011, retroactive to 1 January 2009) bound the signatory organisations and their member employers (art. 19); whether it reached other PC 124 employers through art. 26 for past periods, and what the replaced agreements of 21 June 2007 and 14 May 2009 and their own binding decrees provided, was not established. Lk-56491fea in this package applies the same art. 32 rule. The omission misstates the legal status of an employer pay obligation for non-member employers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12"],
+          "missingSource": "PC 124 agreements of 21 June 2007 and 14 May 2009 on working conditions and their binding decrees; Gazette deposit notice of 106850/CO/124",
+          "proposedCorrection": "In timing and the source limitation, state that the royal decree of 20 September 2012 (Gazette 16 October 2012) could under arts. 32 and 33 of the Act of 5 December 1968 take effect no earlier than 16 October 2011, after the agreement expired on 31 December 2010, so it gave no general binding effect for 2009-2010; the agreement bound the signatory organisations and their members (art. 19), and its effect on other PC 124 employers for that period is unknown. Do not describe the amounts as generally binding for 2009-2010.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-84cc046cd1651c18646e7a28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-027d85355172236bd79669ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-978ae49e5d7864012357cd6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17d8709ab9f8c7cc0a4eb835",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1faa9c33028c2e0ef7d9d32d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5eb559f06afd76bed146dd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebbbbf60f47739c35d6b29ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12d5efe218a700c3a7f6f7d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f818e33ccb88efcb4e78851",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "PC 124 agreements of 21 June 2007 and 14 May 2009 on working conditions (replaced by art. 35) and their binding decrees: not archived",
+        "French Gazette text of the royal decree of 20 September 2012 with the 2009-2010 annex: not archived"
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "8d288c20cd54b19dda767034878fc5a0fbce65fd13e4d3678601552d037e2287",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 agreement for employers and blue-collar workers of construction undertakings, historical 2009-2010; binding status for non-member employers in that period is the open point.",
+        "blind": true
+      },
+      "notes": "Text of the cited articles checked in the annex to the royal decree of 20 September 2012 (Dutch Gazette text); the substance matches. Open MAJOR on the binding status for 2009-2010 (arts. 32-33 of the Act of 5 December 1968)."
+    },
+    {
+      "propositionId": "lk-3444686b-c6ee-4aa4-a0d2-77a210357e0e",
+      "inputSha256": "568292d58ab2126800918bc99b3e177b74b1b97c6439c68ad56258baa4e2ba77",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The record calls the annexed agreement 'made generally binding' by the royal decree of 20 September 2012 and states the rule as applied from 1 January 2009 to 31 December 2010. The decree was published in the Gazette of 16 October 2012 (Numac 2012012039). Under art. 32 of the Act of 5 December 1968 (collective-agreements-act-1968, archived) a binding decree takes effect from the agreement's entry into force but can never reach back more than one year before its publication, so not before 16 October 2011; under art. 33 a decree on a fixed-term agreement stops having effect when that term ends, here 31 December 2010. The general binding effect of this decree therefore covers no part of 2009-2010. For that period the agreement (concluded 13 October 2011, retroactive to 1 January 2009) bound the signatory organisations and their member employers (art. 19); whether it reached other PC 124 employers through art. 26 for past periods, and what the replaced agreements of 21 June 2007 and 14 May 2009 and their own binding decrees provided, was not established. Lk-56491fea in this package applies the same art. 32 rule. The omission misstates the legal status of an employer pay obligation for non-member employers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "missingSource": "PC 124 agreements of 21 June 2007 and 14 May 2009 on working conditions and their binding decrees; Gazette deposit notice of 106850/CO/124",
+          "proposedCorrection": "In timing and the source limitation, state that the royal decree of 20 September 2012 (Gazette 16 October 2012) could under arts. 32 and 33 of the Act of 5 December 1968 take effect no earlier than 16 October 2011, after the agreement expired on 31 December 2010, so it gave no general binding effect for 2009-2010; the agreement bound the signatory organisations and their members (art. 19), and its effect on other PC 124 employers for that period is unknown. Do not describe the amounts as generally binding for 2009-2010.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The record leaves the antecedent of 'deze tijd' unknown and says the French version was not read. The French text of the 2009-2010 annex is not archived, but the identically worded art. 17 of the open-ended PC 124 CAO of 13 October 2011 (deposited bilingual text pc124-cao-2011-10-13-conditions, 106851/CO/124) reads in French 'pour autant que cette opération ne dure pas plus de 5 minutes', which points to the loading or unloading operation. This is persuasive context, not the authentic French text of this agreement.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Note in the exception or limitations that the French text of the identical art. 17 of the 2011 open-ended agreement (106851/CO/124) refers to 'cette opération' (the loading or unloading), supporting the loading-time reading, while the 2009-2010 French text itself is not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7fcfddc7158fbbb91009d65b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f854690b11cdc318644b4258",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58548d8a3c1da3597d744b29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbdc65da98e08760d0f47616",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12ed61cf2ec46070a1b14e99",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "PC 124 agreements of 21 June 2007 and 14 May 2009 on working conditions (replaced by art. 35) and their binding decrees: not archived",
+        "French Gazette text of the royal decree of 20 September 2012 with the 2009-2010 annex: not archived",
+        "Royal decree under art. 19 of the Labour Act of 16 March 1971 required by art. 36 for art. 17, third paragraph: not verified"
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "attestation": {
+        "propositionSha256": "568292d58ab2126800918bc99b3e177b74b1b97c6439c68ad56258baa4e2ba77",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 agreement for employers and blue-collar workers of construction undertakings, historical 2009-2010; binding status for non-member employers in that period is the open point.",
+        "blind": true
+      },
+      "notes": "Text of the cited articles checked in the annex to the royal decree of 20 September 2012 (Dutch Gazette text); the substance matches. Open MAJOR on the binding status for 2009-2010 (arts. 32-33 of the Act of 5 December 1968)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17,
+      "detail": "exit 0, no errors; warnings only for unrelated propositions (version ENDED/ENDS_SOON/NOT_YET_IN_FORCE), none for the 16 assigned IDs"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6235 records, 153 edges: 0 errors, 3 warnings (unrelated IDs), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 62
+  },
+  "notes": "Blind initial review, claim fence 358. Six 2011 records (2009-2010 working conditions) get an open MAJOR: the binding decree published 16 October 2012 could not take effect before 16 October 2011 (art. 32 of the Act of 5 December 1968), after the agreement expired. Other ten records pass with MINOR edits."
+}

@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2e3ea3a37c35603b1659db00",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w6p60-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c557593f3c108a44741afaa926fb08cac7174119",
+  "startedAt": "2026-12-12T00:55:12Z",
+  "completedAt": "2026-12-12T00:57:51Z",
+  "assigned": ["lk-0b8817b7-678b-4a9c-bb8c-24a81bdb7d03"],
+  "items": [
+    {
+      "propositionId": "lk-0b8817b7-678b-4a9c-bb8c-24a81bdb7d03",
+      "inputSha256": "c25c60fb0d0fc8c7c6180e4fd775967060c37e4a1c0b5120e8d7a8aa6f1ce2c7",
+      "outputSha256": "076d7c5f72a0b6ce42218a52e679c3f4d2c94e571cee7cc94ce896be63c8e519",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The record lists the derogations from art. 9 and sets the payment-date rule for all wage, but omits derogations elsewhere that change when part of the wage is due. Royal decree no. 213 of 26 December 1983, art. 7, 1, fourth paragraph (in force 26 June 2008, archived as royal-decree-213-1983), applies to construction companies (PC 124 manual workers): where compensatory rest days are granted for the up to 180 extra hours, those hours are paid \"in afwijking van de bepalingen van artikel 9 van de wet van 12 april 1965\" when the compensatory rest is granted. Art. 7, 2 does the same for the normal wage for Saturday hours when the worker chooses compensatory rest. Art. 9bis, 1 of the Act itself has the normal wage for hours above 40 under art. 26bis of the Labour Act paid with the pay period in which the compensatory rest is granted. A construction company following the record would schedule the pay date for these hours on the art. 9 cycle, which the binding text sets differently.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "proposedCorrection": "Add exceptions: (1) RD no. 213 of 1983, art. 7, 1 and 2: in construction undertakings, extra hours (and the normal wage for Saturday hours) for which compensatory rest is granted are paid when the rest is granted, by derogation from art. 9; (2) art. 9bis, 1: wage for hours above 40 under art. 26bis Labour Act is paid with the pay period in which the compensatory rest is granted (link the art. 9bis record lk-ac0a9482-11ca-4091-ab88-76af187ee4b3). Mention both in the title or limitations so that the deadline is not applied to these hours.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against the archived texts and added as exceptions with new evidence: art. 9bis § 1 (ordinary wage for hours above the limit paid with the pay period of the catch-up rest; § 2 overtime pay follows art. 9), arts. 9ter/9quinquies/9sexies (average weekly wage each pay period), royal decree no. 213 art. 7 §§ 1 and 2 (extra and Saturday hours with catch-up rest paid when the rest is granted or taken, by derogation from art. 9; scope art. 1: employers under the Joint Committee for Construction and their manual workers); art. 11 added as timing context; title now flags the own payment moment of hours with catch-up rest. The decree is dated 26 September 1983 in the archive.",
+          "resolutionEvidence": [
+            "p-75a485429338605511a09961",
+            "p-6a410b15810918ced20ab331",
+            "p-696a06c294f2f991fee4aa35",
+            "p-20dca576856104e5d0c74265",
+            "p-5ba80df940dd8236e42b830c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The record presents the art. 9 payment rhythm and deadlines as complete for all wage elements, but binding provisions derogate from art. 9 for hours worked with catch-up rest, which are central for a construction company: Wage Protection Act art. 9bis, § 1 (the ordinary wage for hours above the 40-hour or lower limit under art. 26bis of the Labour Act is paid with the wage of the pay period in which the catch-up rest is granted), art. 9ter/9sexies (under arts. 20bis/20ter of the Labour Act the worker receives each pay period the ordinary wage for the average weekly working time), and, specifically for Joint Committee 124, royal decree no. 213 of 26 September 1983, art. 7, § 1 (the extra hours of the 180-hour scheme, where catch-up rest is granted, are paid, 'in afwijking van de bepalingen van artikel 9' of the Act, when the rest is granted) and § 2 (Saturday hours: the 50% supplement is paid when worked but the normal wage, by derogation from art. 9, when the catch-up rest is taken). A payroll export or company relying on this record would pay those hours in the period worked, contrary to these rules. Art. 11 (balance due at the end of employment, at the latest on the first pay day after it ends) is also a separate timing rule not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7", "e8", "e9"],
+          "proposedCorrection": "Add exceptions: (1) art. 9bis, § 1 and § 2 (normal wage for hours above the limit with catch-up rest paid with the pay period in which the rest is granted; overtime pay under art. 29 Labour Act follows art. 9); (2) arts. 9ter, 9quinquies and 9sexies (under a smoothed/variable working-time scheme each pay period carries the wage for the average weekly working time); (3) for PC 124, royal decree no. 213, art. 7, §§ 1 and 2 (extra hours and Saturday hours with catch-up rest: normal wage paid when the rest is granted or taken, by derogation from art. 9); cite passages p-75a485429338605511a09961 and the royal-decree-213-1983 art. 7 passage, and link or create dependency records; mention art. 11 as context.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against the archived texts and added as exceptions with new evidence: art. 9bis § 1 (ordinary wage for hours above the limit paid with the pay period of the catch-up rest; § 2 overtime pay follows art. 9), arts. 9ter/9quinquies/9sexies (average weekly wage each pay period), royal decree no. 213 art. 7 §§ 1 and 2 (extra and Saturday hours with catch-up rest paid when the rest is granted or taken, by derogation from art. 9; scope art. 1: employers under the Joint Committee for Construction and their manual workers); art. 11 added as timing context; title now flags the own payment moment of hours with catch-up rest. The decree is dated 26 September 1983 in the archive. Linked records lk-ac0a9482, lk-23560af8, lk-de12268b, lk-79fb9466 named in text; no typed relationship added (direction runs from those records).",
+          "resolutionEvidence": [
+            "p-75a485429338605511a09961",
+            "p-6a410b15810918ced20ab331",
+            "p-696a06c294f2f991fee4aa35",
+            "p-20dca576856104e5d0c74265",
+            "p-9b60b0cb5a9bb563c4311a5a",
+            "p-5ba80df940dd8236e42b830c"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d23edd388901c431da9d016f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1db3c3d98a6293750a5dd983",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08d687e7c48e9bba1e238134",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75a485429338605511a09961",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a410b15810918ced20ab331",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8e86bf24c49b52c1ad940b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-696a06c294f2f991fee4aa35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20dca576856104e5d0c74265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ba80df940dd8236e42b830c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b60b0cb5a9bb563c4311a5a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 joint committee decisions or collective agreements further derogating from art. 9 (not checked)"
+      ],
+      "notes": "LR5 improvement 2026-12-12: added art. 9bis, arts. 9ter/9quinquies/9sexies and royal decree no. 213 art. 7 §§ 1-2 as exceptions to the art. 9 payment moment, art. 11 as context; title qualified; review set to null.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 20
+  }
+}

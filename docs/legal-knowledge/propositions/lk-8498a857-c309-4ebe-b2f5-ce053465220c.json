@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-8498a857-c309-4ebe-b2f5-ce053465220c",
+  "kind": "deadline",
+  "title": "Judicial Code art. 1385octies: a forfeited penalty payment is time-barred six months after the day it was forfeited; the period is suspended by bankruptcy and any other legal obstacle to enforcement, and while the party that obtained the order could not reasonably know of the forfeiture",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f6500fe8-bb36-48a8-97e1-977438cf6ab9"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "judicial-code-part-4-civil-procedure-1967",
+      "sourceSha256": "db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2",
+      "passageId": "p-17b4119259f1307a527ab065",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een dwangsom verjaart door verloop van zes maanden na de dag waarop zij verbeurd is."
+    },
+    {
+      "id": "e2",
+      "sourceId": "judicial-code-part-4-civil-procedure-1967",
+      "sourceSha256": "db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2",
+      "passageId": "p-17b4119259f1307a527ab065",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De verjaring wordt geschorst door faillissement en ieder ander wettelijk beletsel voor tenuitvoerlegging van de dwangsom."
+    },
+    {
+      "id": "e3",
+      "sourceId": "judicial-code-part-4-civil-procedure-1967",
+      "sourceSha256": "db163440e46e70aae52b44efb1ea6dfdfccfecdc0bf6ba3991c0f8ab6f4d06d2",
+      "passageId": "p-17b4119259f1307a527ab065",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De verjaring wordt ook geschorst zolang degene die de veroordeling verkreeg met het verbeuren van de dwangsom redelijkerwijze niet bekend kon zijn."
+    }
+  ],
+  "actor": {
+    "text": "The party that obtained an order under penalty and seeks to enforce forfeited penalties.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "A forfeited penalty becomes time-barred six months after the day it was forfeited, subject to suspension (and to interruption under general limitation law, not researched).",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Suspension: bankruptcy or any other legal obstacle to enforcing the penalty.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Suspension: as long as the beneficiary could not reasonably know the penalty was forfeited.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The six months run from the day each penalty was forfeited, so per-day or per-violation penalties each have their own start.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Limitation period: six months.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Source: Judicial Code Part IV, Justel consolidated text (Dutch), copy saved on 5 December 2026 (`judicial-code-part-4-civil-procedure-1967`); the copy's latest amendment annotations take effect on 1 September 2026. Amendments published after the copy was taken were not checked.",
+    "\"Each penalty has its own start\" follows from \"de dag waarop zij verbeurd is\" applied to a penalty per unit of time or per violation; it is a reading, not a quoted rule, and should be confirmed in review. What interrupts (as opposed to suspends) the period, for example an enforcement step, is governed by general limitation law not saved (old Civil Code arts. 2242 et seq.; see the DSP source register).",
+    "For Flie: Flie computes no limitation dates; a company may note the six-month period in its own case notes with its adviser (scenario DSP-S10).",
+    "LR5 improvement 2026-12-10: action restated as a limitation rule, not a duty to enforce (review run-dsp-opus-58bf-b f1).",
+    "Research proposition authored on 10 December 2026 by an Opus session of the DSP workstream, not reviewed and not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/dsp-l02-review-2026-12-10.md#run-dsp-opus-58bf-d",
+      "propositionSha256": "f83a444a2f91be992b7b2fdbc7037eacf2616295c065e8f8b2c3417a0811d2b5",
+      "digestVersion": "2",
+      "sessionId": "run-dsp-opus-58bf-d",
+      "reviewedAt": "2026-12-10T22:24:15Z",
+      "result": "docs/legal-knowledge/review/results/lp-58bfb14c4c70edf0a9a185d5-FINAL_REVIEW-run-dsp-opus-58bf-d.json"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-f6500fe8-bb36-48a8-97e1-977438cf6ab9",
+    "propositionSha256": "f83a444a2f91be992b7b2fdbc7037eacf2616295c065e8f8b2c3417a0811d2b5",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Six months, both suspension grounds and the per-forfeiture start (marked as a reading) are correct.",
+    "digestVersion": "2",
+    "sessionId": "run-dsp-opus-58bf-c",
+    "reviewedAt": "2026-12-10T22:24:51Z",
+    "result": "docs/legal-knowledge/review/results/lp-58bfb14c4c70edf0a9a185d5-FINAL_REVIEW-run-dsp-opus-58bf-c.json"
+  }
+}

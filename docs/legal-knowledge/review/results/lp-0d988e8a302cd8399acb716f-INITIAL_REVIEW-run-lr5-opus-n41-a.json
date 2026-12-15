@@ -1,0 +1,921 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-0d988e8a302cd8399acb716f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n41-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "bd3fc79ee88ab4433bbc53b85c178f8b2d6308e8",
+  "startedAt": "2026-12-11T03:49:54Z",
+  "completedAt": "2026-12-11T03:57:03Z",
+  "assigned": [
+    "lk-37729e04-d652-4635-9d60-c67f5b99ee87",
+    "lk-4cdca7b6-f3cc-464e-8882-cf817b56965f",
+    "lk-510c865b-c1e9-480f-b076-0cf8d9f5900f",
+    "lk-70ad6a97-ecfc-4846-b228-2d2211d54eed",
+    "lk-8a076b7d-fc35-44fe-b4c8-4b2a8387ecc9",
+    "lk-97bd6450-8ae7-420f-bd35-e9bff2754e74",
+    "lk-b5cfa4a8-c35e-4b9b-ae41-b2d39c0fd043",
+    "lk-d27f29c3-54d8-4b9d-846a-ef7621b5d3dd",
+    "lk-eb70b8c0-8ef3-4953-86a7-10193728baf3",
+    "lk-ec262ecf-1e1b-43e0-a0b6-aebccd539101"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-37729e04-d652-4635-9d60-c67f5b99ee87",
+      "inputSha256": "081ec6fcf7a988e2e06e94c07f5c423cfd1af41504ab0fa6aec3143e41cdd73c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e7", "e13", "e14"],
+          "explanation": "Title, action and timing present the whole rule, including the driver allowance of EUR 0.1316 per km, as applying until 30 November 2019. The replacing agreement does not end the driver rate then: pc124-cao-2019-09-30-travel Art. 12 §4 (p-3c723f2d0ab71b83977b92d4, p-1e70e0e4e2753fab4c9855d0, p-d7fa09f1af2612c418597140) gives the new driver rate of Art. 5 §5 (EUR 0.1579) effect only when the royal decree raising the mobility-allowance ceiling of Art. 19 of the royal decree of 28 November 1969 to at least EUR 0.1579 enters into force, and until then keeps the EUR 0.1316 driver allowance (from the first km, existing equivalent arrangements, two drivers above 2 hours, full-trip rule) in force. That decree is archived: mobility-allowance-ceiling-royal-decree-2020-03-26 Art. 1 (p-36155f2ea8f1a982378f3444) replaces 0.1316 by 0.1579, in force 1 May 2020 (p-16f7f6eeb8ab2ca0a992744a). So EUR 0.1316 applied to drivers until 30 April 2020, while the passenger bands changed on 1 December 2019. A rate history built from this proposition would apply the wrong driver rate for December 2019 to April 2020. Also, Art. 12 §3 of the 2019 agreement gives its Art. 1 (mobility allowance also for dual-learning youths) effect from 1 January 2019. The limitation's pointer to lk-626f9514 for current driver amounts is wrong: that proposition covers Art. 5 §4 (worker travelling alone in a company vehicle), not the driver carrying staff (§5).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep the passenger bands and train rate ending 30 November 2019, but state that the EUR 0.1316 driver allowance and its accompanying rules continued under Art. 12 §4 of the 2019 agreement until the royal decree of 26 March 2020 took effect on 1 May 2020 (EUR 0.1579 from then); cite pc124-cao-2019-09-30-travel p-3c723f2d0ab71b83977b92d4 and p-1e70e0e4e2753fab4c9855d0 and mobility-allowance-ceiling-royal-decree-2020-03-26 p-36155f2ea8f1a982378f3444 and p-16f7f6eeb8ab2ca0a992744a. Fix the lk-626f9514 pointer.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says no royal decree making the 2014 travel agreement (123377/CO/124) generally binding is archived and that its binding status was not verified. It is archived: pc124-travel-cao-binding-2015-04-10, royal decree of 10 April 2015 (Belgian Official Gazette of 6 May 2015), Art. 1 (p-4746db85f08f33c27ef4746f) declares the agreement of 12 June 2014 on travel costs generally binding and annexes it (registered 16 September 2014 under 123377/CO/124). Under Art. 32 of the Act of 5 December 1968 the decree takes effect from the agreement's start (1 July 2014), which is less than one year before publication, so the agreement bound all PC 124 employers and blue-collar workers from 1 July 2014.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the binding-status sentence: the 2014 agreement was made generally binding by the royal decree of 10 April 2015 (pc124-travel-cao-binding-2015-04-10, Gazette 6 May 2015, Art. 1), effective from 1 July 2014 under Art. 32 of the Act of 5 December 1968; cite p-4746db85f08f33c27ef4746f.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The archived PC 124 agreement of 11 February 2016 (pc124-cao-2016-02-11-travel-baremas, 132620/CO/124, in force 1 February 2016, Art. 5) amended the 2014 travel agreement: Art. 3 replaced Art. 3 para. 2 (Google Maps instead of Mappy from 1 February 2016) and Art. 4 annexed new scales A and B adapted to the rail tariffs of 1 February 2016. The proposition does not mention this amendment. Its annexed scale B (p-2a03dae56bd7061af2337cd9 and neighbours) still computes the mobility allowance with the 2014 rates (e.g. 260 km: passenger 18.7980 = 260 x 0.0723, driver 34.2160 = 260 x 0.1316), so the limitation 'amounts may have been adjusted during 2014-2019 ... not verified' can be partly settled from the archive: the per-km mobility rates were unchanged on 1 February 2016.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the 2016 amendment and state that its scales of 1 February 2016 keep the 2014 per-km mobility rates.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c0feb78f18b845b6f432a69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bec3c5dc9ce277027d7cfd9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1a9757e52a3e8c61431a4ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c31e6888f673350d891241db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f91e917284f34772f988015d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "081ec6fcf7a988e2e06e94c07f5c423cfd1af41504ab0fa6aec3143e41cdd73c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical PC 124 rule: generally binding on all PC 124 employers and blue-collar workers from 1 July 2014 (royal decree of 10 April 2015, Art. 32 Act 1968) until replaced on 1 December 2019; no current obligation.",
+        "blind": true
+      },
+      "notes": "Article 5 amounts, the 10 km threshold and the from-first-km driver rule match the 2014 text and its scale B (asterisked passenger values below 10 km). Blocking point: the driver rate's end date."
+    },
+    {
+      "propositionId": "lk-4cdca7b6-f3cc-464e-8882-cf817b56965f",
+      "inputSha256": "9772a692ff93664c547b3d326da72cc0e6bf4a7678d1da3c1c336e16248e03e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says no royal decree making the 2014 travel agreement (123377/CO/124) generally binding is archived and that its binding status was not verified. It is archived: pc124-travel-cao-binding-2015-04-10, royal decree of 10 April 2015 (Belgian Official Gazette of 6 May 2015), Art. 1 (p-4746db85f08f33c27ef4746f) declares the agreement of 12 June 2014 on travel costs generally binding and annexes it (registered 16 September 2014 under 123377/CO/124). Under Art. 32 of the Act of 5 December 1968 the decree takes effect from the agreement's start (1 July 2014), which is less than one year before publication, so the agreement bound all PC 124 employers and blue-collar workers from 1 July 2014.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the binding-status sentence: the 2014 agreement was made generally binding by the royal decree of 10 April 2015 (pc124-travel-cao-binding-2015-04-10, Gazette 6 May 2015, Art. 1), effective from 1 July 2014 under Art. 32 of the Act of 5 December 1968; cite p-4746db85f08f33c27ef4746f.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says it was not verified whether the current travel instruments keep this obligation. The archived replacing agreement pc124-cao-2019-09-30-travel Art. 9 (p-b58ae6a35eb29b7e06bee24b) keeps the pay-slip mention, the monthly written detail per day of actual kilometres and amount with the pay slip, and the individual or collective waiver, without the 2014 first-month (July 2014) and reconfirmation (30 September 2014) dates.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that Art. 9 of the 2019 agreement continues the obligation from 1 December 2019 (amendments of 2023 and 2026 not checked for Art. 9 here).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-190af72816ebb5acbf75e08b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aafdf4872ab8939051bf44ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34b15f19e5fb6ddd3504e932",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9772a692ff93664c547b3d326da72cc0e6bf4a7678d1da3c1c336e16248e03e6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical PC 124 rule: generally binding on all PC 124 employers and blue-collar workers from 1 July 2014 (royal decree of 10 April 2015, Art. 32 Act 1968) until replaced on 1 December 2019; no current obligation.",
+        "blind": true
+      },
+      "notes": "Art. 9 of the 2014 agreement read in full; claims match. Non-blocking stale notes only."
+    },
+    {
+      "propositionId": "lk-510c865b-c1e9-480f-b076-0cf8d9f5900f",
+      "inputSha256": "adfe676b6cc33aaa265537f74a2bb3871cdb065f29a2c29237fad56e2769d21c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "evidenceIds": ["e7", "e8", "e9", "e10", "e16"],
+          "explanation": "The quantities present the posting-sheet figure 'foreman EUR 27.003 (cat. IV + 20%)' next to cat. IV EUR 22.561. The binding rule (Art. 13 of agreement 123570, also in the Gazette annex p-4962b864d41cbe12267d8ccc) is at least 20% above the category IV wage: 22.561 x 1.20 = 27.073, so the sheet's 27.003 is EUR 0.070 below the agreed minimum on the sheet's own category IV figure. The same holds for team leader (IV): 22.561 x 1.10 = 24.817 against 24.790 on the sheet (p-477c493de4364d36d50e2b60, p-c3ae467862c992d21a3236fe). Only team leader (III) (21.254 x 1.10 = 23.379) is consistent. Guidance amounts that contradict the binding percentage should not be recorded as the 'cat. IV + 20%' amount.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the minima as percentages of the category wage in force (Arts. 13-14), flag that the sheet's foreman (27.003) and team leader IV (24.790) figures are below cat. IV x 1.20 / x 1.10 computed from its own cat. IV figure, and keep sheet amounts only as unvalidated guidance (or drop them).",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "evidenceIds": ["e16"],
+          "explanation": "The title states the foreman rule (cat. IV + 20%, Art. 13), but actor, action and conditions only cover the team leader (Art. 14); the foreman rule appears only in title and quantities, without its competence conditions.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Either drop the foreman from the title and quantities or record the Art. 13 rule (and its competence criteria) as its own proposition.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-477c493de4364d36d50e2b60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b42c5c5e1624312c1f06590e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5667e278739321fae39d34b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3e6aa8505422bb9cbdec621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9465024ee3ca76d85f4b172c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96fb8e07d1421538dc84a3f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a870c1b45e7d3a0799c769cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7e1aa2f4aacb1961feeb337",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f121f79560c13055d43ef34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5de34b6f9f8ab9ab550d87ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4450e199c96195c8fbfb7918",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-217e707b42c30b48cca0c5cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb71579dab24306c596eab3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7c24ccf32523a0794b6c081",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b3f3f55c4cf977d0fece055",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4962b864d41cbe12267d8ccc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8c1742789f3c973337305d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3ae467862c992d21a3236fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7887b7561a443442f336a316",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Binding instrument fixing the category IV hourly wage in force from 1 October 2026 (indexation result); only the FPS posting sheet figure was available"
+      ],
+      "attestation": {
+        "propositionSha256": "adfe676b6cc33aaa265537f74a2bb3871cdb065f29a2c29237fad56e2769d21c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 agreement made generally binding by royal decree of 10 April 2015 (Art. 1 read), indefinite duration, cited articles unamended in the archived amendments, so it applies to Belgian construction (PC 124) employers of blue-collar workers.",
+        "blind": true
+      },
+      "notes": "Team-leader definition and both 10% rules match Art. 14 of 123570 and the Gazette annex; 1 July 2014 start and Art. 32 reasoning confirmed; 2019, 2020 and 2022 amendments touch Arts. 5, 6 and 11bis only."
+    },
+    {
+      "propositionId": "lk-70ad6a97-ecfc-4846-b228-2d2211d54eed",
+      "inputSha256": "327a2a7a117d8ff526002d2346d509a4838ac223feda230a1c83e78fbf30d252",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says no royal decree making the 2014 travel agreement (123377/CO/124) generally binding is archived and that its binding status was not verified. It is archived: pc124-travel-cao-binding-2015-04-10, royal decree of 10 April 2015 (Belgian Official Gazette of 6 May 2015), Art. 1 (p-4746db85f08f33c27ef4746f) declares the agreement of 12 June 2014 on travel costs generally binding and annexes it (registered 16 September 2014 under 123377/CO/124). Under Art. 32 of the Act of 5 December 1968 the decree takes effect from the agreement's start (1 July 2014), which is less than one year before publication, so the agreement bound all PC 124 employers and blue-collar workers from 1 July 2014.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the binding-status sentence: the 2014 agreement was made generally binding by the royal decree of 10 April 2015 (pc124-travel-cao-binding-2015-04-10, Gazette 6 May 2015, Art. 1), effective from 1 July 2014 under Art. 32 of the Act of 5 December 1968; cite p-4746db85f08f33c27ef4746f.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The archived PC 124 agreement of 11 February 2016 (pc124-cao-2016-02-11-travel-baremas, 132620/CO/124, in force 1 February 2016, Art. 5) amended the 2014 travel agreement: Art. 3 replaced Art. 3 para. 2 (Google Maps instead of Mappy from 1 February 2016) and Art. 4 annexed new scales A and B adapted to the rail tariffs of 1 February 2016. The proposition does not mention this amendment. This is a scale adaptation under the Art. 4 paragraph the proposition records; naming it would complete the history.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention the 2016 amendment (new scales A and B from 1 February 2016, Google Maps from 1 February 2016).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0597d7b5821035a50f7fed70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2ddd8d42ba98806af9fdeb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c0feb78f18b845b6f432a69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bec3c5dc9ce277027d7cfd9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "327a2a7a117d8ff526002d2346d509a4838ac223feda230a1c83e78fbf30d252",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical PC 124 rule: generally binding on all PC 124 employers and blue-collar workers from 1 July 2014 (royal decree of 10 April 2015, Art. 32 Act 1968) until replaced on 1 December 2019; no current obligation.",
+        "blind": true
+      },
+      "notes": "Art. 4 claims (first km, scales A/B weekly, separate calculation for combined modes, adaptation on rail tariff change) match the text."
+    },
+    {
+      "propositionId": "lk-8a076b7d-fc35-44fe-b4c8-4b2a8387ecc9",
+      "inputSha256": "8635c38b58bd8c2d6deb88d784dd00e942f73dfbc0c786896446079510372827",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says no royal decree making the 2014 travel agreement (123377/CO/124) generally binding is archived and that its binding status was not verified. It is archived: pc124-travel-cao-binding-2015-04-10, royal decree of 10 April 2015 (Belgian Official Gazette of 6 May 2015), Art. 1 (p-4746db85f08f33c27ef4746f) declares the agreement of 12 June 2014 on travel costs generally binding and annexes it (registered 16 September 2014 under 123377/CO/124). Under Art. 32 of the Act of 5 December 1968 the decree takes effect from the agreement's start (1 July 2014), which is less than one year before publication, so the agreement bound all PC 124 employers and blue-collar workers from 1 July 2014.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the binding-status sentence: the 2014 agreement was made generally binding by the royal decree of 10 April 2015 (pc124-travel-cao-binding-2015-04-10, Gazette 6 May 2015, Art. 1), effective from 1 July 2014 under Art. 32 of the Act of 5 December 1968; cite p-4746db85f08f33c27ef4746f.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7b48f22c0e61087a1fe0bf73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75dc61cd48a8faeac3eb6436",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e3e1c4b4a839d5e46623338",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d16d0918e065840649fb6f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0597d7b5821035a50f7fed70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c31e6888f673350d891241db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f91e917284f34772f988015d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48a2d0387d149e449c02f16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8635c38b58bd8c2d6deb88d784dd00e942f73dfbc0c786896446079510372827",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical PC 124 rule: generally binding on all PC 124 employers and blue-collar workers from 1 July 2014 (royal decree of 10 April 2015, Art. 32 Act 1968) until replaced on 1 December 2019; no current obligation.",
+        "blind": true
+      },
+      "notes": "Art. 2 structure and Art. 6 bicycle allowance (EUR 0.22, unchanged by the 2016 amendment) match the text."
+    },
+    {
+      "propositionId": "lk-97bd6450-8ae7-420f-bd35-e9bff2754e74",
+      "inputSha256": "fb0642b6f6fd807768a4b6a52a3cbaaa795280b5ef7c9f1e09e9560ad72ee23b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The update says the royal decree binding the amendment of 30 September 2019 (155214) is not archived; it is archived as pc124-cao-binding-2020-03-06-worker-categories-155214. The archived amendments (155214 and 157427: Art. 5 cat. I A; 172483: Art. 6 asbestos indent and new Art. 11bis on asbestos waste) do not touch Arts. 7, 9, 13 or 15, so the restated II A driver, 50 hp operator and foreman rules are unchanged as far as the archive shows.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the 'not archived' sentence and add that the archived amendments leave Arts. 7, 9 and 13 unchanged.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4450e199c96195c8fbfb7918",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-217e707b42c30b48cca0c5cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b64a89200ca7adeb71294a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29428bb129ef0b7681e39688",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d88f10bd1a5b74549c3e4950",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7207cce3b408a1f752c3ca3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-329bf2281c057d8c08e6b249",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2141938c9f7229aa9628aa59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7c24ccf32523a0794b6c081",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b3f3f55c4cf977d0fece055",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb71579dab24306c596eab3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fb0642b6f6fd807768a4b6a52a3cbaaa795280b5ef7c9f1e09e9560ad72ee23b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 agreement made generally binding by royal decree of 10 April 2015 (Gazette 29 April 2015), indefinite duration, cited articles unamended in the archived amendments, so it applies to Belgian construction (PC 124) employers of blue-collar workers.",
+        "blind": true
+      },
+      "notes": "Art. 15 start and replacement of chapters 3, 4 and 9 confirmed in the deposited text and Gazette annex; Art. 32 application correct (1 July 2014 is within one year of 29 April 2015)."
+    },
+    {
+      "propositionId": "lk-b5cfa4a8-c35e-4b9b-ae41-b2d39c0fd043",
+      "inputSha256": "edeeabc6788d559f038ff1b74129c4f5082ae2d95be9308ee358acce37b1f7e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Archived amendments of the 2014 wage-scale agreement 123027 (binding decrees pc124-wage-scales-cao-binding-2016-12-12, -2018-01-31, -2019-12-03, -2022-06-26, -2024-01-08, -2026-09-15 and the deposited CAO pc124-cao-2026-03-19-wage-scales) only add paragraphs to Art. 4 (wage amounts), replace Art. 10 (student wages) and add Art. 8/1 (health surveillance in working time, travel costs at the employer's charge, from 1 April 2026). None amends Arts. 6, 8, 11 or 12, so the cited provisions are still in their 2014 wording as far as the archive shows; the limitation 'may restate or replace these provisions; not verified' is stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace 'not verified' by the result of the archive check and mention the related Art. 8/1 added from 1 April 2026.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4201cf4db5d745f8b6a5a51d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a8d8c40e2c3d3fe193063c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c849da16ffff2bbb9d632a5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50d1d36c23e06542a67624c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d14c4c85f2294f2cc4aa42de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16d766f080b81116eb48f38d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a880f9acbe212a7b0502709e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80e995ec7a4cae6e572a3589",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any royal decree under Art. 19 of the Labour Act of 16 March 1971 adopted at the request of PC 124 for the loading exception (none found in the archive; applicability of the exception stays open as the proposition says)"
+      ],
+      "attestation": {
+        "propositionSha256": "edeeabc6788d559f038ff1b74129c4f5082ae2d95be9308ee358acce37b1f7e7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 agreement made generally binding by royal decree of 10 April 2015 (Art. 1 read), indefinite duration, cited articles unamended in the archived amendments, so it applies to Belgian construction (PC 124) employers of blue-collar workers.",
+        "blind": true
+      },
+      "notes": "Art. 8 (costs, paid time, 5-minute loading exception) and Art. 12 (exception suspended until the Art. 19 decree) match the deposited text and the Gazette annex."
+    },
+    {
+      "propositionId": "lk-d27f29c3-54d8-4b9d-846a-ef7621b5d3dd",
+      "inputSha256": "ce27547a5ca8b1e842771a032aa4c4f0cfccb814f6a635fe45a1d1c11f37399e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Archived amendments of the 2014 wage-scale agreement 123027 (binding decrees pc124-wage-scales-cao-binding-2016-12-12, -2018-01-31, -2019-12-03, -2022-06-26, -2024-01-08, -2026-09-15 and the deposited CAO pc124-cao-2026-03-19-wage-scales) only add paragraphs to Art. 4 (wage amounts), replace Art. 10 (student wages) and add Art. 8/1 (health surveillance in working time, travel costs at the employer's charge, from 1 April 2026). None amends Arts. 6, 8, 11 or 12, so the cited provisions are still in their 2014 wording as far as the archive shows; the limitation 'may restate or replace these provisions; not verified' is stale. The 2011 Art. 15 cited alongside sits in chapter 6 of the 2011 agreement and was replaced on 1 July 2014.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace 'not verified' by the archive check result; optionally date the 2011 evidence to 1 January 2011 - 30 June 2014.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e55107a8ab6cbc72fc33d770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e29c0be8b5c788a4b5cd25a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d48ef158b3134fc1a7f694a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa88866bd7cee8dae0482d51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64a517a5a4a1f6a076f1cd83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d115634e2d313f82fcc5d572",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ce27547a5ca8b1e842771a032aa4c4f0cfccb814f6a635fe45a1d1c11f37399e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 agreement made generally binding by royal decree of 10 April 2015 (Art. 1 read), indefinite duration, cited articles unamended in the archived amendments, so it applies to Belgian construction (PC 124) employers of blue-collar workers.",
+        "blind": true
+      },
+      "notes": "Art. 6 of 123027 and Art. 15 of 106851 read; both contain the first-pay-period rule and the compliance-by-paying-Art.-4-wages sentence."
+    },
+    {
+      "propositionId": "lk-eb70b8c0-8ef3-4953-86a7-10193728baf3",
+      "inputSha256": "2e00ef58e163182e93ed99846cc822b21777efad503dc94fd767c67764530744",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says no royal decree making the 2014 travel agreement (123377/CO/124) generally binding is archived and that its binding status was not verified. It is archived: pc124-travel-cao-binding-2015-04-10, royal decree of 10 April 2015 (Belgian Official Gazette of 6 May 2015), Art. 1 (p-4746db85f08f33c27ef4746f) declares the agreement of 12 June 2014 on travel costs generally binding and annexes it (registered 16 September 2014 under 123377/CO/124). Under Art. 32 of the Act of 5 December 1968 the decree takes effect from the agreement's start (1 July 2014), which is less than one year before publication, so the agreement bound all PC 124 employers and blue-collar workers from 1 July 2014.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the binding-status sentence: the 2014 agreement was made generally binding by the royal decree of 10 April 2015 (pc124-travel-cao-binding-2015-04-10, Gazette 6 May 2015, Art. 1), effective from 1 July 2014 under Art. 32 of the Act of 5 December 1968; cite p-4746db85f08f33c27ef4746f.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The archived PC 124 agreement of 11 February 2016 (pc124-cao-2016-02-11-travel-baremas, 132620/CO/124, in force 1 February 2016, Art. 5) amended the 2014 travel agreement: Art. 3 replaced Art. 3 para. 2 (Google Maps instead of Mappy from 1 February 2016) and Art. 4 annexed new scales A and B adapted to the rail tariffs of 1 February 2016. The proposition does not mention this amendment. For a lifecycle proposition about this agreement, the amending instrument belongs in the history between 1 July 2014 and 1 December 2019. Note also that the replacing 2019 agreement kept the 2014 driver allowance (EUR 0.1316) in force until 1 May 2020 under its Art. 12 §4 (p-3c723f2d0ab71b83977b92d4), which is a rule of the 2019 agreement and does not change the replacement date stated here.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the amendment of 11 February 2016 (132620/CO/124, from 1 February 2016) to the action or limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5f1435077f86f1b3a1164769",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b48f22c0e61087a1fe0bf73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2915084e2999628771dc720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-898cb4f327f3aeec17cd45a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb953e0223bae1ca12747afc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2e00ef58e163182e93ed99846cc822b21777efad503dc94fd767c67764530744",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical PC 124 rule: generally binding on all PC 124 employers and blue-collar workers from 1 July 2014 (royal decree of 10 April 2015, Art. 32 Act 1968) until replaced on 1 December 2019; no current obligation.",
+        "blind": true
+      },
+      "notes": "Art. 11 (1 July 2014, replaces chapter 15 of 106851, indefinite, six months' notice) and 2019 Art. 12 §1-§2 (replacement from 1 December 2019) confirmed."
+    },
+    {
+      "propositionId": "lk-ec262ecf-1e1b-43e0-a0b6-aebccd539101",
+      "inputSha256": "acdc08b3beceb7dfffb58f41700c5e13705d59c931c37bd62ac87151f5f871ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Archived amendments of the 2014 wage-scale agreement 123027 (binding decrees pc124-wage-scales-cao-binding-2016-12-12, -2018-01-31, -2019-12-03, -2022-06-26, -2024-01-08, -2026-09-15 and the deposited CAO pc124-cao-2026-03-19-wage-scales) only add paragraphs to Art. 4 (wage amounts), replace Art. 10 (student wages) and add Art. 8/1 (health surveillance in working time, travel costs at the employer's charge, from 1 April 2026). None amends Arts. 6, 8, 11 or 12, so the cited provisions are still in their 2014 wording as far as the archive shows; the limitation 'may restate or replace these provisions; not verified' is stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace 'not verified' by the archive check result.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-80e995ec7a4cae6e572a3589",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50d1d36c23e06542a67624c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d14c4c85f2294f2cc4aa42de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d115634e2d313f82fcc5d572",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46c606233bc1c5a34143a3b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4201cf4db5d745f8b6a5a51d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "acdc08b3beceb7dfffb58f41700c5e13705d59c931c37bd62ac87151f5f871ec",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 agreement made generally binding by royal decree of 10 April 2015 (Art. 1 read), indefinite duration, cited articles unamended in the archived amendments, so it applies to Belgian construction (PC 124) employers of blue-collar workers.",
+        "blind": true
+      },
+      "notes": "Art. 11 and Art. 6 (stamp cards, equal pay) confirmed in the deposited text and Gazette annex."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16,
+      "detail": "exit 0 on 6233 propositions; an earlier run in this session failed on another session's in-progress file lk-089925d6 (unused evidence), the rerun passed"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6233 records, 151 edges: 0 errors, 2 warnings (unrelated records)"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  }
+}

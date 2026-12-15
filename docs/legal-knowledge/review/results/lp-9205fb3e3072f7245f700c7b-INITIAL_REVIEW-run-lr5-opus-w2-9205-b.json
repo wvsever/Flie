@@ -1,0 +1,751 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9205fb3e3072f7245f700c7b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w2-9205-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d69372d74b0d34ab942b1ec72ab95c143ba6241a",
+  "startedAt": "2026-12-11T22:54:36Z",
+  "completedAt": "2026-12-11T22:59:04Z",
+  "assigned": [
+    "lk-2d1e0ac2-398b-4963-84ab-3a7f0f53b266",
+    "lk-665d13f9-75c6-4b88-9208-f98b4789adad",
+    "lk-6bd215b1-c2a3-4168-9ee2-faa112fb379f",
+    "lk-82b44d87-c8ca-4864-b5c1-0c2bba39bd64",
+    "lk-912eba7e-74d4-429e-89a9-fc3a44542d12",
+    "lk-ad367c61-e47b-4d90-a445-a3df1371ffcb",
+    "lk-bf37fc01-3a65-47b2-8551-6b77d10c9a12",
+    "lk-e23d3606-fbf6-4630-890a-5b1dbf79150e",
+    "lk-e68b9f45-1fad-476c-b4b4-4363c182b943",
+    "lk-ee82e5af-d0e1-4174-8186-4e53d83d8099"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2d1e0ac2-398b-4963-84ab-3a7f0f53b266",
+      "inputSha256": "73af391dc520e575ce1c33f1b6869839fb1b206a8026c9546f4d9dc8618af306",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The record presents the asbestos competence condition only as a person holding a valid 'attest eenvoudige handelingen' and says the Codex was not read, but the archived royal decree of 19 December 2025 (asbestos-codex-amendment-royal-decree-2025-12-19, in force 22 December 2025 per art. 64) inserts Codex arts. VI.4-19 to VI.4-24: removal by the simple-procedures technique may only be carried out by undertakings recognised under chapter I or listed by DG HUA under art. VI.4-23 (employers working only in their own undertaking may do so after notification and may not work for third parties); VI.4-21 adds undertaking conditions (only persons with the basic training and annual refreshers of VI.3-67 to VI.3-72, no agency workers, subcontractors also listed or recognised, validated work methods). A company could read this record as meaning that a worker's training attest suffices for roof asbestos removal for third parties.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add a limitation citing asbestos-codex-amendment-royal-decree-2025-12-19 (Codex arts. VI.3-50 second paragraph, VI.4-20, VI.4-21, VI.4-23; in force 22 December 2025): beyond the form's personal attest, simple-procedure removal for third parties requires a recognised or DG HUA-listed undertaking. Link or create a separate proposition for that Codex rule; keep the form claim as the form's own declaration.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The binding ministerial decree of 25 February 2026 (mvp-technical-ministerial-decree-2026, in force 1 March 2026, repealing the decree of 26 June 2025) is archived and states the same conditions (asbestos removal: person with a valid attest eenvoudige handelingen at the time of the works; OVAM code of good practice or Asbestcharter membership; contractor's signed attest). The limitation says the legal basis was not read.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Cite mvp-technical-ministerial-decree-2026 as the binding basis for the conditions (for applications from 1 March 2026) and keep the form and category page as confirming sources.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The form limits the attest to woningen, appartementen en appartementsgebouwen, and the category page excludes asbestos from other applications (e.g. pipes in or outside chimney flues); neither scope limit is recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add the dwelling/apartment scope and the roof covering or undersheet-only limit with the category page's chimney-pipe example."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-17fb2c74c2ca80954a66d410",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3eee5042d11f48e0212ca219",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-137b6716a2c4b691c50b33d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b300ee527a0f6db5ae8b17b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa7706679fe0ae2b58f54583",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65a60e0973410a639326d24c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c39116abf9ef958b5eb5f68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "OVAM code of good practice 'Veilig werken met asbestdaken en -gevels'",
+        "Asbestcharter voor dakaannemers",
+        "Codex on well-being at work book VI title 3 (consolidated, incl. VI.3-54 and annex VI.3-2)"
+      ],
+      "attestation": {
+        "propositionSha256": "73af391dc520e575ce1c33f1b6869839fb1b206a8026c9546f4d9dc8618af306",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction companies: the Mijn VerbouwPremie form/guidance is relevant to Flemish construction contractors issuing premium certificates; it creates no statutory duty by itself.",
+        "blind": true
+      },
+      "notes": "Form claim faithfully extracted; misses the in-force Codex undertaking-level conditions for simple procedures."
+    },
+    {
+      "propositionId": "lk-665d13f9-75c6-4b88-9208-f98b4789adad",
+      "inputSha256": "727c6d8d6dd61c1c0792c356bb80cbc54ddbd3764c5a340fcb37f5414a3001fa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title reads as a current requirement although the record's own timing says applications for non-residential buildings are no longer possible since 1 March 2026; the archived ministerial decree of 25 February 2026 (in force 1 March 2026) has no non-residential provisions and repeals the decree of 26 June 2025.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "Mark the title as historical (applications up to 28 February 2026) and cite mvp-technical-ministerial-decree-2026 for the change."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The form states that being the sole central heating of the whole building 'is altijd van toepassing bij een lucht-waterwarmtepomp'; the record only ties sole central heating to active cooling.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add that an air-water heat pump must always be the sole central heating of the whole building."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b092572db96f23784b2c0091",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfaff2a37f76a6460d4616f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a99b168a2919a52ecd8190b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4450aeb3965c931ea249e7d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87a40191172b92bfbd487d15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fecca6130abf4b5716ed4c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c89aff7b2fd61f0b81d33df1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a368c615cde2faa6a35632cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b03c2375566a5d3c82f5fb81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcebdeac8779e3b4ee6eb8d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa56dc47560e88587ecd0d80",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial decree of 26 June 2025 (Mijn VerbouwPremie technical requirements)",
+        "Regulation (EU) No 813/2013",
+        "EN 14511"
+      ],
+      "attestation": {
+        "propositionSha256": "727c6d8d6dd61c1c0792c356bb80cbc54ddbd3764c5a340fcb37f5414a3001fa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction companies: the Mijn VerbouwPremie form/guidance is relevant to Flemish construction contractors issuing premium certificates; it creates no statutory duty by itself.",
+        "blind": true
+      },
+      "notes": "Faithful to the form and category page; historical scheme only."
+    },
+    {
+      "propositionId": "lk-6bd215b1-c2a3-4168-9ee2-faa112fb379f",
+      "inputSha256": "f9340dfad8bd5275896fc0fba4cd9e87d17a76525951f3756079f00f95ff995d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The archived Welfare Act (welfare-act-1996) art. 33 § 1 lets the employer act as prevention adviser 'in de ondernemingen met minder dan twintig werknemers' without any committee condition, which also settles the boundary the limitation leaves open (at exactly 20 workers the employer may not); art. 33 § 2 obliges the employer to call additionally on an accredited external service when the internal service cannot perform all its tasks itself; art. 39 lets the King set conditions for employers acting as their own adviser (Codex book II, not archived). The record omits these binding conditions and calls the Welfare Act unread although it is archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Rebase the threshold on Welfare Act art. 33 § 1 (fewer than 20 workers, so 20 excluded), add art. 33 § 2 (supplementary external service) and art. 39 (conditions set by the King, Codex not read) and remove the stale 'exactly twenty not addressed' limitation; cite art. 37 for the sections and leadership rule.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'Above twenty the adviser is always an employee under an employment contract' comes only from the guidance page; art. 33 does not say so and Codex book II was not read.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Flag this part as guidance pending the Codex text."
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The employer-as-adviser threshold (art. 33) and the section structure for several committees (arts. 35 § 3, 37) are independently amendable rules.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider splitting the section structure into its own record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-343bd386996623d75b888d39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1417fed987003a33219b35c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8271ac4bc72458f48be1438a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ca01e2aafdc11f17a4ee43f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57285b082a58b1d144fba215",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Codex on well-being at work book II title 1"],
+      "attestation": {
+        "propositionSha256": "f9340dfad8bd5275896fc0fba4cd9e87d17a76525951f3756079f00f95ff995d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction companies: the Welfare Act 1996 binds every Belgian employer including construction companies; the page summarises it.",
+        "blind": true
+      },
+      "notes": "Misses binding Welfare Act art. 33 conditions."
+    },
+    {
+      "propositionId": "lk-82b44d87-c8ca-4864-b5c1-0c2bba39bd64",
+      "inputSha256": "9c2767d0fe6de6ac3328d7922db77875d052c96e33742a95edcf040654db05a4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles at least seven independently amendable rules of art. 37.1 and with different actors: the utility company or client's repair duties (materials, sawing, no cold asphalt, repair width, 30 cm responsibility, markings) and the qualification requirement for the persons who carry out category 3 repairs, which is the part Flie would use.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12", "e13"],
+          "proposedCorrection": "Split the certificate rule ('herstel standaardbestrating puntwerken' for category 3 repairs ordered by a utility company or third-party client other than the City) into its own proposition, and keep the client's repair technique duties as a separate record.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "'Category 3' is not defined in the record; the City's power to require re-laying of an exposed kerb, the SB 250 rule for monolithic paving and the possible extra repair conditions during the 5-year sperperiode are omitted.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the definition of category 3 works (art. 49 definitions) and the omitted art. 37.1 sentences."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-548792ca6996d5c6362bd068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75986075d44efe85382a5c99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cce4afbed54507ca931e0766",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9de581a0ae088f528ecc8275",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "SB 250 standard specification",
+        "Training scheme 'herstel standaardbestrating puntwerken'"
+      ],
+      "attestation": {
+        "propositionSha256": "9c2767d0fe6de6ac3328d7922db77875d052c96e33742a95edcf040654db05a4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction companies: the regulation governs utility and infrastructure works on Ghent public domain carried out by utility companies, clients and their contractors.",
+        "blind": true
+      },
+      "notes": "Accurate quotes; composite record should be split."
+    },
+    {
+      "propositionId": "lk-912eba7e-74d4-429e-89a9-fc3a44542d12",
+      "inputSha256": "3652f733ebef6770bbd0a2ac634dfe20068093a661a873e4a1dad35a710d7f0c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The page also says that for group C employers the basic tasks that must stay internal include, for example, workplace examinations and tasks related to drawing up reports; the record omits group C (where most small construction employers fall) and the title presents the 'for example' list for groups A and B as closed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the group C internal basic tasks and mark both lists as illustrative ('bijvoorbeeld'); link the group definitions in lk-e68b9f45-1fad-476c-b4b4-4363c182b943.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The page states that these tasks 'kunnen uitgevoerd worden door zowel de interne dienst als een externe dienst'; the action assigns them to the internal service.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Phrase the action as tasks of the prevention services (internal, or external where allowed)."
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The list of tasks and the allocation of tasks between internal and external services by group are separate rules.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider splitting the internal/external allocation into its own record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f7da4f0f49c8fdb77ba15e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4300126222e37ff993f940b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-babe26c95dcfdd4dbb9d5758",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8271ac4bc72458f48be1438a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Codex on well-being at work book II title 1"],
+      "attestation": {
+        "propositionSha256": "3652f733ebef6770bbd0a2ac634dfe20068093a661a873e4a1dad35a710d7f0c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction companies: the Welfare Act 1996 binds every Belgian employer including construction companies; the page summarises it.",
+        "blind": true
+      },
+      "notes": "Group C internal tasks missing; Codex book II unread."
+    },
+    {
+      "propositionId": "lk-ad367c61-e47b-4d90-a445-a3df1371ffcb",
+      "inputSha256": "7a938bfea015e9739f0992424e4ae494c9db87fdbae464c3433d22acb4961205",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The archived royal decree of 7 April 2023 (art. 50quater) only requires organisers that apply a quality assurance system; the 'always an external institute' reading and the ISO 9001 condition for in-company training are the FAQ's interpretation, not text of the decree; art. 50quinquies also lets PC CAOs set content and exemptions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "State in the action that the in-company ISO 9001 condition is the FAQ's interpretation of art. 50quater and cite art. 50quinquies."
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Organiser requirements and equivalence of other certificates (VCA, passport, VDAB, Woodwize) are independently amendable FAQ answers.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider splitting organiser rules from equivalence rules."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9c63edca8bf0522ed2c58ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8594a10ac16e820cd511150",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac1a001ed672470a87c056fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d6a00b7c97bf93eb2fa354a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74f7a1b9f1d1226ea1eeae67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4742e9323a98eed8e1b25211",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3aa944b006aa339856acb18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5233d09e7237b77d13f7fcd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7165c091619bc5cce97aaafc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7a938bfea015e9739f0992424e4ae494c9db87fdbae464c3433d22acb4961205",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction companies: the basic safety training regime of the royal decree of 25 January 2001 (arts. 50bis ff.) applies to contractors on temporary or mobile construction sites.",
+        "blind": true
+      },
+      "notes": "Faithful to the FAQ, labelled guidance."
+    },
+    {
+      "propositionId": "lk-bf37fc01-3a65-47b2-8551-6b77d10c9a12",
+      "inputSha256": "fb30a1dcced14532141486608437410ad10436486aa3472f7196092fd9da4e9d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "Since 1 September 2026 art. 101 defines a level-3 sanction as one of several penalties: criminal fine, probation of 6 to 12 months, community service of 20 to 120 hours, a fine based on the expected or obtained advantage (art. 55 Criminal Code) or an administrative fine; the record mentions only the fines. Art. 132 last paragraph multiplies the fine by the persons involved only for points 9 to 11 (art. 103 caps at 100 times).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Note the other level-3 penalties from 1 September 2026 and that per-person multiplication applies only to art. 132, 9 to 11."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3bec5926abdb9587a6974dd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b834f2e416b68acac4200dbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c9274340d5d4490480358f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff956e1f5040ea3564f20762",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a82d57cfa4ba78d7371d4f6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6542167a0c20fcb63ebddfd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66c5e3de4728d1292c11773a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-621a99075fc591780ef6e9cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1d77c0e52bdc7abce03cc72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18e6e5f2c74ca7c2aeed4e4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-739c3b86722262f5c7dc1e2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fa7b17269a71bb96f79837b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89eb1a6ac3e921f13e3a70a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd467d4bd7204ab2e43494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0586e79d3bb6823797130b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5914a66e502a7134388b09ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5d5cfd0758a573963a998bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2af3c7ea6c46fcd72dd5ed20",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Act of 19 December 2025 (amounts from 1 February 2026)"],
+      "attestation": {
+        "propositionSha256": "fb30a1dcced14532141486608437410ad10436486aa3472f7196092fd9da4e9d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction companies: the basic safety training regime of the royal decree of 25 January 2001 (arts. 50bis ff.) applies to contractors on temporary or mobile construction sites.",
+        "blind": true
+      },
+      "notes": "Arithmetic checked: 1,600-16,000 and 800-8,000 times 1.25 give the FAQ totals."
+    },
+    {
+      "propositionId": "lk-e23d3606-fbf6-4630-890a-5b1dbf79150e",
+      "inputSha256": "207c626c6325dd620a2b436ce0d357c678cd7958c6524a2826983566e7c24b96",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c7ec94b696fc47eddf623670",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-416807014370752277ec5946",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a0b8cf62b7554a7ec9e69f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec4e8b4b30131682289aa920",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-223d637d5d15c786492c3bd4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "207c626c6325dd620a2b436ce0d357c678cd7958c6524a2826983566e7c24b96",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction companies: the basic safety training regime of the royal decree of 25 January 2001 (arts. 50bis ff.) applies to contractors on temporary or mobile construction sites.",
+        "blind": true
+      },
+      "notes": "Faithful to the FAQ scope answers; art. 50bis § 1 of the royal decree of 7 April 2023 checked."
+    },
+    {
+      "propositionId": "lk-e68b9f45-1fad-476c-b4b4-4363c182b943",
+      "inputSha256": "7785f047632f3304c1afd0ab54661880f8a483088ceb5c0c848817b10f359f89",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The page says the reduced thresholds apply when the number of workers performing the risky activity 'reaches' the limit (so 200 and 50 construction workers are inclusive) and that a change of group can also follow from total headcount limits (1000, 200); the record's 'above ... 200 in construction' leaves the boundary unclear and omits the headcount sentence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "State the construction limits as reached (200 or more, 50 or more workers in construction activities) and add the total-headcount transition sentence."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8271ac4bc72458f48be1438a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f7da4f0f49c8fdb77ba15e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4300126222e37ff993f940b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Codex on well-being at work book II title 1"],
+      "attestation": {
+        "propositionSha256": "7785f047632f3304c1afd0ab54661880f8a483088ceb5c0c848817b10f359f89",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction companies: the Welfare Act 1996 binds every Belgian employer including construction companies; the page summarises it.",
+        "blind": true
+      },
+      "notes": "Guidance accurately summarised; Codex book II unread."
+    },
+    {
+      "propositionId": "lk-ee82e5af-d0e1-4174-8186-4e53d83d8099",
+      "inputSha256": "d6b723325443d3c98f8f9b79f8fdc21a63ad166658764f20c5c39ebaf80f1454",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "'Every undertaking sets up its own internal service' is overstated against the archived Welfare Act: art. 35 § 4 provides one service for a technical business unit formed by several legal entities, art. 38 allows a common service for an employer or group of employers, and art. 33 § 2 requires supplementary recourse to an accredited external service. Art. 33 § 1 addresses 'elke werkgever'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Rebase on Welfare Act arts. 33 and 35 and add the art. 35 § 4 and art. 38 exceptions and the art. 33 § 2 external-service complement; update the limitation that the Act was not read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ab675dc9057c9c005b2eacf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a29c377e5d78ef401b7ed96a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2414bb8ef83a297e808b92c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ca01e2aafdc11f17a4ee43f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d6b723325443d3c98f8f9b79f8fdc21a63ad166658764f20c5c39ebaf80f1454",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction companies: the Welfare Act 1996 binds every Belgian employer including construction companies; the page summarises it.",
+        "blind": true
+      },
+      "notes": "Missing binding exceptions in Welfare Act arts. 35 and 38."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 22.1,
+      "detail": "run once by the orchestrator at d69372d74b0d34ab942b1ec72ab95c143ba6241a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.7,
+      "detail": "run once by the orchestrator at d69372d74b0d34ab942b1ec72ab95c143ba6241a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

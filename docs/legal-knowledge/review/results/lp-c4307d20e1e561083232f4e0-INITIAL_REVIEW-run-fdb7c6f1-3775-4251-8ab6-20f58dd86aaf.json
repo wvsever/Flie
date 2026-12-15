@@ -1,0 +1,1079 @@
+{
+  "schemaVersion": "1.0.0",
+  "protocolVersion": "1.0.0",
+  "packageId": "lp-c4307d20e1e561083232f4e0",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-fdb7c6f1-3775-4251-8ab6-20f58dd86aaf",
+    "assignedBy": "orchestrator-session_01J1edSHpbsmeEQRfwcwy69y"
+  },
+  "baseCommit": "722200c400466da4dfb0e74e53050550120808ce",
+  "startedAt": "2026-12-10T14:51:37Z",
+  "completedAt": "2026-12-10T14:56:05Z",
+  "assigned": [
+    "lk-6eb5f9a0-f90a-4ebf-b1c4-44dc27a5d5e3",
+    "lk-c20d2f0c-a3dc-4076-8657-4621c6776516",
+    "lk-123d339b-82fa-437d-aedb-84ce656e4e37",
+    "lk-b3476447-3ee5-414e-889f-2e1d11ea7fcf",
+    "lk-beeeaf8e-832c-4e0d-afe2-508c519f9396",
+    "lk-d34bac4b-b743-4711-85e7-5a7f6b3d92f7",
+    "lk-e8d59948-85fa-4a49-b327-117f35ca8130",
+    "lk-2dcfed51-34cc-4c25-b9a4-a6b398bff6ec",
+    "lk-b56a2de0-16ba-4801-89d3-55f963a84f4c",
+    "lk-06622683-8fe8-435f-9497-52d3f0bf22d9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6eb5f9a0-f90a-4ebf-b1c4-44dc27a5d5e3",
+      "inputSha256": "853de991545a9be18a7ce1c68811a988ea001fe122dac55dedf9e14650952f52",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says the ceiling is \"EUR 36,841.97 at index base 2004=100\"; the text gives \"index 102,10; basis 2004=100\", i.e. the amount is pegged to index 102.10 on the 2004 base, not to the base value 100. The quantities entry states it correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Write \"EUR 36,841.97 (index 102.10, base 2004=100)\" in the title.",
+          "rootCause": "TRANSLATION"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "The minimum for minors (EUR 5,496.09 at index 102.10) is also index-linked; the archived notes give indexed values up to EUR 6,699.73 from 1 January 2018 (passage p-8e159b3478147580a51c6efd), but the quantity does not say the minimum is indexed or that the current indexed figure is unknown, unlike the ceiling entry.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Add that the minimum is index-linked under the same paragraph and that the archive shows indexed values only up to 2018 (EUR 6,699.73).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/actor",
+          "explanation": "Art. 39bis (neighbouring passage p-d5a44eb328160807ebc2bb94) caps the wage on which insurers bear compensation at a limit wage (EUR 26,410, raisable by the King) and makes Fedris bear the difference up to the art. 39 ceiling. The actor text \"insurer or Fedris\" is compatible, but the split is not recorded; the 39bis amount was not verified as current.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Optionally note the art. 39bis split between insurer and Fedris as context.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-607c66e2f1ee24230d5f0e01",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 38/1 refers to the art. 39 minimum for minor apprentices; not covered, disclosed in limitations"
+        },
+        {
+          "passageId": "p-73cc1a51b5debd01730d8e59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e159b3478147580a51c6efd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a44eb328160807ebc2bb94",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 39bis insurer/Fedris split; context only"
+        }
+      ],
+      "unreadSources": [
+        "Fedris publication of the currently indexed art. 39 amounts (not in archive)",
+        "Arts. 34-38 of the Accidents at Work Act (basic wage definition) not read in this review"
+      ],
+      "notes": "Meaning verified: art. 39 para. 1 ceiling with point 12 (EUR 36,841.97 from 1 January 2024, inserted by W 2024-03-21 art. 9 with effect 01-01-2024), minor minimum, index link by the King and accident-date rule all match. Current indexed figure correctly disclosed as unknown."
+    },
+    {
+      "propositionId": "lk-c20d2f0c-a3dc-4076-8657-4621c6776516",
+      "inputSha256": "cee312327ce9bafeca81abc47edf3a7912d52f7d124e968a4c5309bbdfcd5e65",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The record bundles several independently amendable rules: scriptural payment (art. 5 para. 1), no deduction of postal/bank charges, the garnishment/assignment payment route (art. 5 para. 6 and RD 5 March 1986 art. 3) and the transfer to the Deposit and Consignment Office for illegally staying third-country nationals (art. 5 para. 4/1). The last two are separate rules rather than exceptions to scriptural payment (the latter is itself a scriptural transfer).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e7", "e12", "e13"],
+          "proposedCorrection": "Consider splitting the garnishment route and the art. 5 para. 4/1 rule into their own propositions, or relabel the para. 4/1 rule as a related rule rather than an exception.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "Art. 5 para. 5 of the Act and art. 2 of the RD of 5 March 1986 (moment at which a scriptural payment is deemed made: day the account is credited, third working day after the date on a posted circular cheque, etc.; item 1 deleted from 26 November 2026) are not recorded, although they bear on pay-day evidence.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a context note or a separate proposition on art. 2 of the RD of 5 March 1986.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "For an assignment the worker sends either a copy of the notification of the assignment to the ceded debtor or a document from the ceded debtor showing the assignment; the record simplifies this to \"a copy of the notice of assignment\".",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Reproduce both alternatives of RD art. 3 para. 2, 1).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-90e60a778c8216a697caccd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c4839a7bdee55a6279a9b36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3df9d7196edbf56881f4aee1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-904828c5f2299f8b4c74bf22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95c9d2c4246e69f302e6fbd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08d687e7c48e9bba1e238134",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27861bf59b3c5ef04e7b34d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e17c64507281680d494abe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-034f54f9117333a529829fbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9377d0c3df0ab2ba98e7426",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b293c82364029c9befa72259",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71e84d16370dda74282c0e05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e99ab5c9a81a95298db07760",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8495c8a99acb297e84839ffd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b68f46e658f13d2b70ebc568",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-abe1e10fe9a8f102dd41c3a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d7fe93b1330172fe6517217",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9762e98d70dd671202b612a6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 23 August 2015 including its transitional art. 4 (not in archive)",
+        "FOD WASO website notices of sectoral implicit agreements or customs for PC 124 (not in archive)",
+        "KB 2026-11-19/02 (deleted item 1 of RD 5 March 1986 art. 1) not archived"
+      ],
+      "notes": "Modality and logic verified: cash payment permitted only where a joint-body CAO OR a sectoral implicit agreement OR a sectoral custom provides for it (alternatives, correctly rendered), signed receipt required; procedure of RD 26 December 2015 arts. 1-5 correctly described. PC 124 cash-payment status correctly left open."
+    },
+    {
+      "propositionId": "lk-123d339b-82fa-437d-aedb-84ce656e4e37",
+      "inputSha256": "a3bd702e33a59c0caafabd7152c22e2043c9ce8dec631f5edb5e5c7509ef37c9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Three independently amendable provisions are bundled: the art. 11 ready-mixed concrete task list, the art. 11bis extension of the asbestos categorisation (inserted 2022) and the art. 12 rule that only the employer assesses professionalism. Neither art. 11 nor art. 11bis is a condition of the art. 12 action recorded in /action.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into (a) art. 11 task list, (b) art. 11bis, (c) art. 12; or move arts. 11 and 11bis out of /conditions into separate claims.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Maintenance: the agreement says \"minstens categorie III (te bepalen door de onderneming naar gelang de bekwaamheid)\" and likewise for the at-least-category-IV group; the record omits that the exact category above the minimum is set by the undertaking according to ability.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add \"(to be determined by the undertaking according to ability)\" to both \"at least\" groups.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d5b285dd64e15ecd5b38c1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2868f06c25eb3f900be961d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f713545b5b1871805a26fa26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e1aa2f4aacb1961feeb337",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f121f79560c13055d43ef34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5de34b6f9f8ab9ab550d87ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-962be97e12d8f45b9f0182ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca6dbb4d9fe132dc1a568a3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56e50e519d099be439f396ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e7cdf1ddc1ea52ae0cf3913",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7c24ccf32523a0794b6c081",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b3f3f55c4cf977d0fece055",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 13 foremen +20%; context only"
+        },
+        {
+          "passageId": "p-4450e199c96195c8fbfb7918",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 14 team leaders +10%; context only"
+        },
+        {
+          "passageId": "p-217e707b42c30b48cca0c5cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d3c72d6230f9f5f9e269a01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9275227a0b851ddee03343ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30efff3526f54986a3bf4401",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d62e17a1c752ed7f0b250e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db02e47b4ea6e71e7522cf8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e179d7d73ca70c0243586f34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ea26f519e1685aa3a5966e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24216094460bde8cffb9b40e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f55e6a8b622e2d2ada6db90b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ed1494b280638212ee21ad5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f2e07555a145042635f2497",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edac956af605e33e22b2572b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa3f24ea4fc3ae1b631f8777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b99871078c21f47b7dc24b1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0fc211e347dba439be36ab2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4962b864d41cbe12267d8ccc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3355ff245fb9072e9d36945",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d9494253d6f689d89c7d723",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36b75fa9459c564933688621",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to agreement 123570 after 2022 not searched (disclosed)",
+        "Gazette notice of deposit of agreement 172483 (needed for art. 26 position 1-21 December 2021; disclosed)"
+      ],
+      "notes": "Art. 32 application checked: decree of 14 October 2022 published 22 December 2022, so retroactivity limited to 22 December 2021; correctly stated. Art. 11 list checked against the deposited bilingual text, NL/FR divergence (transportbanden / passerelles) correctly preserved."
+    },
+    {
+      "propositionId": "lk-b3476447-3ee5-414e-889f-2e1d11ea7fcf",
+      "inputSha256": "78bd9b12c38cfa2e515b439cfbbda0d1a0b3ea56e07372b6652a30bca006eb2f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "Regime B dates 29-31 December are claimed without a quote (the record says so). The passage p-035ec41ab0312403a353a835 does list them; verified in this review.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Extend e9 to cover the full regime B list.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/limitations/0",
+          "explanation": "Content overlaps lk-f6b5eca5-515e-4c34-9d55-065ee539f3e6 (same dates from the deposited agreement); this record adds the binding-decree status, so it is not a pure duplicate.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ce1eef9587b705d2cb86c02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca6ad86ad4b9023c526ab096",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46f9a1f20e8aa686bf6380fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0920d4583f58b258014450e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abddc378476a2135ce324f22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36804b13844d9867194b24b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-035ec41ab0312403a353a835",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a719c7fa7b86700863a2363",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 4 (new art. 2/1) opt-out procedure; covered by lk-05eeba3d"
+        },
+        {
+          "passageId": "p-c6c7fdb63a753135a21b9d90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd4a6679fe7e0795e1d0a49a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9c76f696e1c979aa01c24ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36a9cc3e736c8903030147ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19f2f7ead8f9f0179d7e85e1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5 (new art. 2/2) Brussels; covered by lk-5c39045c"
+        },
+        {
+          "passageId": "p-37886b99f618efb80ac3e3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b10d7b922e4e22a2a1200b1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fcc032c697a727b762ac196",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Dates, regions, scope (employers, manual workers, agency workers and agency) and the art. 32/33 application (binding 1 January to 31 December 2026, publication 17 March 2026 within one year) verified. The open point on pre-publication choice deadlines is properly bounded."
+    },
+    {
+      "propositionId": "lk-beeeaf8e-832c-4e0d-afe2-508c519f9396",
+      "inputSha256": "949b7775b647925479b89228bc074b99a0dd7eb11c90a095374ee395e2588398",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The 2023 paragraph also requires that workers serving customers on Saturday in undertakings that actually deliver on Saturday receive at least the category II wage. That obligation reaches the very workers this proposition covers (customer service), not only delivery staff; it is only mentioned in a limitation and the context condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e24", "e25", "e26"],
+          "proposedCorrection": "State in the context entry that the category II minimum applies to customer-service workers in undertakings that actually deliver on Saturday, from 1 July 2023 (pointing to lk-8d11ab0d).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "INFO",
+          "path": "/action",
+          "explanation": "The compulsory Saturday rest derogated from stems from art. 8 of the 2005 agreement and the Act of 6 April 1960; neither is cited. Not material to the claim.",
+          "resolution": "OPEN",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cbb77b635638f7e296100605",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-185983b95ce1a685f9468f56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcbce402e73e173f235012f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c3d1b2fc7316ae46e927bf6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85244ef82725765788e7f837",
+          "outcome": "CONTEXT_ONLY",
+          "note": "2023 CAO art. 4 (art. 53bis, students on Saturday); not relevant"
+        },
+        {
+          "passageId": "p-05855a55006c11c994b3134c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-149e2b740d8f833b8d880bba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23b8e09ba284f61f6ec9d16d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-322805a475836fc11b80d51f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737de68523fec37119a5d17e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2031ebc62fea449af640983d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a835917f8a3f460e8d2d99c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Original 2005 wording of art. 54 not re-read in this review (comparison claim in limitations relies on lk-292aa63b)",
+        "Joint Committee authorisation form and decision practice (not in archive; disclosed)"
+      ],
+      "notes": "Modality (may derogate), cumulative conditions (worker agreement AND committee authorisation), request route (signatory employer organisation OR the undertaking directly, special form), compensatory rest options and the art. 32 binding date (decree published 20 August 2010, agreement 1 October 2009, within one year) verified."
+    },
+    {
+      "propositionId": "lk-d34bac4b-b743-4711-85e7-5a7f6b3d92f7",
+      "inputSha256": "dfb66a9068d2c3d52382398a8801ebb81c0ba798db635adc9154fe35938560e5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 12 of the same royal decree (neighbouring passage p-f41ecba157036ea9c8edd5b4) reduces the art. 10 and 11 criteria on turnover, executed works and number of type B workers and managerial staff by 30% for recognition in categories U and V and subcategory D 23, and additionally reduces the art. 10 equity criterion by 50% for D 23. The record leaves exceptions empty and presents the equity and turnover figures as universal.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception: categories U, V and D 23 - turnover, references, type B workers and managerial staff reduced by 30%; D 23 - equity also reduced by 50% (art. 12).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "\"for class 8: 83 workers type A, 44 type B, 15 managerial staff\" can be read as cumulative. The table gives alternative worker columns: type B (44) applies only to recognitions in the categories listed (D 17, K 3, L, L1, L2, M, M1, P2-P4, S, S1-S4, T3, T4, T6), type A (83) to all others; managerial staff (15) is required in both cases.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Rephrase: \"class 8: 83 workers (type A categories) or 44 workers (type B categories listed in art. 11 para. 2), plus 15 managerial staff in either case\", and list the type B categories.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The solvency test also applies, under art. 10 para. 2, 3, to limited-liability companies relying on art. 3 para. 1, 2 of the Act of 20 March 1991, assessed at the time the tender is submitted and compared with their previous registration where no first recognition exists. The condition limits it to revision.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the tender-time application of art. 10 para. 2, 3; also record that a decline of more than 20% lets the Minister order an accountant or auditor review rather than automatically ending recognition.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "The reference-works table (for example class 2: 2 works of EUR 89,000 or 3 of 55,000 or 4 of 37,500 or 5 of 27,500, excl. VAT, executed in the last eight years) is in the cited passages but not recorded, while the title says technical capacity is assessed on references. The definition of equity (less sums owed by partners/directors for limited-liability companies; all assets for sole traders) is also omitted.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the reference table (or at least its structure and the eight-year window, excl. VAT) and the equity definition.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2267a783a5387a297e33beb2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 9 commission votes; not relevant"
+        },
+        {
+          "passageId": "p-991aabcc274b5d85206b8657",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b43ec6483768986c7668bf80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f3bc6fe386ac8ccabcaa4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa4d357d8a2faa7c77459706",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d749153910f0e92d4a2fbfba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d0487ab2ecf8a6a64e4081f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f41ecba157036ea9c8edd5b4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 12 reductions for U, V, D 23: omitted exception (finding f1)"
+        }
+      ],
+      "unreadSources": [
+        "Amendments to the royal decree of 26 September 1991 after 26 April 2024 (archive date) not verified",
+        "Act of 20 March 1991 art. 3 and art. 18 not read in this review"
+      ],
+      "notes": "Equity and turnover figures for classes 2 and 8, the solvency thresholds 21.7% / 14.3% and 20% decline, the formula and the semester definition match the text."
+    },
+    {
+      "propositionId": "lk-e8d59948-85fa-4a49-b327-117f35ca8130",
+      "inputSha256": "1dc375e83badbff2af68d179fa222bd7b5ab5d4711333a0fb17b5cecf0571271",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "For annual wages between the two thresholds the clause may apply only to functions designated by a joint-committee CAO, but art. 65 para. 2 adds a fallback: where no such CAO exists because the joint body does not function or no agreement was reached after a failed conciliation, the functions may be designated at company level by agreement between the employer and the representative unions (with the commission of good offices on persistent disagreement). Above the upper threshold the clause is valid except for functions excluded by a joint-committee CAO (or at company level by the same procedure). The record states only \"only for functions designated by a joint-committee agreement\", which wrongly implies that without a sector CAO no clause is possible in the middle band, and it omits the CAO exclusion above the upper threshold.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add the company-level designation fallback for the middle band and the CAO (or company-level) exclusion above the upper threshold.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The geographic limitation (places where the worker can really compete, never beyond the national territory, art. 65 para. 2, condition 2) is claimed without a quote; it is in passage p-e7e3fe1de06796c2fbc7a4c4.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a quote for condition 2.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The basis of the minimum compensation (gross wage of the month before the end of employment; variable part: 12-month average) and the court powers in /quantities/1 (reduction at the worker's request; higher damages at the employer's request with proof of damage) are claimed without quotes; both are in passage p-e7e3fe1de06796c2fbc7a4c4 and were verified in this review.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e9"],
+          "proposedCorrection": "Add quotes for the compensation basis and spell out the two court powers instead of \"the court may adjust\".",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f4",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The upper threshold is indexed too (EUR 66,441 from 1 January 2016 in the archived notes); the record gives the indexed value only for the lower threshold.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add the archived indexed upper threshold (EUR 66,441 from 1 January 2016) and keep current values marked as not verified.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb0232a8c155288ce2e38827",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3658082d7645ea8e83eb21e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa025020104bb5b9697c95c4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 65 para. 2 index notes, commission of good offices and above-upper-threshold rule; source of finding f1"
+        },
+        {
+          "passageId": "p-e7e3fe1de06796c2fbc7a4c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bf5409d86120884f90aaa59",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Footnote W 2013-12-26 (first six months, in force 1 January 2014)"
+        }
+      ],
+      "unreadSources": [
+        "Current indexed thresholds (published separately, not in archive; disclosed)",
+        "National CAO of 12 February 1970 on the derogation clause and any PC 124 CAO designating functions (not read)"
+      ],
+      "notes": "Base thresholds, the four validity conditions, written form on pain of nullity, the 15-day waiver, the cases without effect and the double repayment on breach match art. 65."
+    },
+    {
+      "propositionId": "lk-2dcfed51-34cc-4c25-b9a4-a6b398bff6ec",
+      "inputSha256": "78b7d903b2c455337ac0aeb6427abb38ef53faf1402ea2862d200adb31bf8a95",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The record rests only on the FOD WASO posting sheets (guidance) although the binding agreements are archived. The sheet text reproduces art. 11 of the PC 124 working-conditions CAO of 13 October 2011 (106851), whose chapter 3 was replaced from 1 July 2014 by the worker-categories CAO of 12 June 2014 (123570, art. 15); the rule is now art. 10 of that 2014 agreement (identical wording, read in legal-sources/pc124-cao-2014-06-12-worker-categories.pdf, page 7), made generally binding by the royal decree of 10 April 2015. The limitation also mislabels 106851 as a \"special-work CLA\".",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "proposedCorrection": "Do not keep this guidance-only record as the authority; rely on the binding text (2014 CAO art. 10 with the 2015 binding decree), as lk-d22cf733 already does.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "Verified duplicate: lk-d22cf733-6e6a-4910-9623-c402562fd82d (RESEARCH_REVIEWED) states the same joinery rule (discretionary supplement on the category III wage, first moulders at least 10%) from the 2011 and 2014 agreements and the binding decree, and also covers marble, stone cutting and painting. This record adds only the posting-sheet translation comparison.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Merge into lk-d22cf733 (move the EN/FR/NL sheet comparison into its limitations as guidance context) and record the merge edge.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "\"first millers may be entitled\" follows the sheet; the agreement uses \"kunnen evenwel recht hebben\" / \"peuvent avoir droit\", whose force (entitlement subject to qualifying as first miller vs. discretionary) is not explained; lk-d22cf733 uses \"first moulders\" for the same term (\"toupieurs\").",
+          "resolution": "OPEN",
+          "proposedCorrection": "Align terminology with lk-d22cf733 when merging.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "successorIds": ["lk-d22cf733-6e6a-4910-9623-c402562fd82d"],
+      "passages": [
+        {
+          "passageId": "p-7dea1eff90987b8f87f8804f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2ad57b0bf83df9a11db3621",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab2d696b6c32661e6a9302ee",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Special-work allowances; not relevant to this claim"
+        },
+        {
+          "passageId": "p-f7b9c11f4cdc795d4be71d6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-787f9032cfdcf1d377d914ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54741bc3473ecff206aaf3a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18eebf43e349d77f253fba54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96d4ca69b9258b6768cb1cc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efbf655ea85b73a369b7dbd2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 10 April 2015 not re-read in this review (relied on lk-d22cf733 and packet of lk-123d339b showing it reproduces agreement 123570)"
+      ],
+      "notes": "Substance of the rule is right (discretionary supplement, amount set by employer, category III basis, first millers at least 10%); the defect is authority/currency and duplication. Read deposited 2011 CAO (art. 11 in chapter 3, art. 35) and 2014 CAO (art. 10, art. 15) via pdftotext."
+    },
+    {
+      "propositionId": "lk-b56a2de0-16ba-4801-89d3-55f963a84f4c",
+      "inputSha256": "52a7a355aee0720988847cd39fbe091f2a662c4e22b6bbb0f094e648b43a7279",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The binding agreement (PC 124 CAO of 22 December 2005 on working-time organisation, archived as pc124-cao-2005-12-22-working-time, read in this review) makes the 10-hours regime available only after the employer has acceded to the sectoral regime by the procedure of chapter 6 (art. 35: accession deed or collective accession agreement with the schedules, arts. 39-43, for one or two 12-month application periods), requires the workers concerned to have an open-ended or specific-work contract (art. 36), requires the undertaking to maintain its employment level (art. 38), sets a minimum 6-hour working day when compensation is by shorter schedules (art. 32 para. 1) and grants one rest day per eight extra hours within the 12-month period on bad-weather or work-shortage days (art. 32 paras. 2-3, art. 33). None of these prerequisites is recorded; conditions only mention keeping the 40-hour week.",
+          "resolution": "OPEN",
+          "missingSource": "pc124-cao-2005-12-22-working-time arts. 32-43 (archived, not cited)",
+          "proposedCorrection": "Add the accession prerequisite (art. 35 and chapter 6), arts. 36 and 38, and the art. 32-33 compensation rules, citing the deposited agreement; or record them in linked propositions and reference them here.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "All evidence is from the FOD WASO posting sheets (guidance), although the agreement itself is archived; the sheet omits the conditions above. The binding status of the 2005 agreement (royal decree) is also not established in the record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Cite arts. 8 and 29-31 of the deposited agreement and its binding royal decree (if archived); keep the sheets as secondary context.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "kind is \"obligation\" while the action is a permission (\"may raise or reduce\").",
+          "resolution": "OPEN",
+          "proposedCorrection": "Use a permission/regime kind, or phrase the obligation (keeping the art. 8 average) as the main claim.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 30 para. 2 states that the daily credit rule does not affect availability time under art. 4 of the agreement; not recorded.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add as context.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-da3dbf7067a2ca7d7b5ae579",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Sheet art. 17 flexible week; other regime"
+        },
+        {
+          "passageId": "p-9f688e26c6ad8890ce8c5ea4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50c950197b287f50c2095d01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afb5d42a67e82e6107950112",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a502d562ab7c505c465b95e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f38561865cc3f8c9e2292f7",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Sheet art. 36 (permanent or specific-work contract): omitted condition, finding f1"
+        },
+        {
+          "passageId": "p-665597977d7471965d2d5ac3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35e4603c87c5157d6b229449",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9b75eb3e8ded3757a55f497",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ba438682406ab48d0d7db07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9553004d5caf4c863aec10a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2e43ae1d2295adba987bc37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc67f0cd88a8e268bc2e5632",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d3a0bd4218819a87a401e4f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Binding royal decree for the CAO of 22 December 2005 (78810) not located or read",
+        "Amendments by CAOs of 12 June 2014 and 26 June 2023 to arts. 29-43 not checked"
+      ],
+      "notes": "Figures (up to 10 hours a week, up to 2 hours a day Monday to Friday, 40-hour art. 8 week) confirmed in the deposited agreement (arts. 8, 29-31), so the \"up to\" reading is right; the defect is missing prerequisites and authority."
+    },
+    {
+      "propositionId": "lk-06622683-8fe8-435f-9497-52d3f0bf22d9",
+      "inputSha256": "f7bde201bdccb0afdb14377299f060e837c5b4bc47371ba6f166774ff27bfd6b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The one-Sunday-in-two limit of art. 32 para. 3 applies \"in geen geval\" (in any case), including work authorised by the King under para. 2; it is a further restriction with its own authorisation route, not an exception. Recording it under exceptions together with the King's power blurs that.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Move the para. 3 limit to conditions (applies in all cases unless the official gives prior authorisation) and keep only the para. 2 royal power as an exception.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "\"Young worker\" is not defined in the record (definition elsewhere in the Labour Act); the title also omits \"additional rest days\" from the restricted work list.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a reference to the statutory definition of young workers and mention additional rest days in the title.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5159e3ed5a47f964ed97d39d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 31 8h/40h limits for young workers; context only"
+        },
+        {
+          "passageId": "p-267d9e455235e379c9137f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4ab5a3e7943bd6840216d67",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 33 catch-up rest; context only"
+        }
+      ],
+      "unreadSources": [
+        "Labour Act arts. 12 and 26 and the definition of young workers not read in this review (disclosed for arts. 12 and 26)"
+      ],
+      "notes": "Extra rest day adjacent to Sunday, the closed list of cases (arts. 12, 3 and 4, and 26), written notice within three days, the royal power limited to Sunday and holiday work, and the one-Sunday-in-two limit verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "pdftotext -layout legal-sources/{pc124-cao-2014-06-12-worker-categories,pc124-cao-2011-10-13-conditions,pc124-cao-2005-12-22-working-time}.pdf",
+      "result": "PASS",
+      "detail": "Text extracted to scratchpad to read binding CAO wording not in the packets"
+    },
+    {
+      "command": "python3 -c protocol.validate_result(<result file>)",
+      "result": "PASS",
+      "detail": "Result schema validation before hand-off"
+    }
+  ],
+  "effort": {
+    "wallSeconds": 268.0
+  },
+  "notes": "Initial review by Opus, independent; other reviewers' results and earlier second-opinion reports were not read. Dispositions: PASS 6, CORRECT 3, MERGE 1."
+}

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-3a3c004a-b05d-4661-81bb-0c73395f029a",
+  "kind": "deadline",
+  "title": "Royal decree of 19 March 2013 on the sustainable use of plant protection products, art. 34 §§ 2 and 7 (Justel text updated to 1 July 2025): the holder of a phytolicence reports to the FPS Public Health within twenty calendar days any change of the data of the application (identity, age, residence, where applicable the company for which the holder works and the profession)",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "plant-protection-sustainable-use-royal-decree-2013-03-19",
+      "sourceSha256": "4ea7f5119683aabc47593766e944767f9b91450834105dabebbcc9ff6a709161",
+      "passageId": "p-e17c5e617a4b56cb2cc30fa5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De houder van een fytolicentie deelt elke wijziging van de in paragraaf 2 bedoelde gegevens binnen twintig kalenderdagen aan de Federale Overheidsdienst Volksgezondheid, Veiligheid van de Voedselketen en Leefmilieu mee;"
+    },
+    {
+      "id": "e2",
+      "sourceId": "plant-protection-sustainable-use-royal-decree-2013-03-19",
+      "sourceSha256": "4ea7f5119683aabc47593766e944767f9b91450834105dabebbcc9ff6a709161",
+      "passageId": "p-e17c5e617a4b56cb2cc30fa5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de benaming en adres van de onderneming waarvoor de aanvrager de bedrijvigheid uitoefent waarvoor hij een fytolicentie vraagt of voornemens is deze bedrijvigheid uit te oefenen, in voorkomend geval;"
+    },
+    {
+      "id": "e3",
+      "sourceId": "plant-protection-sustainable-use-royal-decree-2013-03-19",
+      "sourceSha256": "4ea7f5119683aabc47593766e944767f9b91450834105dabebbcc9ff6a709161",
+      "passageId": "p-e17c5e617a4b56cb2cc30fa5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "de identiteit, leeftijd en woonplaats van de aanvrager;"
+    },
+    {
+      "id": "e4",
+      "sourceId": "plant-protection-sustainable-use-royal-decree-2013-03-19",
+      "sourceSha256": "4ea7f5119683aabc47593766e944767f9b91450834105dabebbcc9ff6a709161",
+      "passageId": "p-e17c5e617a4b56cb2cc30fa5",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "het beroep van de aanvrager, in voorkomend geval."
+    }
+  ],
+  "actor": {
+    "text": "The holder of a phytolicence.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Report every change of the data referred to in art. 34 § 2 to the FPS Public Health within twenty calendar days.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "The data of art. 34 § 2: identity, age and residence; where applicable the name and address of the company for which the holder carries out or intends to carry out the activity; where applicable the profession.",
+      "evidenceIds": ["e2", "e3", "e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Within twenty calendar days; the text does not say from when the period runs (the change itself is the natural reading, not stated).",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Twenty calendar days.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Quoted from the Justel consolidation of the royal decree of 19 March 2013 on the sustainable use of plant protection products and adjuvants (source plant-protection-sustainable-use-royal-decree-2013-03-19, Dutch, text updated to 1 July 2025). Justel pages carry no version dates, so the check reports this proposition as UNDATED. The copy also holds 'TOEKOMSTIG RECHT' versions of art. 2 and art. 9/1 from the royal decree of 3 June 2025 (in force 1 January 2026: a definition of sprayers subject to inspection and a 75% drift-reduction minimum); they do not change the articles quoted here, and amendments after 1 July 2025 were not verified.",
+    "Consequence: under art. 39 § 2 the delegated official may withdraw the licence or give a warning where there are indications that art. 34 § 7 is not complied with; see lk-431c47ac-671b-4d0b-ae3c-94c8781f690e.",
+    "Not triggered: a change of data not listed in art. 34 § 2 (for example a new site) does not need to be reported under § 7. A worker who changes employer changes the company data where it was given.",
+    "For Flie: when a worker with a recorded phytolicence leaves or joins the company, an office note could remind the company that the holder reports the change; Flie reports nothing to the FPS.",
+    "LR5 improvement 2026-12-11: split from the compound record lk-58bc14d4-fb5c-4cf5-8f41-123d68f6c22d, which two independent reviews found joined eligibility, validity and renewal, change reporting and withdrawal, with different triggers and actors. This record states the duty to report changes within twenty calendar days (art. 34 § 7); the original keeps its text, evidence and history.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-58bc14d4-fb5c-4cf5-8f41-123d68f6c22d",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor for the duty to report changes, which the original stored as timing of the application duty."
+    }
+  ],
+  "review": null
+}

@@ -1,0 +1,360 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-10744219928e66e6a8b66ae5",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-imp-1074",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0309d534c109434f55d77dba671919c9a5d4946f",
+  "startedAt": "2026-12-10T22:12:24Z",
+  "completedAt": "2026-12-10T22:18:55Z",
+  "assigned": [
+    "lk-5b923548-3f7a-429d-93fc-27cbe04083f9",
+    "lk-bade9f6a-1460-4914-b2c1-3890a9550667"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5b923548-3f7a-429d-93fc-27cbe04083f9",
+      "inputSha256": "2c1bd1ff491323ebd67b22004598fc88d3bdc17b2400fb6cfe9b40f2a3616f4e",
+      "outputSha256": "37bde3b5547a969f37dbb9dc458fb631f987a8e456deca46ac1f08e9058a93e3",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Compound: two actors with separate duties (social insurance funds must report open debts within five working days, § 3; RSVZ manages the database, notifies, lists and delists, §§ 2 and 4) plus the principal's/contractor's right to check (§ 5) and retention (§ 2). § 4 has already been replaced separately (Programme Act 30 May 2026 art. 142, in force 11 June 2026) while § 3 was not, showing these are independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e6"],
+          "proposedCorrection": "Split into (a) funds' five-working-day reporting duty (§ 3); (b) RSVZ notice, fifteen-calendar-day listing and delisting (§ 4 as replaced in 2026); keep the database/retention and the § 5 check right as context or a separate entitlement proposition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-d5c2dd93-8b00-4ae4-9c76-e7c907ad545b (funds' five-working-day reporting, § 3), lk-2db04352-87d9-4450-ab73-014b4bb1a78b (RSVZ's notice, fifteen-calendar-day listing and delisting, §§ 2 and 4 as replaced in 2026) and lk-00229757-866c-4d48-a32f-7686e41437c6 (principal's and contractor's check right, § 5). Retention (§ 2) was already recorded in lk-83e47a15. Each successor has a SPLIT_FROM edge; the original has lifecycle SPLIT, its review set to null.",
+          "resolutionEvidence": [
+            "p-0816f0ee3c579c91e09a22ad",
+            "p-14a69a76698aa81f86c18665",
+            "p-128cadafd96d426933a3f9ca",
+            "p-a8382f1f93e77579d87b517e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "[Opus a f2] All evidence quotes the 2023 amending article, not the current consolidated royal decree no. 38 art. 15/1 which is archived (royal-decree-38-1967, p. 14: art. 15/1 inserted by the Act of 22 December 2023 art. 65, in force 1 July 2024; § 4 replaced and §§ 5-6 repointed by the Act of 30 May 2026 art. 142, in force 11 June 2026). The condition 'using the paragraph 2 data' is stale: current § 5 says 'de gegevens bedoeld in paragraaf 4', and the listing database is now 'een voor het publiek toegankelijke gegevensbank die bewijskracht heeft voor de uitvoering van de in § 6 bedoelde verplichting'. The 1 July 2024 entry into force is not stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Cite royal-decree-38-1967 art. 15/1 (p-128cadafd96d426933a3f9ca for § 4, p-a8382f1f93e77579d87b517e for § 5 and the §§ 2-3 passages) as primary evidence with version dates (from 1 July 2024; § 4 wording from 11 June 2026), update the § 5 condition to the paragraph 4 data and evidential-value database, and keep the 2023 text as historical evidence only.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "The successors quote the consolidated royal-decree-38-1967 art. 15/1 (§§ 2-5) and record in legalValidity its entry into force on 1 July 2024 and the replacement of § 4 and the repointing of § 5 from 11 June 2026 (Justel notes 1 and 2). The check right now rests on the § 4 data and the database with evidential value for § 6. The original keeps the 2023 quotations as history, with a dated limitation that its 'paragraph 2 data' condition is superseded.",
+          "resolutionEvidence": [
+            "p-128cadafd96d426933a3f9ca",
+            "p-a8382f1f93e77579d87b517e",
+            "p-0816f0ee3c579c91e09a22ad",
+            "p-d1fd1bc5f33efbce48d7361d"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f3] 'Purpose stated' is not a condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move the purpose to the action or limitations.",
+          "rootCause": "OTHER",
+          "resolutionNote": "No successor states the purpose as a condition; lk-00229757-866c-4d48-a32f-7686e41437c6 states the § 5 purpose in its action.",
+          "resolutionEvidence": ["p-a8382f1f93e77579d87b517e"]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "[Opus b f2] All evidence quotes the 2023 enacting text, whose §§ 4-6 were replaced by the Programme Act of 30 May 2026 art. 142. The consolidated royal-decree-38-1967 art. 15/1 (pdf p. 13-14: § 2 'maximaal vijf jaar', § 4 'vijftien kalenderdagen' and the public database 'die bewijskracht heeft voor de uitvoering van de in § 6 bedoelde verplichting') confirms the claims but is only cited in limitations. Condition 2 also cites the 2023 '§ 4' wording (e6) while stating the corrected § 6 meaning.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Add evidence from royal-decree-38-1967 art. 15/1 § 2 (p-14a69a76698aa81f86c18665), § 4 (p-128cadafd96d426933a3f9ca) and § 5 (p-a8382f1f93e77579d87b517e) for the current wording, keeping the 2023 quotes as history.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Same as the currency finding of review a: the successors cite § 2 (p-14a69a76…), § 3, § 4 (p-128cadaf…) and § 5 (p-a8382f1f…) of the consolidated decree; the 2023 quotations remain history in the split original.",
+          "resolutionEvidence": [
+            "p-14a69a76698aa81f86c18665",
+            "p-128cadafd96d426933a3f9ca",
+            "p-a8382f1f93e77579d87b517e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-23d186a4b7dc169a2794c7f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b42e1df68b467648f98073f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79932ee0d71129741260fe12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-094699b71f8780533071e873",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a69a76698aa81f86c18665",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0816f0ee3c579c91e09a22ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree no. 38 art. 20, § 1, fourth paragraph, c) (referred to by art. 15/1, § 3; not in the archived extract)",
+        "Belgian Official Gazette originals and amendments of royal decree no. 38 published after 1 June 2026"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-10: split into three successors on the consolidated royal decree no. 38; original kept as the 2023 enacted wording.",
+      "successorIds": [
+        "lk-d5c2dd93-8b00-4ae4-9c76-e7c907ad545b",
+        "lk-2db04352-87d9-4450-ab73-014b4bb1a78b",
+        "lk-00229757-866c-4d48-a32f-7686e41437c6"
+      ]
+    },
+    {
+      "propositionId": "lk-bade9f6a-1460-4914-b2c1-3890a9550667",
+      "inputSha256": "5c0bae9d8d9eee2e5850e1c9b82fee517f59120e0e37cc6ecf23359b294b088b",
+      "outputSha256": "fea48115225aa3b547b13541b7d7777882ffab3fe9683e878d46cc21295685d7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f1] The quantities and timing state, without qualification in the field, content no longer in the law: the EUR 150 per inaccurate item, the fifteen-day report of a cancelled subcontractor intervention and the duty to report each subcontractor's start and end dates. The archived consolidated art. 30bis § 7 (social-security-act-1969.html) now reads 'De aannemer licht de voormelde Rijksdienst in over de begin- en einddatum van de werken' and the cancellation sentence ends '[1 ...]1'; the proposition's own limitation records § 8's third paragraph as removed. A P0 obligation-kind record that carries repealed amounts in its structured fields can be read as current.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e7", "e9"],
+          "proposedCorrection": "Replace with a proposition on the current consolidated art. 30bis §§ 7-8 and 10 (social-security-act-1969 p-d256381376ae461ceb970f84 and following) and keep this one only as a historical record of the 2013 bill annex, with every repealed item (EUR 150, fifteen days, subcontractor intervention dates) marked historical in the field text.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Bounded historically: lifecycle HISTORICAL; legalValidity.applicationUntil 1 April 2014 (exclusive) with evidence from the consolidated art. 30bis note 1 (Act of 23 December 2009, art. 67) and the current § 7, third paragraph; the title, action, timing and quantities mark the EUR 150 sum, the fifteen-day cancellation report and the subcontractor dates as historical. The current law was already recorded atomically from the consolidated text (lk-9f3491da, lk-f33dfd11, lk-ad4c56da, lk-e95ab155, lk-3dcb2224, lk-7368c528, lk-d759add6), so no duplicate successor was created; they are named in a limitation. No SUPERSEDES edge is claimed because those records were not written as its successors and were outside this improver's scope.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "p-d256381376ae461ceb970f84",
+            "p-424476065e5497d5fae724d0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] Compound record: contractor's declaration duty, subcontractor's written-notice duty (different actor), sums due under § 8 (consequence), NSSO's copy duty and the § 10 exception in one proposition.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e1", "e3", "e8", "e10", "e11"],
+          "proposedCorrection": "In the successor, split the contractor's declaration duty, the subcontractor's prior written notice and the § 8 sums; the NSSO copy duty is not a condition and belongs in context.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "The record is kept as one historical snapshot of the 2013 annex, which is how it is cited; it is no longer the place to read the duties. The current duties are already separate atomic records (contractor § 7 first paragraph lk-9f3491da; subcontractor § 7 second paragraph lk-f33dfd11; dates and cancellation lk-ad4c56da; NSSO copies lk-e95ab155; § 8 sums lk-3dcb2224 and lk-7368c528; § 10 lk-d759add6). The NSSO copy duty was moved out of the conditions.",
+          "resolutionEvidence": ["p-d256381376ae461ceb970f84", "p-424476065e5497d5fae724d0"]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f3] The NSSO's making copies available is a separate duty of the authority, not a condition of the contractor's obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Move to limitations or a separate record.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The NSSO's copy duty was moved from the conditions into the action, labelled as a duty of the NSSO and not a condition of the contractor's duty.",
+          "resolutionEvidence": ["e10"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] § 10 says the article 'is niet van toepassing op de opdrachtgever-natuurlijke persoon' who has works done for private purposes: it exempts the client, i.e. the client-side duties (liability, withholding). Recorded as an exception to a proposition whose actor is the contractor and whose action is the § 7 declaration, it reads as relieving the contractor of declaring works for private clients. The text does not say that, and RSZ guidance (rsz-catena-chain-declaration-faq, cited in lk-03df5a3f) says works for a private natural person must also be declared. The consolidated § 10 has the same wording (social-security-act-1969 p-424476065e5497d5fae724d0 range).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Reword: '§ 10: the article does not apply to the natural-person client having works done exclusively for private purposes; on its wording this concerns the client, and it does not by itself relieve the contractor of the § 7 declaration (RSZ guidance: works for private natural persons must be declared).' Or move it to limitations.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "The § 10 exception now says the article does not apply to the natural-person client having works done exclusively for private purposes, that on its wording this exempts the client and does not by itself relieve the contractor of the § 7 declaration, and that RSZ guidance (not law) says such works must also be declared by the contractor (new evidence e12 from rsz-catena-chain-declaration-faq). The consolidated § 10 has the same wording.",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "p-d82cab9b44277444b636d4dc",
+            "p-424476065e5497d5fae724d0"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[Opus b f2] The contradiction note lists the removed EUR 150 sum and fifteen-day period, but not that the same Act of 23 December 2009 art. 67 (in force 1 April 2014) cut the reporting of subcontractors' start and end dates from § 7, third paragraph; the consolidated text reads only 'De aannemer licht de voormelde Rijksdienst in over de begin- en einddatum van de werken.' The note's 'the start and end dates' is ambiguous.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Add to the contradiction note that the current § 7 requires only the start and end dates of the works; the subcontractor intervention dates in the action were removed from 1 April 2014.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The contradiction limitation now quotes the current § 7, third paragraph (start and end dates of the works only) and says the subcontractor dates were removed by the same change in force 1 April 2014.",
+          "resolutionEvidence": ["e14", "e13"]
+        },
+        {
+          "id": "f6",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f3] The NSSO's duty to give FPS Finance and inspection services a copy of declarations is a separate duty of another actor, not a condition of the contractor's declaration.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Remove from conditions (or move to limitations as context).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Removed from the conditions; stated in the action as the NSSO's own duty.",
+          "resolutionEvidence": ["e10"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e52f69b4271fedc1af8cd3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f55f58892d764b66146247f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8033d8ae4f27258a43b5fad1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8258c512f0d239941dd8026b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76f4fe0a0de42ea6c5946337",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f8f03a2be305ce6318ae767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa45bc888d690c3544b6d9a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51f87849a6b8bfed755d8674",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f1a6b72d9902b3b0a5294fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a9f5a248ae3763f398aac1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09599c0e1ded748326109d49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3420b51f0b29b7a11ee99075",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9479f47d14636fdbf65f4e8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fdd0b396b8f19ae3dcacf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3639d2f20ab1e0aa6ba0ae78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d82cab9b44277444b636d4dc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "LR5 improvement 2026-12-10: bounded as a historical 2013 snapshot ending 1 April 2014; § 10 exception corrected; current law already recorded in existing atomic records."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "seconds": 10
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "FAIL",
+      "kind": "OTHER",
+      "detail": "7 problems, all on lk-04523751, lk-0f3b885e, lk-17dafe54, lk-43d6e13a, lk-6bb085be, lk-d0b4781e and lk-dcd39e1f, edited concurrently by another package's session whose result is not yet written; none on this package's records or successors."
+    }
+  ],
+  "effort": {
+    "toolCalls": 38
+  }
+}

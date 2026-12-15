@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-8ddf65e8-de23-420c-914b-9b010ff4e51e",
+  "kind": "prohibition",
+  "title": "Besluit Vlaamse Codex Wonen art. 5.194 (version from 1 July 2025): an occupant or landlord who received the renovation allowance under the chapter as in force before 1 July 2025 cannot apply for the same category of works for the same dwelling for five years from the application date, and invoices (or parts of invoices) already used for an allowance under this chapter or under Energiebesluit arts. 6.4.1/1 or 6.4.1/9 with an application before 1 July 2025, or under chapter 2, cannot be used again",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": ["REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-06b96f6f112cc5194a622f67",
+      "versionId": "1527425",
+      "versionStart": "2025-07-01",
+      "versionEnd": "",
+      "quote": "De bewoner of verhuurder die een tegemoetkoming heeft ontvangen conform de bepalingen van dit hoofdstuk, zoals van kracht voor 1 juli 2025, kan gedurende vijf jaar te rekenen vanaf de aanvraagdatum geen aanvraag doen voor diezelfde categorie van werken voor diezelfde premiewoning conform dit hoofdstuk."
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-06b96f6f112cc5194a622f67",
+      "versionId": "1527425",
+      "versionStart": "2025-07-01",
+      "versionEnd": "",
+      "quote": "Facturen, of gedeelten van facturen, die in aanmerking genomen zijn om een tegemoetkoming conform dit hoofdstuk van dit besluit, en artikel 6.4.1/1 van het Energiebesluit van 19 november 2010, zoals van kracht vóór 1 juli 2025, en artikel 6.4.1/9 van het voormelde besluit, te berekenen en waarbij de aanvraag is ingediend vóór 1 juli 2025, komen niet in aanmerking voor een tegemoetkoming conform dit hoofdstuk."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-06b96f6f112cc5194a622f67",
+      "versionId": "1527425",
+      "versionStart": "2025-07-01",
+      "versionEnd": "",
+      "quote": "Facturen, of gedeelten van facturen, die in aanmerking genomen zijn om een tegemoetkoming conform hoofdstuk 2, te berekenen, komen niet in aanmerking voor een tegemoetkoming conform dit hoofdstuk."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-housing-code-government-decree-2021",
+      "sourceSha256": "01d9554889bca15a26aac8f86c3900fd3ae304d146dd132df6383b6b23d1d32f",
+      "passageId": "p-f55f8f05f4b3dc44d80915cf",
+      "versionId": "1527424",
+      "versionStart": "2025-07-01",
+      "versionEnd": "",
+      "quote": "De categorieën van werken, vermeld in artikel 5.189, § 2, eerste lid, 1° tot en met 6°, die betrekking hebben op de premiewoning of de privatieve delen van de premiewoning, kunnen maar eenmaal worden aangevraagd in een periode van vijf jaar te rekenen vanaf de aanvraagdatum van de toegekende aanvraag voor dezelfde premiewoning door dezelfde bewoner of dezelfde verhuurder."
+    }
+  ],
+  "actor": {
+    "text": "Occupant or landlord applying for the renovation allowance; the invoices are those of the contractor.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "An invoice or part of an invoice already counted for an earlier allowance cannot support a new one, and the same category of works for the same dwelling cannot be applied for again within five years.",
+    "evidenceIds": ["e1", "e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "Applies to allowances under the pre-1 July 2025 rules and to invoices used with applications filed before 1 July 2025, and to invoices used for chapter 2.",
+      "evidenceIds": ["e1", "e2", "e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Five years from the application date of the earlier allowance; art. 5.193 sets the same five-year rule per category for applications under the current chapter.",
+      "evidenceIds": ["e1", "e4"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Archived Codex Vlaanderen consolidation of the Besluit Vlaamse Codex Wonen van 2021 (SHA-256 01d95548…); art. 5.194 is shown in its version from 1 July 2025 (version ID 1527425). Whether these versions are still in force on 9 December 2026, and any later amendment, was not verified.",
+    "Art. 5.193 (passage p-f55f8f05f4b3dc44d80915cf, assigned to batch P3-111) is cited only as context. Chapter 2 and Energiebesluit arts. 6.4.1/1 and 6.4.1/9 were not read here.",
+    "A contractor cannot know which of its invoices a customer has already used; Flie must not tell a customer that an invoice can still be used for a premium.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-106-110-review.md"
+    }
+  ],
+  "review": null
+}

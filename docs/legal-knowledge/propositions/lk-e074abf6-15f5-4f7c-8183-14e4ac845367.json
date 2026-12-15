@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-e074abf6-15f5-4f7c-8183-14e4ac845367",
+  "kind": "reference",
+  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) arts. 88-90: low-voltage connection installations meet Synergrid technical prescription C1/110 (equivalence between current and power of low-voltage circuit breakers) and C1/107 (general technical prescriptions for connecting a user to the low-voltage network), except its power-based connection rules which art. 73 covers; if art. 87 § 5 is respected a user can obtain at least 40 A at 230 V single-phase or the three-phase equivalent, except where a power limiter is placed under the ordinance, at the user's request or for flat-rate connections; connections are made single-phase as a priority and three-phase only exceptionally, convertible to 400 V without changing cables, protections or distribution boards",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": [
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-36746b90-b0ee-4a77-aa2a-efbe3ec886d7"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-4da9cfaae1d2284db8d83101",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 88. Les installations de raccordement répondent aux prescriptions techniques de Synergrid\nC1/110 intitulée «Equivalence entre l’intensité (du courant) et la puissance des disjoncteurs basse\ntension».\nLa prescription technique de Synergrid C1/107 \"Prescriptions techniques générales relatives au\nraccordement d’un utilisateur au réseau de distribution basse tension\" est d’application, sauf pour ce\nqui concerne les dispositions relatives au raccordement en fonction de la puissance, qui sont couvertes\npar l'article 73."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-fdf0c1b8704353f42e8f1438",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 89. Dans la mesure où les prescriptions visées à l’article 87, § 5, sont respectées, la capacité\nminimale de raccordement qu'un utilisateur peut obtenir est de 40 A en 230 V monophasé ou\nl'équivalent si le réseau est triphasé, sauf :\n- dans les cas où un limiteur de puissance est placé en vertu de l’Ordonnance ;\n- à la demande de l’utilisateur du réseau de distribution en raison de la nature de son\nraccordement ;\n- pour les raccordements auxquels est associée une puissance forfaitaire."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-5221fa68dabc6172703feb9d",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Art. 90. Les raccordements des utilisateurs du réseau de distribution sont prioritairement\neffectués en monophasé.\nExceptionnellement, les raccordements des utilisateurs du réseau de distribution sont effectués en\ntriphasés. Les raccordements effectués en triphasés sont, en tout cas, convertibles pour une tension\nde 400 V sans modification des composantes tels que les câbles, organes de protection, tableaux de\nrépartition, etc."
+    }
+  ],
+  "actor": {
+    "text": "Low-voltage network users and the electricians who prepare their connection and installation.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Low-voltage connection installations follow Synergrid C1/110 and C1/107; the user is entitled to a minimum capacity.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Minimum capacity applies only if the 10 m private-property limit of art. 87 § 5 is respected.",
+      "evidenceIds": ["e2"]
+    },
+    {
+      "text": "Three-phase connections are exceptional and must be convertible to 400 V without changing cables, protections or distribution boards.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "No minimum capacity where a power limiter is placed under the ordinance, at the user's request because of the nature of its connection, or for flat-rate connections.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Minimum 40 A at 230 V single-phase (about 9.2 kVA) or the three-phase equivalent.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "limitations": [
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
+    "The Synergrid prescriptions C1/107 and C1/110 are not in this source, and their applicable editions were not identified. The '9.2 kVA' equivalence is the one Brugel decision 136 attributes to art. 89.",
+    "Art. 90bis (400 V connections, separate proposition) qualifies art. 90.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-10",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": null
+}

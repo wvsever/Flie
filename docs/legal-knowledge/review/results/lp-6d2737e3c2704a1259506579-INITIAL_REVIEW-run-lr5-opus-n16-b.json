@@ -1,0 +1,494 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-6d2737e3c2704a1259506579",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n16-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "afac2c161dde726179252340f40caed576d55645",
+  "startedAt": "2026-12-11T01:30:41Z",
+  "completedAt": "2026-12-11T01:33:15Z",
+  "assigned": [
+    "lk-2854b3fe-092b-43b2-b0d8-8599fbce8693",
+    "lk-2cdf4ec4-be1e-4497-9e14-5b5df6c1d955",
+    "lk-2e634006-dfbf-4305-a627-793dff04b422",
+    "lk-2faf3176-51fd-49de-aea1-860f1411fcf1",
+    "lk-2ffc63c9-f3c4-4120-bfba-e40422c4a5f3",
+    "lk-33499f3f-cf77-478a-965e-f6251b246055",
+    "lk-36cf8ff6-4247-4299-a506-3d23fee72fc5",
+    "lk-3b5446c7-72ab-472b-8bcc-e0d87956cd3f",
+    "lk-3dfbee39-2b7e-4685-9df5-34ecc66199cb",
+    "lk-41b4413e-b2e0-4eb6-988c-dd250bb86702"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2854b3fe-092b-43b2-b0d8-8599fbce8693",
+      "inputSha256": "453f62656a77cf5b41c34c462b18806f25e6ede4a43e7f9934efeef6badf4c50",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-94cb15ee6fa1a523e8d43bef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2fc1327a56c258ea13bdc39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ba0eb4520ceea1dc8d2f0ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5878d45efb81396e09377eca",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Collective agreements (sector or National Labour Council) that would authorise a security deposit under art. 23, first paragraph"
+      ],
+      "attestation": {
+        "propositionSha256": "453f62656a77cf5b41c34c462b18806f25e6ede4a43e7f9934efeef6badf4c50",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 on employment contracts governs the contracts of manual workers and white-collar employees of a Belgian construction employer (art. 1), so this provision reaches such an employer where its stated facts occur.",
+        "blind": true
+      },
+      "notes": "Art. 23 and 23bis read in full; actor, CAO basis, deposit in the employee's name, 15-day term and six-month cap all match the text. Art. 24 checked as context."
+    },
+    {
+      "propositionId": "lk-2cdf4ec4-be1e-4497-9e14-5b5df6c1d955",
+      "inputSha256": "f30451c6f686f4ba9a555634f57f2249891b5086ca480cef2563b2963994dcba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 30bis § 2 protection omits that dismissal remains possible for reasons unrelated to the care leave (employer bears the proof) and that a breach costs a lump sum of six months' gross pay; the definitions of household member (cohabitant) and family member (spouse or legal cohabitant, first-degree relatives) are also not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add the exception 'except for reasons unrelated to the care leave, proven by the employer', the six months' gross pay lump sum, and the household/family member definitions, with quotes from p-9a274f2adab4901f1697823c.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32c9c58e199dddc19d845599",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a274f2adab4901f1697823c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5790a50c273391848dfa73b1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "NAR collective agreement no. 45 and the royal decree on leave for compelling reasons (duration, events, pay)"
+      ],
+      "attestation": {
+        "propositionSha256": "f30451c6f686f4ba9a555634f57f2249891b5086ca480cef2563b2963994dcba",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 on employment contracts governs the contracts of manual workers and white-collar employees of a Belgian construction employer (art. 1), so this provision reaches such an employer where its stated facts occur.",
+        "blind": true
+      },
+      "notes": "Ten-day minimum, five-day care leave counted against it, certificate without medical reason, prior notice and protection window match art. 30bis."
+    },
+    {
+      "propositionId": "lk-2e634006-dfbf-4305-a627-793dff04b422",
+      "inputSha256": "2d43a0262cc832fc4f8c3a8b07af03f16ef63ca0e7f4d4b9141713ec321f0d01",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 40 § 2, fourth paragraph, is not stated: a party that ends the contract in the first-half window without respecting the art. 37/2 notice owes pay equal to that notice period or its remaining part (not the § 1 indemnity). Art. 40 § 5 (employer breaching art. 40 of the Labour Act 1971) is also not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the exception: 'ending it in that window without the notice costs pay for the art. 37/2 notice period or its remaining part', quoting § 2, fourth paragraph.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-20783b362f9a378287671cab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4d34dbfd942098e8af3e421",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f9d561492d4dde211c469bc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2d43a0262cc832fc4f8c3a8b07af03f16ef63ca0e7f4d4b9141713ec321f0d01",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 on employment contracts governs the contracts of manual workers and white-collar employees of a Belgian construction employer (art. 1), so this provision reaches such an employer where its stated facts occur.",
+        "blind": true
+      },
+      "notes": "Indemnity cap (double the notice pay), first-half/six-month window with art. 37/2 notice, and first-contract-only rule for successive contracts match art. 40 §§ 1-4."
+    },
+    {
+      "propositionId": "lk-2faf3176-51fd-49de-aea1-860f1411fcf1",
+      "inputSha256": "be05e314abfbb441df1482fb01370a0f790f90fb66ecee9ee329c96ed507ae3c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The start window of two months after registration has an alternative for inter-country adoption (leave may start from the day after approval by the community's central authority, § 1/1, second paragraph), and the one-month written notice may be shortened by agreement (§ 3, first paragraph). Neither is stated; the 'exceptions' entry instead holds the non-renewal presumption of § 5, which is a separate protection, not an exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add the inter-country adoption early start and 'the notice term may be shortened by agreement' as exceptions with quotes from p-5790a50c273391848dfa73b1; move the § 5 non-renewal presumption to conditions or a separate claim.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9a274f2adab4901f1697823c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5790a50c273391848dfa73b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c0fc8ccebccaa5327cf0782",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feb3ba863fa5dda3151d40d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees fixing the adoption-leave benefit and any earlier entry into force of the additional weeks (art. 30ter § 1, third paragraph)"
+      ],
+      "attestation": {
+        "propositionSha256": "be05e314abfbb441df1482fb01370a0f790f90fb66ecee9ee329c96ed507ae3c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 on employment contracts governs the contracts of manual workers and white-collar employees of a Belgian construction employer (art. 1), so this provision reaches such an employer where its stated facts occur.",
+        "blind": true
+      },
+      "notes": "Six weeks, phased extra weeks (four from 2025, five from 1 January 2027 per the archived text), doubling, +2 weeks, notice, protection window and six-month lump sum match art. 30ter."
+    },
+    {
+      "propositionId": "lk-2ffc63c9-f3c4-4120-bfba-e40422c4a5f3",
+      "inputSha256": "7e2231e7b72459a074d4d400f4d967437008eff4015b206643a5b436edd24ebe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d9f49dd33ecdedb93741bc29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5aa786549355c6962400c34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-978a5b95cc3e44127acf5126",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7e2231e7b72459a074d4d400f4d967437008eff4015b206643a5b436edd24ebe",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 on employment contracts governs the contracts of manual workers and white-collar employees of a Belgian construction employer (art. 1), so this provision reaches such an employer where its stated facts occur.",
+        "blind": true
+      },
+      "notes": "The five grounds of art. 32 are correctly listed; the opening reservation for the general ways obligations end is implicit. Art. 33 (employer's death does not end the contract) checked as context."
+    },
+    {
+      "propositionId": "lk-33499f3f-cf77-478a-965e-f6251b246055",
+      "inputSha256": "2386c09c80e95dc68e1ad48f3b0ee0ead2d8428f80f5813bc6bb6065c51d3f85",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 131, second paragraph, adapts the art. 69 amount every year to the index of conventional wages for white-collar employees (third quarter); the archived Justel notes stop at EUR 66,441 from 1 January 2016, so that figure is not the current threshold. Art. 131, first paragraph, also counts commissions and variable earnings over the preceding twelve months. The limitation says the current amount is unverified but does not name the annual indexation basis.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State that the amount is indexed yearly under art. 131 and that EUR 66,441 (2016) is only the last archived note, not the current value; cite art. 131 (p-64839e5c2bc0c718cd0ff6dd) and add the post-2016 indexation notices to unread sources.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Limitation 'Article 13 was not read' is contradicted by the later review note and by evidence e4, which quotes art. 13.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Remove 'Article 13 was not read.' from the second limitation.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4cd7c04021223aecd74b5524",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9caaca4f9d198e00dbe85e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41a4f362b8056ac07e725614",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1402f477e596ee006c5045d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e900bc22f5372b9d493768e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08ecacc5661819c036aa87de",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annual indexation notices for the art. 69 threshold after 1 January 2016 (Belgian Official Gazette)"
+      ],
+      "attestation": {
+        "propositionSha256": "2386c09c80e95dc68e1ad48f3b0ee0ead2d8428f80f5813bc6bb6065c51d3f85",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 on employment contracts governs the contracts of manual workers and white-collar employees of a Belgian construction employer (art. 1), so this provision reaches such an employer where its stated facts occur.",
+        "blind": true
+      },
+      "notes": "Art. 69 conditions (above threshold AND day-to-day management or comparable division responsibility) and the art. 13 prohibition are correctly read. Relevance for construction workers is low (white-collar managers only)."
+    },
+    {
+      "propositionId": "lk-36cf8ff6-4247-4299-a506-3d23fee72fc5",
+      "inputSha256": "b6aa78e08788d7bee106f88587aebc02ff78936e373404e9b7e15b09c269c8bb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-97304b50e9d72a9b5122165e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0db8b87f75a395f4ba491d6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd67086c57570ba91f50d38d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Book XII, title 2, Code of Economic Law (qualified electronic archiving)",
+        "Act of 15 January 2018, arts. 11 and 18 (amendment of arts. 3bis-3ter, entry into force undetermined)"
+      ],
+      "attestation": {
+        "propositionSha256": "b6aa78e08788d7bee106f88587aebc02ff78936e373404e9b7e15b09c269c8bb",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 on employment contracts governs the contracts of manual workers and white-collar employees of a Belgian construction employer (art. 1), so this provision reaches such an employer where its stated facts occur.",
+        "blind": true
+      },
+      "notes": "Equivalence, voluntariness for both parties, archiving copy and five-year minimum match art. 3bis; Justel header confirms the undetermined-date amendment the limitation mentions."
+    },
+    {
+      "propositionId": "lk-3b5446c7-72ab-472b-8bcc-e0d87956cd3f",
+      "inputSha256": "ee70a994a5217550c3c31a45d98e3102b0fda69c083491982843b9f6333e71d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-48eab8d35c32d2956da2dc21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13de1ec00a8c82ac093a302b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d0dee33366a42aeb74f36e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Act of 24 December 2020 on associative work, art. 42"],
+      "attestation": {
+        "propositionSha256": "ee70a994a5217550c3c31a45d98e3102b0fda69c083491982843b9f6333e71d1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 on employment contracts governs the contracts of manual workers and white-collar employees of a Belgian construction employer (art. 1), so this provision reaches such an employer where its stated facts occur.",
+        "blind": true
+      },
+      "notes": "Art. 1 scope, non-statutory public staff and the associative-work exclusion (subject to its art. 42 conditions) are correctly stated."
+    },
+    {
+      "propositionId": "lk-3dfbee39-2b7e-4685-9df5-34ecc66199cb",
+      "inputSha256": "8fa4c9cc06d9ab9fce310f3d7e6dcfe97bcf5fb3180e6e08e3f7eb0a801cf767",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d4d34dbfd942098e8af3e421",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f9d561492d4dde211c469bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1be18e32f2bae2305d5db04",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Act of 5 September 2001, chapter V (outplacement)"],
+      "attestation": {
+        "propositionSha256": "8fa4c9cc06d9ab9fce310f3d7e6dcfe97bcf5fb3180e6e08e3f7eb0a801cf767",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 on employment contracts governs the contracts of manual workers and white-collar employees of a Belgian construction employer (art. 1), so this provision reaches such an employer where its stated facts occur.",
+        "blind": true
+      },
+      "notes": "Art. 41 §§ 1-4 correctly stated: last 26 weeks once or twice a week up to one working day, half a day before, outplacement whole notice, part-time pro rata."
+    },
+    {
+      "propositionId": "lk-41b4413e-b2e0-4eb6-988c-dd250bb86702",
+      "inputSha256": "40f5bf410112f3acc770c414cc0742d40c744717c846a8f1e5eaaa806fbd3a77",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says art. 31 § 2 was not read, but it is in the archived text: for other workers a certificate is due only if a CAO or work rules require it or the employer asks, also within two working days. The second exclusion of art. 119.1 § 2 (workers outside the 1968 CAO Act under a special telework regime set by the King) is also not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Replace the limitation with the art. 31 § 2 contrast (certificate always required for homeworkers, only on CAO, work rules or request for others) and add the second paragraph of art. 119.1 § 2 to the exception.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91c08314f3d6bf195d33da22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8def1398d6ac545da0060126",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c58bedfbb236ee45cc052851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ccaa28238a67ee0cf50909a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d98cca7e5a7e61bf7682dd8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc76265c08c8e65ebb78476e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["NAR collective agreement no. 85 on telework"],
+      "attestation": {
+        "propositionSha256": "40f5bf410112f3acc770c414cc0742d40c744717c846a8f1e5eaaa806fbd3a77",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Act of 3 July 1978 on employment contracts governs the contracts of manual workers and white-collar employees of a Belgian construction employer (art. 1), so this provision reaches such an employer where its stated facts occur.",
+        "blind": true
+      },
+      "notes": "Immediate notice, two-working-day certificate, CAO/work-rules derogation, force majeure, loss of wage for days before late delivery and the telework exclusion match arts. 119.1 and 119.9. Low construction relevance."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17,
+      "detail": "exit 0; no error lines; none of the ten propositions in the warnings"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6217 records, 128 edges: 0 errors, 1 unrelated warning, 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 26
+  }
+}

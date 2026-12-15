@@ -1,0 +1,601 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-10744219928e66e6a8b66ae5",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-1074-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0309d534c109434f55d77dba671919c9a5d4946f",
+  "startedAt": "2026-12-10T22:08:09Z",
+  "completedAt": "2026-12-10T22:11:21Z",
+  "assigned": [
+    "lk-03df5a3f-6303-4628-8b26-47e441be332f",
+    "lk-27387fb2-9c3e-4f88-895a-21e917e3ceeb",
+    "lk-5b923548-3f7a-429d-93fc-27cbe04083f9",
+    "lk-5c5995e8-9851-4725-b652-e0c9cc0cd6d6",
+    "lk-9b7519fb-0ca3-4803-9a2d-834b0406800b",
+    "lk-b1355821-143f-4629-9d53-10aeaf1b8eb7",
+    "lk-bade9f6a-1460-4914-b2c1-3890a9550667",
+    "lk-dc3e7770-1da7-412e-a45c-64d34b970251",
+    "lk-ee080b26-0863-4af3-a6da-350cefcdcb2e",
+    "lk-eea45eb7-203b-4829-be69-59c1fa108c52"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-03df5a3f-6303-4628-8b26-47e441be332f",
+      "inputSha256": "4c2bd6d053f7ca325410739e6c48e2d7955b2734dd131ec43d160f4f683d995c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 30 § 2 defines the end date of the works and a subcontractor's start and end dates, but the current consolidated art. 30bis § 7 (social-security-act-1969, Justel 2 July 2026) now requires only the start and end date of the works; the subcontractor-intervention dates come from the 2013 wording (see chamber-doc-53-3053-001 annex) and RSZ guidance calls them optional. The decree defines no start date of the works itself. The timing entry does not say this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Add to the timing text or a limitation that the current art. 30bis § 7 asks only for the start and end date of the works, that the subcontractor-date definitions trace to the earlier statutory wording, and that the decree does not define a start date of the works.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/evidence/5",
+          "explanation": "e6 quotes only the opening words of the subcontractor end-date definition; the claim that it 'follows the same test' rests on the unquoted rest of the sentence (which also repeats 'omdat de bestelde werken zijn beëindigd' in the Justel text).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Extend e6 to the full definition sentence.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f9d1a16d1e12ded46b5395e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e18ba031018c4a426eeaef5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-247e9e1eca6f3df6fc129252",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2846003fe10ab52a8ea7e457",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4c2bd6d053f7ca325410739e6c48e2d7955b2734dd131ec43d160f4f683d995c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction company acting as contractor, subcontractor or principal of works in immovable property",
+        "blind": true
+      },
+      "notes": "Actor, electronic communication and identification number match art. 30 § 1; art. 31 exemption correctly deferred. Checked current art. 30bis § 7 in social-security-act-1969.html."
+    },
+    {
+      "propositionId": "lk-27387fb2-9c3e-4f88-895a-21e917e3ceeb",
+      "inputSha256": "ea80ba9747996477ccd66de45d35c801daf4a1d915011c9ad9e3d7011c74c441",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The two 'conditions' (allowances for non-Belgian workers; benefits received) are further inspection questions, not prerequisites for the others; listing them as conditions misstates the structure. The action also omits listed questions (person's identity, status, how wage is paid, where social charges and taxes are paid, self-employed fund affiliation).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9", "e10"],
+          "proposedCorrection": "Move these items into the action text as further example questions and say the list is a selection of the checklist's non-exhaustive questions.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9ca2888c29d86b4aed519606",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e0dca79927f1109249fa2e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ff5c5779f38de0f53e400f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c35b841b521993d0bb71ad19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-030838670f60b112233c3da5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ea80ba9747996477ccd66de45d35c801daf4a1d915011c9ad9e3d7011c74c441",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "SIOD checklist addresses persons working on Belgian construction sites, which includes the company's workers.",
+        "blind": true
+      },
+      "notes": "Guidance correctly labelled; page 1 of the PDF confirms version 31/03/2026 and that the inspector may demand any document he deems necessary under the Social Penal Code."
+    },
+    {
+      "propositionId": "lk-5b923548-3f7a-429d-93fc-27cbe04083f9",
+      "inputSha256": "2c1bd1ff491323ebd67b22004598fc88d3bdc17b2400fb6cfe9b40f2a3616f4e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Compound: two actors with separate duties (social insurance funds must report open debts within five working days, § 3; RSVZ manages the database, notifies, lists and delists, §§ 2 and 4) plus the principal's/contractor's right to check (§ 5) and retention (§ 2). § 4 has already been replaced separately (Programme Act 30 May 2026 art. 142, in force 11 June 2026) while § 3 was not, showing these are independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e6"],
+          "proposedCorrection": "Split into (a) funds' five-working-day reporting duty (§ 3); (b) RSVZ notice, fifteen-calendar-day listing and delisting (§ 4 as replaced in 2026); keep the database/retention and the § 5 check right as context or a separate entitlement proposition.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "All evidence quotes the 2023 amending article, not the current consolidated royal decree no. 38 art. 15/1 which is archived (royal-decree-38-1967, p. 14: art. 15/1 inserted by the Act of 22 December 2023 art. 65, in force 1 July 2024; § 4 replaced and §§ 5-6 repointed by the Act of 30 May 2026 art. 142, in force 11 June 2026). The condition 'using the paragraph 2 data' is stale: current § 5 says 'de gegevens bedoeld in paragraaf 4', and the listing database is now 'een voor het publiek toegankelijke gegevensbank die bewijskracht heeft voor de uitvoering van de in § 6 bedoelde verplichting'. The 1 July 2024 entry into force is not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Cite royal-decree-38-1967 art. 15/1 (p-128cadafd96d426933a3f9ca for § 4, p-a8382f1f93e77579d87b517e for § 5 and the §§ 2-3 passages) as primary evidence with version dates (from 1 July 2024; § 4 wording from 11 June 2026), update the § 5 condition to the paragraph 4 data and evidential-value database, and keep the 2023 text as historical evidence only.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'Purpose stated' is not a condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move the purpose to the action or limitations.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-23d186a4b7dc169a2794c7f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b42e1df68b467648f98073f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79932ee0d71129741260fe12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-094699b71f8780533071e873",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2c1bd1ff491323ebd67b22004598fc88d3bdc17b2400fb6cfe9b40f2a3616f4e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction principal or contractor must consult this database before paying a (sub)contractor under art. 15/1 § 6.",
+        "blind": true
+      },
+      "notes": "Substance (15 calendar days, 5 working days, 5-year retention) matches both the 2023 text and the current consolidated RD 38 p. 14; defects are compounding and stale primary evidence."
+    },
+    {
+      "propositionId": "lk-5c5995e8-9851-4725-b652-e0c9cc0cd6d6",
+      "inputSha256": "6b4323cfd13f8df53adbf0fc07a0d67b71a4fefa9f9db88c72f773aad6ab264d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-49e3783bc0fd7a36fd0bd49f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11acb159fefcaa078e9b978a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d06bdd954ff94ba353c9ddfd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddb5190661feb992fb852c09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6b4323cfd13f8df53adbf0fc07a0d67b71a4fefa9f9db88c72f773aad6ab264d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to companies under joint committee 124 (construction) that must declare works under art. 30bis § 7.",
+        "blind": true
+      },
+      "notes": "Art. 4 § 1 and art. 5 read correctly in both languages; binding-decree status and digital form properly left as limitations."
+    },
+    {
+      "propositionId": "lk-9b7519fb-0ca3-4803-9a2d-834b0406800b",
+      "inputSha256": "f649d97d0a31ec5701bf7210e6a8972792fe33b9827fdfa2d2bc5adea27e0e60",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The binding art. 45 of the royal decree of 25 January 2001 (checked in the archived PDF) puts the prior notice on 'de bouwdirectie belast met de uitvoering' (and, with several, the first one active on site); the proposition's actor 'persons who had to notify' is vaguer than the memorandum and the decree.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the actor as the works directorate in charge of execution, with the royal-decree-2001-01-25 art. 45 cross-reference.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-288761481dea5a42ace13bdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c2191cd7f824baff8e07e48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-523d48ea031aefb9daa79f4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a5e3ba4d8413c9ec7228e8e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f649d97d0a31ec5701bf7210e6a8972792fe33b9827fdfa2d2bc5adea27e0e60",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction company acting as contractor, subcontractor or principal of works in immovable property",
+        "blind": true
+      },
+      "notes": "Thresholds (more than 5 working days; more than 30 working days with more than 20 workers; more than 500 person-days) match the memorandum and RD 25 January 2001 arts. 45-46 (checked); the proposition is framed as what the memorandum says, with authority limits stated."
+    },
+    {
+      "propositionId": "lk-b1355821-143f-4629-9d53-10aeaf1b8eb7",
+      "inputSha256": "c0e553459a00a91a2a8877712db32aa48eb7c7c4b6927f54503dd0b160d1e387",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a136d7fea7a45ddb4588105c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa38bac53d8adf9100f616be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8254dc035bf2edfce7a8f664",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c0e553459a00a91a2a8877712db32aa48eb7c7c4b6927f54503dd0b160d1e387",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Determines whether a Belgian construction contractor's works fall under the declaration of works.",
+        "blind": true
+      },
+      "notes": "Art. 2, 3° (new § 9) read exactly: two empowerments, prior-notice carve-out, reduction/waiver of the § 8 sum. Amounts and current version handled in limitations."
+    },
+    {
+      "propositionId": "lk-bade9f6a-1460-4914-b2c1-3890a9550667",
+      "inputSha256": "5c0bae9d8d9eee2e5850e1c9b82fee517f59120e0e37cc6ecf23359b294b088b",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The quantities and timing state, without qualification in the field, content no longer in the law: the EUR 150 per inaccurate item, the fifteen-day report of a cancelled subcontractor intervention and the duty to report each subcontractor's start and end dates. The archived consolidated art. 30bis § 7 (social-security-act-1969.html) now reads 'De aannemer licht de voormelde Rijksdienst in over de begin- en einddatum van de werken' and the cancellation sentence ends '[1 ...]1'; the proposition's own limitation records § 8's third paragraph as removed. A P0 obligation-kind record that carries repealed amounts in its structured fields can be read as current.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e7", "e9"],
+          "proposedCorrection": "Replace with a proposition on the current consolidated art. 30bis §§ 7-8 and 10 (social-security-act-1969 p-d256381376ae461ceb970f84 and following) and keep this one only as a historical record of the 2013 bill annex, with every repealed item (EUR 150, fifteen days, subcontractor intervention dates) marked historical in the field text.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Compound record: contractor's declaration duty, subcontractor's written-notice duty (different actor), sums due under § 8 (consequence), NSSO's copy duty and the § 10 exception in one proposition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e8", "e10", "e11"],
+          "proposedCorrection": "In the successor, split the contractor's declaration duty, the subcontractor's prior written notice and the § 8 sums; the NSSO copy duty is not a condition and belongs in context.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The NSSO's making copies available is a separate duty of the authority, not a condition of the contractor's obligation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Move to limitations or a separate record.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e52f69b4271fedc1af8cd3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f55f58892d764b66146247f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8033d8ae4f27258a43b5fad1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8258c512f0d239941dd8026b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76f4fe0a0de42ea6c5946337",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f8f03a2be305ce6318ae767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa45bc888d690c3544b6d9a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51f87849a6b8bfed755d8674",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f1a6b72d9902b3b0a5294fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a9f5a248ae3763f398aac1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09599c0e1ded748326109d49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3420b51f0b29b7a11ee99075",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9479f47d14636fdbf65f4e8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fdd0b396b8f19ae3dcacf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3639d2f20ab1e0aa6ba0ae78",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5c0bae9d8d9eee2e5850e1c9b82fee517f59120e0e37cc6ecf23359b294b088b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction company acting as contractor, subcontractor or principal of works in immovable property",
+        "blind": true
+      },
+      "notes": "Quotes match the 2013 annex; the problem is that a superseded snapshot is modelled as an obligation with repealed values in structured fields."
+    },
+    {
+      "propositionId": "lk-dc3e7770-1da7-412e-a45c-64d34b970251",
+      "inputSha256": "7cb3f0b137f0917935ea0ffa7d1a40966d8a7ee6d4cc85c3fe71944ccbde2732",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-11acb159fefcaa078e9b978a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d06bdd954ff94ba353c9ddfd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddb5190661feb992fb852c09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7cb3f0b137f0917935ea0ffa7d1a40966d8a7ee6d4cc85c3fe71944ccbde2732",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to the first joint committee 124 construction company on a site declared by a company outside that committee.",
+        "blind": true
+      },
+      "notes": "Art. 4 § 2 read correctly in both languages; unknown sender of the copy left as limitation."
+    },
+    {
+      "propositionId": "lk-ee080b26-0863-4af3-a6da-350cefcdcb2e",
+      "inputSha256": "6e9232c72cad21b8532e9ee49230646079af15fa34a50b9a81253dba41c9a77f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The statute (recovery-code-art-53, 1°, b) also covers 'de door de Koning bepaalde activiteiten of werkzaamheden'; the guidance page and the action omit this. The private-purpose exclusion was confirmed absent from the archived arts. 53-55 by word search, as the proposition already says.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that art. 53, 1°, b) lets the King add activities, not checked here.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5574daed2074f05c43013a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ad4eac7dcf887bbf6461f93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11888a82e6a9b897b06b6ec7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0c1b28c18a66f88b05c86ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1800c19d5adeb126d66bbae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6119e51a772330e0caabeabf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7d838e7c02ce790e2544281",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b50ed69d921c8af6751f898",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6e9232c72cad21b8532e9ee49230646079af15fa34a50b9a81253dba41c9a77f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction company acting as contractor, subcontractor or principal of works in immovable property",
+        "blind": true
+      },
+      "notes": "Definition matches WMGI art. 53, 1° a) as archived (ready-mix concrete delivery, 33 excluded activities ending with landschapsverzorging); guidance status stated."
+    },
+    {
+      "propositionId": "lk-eea45eb7-203b-4829-be69-59c1fa108c52",
+      "inputSha256": "8492fcb626061d57240935e1f86e755a9595e505c2c238c125567678bc5893ef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-719828eedf318678850d2b10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9f9c844d5f6047bc41250f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49e3783bc0fd7a36fd0bd49f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11acb159fefcaa078e9b978a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8492fcb626061d57240935e1f86e755a9595e505c2c238c125567678bc5893ef",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers under joint committee 124 (construction) for works declared under art. 30bis § 7.",
+        "blind": true
+      },
+      "notes": "Arts. 2-3 read correctly; the third paragraph of art. 3 supports the condition for declarations by non-PC 124 companies."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

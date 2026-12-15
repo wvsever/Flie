@@ -1,0 +1,1494 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-cd067dce60502866e1be7bf7",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-p106-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "54d4e83b6cb4165ab6a051661ceef89e127e5504",
+  "startedAt": "2026-12-11T08:11:43Z",
+  "completedAt": "2026-12-11T08:17:07Z",
+  "assigned": [
+    "lk-18f90b07-9a53-4b7e-acec-e2fbd8d096e0",
+    "lk-20b56fc8-752e-4030-bd96-ff34f72d3ca0",
+    "lk-2ddd2c2f-dcdc-4d58-a9aa-1845ecce896c",
+    "lk-3e12e1d5-c317-4b7a-947e-4b0028a466cf",
+    "lk-854df95f-61da-4218-9f13-0d588d100e15",
+    "lk-9b9906f4-c3cf-48c2-a8c7-95dcd6c6e414",
+    "lk-9c1fbc4d-e946-425b-a240-44689505fa36",
+    "lk-9e6511b9-1c8d-4972-b1f9-d05389f0ffa8",
+    "lk-a37d60a0-8718-4e3d-9c9f-9c4a2c3b642f",
+    "lk-a46b69d1-b0b5-4787-957f-04eb49e1fcaa",
+    "lk-af703a82-1ade-4da7-ab00-adeba4bf671a",
+    "lk-bf1ff14e-c062-4c0c-9dc7-5b274a5b3275",
+    "lk-c4d65080-1cb5-4df2-9cd7-578c431953ae",
+    "lk-cb216ecc-4dff-46e4-bca5-c3688f62ecd4",
+    "lk-d5759b90-42b3-4e2b-bb08-5ee9e3d169c9",
+    "lk-dfcd2e65-39d0-43e5-beca-74837cbddccc",
+    "lk-e011c25e-ae64-4a6a-afc9-29ec23700d83",
+    "lk-e0a88689-9c6c-4148-80c5-fcd4aa91fe09",
+    "lk-e50cc514-7fc7-469a-96d2-f49651165cec",
+    "lk-f139c3f0-1a55-46ad-82b0-832aa8ae7ded"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-18f90b07-9a53-4b7e-acec-e2fbd8d096e0",
+      "inputSha256": "38f399b1e89a693d1c7f025d130f33a70b78760f12f99dc7070b4d7460cbb94f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "Art. 9 § 4, first paragraph, of the same decree (p-35bfbb6cc2a21ad20599fa07, as replaced in 2017) allows the contract documents to derogate from art. 38/7 in duly justified cases without showing that the derogation is necessary. The limitations only say generically that 'art. 9 allows derogations'; the specific, lighter derogation regime for art. 38/7 qualifies the title's 'mandatory' clause and is not stated.",
+          "proposedCorrection": "Add an exception: under art. 9 § 4, first paragraph, the contract documents may derogate from art. 38/7 in duly justified cases without demonstrating necessity; the list of derogations is stated at the front of the specifications."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e13312f274a00db87afcd463",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ce7a2f510eb164c3afd3bdd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cf5bb3033dc5223879e01fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree of 14 January 2013 (general execution rules): Belgian Official Gazette amendments after the Justel update of 16 September 2024 (Justel amendment list read; art. concerned not listed as amended after 2017/2024)"
+      ],
+      "attestation": {
+        "propositionSha256": "38f399b1e89a693d1c7f025d130f33a70b78760f12f99dc7070b4d7460cbb94f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company performing public works, supply or service contracts for a contracting authority is the contractor this provision addresses.",
+        "blind": true
+      },
+      "notes": "Art. 38/7 matches the archived text; only amended by RD 22 June 2017 per the Justel amendment list. Cumulative exemption read correctly. Derogation regime of art. 9 § 4 for 38/7 should be stated."
+    },
+    {
+      "propositionId": "lk-20b56fc8-752e-4030-bd96-ff34f72d3ca0",
+      "inputSha256": "913f78b91688505162967543dd1e3d47c491a96698f8ed74e8477541c59b23c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6", "e7", "e8", "e9", "e10", "e11", "e12"],
+          "rootCause": "COMPOUND",
+          "explanation": "The condition restates the full art. 19 list of the royal decree of 30 June 1996, which is also stated as its own proposition (lk-e50cc514-7fc7-469a-96d2-f49651165cec). The two statements can drift apart and the art. VI.88 proposition then depends on the uncertain continued effect of the 1996 decree.",
+          "proposedCorrection": "Keep only the Code's enabling sentence (e3) here and refer to lk-e50cc514 for the art. 19 particulars, or record the link as a relationship."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0a8552754d8e7984d3b5efc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9633cc39458e5ac7a79f5922",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd624a594323484348e4f2e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fccb047e2925b48aeefc69e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3548b807026874df61e4b5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cfdf5687e519acd0c23b55f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree of 30 June 1996: official text and any amendment or repeal after the Justel update of 1 October 2004 (Justel header shows no repeal); continued effect under Code of Economic Law arts. VI.7 and VI.88 not established by an archived text"
+      ],
+      "attestation": {
+        "propositionSha256": "913f78b91688505162967543dd1e3d47c491a96698f8ed74e8477541c59b23c8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company dealing with consumers (private homeowners) is an enterprise addressed by these consumer pricing rules, subject to the unresolved 'sale'/service and consumer-status points stated in the limitations.",
+        "blind": true
+      },
+      "notes": "Art. VI.88 matches the consolidated Code (update to 4 August 2026, 2026 act integrated, VI.88 unchanged since 2014). 1996 decree continuity correctly bounded as assumed."
+    },
+    {
+      "propositionId": "lk-2ddd2c2f-dcdc-4d58-a9aa-1845ecce896c",
+      "inputSha256": "9487686f19828ed3daf3ef96ec27348b075f9bffa0d125ecc174230da797def6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-34e0145a00c17725cb55a2f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff7b03ef762392d0bfadf8bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf355b96ce2626d94c21c835",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84b1b80d1cd073f4fea26768",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8b814296844fb34ae2afa31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-617aa6e13c99e283e161c09d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree of 14 January 2013 (general execution rules): Belgian Official Gazette amendments after the Justel update of 16 September 2024 (Justel amendment list read; art. concerned not listed as amended after 2017/2024)"
+      ],
+      "attestation": {
+        "propositionSha256": "9487686f19828ed3daf3ef96ec27348b075f9bffa0d125ecc174230da797def6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company performing public works, supply or service contracts for a contracting authority is the contractor this provision addresses.",
+        "blind": true
+      },
+      "notes": "Art. 86 formula, conversions, caps and EUR 75 threshold match; art. 86 not in any post-2013 amendment list; art. 9 § 4 motivation duty for art. 86 correctly stated."
+    },
+    {
+      "propositionId": "lk-3e12e1d5-c317-4b7a-947e-4b0028a466cf",
+      "inputSha256": "443df6cf1a7d9ecbde656d2764627311b840c4c6e7ee776096d4e9fd7d4df785",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e9"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "Art. 9 § 4 (p-35bfbb6cc2a21ad20599fa07) also provides that arts. 38/7, 38/9 §§ 1-3 and 38/10 §§ 1-3 may be derogated from in duly justified cases without showing necessity, and that its first and second paragraphs (necessity and express motivation) do not apply to contracts covering financing, design and execution of works together. The limitation mentions that carve-out only for § 1, 3°.",
+          "proposedCorrection": "Add both points of art. 9 § 4 to the exceptions (or the limitation) so the express-motivation rule in the title is not read as applying to design-build-finance contracts."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-595fd861f69752e3d9d379a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2d4a798845aba6825096cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35bfbb6cc2a21ad20599fa07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d080b59fa98c13d2ec0983d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree of 14 January 2013 (general execution rules): Belgian Official Gazette amendments after the Justel update of 16 September 2024 (Justel amendment list read; art. concerned not listed as amended after 2017/2024)"
+      ],
+      "attestation": {
+        "propositionSha256": "443df6cf1a7d9ecbde656d2764627311b840c4c6e7ee776096d4e9fd7d4df785",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company performing public works, supply or service contracts for a contracting authority is the contractor this provision addresses.",
+        "blind": true
+      },
+      "notes": "Art. 9 §§ 1-4 match the archived text including the 2025 replacement of §§ 2, 3, 3/1; title examples map to arts. 12/1, 12/3, 37-38/6, 69, 78/1."
+    },
+    {
+      "propositionId": "lk-854df95f-61da-4218-9f13-0d588d100e15",
+      "inputSha256": "a1362d6975d69cb1a9f0b0ed4720a88e9492ab6dcf72dac69c1c888f486b4206",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a19d91b355047e065a96d0ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-498d60715a6c08ef5d39cbe2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd3d42a460dc31f3e777eff1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95335473cd621c8005d0bcc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4a56620e5787abf7e347ac5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc615792ba14bb551faa544",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree of 14 January 2013 (general execution rules): Belgian Official Gazette amendments after the Justel update of 16 September 2024 (Justel amendment list read; art. concerned not listed as amended after 2017/2024)"
+      ],
+      "attestation": {
+        "propositionSha256": "a1362d6975d69cb1a9f0b0ed4720a88e9492ab6dcf72dac69c1c888f486b4206",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company performing public works, supply or service contracts for a contracting authority is the contractor this provision addresses.",
+        "blind": true
+      },
+      "notes": "Art. 70 matches; 2025 'behandelingstermijn' wording noted. Kind 'exception' is unusual for a contractor entitlement but not material."
+    },
+    {
+      "propositionId": "lk-9b9906f4-c3cf-48c2-a8c7-95dcd6c6e414",
+      "inputSha256": "0c424f14cff9680b4d1fcc0a8d6a8d928e9190b8e0662e5f4e173d5539e9489f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d5ebcb13cda022839d37320e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a19d91b355047e065a96d0ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-498d60715a6c08ef5d39cbe2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-375cfcf4f68cfc1c25876d90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95335473cd621c8005d0bcc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4a56620e5787abf7e347ac5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree of 14 January 2013 (general execution rules): Belgian Official Gazette amendments after the Justel update of 16 September 2024 (Justel amendment list read; art. concerned not listed as amended after 2017/2024)"
+      ],
+      "attestation": {
+        "propositionSha256": "0c424f14cff9680b4d1fcc0a8d6a8d928e9190b8e0662e5f4e173d5539e9489f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company performing public works, supply or service contracts for a contracting authority is the contractor this provision addresses.",
+        "blind": true
+      },
+      "notes": "Art. 69 matches; art. 9 § 1, 2° non-derogation and art. 6 § 4 exclusion verified. 'acht procent' read as percentage points, consistent with the late-payment directive."
+    },
+    {
+      "propositionId": "lk-9c1fbc4d-e946-425b-a240-44689505fa36",
+      "inputSha256": "29db0eb90d9cebe7d243781ebf9be20235b583bff9a87e9564f4a4c95ed6b11c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-28b496a9275d8c35bb4ad432",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fccb047e2925b48aeefc69e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3548b807026874df61e4b5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74858ac3a3d881bceb79a3be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cc4279ed734633a916d50d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-579787d13871cdc88d789ac5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c85c45e6e662e31bd4d99e6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d40957afecd3fed7e4d29701",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree of 30 June 1996: official text and any amendment or repeal after the Justel update of 1 October 2004 (Justel header shows no repeal); continued effect under Code of Economic Law arts. VI.7 and VI.88 not established by an archived text"
+      ],
+      "attestation": {
+        "propositionSha256": "29db0eb90d9cebe7d243781ebf9be20235b583bff9a87e9564f4a4c95ed6b11c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company dealing with consumers (private homeowners) is an enterprise addressed by these consumer pricing rules, subject to the unresolved 'sale'/service and consumer-status points stated in the limitations.",
+        "blind": true
+      },
+      "notes": "Art. 18 matches; placed in the section on non-homogeneous services. Currency of the 1996 decree bounded in limitations."
+    },
+    {
+      "propositionId": "lk-9e6511b9-1c8d-4972-b1f9-d05389f0ffa8",
+      "inputSha256": "bd09f3334081ba2ba88819973feca42c2f1aad98d6a900230bcb702f10fba631",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7c2e17a137488824fba56a6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2f837f07ba7593e78158c82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d0730762f450fb5da84bb28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be519cd331af95bab7d263d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5fa6f06f2d784b191bc002c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7164b1ea8d41cab268b0f67e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7b4a1a30eaa24afb4b8e4ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29253d7df75461af8527c0e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af41bd80fc01c0c0e73545d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f1ae4e184e32e1690263922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e19d01f7f1692348f251581",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cf6bc999d5597c14efefc55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a6b261f0a44a0a01afe85b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-202595e09bc70bd2df470857",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0e858987c928135604af4e3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Peppol BIS Billing 3.0 Schematron, code lists (EAS, ISO 6523 ICD, VATEX, UNTDID/UNCL) and EN 16931 itself; whether a release later than 3.0.22 is in force on the Peppol network"
+      ],
+      "attestation": {
+        "propositionSha256": "bd09f3334081ba2ba88819973feca42c2f1aad98d6a900230bcb702f10fba631",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company issuing structured invoices must by default use Peppol BIS in UBL under art. 13ter of VAT royal decree no. 1 (read in the archived consolidated text), so these specification rules reach it through that provision.",
+        "blind": true
+      },
+      "notes": "PEPPOL-COMMON-R043, CL008, BR-CL-10/11/25 and 12.2.2 match. Art. 13ter of RD no. 1 checked in the archived text (default Peppol BIS UBL, other EN 16931 format by agreement)."
+    },
+    {
+      "propositionId": "lk-a37d60a0-8718-4e3d-9c9f-9c4a2c3b642f",
+      "inputSha256": "d71854c3df9ed6983a248588c16b294e3dbf3675ae2cb1fb88bcae1af9c352a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-93e58f11fb94f0ad7786c9b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b75d3b6751e6d97d839e8041",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83d62db3966533e249308d8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f2dc922ef4fd2207a00035f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6e36d98b5609d6ad9917b32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0110b421d32238db2e5cd3d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fdbc01c84f0abab9b41ce91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-300380ee8db64ee89c196dc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c9a529070e54149ad0009ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81eb8041895b90f79ad43bb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e2174215d1d44caf0ad1963",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-912dc53dbcfebc0578ffcc5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-189ab52c630f4cb09dd34918",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed3512e8c46618a872d9ebc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f858d5874929c71cafff7ec3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82eb6b9735665eb513817c56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1adf3b79d4cf19c74121611e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ef3a5d36180e88f90ac7df5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0e858987c928135604af4e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb0d1bd05f6c7033acdb4349",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-202595e09bc70bd2df470857",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Peppol BIS Billing 3.0 Schematron, code lists (EAS, ISO 6523 ICD, VATEX, UNTDID/UNCL) and EN 16931 itself; whether a release later than 3.0.22 is in force on the Peppol network"
+      ],
+      "attestation": {
+        "propositionSha256": "d71854c3df9ed6983a248588c16b294e3dbf3675ae2cb1fb88bcae1af9c352a0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company issuing structured invoices must by default use Peppol BIS in UBL under art. 13ter of VAT royal decree no. 1 (read in the archived consolidated text), so these specification rules reach it through that provision.",
+        "blind": true
+      },
+      "notes": "Rounding section 9, 10.1.2, 10.2.2, R120 and BR-DEC rules match. RD no. 8 art. 1 fourth paragraph (from 1 January 2026) checked in the archived FisconetPlus text: structured e-invoices follow the rounding rules of the art. 13ter standards."
+    },
+    {
+      "propositionId": "lk-a46b69d1-b0b5-4787-957f-04eb49e1fcaa",
+      "inputSha256": "95c538431887f53a73b696780452e3f010fc71ff40c6924bd7a22b39456621be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c72d12c07f3e52a0155cc1a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7329987ba1b74e9012835cbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d624020a98fc54da9a55072",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bf0cbf8cfb65eea03c808c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c761a24f39888601f7be253",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef54fb3daefdd7055c62d2af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2275f63985d2e0e12b52f478",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc0c39844029811f69484b5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bbdc845b8cb2a48786fac49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2779a385739ddeb816866c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e62433e39912d50decb8fc9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-680287a8c616d06abb9ab089",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eb0462740c374894c6b846e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4493c71b4f197abccc955524",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Peppol BIS Billing 3.0 Schematron, code lists (EAS, ISO 6523 ICD, VATEX, UNTDID/UNCL) and EN 16931 itself; whether a release later than 3.0.22 is in force on the Peppol network"
+      ],
+      "attestation": {
+        "propositionSha256": "95c538431887f53a73b696780452e3f010fc71ff40c6924bd7a22b39456621be",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company issuing structured invoices must by default use Peppol BIS in UBL under art. 13ter of VAT royal decree no. 1 (read in the archived consolidated text), so these specification rules reach it through that provision.",
+        "blind": true
+      },
+      "notes": "UBL-SR-05/26-29/44/47/54/55 and UBL-CR-677/680/681 match with their fatal/warning flags."
+    },
+    {
+      "propositionId": "lk-af703a82-1ade-4da7-ab00-adeba4bf671a",
+      "inputSha256": "281f30015b2324fb5c605d7b7bbb0d7c7e2a4972251b4d1af3f6eafae884e9cc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-74858ac3a3d881bceb79a3be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cc4279ed734633a916d50d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28b496a9275d8c35bb4ad432",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fccb047e2925b48aeefc69e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92884aae202f35e6927c4110",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-387ee705942ac2ca51014527",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5309cfaf4ba4ed1e3f01a70d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4db380129ce1933f81b17404",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3207ce69490222401948bf65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db3b87b48527e264c759ada2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-579787d13871cdc88d789ac5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c85c45e6e662e31bd4d99e6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d40957afecd3fed7e4d29701",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree of 30 June 1996: official text and any amendment or repeal after the Justel update of 1 October 2004 (Justel header shows no repeal); continued effect under Code of Economic Law arts. VI.7 and VI.88 not established by an archived text"
+      ],
+      "attestation": {
+        "propositionSha256": "281f30015b2324fb5c605d7b7bbb0d7c7e2a4972251b4d1af3f6eafae884e9cc",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company dealing with consumers (private homeowners) is an enterprise addressed by these consumer pricing rules, subject to the unresolved 'sale'/service and consumer-status points stated in the limitations.",
+        "blind": true
+      },
+      "notes": "Arts. 16-17 and the preamble match; Code art. VI.7, 3° gives the same power today. Currency of the decree bounded."
+    },
+    {
+      "propositionId": "lk-bf1ff14e-c062-4c0c-9dc7-5b274a5b3275",
+      "inputSha256": "ae8142ad78de9894bbb0651f8cbecee8102aaee713dadd7d891cad6a03f5ac39",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-88e003c171207c145941f71d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a4926765eb50aeccb157b6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aecb1d7337f96728816a553a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd67cd282d46a59e4641660e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38f4c37dba6605c5e3d318d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a1c55f3925d05b1cf32a6ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf0767119cd4c6f4134cba5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0836480bfc45f6590b8391bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df61132f9b32ba651407a29e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af41bd80fc01c0c0e73545d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f1ae4e184e32e1690263922",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aad6acfcb2a3e315d8035c49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b98bbea7c51f80e57efaae50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30c73b42c444ff47694f611f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf56945250817766561646fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae688854793488c11436beb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45192c15894a51e2ac93dc8e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Peppol BIS Billing 3.0 Schematron, code lists (EAS, ISO 6523 ICD, VATEX, UNTDID/UNCL) and EN 16931 itself; whether a release later than 3.0.22 is in force on the Peppol network"
+      ],
+      "attestation": {
+        "propositionSha256": "ae8142ad78de9894bbb0651f8cbecee8102aaee713dadd7d891cad6a03f5ac39",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company issuing structured invoices must by default use Peppol BIS in UBL under art. 13ter of VAT royal decree no. 1 (read in the archived consolidated text), so these specification rules reach it through that provision.",
+        "blind": true
+      },
+      "notes": "Code-list table, P0100/P0101 and P0112 match; RD no. 1 art. 5 § 1, 11° (reference to earlier documents) checked in the archived text."
+    },
+    {
+      "propositionId": "lk-c4d65080-1cb5-4df2-9cd7-578c431953ae",
+      "inputSha256": "322883cbfd0dea14a3892fe85e266bd1b5644d0e9904298107c084a315bb2023",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "The condition says a document-reference scheme ID is allowed only for invoiced objects 'type 130', citing the warning UBL-CR-665. The fatal rule UBL-SR-43 in the same appendix (p-1bbdc845b8cb2a48786fac49) allows it for document type code 130 or 50 (project reference in a credit note), as lk-d5759b90 states. The two propositions disagree.",
+          "proposedCorrection": "State 'type 130 (warning UBL-CR-665); the fatal rule UBL-SR-43 allows 130 or 50', or drop the condition here and rely on lk-d5759b90."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c72d12c07f3e52a0155cc1a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7329987ba1b74e9012835cbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d624020a98fc54da9a55072",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9df9fd0cb3129ea53c1f6b71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aea1f0daa0578ac447f5d5e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df5e6fa5a7209cee8726101a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-680287a8c616d06abb9ab089",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4eb0462740c374894c6b846e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Peppol BIS Billing 3.0 Schematron, code lists (EAS, ISO 6523 ICD, VATEX, UNTDID/UNCL) and EN 16931 itself; whether a release later than 3.0.22 is in force on the Peppol network"
+      ],
+      "attestation": {
+        "propositionSha256": "322883cbfd0dea14a3892fe85e266bd1b5644d0e9904298107c084a315bb2023",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company issuing structured invoices must by default use Peppol BIS in UBL under art. 13ter of VAT royal decree no. 1 (read in the archived consolidated text), so these specification rules reach it through that provision.",
+        "blind": true
+      },
+      "notes": "UBL-CR-650/652/655/659/665/666 match with flags; minor inconsistency with UBL-SR-43 on code 50."
+    },
+    {
+      "propositionId": "lk-cb216ecc-4dff-46e4-bca5-c3688f62ecd4",
+      "inputSha256": "9ae6b422e2eb7f7a0f296cca6a3e464e202f35287c9bd185ca37a1b6f14b3832",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ded023f33afe2a9729665809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d3b313f2961f9f533d1d35d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b46e15390367c9348a69333",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c9a529070e54149ad0009ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e753eb0affcdbffdf3b3ffc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c92c82565771faa22ef49a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30c73b42c444ff47694f611f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7f4783c71b841a1c923ac01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec1283e9d571264ba0b8219b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8154b379f3df9ff6e60918fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ad0b1ba2b70d0c0491a4ccf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81eb8041895b90f79ad43bb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3856e1f18724ba3ffc73217f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7fe8930565a5dc6a1ce7595",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-020dd48171abe2c1f7c5691e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a71c85b952ff9f18c4eb1329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-202595e09bc70bd2df470857",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0e858987c928135604af4e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb0d1bd05f6c7033acdb4349",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Peppol BIS Billing 3.0 Schematron, code lists (EAS, ISO 6523 ICD, VATEX, UNTDID/UNCL) and EN 16931 itself; whether a release later than 3.0.22 is in force on the Peppol network"
+      ],
+      "attestation": {
+        "propositionSha256": "9ae6b422e2eb7f7a0f296cca6a3e464e202f35287c9bd185ca37a1b6f14b3832",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company issuing structured invoices must by default use Peppol BIS in UBL under art. 13ter of VAT royal decree no. 1 (read in the archived consolidated text), so these specification rules reach it through that provision.",
+        "blind": true
+      },
+      "notes": "Section 11.5, 10.3, R040-R044, BR-33/37/43 and BR-CO-13 match."
+    },
+    {
+      "propositionId": "lk-d5759b90-42b3-4e2b-bb08-5ee9e3d169c9",
+      "inputSha256": "9f869a0ed9f616581279cef314c164f7b7c29f1c15ae5fd0bbdc01e12e47834d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "rootCause": "OTHER",
+          "explanation": "The title says a reference may not point to an invoiced-object identifier and 'a description or attachment', but only UBL-CR-673 (description) is cited. The attachment part rests on UBL-CR-666 (p-680287a8c616d06abb9ab089), which the limitations say was read but not cited.",
+          "proposedCorrection": "Cite UBL-CR-666 from p-680287a8c616d06abb9ab089 as evidence for the attachment part, or remove 'or attachment' from the title."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c72d12c07f3e52a0155cc1a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7329987ba1b74e9012835cbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d624020a98fc54da9a55072",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-680287a8c616d06abb9ab089",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eb0462740c374894c6b846e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4493c71b4f197abccc955524",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc0c39844029811f69484b5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bbdc845b8cb2a48786fac49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2779a385739ddeb816866c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bf0cbf8cfb65eea03c808c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c761a24f39888601f7be253",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef54fb3daefdd7055c62d2af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e62433e39912d50decb8fc9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2275f63985d2e0e12b52f478",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Peppol BIS Billing 3.0 Schematron, code lists (EAS, ISO 6523 ICD, VATEX, UNTDID/UNCL) and EN 16931 itself; whether a release later than 3.0.22 is in force on the Peppol network"
+      ],
+      "attestation": {
+        "propositionSha256": "9f869a0ed9f616581279cef314c164f7b7c29f1c15ae5fd0bbdc01e12e47834d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company issuing structured invoices must by default use Peppol BIS in UBL under art. 13ter of VAT royal decree no. 1 (read in the archived consolidated text), so these specification rules reach it through that provision.",
+        "blind": true
+      },
+      "notes": "UBL-CR-673, UBL-SR-04/33/43/52/56 and UBL-DT-07 match; attachment part of the title lacks its cited rule."
+    },
+    {
+      "propositionId": "lk-dfcd2e65-39d0-43e5-beca-74837cbddccc",
+      "inputSha256": "e734a86cf685d3a5af9bbb53aaff3d4e76ccc5ac9209b94648f61f9e925a9d48",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c72d12c07f3e52a0155cc1a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7329987ba1b74e9012835cbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d624020a98fc54da9a55072",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc0c39844029811f69484b5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1bbdc845b8cb2a48786fac49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2779a385739ddeb816866c87",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2275f63985d2e0e12b52f478",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e62433e39912d50decb8fc9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-680287a8c616d06abb9ab089",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eb0462740c374894c6b846e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4493c71b4f197abccc955524",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Peppol BIS Billing 3.0 Schematron, code lists (EAS, ISO 6523 ICD, VATEX, UNTDID/UNCL) and EN 16931 itself; whether a release later than 3.0.22 is in force on the Peppol network"
+      ],
+      "attestation": {
+        "propositionSha256": "e734a86cf685d3a5af9bbb53aaff3d4e76ccc5ac9209b94648f61f9e925a9d48",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company issuing structured invoices must by default use Peppol BIS in UBL under art. 13ter of VAT royal decree no. 1 (read in the archived consolidated text), so these specification rules reach it through that provision.",
+        "blind": true
+      },
+      "notes": "UBL-SR-30-32/34-37/48/50 and UBL-CR-679 match."
+    },
+    {
+      "propositionId": "lk-e011c25e-ae64-4a6a-afc9-29ec23700d83",
+      "inputSha256": "7fe3802d9adeaf0c018b27e67431e3cd62412242f9a68c5d4b32ef6110de1c1b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-82786181a72e109015397f61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ceb361257c9fcba141d21ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80a834f6b805cad2ad6bc8cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c07322275581b94a6f8bac71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-982ea7b9d602b7f1d1180149",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-071c4f6d82dcdcd19153cfb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70d76cb1200f3d8ad238438f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a6b261f0a44a0a01afe85b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-202595e09bc70bd2df470857",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0e858987c928135604af4e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f1ae4e184e32e1690263922",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aad6acfcb2a3e315d8035c49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b98bbea7c51f80e57efaae50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af41bd80fc01c0c0e73545d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30c73b42c444ff47694f611f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71a6c46d7d774eb646b635e7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Peppol BIS Billing 3.0 Schematron, code lists (EAS, ISO 6523 ICD, VATEX, UNTDID/UNCL) and EN 16931 itself; whether a release later than 3.0.22 is in force on the Peppol network"
+      ],
+      "attestation": {
+        "propositionSha256": "7fe3802d9adeaf0c018b27e67431e3cd62412242f9a68c5d4b32ef6110de1c1b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company issuing structured invoices must by default use Peppol BIS in UBL under art. 13ter of VAT royal decree no. 1 (read in the archived consolidated text), so these specification rules reach it through that provision.",
+        "blind": true
+      },
+      "notes": "Table 14 (UNCL 5305 subset), 12.1.10, 12.1.11, P0104-P0111 and BR-CO-03 match; the rules run from VATEX code to category."
+    },
+    {
+      "propositionId": "lk-e0a88689-9c6c-4148-80c5-fcd4aa91fe09",
+      "inputSha256": "5557605fccfb0c33b258fbc43616c9850a13c74589840602eead952cb3b64f4f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "rootCause": "MISSING_CONTEXT",
+          "missingSource": "vat-royal-decree-1-1992 art. 12 §§ 1 and 3; vat-royal-decree-2025-12-17 art. 8",
+          "explanation": "The proposition is tagged jurisdiction BE and states, from the specification, that a credit note or negative invoice 'may' refer to the preceding invoice. For a Belgian taxable person, VAT royal decree no. 1, art. 12 § 1 requires a correcting document (verbeterend stuk) when an invoice must be corrected, and § 3 requires that document to refer to the invoice it corrects (archived consolidated text, vat-royal-decree-1-1992). Art. 8 of the royal decree of 17 December 2025 (archived) extends art. 12 § 1 to structured electronic invoices under VAT Code art. 53 § 2bis. Both texts are archived but the proposition says they were not read. For a Belgian construction company the optional reading is therefore materially wrong on whether the BG-3 reference is filled; whether a negative invoice qualifies as a correcting document remains open.",
+          "proposedCorrection": "Keep the specification statement but add, with evidence from vat-royal-decree-1-1992 art. 12 §§ 1 and 3 and vat-royal-decree-2025-12-17 art. 8: under Belgian VAT law a correcting document must be issued and must refer to the invoice it corrects, so for Belgian corrections the preceding-invoice reference (BG-3) is filled; whether a negative invoice (type 380) is an acceptable correcting document under art. 12 stays unknown. Link REG-019a5498."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6ee835a73368f15ebafa2dd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7391d5657d0b6d16958531d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44ccf2202ca9a6d6ee6f0bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f92efdc3248db69eb76f0c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aedc0631384e40bf9c2e5050",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-761bf9161feba423de8f41bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ded023f33afe2a9729665809",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d3b313f2961f9f533d1d35d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-020dd48171abe2c1f7c5691e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a71c85b952ff9f18c4eb1329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47a8038887a410109a94f3d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Peppol BIS Billing 3.0 Schematron, code lists (EAS, ISO 6523 ICD, VATEX, UNTDID/UNCL) and EN 16931 itself; whether a release later than 3.0.22 is in force on the Peppol network"
+      ],
+      "attestation": {
+        "propositionSha256": "5557605fccfb0c33b258fbc43616c9850a13c74589840602eead952cb3b64f4f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company issuing structured invoices must by default use Peppol BIS in UBL under art. 13ter of VAT royal decree no. 1 (read in the archived consolidated text), so these specification rules reach it through that provision.",
+        "blind": true
+      },
+      "notes": "Specification statements in sections 5.6, 5.6.1, 5.6.2 and 11.4 are quoted correctly, but the archived Belgian rule (RD no. 1 art. 12 § 3, extended to structured e-invoices from 2026) makes the reference to the corrected invoice mandatory."
+    },
+    {
+      "propositionId": "lk-e50cc514-7fc7-469a-96d2-f49651165cec",
+      "inputSha256": "a94a60863ae27520e7fb7f70fcba4c73e17b606e5774db5a5eb9e0e7254878b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fccb047e2925b48aeefc69e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3548b807026874df61e4b5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cfdf5687e519acd0c23b55f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a8552754d8e7984d3b5efc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9633cc39458e5ac7a79f5922",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd624a594323484348e4f2e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-579787d13871cdc88d789ac5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c85c45e6e662e31bd4d99e6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d40957afecd3fed7e4d29701",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree of 30 June 1996: official text and any amendment or repeal after the Justel update of 1 October 2004 (Justel header shows no repeal); continued effect under Code of Economic Law arts. VI.7 and VI.88 not established by an archived text"
+      ],
+      "attestation": {
+        "propositionSha256": "a94a60863ae27520e7fb7f70fcba4c73e17b606e5774db5a5eb9e0e7254878b9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company dealing with consumers (private homeowners) is an enterprise addressed by these consumer pricing rules, subject to the unresolved 'sale'/service and consumer-status points stated in the limitations.",
+        "blind": true
+      },
+      "notes": "Art. 19 list matches the archived text; 'ondermeer' non-exhaustive reading correct; currency of the decree bounded."
+    },
+    {
+      "propositionId": "lk-f139c3f0-1a55-46ad-82b0-832aa8ae7ded",
+      "inputSha256": "932a3dd176751932daaef0c60c58c905ef857bbf6f05a2c83fefb7ffe865a437",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7592d7652b306d733d0f0640",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0256c448221fdbc08ee6fdcf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42d7b32121fc0ae2e5daaadd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7f4783c71b841a1c923ac01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec1283e9d571264ba0b8219b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-189ab52c630f4cb09dd34918",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf6690cbca5b997924e91680",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3856e1f18724ba3ffc73217f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7fe8930565a5dc6a1ce7595",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e2174215d1d44caf0ad1963",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-912dc53dbcfebc0578ffcc5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d3dd27aec02d08f70a43d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ab60c01d672401febd2f54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5abb0fa899e9d915f998e128",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7b4a1a30eaa24afb4b8e4ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50df120b2b5c82ef5adda588",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2aa1adc2567d0fd5a19ae91f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30ea6419608e1bc729dad490",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Peppol BIS Billing 3.0 Schematron, code lists (EAS, ISO 6523 ICD, VATEX, UNTDID/UNCL) and EN 16931 itself; whether a release later than 3.0.22 is in force on the Peppol network"
+      ],
+      "attestation": {
+        "propositionSha256": "932a3dd176751932daaef0c60c58c905ef857bbf6f05a2c83fefb7ffe865a437",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company issuing structured invoices must by default use Peppol BIS in UBL under art. 13ter of VAT royal decree no. 1 (read in the archived consolidated text), so these specification rules reach it through that provision.",
+        "blind": true
+      },
+      "notes": "BR-21 to BR-28, R046, R121, R130 and sections 11.9.1, 11.9.2, 11.10, 12.2.4, 12.2.5 match."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18,
+      "detail": "exit 0; 0 errors; 87 warnings, none for the 20 assigned propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6256 records, 173 edges: 0 errors, 3 warnings (unrelated propositions), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 75
+  },
+  "notes": "Claim fence 485. Proposition digests re-checked against the working tree before writing; all 20 unchanged from the bundle."
+}

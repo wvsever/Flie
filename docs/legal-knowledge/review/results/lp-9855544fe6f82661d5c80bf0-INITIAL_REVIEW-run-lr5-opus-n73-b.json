@@ -1,0 +1,425 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-9855544fe6f82661d5c80bf0",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n73-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ccbe1a20d4672712c13da6f03bf32b437301a917",
+  "startedAt": "2026-12-11T07:12:15Z",
+  "completedAt": "2026-12-11T07:16:55Z",
+  "assigned": [
+    "lk-c55d8418-e48e-475c-a095-feb18a8ac2e2",
+    "lk-ca98e31f-d256-41b5-9c80-9f54e5ca6b0f",
+    "lk-e50aead9-0b34-4d1d-8eb4-3c99fe1bc804",
+    "lk-eb04a59f-9cf5-45af-b1dd-72aab7d836d9",
+    "lk-ec417d63-e13d-48b3-9f5e-51c63f25f35c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c55d8418-e48e-475c-a095-feb18a8ac2e2",
+      "inputSha256": "0fcf0a5c1ccb679cd0f57977080404d54be71ca7b7041a57ac89e22332a969a9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 32 is a definition (kind 'definition'); the action phrases it as an employer duty to 'Declare' adapted work. Neither art. 32 nor the Report passage creates the declaration duty (the Report only describes the declaration 'onder een tweetal codes'), and the proposition's own limitation says the decree does not by itself create a duty on the employer. Non-material because the limitation bounds it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Phrase the action as a definition, e.g. 'Adapted work with loss of wage means, for the social-security schemes of art. 1, ...', and leave the declaration duty to a proposition that cites its statutory basis.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "Condition 3 attaches the art. 219ter, § 1 benefit to 'such a maternity-protection measure', i.e. all measures listed in condition 2, which includes art. 43bis, second paragraph. Art. 219ter, § 1 covers only measures under arts. 42, § 1, first paragraph, 1° or 2°, and 43, § 1, second paragraph, 1°; art. 43bis, second paragraph, appears only in § 2 (suspension in multiple activities) and art. 219bis.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Say the benefit applies after a measure under art. 42, § 1, first paragraph, 1° or 2°, or art. 43, § 1, second paragraph, 1° of the Labour Act, and that the archived art. 219ter, § 1 does not name art. 43bis, second paragraph.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-89dd4f980dffb05748376fcb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ee9a9d11cedd3aa16bafe17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18982cf9c145b3edc33bfa04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-388f82c6f62020a408995c50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d55ee9a89590e3a251763476",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b31334d08435636060638ecd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9300d3f67fbf3c5461be9250",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebf5eac054d4e8cd8e2d0e45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-556855eba5bccfe33a59db75",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 41bis: arts. 42-44 apply once the worker has informed the employer; not in the proposition, non-material for a definition."
+        },
+        {
+          "passageId": "p-9bdf5f20376c001a03a4afce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5da024104fd972fcea367939",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6b871aa99c5cc9ee9e0963f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6634ce232207dc3009f4e290",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Coordinated Health Insurance Act of 14 July 1994 (arts. 87, 100 § 2 and 113: ceiling, medical adviser's consent for work during incapacity, lost wage) is not archived; whether the consent procedure behind art. 32, 2° has changed since 2001 could not be checked.",
+        "Work Accidents Act of 10 April 1971 and occupational-disease laws (origin of the 30% incapacity) not archived or not read.",
+        "Statutory basis of the employer's DmfA declaration duty (Act of 27 June 1969 and royal decree of 28 November 1969) not read; the duty to declare is not in the cited passages."
+      ],
+      "attestation": {
+        "propositionSha256": "0fcf0a5c1ccb679cd0f57977080404d54be71ca7b7041a57ac89e22332a969a9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree applies to all employees under the Act of 27 June 1969 (art. 1, Report), including construction workers of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Art. 32 unamended per the Justel amendment list (last change 9 March 2022, arts. 34-34quater and 3); Labour Act arts. 41bis-43bis last changed by the Act of 3 April 1995; art. 219ter last changed by RD 24 April 2024 (archived to 23 November 2026). Quotes, 30% inclusive threshold and Report attribution checked. Two MINOR findings only."
+    },
+    {
+      "propositionId": "lk-ca98e31f-d256-41b5-9c80-9f54e5ca6b0f",
+      "inputSha256": "18c7e0ffd809122468b97493cb055c2a9c488790ae5a7f2a202fea9b4a7fb137",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "Condition 3 says royal decree no. 213 gives 'construction workers' six rest days. Art. 1 of royal decree no. 213 limits it to employers under the Joint Committee for Construction and the manual workers ('werklieden') they employ; employees (white-collar staff) of a construction company are not covered by art. 2. For Flie this distinction matters when applying the rest days per staff group.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Write 'manual workers (werklieden) of employers under PC 124 (art. 1 of royal decree no. 213)' and cite p-5ba80df940dd8236e42b830c; optionally note art. 3 (ban on employment on those days, with exceptions).",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eca7d7ddde11eee40b17c6e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbe47cd5b70a99de4907cc79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db6d9cfe8a30502780155aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86134ec69646b0ed06219fce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5e68ef60a65925295f74e91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1cad0f7818ebb8c9a53a793",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6e721152312544756299eea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d7e94dbbc22c8ec3682e51b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d34726c0c99748eabbf6b6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ba80df940dd8236e42b830c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 1: scope limited to PC 124 employers and their manual workers (finding f1)."
+        },
+        {
+          "passageId": "p-a6b99715eb9397849c7d7684",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d3b82aeb947f93f35941e04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65da66fa58cbab6683f4e04a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd695a8eae795d1f432dd1c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2acf779e02f5e3d7af1e1f17",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 working-time-reduction agreements and the yearly rest-day royal decrees (archived as pc124-rest-days-*) were not re-read here; the proposition does not state their content."
+      ],
+      "attestation": {
+        "propositionSha256": "18c7e0ffd809122468b97493cb055c2a9c488790ae5a7f2a202fea9b4a7fb137",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applicable to a Belgian construction employer under PC 124 for its manual workers; the general definitions apply to all employees under the 1969 Act.",
+        "blind": true
+      },
+      "notes": "Art. 16 of the 2001 decree unamended; royal decree no. 213 art. 2 last amended by the Act of 12 August 2000 (later amendments touch arts. 7-14 only). RSZ code 12 correctly labelled guidance (instructions 2026/4). One MINOR finding."
+    },
+    {
+      "propositionId": "lk-e50aead9-0b34-4d1d-8eb4-3c99fe1bc804",
+      "inputSha256": "48894b2b190d30d3be7ae7c8a9890f53643aafa86e45161a053d5ada365d44ed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 21 is a definition; the action makes it an employer duty to 'Declare as a replacement day'. The cited passage defines the term only; the declaration duty has another statutory basis that is not cited, and the proposition's limitation says the decree creates no duty on the employer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Phrase the action as the definition ('A replacement day of a public holiday means the absence ...').",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a909060b424871d0979ccf92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbe47cd5b70a99de4907cc79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b339fa4ead9d3403e6bd58c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58507b0d92d4972d5cb7cae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-552098d552bba887c88bed4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d7e94dbbc22c8ec3682e51b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d34726c0c99748eabbf6b6f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db7e52db2677454f22c87610",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a3a0aea0b02f5cc1199aad9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a65b2d00d68638a4ec1e2ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Statutory basis of the employer's DmfA declaration duty (Act of 27 June 1969 and royal decree of 28 November 1969) not read; the duty to declare is not in the cited passages."
+      ],
+      "attestation": {
+        "propositionSha256": "48894b2b190d30d3be7ae7c8a9890f53643aafa86e45161a053d5ada365d44ed",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public-holiday replacement days apply to every Belgian employer under the Public Holidays Act, including construction companies (PC 124 sets replacement days by binding decision).",
+        "blind": true
+      },
+      "notes": "Art. 21 unamended; art. 12 of the royal decree of 18 April 1974 never amended per Justel's list. Checked in the archived Public Holidays Act that art. 14, § 1 extends holiday pay during suspension to replacement days under conditions set by the King, which supports linking art. 12 to replacement days. One MINOR finding."
+    },
+    {
+      "propositionId": "lk-eb04a59f-9cf5-45af-b1dd-72aab7d836d9",
+      "inputSha256": "199394643aa6187fa654e3ed2cbaad92c6eb05fd88df9077358125cf08cee83e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1dba838aa51da8aac7c180d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77612cd457f3cdae436b6fdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7969b13e5276744cd56138c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5e68ef60a65925295f74e91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9fce468d5aea4f4d689be6f",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Fragment of the amendment list only."
+        },
+        {
+          "passageId": "p-847b83319552133cb977c80f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd695a8eae795d1f432dd1c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2acf779e02f5e3d7af1e1f17",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Statutory basis of the employer's DmfA declaration duty (Act of 27 June 1969 and royal decree of 28 November 1969) not read; the duty to declare is not in the cited passages."
+      ],
+      "attestation": {
+        "propositionSha256": "199394643aa6187fa654e3ed2cbaad92c6eb05fd88df9077358125cf08cee83e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Report describes the employer's role for all employees under the 1969 Act, which includes a Belgian construction company's staff.",
+        "blind": true
+      },
+      "notes": "Kind 'reference' and title attribute the content to the Report to the King; limitations state it is not normative and RSZ instructions are guidance. Quotes and the exception (data held by institutions) match. No finding."
+    },
+    {
+      "propositionId": "lk-ec417d63-e13d-48b3-9f5e-51c63f25f35c",
+      "inputSha256": "4b6f3608091fd7291633e6d08cfa520981e11c824992641ef3331fb188d01ee3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1b994f21f1c9887cb802b504",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44ecc03c887f0a7defe74706",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35f3e7f1003edaec5652d066",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c0522192dfb581fabeba0be0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebf5eac054d4e8cd8e2d0e45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ea63317184578ddf99bfe23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21c7c44e016d185fa760d358",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "No royal decree making derogations under art. 69, second sentence, was identified or read; the proposition states this limitation."
+      ],
+      "attestation": {
+        "propositionSha256": "4b6f3608091fd7291633e6d08cfa520981e11c824992641ef3331fb188d01ee3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 69 governs the employee social-security schemes that apply to every Belgian employer, including construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 69 and art. 70 unamended; entry into force 1 January 2003 confirmed by the Justel note and header. Council of State remarks correctly attributed to the Report. No finding."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19.0,
+      "detail": "exit 0; no error for the five propositions (an earlier run at 07:15Z failed on an unrelated proposition being edited by another session)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "exit 0: 6252 records, 169 edges, 0 errors, 4 warnings (none on these propositions)"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  },
+  "notes": "Blind initial review: no results, research-results or pilot folders opened; review/secondOpinions fields not read. Lifecycle, legalValidity and relationships fields are absent (schema 1.1.0); none of the five propositions cites an open-question register entry."
+}

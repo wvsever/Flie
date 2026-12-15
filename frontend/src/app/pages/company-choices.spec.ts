@@ -142,6 +142,9 @@ describe('CompanyChoicesPage', () => {
     expect(root.querySelector('[data-archive-note]')?.textContent).toContain(
       'Keep paper originals',
     );
+    expect(root.querySelector('[data-archive-note]')?.textContent).toContain(
+      'after the later of the year they were paid and the year they were sent in',
+    );
     root.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
     await settle(fixture);
     const request = http.expectOne({ method: 'PUT', url: '/api/v1/company-choices' });

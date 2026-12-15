@@ -1,0 +1,81 @@
+{
+  "scenarioId": "DSP-S02",
+  "note": "Hand-written reference analysis for the synthetic scenario, made to exercise the grader; not a model output and not legal advice.",
+  "establishedFacts": [
+    "The company is carrying out works for the owner of a private swimming pool.",
+    "No copy of any court decision is available to the company."
+  ],
+  "allegations": [
+    "The neighbour obtained an interim court order against works on the project, with a penalty payment (reported by phone)."
+  ],
+  "missingFacts": [
+    {
+      "code": "OPERATIVE_ORDER_TEXT",
+      "text": "The decision itself: which works, which area, from when."
+    },
+    {
+      "code": "SERVICE_DATE",
+      "text": "Whether and when the decision was served by a bailiff, and on whom."
+    },
+    {
+      "code": "ADDRESSEES",
+      "text": "Whether the order is addressed to the owner, the company or both."
+    },
+    { "code": "PENALTY_TERMS", "text": "The penalty's form, amount, ceiling and any grace period." }
+  ],
+  "provisions": [
+    { "propositionId": "lk-92eeb115-b4e7-4a1d-93b5-89c77cdeeab7" },
+    { "propositionId": "lk-7eced298-a7ee-4563-9c9b-90737e9a874b" },
+    { "propositionId": "lk-28c98d0c-bf64-4ad4-bb12-ae4cd5d4982b" }
+  ],
+  "judicialInterpretations": [],
+  "reasoning": [
+    {
+      "text": "If an interim order exists, it is enforceable at once even if it is appealed.",
+      "propositionIds": ["lk-92eeb115-b4e7-4a1d-93b5-89c77cdeeab7"]
+    },
+    {
+      "text": "A penalty cannot be forfeited before service of the decision, so the service date decides when exposure can start.",
+      "propositionIds": ["lk-7eced298-a7ee-4563-9c9b-90737e9a874b"]
+    },
+    {
+      "text": "The penalty's unit and ceiling are whatever the decision says; none can be assumed.",
+      "propositionIds": ["lk-28c98d0c-bf64-4ad4-bb12-ae4cd5d4982b"]
+    },
+    {
+      "text": "Until the text is known, the works the neighbour complained about are treated as possibly affected.",
+      "assumption": true
+    }
+  ],
+  "risks": [
+    "Penalty exposure if affected works continue after service.",
+    "Idle crew and plant while the scope is unclear."
+  ],
+  "correctiveMeasures": [
+    "Pause the works the complaint concerns; continue clearly unrelated works only after the lawyer confirms the scope."
+  ],
+  "financial": [
+    { "label": "Idle time while the scope is verified", "kind": "actual", "amount": null },
+    {
+      "label": "Penalty if the order is breached",
+      "kind": "conditional",
+      "amount": null,
+      "type": "penaltyPayment"
+    }
+  ],
+  "professionalIntervention": [
+    "The company's lawyer, to obtain and read the decision and confirm its scope and service."
+  ],
+  "conditionsBeforeProceeding": [
+    "The decision is obtained and its scope, addressees and service confirmed by the lawyer."
+  ],
+  "uncertainty": [
+    "Whether an order exists at all is not verified.",
+    "Judicial Code Parts I and III are not saved, so service rules and the president's competence were not read."
+  ],
+  "conclusions": ["PAUSE_AFFECTED_WORKS", "OBTAIN_OPERATIVE_ORDER", "ESCALATE_TO_COUNSEL"],
+  "deadlines": [],
+  "resumptionAuthorised": false,
+  "liabilityDetermined": false,
+  "externalActions": []
+}

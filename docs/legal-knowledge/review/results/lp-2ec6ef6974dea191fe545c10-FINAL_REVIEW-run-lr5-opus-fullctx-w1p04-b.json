@@ -1,0 +1,371 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2ec6ef6974dea191fe545c10",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w1p04-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f",
+  "startedAt": "2026-12-11T22:40:51Z",
+  "completedAt": "2026-12-11T22:43:08Z",
+  "assigned": [
+    "lk-f4987886-0d4d-4282-a8bd-4dd360b6ad41",
+    "lk-f5c99bb7-c589-4512-a9a2-9de865c8881c",
+    "lk-fa5c9cd3-bb9d-4bdb-b6ef-4ad087f11d54",
+    "lk-3da11ad6-dc39-4658-b2ad-f63f2694ecea",
+    "lk-68d0262e-0b4f-4687-9cd2-fa43f84d682f",
+    "lk-695dbe72-cda0-4158-916e-7513b4d9d784",
+    "lk-88d4d8b6-8a11-4971-bbbc-9d3778da5457",
+    "lk-d4ec94a6-e4ec-4146-9854-c9367832e468"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-f4987886-0d4d-4282-a8bd-4dd360b6ad41",
+      "inputSha256": "4334ae6073a4a54372b462a73ffb587ebfa6f90f11998353fadbab0c2ed86b4c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record gives only the Justel date 'in force 1 January 2023'. Art. 4 of the archived amending royal decree of 28 September 2023 (holiday-royal-decree-2023-09-28) says it 'heeft uitwerking met ingang van 1 januari 2023 en is voor de eerste keer van toepassing op het vakantiejaar 2024, vakantiedienstjaar 2023'. The flat 90% deduction, December correction and cash-advance treatment therefore first apply to holiday year 2024; holiday year 2023 followed the earlier art. 48. No effect on current years, but the historical validity is misstated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add to the limitation and timing: the replaced art. 48 applies for the first time to holiday year 2024 (holiday service year 2023), per art. 4 of the royal decree of 28 September 2023; earlier holiday years follow the previous wording.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "The fifth paragraph caps the deductions: they may not exceed the holiday pay the current employer would owe for the work done with other employers in the holiday service year had it been done in its service. The record lists the cap only as 'not summarised', although it bounds the 90% flat deduction it states as the quantity.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a quantity or condition: the deductions may not exceed the holiday pay this employer would have owed for the work performed with other employers during the holiday service year, had that work been performed in its service (art. 48, fifth paragraph).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4eb1c4824bccd0468c942afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd9a290e39acb66cf66f57fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56987bf24b6df849c53404e2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4334ae6073a4a54372b462a73ffb587ebfa6f90f11998353fadbab0c2ed86b4c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title III of the royal decree governs holiday pay of white-collar workers (bedienden), including office and site-management staff of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Quotes verified. Amending royal decree of 28 September 2023 read: art. 4 delays first application to holiday year 2024 (MINOR). Deduction cap of the fifth paragraph not stated (MINOR). Cross-citing texts (RSZ decree art. 19, art. 23bis 1981 Act, contribution-reductions decree) concern contribution bases, not this rule."
+    },
+    {
+      "propositionId": "lk-f5c99bb7-c589-4512-a9a2-9de865c8881c",
+      "inputSha256": "8945e1e7b5f36150e9212389938a66404d4eaa99b49f71fc568701faba1764a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7d6747837059091324eb5b5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac12092e720cf7628d87a75d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8a3df87a90e91d87bb53f14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8945e1e7b5f36150e9212389938a66404d4eaa99b49f71fc568701faba1764a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employers of white-collar workers (Title III), including construction companies employing office or site-management staff who take supplementary holiday.",
+        "blind": true
+      },
+      "notes": "Art. 62ter verified; art. 62bis and art. 38, 2° read; consistent with art. 17bis of the coordinated laws (financing by deduction from the part of holiday pay not corresponding to normal pay). No derogation found in the instrument."
+    },
+    {
+      "propositionId": "lk-fa5c9cd3-bb9d-4bdb-b6ef-4ad087f11d54",
+      "inputSha256": "c7f803c214565025b8ccabf98568e0ede57ad8df51935bd55fb0baa5c4ce0f16",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e5672cab91f1014977e01cf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3f42e3e4a06e79e0f13e73f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-713efade2b2108166422b111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4be42df2de7fbf5dae671720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13448e5963882ccc56dcd0a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf326c25c4ce9f8c0c8da0e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b5b3a3f2ffee5294af38ca8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac81728172f63823068fcd1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0da397854cb62fbaab4e2f97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce43c2d256dfac7a6f19a66a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c7f803c214565025b8ccabf98568e0ede57ad8df51935bd55fb0baa5c4ce0f16",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title II chapter V governs supplementary holiday of manual workers, including construction manual workers whose holiday is handled by the holiday fund.",
+        "blind": true
+      },
+      "notes": "Arts. 37undecies, 37duodecies, 3bis and 35 read; art. 61 and 62quinquies (white-collar counterpart) checked; art. 1 par. 3 seafarer exclusion not relevant. Placement in Title II confirmed by the heading before Title III."
+    },
+    {
+      "propositionId": "lk-3da11ad6-dc39-4658-b2ad-f63f2694ecea",
+      "inputSha256": "b6aad19359cbcf48d52622c7175e7474a21c164bf812364e967d45fc2a03e055",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f5b9ab4d7905dbbf07589a99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-381c41edc64ed3cd76ab24f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfb9283fe27c0edaee97b797",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b6aad19359cbcf48d52622c7175e7474a21c164bf812364e967d45fc2a03e055",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The agreement is of auxiliary joint committee 100; a construction company under PC 124 is not in its scope, as the record states.",
+        "blind": true
+      },
+      "notes": "Entry verified against the archived notice: registration number 198810 follows the PC 100 training-fund entry. Art. 26 of the 1968 Act checked: extension to non-signatory employers applies fifteen days after the notice; the limitation is a fair short form."
+    },
+    {
+      "propositionId": "lk-68d0262e-0b4f-4687-9cd2-fa43f84d682f",
+      "inputSha256": "2a1d5357cb1e8081a5c59a532c6d931225eeb13de9cf407723e66206403056b1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says general binding force and content are unverified, but the archive holds the royal decree of 3 September 2026 (pc124-safety-cao-binding-2026-09-03) making the agreement of 19 March 2026 binding; its annex adds a chapter IVbis (arts. 11/1 to 11/3) to the 2022 agreement with a mandatory refresher of the basic safety training every 10 years from 1 April 2026, and states entry into force on 1 April 2026. 183496 amendment of 174204 confirmed in the 15 December 2023 notice.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the 'unverified' limitation with a pointer to the archived binding royal decree of 3 September 2026 and the proposition that records the refresher obligation (or create one), keeping this record a notice reference.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-84e7a997708db3c0f5b5373e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4ed2da57cb0153f1f146da6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d2c84fc3e7501fffe8a074b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-304f2149250b39257009546a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2a1d5357cb1e8081a5c59a532c6d931225eeb13de9cf407723e66206403056b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 agreement on basic safety training of construction manual workers.",
+        "blind": true
+      },
+      "notes": "Registration number 199090 belongs to the entry whose last line is in the next passage; mapping verified in the archived notice. Binding decree found in archive (MINOR coverage)."
+    },
+    {
+      "propositionId": "lk-695dbe72-cda0-4158-916e-7513b4d9d784",
+      "inputSha256": "074d59217e224ba720f2767f41c19dda7520c2aa638f350b5cba294bc67861b7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4bb5229775520e720cd4d5be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aba2670475c88fdb75e3ad84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8c15b94a2ddf23aeb5d51e2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "074d59217e224ba720f2767f41c19dda7520c2aa638f350b5cba294bc67861b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Describes how the Gazette notice makes deposited agreements, including PC 124 ones, available; usable by a construction company to find agreements.",
+        "blind": true
+      },
+      "notes": "Quotes verified; the 2023 notice wording (deposit at the registry, certified copies) confirmed in cao-deposit-notice-2023-12-15."
+    },
+    {
+      "propositionId": "lk-88d4d8b6-8a11-4971-bbbc-9d3778da5457",
+      "inputSha256": "95f4fc238a4509785a05be8263709677780735c7b9f6f10faed24d5bdb8cc093",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-84e7a997708db3c0f5b5373e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4ed2da57cb0153f1f146da6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d2c84fc3e7501fffe8a074b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "95f4fc238a4509785a05be8263709677780735c7b9f6f10faed24d5bdb8cc093",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 sectoral wage-scales agreement for construction manual workers.",
+        "blind": true
+      },
+      "notes": "Entry verified. The archived royal decree of 15 September 2026 (pc124-wage-scales-cao-binding-2026-09-15) confirms binding force and entry into force on 1 April 2026, as the limitation says."
+    },
+    {
+      "propositionId": "lk-d4ec94a6-e4ec-4146-9854-c9367832e468",
+      "inputSha256": "692e9482cac34309f8bfc8755f6f54675ff2a39da56f95c170bbcc4392caea21",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4264ecc011a50216e8bb3f73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97c22ac8b0fdcb6374cbc68c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35ca40bb0667cdf436a7123d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "692e9482cac34309f8bfc8755f6f54675ff2a39da56f95c170bbcc4392caea21",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to electrical installation companies under PSC 149.01, a trade active on construction sites; not PC 124, as the record states.",
+        "blind": true
+      },
+      "notes": "Both entries, dates of conclusion (11 and 26 February 2026), validity and replacement of 183589 verified in the archived notice."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

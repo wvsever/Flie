@@ -1,0 +1,213 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-9806aa4f60391fe8dd5fb243",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-e89-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2a596186ce2ccb85ee8a3f5eb82178463d789ef4",
+  "startedAt": "2026-12-11T00:24:20Z",
+  "completedAt": "2026-12-11T00:27:34Z",
+  "assigned": [
+    "lk-e89abbb2-1201-48ea-80f7-3e1f67de779b",
+    "lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-e89abbb2-1201-48ea-80f7-3e1f67de779b",
+      "inputSha256": "77c582c054510e7539e62734ca90f483f6336a00150ed85563df439a77127317",
+      "outputSha256": "d4573d097c50a291bedd55cc81a87e3117f205277efe1a8c56869e26d5e746b6",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": ["lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99"],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus r29-b f1] The condition labels the scope of art. 15/1, sec. 1 as 'works in immovable property'. Art. 15/1, sec. 1, 1 of royal decree no. 38 defines works by reference to art. 30bis, sec. 1, 1, a) of the Act of 27 June 1969, which also covers the delivery of ready-mix concrete (p-e912ae67 context; p-2568cc1f). 'Works in immovable property' is the RSZ FAQ / RSVZ release wording that register Q-e694eb3e conflict 62 records as guidance conflicting with the law; the default there is the law reading. The condition adopts the guidance scope in a law-labelled claim without noting the conflict.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e13", "e14", "e1"],
+          "proposedCorrection": "Reword condition 2: 'The works are works within art. 15/1, § 1, 1° of royal decree no. 38, i.e. the works of art. 30bis, § 1, 1°, a) of the Act of 27 June 1969, which include the delivery of ready-mix concrete (register Q-e694eb3e conflict 62, law-text default). The release (guidance) speaks of works in immovable property in the construction and cleaning sectors.' Cite p-2568cc1f49a6be9966f4b97e for § 1, 1°.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Verified: RD 38 art. 15/1, § 1, 1° (p-2568cc1f) defines works as those of art. 30bis, § 1, 1°, a) of the Act of 27 June 1969, and that provision (social-security-act-1969 p-e912ae67) includes 'de levering van stortklaar beton'. Condition 2 now states the law scope with new evidence e13 and e14, keeps the release's 'werken in onroerende staat' as guidance and cites register Q-e694eb3e conflict 62 (law reading default, other value a company value). Title adjusted. The same scope condition was merged into the successor lk-851bdea3 (e16, e17).",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "p-2568cc1f49a6be9966f4b97e",
+            "p-e912ae67d2080c9e4ec2ce1c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/limitations/3",
+          "explanation": "[Opus r29-a f1] The record says it duplicates lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99 and should be superseded by a later package; no SUPERSEDES edge exists yet. Content is correct, so this is left as an observation for the package that holds lk-851bdea3.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "In a package holding lk-851bdea3, add the SUPERSEDES edge and mark this record superseded, or merge.",
+          "resolutionNote": "lk-851bdea3 states the same art. 15/1, § 6 duty correctly (database status at payment, 15% of the amount owed excl. VAT, payment to RSVZ, § 7 exclusion). This record is now lifecycle SUPERSEDED (schema 1.2.0, successorIds [lk-851bdea3]); lk-851bdea3 has the SUPERSEDES edge and received this record's evidence (e8-e20), the § 4 listing rule, the § 1, 5° exclusions and the § 1, 1° scope. Nothing deleted.",
+          "resolutionEvidence": ["p-b318df032fa7a5a808cf9e5c", "p-79932ee0d71129741260fe12"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d4fe553620b0324611b8bafb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9821f76d7f3ab432c9559aba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0816f0ee3c579c91e09a22ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-692043f80134e76e962c7885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14a69a76698aa81f86c18665",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Commencement decree of the Programme Act of 22 December 2023 chapter (not archived; start follows register conflict 4)"
+      ],
+      "registerLinks": ["Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d"],
+      "notes": "Scope condition corrected to the law (art. 30bis, § 1, 1°, a) works incl. ready-mix concrete; conflict 62) and record superseded by lk-851bdea3; evidence preserved and merged."
+    },
+    {
+      "propositionId": "lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99",
+      "inputSha256": "d773712ba63a2f4e63fa0acbd820219c2e8d112d11c2bc41457912cdac3c06ab",
+      "outputSha256": "b050d7a24f1f0197261da45cd414a286ced2888e684645e4ac86544f6ed03223",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b42e1df68b467648f98073f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79932ee0d71129741260fe12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-094699b71f8780533071e873",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4fe553620b0324611b8bafb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d"],
+      "notes": "Canonical successor of lk-e89abbb2: added SUPERSEDES edge and merged its evidence as e8-e20 (consolidated § 6 second paragraph, § 4 listing, consolidated § 7, § 1, 5° exclusions as a new exception, § 1, 1° scope with art. 30bis, § 1, 1°, a) and ready-mix concrete as a new condition citing conflict 62, release wording as guidance). Existing claims unchanged in substance; schema already 1.2.0. Formal review set to null because the digest changed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

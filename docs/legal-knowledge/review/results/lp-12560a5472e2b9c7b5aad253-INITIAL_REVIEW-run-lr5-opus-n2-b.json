@@ -1,0 +1,769 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-12560a5472e2b9c7b5aad253",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n2-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "75f5c1984de509ee618b4703294a70e7b76a80c7",
+  "startedAt": "2026-12-11T00:28:48Z",
+  "completedAt": "2026-12-11T00:33:24Z",
+  "assigned": [
+    "lk-0dae53ba-b891-4acc-917a-91bb5adc9269",
+    "lk-1003630e-be6b-4083-b403-bde12e3a647f",
+    "lk-15d6c77e-d75f-4406-b4e0-b24457b63ac4",
+    "lk-849308a8-bcb7-4cf5-9b42-b6c20678e89f",
+    "lk-8fe7085e-fc02-442e-a434-30c69ddb54ab",
+    "lk-9631fe56-5fad-4ded-a28e-4db3142ba139",
+    "lk-c4ab9a63-bd18-429e-872e-edd801514b85",
+    "lk-d044b157-f963-4566-9f66-8510587dee8e",
+    "lk-d269899e-74b1-4f0d-a9c8-97d7f7be6f94",
+    "lk-d87ed2f0-2e5b-4efd-bb66-1956748e7a98",
+    "lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0dae53ba-b891-4acc-917a-91bb5adc9269",
+      "inputSha256": "57893521c2d6ea8441c109ebfabdf65e3080705a798b1bf12fb88442a527bdc2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The proposition states the RSZ surcharge reduction as settled: 'down to 20%' of the original surcharge. The Dutch 'een vermindering tot 20 procent van het oorspronkelijke bedrag van de bijslag' and the French 'une réduction jusqu'à 20 pourcent du montant originel' can each be read as a reduction down to 20% or as a reduction of at most 20%; the French 'jusqu'à' leans to the second reading. Register Q-e694eb3e conflict 38 (Fable review of 10 December 2026) records both readings, and lk-c4ab9a63 in this package, on the identical wording of art. 30ter § 5, gives both. Stating one reading as settled is a material interpretation of a financial amount contrary to the register. The proposition's exception and quantity ('reduction down to 20%') and its follow-up limitation ('that is down to 20%') state one reading only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e8"],
+          "proposedCorrection": "Quote the Dutch and French wording and give both readings (reduced to 20% of the original surcharge, or reduced by at most 20%), as lk-c4ab9a63 does, and cite Q-e694eb3e conflict 38 (documentation only; Flie computes no surcharge). Remove 'that is down to 20%, not by 20%' in the follow-up limitation, and word the quantity as 'surcharge 100%; RSZ may grant a reduction \"tot 20 procent\" of the original amount (two readings, see Q-e694eb3e conflict 38)'.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-995d9c210ad6d865ec04df83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a7113fb4adee4aa17f1235",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cd5947d41e9a1da4ce445b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2ded16eb03950c166f3d38f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal decree of 22 January 2010, art. 4/2 (removal activities scope of art. 30quinquies): not archived",
+        "Belgian Official Gazette after the archived Justel listing (a start decree for chapter 12 of the Act of 15 May 2024 could only be excluded there)"
+      ],
+      "attestation": {
+        "propositionSha256": "57893521c2d6ea8441c109ebfabdf65e3080705a798b1bf12fb88442a527bdc2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 30quinquies applies only to removal activities (art. 4/2 of the royal decree of 22 January 2010), not to construction works, which fall under art. 30bis; a construction company is concerned only if it also performs removals, as the proposition says.",
+        "blind": true
+      },
+      "notes": "Surcharge, cap on joint-liability claims plus surcharges, 30-day defence, 3-month appeal and chapter 12 timing (arts. 201 and 204; Justel annotation 01-01-2027 in both consolidations) verified. Only the reduction reading is defective."
+    },
+    {
+      "propositionId": "lk-1003630e-be6b-4083-b403-bde12e3a647f",
+      "inputSha256": "377842b30826e0504c211cd54c312c7eae984f19cdc9da2852b003e319a8850e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The RSZ BillRetainment page (guidance) is placed in the conditions array, although it sets no legal prerequisite for consulting the art. 12 databases; it is labelled as guidance, so the defect is placement only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11", "e12"],
+          "proposedCorrection": "Move the guidance statement from conditions to limitations (or a guidance note); keep conditions for the legal prerequisites of art. 12, § 4 (being a person who can be held jointly liable; a contract concluded or considered).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-84a7113fb4adee4aa17f1235",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3ddb0a734da9870ca4be8e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bddac708d7785f2e27ce024",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9dfcb903720d5d9765edc4a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1edf877e269fb197fc623bd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1ced54e6049655dedad040e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd0292d3d485ef0ff2ee2896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e98e921627d5e7089f18a3f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Usage policy for the RSZ databases (art. 12, § 4, fourth paragraph): not archived",
+        "Royal decree setting specific consultation conditions under art. 12, § 4: none listed or archived",
+        "Belgian Official Gazette after the archived Justel listing (a start decree for chapter 12 of the Act of 15 May 2024 could only be excluded there)"
+      ],
+      "attestation": {
+        "propositionSha256": "377842b30826e0504c211cd54c312c7eae984f19cdc9da2852b003e319a8850e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 12, § 4 (inserted by art. 202 of the Act of 15 May 2024, in chapter 12, art. 201-204 section; Justel: in force 01-01-2027) governs every consultation of the withholding databases, including by construction companies checking counterparties under art. 30bis.",
+        "blind": true
+      },
+      "notes": "Wording of art. 202 verified; art. 202 sits in chapter 12, section 2 (arts. 201-204) per the Act's table of contents; Dutch and French consolidations annotate art. 202 'Inwerkingtreding/En vigueur : 01-01-2027'. Consistent with Q-f4b4d169 and D-J."
+    },
+    {
+      "propositionId": "lk-15d6c77e-d75f-4406-b4e0-b24457b63ac4",
+      "inputSha256": "225224713c7e8b76e9c8be0ec188694397ef2869b1170c884bfb9048167beeda",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-995d9c210ad6d865ec04df83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal decree of 22 January 2010, art. 4/2 (removal activities scope of art. 30quinquies): not archived",
+        "Belgian Official Gazette after the archived Justel listing (a start decree for chapter 12 of the Act of 15 May 2024 could only be excluded there)",
+        "Royal decrees implementing art. 30quinquies made under the Act of 27 June 1969: not archived (stated in the proposition)"
+      ],
+      "attestation": {
+        "propositionSha256": "225224713c7e8b76e9c8be0ec188694397ef2869b1170c884bfb9048167beeda",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 30quinquies applies only to removal activities (art. 4/2 of the royal decree of 22 January 2010), not to construction works, which fall under art. 30bis; a construction company is concerned only if it also performs removals, as the proposition says.",
+        "blind": true
+      },
+      "notes": "Cumulative conditions (declarations to the penultimate quarter AND at most EUR 2,500, inclusive) correct; § 4 applies 'voor de toepassing van paragraaf 2, zevende lid', as the actor says. Art. 30bis, § 3/1 counterpart verified in the Dutch consolidation (with PC 124 provisions)."
+    },
+    {
+      "propositionId": "lk-849308a8-bcb7-4cf5-9b42-b6c20678e89f",
+      "inputSha256": "8a1f363c1fbf659ece658a58e012d50847f9942ebd1fef262ec0c745f6ea439d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "explanation": "The proposition states the RSZ surcharge reduction as settled: 'down to 20%' of the original surcharge. The Dutch 'een vermindering tot 20 procent van het oorspronkelijke bedrag van de bijslag' and the French 'une réduction jusqu'à 20 pourcent du montant originel' can each be read as a reduction down to 20% or as a reduction of at most 20%; the French 'jusqu'à' leans to the second reading. Register Q-e694eb3e conflict 38 (Fable review of 10 December 2026) records both readings, and lk-c4ab9a63 in this package, on the identical wording of art. 30ter § 5, gives both. Stating one reading as settled is a material interpretation of a financial amount contrary to the register. The follow-up limitation says both versions mean 'down to 20%, not by 20%' and that this 'settles the law side of register conflict 38', which the register itself no longer holds.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e8", "e9"],
+          "proposedCorrection": "Quote the Dutch and French wording and give both readings (reduced to 20% of the original surcharge, or reduced by at most 20%), as lk-c4ab9a63 does, and cite Q-e694eb3e conflict 38 (documentation only; Flie computes no surcharge). Remove 'that is down to 20%, not by 20%' and 'This settles the law side of register conflict 38'; word the quantity as 'surcharge 100%; RSZ may grant a reduction \"tot 20 procent\" of the original amount (two readings)'.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af1069c8c6ad47cdba6ebd46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d494e57133babfae7c465f8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22bc64a23a8a803ded8ca268",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e3441964cd608d79c95acdb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "RSZ guidance page on the full or 50% exemption (referred to via Q-e694eb3e conflict 38): not read in this review"
+      ],
+      "attestation": {
+        "propositionSha256": "8a1f363c1fbf659ece658a58e012d50847f9942ebd1fef262ec0c745f6ea439d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis applies to principals and contractors for works in immovable property, the core activity of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Surcharge equal to the amount, 30-day defence, full exemption (force majeure / no social debts) and 3-month appeal verified in current (footnote 13, in force 12-11-2020) and future-law Dutch texts and in French. Only the reduction reading is defective."
+    },
+    {
+      "propositionId": "lk-8fe7085e-fc02-442e-a434-30c69ddb54ab",
+      "inputSha256": "6725c92fa63e85a8d0a78a5f7eb11ae080234cac20dca568c6187b207f9781c4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions are empty although art. 30quinquies removes or reduces the joint liability stated in the action: § 5, fourth paragraph (joint liability of § 2 is not applied where withholding and payment were correctly made at every payment to a co-contractor with social debts), § 5, fifth paragraph (amounts paid are deducted otherwise), and § 10 (the article does not apply to a natural-person principal having the activities done exclusively for private purposes). These are in the cited article (p-e04a28d4744696db1918b25f, p-68efc980ccdd8f47e947b07b).",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add exceptions with evidence: § 5, fourth paragraph ('wordt de in § 2 bedoelde hoofdelijke aansprakelijkheid niet toegepast') and fifth paragraph (deduction of amounts paid), and § 10 (private natural-person principal). Consider adding § 2, last paragraph (liability also covers debts arising during performance of the contract) to the action.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Timing is empty and the limitation says 'No such decree was verified', whereas the sibling records in this package cite art. 204 (chapter 12 in force at the latest 1 January 2027), the Justel annotation 'Inwerkingtreding : 01-01-2027' for art. 201 and the Justel list of implementing decrees, which lists no start decree.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a timing claim citing p-68efc980ccdd8f47e947b07b ('W 2024-05-15/19, art. 201, 092; Inwerkingtreding : 01-01-2027'), subcontracting-act-2024-05-15 p-2d116f1cb6561a70e0193a9f (art. 204) and the implementing-decrees list, as in lk-15d6c77e.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be8ae4754fdba27d0e122e9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a941928d88c9945597e0278a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e04a28d4744696db1918b25f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36d2ffb1818387d6e6aa7cac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal decree of 22 January 2010, art. 4/2 (removal activities scope of art. 30quinquies): not archived",
+        "Belgian Official Gazette after the archived Justel listing (a start decree for chapter 12 of the Act of 15 May 2024 could only be excluded there)"
+      ],
+      "attestation": {
+        "propositionSha256": "6725c92fa63e85a8d0a78a5f7eb11ae080234cac20dca568c6187b207f9781c4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 30quinquies applies only to removal activities (art. 4/2 of the royal decree of 22 January 2010), not to construction works, which fall under art. 30bis; a construction company is concerned only if it also performs removals, as the proposition says.",
+        "blind": true
+      },
+      "notes": "Definitions, joint liability at conclusion, cap at total price excl. VAT, cascade and debtor threshold verified. The debtor-threshold condition duplicates lk-15d6c77e."
+    },
+    {
+      "propositionId": "lk-9631fe56-5fad-4ded-a28e-4db3142ba139",
+      "inputSha256": "fabb8809f0727b0591e5db02ef1bcde926574905c696d38ed4879002562ff5b3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f4131786eca0c3495969a230",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62f5b1b07e136da829f175aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c17d9b1881032ca4403351b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees listing social debts and further disregarded cases under art. 12, § 3 (stated in the proposition)"
+      ],
+      "attestation": {
+        "propositionSha256": "fabb8809f0727b0591e5db02ef1bcde926574905c696d38ed4879002562ff5b3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 12, § 3 defines the social debts shown in the databases that construction principals and contractors use for art. 30bis withholding.",
+        "blind": true
+      },
+      "notes": "Wording verified, including 'noch dwangbevel' (footnote 2, in force 01-01-2017); the future-law art. 12 keeps § 3 unchanged. The text also disregards cases set by the King ('Naast de gevallen bepaald door de Koning'), covered by the limitation."
+    },
+    {
+      "propositionId": "lk-c4ab9a63-bd18-429e-872e-edd801514b85",
+      "inputSha256": "c03aa8d9fc637162462fa7188e585515c4dfca2b22c6cfb94137f89137eb6ad6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6b2cc2930a5bc682b64a5828",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81c700faff01c9b309822f48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b93fb53b5a53c168e799bf4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c9f78a1be2ed37592eeb856",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf14d67d8b7ed3f1028b4608",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-996bf4ebdcc372e5be6e62b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92618feb80904d44f7981383",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees designating art. 30ter activities after the royal decree of 27 December 2007 (stated in the proposition)"
+      ],
+      "attestation": {
+        "propositionSha256": "c03aa8d9fc637162462fa7188e585515c4dfca2b22c6cfb94137f89137eb6ad6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 30ter applies only to activities designated by royal decree (security services and parts of the meat sector per the proposition's reading of the 2007 decree); construction works fall under art. 30bis.",
+        "blind": true
+      },
+      "notes": "35% withholding limited to debts, EUR 7,143 certificate (inclusive), posted-employer exception, surcharge, cap and the two readings of 'tot 20 procent' verified and consistent with Q-e694eb3e conflict 38. § 10 (private natural-person principal) is not listed but does not change the stated actor materially."
+    },
+    {
+      "propositionId": "lk-d044b157-f963-4566-9f66-8510587dee8e",
+      "inputSha256": "37c2514eb8c92ddb7d2d614a7f63e03f450ae39216dbc68f1f756376fc192578",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions are empty although the cited § 5 of art. 30quinquies itself excludes the withholding for payments to a non-established employer without Belgian social debts whose workers all hold a valid posting certificate, and § 10 excludes a natural-person principal acting exclusively for private purposes. The action also omits that withholdings are limited to the co-contractor's debts at the moment of payment (§ 5, third paragraph), which caps the 35% amount. The sibling lk-c4ab9a63 (art. 30ter, same wording) records the posting exception and the cap.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exceptions quoting § 5 ('zijn de inhoudingen, bedoeld in deze paragraaf, niet van toepassing op de aan hem verschuldigde betaling') and § 10 (p-68efc980ccdd8f47e947b07b); add to the action/quantity that withholdings are 'beperkt tot het bedrag van de schulden van de aannemer of onderaannemer op het ogenblik van de betaling'.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The surcharge condition omits RSZ's possible reduction 'tot 20 procent' (two readings, Q-e694eb3e conflict 38), the cap on joint-liability claims plus surcharges (§ 6, second paragraph) and the 30-day defence and three-month appeal; these are covered for this article by lk-0dae53ba.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Either reference lk-0dae53ba for the surcharge regime or add the reduction (both readings), cap and appeal periods with evidence.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Timing is empty and the limitation says 'No such decree was verified', although art. 204, the Justel annotation (in force 01-01-2027) and the implementing-decrees list are archived and used by sibling records.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the timing claim used in lk-15d6c77e (art. 204; annotation 'Inwerkingtreding : 01-01-2027'; no start decree listed).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a941928d88c9945597e0278a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e04a28d4744696db1918b25f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36d2ffb1818387d6e6aa7cac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68efc980ccdd8f47e947b07b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal decree of 22 January 2010, art. 4/2 (removal activities scope of art. 30quinquies): not archived",
+        "Belgian Official Gazette after the archived Justel listing (a start decree for chapter 12 of the Act of 15 May 2024 could only be excluded there)"
+      ],
+      "attestation": {
+        "propositionSha256": "37c2514eb8c92ddb7d2d614a7f63e03f450ae39216dbc68f1f756376fc192578",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 30quinquies applies only to removal activities (art. 4/2 of the royal decree of 22 January 2010), not to construction works, which fall under art. 30bis; a construction company is concerned only if it also performs removals, as the proposition says.",
+        "blind": true
+      },
+      "notes": "35%, EUR 7,143 (inclusive) and certificate wording verified. Art. 184 of the Act of 15 May 2024 concerns the attendance-registration database for removals, so the 'artikel 184 van deze wet' limitation remains a fair open point."
+    },
+    {
+      "propositionId": "lk-d269899e-74b1-4f0d-a9c8-97d7f7be6f94",
+      "inputSha256": "ecd39f9ca7026373ee8deddd86657ddc3b5142660ac1716177c42b24b095956f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8899f3390ee9a107ba7d658a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree setting the certificate's validity (art. 23 of the royal decree of 27 December 2007, cited by other records): not re-read in this review",
+        "RSZ FAQ on the VAT basis of EUR 7,143 (guidance; Q-e694eb3e conflict 25)"
+      ],
+      "attestation": {
+        "propositionSha256": "ecd39f9ca7026373ee8deddd86657ddc3b5142660ac1716177c42b24b095956f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis applies to principals and contractors for works in immovable property, the core activity of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Threshold 'hoger is dan of gelijk aan 7 143,00 euro' (inclusive), invitation, one-month period and 35% of the invoice amount verified in current and future-law texts. The VAT-basis limitation matches Q-e694eb3e conflict 25 (law silent, guidance excl. VAT)."
+    },
+    {
+      "propositionId": "lk-d87ed2f0-2e5b-4efd-bb66-1956748e7a98",
+      "inputSha256": "47ed7e801e5c3ff270d6424288c73512641a577c77262cf11ea2261b247e3478",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f4131786eca0c3495969a230",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62f5b1b07e136da829f175aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c17d9b1881032ca4403351b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree defining social debts per legal basis under art. 12, § 1 (stated in the proposition)"
+      ],
+      "attestation": {
+        "propositionSha256": "47ed7e801e5c3ff270d6424288c73512641a577c77262cf11ea2261b247e3478",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 12, § 1 lets any requester with a legitimate interest, such as a construction principal or contractor, obtain RSZ's claim against a named employer.",
+        "blind": true
+      },
+      "notes": "Single-sentence provision quoted in full; unchanged in the future-law art. 12."
+    },
+    {
+      "propositionId": "lk-851bdea3-179b-4c60-a4c6-97ab9dbaaa99",
+      "inputSha256": "b050d7a24f1f0197261da45cd414a286ced2888e684645e4ac86544f6ed03223",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b42e1df68b467648f98073f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79932ee0d71129741260fe12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-094699b71f8780533071e873",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0816f0ee3c579c91e09a22ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-692043f80134e76e962c7885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a69a76698aa81f86c18665",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c50b6145b1048f05bb01948d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4fe553620b0324611b8bafb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9821f76d7f3ab432c9559aba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "lk-581d76b9 (reading of 'en' in the § 1, 5° exclusion): not read",
+        "Indexed current value of EUR 558.55: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "b050d7a24f1f0197261da45cd414a286ced2888e684645e4ac86544f6ed03223",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 15/1 of royal decree no. 38 applies to principals and contractors paying for works of art. 30bis, § 1, 1°, a), i.e. construction works including ready-mix concrete deliveries.",
+        "blind": true
+      },
+      "notes": "Enacted art. 65 text, consolidated § 6 with the [2]2 change (W 2026-05-30, art. 142, in force 11-06-2026), § 4 listing after 15 calendar days, § 7 exception, § 1, 5° exclusions and art. 30bis, § 1, 1°, a) (ready-mix concrete) verified. Q-e694eb3e conflict 62 applied with the law reading as default. Art. 15/1 in force 01-07-2024 per footnote 1; the 30 October 2026 date is correctly kept as guidance."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 35
+  }
+}

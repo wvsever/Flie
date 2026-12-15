@@ -1,0 +1,574 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-b4a91434e9946313b833152d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n49-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ebce51c07c9641211bac8d49376044a70f82c140",
+  "startedAt": "2026-12-11T04:38:53Z",
+  "completedAt": "2026-12-11T04:42:33Z",
+  "assigned": [
+    "lk-350a901b-b074-4ac6-b67f-f6455c9fae30",
+    "lk-4126323b-c74e-4de9-aa44-f19ca53a404e",
+    "lk-43fd402a-6c3b-4aaa-83d6-e8f8a738b490",
+    "lk-a82a0bfb-4ea3-432e-b293-e200488e98bd",
+    "lk-aca396ce-45e2-4e06-8d12-16ab43cf9217",
+    "lk-aeab4141-11d3-4367-9a17-29192da1327c",
+    "lk-c6ec76a3-1089-4218-ad4f-398493c09b68",
+    "lk-e66b3a26-880c-4af4-9c13-94756f696d63",
+    "lk-eae89cc0-71cd-4a11-a804-8c60dd0de86e",
+    "lk-ee114bef-2619-46df-b06d-c72364bead7c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-350a901b-b074-4ac6-b67f-f6455c9fae30",
+      "inputSha256": "c656be3df88e5cbbb87793c982ff1cdc416fe298657bde619ec189b2de29baf3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0e21f99d86f3b07fa8741972",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db2ffcd567559c7af30d92b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-414354f98a09699c78d9c0b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c656be3df88e5cbbb87793c982ff1cdc416fe298657bde619ec189b2de29baf3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical PC 124 sector rule for blue-collar workers of construction employers (Art. 1 scope); a Belgian construction company in PC 124 is within scope for the period the text applied.",
+        "blind": true
+      },
+      "notes": "All four quotes are exact in Art. 15 of the 2011 agreement. Currency checked: art. 11 of the wage-scales agreement of 12 June 2014 (123027) replaces chapters 2, 5, 6, 7 and 8 from 1 July 2014, and its art. 6 (binding decree of 10 April 2015) repeats the same wording; the archived amending agreements (2016-2026) amend arts. 4 and 10 and add art. 8/1, not art. 6. The proposition is correctly marked as history."
+    },
+    {
+      "propositionId": "lk-4126323b-c74e-4de9-aa44-f19ca53a404e",
+      "inputSha256": "9d6c79f266789f6d4c75e30e4b6c7b324210b26b3e207ca9d9bfbbf2a1c71be8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-882fa18d3cbeb63fe9f2c651",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a5776d92f1fffe336215e5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2508cdd54ddf66605b8e6a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fe03841ddcede5f989af9e3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9d6c79f266789f6d4c75e30e4b6c7b324210b26b3e207ca9d9bfbbf2a1c71be8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 (construction) agreement applying to employers of the joint committee and the blue-collar workers they employ; directly relevant to a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Percentages, pressure bands and shift patterns match Art. 23 list B; boots/thigh boots duty is in the following passage. Currency: the archived 2014 agreements replace chapters 2-9, 11 and 14-17 of the 2011 agreement (wage scales art. 11, worker categories art. 15, various conditions art. 8, travel art. 11); none replaces chapter X, so arts. 22-24 appear still to be the binding wording (agreement of indefinite duration, Art. 35). Art. 24 50% cap and time-only rule are recorded in limitations. Dredging and ready-mix workers are governed by supplementary agreements (Art. 3), not checked here."
+    },
+    {
+      "propositionId": "lk-43fd402a-6c3b-4aaa-83d6-e8f8a738b490",
+      "inputSha256": "ab34aa77de9efef05d54a0b5dedcb2f42b5aa44c57136e5c4ee1ed23fea6119c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says the agreement 'has very likely been amended or replaced' and the current version was not verified. The archive shows the 2014 PC 124 agreements replaced chapters 2-9, 11 and 14-17 of the agreement of 13 October 2011 but not chapter X (arts. 22-24), so the Art. 22 table appears to remain the binding text. The stale wording understates the proposition's currency.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Replace with: 'Chapter X (arts. 22-24) of the agreement of 13 October 2011 was not replaced by the PC 124 agreements of 12 June 2014 (wage scales art. 11, worker categories art. 15, various working conditions art. 8, travel costs art. 11), which replace chapters 2-9, 11 and 14-17; no later replacement was found in the archive.'"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions/5",
+          "explanation": "Art. 22 says the parties 'request' that the 25% refinery/nuclear supplement be regarded as a maximum ('Gevraagd wordt de bijslag van 25 pct. als een maximum te beschouwen'), with interpretation left to local employer and worker organisations and the conciliation procedure failing local agreement; only the 15% floor is stated categorically. The condition presents 25% as a firm maximum and omits the local-interpretation mechanism.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Refinery/nuclear warm-zone works: 25%, which the parties ask to be treated as a maximum, never less than 15%; differences of interpretation are settled locally by the employer and worker organisations or, failing that, by the normal conciliation procedure."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3ef18a6eb5e9f1dd163031b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e534c30dabedefad43d0c96b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98289d18cea630c10b4f5fc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90c779544b3dee3c80f784c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2508cdd54ddf66605b8e6a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ab34aa77de9efef05d54a0b5dedcb2f42b5aa44c57136e5c4ee1ed23fea6119c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 (construction) agreement applying to employers of the joint committee and the blue-collar workers they employ; directly relevant to a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Selected Art. 22 rows (trenches 1.70 m 10%, unstable demolition 25%, factory chimneys 40% for specialised non-ground workers, shell works at height 10-40%, scaffolding 10%/25%) and the roofer exclusion match the text. Two MINOR edits proposed."
+    },
+    {
+      "propositionId": "lk-a82a0bfb-4ea3-432e-b293-e200488e98bd",
+      "inputSha256": "af0814ff1ab852b735dd0e392b9d1cbd73a40fd2d927bb1766ba3f0c9478d0e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dc569a3834620489a02da508",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cebd4326e27a88f31b4785d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-678ef1314d89a07e1761b99f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62a424969c50b5880c737b80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a91be3ac39eb5894fabed00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24a1683fb97071a42659221f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2c0ae38e398888d86f59aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-413664857022c437399ab350",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98757d8e8c1759f5d686f794",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b2d817a0ef729f2b1a03ed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-690f3e0d762ca1fef3c8bb73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2885f53596d5e439543c582",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "af0814ff1ab852b735dd0e392b9d1cbd73a40fd2d927bb1766ba3f0c9478d0e6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 (construction) agreement applying to employers of the joint committee and the blue-collar workers they employ; directly relevant to a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "2011 amounts (11.71/24.21, index 114.48) and 2014 amounts (12.47/26.11, index 100.355, same method and 0.02/0.05 steps) match Art. 32 (2011) and Art. 5 (2014). Art. 8 of 123026 replaces chapters XI, XIV, XVI, XVII from 1 July 2014; decree of 10 April 2015, Gazette 29 April 2015 (p. 23725 header) confirmed; under Act 1968 art. 32 the one-year limit (29 April 2014) does not cut back 1 July 2014, so the effective date is confirmed. Archive search for 123026 finds only the 2019 amendment 155211 (chapter Vbis). Guidance-only October 2026 amounts are correctly labelled as guidance in limitations."
+    },
+    {
+      "propositionId": "lk-aca396ce-45e2-4e06-8d12-16ab43cf9217",
+      "inputSha256": "e436d792e3f6d78e004ace2587cbb581daccb085a6c2e635dede7850ec545dc6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The loading/unloading exception (Art. 17, third paragraph) is stated without its suspensive condition: Art. 36 of the 2011 agreement (and art. 12 of the replacing 2014 wage-scales agreement for art. 8, third paragraph) gives it effect only after a royal decree under art. 19 of the Labour Act of 16 March 1971 is taken at the joint committee's request. The condition is only in the limitations, so a reader of /exceptions could apply the exception unconditionally.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Append to the exception text: 'This paragraph has effect only after a royal decree under art. 19 of the Labour Act of 16 March 1971 has been taken at the joint committee's request (Art. 36); whether such a decree exists is unknown.' and cite passage p-68550cecf3f2c69f0b4e8c77."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63d4fc4d62c2df3e029a038d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-414354f98a09699c78d9c0b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bf616e3bddf2bc95d306af7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e436d792e3f6d78e004ace2587cbb581daccb085a6c2e635dede7850ec545dc6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical PC 124 sector rule for blue-collar workers of construction employers (Art. 1 scope); a Belgian construction company in PC 124 is within scope for the period the text applied.",
+        "blind": true
+      },
+      "notes": "Quotes exact. Currency verified: art. 8 of the 2014 wage-scales agreement (123027, binding decree 10 April 2015) repeats the rule with the same 5-minute exception and art. 12 keeps it suspended pending the royal decree; no archived amendment touches art. 8. Correctly marked as history."
+    },
+    {
+      "propositionId": "lk-aeab4141-11d3-4367-9a17-29192da1327c",
+      "inputSha256": "376bbc6882d94790253f2c9624ac203d234a6aa333bd0442728be3b19dedd2e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c08c2d5735bed063f12ca113",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3584e7c8b10aff7c282c4396",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb79df602c7bac53e83d817",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3db7e2cded4cebdef0d376f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20b371f39fe7d2c1e614de38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-361fb58c775d0aeec5ef0350",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-410d04a0d55473da687e6bcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4cff17a2a082e1f1c296475",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67b327980df3f5b98664e477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be0b0d189a43f90eb4d943e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68550cecf3f2c69f0b4e8c77",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "376bbc6882d94790253f2c9624ac203d234a6aa333bd0442728be3b19dedd2e2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical PC 124 sector rule for blue-collar workers of construction employers (Art. 1 scope); a Belgian construction company in PC 124 is within scope for the period the text applied.",
+        "blind": true
+      },
+      "notes": "Validity dates and the 150 km example (82.00; 12.2700 = 0.0818 x 150; 13.0500 = 0.0870 x 150) match Annexes 1 and 3. Replacement chain checked in the archive: travel agreement 12 June 2014 (123377) art. 11 replaces chapter 15 from 1 July 2014 (decree 10 April 2015, Gazette 6 May 2015 ed. 2; art. 32 one-year limit not reached, so 1 July 2014 confirmed); the 2016 agreement 132620 amends 123377 with scales from 1 February 2016; the 2019 travel agreement art. 12 para. 2 replaces 123377. Correctly marked as history."
+    },
+    {
+      "propositionId": "lk-c6ec76a3-1089-4218-ad4f-398493c09b68",
+      "inputSha256": "5482012010649ce35717d4ff7f4bde4600bbde14e7c19236beea0fb900949489",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0e21f99d86f3b07fa8741972",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db2ffcd567559c7af30d92b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-414354f98a09699c78d9c0b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5482012010649ce35717d4ff7f4bde4600bbde14e7c19236beea0fb900949489",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical PC 124 sector rule for blue-collar workers of construction employers (Art. 1 scope); a Belgian construction company in PC 124 is within scope for the period the text applied.",
+        "blind": true
+      },
+      "notes": "Quotes exact; 'without prejudice to the Wage Protection Act of 12 April 1965' is carried in limitations. Art. 6 of the 2014 wage-scales agreement repeats the same wording (verified), unamended by the archived later agreements. Correctly marked as history."
+    },
+    {
+      "propositionId": "lk-e66b3a26-880c-4af4-9c13-94756f696d63",
+      "inputSha256": "ca23908df431be62f571ff35f701de6a154a120fea6d07db8961353133814db4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0e21f99d86f3b07fa8741972",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db2ffcd567559c7af30d92b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-414354f98a09699c78d9c0b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current Belgian gender equal-pay legislation and EU Directive 2023/970 (not reviewed; the proposition itself says so)"
+      ],
+      "attestation": {
+        "propositionSha256": "ca23908df431be62f571ff35f701de6a154a120fea6d07db8961353133814db4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical PC 124 sector rule for blue-collar workers of construction employers (Art. 1 scope); a Belgian construction company in PC 124 is within scope for the period the text applied.",
+        "blind": true
+      },
+      "notes": "Quotes exact; Art. 6 of the 2014 wage-scales agreement repeats the equal-pay paragraph (verified). Correctly marked as history."
+    },
+    {
+      "propositionId": "lk-eae89cc0-71cd-4a11-a804-8c60dd0de86e",
+      "inputSha256": "bf630d003c65d4ee26c73da94a715f3c9da7432361974418aa7d689e1b0cd844",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1ff947e94d116ec1264d4bcc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fe03841ddcede5f989af9e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a767ecdbd12bc9b418962c83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2070dd04b192864bc462a631",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-690f3e0d762ca1fef3c8bb73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2c0ae38e398888d86f59aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-413664857022c437399ab350",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98757d8e8c1759f5d686f794",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b2d817a0ef729f2b1a03ed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bf630d003c65d4ee26c73da94a715f3c9da7432361974418aa7d689e1b0cd844",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 (construction) agreement applying to employers of the joint committee and the blue-collar workers they employ; directly relevant to a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Art. 25 (2011) and art. 2 of 123026 (2014) have the same wording; replacement of chapter XI from 1 July 2014 by art. 8 of 123026 and the decree of 10 April 2015 (Gazette 29 April 2015) confirmed; art. 32 effective date 1 July 2014 confirmed. Archive shows only amendment 155211 (chapter Vbis) to 123026."
+    },
+    {
+      "propositionId": "lk-ee114bef-2619-46df-b06d-c72364bead7c",
+      "inputSha256": "e9ca9dfe4cd6feb3a549bf72d1b06686304b396705f7e398c424ed8540a56342",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Same stale limitation as the sibling Art. 22 proposition: the archive shows chapter X (arts. 22-24) was not replaced by the 2014 PC 124 agreements (which replace chapters 2-9, 11 and 14-17), so the 'very likely amended or replaced' statement understates currency. The condition entry also records context (employer remains responsible for safety; supplements do not compensate danger) rather than a prerequisite.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4"],
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Replace limitation 0 as proposed for lk-43fd402a (chapter X not replaced by the 2014 agreements; no later replacement found in the archive), and move the safety/no-danger-compensation statement from /conditions to /limitations as context."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3ef18a6eb5e9f1dd163031b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98289d18cea630c10b4f5fc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90c779544b3dee3c80f784c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e534c30dabedefad43d0c96b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2508cdd54ddf66605b8e6a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e9ca9dfe4cd6feb3a549bf72d1b06686304b396705f7e398c424ed8540a56342",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 (construction) agreement applying to employers of the joint committee and the blue-collar workers they employ; directly relevant to a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Time-only payment and calculation on the regulated wage ('regelingsloon') are exactly stated in Art. 22. One MINOR edit proposed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17,
+      "detail": "exit 0; 6235 propositions, no errors and no warnings for the ten assigned IDs (unrelated version-status warnings only)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "exit 0; 6235 records, 153 edges, 0 errors, 2 unrelated warnings, 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  },
+  "notes": "Blind initial review. Currency checked against the archived PC 124 agreements of 12 June 2014 and their binding decrees and amendments (extracted from the archive into a private scratch directory). The 2011 agreement was published 11 October 2012, so under art. 32 of the Act of 1968 its general binding force reached back at most to 11 October 2011; not raised as all claims concerned are historical. No open-question register entries are cited by these propositions."
+}

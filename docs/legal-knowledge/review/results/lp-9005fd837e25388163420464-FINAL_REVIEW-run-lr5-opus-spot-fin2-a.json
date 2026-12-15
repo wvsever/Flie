@@ -1,0 +1,264 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9005fd837e25388163420464",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-spot-fin2-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "2b713a375366cda83c81890e7e7dbc6ddeea5b58",
+  "startedAt": "2026-12-11T18:22:14Z",
+  "completedAt": "2026-12-11T18:23:32Z",
+  "assigned": [
+    "lk-d140d99d-3fec-496c-8de5-c319a92e287b",
+    "lk-9c66213c-40cf-4b7d-a71d-a82ec0939f61",
+    "lk-d3319921-0c1f-48c2-86fe-a0f882072aff"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d140d99d-3fec-496c-8de5-c319a92e287b",
+      "inputSha256": "c5127bd9495ecd38ccf77e5b5f372717141ad45be8b545bc697f131bc07bdbbb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bfd190c47798070e3704145e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4dba33c250c01ca9294a416",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a8ba394d30c01cd4d4566f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b3e6ec1dcce75a07c447afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6b08808d447b97ba370501e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8": "aa01979b7fef514d09cabfd1e0616bec6d7d10e92e76df8da7b070da01034cb3"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c5127bd9495ecd38ccf77e5b5f372717141ad45be8b545bc697f131bc07bdbbb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 23, 2 and art. 22, 2 (cleaning/maintenance that is also work on immovable property subject to art. 30bis para 7) make the duty apply to a Belgian construction employer only when it itself performs such activities as contractor or subcontractor, which the actor, scope limitation and negative scenario now state.",
+        "blind": true
+      },
+      "notes": "Art. 37, first paragraph read with arts. 22-24 and 36-38. Actor is now the employer within art. 23, 2 (performs as contractor or subcontractor), matching the text; the compatibility condition correctly defers to the royal decree (art. 37, fifth paragraph). Earlier place-based scope defect is resolved. Commencement left uncertified, which is honest."
+    },
+    {
+      "propositionId": "lk-9c66213c-40cf-4b7d-a71d-a82ec0939f61",
+      "inputSha256": "dfa2fcb3bc85644492c73faa76a6f877d92dfbb981a99708e3f8f87a42bd9aa1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "The scope limitation and negative scenario rely on art. 23, 2 (programme-act-2022-12-26 p-b4dba33c250c01ca9294a416) as recorded in lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8: art. 39 only transfers duties that rest on an employer under the chapter. The sibling successor lk-d140d99d-3fec-496c-8de5-c319a92e287b binds that scope record with a DEPENDS_ON edge; this record names it only in a limitation. Not material, because the action text itself is limited to duties 'under the chapter'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a DEPENDS_ON edge to lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8 citing the art. 23 passage (p-b4dba33c250c01ca9294a416) as evidence, as done in lk-d140d99d.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-43d4c4a22fcd32381611ec58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc06f506f0299ed63b7d6473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b3e6ec1dcce75a07c447afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62be14c5f6fd6727c6ce4bb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec9736e0e062a0560d9ca04b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e58adcbb4e3ad1f76b2dec2d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dfa2fcb3bc85644492c73faa76a6f877d92dfbb981a99708e3f8f87a42bd9aa1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that uses temporary agency workers for cleaning or maintenance activities within art. 22, 2 that it performs as contractor or subcontractor bears the employer's presence-registration duties for them under art. 39; the scope limitation and negative scenario state this narrowly.",
+        "blind": true
+      },
+      "notes": "Art. 39 read with art. 19 of the Act of 24 July 1987 (and its first-paragraph period condition), arts. 38 and 40. Place-based scope reading is removed; open points (non-agency making-available, sanction for the user) are stated as unknown rather than resolved. One MINOR graph point."
+    },
+    {
+      "propositionId": "lk-d3319921-0c1f-48c2-86fe-a0f882072aff",
+      "inputSha256": "6891da12c3a8e4fd5b324627f852f393d046dc13e7b67f47d2dd862c81fddcf9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4881192e1ddfe08b6ea02b3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56247a2ebd751fdcb452070c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b226cfbdc65b440951ee4527",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e51a45a0940e34c0a9c2c08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28515294c67895ae608f94b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc807e46c9af2adbd467f22a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4559eda960173cb7f0cdb102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e55bd029939f86d6572bca2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4947b76065dcd2c8b7536c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fb56fdf832ee502b54b5b18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b641a094bbf258fd4fb1f27c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85356479ee31cc32260bbe37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c35d50a498a60e1e7bbb00c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b134840a047fbe35e48ac8ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5de34b6f9f8ab9ab550d87ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da8e1e632877f43541dca2b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d49c0ced609616351d8ab96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e72561bcb6bb98560d00da61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87219bd53a58b6fc85c2ecfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-206e94735a37712e7e019199",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8853fa094cd01972aa43f72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09ce2ace8ac3091c69eb5092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc1d96d38dc79a178d98b200",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29a693436467980c32bf0ae8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6891da12c3a8e4fd5b324627f852f393d046dc13e7b67f47d2dd862c81fddcf9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company under joint committee 124 that declares manual workers in the quarterly DmfA owes the 9.12% contribution under the deposited agreement 117345 (generally binding by royal decree of 28 April 2014), as do agencies for agency workers placed with it.",
+        "blind": true
+      },
+      "notes": "Rate now rests on art. 2 of deposited agreement 117345 (p-1fb56fdf), base on its art. 4 para 1 (100% gross pay of manual and agency workers on the DmfA), student exclusion on art. 1 para 1; the FPS sheet is used as consistent guidance. Checked in the archived PDF that art. 6 makes OPOC/PDOK the collecting body and art. 7 sets the quarterly payment (covered by lk-3642b7cf); the non-DmfA and foreign-employer cases are left to related records. Current rate after 13/10/2026 stated as unverified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.1,
+      "detail": "run once by the orchestrator at 2b713a375366cda83c81890e7e7dbc6ddeea5b58 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.7,
+      "detail": "run once by the orchestrator at 2b713a375366cda83c81890e7e7dbc6ddeea5b58 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 16
+  }
+}

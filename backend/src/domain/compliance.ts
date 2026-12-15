@@ -12,6 +12,7 @@ import type { SubcontractorCounting } from './company-choices';
 import type { LocalDate } from './dates';
 import type { ContractRole } from './sites';
 import {
+  CIAO_CLEANING_SINCE,
   resolveProvider,
   type OfficialActivity,
   type OfficialProviderId,
@@ -47,20 +48,24 @@ export type NextAction =
 
 /**
  * When a duty is due, as the register records it (ADR 0025, deadlines amendment). A duty
- * without a recorded deadline has none.
+ * without a recorded deadline has none. The declaration of works is due before the works start
+ * (Act of 27 June 1969, art. 30bis, § 7); the 15 calendar days of the royal decree of 25 January
+ * 2001, arts. 46 and 47, apply only to the prior notice of its art. 45, so the value does not name
+ * them (Fable review, 7 December 2026; formerly 'fifteen-days-before-works-start').
  */
-export type Timing = 'before-work-each-day' | 'in-real-time' | 'fifteen-days-before-works-start';
+export type Timing = 'before-work-each-day' | 'in-real-time' | 'before-works-start';
 
 export type ComplianceReason =
   // required
   | 'threshold-reached'
   | 'several-subcontractors'
-  | 'prior-notice-works'
   | 'engaged-subcontractor'
   | 'subcontractors-every-level'
   // not applicable
   | 'activity-not-covered'
   | 'below-threshold'
+  /** The declaration of works: the works entrusted to the company, not the site's total. */
+  | 'below-declaration-threshold'
   | 'before-cleaning-start'
   | 'before-ciao-start'
   | 'from-ciao-start'
@@ -75,6 +80,7 @@ export type ComplianceReason =
   | 'declaration-unknown'
   | 'start-date-unknown'
   | 'concrete-before-ciao-start'
+  | 'cleaning-before-decree'
   | 'ciao-in-law-before-configured-start'
   | 'region-unknown'
   | 'rule-not-validated'
@@ -84,7 +90,9 @@ export type ComplianceReason =
   | 'contract-value-unknown'
   | 'subcontractors-unknown'
   | 'subcontractor-count-unclear'
-  | 'prior-notice-unknown';
+  | 'prior-notice-unknown'
+  // required until the owner's decision of 8 December 2026 (D-470ba215-7ab8-42d4-859a-212bd28412c4)
+  | 'prior-notice-works';
 
 /**
  * The subcontractors the company engaged on the project, as far as the facts tell (ADR 0042):
@@ -221,18 +229,26 @@ const DECLARATION_REGISTER = 'REG-8bdcdf61-234c-4ec6-9741-8523cefe7819';
 /** The day the attendance rules were last checked against their sources (docs/belgium.md). */
 const ATTENDANCE_CHECKED_ON: LocalDate = '2026-11-29';
 /**
- * Arrival and departure are registered in law from this day (Programme Act of 30 May 2026, art.
- * 127, in force by the royal decree of 16 September 2026, art. 8). An installation may start CIaO
- * later; until it does, which registration applies is not settled (Fable review, 6 December 2026).
+ * Arrival and departure are registered in law from this day: the Programme Act of 30 May 2026,
+ * arts. 124 to 127, amends Welfare Act arts. 31ter, § 2, 6°, and 31sexies, § 1, and its title 6,
+ * chapter 1, is in force on 1 January 2027 by the royal decree of 16 September 2026, art. 8, which
+ * also ends registration in advance (arts. 2, 5 and 6). The obligations follow this date, not the
+ * installation's configured CIaO start, which only says which service Flie sends to (rule check,
+ * 6 December 2026). An installation that starts CIaO later leaves the days between unknown: how
+ * RSZ takes registrations then is not settled (Fable review, 6 December 2026).
  */
-const CIAO_IN_LAW_FROM: LocalDate = '2027-01-01';
-/** CIaO has applied to covered cleaning since this day (docs/belgium.md). */
-const CIAO_CLEANING_FROM: LocalDate = '2024-09-01';
+export const CIAO_IN_LAW_FROM: LocalDate = '2027-01-01';
+/** The cleaning rule decides from the day its royal decree entered into force (art. 13). */
+const CIAO_CLEANING_FROM: LocalDate = CIAO_CLEANING_SINCE;
 /** The day version 2 of the declaration of works shipped (ADR 0042); it does not reach back. */
 const DECLARATION_V2_FROM: LocalDate = '2026-12-03';
 /** The day version 3, which follows the company's counting choice, shipped (ADR 0045). */
 const DECLARATION_V3_FROM: LocalDate = '2026-12-06';
-/** Art. 31 of the royal decree of 27 December 2007: "lager dan" these amounts is exempt. */
+/**
+ * Art. 31 of the royal decree of 27 December 2007, as amended by the royal decree of 21 December
+ * 2013, art. 3, from 1 January 2014: "lager is dan" these amounts is exempt, so the amount itself
+ * is not.
+ */
 const DECLARATION_WITHOUT_SUBCONTRACTOR_EUR = 30_000;
 const DECLARATION_ONE_SUBCONTRACTOR_EUR = 5_000;
 
@@ -243,7 +259,8 @@ const required: Decision = { state: 'required', reason: 'threshold-reached' };
 /**
  * Projects the attendance resolver onto one provider's obligation: required where it picks that
  * provider and registration model, not applicable where it picks another or none, unknown where
- * it asks for review.
+ * it asks for review. The resolver is asked with the law's start for construction, 1 January 2027,
+ * so the duty does not wait for, or run ahead of, the date an installation configured.
  */
 function attendance(
   activities: readonly OfficialActivity[],
@@ -252,18 +269,19 @@ function attendance(
   return (facts) => {
     if (facts.activity === null) return unknown('activity-unknown');
     if (!activities.includes(facts.activity)) return notApplicable('activity-not-covered');
-    const decision = resolveProvider(facts);
+    const decision = resolveProvider({ ...facts, ciaoStartDate: CIAO_IN_LAW_FROM });
     switch (decision.kind) {
       case 'review':
         return unknown(decision.reason);
       case 'none':
         return notApplicable(decision.reason);
       case 'provider':
-        // Daily presence picked only because the configured CIaO start is later than the law's.
+        // The law registers arrival and departure, but this installation starts CIaO later.
         if (
-          decision.provider === 'ciaw' &&
+          decision.provider === 'ciao' &&
           facts.activity !== 'cleaning' &&
-          facts.date >= CIAO_IN_LAW_FROM
+          facts.ciaoStartDate !== null &&
+          facts.date < facts.ciaoStartDate
         )
           return unknown('ciao-in-law-before-configured-start');
         if (decision.provider === provider) return required;
@@ -314,10 +332,19 @@ function declarationOfWorks(facts: SiteFacts): Decision {
   if (count !== 'none' && value >= DECLARATION_ONE_SUBCONTRACTOR_EUR) return required;
   // Below €5,000 one direct subcontractor with its own may count as one or as two (Q-411eada9).
   if (count === 'unclear') return unknown('subcontractor-count-unclear');
-  // Below the exemption amount; § 9, third paragraph, leaves no exemption for prior-notice works.
+  // Below the exemption amount. Act of 27 June 1969 (social-security-act-1969), art. 30bis, § 9,
+  // third paragraph, removes the exemption for the works of § 1, 1°, b) that need a prior notice
+  // under the Welfare Act, the "other works" than those of a). Every activity this rule reaches
+  // (construction, ready-mixed concrete) is a work of a), and the explanatory memorandum
+  // (Chamber DOC 53 3053/001, pp. 9-11, not law) reads the paragraph more widely, so the saved
+  // texts do not settle whether a recorded prior notice ends the exemption here: unknown, ask the
+  // adviser (owner's decision, 8 December 2026, D-470ba215-7ab8-42d4-859a-212bd28412c4, replacing
+  // the careful-side reading D-d02f462a-2f0a-4ef9-ba3e-bc243e03d0ed; ADR 0042).
   if (facts.priorNotice === null) return unknown('prior-notice-unknown');
-  if (facts.priorNotice) return { state: 'required', reason: 'prior-notice-works' };
-  return notApplicable('below-threshold');
+  if (facts.priorNotice) return unknown('prior-notice-works');
+  // Art. 31 of the royal decree of 27 December 2007 reads the works "die aan hen zijn
+  // toevertrouwd", the company's own contract, not the site's total as attendance does.
+  return notApplicable('below-declaration-threshold');
 }
 
 /**
@@ -344,7 +371,7 @@ function declarationOfWorksByChoice(facts: SiteFacts): Decision {
   if (everyLevel) return { state: 'required', reason: 'subcontractors-every-level' };
   // Direct subcontractors only: one subcontractor below €5,000, as the version 2 tail decides.
   const asOne = declarationOfWorks({ ...facts, subcontractors: 'one' });
-  return asOne.state === 'not-applicable' && asOne.reason === 'below-threshold'
+  return asOne.state === 'not-applicable' && asOne.reason === 'below-declaration-threshold'
     ? notApplicable('below-threshold-direct-only')
     : asOne;
 }
@@ -360,6 +387,12 @@ export const RULES: readonly RuleVersion[] = [
     validFrom: ATTENDANCE_CHECKED_ON,
     validUntil: null,
     validated: true,
+    // Act of 8 December 2013 (presence-registration-act-2013-12-08), art. 10, inserting art.
+    // 31quinquies, third paragraph, in the Welfare Act, until 31 December 2026: each contractor
+    // makes sure every person entering the site on its instruction is registered before entering.
+    // Each person's own duty to register presence immediately and daily (art. 31sexies, § 1;
+    // not where registration is made elsewhere than on the site, § 3) is not a duty Flie asks of
+    // a worker: the office registers in Checkinatwork, and the office pages say so.
     duties: { company: 'register-ciaw-before-work' },
     timing: { company: 'before-work-each-day' },
     decide: attendance(['construction', 'ready-mixed-concrete'], 'ciaw'),
@@ -422,7 +455,7 @@ export const RULES: readonly RuleVersion[] = [
     validUntil: DECLARATION_V3_FROM,
     validated: true,
     duties: { company: 'declare-works-before-start' },
-    timing: { company: 'fifteen-days-before-works-start' },
+    timing: { company: 'before-works-start' },
     decide: declarationOfWorks,
   },
   {
@@ -436,7 +469,7 @@ export const RULES: readonly RuleVersion[] = [
     validUntil: null,
     validated: true,
     duties: { company: 'declare-works-before-start' },
-    timing: { company: 'fifteen-days-before-works-start' },
+    timing: { company: 'before-works-start' },
     decide: declarationOfWorksByChoice,
   },
 ];

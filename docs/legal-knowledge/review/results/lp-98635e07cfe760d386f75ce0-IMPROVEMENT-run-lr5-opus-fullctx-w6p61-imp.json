@@ -1,0 +1,207 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-98635e07cfe760d386f75ce0",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w6p61-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c557593f3c108a44741afaa926fb08cac7174119",
+  "startedAt": "2026-12-12T00:55:13Z",
+  "completedAt": "2026-12-12T00:57:37Z",
+  "assigned": ["lk-5c2a9c8f-ea53-46e0-a27c-35bd080df9ac"],
+  "items": [
+    {
+      "propositionId": "lk-5c2a9c8f-ea53-46e0-a27c-35bd080df9ac",
+      "inputSha256": "d9bd851054d0035d1251785a471085e4b2836842eed21ff8a25bc821785aafa2",
+      "outputSha256": "4749cc381f453b3982c49c53f0712eef60d333642f063839c1938b22742d4fd6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The record presents the art. 11 procedure and its 15-day entry into force with no exceptions, although Work Rules Act art. 14, arts. 12bis, 12ter, 12ter/1 and 6/1 § 3, Labour Act arts. 20bis/1 § 4, 36 and 38 §§ 1-2 (including the 8th-day entry into force after the official's finding of lawfulness at the art. 11, sixth paragraph, conciliation) and PC 124 CAO of 22 December 2005 art. 47 § 1 derogate from it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Add exceptions with quotes mirroring lk-5d513030, including the 8th-day entry into force and the PC 124 adhesion route; narrow the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived texts: each cited provision names art. 11 (art. 14: 'artikelen 11, 12 en 13'; the others 'artikelen 11 en 12'; Labour Act arts. 36 and 38 § 2 refer to 'artikel 11, zesde lid'). Added evidence e16-e62 (copied verbatim from the art. 12 record lk-5d513030 plus art. 14, 1° quotes and Act of 27 December 2006 (I) art. 209, Plus Minus Conto, found in the legal context) and twelve exceptions consistent with lk-5d513030, a timing entry for the 8th day after the official's notification, updated quantities, a Flie note, a dated LR5 limitation and a title saying derogating routes are listed. Review set to null.",
+          "resolutionEvidence": [
+            "e16",
+            "e25",
+            "e26",
+            "e28",
+            "e34",
+            "e37",
+            "e39",
+            "e51",
+            "e53",
+            "e60",
+            "e61",
+            "e62",
+            "p-14934ed1853f7af5150a274c",
+            "p-10d5d216c57db84506d3ed7b",
+            "p-b02893c9d9d5bcbbfb842842",
+            "p-53e118b1a4f71c40a5cc9329",
+            "p-66070b577cdd04f21eae9bf8",
+            "p-68390c1a6cd21b2ae1e8f0d2",
+            "p-a6d7aa774c8c5d647972f888",
+            "p-a3dc2c4bcb7313d4faed831d",
+            "p-788a66f170b4c1bff6b79ec1"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The exceptions array is empty although Work Rules Act arts. 14, 12bis, 12ter, 12ter/1, 6/1 § 3 and Labour Act arts. 20bis/1 § 4, 36 and 38 derogate from art. 11, with the 8th-day entry into force under arts. 36 and 38 § 2; the title also drops 'unless another date is set'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Add the same derogation routes as lk-5d513030 and add '(unless another date is set)' to the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Resolved together with f1; the title now reads '... take effect 15 days after agreement unless another date is set (derogating routes listed as exceptions)'.",
+          "resolutionEvidence": ["e7", "e16", "p-6351960701595729fabbfa77"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6351960701595729fabbfa77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b288f306174d95be2235327",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10d5d216c57db84506d3ed7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02893c9d9d5bcbbfb842842",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6d7aa774c8c5d647972f888",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68390c1a6cd21b2ae1e8f0d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-788a66f170b4c1bff6b79ec1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-914ef690f303c9b0135d8c17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f4ee4c3eddcd42a66f77c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-084acffcfe1b269ad170f585",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c53ebad1717a1858902885b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5ababe5f83bce3283636483",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b329a3d546e3e5d554a6434c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a69b4039acd31f4d4a276269",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3dc2c4bcb7313d4faed831d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5361f062f926b56d3ab0dac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-849202d769a2bd0bd21c1405",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58aaff95c440fed03e42dc72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0397a79e945492870dc25f2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a063ae74e768efe03f789929",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fd53ed5abc9ae7491e10405",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-152c66fbca2d9866dc37ddd3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Both findings verified against the archived Work Rules Act, Labour Act, Act of 27 December 2006 (I) and PC 124 agreement of 22 December 2005; exceptions consistent with lk-5d513030 added, plus Plus Minus Conto art. 209 (not in the sibling); review null.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ]
+}

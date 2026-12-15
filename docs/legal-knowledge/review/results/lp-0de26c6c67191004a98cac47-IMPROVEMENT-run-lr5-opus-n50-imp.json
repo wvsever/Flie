@@ -1,0 +1,609 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-0de26c6c67191004a98cac47",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n50-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "04eca8ef9a90fe2f7471d309781dbcb347018a9e",
+  "startedAt": "2026-12-11T04:54:01Z",
+  "completedAt": "2026-12-11T04:58:43Z",
+  "assigned": [
+    "lk-2903c68b-2155-4ba4-aff8-0c869f27bea8",
+    "lk-2a2135ab-95dd-433b-9218-856ea3d5789a",
+    "lk-3444686b-c6ee-4aa4-a0d2-77a210357e0e",
+    "lk-6bdd8e3c-27f9-44c0-ad87-e300bbbbca05",
+    "lk-6ec025e0-e318-4bb7-8d97-4bf0acaaecef",
+    "lk-849c8580-7c9d-4845-a986-e24a5e657d3e",
+    "lk-9502b5cd-ea0f-4aae-a0e2-6738d76c59e7",
+    "lk-99e809c7-50ea-43eb-aaf9-82afb0a0f830",
+    "lk-c0965c31-8f32-40eb-ba2a-b3f804540976",
+    "lk-e5258927-66b3-4b7f-942d-c765c6683d7a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2903c68b-2155-4ba4-aff8-0c869f27bea8",
+      "inputSha256": "06be2f2be467ab9fc66bef49856106f4cd2e58d74099ba04cbff15c225a18350",
+      "outputSha256": "06be2f2be467ab9fc66bef49856106f4cd2e58d74099ba04cbff15c225a18350",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3a94af6f4ab2c861f5080f96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0bb91de9c5c1a52346cfb3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 supplementary agreements for 2009-2010 on dredging workers and on ready-mix concrete plant workers (not archived)",
+        "The 2009-2010 supplementary agreements for dredging and ready-mix concrete plants (not archived; the claim only states that they exist)"
+      ],
+      "notes": "No open findings; unchanged."
+    },
+    {
+      "propositionId": "lk-2a2135ab-95dd-433b-9218-856ea3d5789a",
+      "inputSha256": "8863fdc2189926c8874864eac793dd14ae2c214c8b4951351984a82d3adeead3",
+      "outputSha256": "8d288c20cd54b19dda767034878fc5a0fbce65fd13e4d3678601552d037e2287",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The 10 km minimum in the actor is not entailed by the cited art. 30 para 5, which only refers to 'de minimumafstand bepaald in § 3, laatste lid'; the figure is in para 3 (p-12d5efe218a700c3a7f6f7d9: 'minder dan 10 km'), which is not cited. The action also omits that under para 2 workers carried in an employer-provided vehicle receive the mobility allowance over the whole journey (passenger column of scale B).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cite p-12d5efe218a700c3a7f6f7d9 for the 10 km minimum and add workers travelling in an employer-provided vehicle (passenger column) to the action, citing p-ebbbbf60f47739c35d6b29ac.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "10 km minimum now quoted from § 3 (p-12d5efe218a700c3a7f6f7d9, e13) and cited in the actor; riders in an employer-provided vehicle receiving the mobility allowance over the whole journey added to the action from § 2 (p-ebbbbf60f47739c35d6b29ac, e14). The limitation notes that the 10 km sentence is the penultimate, not the last, paragraph of § 3 in the archived text.",
+          "resolutionEvidence": ["e13", "e14", "e10"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] 'Bestaande onkostenvergoedingen die minstens gelijkwaardig zijn blijven van kracht' stands directly after the driver's corrected mobility allowance in the same paragraph; the text supports at least a reading in which it preserves only existing equivalent driver allowances, not existing allowances in place of the mobility allowance generally.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Attach the saving clause to the driver condition, or state that its reach (driver allowance only or the whole mobility allowance) is not settled by the text.",
+          "resolutionNote": "Exception now states the saving clause directly follows the drivers' corrected allowance and that its reach (driver allowance only or the mobility allowance generally) is not settled by the text; e6 added to its evidence.",
+          "resolutionEvidence": ["e9", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-027d85355172236bd79669ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1faa9c33028c2e0ef7d9d32d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84cc046cd1651c18646e7a28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12d5efe218a700c3a7f6f7d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5eb559f06afd76bed146dd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Corrected against the archived 2011 text (expired 2009-2010 agreement); review set to null."
+    },
+    {
+      "propositionId": "lk-3444686b-c6ee-4aa4-a0d2-77a210357e0e",
+      "inputSha256": "5c7802faebec4b18d8d59e0aa3bb1a356cd9f6a4930b7719385f32088581eb83",
+      "outputSha256": "568292d58ab2126800918bc99b3e177b74b1b97c6439c68ad56258baa4e2ba77",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] Art. 17, 3rd paragraph ends 'indien deze tijd niet langer duurt dan 5 minuten'; 'deze tijd' can refer to the loading or unloading time or to the first or last trip itself. The proposition states the loading-time reading as fact; only the Dutch text is archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Keep the reading but add a limitation that the antecedent of 'deze tijd' (loading time or trip time) is ambiguous in the archived Dutch text.",
+          "resolutionNote": "Exception, quantity and title no longer assert the loading-time reading; the antecedent of 'deze tijd' (loading/unloading time or the trip) is recorded as unknown, quoting e4; French version not read.",
+          "resolutionEvidence": ["e4", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f854690b11cdc318644b4258",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466a897a879c0182a404f445",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree under art. 19 of the Labour Act of 16 March 1971 for PC 124 (whether adopted; not archived or not located)",
+        "Royal decree under art. 19 of the Labour Act of 16 March 1971 required by art. 36 for art. 17, 3rd paragraph (not found in the archive; whether adopted is unverified)"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Corrected against the archived 2011 text (expired 2009-2010 agreement); review set to null."
+    },
+    {
+      "propositionId": "lk-6bdd8e3c-27f9-44c0-ad87-e300bbbbca05",
+      "inputSha256": "1e0907edd06c600a661a9bcdebf157c4aac779c993798e2fb6e8079722ff4012",
+      "outputSha256": "1e0907edd06c600a661a9bcdebf157c4aac779c993798e2fb6e8079722ff4012",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0b9219f38e369a079b7d443f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27500b15bb47e5557b584b78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 agreement setting the periods for handing over bad-weather and loyalty stamp cards in 2009-2010 (not archived)",
+        "The 2009-2010 agreement setting the periods for handing over the bad-weather and loyalty stamp cards (not read; the proposition does not state those periods)"
+      ],
+      "notes": "No open findings; unchanged."
+    },
+    {
+      "propositionId": "lk-6ec025e0-e318-4bb7-8d97-4bf0acaaecef",
+      "inputSha256": "7ba7b938af29e255b863768ea9afe426e6fc4ebe4f08ddac78cc7d184b86e4ec",
+      "outputSha256": "011b761f4b6826ee050064b53d9933ed79ac2ded7cf5f6a9e2ce43a9227ab978",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The machine-operator rule sits inside point a) of art. 10 (shell-construction firms), introduced by 'evenwel' after the one-in-five sentence. The proposition turns that sentence into a 'condition' of the operator rule, which it is not, and does not mention where the rule is placed. The list that follows also names 'electricians employed by shell-construction firms' explicitly, so the placement does not clearly limit the operator rule to shell-construction firms; the effect is not material for a historical record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Move the category IV definition and the one-in-five ratio to limitations as context, and add that the operator rule appears under art. 10 a) (shell-construction firms) without deciding whether it is limited to them.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in p-5447b9a1501850c1f4d35b94: the operator rule follows point a) (ruwbouwondernemingen) introduced by 'evenwel'. The one-in-five condition was removed from conditions; the actor states the placement under point a) without deciding whether it is limited to shell-construction firms; e1 now supports the action.",
+          "resolutionEvidence": ["e2", "e3", "p-5447b9a1501850c1f4d35b94"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] In art. 10 the machine-operator rule and its machine list sit inside point a) on shell-construction firms (ruwbouwondernemingen), before points b) to g) for other trades; the proposition presents it for any PC 124 employer without noting this placement, and lists the one-in-five ratio of point a) as a condition although it is not a prerequisite of the machine rule. '50 PK' is metric horsepower, rendered as 'hp'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Note that the rule appears under point a) (shell-construction firms) and that the text does not settle whether it is limited to them; move the ratio sentence to context; write '50 PK (metric horsepower)'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "As Opus a f1; in addition '50 PK' is now rendered '50 PK (metric horsepower)' in title, action and quantity.",
+          "resolutionEvidence": ["e2", "e3", "p-5447b9a1501850c1f4d35b94"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5447b9a1501850c1f4d35b94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7d89355588ceffcccb2da26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae6897cb1eee89d4cde37bbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Corrected against the archived 2011 text (expired 2009-2010 agreement); review set to null."
+    },
+    {
+      "propositionId": "lk-849c8580-7c9d-4845-a986-e24a5e657d3e",
+      "inputSha256": "2b0888db4cc0e6d6c3c8d06ebe278a31dafd6fe291536fba8797a26e6cabfa14",
+      "outputSha256": "f72ef062f0dfe92c618a8be31e65e9e611851637aa25752092fc6e19eec625aa",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 8 classes drivers of company vehicles with a load capacity below 18 tonnes in category II A, but art. 9, last paragraph (p-ae6897cb1eee89d4cde37bbf), equates 'de bestuurders van de andere vrachtwagens' (drivers of trucks other than those of 18 t and more) with category III once they have at least 3 years' experience. The proposition and its title state II A for all drivers under 18 t, with an empty exceptions array, so for drivers with 3 years' experience it gives a lower wage category than the agreement.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add an exception citing art. 9 last paragraph (p-ae6897cb1eee89d4cde37bbf): drivers of trucks below 18 t with at least 3 years' experience are equated with category III (and drivers of motor vehicles of 18 t and more with category III); qualify the title, e.g. 'drivers of vehicles under 18 tonnes (category III after 3 years' experience)'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in art. 9, last paragraph (p-ae6897cb1eee89d4cde37bbf): 'De bestuurders van de andere vrachtwagens worden eveneens gelijkgesteld met arbeiders van de categorie III als zij tenminste 3 jaren ervaring hebben.' Added an exception quoting it (e8) together with the 18-tonne sentence (e9), qualified the title, and recorded that whether every company vehicle under 18 t ('bedrijfsvoertuigen', art. 8) is a 'vrachtwagen' (art. 9) stays unknown.",
+          "resolutionEvidence": ["e8", "e9", "p-ae6897cb1eee89d4cde37bbf"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The proposition classifies drivers of company vehicles below 18 tonnes in category II A without exception. Art. 9, last paragraph (p-ae6897cb1eee89d4cde37bbf, read as context) provides: 'De bestuurders van de andere vrachtwagens worden eveneens gelijkgesteld met arbeiders van de categorie III als zij tenminste 3 jaren ervaring hebben.' Drivers of trucks below 18 tonnes with at least three years of experience are thus category III, which changes the applicable minimum wage.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add an exception, citing p-ae6897cb1eee89d4cde37bbf: drivers of other trucks (below 18 tonnes) with at least three years of experience are assimilated to category III; note that art. 8 says 'bedrijfsvoertuigen' and art. 9 'vrachtwagens'.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as Opus a f1: exception citing p-ae6897cb1eee89d4cde37bbf (e8, e9) added; the 'bedrijfsvoertuigen'/'vrachtwagens' wording difference is noted in a limitation as unresolved.",
+          "resolutionEvidence": ["e8", "e9", "p-ae6897cb1eee89d4cde37bbf"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c43150ef7933588ce4664905",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-726327e3332f7b2666196682",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c374e5b2223a6ab3f38cda67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae6897cb1eee89d4cde37bbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 worker-categories agreement of 12 June 2014 (mentioned in limitations as the later home of the definitions; not needed for the 2009-2010 claim)"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Corrected against the archived 2011 text (expired 2009-2010 agreement); review set to null."
+    },
+    {
+      "propositionId": "lk-9502b5cd-ea0f-4aae-a0e2-6738d76c59e7",
+      "inputSha256": "67fb7b4b8d91b0d090e220d37791b94960ba28e8f2234c1ad676b4af28f3cd7e",
+      "outputSha256": "67fb7b4b8d91b0d090e220d37791b94960ba28e8f2234c1ad676b4af28f3cd7e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0b9219f38e369a079b7d443f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "EC Treaty art. 141 / TFEU art. 157 (not archived; the limitation's mapping is unverified)",
+        "EC Treaty art. 141 / TFEU art. 157 (the renumbering note in limitations was not checked against an archived text; not material to the claim)"
+      ],
+      "notes": "No open findings; unchanged."
+    },
+    {
+      "propositionId": "lk-99e809c7-50ea-43eb-aaf9-82afb0a0f830",
+      "inputSha256": "a85948d381205602bcb69fcc3eae9c0351ee39064d543d0f8bff48efd8465b37",
+      "outputSha256": "a85948d381205602bcb69fcc3eae9c0351ee39064d543d0f8bff48efd8465b37",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4d2263afde0ba370210ec1a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a4a821b7c6a9c30383e7bf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6695e47b10aa76b3a5ed4f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Consumer price index figures 2009-2010 for the quarterly indexation (not archived)"
+      ],
+      "notes": "No open findings; unchanged."
+    },
+    {
+      "propositionId": "lk-c0965c31-8f32-40eb-ba2a-b3f804540976",
+      "inputSha256": "000d5c0373ee61dd41e398396ed6bdf9c556be4f715da31d681fb60e3c74c220",
+      "outputSha256": "6180bdc9e156a3d3634af3992b54bf0834674ab8ab09652e6ff8044fbadc7834",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] Art. 29 B (shell-construction firms must supply earthworkers and steel fixers with all tools) is a separate employer obligation, not an exception to the tool-wear allowance of art. 29 A; earthworkers and steel fixers are not among the trades entitled to the allowance.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Record art. 29 B as a separate statement (or in limitations) rather than in exceptions.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in p-2a779b891fc0aace5e1de871: art. 29 B is a separate supply obligation. It was removed from exceptions and is now stated in the action as a separate obligation, not an exception, noting that earthworkers and steel fixers are not among the allowance trades. Not split into its own record (a split would need schema 1.2.0 relationships); a later split remains possible.",
+          "resolutionEvidence": ["e9", "p-2a779b891fc0aace5e1de871"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] Art. 29 B (shell-construction firms must supply earthworkers and steel fixers with all tools) is an independent obligation towards other trades, not a derogation from the tool-wear allowance of art. 29 A.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Move art. 29 B to its own proposition or to the limitations, and remove it from exceptions and the title.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "As Opus a f1: removed from exceptions, stated as a separate obligation in the action and title ('separately (art. 29 B)'); not split into its own record.",
+          "resolutionEvidence": ["e9", "p-2a779b891fc0aace5e1de871"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] Per-trade qualifiers of art. 29 A are dropped: joiners, carpenters and stair-makers only when 'werkzaam in een schrijnwerkerij' (2°); plumbers-zinc workers with tools 'in goede staat' (3°); shell-construction carpenters and bricklayers with the tools 'op de bouwplaats' (5°, 6°); white-stone sawyers and sculptors 'die met eigen gereedschap werken' (7°).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add the per-trade qualifiers to the actor or conditions, quoting 2°, 3° and 7°.",
+          "resolutionNote": "Per-trade qualifiers of art. 29 A added to the actor with verbatim quotes: 2° joinery workshop (e12), 3° tools in good condition (e13), 5° and 6° on the building site (e14, e15), 7° own tools (e16).",
+          "resolutionEvidence": ["e12", "e13", "e14", "e15", "e16"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a779b891fc0aace5e1de871",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee090cfdca404488847aa2e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 decision of 27 June 1963, art. 3 (tool lists), made binding by royal decree of 5 September 1963 (not archived)",
+        "PC 124 decision of 27 June 1963, art. 3 (tool lists), made binding by the royal decree of 5 September 1963 (not archived)"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Corrected against the archived 2011 text (expired 2009-2010 agreement); review set to null."
+    },
+    {
+      "propositionId": "lk-e5258927-66b3-4b7f-942d-c765c6683d7a",
+      "inputSha256": "288dedb111c16d7021a29bb860d19c1bcc3081d70fa9a6e3e7bbd0d5ec027d6f",
+      "outputSha256": "7ff2d77282ac9eedb3b4911211066ba8ae9dab918e1082e7db45be3eeec60aba",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus a f1] The EUR 0.25 per weekly kilometre rate applies only 'als alle nodige gegevens voor de berekening ... niet kunnen worden teruggevonden in de barema's'; the condition states it without that prerequisite.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Say: where the scales do not contain the data needed, missing distances below 10 km are valued at EUR 0.25 per weekly kilometre.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified § 4, last paragraph (p-84cc046cd1651c18646e7a28). Condition and quantity now state that EUR 0.25 per weekly km applies only where the scales do not contain all the data needed; prerequisite quoted as e21.",
+          "resolutionEvidence": ["e21", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f818e33ccb88efcb4e78851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebbbbf60f47739c35d6b29ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12d5efe218a700c3a7f6f7d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84cc046cd1651c18646e7a28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbdc65da98e08760d0f47616",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1faa9c33028c2e0ef7d9d32d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-799243b4fad5c01f519fb8ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96bee57af2769aa29afad7d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-027d85355172236bd79669ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8339f9fef16ab37d05bfbe6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b83310721b7986d222f4a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e59f9feb379e19c1b7ba894",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Corrected against the archived 2011 text (expired 2009-2010 agreement); review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 20
+  }
+}

@@ -429,10 +429,30 @@ describe('temporary or mobile construction site', () => {
     expect(await robin()).toMatchObject({ firstSiteDay: null });
     await require_(SITE.harbour, { version: 0, kinds: ['basic-safety'] });
     expect(await robin()).toMatchObject({ firstSiteDay: today });
-    const all = await json<{ firstSiteDays: unknown[] }>(
+    expect(await robin()).toMatchObject({ firstDayHere: today });
+
+    // Owner decision of 8 December 2026 (D-470ba215-7ab8-42d4-859a-212bd28412c4): a first day
+    // per worker and site as well, for the site information of art. 50bis, § 4 on each new site.
+    // A later shift at another construction site keeps the worker's first day, with its own.
+    const later = addDays(tomorrow, 7);
+    await answer(SITE.yard, 'yes');
+    await env.DB.prepare(
+      `INSERT INTO shifts (id, worker_id, worksite_id, shift_date, starts_at, ends_at, created_by, created_at)
+       SELECT ?1, ?2, ?3, ?4, '07:00', '12:00', id, '2026-01-01T00:00:00.000Z' FROM users LIMIT 1`,
+    )
+      .bind(crypto.randomUUID(), WORKER.robin, SITE.yard, later)
+      .run();
+    expect(await robin()).toMatchObject({ firstSiteDay: today, firstDayHere: today });
+    const all = await json<{ firstSiteDays: unknown[]; siteFirstDays: unknown[] }>(
       await call('/api/v1/safety', { cookie: admin }),
     );
     expect(all.firstSiteDays).toEqual([{ workerId: WORKER.robin, firstDay: today }]);
+    expect(all.siteFirstDays).toEqual(
+      [
+        { workerId: WORKER.robin, worksiteId: SITE.harbour, firstDay: today },
+        { workerId: WORKER.robin, worksiteId: SITE.yard, firstDay: later },
+      ].sort((a, b) => a.worksiteId.localeCompare(b.worksiteId)),
+    );
   });
 });
 
@@ -472,6 +492,20 @@ describe('exemption grounds and the PC 124 profile', () => {
     // A record without a ground keeps none.
     const plain = await created(await add({ ...exemption, workerId: WORKER.robin }));
     expect(plain).toMatchObject({ exemptionGround: null });
+  });
+
+  // Owner decision of 8 December 2026 (D-470ba215-7ab8-42d4-859a-212bd28412c4): art. 6's fifth
+  // ground (agency workers, agreement of 4 December 2014, art. 3), stored past migration 0090.
+  it('records the agency-work ground of the PC 124 agreement, art. 6', async () => {
+    const record = await created(
+      await add({ ...exemption, exemptionGround: 'agency-safety-pass' }),
+    );
+    expect(record).toMatchObject({ exemptionGround: 'agency-safety-pass' });
+    expect(
+      await env.DB.prepare('SELECT exemption_ground AS g FROM safety_qualifications WHERE id = ?')
+        .bind((record as { id: string }).id)
+        .first('g'),
+    ).toBe('agency-safety-pass');
   });
 
   it('marks a worker as PC 124 blue-collar for administrators only, idempotently', async () => {

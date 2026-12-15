@@ -1,0 +1,996 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-242585a5ab73d8f8104db967",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w3p32-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4db84a7f63357396b19925027a43a6a4ed102ae5",
+  "startedAt": "2026-12-11T23:18:19Z",
+  "completedAt": "2026-12-11T23:20:45Z",
+  "assigned": [
+    "lk-beeeaf8e-832c-4e0d-afe2-508c519f9396",
+    "lk-d22cf733-6e6a-4910-9623-c402562fd82d",
+    "lk-2735bb1c-3c81-4de3-ace1-32452d976540",
+    "lk-c04bf0f5-75ac-45ea-b58e-a18a073c3092",
+    "lk-fd548e1d-ba45-4533-8685-b737b49715e9",
+    "lk-37729e04-d652-4635-9d60-c67f5b99ee87",
+    "lk-4cdca7b6-f3cc-464e-8882-cf817b56965f",
+    "lk-70ad6a97-ecfc-4846-b228-2d2211d54eed",
+    "lk-8a076b7d-fc35-44fe-b4c8-4b2a8387ecc9",
+    "lk-eb70b8c0-8ef3-4953-86a7-10193728baf3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-beeeaf8e-832c-4e0d-afe2-508c519f9396",
+      "inputSha256": "675a75eed018dbc8619a87b588e7c7d67f2cf83dcd7fb4aa9e13fd8f1b81d261",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the royal decree of 25 December 2023 (Gazette 23 January 2024) for the CAO of 26 June 2023 (181723) is only reported by the posting sheet and was not verified against the decree. That decree is archived as pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25 (annexed agreement art. 5 = the art. 54 supplement). The context claim is unaffected; the note is stale.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e24"],
+          "proposedCorrection": "Cite pc124-working-time-organisation-cao-2023-06-26-binding-2023-12-25 for the binding force of the 2023 supplement (CAO in force 1 July 2023, art. 8) instead of the posting-sheet reference, or keep it explicitly as not read.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cbb77b635638f7e296100605",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-185983b95ce1a685f9468f56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcbce402e73e173f235012f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c3d1b2fc7316ae46e927bf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85244ef82725765788e7f837",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05855a55006c11c994b3134c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-149e2b740d8f833b8d880bba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23b8e09ba284f61f6ec9d16d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-322805a475836fc11b80d51f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737de68523fec37119a5d17e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2031ebc62fea449af640983d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a835917f8a3f460e8d2d99c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "675a75eed018dbc8619a87b588e7c7d67f2cf83dcd7fb4aa9e13fd8f1b81d261",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 54 applies to PC 124 employers (art. 1 of the 2009 CAO) trading in building materials; a Belgian construction company with such a trading activity can be covered; the derogation is limited to Saturday customer service, generally binding from 1 October 2009 (RD 13 June 2010, Gazette 20 August 2010, art. 32 Act 1968).",
+        "blind": true
+      },
+      "notes": "Replacing text of art. 54 checked against the 2009 CAO and the annex to the RD of 13 June 2010; 2023 supplement (art. 5 CAO 26 June 2023, in force 1 July 2023) read in the PDF; Act of 6 April 1960 art. 4 2 (construction works on Saturday) is a separate prohibition not altered here. Not shown in the context: whether the 2005 CAO was terminated; record states this."
+    },
+    {
+      "propositionId": "lk-d22cf733-6e6a-4910-9623-c402562fd82d",
+      "inputSha256": "8acec6c2ee77ce62171c0a01dea124f7f499b4f887115f7478981964ffa0a2fd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says the royal decree binding the amendment of 30 September 2019 (155214) is not archived. It is archived as pc124-cao-binding-2020-03-06-worker-categories-155214 (royal decree of 6 March 2020, Gazette 13 May 2020). The 2019, 2020 and 2022 amending agreements were read in the PDFs: none touches art. 10, so the rule stands; only the note is stale.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "Replace the 'still open' sentence with a reference to pc124-cao-binding-2020-03-06-worker-categories-155214 and state that the 2019, 2020 and 2022 amendments do not touch art. 10.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ac0faafb8a5de6bd4f7f48a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7668530130a39db10013edce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eff2cf0878af2d4201320838",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8067b2b2f3dadbe5e6c624b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdf6e9aff1e7d964f9ae0119",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97667117f5b89efadaa3cc46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-962be97e12d8f45b9f0182ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18eebf43e349d77f253fba54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96d4ca69b9258b6768cb1cc8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efbf655ea85b73a369b7dbd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dea1eff90987b8f87f8804f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2ad57b0bf83df9a11db3621",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab2d696b6c32661e6a9302ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7b9c11f4cdc795d4be71d6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-787f9032cfdcf1d377d914ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54741bc3473ecff206aaf3a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8acec6c2ee77ce62171c0a01dea124f7f499b4f887115f7478981964ffa0a2fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 10 of the PC 124 worker-categories CAO of 12 June 2014 (generally binding from 1 July 2014) applies to skilled workers of PC 124 joinery/carpentry, marble and stone-cutting and painting/decoration companies, which are Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Wording checked in both 2011 art. 11 and 2014 art. 10 (NL/FR); 'kunnen recht hebben' / 'peuvent avoir droit' correctly kept as possible entitlement for first moulders; posting sheets labelled guidance. Amendments 155214, 157427 and 172483 do not amend art. 10."
+    },
+    {
+      "propositionId": "lk-2735bb1c-3c81-4de3-ace1-32452d976540",
+      "inputSha256": "ab6d72936ad4e6350392c282c802a705c32ca970ea418e7e8e80ae823971862e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a0ac0d9e8a9b0ba3c39fd1b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a9a894e8480564bd766f427",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9a21578915f7b5af45d0d58",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ab6d72936ad4e6350392c282c802a705c32ca970ea418e7e8e80ae823971862e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The stamps CAO of 12 September 2013 (generally binding) applies to all PC 124 employers and to temporary work agencies placing workers with them (art. 1), so it covers a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Art. 24 (general provisions) verified in NL/FR; collection body is the one of art. 6 (OPOC/PDOK). 2019 amendment only changes art. 1 par. 2-3 for foreign employers; does not affect this duty."
+    },
+    {
+      "propositionId": "lk-c04bf0f5-75ac-45ea-b58e-a18a073c3092",
+      "inputSha256": "66d34c0ebc3b0a323e539c4c6d5223a25ae4e5aefc6fe24f06b8a496a0441313",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fac020676ab1e47bab2a969e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eba264ac26e15e54d8017a3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-899aa20b7d039fd3d00875f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22e8117ab476a7242836c248",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-057cf4107e1ce7828284160a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "66d34c0ebc3b0a323e539c4c6d5223a25ae4e5aefc6fe24f06b8a496a0441313",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 16-17 of the generally binding PC 124 stamps CAO concern the worker's recourse against a PC 124 employer; relevant context for a Belgian construction employer but not an employer obligation, as the record says.",
+        "blind": true
+      },
+      "notes": "Six-month condition and 45-day bankruptcy deadline verified in NL/FR; art. 14 reference ambiguity correctly flagged. Neighbouring provision on payment of contentious stamps within one year after bankruptcy is context, not a missed condition."
+    },
+    {
+      "propositionId": "lk-fd548e1d-ba45-4533-8685-b737b49715e9",
+      "inputSha256": "a0f635eee5cf0232970db0c7a830c8f964eab405acc90c0cef490bf9b1c26723",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-68b84edbd3256fabbaeca251",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7274968af4976245b559960",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-898952e792fb026a51b9d2c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a0f635eee5cf0232970db0c7a830c8f964eab405acc90c0cef490bf9b1c26723",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 5 of the generally binding PC 124 stamps CAO binds the collection body and the PC 124 employer's duty to supply information, which applies to a Belgian construction employer.",
+        "blind": true
+      },
+      "notes": "Text verified in NL/FR including the employer's duty to provide information; art. 4 par. 2 (special declaration) read as context."
+    },
+    {
+      "propositionId": "lk-37729e04-d652-4635-9d60-c67f5b99ee87",
+      "inputSha256": "44bdb14dd36b7bf86ca8e7ef33f02893f81ac04529fc2a3adc3c37d55f0367bf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9c0feb78f18b845b6f432a69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bec3c5dc9ce277027d7cfd9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1a9757e52a3e8c61431a4ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c31e6888f673350d891241db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f91e917284f34772f988015d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c723f2d0ab71b83977b92d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e70e0e4e2753fab4c9855d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7fa09f1af2612c418597140",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82f062b942a2ee055a68b900",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36155f2ea8f1a982378f3444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25408edea8ff105577f955e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47e28ac1dd737b6defdb2df2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f7f6eeb8ab2ca0a992744a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd572bba56aa298adc8336a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fe001d779309b2ab134adfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f75dff7ef885f5e110c7999e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4746db85f08f33c27ef4746f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc54708bb6529720269343e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a03dae56bd7061af2337cd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86d305abe093f1e32819176b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e24172c63dd45c4a7977409e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d994aa9657e5de7c9726964",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92c5224ff56643e9da7c8f5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b9e9ab7b1f1726c8ca23618",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d75b395b1f6d6ae1e89a6564",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-485696c976d3466102fc50ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "44bdb14dd36b7bf86ca8e7ef33f02893f81ac04529fc2a3adc3c37d55f0367bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical PC 124 travel-cost rule (art. 5 CAO 12 June 2014, generally binding from 1 July 2014) for PC 124 blue-collar workers; labelled historical and its end dates checked.",
+        "blind": true
+      },
+      "notes": "Amounts, 10 km threshold, driver rate and transitional continuation under art. 12 par. 4 of the 2019 CAO verified; RD 26 March 2020 publication 6 April 2020, entry into force 1 May 2020 recomputed. 2016 scale B values recomputed (280 x 0.0723, 280 x 0.1316)."
+    },
+    {
+      "propositionId": "lk-4cdca7b6-f3cc-464e-8882-cf817b56965f",
+      "inputSha256": "d3ee1a67ac85e75eb248d4152225c2fd423b1fbb27f7b5db591bee5790041709",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-190af72816ebb5acbf75e08b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aafdf4872ab8939051bf44ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34b15f19e5fb6ddd3504e932",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f75dff7ef885f5e110c7999e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4746db85f08f33c27ef4746f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0370f71ff5bf31e05189b19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b58ae6a35eb29b7e06bee24b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1afff080f2d15a104b222dca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e24172c63dd45c4a7977409e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d994aa9657e5de7c9726964",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92c5224ff56643e9da7c8f5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b9e9ab7b1f1726c8ca23618",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d75b395b1f6d6ae1e89a6564",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-485696c976d3466102fc50ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d3ee1a67ac85e75eb248d4152225c2fd423b1fbb27f7b5db591bee5790041709",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical PC 124 pay-slip and monthly-detail duty under art. 9 of the generally binding 2014 travel CAO, applicable to PC 124 employers; continuation under art. 9 of the 2019 CAO verified.",
+        "blind": true
+      },
+      "notes": "Waiver, July 2014 start and 30 September 2014 reconfirmation verified; 2019 art. 9 wording compared. Later 2023/2026 changes to art. 9 explicitly left unchecked; acceptable for a historical record."
+    },
+    {
+      "propositionId": "lk-70ad6a97-ecfc-4846-b228-2d2211d54eed",
+      "inputSha256": "e276956b90248b2227ece0f52cba29a245e9e05bb117e876fecb998351db7725",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0597d7b5821035a50f7fed70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2ddd8d42ba98806af9fdeb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c0feb78f18b845b6f432a69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bec3c5dc9ce277027d7cfd9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f75dff7ef885f5e110c7999e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4746db85f08f33c27ef4746f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e24172c63dd45c4a7977409e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d994aa9657e5de7c9726964",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92c5224ff56643e9da7c8f5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b9e9ab7b1f1726c8ca23618",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d75b395b1f6d6ae1e89a6564",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-485696c976d3466102fc50ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e276956b90248b2227ece0f52cba29a245e9e05bb117e876fecb998351db7725",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical PC 124 reimbursement rule (art. 4 of the generally binding 2014 travel CAO) for PC 124 blue-collar workers.",
+        "blind": true
+      },
+      "notes": "Art. 4 and the combined-modes paragraph verified; 2016 adaptation (arts. 3-5 CAO 11 February 2016) read."
+    },
+    {
+      "propositionId": "lk-8a076b7d-fc35-44fe-b4c8-4b2a8387ecc9",
+      "inputSha256": "bd56fd9fdd076bae17faacbc3013b3f87f28fd0e0209b17aa40374698c24f4b3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7b48f22c0e61087a1fe0bf73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75dc61cd48a8faeac3eb6436",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e3e1c4b4a839d5e46623338",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d16d0918e065840649fb6f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0597d7b5821035a50f7fed70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c31e6888f673350d891241db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f91e917284f34772f988015d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48a2d0387d149e449c02f16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f75dff7ef885f5e110c7999e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4746db85f08f33c27ef4746f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bd56fd9fdd076bae17faacbc3013b3f87f28fd0e0209b17aa40374698c24f4b3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical PC 124 travel-cost structure (art. 2 and art. 6 of the generally binding 2014 travel CAO) for PC 124 employers and blue-collar workers.",
+        "blind": true
+      },
+      "notes": "Art. 2 par. 1-2 and the pick-up point definition verified; bicycle EUR 0.22 in art. 6 verified. The mobility allowance's 10 km threshold (art. 5) is in lk-37729e04, not repeated here; not material for this structural record."
+    },
+    {
+      "propositionId": "lk-eb70b8c0-8ef3-4953-86a7-10193728baf3",
+      "inputSha256": "bb5b0d45d94a9574e81fa90e3d3ec7f4c40b1f8e956b1d45d74a6c8303519359",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record says the 2014 agreement was replaced from 1 December 2019 without noting that art. 12 of the replacing 2019 agreement has its own transitional rules: par. 4 keeps the 2014 driver rules (EUR 0.1316 per km, two drivers above 2 hours, driver allowance for the whole trip) until the royal decree raising the mobility ceiling entered into force (1 May 2020), and par. 3 gives arts. 1 and 10 effect from 1 January 2019. The companion record lk-37729e04 states the driver point, so the error is not material here, but an amendment record should not present 1 December 2019 as the single switch date.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Add a timing entry: replaced from 1 December 2019, but under art. 12 par. 4 of the 2019 agreement the driver provisions corresponding to art. 5 of the 2014 agreement remained in force until 30 April 2020 (see lk-37729e04), and arts. 1 and 10 of the 2019 agreement took effect on 1 January 2019 (art. 12 par. 3).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5f1435077f86f1b3a1164769",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b48f22c0e61087a1fe0bf73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2915084e2999628771dc720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-898cb4f327f3aeec17cd45a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb953e0223bae1ca12747afc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fd7ab4fee623bcf7bf369cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5745ea50a274910ddb0803a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f75dff7ef885f5e110c7999e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4746db85f08f33c27ef4746f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e24172c63dd45c4a7977409e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d994aa9657e5de7c9726964",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92c5224ff56643e9da7c8f5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b9e9ab7b1f1726c8ca23618",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d75b395b1f6d6ae1e89a6564",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-485696c976d3466102fc50ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bb5b0d45d94a9574e81fa90e3d3ec7f4c40b1f8e956b1d45d74a6c8303519359",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Amendment-history record for the PC 124 travel-cost CAO of 12 June 2014, generally binding from 1 July 2014, which applied to all PC 124 employers and blue-collar workers.",
+        "blind": true
+      },
+      "notes": "Art. 11 (entry into force, replacement of chapter 15, six months' notice) and art. 12 of the 2019 CAO verified; 2016 amendment read."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

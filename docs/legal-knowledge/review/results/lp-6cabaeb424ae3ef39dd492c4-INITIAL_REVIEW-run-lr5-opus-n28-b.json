@@ -1,0 +1,573 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-6cabaeb424ae3ef39dd492c4",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n28-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "58d7efe5bd9bafa726525ada9290df6e627c0870",
+  "startedAt": "2026-12-11T02:38:24Z",
+  "completedAt": "2026-12-11T02:41:11Z",
+  "assigned": [
+    "lk-1cc7d8c6-2a62-42dd-9002-17da462ae31d",
+    "lk-54a13d0e-2324-4465-b1a9-44ce01c4e8c4",
+    "lk-67137446-3b9f-4cc7-b013-f82e7ed287f9",
+    "lk-829e11ce-9176-4798-af73-aefd1c78b54d",
+    "lk-957d083e-260c-4089-bbe2-5cffb2587554",
+    "lk-972c3047-b518-4d5f-8afe-192a94863fa6",
+    "lk-a19ef8e2-a0e9-4ec5-80e2-8b6f7c025204",
+    "lk-a4fcd50b-2407-458d-b015-1f6d79b44654",
+    "lk-ac60b371-5051-41d9-8176-9572107a1d0a",
+    "lk-b2072409-c6fe-4a83-93d1-021af40a2c79"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1cc7d8c6-2a62-42dd-9002-17da462ae31d",
+      "inputSha256": "87d4cfcd03f0b5c93f6fb222c0a0fb34956942a92576c6c51da1e0c4ca6bf1b1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The title ('mirror the manual-worker scopes') and action ('same definition and example list as the manual-worker metal committee') overstate the parallel. The manual-worker metal definition (p-c4853f50) also covers storage/distribution undertakings working for metal-sector firms and expressly excludes port undertakings, metal-trade undertakings and chemical distributors; the white-collar definition (p-33c70f62) has none of these and instead excludes persons under the committee for approved inspection bodies. The hoisting addition also differs: manual text excludes undertakings 'die ressorteren onder het Paritair Comité voor het bouwbedrijf', the white-collar text excludes undertakings 'waarvan de arbeiders ressorteren onder' that committee (p-2d256f3b). The white-collar chemical definition likewise differs from the manual one (excludes medicines and the large-retail, department-store and multiple-branch food committees, where the manual text excludes the pharmacy and pharmaceutical wholesale committees).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Drop 'mirror'/'same definition'; state that the white-collar metal and chemical definitions follow similar wording and example lists but differ: no logistics extension and no port/metal-trade/chemical-distribution exclusions for white-collar metal, exclusion of approved inspection bodies, hoisting firms excluded when their manual workers fall under the construction committee, and the white-collar chemical committee's own exclusions (medicines; retail committees). Cite p-c4853f50 for the manual comparison.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Combines two committee scope definitions with the membership counts of four committees (art. 2), which are independently amendable (art. 2, 1 was itself replaced in 2005).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Split the art. 2 membership counts into a separate proposition, or limit this one to the scopes.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-33c70f62a610c81af3733292",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d256f3b52ab01cb9aee596a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64d886f52bb30a8074e1d8a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2155914f90f631dbfe8fa142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7261c85e9c68e6560900f98c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13e62444c095453b7a842f99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ff9f68555b0c56ba9b7fc67",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "87d4cfcd03f0b5c93f6fb222c0a0fb34956942a92576c6c51da1e0c4ca6bf1b1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint-committee scope text that a Belgian construction company's social secretariat uses to place it or neighbouring trades; recorded, not decided, by Flie.",
+        "blind": true
+      },
+      "notes": "Quotes match; the 'same as manual' claim is not supported by the manual-worker text in the same article."
+    },
+    {
+      "propositionId": "lk-54a13d0e-2324-4465-b1a9-44ce01c4e8c4",
+      "inputSha256": "f2644291227e5337b2bb278dcad56b49b8e7b4fd1c836918c7134a032198a8f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The PC 124 art. 1 b) text (make-and-fit or fit-only wooden objects under construction) is not a prerequisite of the woodworking rule; it is an overlapping scope in another decree. Listed as a condition it reads as if the art. 1, 3° rule depended on it. Also 3° extends construction working conditions to 'werklieden' (manual workers) fitting the objects, while the woodworking committee is now competent for 'werknemers in het algemeen'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Move the PC 124 cross-reference to limitations (or a CONFLICT/overlap relation) and say 'manual workers (werklieden) employed in fitting'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-44b867ececa1090eb17ca268",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a74c224de0380077f9dbcac7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6053895cd1aba1a1757b0c7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db58eaaf91773b388b60d71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f2644291227e5337b2bb278dcad56b49b8e7b4fd1c836918c7134a032198a8f2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint-committee scope text that a Belgian construction company's social secretariat uses to place it or neighbouring trades; recorded, not decided, by Flie.",
+        "blind": true
+      },
+      "notes": "Text and PC 124 decree date (4 March 1975, per source title) verified; main-activity border correctly left open."
+    },
+    {
+      "propositionId": "lk-67137446-3b9f-4cc7-b013-f82e7ed287f9",
+      "inputSha256": "4b2e38314546e9977071745dccc8a4bf0be27a9942dec8e76a55252071035aa5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions are empty although p-22cbb9da (cited as e6) states that the cleaning committee is not competent for activities under the construction committee and seven other committees, and that container collection other than door-to-door is outside it. This is covered by lk-b2072409, but the façade-cleaning limitation presents the border as depending only on main activity. The door-to-door condition also applies to undertakings doing it 'with a clearly distinct group of workers', not only as main activity.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add an exception (or link to lk-b2072409) for the express exclusion of activities under the construction committee, and adjust the door-to-door condition to 'mainly or with a clearly distinct group of workers'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22cbb9da7165a6ebeec5af82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10435762d4155c792932ce97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5feda3ab75ad2fc7d05b295a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4b2e38314546e9977071745dccc8a4bf0be27a9942dec8e76a55252071035aa5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint-committee scope text that a Belgian construction company's social secretariat uses to place it or neighbouring trades; recorded, not decided, by Flie.",
+        "blind": true
+      },
+      "notes": "Definition and examples correctly rendered; § 1 places it among manual-worker committees."
+    },
+    {
+      "propositionId": "lk-829e11ce-9176-4798-af73-aefd1c78b54d",
+      "inputSha256": "b7b4ea045b5bb27ccaf97921f9cf8320ed502a48e30f88374a328251a685eb37",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cd252bf94ee90b30bcd5f586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13e62444c095453b7a842f99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7261c85e9c68e6560900f98c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33c70f62a610c81af3733292",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64d886f52bb30a8074e1d8a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d256f3b52ab01cb9aee596a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b7b4ea045b5bb27ccaf97921f9cf8320ed502a48e30f88374a328251a685eb37",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint-committee scope text that a Belgian construction company's social secretariat uses to place it or neighbouring trades; recorded, not decided, by Flie.",
+        "blind": true
+      },
+      "notes": "Example items verified in both lists; committee-specific exclusions (pharmacy/retail, medicines) not material to construction and limitations state the list is not exhaustive."
+    },
+    {
+      "propositionId": "lk-957d083e-260c-4089-bbe2-5cffb2587554",
+      "inputSha256": "48ea416b2bc29cc3af7deffac1767bc0912ecc5ee2aaf3a2855990eb33663436",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c4853f5050fa1c3503282af3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33c70f62a610c81af3733292",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99f071de0f1f3e4e2a77b531",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2155914f90f631dbfe8fa142",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "48ea416b2bc29cc3af7deffac1767bc0912ecc5ee2aaf3a2855990eb33663436",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint-committee scope text that a Belgian construction company's social secretariat uses to place it or neighbouring trades; recorded, not decided, by Flie.",
+        "blind": true
+      },
+      "notes": "Cumulative test (more than half of annual production fitted by own staff AND site fitting more than 35% of all manual workers' hours) and exclusive 'meer dan' boundaries correctly rendered; destination committee correctly left unknown."
+    },
+    {
+      "propositionId": "lk-972c3047-b518-4d5f-8afe-192a94863fa6",
+      "inputSha256": "471b889be2d37104466cf5c32c8574675e436c2b6f504117e91cf8dfd3d37c5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cd252bf94ee90b30bcd5f586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d256f3b52ab01cb9aee596a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2155914f90f631dbfe8fa142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7261c85e9c68e6560900f98c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "471b889be2d37104466cf5c32c8574675e436c2b6f504117e91cf8dfd3d37c5a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint-committee scope text that a Belgian construction company's social secretariat uses to place it or neighbouring trades; recorded, not decided, by Flie.",
+        "blind": true
+      },
+      "notes": "Main-activity test, both exclusion wordings and entry-into-force dates (30-12-1991, 31-01-1992) match the amendment markers."
+    },
+    {
+      "propositionId": "lk-a19ef8e2-a0e9-4ec5-80e2-8b6f7c025204",
+      "inputSha256": "6651311c792e7af5d38b60a494fa14aa16496f567176cad3d6a7505d04f8cd13",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The cited passage p-c4853f50 contains an express exclusion paragraph (port undertakings, metal-trade undertakings, chemical-industry distributors) and the logistics extension (2003/2007 amendments); neither is mentioned, and the timing gives only the 1978 entry into force although the current wording dates from later amendments.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the exclusion paragraph as an exception and note the storage/distribution extension, or state in limitations that they were omitted as not construction-relevant.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-099029947e73c2df4240957d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4853f5050fa1c3503282af3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd252bf94ee90b30bcd5f586",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fce7332db1b891ec9638fa3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-330d24306aef1e574e5d64db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99f071de0f1f3e4e2a77b531",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c93f1bff823d20c04497c800",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6651311c792e7af5d38b60a494fa14aa16496f567176cad3d6a7505d04f8cd13",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint-committee scope text that a Belgian construction company's social secretariat uses to place it or neighbouring trades; recorded, not decided, by Flie.",
+        "blind": true
+      },
+      "notes": "Core definition accurately rendered."
+    },
+    {
+      "propositionId": "lk-a4fcd50b-2407-458d-b015-1f6d79b44654",
+      "inputSha256": "1749938750bf897e06f262533b86a28d7b4d493d89c953e39982459a6773d277",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1efa65323f79994d3c7b4805",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10435762d4155c792932ce97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5feda3ab75ad2fc7d05b295a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e206164221ad5974cb5c594",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fa0354bc9dbc31022e7df61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29618799dc83ee81b364ccd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22cbb9da7165a6ebeec5af82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a54b64c1db6b19002c7c7766",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1749938750bf897e06f262533b86a28d7b4d493d89c953e39982459a6773d277",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Structural reading of the decree that sets up the cleaning and other committees bordering construction; recorded, not decided, by Flie.",
+        "blind": true
+      },
+      "notes": "Three-group structure verified; committees named in limitations (banks, aviation, diamonds) confirmed in the archived original."
+    },
+    {
+      "propositionId": "lk-ac60b371-5051-41d9-8176-9572107a1d0a",
+      "inputSha256": "7e4bcceb911dab35b28eb0ad18c7f5e7226ba0ba80c4446e0cf1b3e6b0a3f81d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ab82b7d3c741c795ad0fdce5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2155914f90f631dbfe8fa142",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4853f5050fa1c3503282af3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd252bf94ee90b30bcd5f586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33c70f62a610c81af3733292",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d256f3b52ab01cb9aee596a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7e4bcceb911dab35b28eb0ad18c7f5e7226ba0ba80c4446e0cf1b3e6b0a3f81d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint-committee scope text that a Belgian construction company's social secretariat uses to place it or neighbouring trades; recorded, not decided, by Flie.",
+        "blind": true
+      },
+      "notes": "Conditions verified ('industrieel' only for electrical installations). The limitation on the electricians' sub-committee is consistent with the archived royal decree of 13 March 1985, art. 1, 1 (which also excludes undertakings under the construction committee)."
+    },
+    {
+      "propositionId": "lk-b2072409-c6fe-4a83-93d1-021af40a2c79",
+      "inputSha256": "0b2aeb2d762c2334268b809e652071c5962aee5c56cb97adcddd84e06d8c44f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-22cbb9da7165a6ebeec5af82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5feda3ab75ad2fc7d05b295a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0b2aeb2d762c2334268b809e652071c5962aee5c56cb97adcddd84e06d8c44f1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint-committee scope text that a Belgian construction company's social secretariat uses to place it or neighbouring trades; recorded, not decided, by Flie.",
+        "blind": true
+      },
+      "notes": "List of eight excluded committees and the door-to-door definition match the 2007 text."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

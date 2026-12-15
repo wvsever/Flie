@@ -1,0 +1,1153 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-a1e1cdc14fdaf7e0a94ecfb5",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n54-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e7a5bb4a44af67bfb309f8ff6bf3e256c5cc06d7",
+  "startedAt": "2026-12-11T05:19:40Z",
+  "completedAt": "2026-12-11T05:25:27Z",
+  "assigned": [
+    "lk-1d03b9ac-7087-448d-8b51-6aa666b3bead",
+    "lk-27d24a82-b8a7-42bf-b30d-ad16d5dae8c0",
+    "lk-33d17f42-06f7-4089-a4cc-99aaca8bf209",
+    "lk-69851fdc-ced9-456e-86f0-5c1685dc143d",
+    "lk-8b66ad3e-e77a-4eea-9afc-831601c0d947",
+    "lk-94d596fb-056f-43bc-9cf3-7ff96b214452",
+    "lk-a33bf5cb-9ff2-4a63-8ada-4e5db6e00fd9",
+    "lk-cb7e2891-6887-4608-8c4d-09d70f2db3af",
+    "lk-d8a8fb64-b07e-462c-8db5-cf4247636ed1",
+    "lk-fe18a541-36b3-48e0-8188-5f2ab590fd72"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1d03b9ac-7087-448d-8b51-6aa666b3bead",
+      "inputSha256": "dfbf464ff8f67c816d79e8a7be939555d632027644176d8dfd34516171b2f767",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5872aa79f2686d24bb20b939",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2b8c5b88e47eeee9a034075",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00407e8b060a8b7ea89297ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99713c8655cb1befaf26bedd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-069a7d65cf9989efc6ed0de6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6926ea9932cf28451ca813cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5eba4aea34d80da9eaa7685",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efd654be7d561dbf05b1eae7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39ac4e92aa0e38a268a17fbc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 5 December 1968: archived consolidation is updated to 27 January 2023 only; any later amendment of art. 32 was not read."
+      ],
+      "attestation": {
+        "propositionSha256": "dfbf464ff8f67c816d79e8a7be939555d632027644176d8dfd34516171b2f767",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record states a PC 124 (joint committee for construction) sectoral agreement made generally binding by royal decree, which binds employers within PC 124 and their manual workers (art. 31 Act of 5 December 1968), so it applies to a Belgian construction company under PC 124.",
+        "blind": true
+      },
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "notes": "Art. 6, fourth paragraph, quoted correctly from the Gazette annex; the 'without prejudice' link to the third paragraph is captured. Checked the archived binding decrees of 2016, 2018, 2019, 2022, 2024 and 2026 (agreement of 19 March 2026): they amend only art. 4, art. 10 and insert art. 8/1; art. 6 is unchanged. No open-question entry is cited."
+    },
+    {
+      "propositionId": "lk-27d24a82-b8a7-42bf-b30d-ad16d5dae8c0",
+      "inputSha256": "666baa05f87d405678087267ef9cd835c3a9d311d232aaa07cb6f6a84664aabb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitations contradict each other: the first still says the 2011 agreement 'has very likely been amended or replaced' and the current version 'was not verified', and the follow-up of 9 December says 'historical text only; do not use as the current rule', while the update of 9 December and the timing entries correctly show that art. 13 of 123570/CO/124 (Gazette annex of the royal decree of 10 April 2015, generally binding from 1 July 2014) repeats art. 20 of the 2011 text word for word, and that the amendments 155214, 157427 and 172483 change only arts. 5 and 6 and add art. 11bis. The rule stated in actor, action and quantities is therefore the rule in force.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e8", "e14"],
+          "proposedCorrection": "Replace the first and fourth limitations with one line: the 2011 art. 20 wording is cited as origin; the same rule is in force as art. 13 of 123570/CO/124 (generally binding from 1 July 2014, untouched by the 2019, 2020 and 2022 amendments).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4d7d1d9797b3e0ed7cefedb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85809bdb7d406f58fe05f6a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90c779544b3dee3c80f784c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fc211e347dba439be36ab2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4962b864d41cbe12267d8ccc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96e003066a128ab2a4de4261",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-627ec4fcdbb885d3c86f02c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a63ae6a49cbc3c1df1ce297",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17104f53c206fbaf2713a53e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22999a4469bac289f2390aff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba8afcf862e55dadc8dc80f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13d771029f473ad6c454af37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad5c41d5de691f84b0cb7a60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a76bfce169f3edcfbba54941",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97e942f67aa2d19acfc56197",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fea81d1ee1ffa7ef86d4108",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 5 December 1968: archived consolidation is updated to 27 January 2023 only; any later amendment of art. 32 was not read."
+      ],
+      "attestation": {
+        "propositionSha256": "666baa05f87d405678087267ef9cd835c3a9d311d232aaa07cb6f6a84664aabb",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record states a PC 124 (joint committee for construction) sectoral agreement made generally binding by royal decree, which binds employers within PC 124 and their manual workers (art. 31 Act of 5 December 1968), so it applies to a Belgian construction company under PC 124.",
+        "blind": true
+      },
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "notes": "Art. 20 (2011) and art. 13 (2014 Gazette annex) compared in Dutch and French: identical rule, at least 20% above category IV, same skill criteria. Art. 32 applied: 29 April 2015 publication is less than a year after 1 July 2014; 13 May 2020 is less than a year after 1 September 2019. The 2020 and 2022 amendment decrees were read: neither touches art. 13."
+    },
+    {
+      "propositionId": "lk-33d17f42-06f7-4089-a4cc-99aaca8bf209",
+      "inputSha256": "b9b3cc043cb5f858fbc59f93160ee254811036c9ad79d374a813782ba114055a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The last limitation says the royal decree binding the amendment of 30 September 2019 (155214) is not archived and the first says later replacement was not verified. The decree of 6 March 2020 is archived (pc124-cao-binding-2020-03-06-worker-categories-155214, Gazette 13 May 2020); its art. 3 only adds an indent to art. 5. The archived amendments 157427 (art. 5) and 172483 (art. 6 asbestos indent, art. 11bis) do not touch art. 14, so the stated rule is current.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e13"],
+          "proposedCorrection": "Update the limitations: all four binding decrees (10 April 2015, 6 March 2020, 22 June 2020, 14 October 2022) are archived and none amends art. 14 of 123570.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a33c5a0540da3c6601520d67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63d566f513e3286a09301489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc77b9ad1279c86dde911ccf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb71579dab24306c596eab3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4450e199c96195c8fbfb7918",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-217e707b42c30b48cca0c5cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 5 December 1968: archived consolidation is updated to 27 January 2023 only; any later amendment of art. 32 was not read."
+      ],
+      "attestation": {
+        "propositionSha256": "b9b3cc043cb5f858fbc59f93160ee254811036c9ad79d374a813782ba114055a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record states a PC 124 (joint committee for construction) sectoral agreement made generally binding by royal decree, which binds employers within PC 124 and their manual workers (art. 31 Act of 5 December 1968), so it applies to a Belgian construction company under PC 124.",
+        "blind": true
+      },
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "notes": "Art. 21 (2011) and art. 14 (2014 deposited text and Gazette annex) give the same rule: at least 10% above own qualification; for a mixed team at least the highest qualification's conventional wage plus 10%. Both floors are cumulative and stated as such. Binding effect from 1 July 2014 confirmed under art. 32."
+    },
+    {
+      "propositionId": "lk-69851fdc-ced9-456e-86f0-5c1685dc143d",
+      "inputSha256": "6f1de0e78452847deba6e000944b7a655c8847a505b569ee38d50ed6c69adf37",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 6 of agreement 172483/CO/124 (Gazette annex of the royal decree of 14 October 2022, passage p-edac956af605e33e22b2572b) adds a transitional rule that the record omits: workers covered by art. 3 who were in service on 1 December 2021 and had not yet obtained the person's certificate had to be enrolled in a certificate training before 1 April 2023, failing which they moved automatically to category II A at that moment. The record states only the new-entrant rule (automatic II A after one year), which does not cover workers already employed on 1 December 2021, so it misstates the category and minimum wage of that group.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e15"],
+          "proposedCorrection": "Add an exception or timing entry quoting art. 6 of 172483: workers in service on 1 December 2021 without the certificate and not enrolled before 1 April 2023 move automatically to category II A on that date.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 4 of the same agreement adds art. 11bis to 123570: the asbestos category rules also apply to workers processing and removing weakly bound asbestos waste. This widens the actor of the asbestos rule and is stated in lk-e9100432-4505-45e0-8f68-dbe1270807b8, which the record does not link.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Add a limitation that the asbestos category rule extends to weakly bound asbestos waste under art. 11bis (lk-e9100432-4505-45e0-8f68-dbe1270807b8).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The general category II definition and the list of functions are cited only from the FPS posting sheets (guidance). The binding Gazette annex of 123570 (pc124-worker-categories-cao-binding-2015-04-10, art. 6) holds the same definition and list, which was compared and agrees; the limitation says this comparison is still open.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Cite art. 6 of the Gazette annex of 123570 (royal decree of 10 April 2015) for the definition and the function list; keep the sheet as secondary.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-96761786145ddd590996d53a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a6513328c3023e00887e720",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2e1a4df97b6e1e79fd13dcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37a6eca33d8a2caebf6c1505",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ab1757ed6127977b723a616",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d463442ba358d170b7a9b928",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d97cf598863e8beab37bc425",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db02e47b4ea6e71e7522cf8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e179d7d73ca70c0243586f34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ea26f519e1685aa3a5966e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24216094460bde8cffb9b40e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f55e6a8b622e2d2ada6db90b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ed1494b280638212ee21ad5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f2e07555a145042635f2497",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edac956af605e33e22b2572b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1422bea9150c247e10453058",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5274df2ba7ffa17e903f607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa3f24ea4fc3ae1b631f8777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 5 December 1968: archived consolidation is updated to 27 January 2023 only; any later amendment of art. 32 was not read."
+      ],
+      "attestation": {
+        "propositionSha256": "6f1de0e78452847deba6e000944b7a655c8847a505b569ee38d50ed6c69adf37",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record states a PC 124 (joint committee for construction) sectoral agreement made generally binding by royal decree, which binds employers within PC 124 and their manual workers (art. 31 Act of 5 December 1968), so it applies to a Belgian construction company under PC 124.",
+        "blind": true
+      },
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "notes": "The asbestos indent wording (32-hour certificate, two positive evaluations at 6 months and 1 year, category III after 2 years, Constructiv form, new entrants to II A after a year) matches art. 3 of 172483 in Dutch and French. Binding effect: published 22 December 2022, agreement in force 1 December 2021, so generally binding from 22 December 2021 under art. 32."
+    },
+    {
+      "propositionId": "lk-8b66ad3e-e77a-4eea-9afc-831601c0d947",
+      "inputSha256": "c2924e5d4e3422a8c1efc40854bdfce7b1e82961cdcec27cd1d210313315cecc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "From 1 July 2014, art. 6 of the travel agreement 123377/CO/124 (Gazette annex of the royal decree of 10 April 2015) gives a worker who cycles a bicycle allowance instead of the travel-cost reimbursement and mobility allowance of arts. 4 and 5. The current agreement of 30 September 2019 keeps this in art. 6, which the 2023 amendment replaced (CAO no. 164 rate; binding decree of 1 September 2024). The record's action (scale B for any other own means) and its timing statement that the 2014 agreement 'keeps' scale B omit this exception. For the period until 30 June 2014 it also omits art. 30, § 3, of the 2011 text: the employer was exempt when the actual total daily distance was below 10 km, except for train trips and the mobile-site case.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Add exceptions: (a) from 1 July 2014, cyclists receive the bicycle allowance instead of scales A and B (art. 6 of 123377; now art. 6 of 156421 as replaced); (b) until 30 June 2014, no reimbursement below 10 km actual total daily distance, except for train trips and the mobile-site case (art. 30, § 3, 2011).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The title and action read as a current obligation, and the timing ends with the 2016 scales. Only the limitations record that the 2014 agreement was replaced from 1 December 2019 by the agreement of 30 September 2019 (art. 12, § 2, of 156421, archived binding decree of 6 September 2020), whose art. 4 keeps scales A and B from the first kilometre.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Add a timing entry: the 2014 text applied until 30 November 2019 and was replaced by art. 4 of 156421 (lk-9747ec07-467f-4889-8ef5-66d5a5dcd787); mark the title as the 2011 to 2019 text.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-150b85320014a83cf4898dfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-605abf84e2d27269a214178b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a124631df4b1cfc024252cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24ff730dd2565320c7e476ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0aa82286abc791a91a873144",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9f4596174759da3571e8d14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92c5224ff56643e9da7c8f5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b9e9ab7b1f1726c8ca23618",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d75b395b1f6d6ae1e89a6564",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f75dff7ef885f5e110c7999e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4746db85f08f33c27ef4746f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67b327980df3f5b98664e477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-299fe52dcba03a63b09da961",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4cff17a2a082e1f1c296475",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-410d04a0d55473da687e6bcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 5 December 1968: archived consolidation is updated to 27 January 2023 only; any later amendment of art. 32 was not read.",
+        "Royal decree making the 2016 scales agreement (132620/CO/124) generally binding: not archived; the 2016 scales are cited from the deposited text only."
+      ],
+      "attestation": {
+        "propositionSha256": "c2924e5d4e3422a8c1efc40854bdfce7b1e82961cdcec27cd1d210313315cecc",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record states a PC 124 (joint committee for construction) sectoral agreement made generally binding by royal decree, which binds employers within PC 124 and their manual workers (art. 31 Act of 5 December 1968), so it applies to a Belgian construction company under PC 124.",
+        "blind": true
+      },
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "notes": "Art. 30, § 4 (2011) and art. 4 (2014 Gazette annex) checked; the flat EUR 0.25 rate is absent from 2014. Art. 4 of the 2019 Gazette annex keeps scales A and B. The bicycle exception (2014 art. 6; 2019 art. 6 as replaced in 2023 and 2026) is missing."
+    },
+    {
+      "propositionId": "lk-94d596fb-056f-43bc-9cf3-7ff96b214452",
+      "inputSha256": "240042864b18e7b41fd97873b60ceb10c70fadf789b762506b49534e758dc07f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title and action state a quarterly written detail as a present obligation. Quarterly delivery applied only from the first quarter of 2012 until 30 June 2014 (art. 30, § 8, 2011 text). From 1 July 2014, art. 9 of 123377/CO/124 requires a monthly detail delivered with the pay slip, and art. 9 of the current agreement of 30 September 2019 (156421/CO/124, Gazette annex of the royal decree of 6 September 2020) keeps the monthly detail. Read on its own, the record gives the superseded frequency as the rule; the schema has no lifecycle field to mark it historical.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5", "e7"],
+          "proposedCorrection": "Retitle and reword the action as the 2011 text for Q1 2012 to 30 June 2014 (historical), point to the monthly rule (lk-4cdca7b6-f3cc-464e-8882-cf817b56965f, lk-c065dfa8-d7d3-4033-aba4-daff86430744), or supersede the record by them.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The timing says the 2014 art. 9 keeps 'the same possibility of exemption'. The 2014 text also requires existing company-level agreements, individual or collective, to be reconfirmed or replaced by a new agreement by 30 September 2014.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the 30 September 2014 reconfirmation requirement to the 2014 timing entry.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b92962cd635dd71ede4cbcab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc6d5b648a364277e62c2b3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27888d2c0a0489815e29e4f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc7564fdbddba77a59f3f445",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da2947ab39f84a772225ea2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-299fe52dcba03a63b09da961",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f75dff7ef885f5e110c7999e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4746db85f08f33c27ef4746f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67b327980df3f5b98664e477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4cff17a2a082e1f1c296475",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-410d04a0d55473da687e6bcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 5 December 1968: archived consolidation is updated to 27 January 2023 only; any later amendment of art. 32 was not read."
+      ],
+      "attestation": {
+        "propositionSha256": "240042864b18e7b41fd97873b60ceb10c70fadf789b762506b49534e758dc07f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record states a PC 124 (joint committee for construction) sectoral agreement made generally binding by royal decree, which binds employers within PC 124 and their manual workers (art. 31 Act of 5 December 1968), so it applies to a Belgian construction company under PC 124.",
+        "blind": true
+      },
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "notes": "The 2011 art. 30, § 8 quotes are accurate (pay slip, quarterly detail with the last month's pay slip, exemption by the worker or the union delegation). The 2014 art. 9 and the 2019 art. 9 (monthly) were read in the Gazette annexes."
+    },
+    {
+      "propositionId": "lk-a33bf5cb-9ff2-4a63-8ada-4e5db6e00fd9",
+      "inputSha256": "224a5186c0386ae82d6228c1cf94751beb75fb4ac73ab6c1930fdbb957bcc4f7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The limitation 'For Flie ... apply to all PC 124 employers from 1 September 2023 by this decree' conflicts with art. 32 of the Act of 5 December 1968 (collective-agreements-act-1968, p-0bdd4ed71d11f396d4bbc92d). That article says a binding decree never takes effect more than one year before its publication. The decree was published on 7 January 2025, so its general binding effect starts on 7 January 2024 at the earliest, not on 1 September 2023. For 1 September 2023 to 6 January 2024 the agreement binds signatory members and, under art. 26, other employers in scope 15 days after the art. 25 deposit notice unless the individual contract contains a contrary written clause; that notice is not archived. The limitation also says the start of the binding effect 'was not verified from the Act's text', although art. 32 is archived. This changes, for four months, the mobility table, the bicycle allowance and the mobility-day threshold for non-member employers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e9"],
+          "proposedCorrection": "Add a timing entry quoting art. 32: the agreement is in force from 1 September 2023, generally binding from 7 January 2024 (one year before the 7 January 2025 publication). State the 1 September 2023 to 6 January 2024 position as limited (art. 19 / art. 26; deposit-notice date not archived). Correct the 'For Flie' limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bf5a564835d225cf78d2f020",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e48e5738f9a37663b00c4bf9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2546be1be955c0f2a6e3c91",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48f90d63dc4170dea69a6f19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e05501551ca4f67864fda369",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f10d37be0057b8e753a4cd24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6891b8ffff0f71a68f016629",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-764f2e088b03c8b93b717d9d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec08af7588c73f51f927e13e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c35d901a488c4c48d9861cb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9161992e2d90cd627b15edb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 5 December 1968: archived consolidation is updated to 27 January 2023 only; any later amendment of art. 32 was not read.",
+        "Gazette deposit notice (art. 25 Act of 5 December 1968) for agreement 181686/CO/124: not archived; needed for the art. 26 date."
+      ],
+      "attestation": {
+        "propositionSha256": "224a5186c0386ae82d6228c1cf94751beb75fb4ac73ab6c1930fdbb957bcc4f7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record states a PC 124 (joint committee for construction) sectoral agreement made generally binding by royal decree, which binds employers within PC 124 and their manual workers (art. 31 Act of 5 December 1968), so it applies to a Belgian construction company under PC 124.",
+        "blind": true
+      },
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "notes": "Decree, annex arts. 2 to 6 and the Gazette date (page footer and ejustice link, 7 January 2025) were read; the action's summary of the three amendments matches the annex. The CAO of 5 February 2026 (198496) has no archived binding decree, as stated."
+    },
+    {
+      "propositionId": "lk-cb7e2891-6887-4608-8c4d-09d70f2db3af",
+      "inputSha256": "ff2b51eeca181542679533228ff6948808d81de52e6f607904b932b98c80e801",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1451bf3bdfa57e2783cc87ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5eb778782f9f6537dd20f24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96761786145ddd590996d53a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ecfcfdbc0f61a3e6a642827",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5949c77240f8785fc55561c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58cee29776f0a9f979466860",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56365ba80b77603adfd856eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-643781e84eff6d4a22698310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11b8609f9cb61900f1cfb7d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f027bc07e4321f64ce4aee15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2909e4e07183525c5114f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efaeb3e59ae2406a53feeb19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0e0d220b057ce1e1d426af6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5a322884fb004722f7e3360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84506925f001df52996d2eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24e406a644ff851ff24c1896",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58984f4370748d1aac169c9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfae0d117c38193d269bd3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcf32a6264ab20ddcd18d31a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e32b843d513904262b4b26ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8cb2c3db9302475c07b874e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1bf62a76edab3db64df4fe8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 5 December 1968: archived consolidation is updated to 27 January 2023 only; any later amendment of art. 32 was not read."
+      ],
+      "attestation": {
+        "propositionSha256": "ff2b51eeca181542679533228ff6948808d81de52e6f607904b932b98c80e801",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record states a PC 124 (joint committee for construction) sectoral agreement made generally binding by royal decree, which binds employers within PC 124 and their manual workers (art. 31 Act of 5 December 1968), so it applies to a Belgian construction company under PC 124.",
+        "blind": true
+      },
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "notes": "Art. 4 of 123570 (deposited text and Gazette annex) agrees with the action: two groups; for starters without a construction diploma or after the industrial apprenticeship or alternating construction training, evaluation at the latest after 9 months and at least category I A if positive. The English sheet's 'report' is correctly treated as guidance. No archived amendment touches art. 4; the archive holds no amendment of 123570 after 172483."
+    },
+    {
+      "propositionId": "lk-d8a8fb64-b07e-462c-8db5-cf4247636ed1",
+      "inputSha256": "9a22099458f9e3296e3852ffbe4a837a51c108b458614ad1f72acea6875fe6df",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action adds the handover of the bad-weather and loyalty stamp cards, which is not in the title. lk-ec262ecf-1e1b-43e0-a0b6-aebccd539101 already records it from the same art. 6, as lk-1d03b9ac-7087-448d-8b51-6aa666b3bead also notes, so the claim is duplicated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Drop the stamp-card clause from the action (keep it in lk-ec262ecf) or add it to the title and link the overlap.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5872aa79f2686d24bb20b939",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2b8c5b88e47eeee9a034075",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00407e8b060a8b7ea89297ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99713c8655cb1befaf26bedd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-069a7d65cf9989efc6ed0de6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6926ea9932cf28451ca813cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5eba4aea34d80da9eaa7685",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efd654be7d561dbf05b1eae7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39ac4e92aa0e38a268a17fbc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 5 December 1968: archived consolidation is updated to 27 January 2023 only; any later amendment of art. 32 was not read.",
+        "Current stamp-card rules (PC 124 agreement of 12 September 2013 as amended): not read for whether paper cards still exist."
+      ],
+      "attestation": {
+        "propositionSha256": "9a22099458f9e3296e3852ffbe4a837a51c108b458614ad1f72acea6875fe6df",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record states a PC 124 (joint committee for construction) sectoral agreement made generally binding by royal decree, which binds employers within PC 124 and their manual workers (art. 31 Act of 5 December 1968), so it applies to a Belgian construction company under PC 124.",
+        "blind": true
+      },
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "notes": "Art. 6 quotes are accurate and art. 6 is unchanged by the archived amending decrees (2016 to 2026). Gazette date 6 May 2015 is confirmed from the archived page. The final-pay rule is correctly subject to the Wage Protection Act."
+    },
+    {
+      "propositionId": "lk-fe18a541-36b3-48e0-8188-5f2ab590fd72",
+      "inputSha256": "6eaf08e1c7d740ddd7663439b23b49b8c855acb9be96f42a575148640ce11c69",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing entry for the 2014 agreement says art. 5 keeps the 10 km condition and the 2012 rates. From 1 July 2014, art. 6 of 123377 replaces both the reimbursement and the mobility allowance of arts. 4 and 5 with a bicycle allowance for workers who cycle. The 2011 text had no such exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e16"],
+          "proposedCorrection": "Add to the 2014 timing entry: cyclists receive the bicycle allowance instead (art. 6 of 123377).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The 2011 amounts are given 'from 1 January 2011'. The royal decree of 20 September 2012 making the 2011 agreement binding was published on 11 October 2012 (archived page), so under art. 32 its general binding effect cannot start before 11 October 2011. Before that date the 2011 amounts bound non-members only through art. 26.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e17", "e18"],
+          "proposedCorrection": "Note that the 2011 rates bound all PC 124 employers through the binding decree only from 11 October 2011 (art. 32).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-605abf84e2d27269a214178b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a124631df4b1cfc024252cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84ef1c28f35ee93a2936a3f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9f4596174759da3571e8d14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86ce34c41bf059fa55b0816c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9690e14723a534efa59fd75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35eb8cbe9a74438b62dc567b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f75dff7ef885f5e110c7999e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4746db85f08f33c27ef4746f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67b327980df3f5b98664e477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-299fe52dcba03a63b09da961",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4cff17a2a082e1f1c296475",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-410d04a0d55473da687e6bcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 5 December 1968: archived consolidation is updated to 27 January 2023 only; any later amendment of art. 32 was not read."
+      ],
+      "attestation": {
+        "propositionSha256": "6eaf08e1c7d740ddd7663439b23b49b8c855acb9be96f42a575148640ce11c69",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record states a PC 124 (joint committee for construction) sectoral agreement made generally binding by royal decree, which binds employers within PC 124 and their manual workers (art. 31 Act of 5 December 1968), so it applies to a Belgian construction company under PC 124.",
+        "blind": true
+      },
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "notes": "The title is dated 2011-2012. All 2011 amounts and the 2014 art. 5 rates (0.0870; 0.0516 to 0.0723; 0.1316) were checked against the Gazette texts."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17,
+      "detail": "exit 0; 87 warnings about other propositions' version dates; none for this package"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6235 records, 153 edges: 0 errors, 3 warnings (other propositions), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 56
+  },
+  "notes": "Blind initial review, claim fence 366. Archived originals were read from extracted text in a private scratch directory. No open-question register entry is cited by these propositions."
+}

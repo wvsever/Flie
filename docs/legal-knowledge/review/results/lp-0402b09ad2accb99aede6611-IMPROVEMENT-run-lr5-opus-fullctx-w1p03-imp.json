@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0402b09ad2accb99aede6611",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w1p03-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c170cb73938953165a03cd68775eeb1c3c2dd2d3",
+  "startedAt": "2026-12-11T22:48:59Z",
+  "completedAt": "2026-12-11T22:50:58Z",
+  "assigned": [
+    "lk-d903f986-3746-4669-bc38-cacc8d055bae",
+    "lk-e5a82fcf-b442-4590-aa33-4793d119ba12"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d903f986-3746-4669-bc38-cacc8d055bae",
+      "inputSha256": "fd3090d5e3a6e7fa91c86bd9797bc46500548512689f04cbf8f9437f197ac298",
+      "outputSha256": "0274d5d59ed7c6525e6d8d22bf58bd2692fba0aa182a62ef852ffc1f896b6f08",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[run-lr5-opus-fullctx-w1p03-a f1] Condition 1 inferred that a worker who only changes employer is neither starting nor resuming, but art. 3bis, para. 1, 1° lists 'the cases provided for in article 46, § 1' as prior situations, and art. 46, § 1 includes the end of a white-collar worker's contract. The inference is wrong for white-collar workers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e8"],
+          "proposedCorrection": "Delete the employer-change example or restrict it to manual workers, add the art. 46, § 1 cases to condition 1, and note that official guidance on employer changes was not checked.",
+          "resolutionNote": "Verified in the archived Justel text: art. 3bis, para. 1, 1° lists '- in de gevallen, voorzien in artikel 46, § 1' and art. 46, § 1 covers a white-collar worker or apprentice called up, starting a career break or full-time time credit, 'of wanneer zijn contract een einde neemt'. Condition 1 now names these cases, says a white-collar worker whose previous contract ended may be resuming on the literal text, limits the employer-change inference to manual workers (art. 46 is in the white-collar title) and marks official guidance as not checked. Added e11 (art. 3bis) and e12 (art. 46, § 1). Dated limitation added.",
+          "resolutionEvidence": [
+            "e11",
+            "e12",
+            "p-cf326c25c4ce9f8c0c8da0e1",
+            "p-774c94e04414badb26e18144"
+          ],
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf326c25c4ce9f8c0c8da0e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-774c94e04414badb26e18144",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Reviewer b passed this digest without findings; reviewer a's MAJOR verified and fixed. Rest of the record unchanged."
+    },
+    {
+      "propositionId": "lk-e5a82fcf-b442-4590-aa33-4793d119ba12",
+      "inputSha256": "ceacd65fc2bf15ef209d9d999d66e0c2b8eddd483bbb674f53e940256cf17dc6",
+      "outputSha256": "ed3254832fcabde2a604eace33229247f9769d574e538349373f2e5a5cc8325f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[run-lr5-opus-fullctx-w1p03-b f1] The timing gave only 'in force 1 January 2023 per annotation' and missed art. 9 of the royal decree of 8 February 2023: effect from 1 January 2023, first applicable to holiday year 2024, holiday service year 2023.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Cite art. 9 of holiday-royal-decree-2023-02-08 and state that the carry-over first applies to holiday year 2024 (service year 2023).",
+          "resolutionNote": "Verified in the archived holiday-royal-decree-2023-02-08, art. 9: 'Dit besluit heeft uitwerking met ingang van 1 januari 2023 en is voor de eerste keer van toepassing op het vakantiejaar 2024, vakantiedienstjaar 2023.' Added as e6; timing rewritten (first applies to holiday year 2024; days of holiday year 2024 must be taken by end 2026; holiday year 2023 days not carried over under this rule). Arts. 66, b) and 67bis noted in a limitation, not claimed. Formal review reset to null.",
+          "resolutionEvidence": ["e6", "p-c7b4c5d1b66217eff4bef0f5"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[run-lr5-opus-fullctx-w1p03-a f1] Same point as f1: art. 9 of the royal decree of 8 February 2023 makes the rule first applicable to holiday year 2024; reviewer a rated it not material.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add first application to holiday year 2024 (service year 2023), citing art. 9 of the amending decree.",
+          "resolutionNote": "Resolved by the same change as f1 (e6, timing rewritten).",
+          "resolutionEvidence": ["e6"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1a6b6819cf7134e8e15dd991",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7b4c5d1b66217eff4bef0f5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Both reviewers raised the same art. 9 transitional rule (b as MAJOR, a as MINOR); fixed once."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "notes": "LR5 full-context improvement: one MAJOR per record verified against the archived texts and resolved; no relationships added, no splits."
+}

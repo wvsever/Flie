@@ -2,6 +2,7 @@ import { env } from 'cloudflare:workers';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { DEMO, call, json, resetDatabase, signIn } from '../support/api';
 import { D1ExpenseReceiptStore } from '../../src/worker/adapters/d1-expense-receipt-store';
+import sentInYearMigration from '../../../database/migrations/0089_invoice_archive_sent_in_year.sql?raw';
 
 // ADR 0045: company choices. Administrators change them, supervisors read them without who
 // chose, workers are refused. Synthetic data only.
@@ -201,24 +202,31 @@ describe('company choices (ADR 0045)', () => {
 });
 
 describe('the invoice archive (ADR 0045)', () => {
-  const receipt = (id: string, state: 'submitted' | 'approved', spentOn: string) =>
+  const receipt = (
+    id: string,
+    state: 'submitted' | 'approved',
+    spentOn: string,
+    sentInAt = '2020-01-02T08:00:00Z',
+    submittedBy: string = DEMO.employee,
+  ) =>
     env.DB.prepare(
       `INSERT INTO expense_receipts (id, submitted_by, worksite_id, spent_on, amount_cents, category,
          object_key, content_type, size_bytes, sha256, state, decided_by, decided_at, version,
          created_at, submitted_at)
-       VALUES (?, ?, ?, ?, 1250, 'parking', ?, 'image/webp', 100, ?, ?, ?, ?, 1,
-         '2020-01-02T08:00:00Z', '2020-01-02T08:00:00Z')`,
+       VALUES (?, ?, ?, ?, 1250, 'parking', ?, 'image/webp', 100, ?, ?, ?, ?, 1, ?, ?)`,
     )
       .bind(
         id,
-        DEMO.employee,
+        submittedBy,
         HARBOUR,
         spentOn,
         `receipts/${id}`,
         'a'.repeat(64),
         state,
         state === 'approved' ? DEMO.admin : null,
-        state === 'approved' ? '2020-01-03T08:00:00Z' : null,
+        state === 'approved' ? sentInAt : null,
+        sentInAt,
+        sentInAt,
       )
       .run();
   const archiveUntil = async (id: string) =>
@@ -261,5 +269,107 @@ describe('the invoice archive (ADR 0045)', () => {
     // Switching it off keeps every date already set.
     expect((await choices(admin, { ...DEFAULTS, version: 1 })).status).toBe(200);
     expect(await archiveUntil(before)).toBe('2027-12-31');
+  });
+
+  // D-470ba215-7ab8-42d4-859a-212bd28412c4: VAT Code art. 60 § 3 counts from the invoice's date,
+  // which Flie does not record; the later of the year paid and the year sent in counts.
+  it('keeps an invoice paid on 30 December 2026 and sent in on 4 January 2027 through 31 December 2034', async () => {
+    const onSwitch = '6f1d2c3b-4a5e-4f6a-8b7c-9d0e1f2a3b11';
+    const onApproval = '6f1d2c3b-4a5e-4f6a-8b7c-9d0e1f2a3b12';
+    const sameYear = '6f1d2c3b-4a5e-4f6a-8b7c-9d0e1f2a3b13';
+    await receipt(onSwitch, 'approved', '2026-12-30', '2027-01-04T09:00:00Z');
+    await receipt(onApproval, 'submitted', '2026-12-30', '2027-01-04T09:00:00Z');
+    await receipt(sameYear, 'approved', '2026-12-30', '2026-12-30T09:00:00Z');
+    expect((await choices(admin, { ...DEFAULTS, invoiceArchive: true, version: 0 })).status).toBe(
+      200,
+    );
+    expect(await archiveUntil(onSwitch)).toBe('2034-12-31');
+    expect(await archiveUntil(sameYear)).toBe('2033-12-31');
+    const decided = await call(`/api/v1/expense-receipts/${onApproval}/decision`, {
+      method: 'POST',
+      cookie: admin,
+      body: { decision: 'approve', version: 1 },
+    });
+    expect(decided.status).toBe(200);
+    expect(await archiveUntil(onApproval)).toBe('2034-12-31');
+
+    // Retention keeps both through their last day and may take them the day after.
+    const store = new D1ExpenseReceiptStore(env.DB);
+    const expired = async (day: string) =>
+      (await store.expired('2099-01-01T00:00:00Z', day, 10)).map((r) => r.id).sort();
+    expect(await expired('2034-01-01')).toEqual([sameYear]);
+    expect(await expired('2034-12-31')).toEqual([sameYear]);
+    expect(await expired('2035-01-01')).toEqual([onSwitch, onApproval, sameYear].sort());
+  });
+
+  it('grows a stored last day to the year sent in, and never shortens one (migration 0089)', async () => {
+    const grows = '6f1d2c3b-4a5e-4f6a-8b7c-9d0e1f2a3b21';
+    const longer = '6f1d2c3b-4a5e-4f6a-8b7c-9d0e1f2a3b22';
+    const none = '6f1d2c3b-4a5e-4f6a-8b7c-9d0e1f2a3b23';
+    await receipt(grows, 'approved', '2026-12-30', '2027-01-04T09:00:00Z');
+    await receipt(longer, 'approved', '2026-12-30', '2027-01-04T09:00:00Z');
+    await receipt(none, 'approved', '2026-12-30', '2027-01-04T09:00:00Z');
+    await env.DB.batch([
+      env.DB.prepare("UPDATE expense_receipts SET archive_until = '2033-12-31' WHERE id = ?").bind(
+        grows,
+      ),
+      env.DB.prepare("UPDATE expense_receipts SET archive_until = '2040-12-31' WHERE id = ?").bind(
+        longer,
+      ),
+    ]);
+    await env.DB.prepare(sentInYearMigration).run();
+    expect(await archiveUntil(grows)).toBe('2034-12-31');
+    expect(await archiveUntil(longer)).toBe('2040-12-31');
+    // A receipt the archive never kept is not put in it.
+    expect(await archiveUntil(none)).toBeNull();
+  });
+
+  it('erasing the person who sent it in keeps the file through the year sent in plus seven', async () => {
+    const year = new Date().getUTCFullYear();
+    const userId = crypto.randomUUID();
+    const workerId = crypto.randomUUID();
+    const name = 'Sam Archive (synthetic)';
+    const at = `${String(year - 7)}-01-04T09:00:00.000Z`;
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO users (id, display_name, role, status, created_at, updated_at, deactivated_at) VALUES (?, ?, 'employee', 'deactivated', ?, ?, ?)",
+      ).bind(userId, name, at, at, at),
+      env.DB.prepare(
+        'INSERT INTO workers (id, display_name, user_id, active, created_at, updated_at) VALUES (?, ?, ?, 0, ?, ?)',
+      ).bind(workerId, name, userId, at, at),
+    ]);
+    // Paid on 30 December eight years ago and sent in on 4 January seven years ago: counted from
+    // the year paid it would have left the archive last year; counted from the year sent in it
+    // stays until 31 December this year.
+    const kept = crypto.randomUUID();
+    const gone = crypto.randomUUID();
+    await receipt(kept, 'approved', `${String(year - 8)}-12-30`, at, userId);
+    await receipt(
+      gone,
+      'approved',
+      `${String(year - 9)}-06-01`,
+      `${String(year - 9)}-06-03T09:00:00.000Z`,
+      userId,
+    );
+    for (const id of [kept, gone]) await env.FILES.put(`receipts/${id}`, new Uint8Array([1, 2, 3]));
+    expect((await choices(admin, { ...DEFAULTS, invoiceArchive: true, version: 0 })).status).toBe(
+      200,
+    );
+    expect(await archiveUntil(kept)).toBe(`${String(year)}-12-31`);
+    expect(await archiveUntil(gone)).toBe(`${String(year - 2)}-12-31`);
+    const erased = await call('/api/v1/privacy/erase', {
+      method: 'POST',
+      cookie: admin,
+      body: { workerId, confirmName: name },
+    });
+    expect(erased.status, await erased.clone().text()).toBe(200);
+    const key = (id: string) =>
+      env.DB.prepare('SELECT object_key FROM expense_receipts WHERE id = ?')
+        .bind(id)
+        .first('object_key');
+    expect(await key(kept)).toBe(`receipts/${kept}`);
+    expect(await env.FILES.get(`receipts/${kept}`)).not.toBeNull();
+    expect(await key(gone)).toBeNull();
+    expect(await env.FILES.get(`receipts/${gone}`)).toBeNull();
   });
 });

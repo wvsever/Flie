@@ -1,0 +1,272 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0542911d87e8f00a44844b50",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w5p58-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "748d4eacf01ba1e03ce2a0534e1e280d40914551",
+  "startedAt": "2026-12-12T00:21:26Z",
+  "completedAt": "2026-12-12T00:25:12Z",
+  "assigned": [
+    "lk-5e8a94ca-a660-463c-b343-e5bf1b4c04e4",
+    "lk-6d162466-df3d-4e21-9845-6769164a077a",
+    "lk-bd81063a-f1d4-4e7d-9f43-bb2df75afc68",
+    "lk-cbb0edbb-19cd-4d64-be28-8eca53a05867"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5e8a94ca-a660-463c-b343-e5bf1b4c04e4",
+      "inputSha256": "a99f8515c8d466a2a6b67ba9363bac89b414b25e04650910f4f29ec41a4a2003",
+      "outputSha256": "28b49f173cd95c6d9ed96bd5e3767e63cc7e23e6ce133cbced4775c15741711d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-fullctx-w5p58-b] The LR5 limitation says neither article states the length of the period over which the average weekly working time must be respected and that article 20bis of the Labour Act of 16 March 1971 was not read, so the length is unknown. Article 20bis is archived (labour-act-1971, passage p-3187d811727ce7eb439c21fa) and its § 1, first paragraph, 1°, states that the reference period is a calendar year unless another period of twelve consecutive months is set, and that neither the work rules nor a collective agreement may derogate from it. The retention deadline of § 2, 3° (and art. 14bis, fourth paragraph, of the Work Rules Act) can therefore be stated as six months after the end of that calendar year or other twelve-month reference period.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e14", "e15"],
+          "proposedCorrection": "Replace 'the length remains unknown' with: 'Under article 20bis, § 1, first paragraph, 1°, of the Labour Act (labour-act-1971, p-3187d811727ce7eb439c21fa) the reference period is one calendar year unless another period of twelve consecutive months is set; neither the work rules nor a collective agreement may derogate from it.' Cite that passage as evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in labour-act-1971 art. 20bis, § 1, 1° (p-3187d811727ce7eb439c21fa): reference period of a calendar year unless another twelve-month period is set, no derogation by work rules or CLA. Quoted as e18/e19 in a new timing entry; the stale 'length remains unknown' statement was replaced.",
+          "resolutionEvidence": ["p-3187d811727ce7eb439c21fa", "e18", "e19"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-fullctx-w5p58-a] The record says the length of the period over which the average weekly working time must be respected remains unknown because article 20bis of the Labour Act of 16 March 1971 was not read. That article is archived (labour-act-1971, passage p-3187d811727ce7eb439c21fa): article 20bis, paragraph 1, 1°, sets a reference period of one calendar year unless another period of twelve consecutive months is fixed, and neither the work rules nor a collective agreement may derogate from it. The retention anchor in the record is correct; only the statement that the length is unknown is outdated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e15"],
+          "proposedCorrection": "Replace 'the length remains unknown' with: under article 20bis, paragraph 1, 1°, of the Labour Act (labour-act-1971, p-3187d811727ce7eb439c21fa) the reference period is a calendar year unless another period of twelve consecutive months is fixed, so the notice is kept until six months after the end of that period.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in labour-act-1971 art. 20bis, § 1, 1° (p-3187d811727ce7eb439c21fa): reference period of a calendar year unless another twelve-month period is set, no derogation by work rules or CLA. Quoted as e18/e19 in a new timing entry; the stale 'length remains unknown' statement was replaced.",
+          "resolutionEvidence": ["p-3187d811727ce7eb439c21fa", "e18", "e19"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bcb6faac0c1685fa6c54b2fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fbbfac2e3d19a669c82167e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83fbcc521b5b16f817cf2bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Timing entry with the art. 20bis reference period (calendar year or other 12 consecutive months); stale limitation corrected.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-6d162466-df3d-4e21-9845-6769164a077a",
+      "inputSha256": "89c8bda01dbd71f6655df8ee5956fb90222f5ff8ede563bc523b2002a9fa7803",
+      "outputSha256": "6f9222a5ed572899147a11584f367a99777d58d682bf00ca49db2e49e309ee51",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-fullctx-w5p58-b] The condition says the offence requires the denial to breach 'the Recovery Act of 22 January 1985, the royal decrees implementing it, and the applicable collective labour agreements', which can be read as cumulative. Article 149 ('in strijd met de herstelwet ..., met de koninklijke besluiten ... alsmede met de terzake geldende collectieve arbeidsovereenkomsten') names the body of rules whose breach is punished; a denial contrary to any of them, for example to the time-credit right of a generally binding collective agreement such as CLA No. 103, suffices. The article heading names time credit, which is granted by CLA No. 103, not by the Recovery Act itself.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6", "e7", "e8"],
+          "proposedCorrection": "Reword: 'The denial (or the failure to respect duration or conditions) must be contrary to the rules that grant the right: the Recovery Act of 22 January 1985, its implementing royal decrees or the applicable collective labour agreements (a breach of any of them suffices).'",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Condition reworded: the Recovery Act, its implementing royal decrees or the applicable CLAs are alternatives; a denial contrary to any of them suffices. No claim about CLA No. 103 added (not read for this record).",
+          "resolutionEvidence": ["e6", "e7", "e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dde65a1ad62c83b30afffae9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Condition reworded: named instruments are alternatives, not cumulative.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-bd81063a-f1d4-4e7d-9f43-bb2df75afc68",
+      "inputSha256": "9a148d0382d760bf7ecced33f3b44199a6bd8420a548160b970977c57c578bb2",
+      "outputSha256": "1f622575ed36bd0159fb74562e5d6c7b2ad9722cee5bc59eb50693b2cb65b6c3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus run-lr5-opus-fullctx-w5p58-b] The record gives the deadline only as 'within the term set by the King' and says the implementing royal decrees were not verified. The archived implementing royal decree of 28 November 1969 (rsz-royal-decree-1969, art. 33, last paragraph, inserted by the royal decree of 20 July 2000, in force 1 October 2000) sets it: the employer informs RSZ under article 21bis of the Act at the latest on the last day of the month following the complete calendar quarter in which it employed no staff subject to social security.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a timing entry citing rsz-royal-decree-1969, art. 33, last paragraph: notification at the latest on the last day of the month following the complete calendar quarter during which no staff subject to social security were employed; adjust the limitation that the implementing decrees were not verified.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in rsz-royal-decree-1969 art. 33, § 2, last paragraph (p-0189465e4133c72be59aba2c), inserted by KB 20 July 2000 in force 1 October 2000. Added as timing entry with e2/e3; limitation on unverified decrees adjusted.",
+          "resolutionEvidence": ["p-0189465e4133c72be59aba2c", "e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-lr5-opus-fullctx-w5p58-a] The record leaves the term as 'within the term set by the King' and says the implementing royal decrees were not verified. The term is in the archived Royal decree of 28 November 1969 (rsz-royal-decree-1969, article 33, passage p-0189465e4133c72be59aba2c): the employer informs RSZ under article 21bis of the Act at the latest on the last day of the month following the full calendar quarter in which it employed no staff subject to social security (inserted by royal decree of 20 July 2000, in force 1 October 2000). The record is not wrong, but the deadline is readable and worth adding.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a timing entry citing rsz-royal-decree-1969, article 33 (p-0189465e4133c72be59aba2c): at the latest on the last day of the month following the full calendar quarter without staff subject to social security; adjust the limitation on unverified royal decrees.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in rsz-royal-decree-1969 art. 33, § 2, last paragraph (p-0189465e4133c72be59aba2c), inserted by KB 20 July 2000 in force 1 October 2000. Added as timing entry with e2/e3; limitation on unverified decrees adjusted.",
+          "resolutionEvidence": ["p-0189465e4133c72be59aba2c", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-130787ec50606974ba1ea198",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0189465e4133c72be59aba2c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Added RD 1969 art. 33 term (last day of month after the full quarter without insured staff).",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-cbb0edbb-19cd-4d64-be28-8eca53a05867",
+      "inputSha256": "67290935f45014c432849c40e6213bae9d27600d757b9b919e570dc7681dc39a",
+      "outputSha256": "3647c8df16ef5351eea8e3769b0c858b28817e965fa255c915faade8df8ddc17",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-lr5-opus-fullctx-w5p58-b] The record presents the scope as all employees and employers bound by an employment contract, with exceptions limited to association work (art. 1, § 4) and art. 1, §§ 2-3. It misses that article 2, § 1, of the same Act lets the King restrict the Act to some schemes (2°), set derogating rules (3°) and withdraw from the Act workers in secondary or essentially short-term employment and their employers (4°), and that the archived implementing royal decree of 28 November 1969 uses this power: art. 17bis withdraws from the application of the Act students employed under a student employment contract (title VII of the Act of 3 July 1978) for up to 650 declared hours per calendar year outside compulsory attendance periods, provided they were declared in Dimona; arts. 16, 16bis and 17 withdraw further categories. Construction companies commonly hire students, so a company applying this record would treat student work within the quota as fully subject to the Act.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add an exception: 'Under article 2, § 1, 2° to 4°, the King may limit the Act to certain schemes, set derogating rules or withdraw categories of workers in secondary or short-term employment; the royal decree of 28 November 1969 (rsz-royal-decree-1969) does so, among others in art. 17bis for students under a student employment contract up to 650 declared hours per calendar year outside compulsory attendance periods, declared in Dimona, and in arts. 16, 16bis and 17.' Cite art. 2 (p-e83c0dd31932819cba7558be) and the royal decree, and state that the list of exclusions is not complete.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 2, § 1, 2° to 4°, of the Act (p-e83c0dd31932819cba7558be) empowers the King to limit, derogate and withdraw; rsz-royal-decree-1969 art. 17bis (students, 650 declared hours, Dimona), art. 4 (apprentices limited to annual holidays until 31 December of year they turn 18), arts. 16, 16bis and 17 withdraw categories. Added an exception citing e5-e14, stating the list is not complete and linking lk-e29db205 and lk-6d677893 in text.",
+          "resolutionEvidence": [
+            "p-e83c0dd31932819cba7558be",
+            "p-e7ec5903e267bdeccab0c18c",
+            "p-5a267ed9c0bc49212df1983b",
+            "p-dee9fd1eab471f384e1abc6b",
+            "p-2a6f55279e40b70f33866d67",
+            "p-eead89272e228e6c6b0d3644"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-fullctx-w5p58-b] The assimilations in art. 1, § 1, 1° b) and 2° b) (persons to whom the King extends the Act under art. 2, § 1, 1°, and the persons designated as their employers) are not recorded; the condition names only apprentices.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add to the condition: 'also assimilated are persons to whom the King extends the Act under article 2, § 1, 1°, and the persons He designates as their employers.'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a condition for the assimilations of art. 1, § 1, 1° b) and 2° b) (e4, e5).",
+          "resolutionEvidence": ["e4", "e5"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-fullctx-w5p58-a] The record states that apprentices are treated as employees, but omits that article 1, paragraph 1, also assimilates persons and employers designated by the King under article 2, paragraph 1, 1°, and that article 2, paragraph 1, 2° to 4°, lets the King limit the Act to some schemes or exclude ancillary or short-duration work. The archived Royal decree of 28 November 1969 uses this: article 4 (rsz-royal-decree-1969, p-5a267ed9c0bc49212df1983b) limits the Act for apprentices to the annual-holiday scheme until 31 December of the year they turn 18. Read alone, the condition suggests full application to apprentices. The limitation on assimilations partly covers this, so it is not material, but the record should say so.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add to the conditions: article 1, paragraph 1, 1°(b) and 2°(b) (persons and employers designated by the King under article 2, paragraph 1, 1°); add to the exceptions or limitations: article 2, paragraph 1, 2° to 4°, allows the King to limit or exclude the Act for categories of workers, for example article 4 of the Royal decree of 28 November 1969 limits it for apprentices to the annual-holiday scheme until 31 December of the year they turn 18.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Both parts done: assimilations under art. 1, § 1, 1° b) and 2° b) added as a condition; art. 2, § 1, 2° to 4°, and RD 1969 art. 4 (apprentices: annual holidays only until 31 December of the year they turn 18) added to the new exception.",
+          "resolutionEvidence": ["e4", "e5", "e11", "p-5a267ed9c0bc49212df1983b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe024510a0909936d99ca467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7e18fd24956c6c51363b5c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e83c0dd31932819cba7558be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7ec5903e267bdeccab0c18c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a267ed9c0bc49212df1983b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dee9fd1eab471f384e1abc6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a6f55279e40b70f33866d67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eead89272e228e6c6b0d3644",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "MAJOR resolved: art. 2 powers and RD 1969 withdrawals (students art. 17bis, apprentices art. 4, arts. 16, 16bis, 17) added as a non-exhaustive exception; art. 1 assimilations added.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

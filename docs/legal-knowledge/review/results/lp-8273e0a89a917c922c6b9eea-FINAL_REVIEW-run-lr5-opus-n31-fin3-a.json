@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8273e0a89a917c922c6b9eea",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n31-fin3-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ff5baff839d81eb46500223816c60bbf089bfc70",
+  "startedAt": "2026-12-11T17:02:03Z",
+  "completedAt": "2026-12-11T17:04:22Z",
+  "assigned": [
+    "lk-56844d6f-1f54-4af3-a418-7cb377ecacdf",
+    "lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-56844d6f-1f54-4af3-a418-7cb377ecacdf",
+      "inputSha256": "f2501e0142fcf6aae43f979999098eae91cdda159048a19360caf927a7dc1c7f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 22, last paragraph (version 1510477, p-b456f89019a75ff3a172411b) makes the remediation duty arise by operation of law on the person summoned for the descriptive investigation when it shows serious historical contamination, 'met behoud van de toepassing van de vrijstellingsregeling, vermeld in artikel 23', and OVAM resumes its summons power when that person obtains a (partial) exemption afterwards. The record does not mention that the operator's exemption also operates against this by-law remediation duty.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation: under art. 22, last paragraph, the art. 23 exemption also applies to the remediation duty that arises by operation of law after the descriptive investigation; on (partial) exemption OVAM resumes its power to summon the next person.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3ecca7de2875d3d2b33a305",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14c2349752953b82f8752a96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5de7875164d08857e122c621",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d2cbefe3-b05b-43bd-8e32-ba4a2fea2b23": "71890e4f08f35f3611ddfebb491c327a52b60a833113c2c4d2535596f1bec56e"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the Soil Decree and the amending act behind future version 1429110/1429112 (commencement unknown); record already bounds this"
+      ],
+      "attestation": {
+        "propositionSha256": "f2501e0142fcf6aae43f979999098eae91cdda159048a19360caf927a7dc1c7f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds a construction company only where it is itself the operator of a permit- or notification-bound installation, a user (holder of a real or personal right) or owner of the land, e.g. its own yard or depot; the record states this and leaves the contractor-on-client-land case unknown.",
+        "blind": true
+      },
+      "notes": "Quotes verbatim (art. 23 v1248590; art. 22 v1510477); conditions cumulative; partial exemption; § 3 derogation. Future § 1 (p-5de78751) identical. VLAREBO art. 52 procedure summary checked against archived text (any time before summons; 90 days after summons or OVAM's decision on nature and seriousness). Target lk-d2cbefe3 (art. 22, 1°) read at current digest; relationship coherent. One MINOR coverage point."
+    },
+    {
+      "propositionId": "lk-bf4f2fb3-ed15-474d-8b0d-09327e638d9d",
+      "inputSha256": "e6dddadac7a9143fe710cb86768618a9f4075ec0d92e0563e85e7e0d6428e730",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 22, last paragraph (version 1510477, p-b456f89019a75ff3a172411b) makes the remediation duty arise by operation of law on the person summoned for the descriptive investigation when it shows serious historical contamination, 'met behoud van de toepassing van de vrijstellingsregeling, vermeld in artikel 23', and OVAM resumes its summons power when that person obtains a (partial) exemption afterwards. The record does not mention that the user's exemption also operates against this by-law remediation duty.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a limitation: under art. 22, last paragraph, the art. 23 exemption also applies to the remediation duty that arises by operation of law after the descriptive investigation; on (partial) exemption OVAM resumes its power to summon the next person.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f39aeb08677712aacede904c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3ecca7de2875d3d2b33a305",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-738557e9295bff3d017b7c6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-7dbe95c7eaeb0dff7894f8cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14c2349752953b82f8752a96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09ebf02a9f42d7279c66e14b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-91b257234afbfd0f06fd8b1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e287476522d8097d5552494e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5de7875164d08857e122c621",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8bb33908-f61d-4dad-b179-d3ffab6be519": "cf1a628eaf55b752bf7e76cee1c47a1e02cc723deaabcc7bd4f5c572a264d758"
+      },
+      "unreadSources": [
+        "Belgian Official Gazette authentic text of the Soil Decree and the amending act behind future version 1429110/1429112 (commencement unknown); record already bounds this"
+      ],
+      "attestation": {
+        "propositionSha256": "e6dddadac7a9143fe710cb86768618a9f4075ec0d92e0563e85e7e0d6428e730",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds a construction company only where it is itself the operator of a permit- or notification-bound installation, a user (holder of a real or personal right) or owner of the land, e.g. its own yard or depot; the record states this and leaves the contractor-on-client-land case unknown.",
+        "blind": true
+      },
+      "notes": "Mutatis mutandis user extension of art. 23, § 1 is the text's own; definition verbatim. Target lk-8bb33908 (art. 22, 2°, user summons) read at current digest; EXCEPTION_TO correct (note cites 3° as support). Same MINOR coverage point as the operator record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 26.6,
+      "detail": "run once by the orchestrator at ff5baff839d81eb46500223816c60bbf089bfc70 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.7,
+      "detail": "run once by the orchestrator at ff5baff839d81eb46500223816c60bbf089bfc70 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

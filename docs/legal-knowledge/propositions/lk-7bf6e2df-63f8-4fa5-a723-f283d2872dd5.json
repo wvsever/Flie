@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-7bf6e2df-63f8-4fa5-a723-f283d2872dd5",
+  "kind": "exception",
+  "title": "RSVZ guidance: self-employed withholding not applied when RSZ and tax withholding already apply",
+  "jurisdiction": "BE",
+  "regulatoryIds": [],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+      "passageId": "p-58f81968a90bdee165ffc20f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een onderneming kan niet als schuldenaar van sociale schulden in het sociaal statuut van de zelfstandigen aangeduid worden, indien zij al gelijktijdig is aangeduid als schuldenaar van sociale schulden ten aanzien van de RSZ en/of de fondsen (PDOK/FBZB) en fiscale schulden bij de FOD Financiën."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+      "passageId": "p-58f81968a90bdee165ffc20f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Je kan in dat geval het ingehouden bedrag van de factuur enkel overmaken aan de RSZ en aan de FOD Financiën."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rsvz-withholding",
+      "sourceSha256": "3714315afda7d07292efb0b82e5435f0f8bc5c6c5e5c85a9e3b6da8e62166796",
+      "passageId": "p-58f81968a90bdee165ffc20f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Als je medecontractant niet langer in het rood verschijnt voor de inhoudingsplicht bij de RSZ en/of bij de FOD FIN, dan kan de inhoudingsplicht in het sociaal statuut van de zelfstandigen worden geactiveerd."
+    }
+  ],
+  "actor": {
+    "text": "A client whose co-contractor is already marked as debtor of RSZ (or PDOK/FBZB) social debts and of FPS Finance tax debts.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Does not apply the self-employed withholding and pays the withheld amount only to the RSZ and the FPS Finance.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "The co-contractor is simultaneously marked as debtor towards the RSZ and/or the funds and as tax debtor.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "The self-employed withholding can be activated once the co-contractor no longer appears in red for the RSZ and/or tax withholding.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "RSVZ web guidance (instruction, not legislation) paraphrasing Programme Law of 22 December 2023 arts. 65-78 and Royal Decree No. 38; the archived page's publication date is not recorded. Verify against the authentic legal texts and implementing royal decrees, which may differ.",
+    "Research proposition only; empty arrays do not establish the absence of conditions, exceptions or deadlines. Not legal advice and no executable rule.",
+    "The statute (art. 15/1 § 1, fourth exclusion) words this through existing debts under arts. 30bis/30ter and art. 55 of the recovery code; the 'and/or' wording of the guidance should be checked against that text."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-declarations-of-works-2007-2019-and-rsvz-withholding"
+    }
+  ],
+  "review": null
+}

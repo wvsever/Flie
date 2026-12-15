@@ -1,0 +1,457 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ca0b213b9999341668a64b23",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w2p21-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c170cb73938953165a03cd68775eeb1c3c2dd2d3",
+  "startedAt": "2026-12-11T22:59:23Z",
+  "completedAt": "2026-12-11T23:01:29Z",
+  "assigned": [
+    "lk-d867e537-11e1-4dff-b4f9-effeb267a46c",
+    "lk-fb23b9fc-6d0e-4ba0-963c-e6f3120c1927",
+    "lk-0751ac2f-79d3-4d63-b3c0-cc1401ffbd1e",
+    "lk-54a13d0e-2324-4465-b1a9-44ce01c4e8c4",
+    "lk-67137446-3b9f-4cc7-b013-f82e7ed287f9",
+    "lk-a4fcd50b-2407-458d-b015-1f6d79b44654",
+    "lk-b2072409-c6fe-4a83-93d1-021af40a2c79"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d867e537-11e1-4dff-b4f9-effeb267a46c",
+      "inputSha256": "b22697175b186a61f7a0417f92b8f8041badb6264a1011cd93c4ec146d17cfd3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-29618799dc83ee81b364ccd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10435762d4155c792932ce97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5feda3ab75ad2fc7d05b295a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a54b64c1db6b19002c7c7766",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a995f59d0293ebe199f26c5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8db58eaaf91773b388b60d71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 22 November 2022 (KB 2022-11-22/03) amending art. 1 of the royal decree of 9 February 1971: not archived; § 1 heading and committee changes read only from the Justel consolidation.",
+        "Consolidated Justel text of the royal decree of 9 February 1971 after 29 June 2023 (later amendments not verified).",
+        "Royal decrees of 15 October 1982, 1 October 1987, 13 February 2001, 7 May 2007 and 4 August 2014 amending art. 1 of the royal decree of 4 March 1975: not archived; read from the Justel consolidation only.",
+        "Consolidated Justel text of the royal decree of 4 March 1975 after 21 August 2014 (later amendments not verified)."
+      ],
+      "attestation": {
+        "propositionSha256": "b22697175b186a61f7a0417f92b8f8041badb6264a1011cd93c4ec146d17cfd3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint-committee scope texts bear on which sector agreements bind a Belgian construction employer; the records are reference/definition material with no executable rule, and the actual committee still comes from the company's social secretariat.",
+        "blind": true
+      },
+      "notes": "Quotes verified against archived Justel text (1971 art. 1 § 1 quarry committee as replaced by KB 8 January 1992; merchant navy committee in § 3, inserted by KB 4 August 2014 in force 1 July 2014; 1975 art. 1 stone-cutting carve-out and last paragraph on seagoing dredging staff, KB 4 August 2014/09 in force 1 July 2014). Border reading is correct; radius unquantified is correctly noted."
+    },
+    {
+      "propositionId": "lk-fb23b9fc-6d0e-4ba0-963c-e6f3120c1927",
+      "inputSha256": "edf44b0d5b01ea27e9e9716233d0aa4cb7b241617083aeb79b4be7308e1db506",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The 'also listed' categories are given without the carve-outs that the same art. 1 attaches to them: wholesale of building materials excludes undertakings whose workers fall under another committee because of the specific materials traded, and waste treatment excludes recovery or processing of plastics or other chemical-product waste and physico-chemical or chemical treatment. The list also omits sea and river investigation undertakings (if no other committee), point b) (wooden products made and fitted, or only fitted), occasional builders, and the exclusions for logistics undertakings and for seagoing staff of sea-dredging undertakings. Sibling records lk-069f8763, lk-67e95639 and lk-78649ed2 carry these, but this record neither states nor links them, while its exceptions array is empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Add the wholesale and waste carve-outs to the condition text and add an exception or limitation pointing to lk-069f8763-be82-40b5-8204-c5abfae8db9d, lk-67e95639-28d3-4660-bd83-c3159f4635fd and lk-78649ed2-bfa6-45ec-8e24-992c787ced06 for point b), occasional builders, sea and river investigation and the logistics and sea-dredging exclusions.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "'Listed activities were added by later decrees (1982, 2001, 2007, 2014)' is imprecise: the 2007 and 2014 decrees added exclusions (logistics; seagoing dredging staff), not activities, and the 1987 (occasional builders) and 1995 (asbestos removal) additions are not mentioned. The entry-into-force date of 29 April 1975 is correct.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "State: categories and works were added or changed by the royal decrees of 15 October 1982, 1 October 1987, 16 March 1995 and 13 February 2001; exclusions were added by the royal decrees of 7 May 2007 (logistics, in force 10 June 2007) and 4 August 2014 (seagoing dredging staff, in force 1 July 2014).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c5ed7ba1b23ee2969a6c8b21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-129ba479b0bc458ff2ed14b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87150b8ed5571b7e039a88b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a9019546cbeccacc75dc80f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fe60992d7820e45523daae8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees of 15 October 1982, 1 October 1987, 13 February 2001, 7 May 2007 and 4 August 2014 amending art. 1 of the royal decree of 4 March 1975: not archived; read from the Justel consolidation only.",
+        "Consolidated Justel text of the royal decree of 4 March 1975 after 21 August 2014 (later amendments not verified)."
+      ],
+      "attestation": {
+        "propositionSha256": "edf44b0d5b01ea27e9e9716233d0aa4cb7b241617083aeb79b4be7308e1db506",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint-committee scope texts bear on which sector agreements bind a Belgian construction employer; the records are reference/definition material with no executable rule, and the actual committee still comes from the company's social secretariat.",
+        "blind": true
+      },
+      "notes": "Core definition (manual workers; undertakings whose usual activity is building, altering, finishing, maintaining, repairing or demolishing works) matches art. 1 a). Only minor completeness and dating edits."
+    },
+    {
+      "propositionId": "lk-0751ac2f-79d3-4d63-b3c0-cc1401ffbd1e",
+      "inputSha256": "09e8e97a7b1511f22d16fa8b96ec27b9823d46e96c37252febc086e2aaf8eeb2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a74c224de0380077f9dbcac7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44b867ececa1090eb17ca268",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6053895cd1aba1a1757b0c7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d46ac4c70ccc09d24e8b2dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8326da865d05c730c1d7cff0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23ee5baef45aabfe2937b550",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f738530bc066ed30459a3480",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c51e3a6f54f56908317daf9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 28 March 2021 (KB 2021-03-28/03) amending art. 1 of the royal decree of 18 May 1973: not archived; dating rests on Justel footnotes.",
+        "Consolidated Justel text of the royal decree of 18 May 1973 after 1 April 2021 (later amendments not verified)."
+      ],
+      "attestation": {
+        "propositionSha256": "09e8e97a7b1511f22d16fa8b96ec27b9823d46e96c37252febc086e2aaf8eeb2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint-committee scope texts bear on which sector agreements bind a Belgian construction employer; the records are reference/definition material with no executable rule, and the actual committee still comes from the company's social secretariat.",
+        "blind": true
+      },
+      "notes": "Verified: general competence [1] and white-collar exclusion [2] dated by footnotes to KB 28 March 2021 in force 1 April 2021; logistics exclusion (KB 7 May 2007 art. 2, in force 10 June 2007) with its production-or-trading proviso; art. 1, 3° wording and the 15° retail-committee proviso. Not reflected but immaterial here: the port-committee exclusion for industrial packaging (21°) and the furniture-storage condition (19°), both covered by 'among them'."
+    },
+    {
+      "propositionId": "lk-54a13d0e-2324-4465-b1a9-44ce01c4e8c4",
+      "inputSha256": "f2644291227e5337b2bb278dcad56b49b8e7b4fd1c836918c7134a032198a8f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a74c224de0380077f9dbcac7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44b867ececa1090eb17ca268",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6053895cd1aba1a1757b0c7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8db58eaaf91773b388b60d71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 28 March 2021 (KB 2021-03-28/03) amending art. 1 of the royal decree of 18 May 1973: not archived; dating rests on Justel footnotes.",
+        "Consolidated Justel text of the royal decree of 18 May 1973 after 1 April 2021 (later amendments not verified).",
+        "Royal decrees of 15 October 1982, 1 October 1987, 13 February 2001, 7 May 2007 and 4 August 2014 amending art. 1 of the royal decree of 4 March 1975: not archived; read from the Justel consolidation only.",
+        "Consolidated Justel text of the royal decree of 4 March 1975 after 21 August 2014 (later amendments not verified)."
+      ],
+      "attestation": {
+        "propositionSha256": "f2644291227e5337b2bb278dcad56b49b8e7b4fd1c836918c7134a032198a8f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint-committee scope texts bear on which sector agreements bind a Belgian construction employer; the records are reference/definition material with no executable rule, and the actual committee still comes from the company's social secretariat.",
+        "blind": true
+      },
+      "notes": "Verified art. 1, 3° of the 1973 decree and art. 1 b) of the 1975 decree. The text applies construction working conditions to 'werklieden' (manual workers) fitting the objects; the record says 'workers', which is adequate because fitters are manual workers, though since 1 April 2021 the committee also covers white-collar staff. The unreconciled overlap with 1975 art. 1 b) is correctly left open in limitations."
+    },
+    {
+      "propositionId": "lk-67137446-3b9f-4cc7-b013-f82e7ed287f9",
+      "inputSha256": "4b2e38314546e9977071745dccc8a4bf0be27a9942dec8e76a55252071035aa5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The same paragraph of art. 1 § 1 states that the cleaning committee is not competent for activities under the construction committee and seven other named committees, and not for container collection other than door-to-door collection. This record leaves exceptions empty and says in its limitations only that the façade-cleaning border 'depends on the undertaking's main activity'. The text instead gives the construction committee priority for its activities. The sibling record lk-b2072409 states the exclusion, but this record does not point to it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception: not competent for activities within the competence of the committees for textile care, metal, machine and electrical construction, garages, chemical industry, construction, transport, recovered raw materials and the socio-cultural sector, nor for container collection other than door-to-door (see lk-b2072409-c6fe-4a83-93d1-021af40a2c79). Reword the façade-cleaning limitation to say that activities within the construction committee's competence are excluded from the cleaning committee.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Door-to-door waste collection is covered when done 'hoofdzakelijk of met een duidelijk onderscheiden groep arbeiders' (mainly or with a clearly distinct group of workers), not only when it is the main activity as the condition says. The record also does not state that the committee sits in § 1 (employees who mainly do manual work).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Say that door-to-door collection is covered when carried out mainly or with a clearly distinct group of workers. State in the actor or action that the committee is set up under § 1, for employees who mainly do manual work, and their employers.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-10435762d4155c792932ce97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22cbb9da7165a6ebeec5af82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5feda3ab75ad2fc7d05b295a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 22 November 2022 (KB 2022-11-22/03) amending art. 1 of the royal decree of 9 February 1971: not archived; § 1 heading and committee changes read only from the Justel consolidation.",
+        "Consolidated Justel text of the royal decree of 9 February 1971 after 29 June 2023 (later amendments not verified)."
+      ],
+      "attestation": {
+        "propositionSha256": "4b2e38314546e9977071745dccc8a4bf0be27a9942dec8e76a55252071035aa5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint-committee scope texts bear on which sector agreements bind a Belgian construction employer; the records are reference/definition material with no executable rule, and the actual committee still comes from the company's social secretariat.",
+        "blind": true
+      },
+      "notes": "Definition and examples verified against the archived text (inserted by KB 7 May 2007, in force 10 June 2007). Minor completeness edits only."
+    },
+    {
+      "propositionId": "lk-a4fcd50b-2407-458d-b015-1f6d79b44654",
+      "inputSha256": "1749938750bf897e06f262533b86a28d7b4d493d89c953e39982459a6773d277",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The § 1 heading quoted in e2 is bracketed [10 ...]10. Footnote (10) dates it to the royal decree of 22 November 2022, art. 1, in force 1 January 2023. The words 'or, where expressly stated, employees in general' therefore apply only from 1 January 2023, but the record gives only the 1971 entry into force.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a timing entry: the § 1 heading, including 'or, where expressly stated, employees in general', was replaced by the royal decree of 22 November 2022, art. 1, in force 1 January 2023 (Justel footnote 10; that decree is not archived).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e206164221ad5974cb5c594",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1efa65323f79994d3c7b4805",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fa0354bc9dbc31022e7df61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29618799dc83ee81b364ccd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10435762d4155c792932ce97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22cbb9da7165a6ebeec5af82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5feda3ab75ad2fc7d05b295a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a54b64c1db6b19002c7c7766",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 22 November 2022 (KB 2022-11-22/03) amending art. 1 of the royal decree of 9 February 1971: not archived; § 1 heading and committee changes read only from the Justel consolidation.",
+        "Consolidated Justel text of the royal decree of 9 February 1971 after 29 June 2023 (later amendments not verified)."
+      ],
+      "attestation": {
+        "propositionSha256": "1749938750bf897e06f262533b86a28d7b4d493d89c953e39982459a6773d277",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint-committee scope texts bear on which sector agreements bind a Belgian construction employer; the records are reference/definition material with no executable rule, and the actual committee still comes from the company's social secretariat.",
+        "blind": true
+      },
+      "notes": "Three-group structure (§ 1, § 2, § 3) verified against the full archived art. 1; no § 4 exists."
+    },
+    {
+      "propositionId": "lk-b2072409-c6fe-4a83-93d1-021af40a2c79",
+      "inputSha256": "0b2aeb2d762c2334268b809e652071c5962aee5c56cb97adcddd84e06d8c44f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e8ae0cc866ad5ae87b0a1f9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22cbb9da7165a6ebeec5af82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5feda3ab75ad2fc7d05b295a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 22 November 2022 (KB 2022-11-22/03) amending art. 1 of the royal decree of 9 February 1971: not archived; § 1 heading and committee changes read only from the Justel consolidation.",
+        "Consolidated Justel text of the royal decree of 9 February 1971 after 29 June 2023 (later amendments not verified)."
+      ],
+      "attestation": {
+        "propositionSha256": "0b2aeb2d762c2334268b809e652071c5962aee5c56cb97adcddd84e06d8c44f1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Joint-committee scope texts bear on which sector agreements bind a Belgian construction employer; the records are reference/definition material with no executable rule, and the actual committee still comes from the company's social secretariat.",
+        "blind": true
+      },
+      "notes": "Verified the exclusion sentence (eight committees, including construction), the container-collection limitation and the definition of door-to-door collection. Its reading for site containers collected at a customer's request is correct, and the record rightly leaves open which committee covers it."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 18
+  }
+}

@@ -1,0 +1,522 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-bd58f7c034f297dda4c8be79",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-bd58-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c1abf2b359ca6e3a563ff3dbeb3814dbebc36026",
+  "startedAt": "2026-12-10T23:33:19Z",
+  "completedAt": "2026-12-10T23:35:29Z",
+  "assigned": [
+    "lk-00bcae2c-e7cf-4897-965a-70b77a2994c7",
+    "lk-1464e0eb-4c75-4ca8-b62c-7a565d880988",
+    "lk-1bfd87fe-7b67-436b-8c60-d93733da988d",
+    "lk-2079be4f-4276-4e2a-a97b-8ff8db7d1b94",
+    "lk-21ef4884-eaf7-4b89-9d66-393c4a9d0651",
+    "lk-58c14b78-0579-4f36-a872-db8c61c46fba",
+    "lk-5a27ac73-89f6-4065-a9b9-3269b7f57ae7",
+    "lk-61b93e1b-7163-406b-92c0-852892a1e742",
+    "lk-77865804-b4f7-419b-9ea1-da49ddfb6b77",
+    "lk-f9606072-baa0-40f5-bc8b-616f45a5b745"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00bcae2c-e7cf-4897-965a-70b77a2994c7",
+      "inputSha256": "beb5fa079e748be6bd89aebc97ba5a6eb566085e370160f63ada2a250909e1a3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The cited passage also says that until the period expires the receiver may take all security or enforcement measures on the transferred assets despite the transfer, and that the certificate is refused where the transferor still owes amounts or a tax investigation is announced or under way. The proposition omits both; the effect of non-opposability is therefore only implicit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Add to the action: until the period expires the receiver may take security or enforcement measures on the transferred assets; add to the certificate exception that the certificate is refused where the transferor still owes fiscal or non-fiscal claims on the request date or the request follows the announcement of, or is made during, a tax investigation or after a request for information.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ae540975b71e956bae108f94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6941ea32d7abbe0d6bbf18b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-950077a29a96b647d6073019",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["WMGI art. 50 (Act of 13 April 2019) - not archived"],
+      "attestation": {
+        "propositionSha256": "beb5fa079e748be6bd89aebc97ba5a6eb566085e370160f63ada2a250909e1a3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian recovery-code (WMGI) rules apply to a Belgian construction company as debtor, co-debtor, garnishee or principal/contractor; this proposition is a circular paraphrase, research only.",
+        "blind": true
+      },
+      "notes": "Quotes match circular 2024/C/88; WMGI art. 50 not archived, so limited to guidance. Receiver's right to take measures on the transferred assets and certificate-refusal grounds omitted (non-material)."
+    },
+    {
+      "propositionId": "lk-1464e0eb-4c75-4ca8-b62c-7a565d880988",
+      "inputSha256": "b2a6ea174e5225b6843460a070b914a7d0608ff3f5958b0f0594d63de803fcb0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6f3470c932ae2772115fc4e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8d93924414140e43682d836",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63a0a44cf847ecfc79ee9dd6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["WMGI art. 23 (Act of 13 April 2019) - not archived"],
+      "attestation": {
+        "propositionSha256": "b2a6ea174e5225b6843460a070b914a7d0608ff3f5958b0f0594d63de803fcb0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian recovery-code (WMGI) rules apply to a Belgian construction company as debtor, co-debtor, garnishee or principal/contractor; this proposition is a circular paraphrase, research only.",
+        "blind": true
+      },
+      "notes": "Accurate paraphrase of the circular on art. 23 WMGI; WMGI art. 23 not archived, limitation states this. Interruption (art. 24) is out of scope as stated."
+    },
+    {
+      "propositionId": "lk-1bfd87fe-7b67-436b-8c60-d93733da988d",
+      "inputSha256": "b23d1c3bcad9e43a8408922e87e80ec8d899b9a0e7ac9f0370ce0a64d6fe50f1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d27fdf22af37700d64270665",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dec674ddf54dd15530b4453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de8450766563a41f3df0231a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b23d1c3bcad9e43a8408922e87e80ec8d899b9a0e7ac9f0370ce0a64d6fe50f1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian recovery-code (WMGI) rules apply to a Belgian construction company as debtor, co-debtor, garnishee or principal/contractor; this proposition is a circular paraphrase, research only.",
+        "blind": true
+      },
+      "notes": "Checked against archived recovery-code-art-21 §§ 1, 3, 5 and Judicial Code arts. 1452 and 1543: garnishee declaration within 15 days and payment over at earliest 2 days after the 15 days match. Statutory cross-check in limitations is correct."
+    },
+    {
+      "propositionId": "lk-2079be4f-4276-4e2a-a97b-8ff8db7d1b94",
+      "inputSha256": "ae117d2765fe9185f3df137e7f4046f61dd3b7deb2c2ae8b075fbc0b3de8e068",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 13, §§ 1 and 2 WMGI and the circular both exempt the ten-day wait before sending the reminder where the Treasury's rights are at risk (the reminder may then be sent from expiry of the legal payment term). The exceptions entry only covers the one-month wait and the debtor's effective date; the ten-day exception appears only in the limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Extend the exception: where the Treasury's rights are at risk, the ten-day wait also does not apply and the reminder may be sent from expiry of the legal payment term (circular p-6afe10fcc525d7badef074a6; recovery-code-art-13 § 1 and § 2).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-14e4749b32f76dd8f62ea128",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6afe10fcc525d7badef074a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-336549387fe876afb8565671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03aa96cf37bb88803858ec92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3c0a44aaca7ee89734ef938",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1eee37c0f5a1413954fed048",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ae117d2765fe9185f3df137e7f4046f61dd3b7deb2c2ae8b075fbc0b3de8e068",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian recovery-code (WMGI) rules apply to a Belgian construction company as debtor, co-debtor, garnishee or principal/contractor; this proposition is a circular paraphrase, research only.",
+        "blind": true
+      },
+      "notes": "Checked against archived recovery-code-art-13 §§ 1-4: effective dates, ten-day wait, one-month wait and co-debtor rules match. Ten-day-wait exception only in limitations."
+    },
+    {
+      "propositionId": "lk-21ef4884-eaf7-4b89-9d66-393c4a9d0651",
+      "inputSha256": "f6eb9aaedd2eaf5c95d0c687475d769f8e072fe08586d6fd98e87c82f2577bb9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1e1520bfc0a05e077f34ffe4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b95d7cfe3de1a578f5f9d8fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb7effa9099701d4e6aaa6a7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["WMGI arts. 2 and 7 (Act of 13 April 2019) - not archived"],
+      "attestation": {
+        "propositionSha256": "f6eb9aaedd2eaf5c95d0c687475d769f8e072fe08586d6fd98e87c82f2577bb9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian recovery-code (WMGI) rules apply to a Belgian construction company as debtor, co-debtor, garnishee or principal/contractor; this proposition is a circular paraphrase, research only.",
+        "blind": true
+      },
+      "notes": "Accurate definition and enforceability statement from the circular; WMGI arts. 2 and 7 not archived. Judgments are enforceable only against the debtor (same passage), consistent with the action's limit to roll and register."
+    },
+    {
+      "propositionId": "lk-58c14b78-0579-4f36-a872-db8c61c46fba",
+      "inputSha256": "934801164d4d6ee24f928aff1c196506a3a0edb1b97bc0410f4b40a1a9e82cb8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The condition says repetition 'counts only prior fines within the 4 calendar years before the year of the new sanction'. The circular (e3 and the following indent) and royal-decree-2019-12-20 art. 12 say something different: earlier infringements are disregarded only when no infringement at all was sanctioned in the last four calendar years before the year of the new sanction; if one was, earlier infringements are not limited to that window. The circular and RD art. 13 add a second cumulative requirement: at the time the new infringement was committed, the fine for the earlier infringement had been notified to the offender. Omitting it and narrowing the window can give the wrong rank (2nd, 3rd, 4th...) and thus the wrong fine amount.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Replace the condition with two cumulative conditions: (1) earlier infringements count only if at least one infringement was sanctioned in the four calendar years preceding the year in which the new infringement is sanctioned (RD 20.12.2019 art. 12); (2) an infringement counts as second or later only if, when it was committed, the fine for the earlier infringement had already been notified to the offender (RD art. 13; circular p-2d3fe1afccd2b7157a348e03). Add the second indent of the circular as evidence.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "'Requests for remission or reduction are decided by the fiscal mediation service' is a procedural competence, not an exception to the fine.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Move the remission/reduction statement to limitations or a procedural note.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-55f03d994f878d8f689f7b06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d3fe1afccd2b7157a348e03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a695e5d8a0fb85475bd896d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49827ef28d52ad1a05736295",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["WMGI art. 84 (Act of 13 April 2019) - not archived"],
+      "attestation": {
+        "propositionSha256": "934801164d4d6ee24f928aff1c196506a3a0edb1b97bc0410f4b40a1a9e82cb8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian recovery-code (WMGI) rules apply to a Belgian construction company as debtor, co-debtor, garnishee or principal/contractor; this proposition is a circular paraphrase, research only.",
+        "blind": true
+      },
+      "notes": "Fine scale matches royal-decree-2019-12-20 art. 11; the repetition condition misstates RD arts. 12-13 and the circular."
+    },
+    {
+      "propositionId": "lk-5a27ac73-89f6-4065-a9b9-3269b7f57ae7",
+      "inputSha256": "f5b32c8c94efbce1a61a264ebd8d2d27ba2514baa0f6aa35e2d9d6072723411a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-42ac4f21b72493d29665036e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e84475b42870701e04c209e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddfe67b893698da394250838",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef8131525375e21e3b25595c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fa542fcaaa259e6c97bcb17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526a66afa5ff75d12cb5fc96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5beccaa4677b2b51f7154819",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68d3ce98d33e035a5ebb2501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b89207f8ef0750ee1e1cf35",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Act of 13 April 2019 art. 138 (transitional provision) - not archived"],
+      "attestation": {
+        "propositionSha256": "f5b32c8c94efbce1a61a264ebd8d2d27ba2514baa0f6aa35e2d9d6072723411a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian recovery-code (WMGI) rules apply to a Belgian construction company as debtor, co-debtor, garnishee or principal/contractor; this proposition is a circular paraphrase, research only.",
+        "blind": true
+      },
+      "notes": "Commencement, transitional exclusion and 1.02.2025 payment-rule derogation match the circular; Act of 13 April 2019 art. 138 not archived, unsettled transitional test for arts. 54-55 correctly flagged."
+    },
+    {
+      "propositionId": "lk-61b93e1b-7163-406b-92c0-852892a1e742",
+      "inputSha256": "22f151d61ca856590dcb60217c8f4a1eff8ab2282b20e96fb9f1809eabf1ad5f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b3c0a44aaca7ee89734ef938",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1eee37c0f5a1413954fed048",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d16b8466e6f22d1f21a8b972",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "22f151d61ca856590dcb60217c8f4a1eff8ab2282b20e96fb9f1809eabf1ad5f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian recovery-code (WMGI) rules apply to a Belgian construction company as debtor, co-debtor, garnishee or principal/contractor; this proposition is a circular paraphrase, research only.",
+        "blind": true
+      },
+      "notes": "Matches circular and (per limitations) archived recovery-code-art-14; rate source and 2026/2027 figure documented in limitations. Earlier superseded limitation lines are explicitly settled by later ones."
+    },
+    {
+      "propositionId": "lk-77865804-b4f7-419b-9ea1-da49ddfb6b77",
+      "inputSha256": "5d9dd39a8f9ca37d43e2823cb57e0e4fe42e6c5b68f9937a50f226b0e6b3b0c2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Circular footnote 103 (cited passage p-6e3d77bd0e34d342f6fbe6e4) says debts covered by a correctly respected payment plan and debts suspended during judicial reorganisation are not taken into account; this narrowing of the debts that trigger liability is missing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add an exception, citing footnote 103 of the circular (guidance): debts under a correctly respected payment plan and debts in suspension during judicial reorganisation are not taken into account; verify against WMGI art. 53.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f4bd4c416454a698eb72b4e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e3d77bd0e34d342f6fbe6e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08230f7577f315106dd1df5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c1b58c2518d701fad28b1dc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5d9dd39a8f9ca37d43e2823cb57e0e4fe42e6c5b68f9937a50f226b0e6b3b0c2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian recovery-code (WMGI) rules apply to a Belgian construction company as debtor, co-debtor, garnishee or principal/contractor; this proposition is a circular paraphrase, research only.",
+        "blind": true
+      },
+      "notes": "Checked against archived recovery-code-art-54 §§ 1-7 and art-58: 35% cap excl. VAT, debts during execution, partners, social-liability exclusion and private-person exclusion match. Exclusion of debts under a respected payment plan or suspended in judicial reorganisation (circular fn. 103) and cascading liability (§ 8) not mentioned."
+    },
+    {
+      "propositionId": "lk-f9606072-baa0-40f5-bc8b-616f45a5b745",
+      "inputSha256": "5f259c9cff11c63df5abf4215c9560a5994ebfac119a75a618b10c9c9fafd998",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-32c278e0d843876193942920",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-909115e5d634a1c6f3e64552",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-351c763d0ae49de5e5ecd4ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28ef80d0ef7cd01fe4af6aeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f331ef9ded151e3365c2e05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89d32cf1a1c6ec516fdee619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a93c42ba04f64b9e369ae16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38eced12d8a2de3ca2992734",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb683b4f81c4023ebf6ee731",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50068e189c17fd06c144ced6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb6c49377876ce144a0ee430",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b48bf6f85b557ca01570ac17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32b36fa593396f42b8bf341e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5f259c9cff11c63df5abf4215c9560a5994ebfac119a75a618b10c9c9fafd998",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 275/5 § 5 WIB 92 targets employers performing construction works (art. 20 § 2 VAT RD no. 1) in teams, directly applicable to a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "3/6/18 pct. steps and 1.1.2018 start match the 2018 Act art. 74-75 as reproduced in the circulars and the archived Act; later changes (18 pct. in paragraph from 10.12.2022, cap at tax withheld, correction factor from 2027) are recorded in limitations. Conditions of § 5 are in limitations only, acceptable for a quantity proposition."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

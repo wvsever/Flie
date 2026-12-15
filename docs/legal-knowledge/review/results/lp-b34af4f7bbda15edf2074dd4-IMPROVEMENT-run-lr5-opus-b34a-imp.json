@@ -1,0 +1,815 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-b34af4f7bbda15edf2074dd4",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-b34a-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b813645996f700da2eb96bb682fcfd258adc4a30",
+  "startedAt": "2026-12-10T23:19:25Z",
+  "completedAt": "2026-12-10T23:23:58Z",
+  "assigned": [
+    "lk-395ebcfb-170c-4284-b31e-ea557031a86b",
+    "lk-3efcbd27-046d-4ef6-a470-6639d8fc0ebe",
+    "lk-4d60d02c-ea56-4d10-9be1-272747582804",
+    "lk-703937d2-a775-46f2-aa61-334dafdd7dab",
+    "lk-7914444d-08c2-42bc-9745-c5131d69cde4",
+    "lk-947a7889-0c75-4b3d-8346-cc35af856a2b",
+    "lk-af28442c-efe7-45ce-b7b3-15ea6f595905",
+    "lk-b6fbd989-bdd3-4cb9-b7eb-818cbad1d7ac",
+    "lk-e43c62b9-0e40-4c9a-86ab-810506fca10b",
+    "lk-f8e1751c-6f67-4cce-9523-082ce148c825"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-395ebcfb-170c-4284-b31e-ea557031a86b",
+      "inputSha256": "e181fb8217a83fac72d22a6a38d5b268e34899bd2dfa98a4df311177a9461a05",
+      "outputSha256": "318c4d38ca06367bbc4325007a8434db323dffe79262f52c0d6dfa696bf4bf5a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The actor says 'small construction employer'; FAQ 3 and 4 of circular 2020/C/38 (p-afb838c4f27f3aca14778f9c, p-ce097341ea082053a3bf2941) put no size limit on the employer. 'Small' is not in the source.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Drop 'small': 'Construction employer whose company manager or self-employed owner works in a team alongside an employee.'",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "'Small' removed from the actor.",
+          "resolutionEvidence": ["p-afb838c4f27f3aca14778f9c", "p-ce097341ea082053a3bf2941"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-650cfa7ff621856bf6509bde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afb838c4f27f3aca14778f9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce097341ea082053a3bf2941",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02e85e75801debc8b585ae98",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-10: 'Small' removed from actor.",
+      "changeKind": "NON_MATERIAL"
+    },
+    {
+      "propositionId": "lk-3efcbd27-046d-4ef6-a470-6639d8fc0ebe",
+      "inputSha256": "62b8af6079fe0b88ab8d83972d542a57542270b44e58906a7dad89bbd5bf6778",
+      "outputSha256": "2fe44a66e8d7316868082a824881e4dbed27d3c02cef49e5e9023479e0c13c98",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[Opus a f1] The quantities list only the circular amounts (13.75 base, 13.99 for 2019, 14.19 for 2020). The consolidated para. 5 for income 2026 reads 'minstens 17,64 euro (geïndexeerd bedrag)' (income-tax-code-art-275-5-income-2026, p-8e67ee0e9ea68f8ac2f18d59). The limitations record this, but the quantities field itself reads as current.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Label the circular amounts as historical (2018-2020) and add EUR 17.64 for income 2026 from the consolidated para. 5 (FisconetPlus publication), with the income 2027 indexed amount stated as unknown.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Quantities now give EUR 13.75 base amount, EUR 17.64 (indexed amount) for income 2026 from consolidated § 5 (e11), the 2019 and 2020 circular amounts as historical, and the income 2027 amount as unknown.",
+          "resolutionEvidence": ["p-8e67ee0e9ea68f8ac2f18d59", "p-7d8792875c46fbe584f8ba55"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f2] Limitation 2 still says the Act of 28 April 2019 is not archived and that the retroactive effect rests on the circular only; a later cross-check in the same proposition says the act is archived and its art. 7 itself gives the 1 January 2018 date. The two statements conflict inside the proposition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Remove or mark as superseded the 'not archived ... rests on the circular only' sentence of limitation 2.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The stale sentence in limitation 3 is marked as superseded by the 2026-12-09 cross-check (Act of 28 April 2019 art. 7 archived).",
+          "resolutionEvidence": ["p-7b184f43cf9283808e2336ab"]
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "[Opus b f1] The quantities list only the circular amounts for 2018 to 2020. The statutory amount for income 2026 (EUR 17.64, 'geïndexeerd bedrag', income-tax-code-art-275-5-income-2026 p-8e67ee0e9ea68f8ac2f18d59) and the notice figure for 2025 (EUR 17.27) appear only in limitations. The year labels keep the listed figures accurate, but a threshold proposition should carry the current amount in its quantities with the statutory passage as evidence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add a quantity 'EUR 17.64 for income 2026 (consolidated art. 275/5, para. 5, FisconetPlus)' with evidence from income-tax-code-art-275-5-income-2026 p-8e67ee0e9ea68f8ac2f18d59, and state the income 2027 amount as unknown.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Same edit as a f1.",
+          "resolutionEvidence": ["p-8e67ee0e9ea68f8ac2f18d59"]
+        },
+        {
+          "id": "f4",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] 'Must pay or grant team employees' reads as an obligation for every team member. The statute makes the wage a condition of the exemption ('in zover deze ondernemingen ... toekennen of betalen'), and FAQ 9 (p-c4bf7784f5dbe85ee5e355b7) says not every member must reach it; the exemption then applies only to those who do (lk-947a7889).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Rephrase as a condition: 'The exemption applies only to team employees to whom the employer pays or grants a gross hourly wage, before personal social security contribution, of at least EUR 13.75 (base amount, indexed)'; link lk-947a7889.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Action restated as a condition of the exemption ('applies only insofar as'), with FAQ 9 (guidance, e12) that the exemption covers only team members who reach the amount.",
+          "resolutionEvidence": ["p-8e67ee0e9ea68f8ac2f18d59", "p-c4bf7784f5dbe85ee5e355b7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12fd33bf1777988e6fd3f9db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4529c306344d95b0fb5d1df8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3caac336d74bbadc9ab94ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38eced12d8a2de3ca2992734",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-639b638ae2c4040d7b96f04c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ce906f3f5101a4ee59ad8fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8792875c46fbe584f8ba55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-650cfa7ff621856bf6509bde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b67d898f4f815b63f2a0f7e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e99ee0d9dc452a2e83c011f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c4da57482dac34c321a12f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4bf7784f5dbe85ee5e355b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5882015f21569746d2604e0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af18d544520f525f1e235e0a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-10: EUR 17.64 for income 2026 added; wage stated as condition; stale limitation marked superseded.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-4d60d02c-ea56-4d10-9be1-272747582804",
+      "inputSha256": "d70012a4926b139896600df876a6f94055b7e74f2c9339113bb51ddd9560f38e",
+      "outputSha256": "aa84768e7508396e2ee9debffe16d2197f0f4ded25adb67854d7dd8a60aea550",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] The exclusion of intellectual study and control work comes from FAQ 6 of circular 2020/C/38 (guidance), not from art. 20, para. 2, VAT royal decree no. 1; the exception text does not say so, only the general limitation does.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Prefix the exception with 'Per circular 2020/C/38 (FAQ 6, guidance):'.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Exception prefixed 'Per circular 2020/C/38, FAQ 6 (guidance, not law)'.",
+          "resolutionEvidence": ["p-b67d898f4f815b63f2a0f7e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e3caac336d74bbadc9ab94ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d113a8a680a544027efd127c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32c278e0d843876193942920",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce097341ea082053a3bf2941",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02e85e75801debc8b585ae98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b67d898f4f815b63f2a0f7e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e99ee0d9dc452a2e83c011f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VAT Code art. 19, § 2 (not archived)",
+        "WIB 92 art. 400 and administrative commentary 400/5 to 400/26 (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-10: Exception labelled as circular guidance.",
+      "changeKind": "NON_MATERIAL"
+    },
+    {
+      "propositionId": "lk-703937d2-a775-46f2-aa61-334dafdd7dab",
+      "inputSha256": "fec17b3211f4b24802c89e477e2a8e44f59d1765094475e22184fbbf520c980d",
+      "outputSha256": "a58d9a3d8fbbb5f3661f85b6b41f1bd1d0a30da25e7c177e703e0ea262c149d5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] The exception says the measure 'can otherwise be combined with all other exemptions'. Since 1 April 2022 the statute itself (art. 275/5, para. 5, last paragraph, inserted by the Act of 28 March 2022 art. 10, 9°) provides that the para. 5 exemption 'kan niet worden verleend indien een andere in dit artikel bedoelde vrijstelling op dezelfde bezoldiging wordt toegepast' (income-tax-code-art-275-5-income-2026, p-8e67ee0e9ea68f8ac2f18d59), and para. 4 and the temporary para. 1/1 contain parallel bars. The bar therefore covers every other art. 275/5 exemption, not only the classic 22.8 and continuous 25 pct. ones, so the stated exception is overbroad for current remuneration.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Restrict the exception to exemptions outside art. 275/5 (per circular FAQ 20) and state that from 1 April 2022 the statute bars any other art. 275/5 exemption on the same remuneration.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "The exception now labels 'combinable with all other exemptions' as circular 2020/C/38 FAQ 20 guidance and states that since 1 April 2022 the statute bars any other art. 275/5 exemption on the same remuneration (§ 5, last paragraph, inserted by the Act of 28 March 2022 art. 10, 9°, applied by art. 11), quoted as e4 to e6.",
+          "resolutionEvidence": [
+            "p-8e67ee0e9ea68f8ac2f18d59",
+            "p-672fc47719ba69b5ba8196ff",
+            "p-2f063f58156e46bcdaf8b45b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The action states the circular's per-employee bar (FAQ 15) as the rule. The binding text since 1 April 2022 speaks of the same remuneration ('op dezelfde bezoldiging'), not the same employee; the per-employee/per-month reading is guidance. The limitations note this but the action does not distinguish the sources or dates.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Base the action on art. 275/5, para. 5, last paragraph and para. 1 (same remuneration, from 1 April 2022) and give the per-employee reading as the circulars' interpretation, applying D-047877e9 if the readings differ in effect.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "The action states the statutory same-remuneration bar first and gives the per-employee bar as the circular's reading (FAQ 15, guidance); title adjusted.",
+          "resolutionEvidence": [
+            "p-8e67ee0e9ea68f8ac2f18d59",
+            "p-672fc47719ba69b5ba8196ff",
+            "p-74576ec6720b900045a6828d"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The action states the per-employee bar of FAQ 15 (guidance) without the statutory rule in force since 1 April 2022: para. 5, last paragraph ('kan niet worden verleend indien een andere in dit artikel bedoelde vrijstelling op dezelfde bezoldiging wordt toegepast'; Act of 28 March 2022 art. 10, 9°, verified; consolidated p-8e67ee0e9ea68f8ac2f18d59), which works per remuneration and covers any other art. 275/5 exemption. The guidance reading is stricter than the statute, so following it does not overclaim, and the limitations explain the difference.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add the statutory bar as evidence (income-tax-code-art-275-5-income-2026 p-8e67ee0e9ea68f8ac2f18d59, last paragraph of para. 5) and phrase the action: 'The para. 5 exemption cannot be granted where another art. 275/5 exemption is applied to the same remuneration (statute, from 1 April 2022); the administration reads this per employee and per month (circulars 2020/C/38 FAQ 15 and 2021/C/99).'",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same edit as a f1/f2: statutory bar added as evidence (e4, e5) with the 1 April 2022 start (e6); per-employee reading labelled as guidance.",
+          "resolutionEvidence": [
+            "p-8e67ee0e9ea68f8ac2f18d59",
+            "p-672fc47719ba69b5ba8196ff",
+            "p-2f063f58156e46bcdaf8b45b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d20b50cacc897b59edaa19f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74576ec6720b900045a6828d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb683b4f81c4023ebf6ee731",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1e112499b5cb78b3bdeef2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be9a75684acc2399f2128642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d30da88df3cd0277dbb441b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-10: Statutory same-remuneration bar (from 1 April 2022) stated; circulars' per-employee bar and FAQ 20 combination labelled as guidance.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-7914444d-08c2-42bc-9745-c5131d69cde4",
+      "inputSha256": "7110b288b6b8592fffb0659be8eccc4f5502f78ba63dd42808d1fed354088b63",
+      "outputSha256": "cb266046ae874c6f3dda588924697b42f6f5b8de65ed07c6168c6dd562d523b9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The statutory definition in consolidated para. 5, first paragraph, second dash, requires since 1 April 2022 that works within art. 30bis of the Act of 27 June 1969 were declared to RSZ. The action expressly points to the limitations for this, so it is bounded, but it is a current statutory element of the definition named in the title.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move the RSZ declaration requirement (remuneration from 1 April 2022, Act of 28 March 2022 art. 10, 7°, and art. 11) into conditions with its start date.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "RSZ declaration condition moved into conditions with its 1 April 2022 start and statutory evidence (e9 to e11); action pointer updated.",
+          "resolutionEvidence": [
+            "p-8e67ee0e9ea68f8ac2f18d59",
+            "p-8ee59ea2849ecd2a10535bf0",
+            "p-2f063f58156e46bcdaf8b45b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The action is framed explicitly as the circulars' description and points to the limitations for the RSZ-declaration condition added from 1 April 2022 (Act of 28 March 2022 art. 10, 7°, verified). The in-force definition in consolidated para. 5 also builds the art. 270 debtor and full-withholding requirements and the hourly-wage indent into the definition. The framing is transparent, but per D-047877e9 the instrument in force should be the default statement.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Restate the action on consolidated para. 5, first paragraph (income-tax-code-art-275-5-income-2026 p-8e67ee0e9ea68f8ac2f18d59), including the RSZ declaration of art. 30bis works from 1 April 2022, and keep the circulars' version as historical context.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "The statutory RSZ condition is now in the conditions with statutory evidence; the remaining definition is still framed on the circulars' wording, which matches consolidated § 5 first paragraph for the team and works elements; the debtor, full-withholding and hourly-wage elements are held in lk-e43c62b9 and lk-3efcbd27.",
+          "resolutionEvidence": ["p-8e67ee0e9ea68f8ac2f18d59"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4529c306344d95b0fb5d1df8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3caac336d74bbadc9ab94ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d113a8a680a544027efd127c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f331ef9ded151e3365c2e05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89d32cf1a1c6ec516fdee619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a93c42ba04f64b9e369ae16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8792875c46fbe584f8ba55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-650cfa7ff621856bf6509bde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afb838c4f27f3aca14778f9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-10: RSZ declaration condition moved into conditions.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-947a7889-0c75-4b3d-8346-cc35af856a2b",
+      "inputSha256": "4a86b1b2e7732d1b12add3f67150bfac3106a0deda0b119a02ba052eacf7c157",
+      "outputSha256": "4a86b1b2e7732d1b12add3f67150bfac3106a0deda0b119a02ba052eacf7c157",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7c4da57482dac34c321a12f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4bf7784f5dbe85ee5e355b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8e185b8e10a58ba4ad6e96a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No open findings; unchanged."
+    },
+    {
+      "propositionId": "lk-af28442c-efe7-45ce-b7b3-15ea6f595905",
+      "inputSha256": "c466676999dac963ed3f6317a757acda1977dc7bb4594ecb323641025df5e155",
+      "outputSha256": "a60346dfac707b4374e702cdf237943d729d0539ba7329d263ced13a9505bf8b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The action includes benefits in kind in the base, but no cited quote says so: e1 and e2 refer only to art. 31, second paragraph, 1° and 2°. The support is FAQ 18 ('de voordelen van alle aard', p-fb6c49377876ce144a0ee430) and art. 31, second paragraph, 2° (income-tax-code-art-31-income-2026), which the limitations name but the evidence does not quote.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add an evidence quote for benefits in kind from FAQ 18 or from art. 31, second paragraph, 2°.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Added evidence e7 quoting FAQ 18 ('evenals de voordelen van alle aard'); benefits in kind labelled as the circular's reading.",
+          "resolutionEvidence": ["p-fb6c49377876ce144a0ee430"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d113a8a680a544027efd127c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32c278e0d843876193942920",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-909115e5d634a1c6f3e64552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f331ef9ded151e3365c2e05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89d32cf1a1c6ec516fdee619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a93c42ba04f64b9e369ae16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50068e189c17fd06c144ced6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb6c49377876ce144a0ee430",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1e112499b5cb78b3bdeef2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be9a75684acc2399f2128642",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-10: Benefits in kind evidenced by FAQ 18 and labelled as guidance.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-b6fbd989-bdd3-4cb9-b7eb-818cbad1d7ac",
+      "inputSha256": "323290ca39e9285d0ee805f4ea80c26bc321f265e46143062f6a926726115622",
+      "outputSha256": "47c68b2bc2de9a68341eb075a5a56ec8a5077747c5c5b6f0d00df5adf0f5ba6b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The condition gives the para. 1 counting rule: all paid suspensions go into the numerator. Since 10 December 2022 para. 5 has its own norm (Act of 20 November 2022 art. 50, 4°), and its numerator counts paid suspension hours only 'indien kan worden aangetoond dat de betrokken werknemer, overeenkomstig zijn arbeidsregeling, in ploegverband werken in onroerende staat op locatie zou verrichten', while the denominator holds all hours worked plus all paid suspension hours (income-tax-code-art-275-5-income-2026, p-8e67ee0e9ea68f8ac2f18d59). Applied today, the stated condition would overcount the numerator and can change eligibility. The limitations record the contradiction but the condition itself is undated and states the superseded rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Restate the condition from consolidated para. 5 (from 10 December 2022): numerator = hours effectively worked in team plus paid suspension hours in which team work on location would have been done; denominator = all hours effectively worked plus all paid suspension hours; unpaid suspension disregarded. Keep the para. 1 counting rule as the circulars' reading for earlier periods.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Condition 1 now states the § 5 norm from 10 December 2022 (Act of 20 November 2022 art. 50, 4°; Justel entry into force 10 December 2022, no separate date for art. 50): paid suspension hours count in the numerator only where team work on location would have been done; denominator all hours worked plus paid suspension hours; unpaid suspension disregarded. The circular's § 1 reading is kept as a dated historical condition 2, not deleted.",
+          "resolutionEvidence": [
+            "p-8e67ee0e9ea68f8ac2f18d59",
+            "p-0aa0eaf49c8a3796dbdc04f4",
+            "p-5fc6eecc39d4fc0066e4fe66",
+            "p-6490e9c4b767e939e1318d64"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus a f2] Timing gives no dates: the statutory para. 5 norm applies from 10 December 2022; before that the norm rested on para. 1 as read by circulars 2020/C/38 and 2021/C/99, and the hourly basis applies from 1 January 2022 per 2021/C/99.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the 10 December 2022 start of the statutory para. 5 norm and mark the earlier basis as guidance.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Timing now gives the 10 December 2022 start of the statutory norm and states that the earlier basis was circulars 2020/C/38 and 2021/C/99 (guidance).",
+          "resolutionEvidence": ["p-5fc6eecc39d4fc0066e4fe66", "p-0aa0eaf49c8a3796dbdc04f4"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The condition states the para. 1 numerator/denominator rule as quoted in circular 2020/C/38 (all paid suspensions in the numerator). Since 10 December 2022 para. 5 has its own norm (Act of 20 November 2022 art. 50, 4°, verified in the archived text; consolidated p-8e67ee0e9ea68f8ac2f18d59): paid suspension hours count in the numerator only 'indien kan worden aangetoond dat de betrokken werknemer, overeenkomstig zijn arbeidsregeling, in ploegverband werken in onroerende staat op locatie zou verrichten', and the denominator is all hours effectively worked plus paid suspended hours. The stated condition is broader than the law in force and can overstate the ratio and so eligibility. The limitations flag the contradiction, but the condition field still presents the older rule without a time limit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Replace the condition with the para. 5 norm in force from 10 December 2022, evidenced by income-tax-code-art-275-5-income-2026 p-8e67ee0e9ea68f8ac2f18d59 (and tax-financial-provisions-act-2022-11-20 p-0aa0eaf49c8a3796dbdc04f4): numerator = hours effectively worked in team on location plus paid suspended hours where it can be shown the worker would have done such work; denominator = all hours effectively worked plus paid suspended hours; unpaid suspension is not taken into account. Keep the para. 1 reading as the circulars' position before 10 December 2022.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Same edit as a f1, evidenced by consolidated § 5 (e6 to e9) and the Act of 20 November 2022 art. 50, 4° and Justel header (e10, e11).",
+          "resolutionEvidence": [
+            "p-8e67ee0e9ea68f8ac2f18d59",
+            "p-0aa0eaf49c8a3796dbdc04f4",
+            "p-5fc6eecc39d4fc0066e4fe66"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47ba75e2fcb0b5b5a7c9aba1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3283763616e650de594f425d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d20b50cacc897b59edaa19f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0fe7b2ba960b90ab893cc41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74576ec6720b900045a6828d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-10: Statutory § 5 counting rule from 10 December 2022 added; circular § 1 reading kept as historical condition.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e43c62b9-0e40-4c9a-86ab-810506fca10b",
+      "inputSha256": "0ef28f1ff6253790fd96e966da82db6c18d9fba13ae3675ef284930ac0c1854f",
+      "outputSha256": "9fabbb48b255b9f99c71e009d95f0dd5bd07fc712ccc1b725bf4b145c2ac88a2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] The condition reads 'Pays or grants a shift premium, or the deemed premium via the gross hourly-wage threshold', i.e. alternatives. Under para. 5 (2019 amendment and consolidated text) the hourly wage is a cumulative condition of the definition ('en in zover deze ondernemingen ... een bruto-uurloon ... van minstens ...') and paying it is what counts as the shift premium; circular FAQ 8 confirms that an actual shift premium with a lower hourly wage does not qualify. The OR makes an employer that pays a premium on a lower wage appear eligible.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State the condition as: pays or grants the team members a gross hourly wage, before personal social security contribution, of at least the indexed para. 5 amount (deemed shift premium); a separate shift premium does not replace it.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Condition 2 now states the gross hourly wage as a required condition deemed to be the shift premium (consolidated § 5, first paragraph, third indent, and second paragraph), and that per FAQ 8 (guidance) a premium on a lower wage does not suffice.",
+          "resolutionEvidence": ["p-8e67ee0e9ea68f8ac2f18d59", "p-7c4da57482dac34c321a12f2"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] The title presents the employer conditions, but the list omits the statutory condition in force for remuneration from 1 April 2022 that works within art. 30bis of the Act of 27 June 1969 were declared to RSZ (consolidated para. 5, first paragraph, second dash; Act of 28 March 2022 art. 10, 7°, and art. 11). It appears only in a limitation. The one-third norm and the on-location restriction are covered by other propositions but are not referenced.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the RSZ declaration condition with its 1 April 2022 start, and reference the one-third norm and on-location propositions as further conditions.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Added condition 5: RSZ declaration of art. 30bis works for remuneration from 1 April 2022 (consolidated § 5; Act of 28 March 2022 art. 10, 7° and art. 11), with timing; a limitation points to the one-third norm (lk-b6fbd989), wage amount (lk-3efcbd27) and on-location propositions.",
+          "resolutionEvidence": [
+            "p-8e67ee0e9ea68f8ac2f18d59",
+            "p-8ee59ea2849ecd2a10535bf0",
+            "p-2f063f58156e46bcdaf8b45b"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The conditions list the circulars' four employer conditions as the eligibility conditions without marking them as the guidance-era list. The law in force adds, for remuneration from 1 April 2022, that works falling within art. 30bis of the Act of 27 June 1969 must have been declared to RSZ (Act of 28 March 2022 art. 10, 7° and art. 11, verified in the archived Justel text; consolidated para. 5, first paragraph, second indent, p-8e67ee0e9ea68f8ac2f18d59). This statutory eligibility condition sits only in the limitations, so a reader of the conditions list would miss it. The one-third norm (lk-b6fbd989) is also a condition and could be linked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add a condition: 'From 1 April 2022, where the works fall within art. 30bis of the Act of 27 June 1969, they were declared to RSZ under that article', evidenced by income-tax-code-art-275-5-income-2026 p-8e67ee0e9ea68f8ac2f18d59 (or labour-charges-reduction-act-2022-03-28 p-8ee59ea2849ecd2a10535bf0); link lk-b6fbd989 for the one-third norm.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Same edit as a f2.",
+          "resolutionEvidence": [
+            "p-8e67ee0e9ea68f8ac2f18d59",
+            "p-8ee59ea2849ecd2a10535bf0",
+            "p-2f063f58156e46bcdaf8b45b"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus b f2] 'Debtor of the withholding tax on that premium' follows the 2018 circular; consolidated para. 5 requires the employer to be debtor under art. 270, first paragraph, 1° on the taxable remuneration referred to in its fourth and fifth paragraphs and to withhold it in full.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use the consolidated wording: debtor under art. 270, first paragraph, 1° of the withholding tax on the qualifying taxable remuneration, withheld in full.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Debtor condition reworded on the consolidated § 5 introductory sentence (debtor under art. 270, first paragraph, 1° on the qualifying taxable remuneration), evidence e9; the 2018 circular wording is noted.",
+          "resolutionEvidence": ["p-8e67ee0e9ea68f8ac2f18d59"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-12fd33bf1777988e6fd3f9db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4529c306344d95b0fb5d1df8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3caac336d74bbadc9ab94ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78e3f990d86dfb99d9e909a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d8792875c46fbe584f8ba55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-650cfa7ff621856bf6509bde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0fe7b2ba960b90ab893cc41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6490e9c4b767e939e1318d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4378bc5f9a5a0216fceb0c33",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-10: Hourly wage made a required condition; RSZ declaration condition (from 1 April 2022) added; debtor wording aligned to consolidated § 5.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f8e1751c-6f67-4cce-9523-082ce148c825",
+      "inputSha256": "886487c1fd1b6dfe20294d44129e9101c710454c0c8f215d8c15771a3ec17e17",
+      "outputSha256": "886487c1fd1b6dfe20294d44129e9101c710454c0c8f215d8c15771a3ec17e17",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c4bf7784f5dbe85ee5e355b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8e185b8e10a58ba4ad6e96a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58148b924d12bd322ea905a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No open findings; unchanged."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "0 errors, 1 warning on lk-65cd6283 (not in this package)"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "seconds": 1,
+      "detail": "this result file valid; the one invalid file is lp-270ffde8's IMPROVEMENT result, written concurrently by another session"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c68a63e337a5cf59e59f103f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w7p78-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "25f59cdc337f825e57c7359b942228813fdefcee",
+  "startedAt": "2026-12-12T01:21:08Z",
+  "completedAt": "2026-12-12T01:25:03Z",
+  "assigned": [
+    "lk-2e3e088f-b5f5-49fe-af35-2fd582983ab4",
+    "lk-498e3469-f72f-4cb8-9afc-41b1f1b6a437",
+    "lk-5dc70d0b-7a98-4442-bf97-f7b7f9cc8784",
+    "lk-779d3696-bfdc-4084-9c84-e2ecd192aafc"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2e3e088f-b5f5-49fe-af35-2fd582983ab4",
+      "inputSha256": "0036950bc10ae47d50a9ded5f24e555549398121ca4384bf53c83d55323bcfa4",
+      "outputSha256": "8922441b663e3b85057830144fc31a1b9a12b56f30d31cfd19407159d6e5bf1e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e7"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus a f1] The default reading states without qualification that an employer is a debtor 'and subject to withholding' if it owes RSZ more than EUR 2,500. Art. 12, § 3, second paragraph, of the same Act (archived current text, passage p-62f5b1b07e136da829f175aa; in force since 1 January 2017 for the 'noch dwangbevel' wording) provides that, for the RSZ databases that tell a principal or contractor whether it must withhold (art. 12, § 2) and that have evidential force for art. 30bis, §§ 3 and 4, debts for which the debtor obtained a payment plan from RSZ or a subsistence-security fund without judicial procedure or enforcement order, or by a final court decision, and proves the terms are strictly respected, are not taken into account to determine whether debts exist. A contractor owing more than EUR 2,500 under a respected plan is therefore not a debtor for withholding; read as written, the record would lead a company to withhold 35% where none is due.",
+          "proposedCorrection": "Add an exception: debts covered by a payment plan obtained from RSZ or a subsistence-security fund without judicial procedure or enforcement order, or by a final court decision, whose terms the debtor proves are strictly respected, are not taken into account to determine whether debts exist (art. 12, § 3, second paragraph, Act of 27 June 1969; cite p-62f5b1b07e136da829f175aa). Qualify the 'more than EUR 2,500' factor accordingly, and link the record that holds this exception, if any.",
+          "resolutionNote": "Verified in the archived current text of art. 12, § 3 (p-62f5b1b07e136da829f175aa, wording 'noch dwangbevel' in force 1 January 2017; the future version p-c17d9b1881032ca4403351b9 repeats it): debts under a payment plan obtained from RSZ or a subsistence-security fund without court procedure or enforcement order, or by a final court decision, whose instalments are proven to be strictly respected, are not taken into account for the § 2 withholding databases. Added as an exception quoting the clause, with a DEPENDS_ON edge to lk-9631fe56-5fad-4ded-a28e-4db3142ba139; a limitation records that art. 12, § 3 states this 'for the application of paragraph 2' and that its effect outside the databases stays unknown. The action and the EUR 2,500 quantity are qualified accordingly.",
+          "resolutionEvidence": ["p-62f5b1b07e136da829f175aa", "e13", "e14", "e15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ee4bffe381d021be804e4ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1110af1bbcfa3b670675303f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62f5b1b07e136da829f175aa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-498e3469-f72f-4cb8-9afc-41b1f1b6a437": "dc9e292bd2db01b652b089a32a808c2ee74abca415825f43cadec54ddaafb657",
+        "lk-9631fe56-5fad-4ded-a28e-4db3142ba139": "fabb8809f0727b0591e5db02ef1bcde926574905c696d38ed4879002562ff5b3"
+      },
+      "unreadSources": [
+        "Royal decree listing the laws for which the RSZ databases have evidential force, and any royal decree adding cases to the art. 12, § 3 exclusion (not archived/read)."
+      ],
+      "notes": "Payment-plan exclusion (art. 12 § 3) added as exception, action and quantity qualified, DEPENDS_ON lk-9631fe56; review cleared."
+    },
+    {
+      "propositionId": "lk-498e3469-f72f-4cb8-9afc-41b1f1b6a437",
+      "inputSha256": "e18e40f623341ca846f2112f2570f9c0e050418531c08895a2559604f25c54a7",
+      "outputSha256": "dc9e292bd2db01b652b089a32a808c2ee74abca415825f43cadec54ddaafb657",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[Opus b f1] The record calls itself the binding reference for the debtor test but does not point to art. 12, § 3, second paragraph, of the same Act (p-62f5b1b07e136da829f175aa): for the RSZ withholding databases, debts under a payment plan obtained without court procedure or enforcement order, or set by a final court decision, are not counted when strict compliance is proven. That rule is recorded in lk-9631fe56-5fad-4ded-a28e-4db3142ba139, so the corpus is not wrong, but this record read alone suggests that every employer owing more than EUR 2,500 is a debtor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation or relationship pointing to lk-9631fe56-5fad-4ded-a28e-4db3142ba139 (art. 12, § 3, second paragraph: debts under a strictly respected payment plan are not counted for the withholding databases).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as the finding marked [Opus a f1]: exception, DEPENDS_ON edge to lk-9631fe56-5fad-4ded-a28e-4db3142ba139 and reworded 'binding reference' limitation.",
+          "resolutionEvidence": ["p-62f5b1b07e136da829f175aa", "e13"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus a f1] The record states itself to be 'the binding reference for the test' of who is not a debtor, but omits art. 12, § 3, second paragraph, of the same Act (passage p-62f5b1b07e136da829f175aa): for the RSZ databases that decide whether withholding is required and that have evidential force for art. 30bis, §§ 3 and 4, debts under a payment plan obtained without judicial procedure or enforcement order, or by final court decision, whose terms are proven to be strictly respected, are not taken into account. An employer owing more than EUR 2,500 (or a PC 124 employer with unpaid provisions, or a fund debt above EUR 70) whose debts are all under such a plan is not a debtor. Applying the record's test alone would classify it as a debtor and lead to withholding and liability assessments that the Act does not require.",
+          "proposedCorrection": "Add an exception citing art. 12, § 3, second paragraph (p-62f5b1b07e136da829f175aa): debts covered by a payment plan with RSZ or a subsistence-security fund obtained without judicial procedure or enforcement order, or by a final court decision, are not taken into account when the debtor proves the terms are strictly respected. State that the § 3/1 amounts are measured after this exclusion, and add a DEPENDS_ON or EXCEPTION_TO edge to the record holding it.",
+          "resolutionNote": "Verified in the archived current text of art. 12, § 3 (p-62f5b1b07e136da829f175aa, wording 'noch dwangbevel' in force 1 January 2017; the future version p-c17d9b1881032ca4403351b9 repeats it): debts under a payment plan obtained from RSZ or a subsistence-security fund without court procedure or enforcement order, or by a final court decision, whose instalments are proven to be strictly respected, are not taken into account for the § 2 withholding databases. Added as an exception quoting the clause, with a DEPENDS_ON edge to lk-9631fe56-5fad-4ded-a28e-4db3142ba139; a limitation records that art. 12, § 3 states this 'for the application of paragraph 2' and that its effect outside the databases stays unknown. The 'binding reference' limitation now names the exclusion and the edge note says the § 3/1 amounts apply to the remaining debts.",
+          "resolutionEvidence": ["p-62f5b1b07e136da829f175aa", "e11", "e12", "e13"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62f5b1b07e136da829f175aa",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree listing the laws for which the RSZ databases have evidential force, and any royal decree adding cases to the art. 12, § 3 exclusion (not archived/read)."
+      ],
+      "notes": "Payment-plan exclusion added as exception with DEPENDS_ON lk-9631fe56; binding-reference limitation reworded; review cleared."
+    },
+    {
+      "propositionId": "lk-5dc70d0b-7a98-4442-bf97-f7b7f9cc8784",
+      "inputSha256": "25b6ef34ee60eabed21f7db54ec2c40cb4bcce55e078438daf863eb775ba23c5",
+      "outputSha256": "8f7c71639853f83e7e92be9563daf637fca03dfc17383c24ab9e7b908241e2c0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus b f1] The limitation says the future-law version of art. 12 only adds that RSZ is the controller. The future version (art. 202 of the Act of 15 May 2024, Justel entry into force 1 January 2027; art. 204 of that Act: chapter 12 in force at the latest on 1 January 2027) also inserts § 4: only persons who can be held jointly liable may consult the databases, each consulting undertaking is controller for its consultation and must be able to justify it, connection data are kept five years, and a private natural person cannot consult. These rules are recorded in lk-2b09051b-99e8-4eef-9626-773bec983aac, lk-1003630e-be6b-4083-b403-bde12e3a647f and lk-0779cf71-3265-4015-9623-866e26f582de, so the error is the incomplete limitation, not a missing rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Reword the limitation: the future version (in force at the latest 1 January 2027) also adds § 4 restricting and logging consultation; see lk-2b09051b-99e8-4eef-9626-773bec983aac and lk-1003630e-be6b-4083-b403-bde12e3a647f.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Same correction as the finding marked [Opus a f1]: limitation reworded and future § 4 added as a timing claim with links to lk-2b09051b, lk-1003630e and lk-0779cf71.",
+          "resolutionEvidence": ["p-c17d9b1881032ca4403351b9", "p-2d116f1cb6561a70e0193a9f"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/3",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_VERSION",
+          "explanation": "[Opus a f1] The limitation says the future-law version 'keeps this paragraph and adds that RSZ is the controller of the databases'. The archived future-law text (p-c17d9b1881032ca4403351b9, footnote (3): Act of 15 May 2024, art. 202, in force 1 January 2027; art. 204 of that Act: chapter 12 in force at the latest 1 January 2027) also inserts art. 12, § 4: the databases may only be consulted by persons who may be held jointly liable under the Act, for the stated purpose relating to a contract concluded or contemplated; each consulting undertaking is controller of its own processing and must be able to justify each consultation under data-protection law; use is subject to the databases' usage policy; consultations are logged under a login and the connection data kept for five years; and a natural person having works done exclusively for private purposes may not consult them. From 1 January 2027, three weeks after this review, a company relying on the record would not know that consultation is restricted, must be justified and is logged.",
+          "proposedCorrection": "Replace the limitation with: from the date set by royal decree and at the latest 1 January 2027 (Act of 15 May 2024, arts. 202 and 204), art. 12, § 2 names RSZ as controller of the databases and a new § 4 limits consultation to persons who may be held jointly liable, for a contract concluded or contemplated; makes each consulting undertaking controller of its consultation and requires it to justify each consultation under data-protection law; subjects use to the usage policy; logs consultations under a login with five-year retention; and bars consultation by a private-purpose natural person. Cite p-c17d9b1881032ca4403351b9 and p-2d116f1cb6561a70e0193a9f, or split § 4 into its own record linked here.",
+          "resolutionNote": "Verified in p-c17d9b1881032ca4403351b9 (footnote (3): Act of 15 May 2024, art. 202, in force 1 January 2027) and p-2d116f1cb6561a70e0193a9f (art. 204: chapter 12 in force at the latest 1 January 2027): the future art. 12 names RSZ as controller and inserts § 4 (consultation only by persons who can be held jointly liable, about a works contract concluded or contemplated; each consulting undertaking controller and must justify each consultation; usage policy; login and five-year retention of connection data; no consultation by a private-purpose natural person). Added a timing claim with four quotations and reworded the limitation, linking lk-2b09051b, lk-1003630e and lk-0779cf71 which hold the detailed rules.",
+          "resolutionEvidence": [
+            "p-c17d9b1881032ca4403351b9",
+            "p-2d116f1cb6561a70e0193a9f",
+            "e6",
+            "e7",
+            "e8",
+            "e9"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "explanation": "[Opus a f2] e3 quotes art. 12, § 3, third paragraph, but the record leaves out the same paragraph's rule that debts under a respected payment plan are not taken into account in the databases (§ 3, second paragraph), which decides what the database shows.",
+          "proposedCorrection": "Add a condition or a link to the record holding the art. 12, § 3, second paragraph payment-plan exclusion.",
+          "resolutionNote": "Added a condition quoting the art. 12, § 3, second paragraph payment-plan exclusion and a DEPENDS_ON edge to lk-9631fe56-5fad-4ded-a28e-4db3142ba139.",
+          "resolutionEvidence": ["p-62f5b1b07e136da829f175aa", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-62f5b1b07e136da829f175aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c17d9b1881032ca4403351b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree listing the laws for which the RSZ databases have evidential force, and any royal decree adding cases to the art. 12, § 3 exclusion (not archived/read).",
+        "RSZ usage policy for the databases and any royal decree setting consultation conditions under future art. 12, § 4 (not archived)."
+      ],
+      "notes": "Future art. 12 § 4 added as timing claim with evidence (arts. 202, 204 Act 15 May 2024); limitation reworded; payment-plan condition and DEPENDS_ON lk-9631fe56; review cleared."
+    },
+    {
+      "propositionId": "lk-779d3696-bfdc-4084-9c84-e2ecd192aafc",
+      "inputSha256": "71f95c7c9aff62dd309182a1fb7d2210af63547211819603fac9cf3921e0c127",
+      "outputSha256": "fbd09e1a9cff3bea091a91c8c1dfb2a09206aa72879ebc713293cfe8b4c4b582",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The definition of who counts as a social debtor leaves out the payment-plan carve-out of art. 12, § 3, second paragraph, of the same Act (p-62f5b1b07e136da829f175aa), which applies to the databases used to decide on withholding. The rule is recorded in lk-9631fe56-5fad-4ded-a28e-4db3142ba139; a cross-reference is missing here.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Add a limitation pointing to lk-9631fe56-5fad-4ded-a28e-4db3142ba139 (debts under a strictly respected payment plan are not counted for the withholding databases, art. 12, § 3, second paragraph).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as the finding marked [Opus a f1]: exception and DEPENDS_ON edge to lk-9631fe56-5fad-4ded-a28e-4db3142ba139.",
+          "resolutionEvidence": ["p-62f5b1b07e136da829f175aa", "e24"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8", "e13"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus a f1] The definition of who counts as a social debtor lists only the § 3/1 carve-outs. Art. 12, § 3, second paragraph, of the same Act (p-62f5b1b07e136da829f175aa) excludes from the determination whether debts exist, for the databases with evidential force for art. 30bis, §§ 3 and 4, debts under a payment plan with RSZ or a subsistence-security fund obtained without judicial procedure or enforcement order, or by final court decision, whose terms are proven to be strictly respected. Without it, an employer with a respected plan would be classified as a debtor, which changes both the withholding duty and the joint-liability exposure that lk-30c9c4b6 makes depend on this record.",
+          "proposedCorrection": "Add an exception citing art. 12, § 3, second paragraph (p-62f5b1b07e136da829f175aa): debts under a payment plan with RSZ or a subsistence-security fund, obtained without judicial procedure or enforcement order or by final court decision, are not taken into account when the debtor proves the terms are strictly respected.",
+          "resolutionNote": "Verified in the archived current text of art. 12, § 3 (p-62f5b1b07e136da829f175aa, wording 'noch dwangbevel' in force 1 January 2017; the future version p-c17d9b1881032ca4403351b9 repeats it): debts under a payment plan obtained from RSZ or a subsistence-security fund without court procedure or enforcement order, or by a final court decision, whose instalments are proven to be strictly respected, are not taken into account for the § 2 withholding databases. Added as an exception quoting the clause, with a DEPENDS_ON edge to lk-9631fe56-5fad-4ded-a28e-4db3142ba139; a limitation records that art. 12, § 3 states this 'for the application of paragraph 2' and that its effect outside the databases stays unknown.",
+          "resolutionEvidence": ["p-62f5b1b07e136da829f175aa", "e22", "e23", "e24"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "rootCause": "STALE_NOTE",
+          "explanation": "[Opus a f2] The limitation says 'the same thresholds are set by art. 26 of the royal decree of 27 December 2007'. In the archived consolidation of that decree (royal-decree-2007-12-27, updated to 12 February 2026), art. 26, §§ 1, 2 and 2/1 are repealed by the Act of 21 December 2018, art. 47, with effect from 1 April 2019; only § 3 (the list of own social debts) remains. The thresholds now sit only in art. 30bis, § 3/1 of the Act.",
+          "proposedCorrection": "Say that art. 26, §§ 1 to 2/1 of the royal decree of 27 December 2007 were repealed with effect from 1 April 2019 and that the thresholds now sit in art. 30bis, § 3/1; art. 26, § 3 still lists the components of own social debts.",
+          "resolutionNote": "Verified with pdftotext on legal-sources/royal-decree-2007-12-27.pdf page 6: art. 26, §§ 1, 2 and 2/1 shown as '[3 ...]3', footnote (3) W 2018-12-21/49, art. 47, in force 1 April 2019; only § 3 remains. Added a dated limitation correcting the earlier note (kept as history).",
+          "resolutionEvidence": [
+            "p-08b87a9e9be09a817c70876d",
+            "p-6f651bd6c8bdf5b4baa2fc55",
+            "p-145561728582102427be2593"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62f5b1b07e136da829f175aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08b87a9e9be09a817c70876d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree listing the laws for which the RSZ databases have evidential force, and any royal decree adding cases to the art. 12, § 3 exclusion (not archived/read)."
+      ],
+      "notes": "Payment-plan exclusion added with DEPENDS_ON lk-9631fe56; stale art. 26 RD 2007 note corrected (repealed 1 April 2019); schemaVersion 1.2.0 for relationships; review cleared."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/fc/imp/run-lr5-opus-fullctx-w7p78-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

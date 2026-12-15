@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-676e6a33-8214-49d1-9862-c32ffbc7903c",
+  "kind": "financial",
+  "title": "RVA guidance (E29): late bad-weather communication accepted only from the working day before sending; wage due for the gap",
+  "actor": {
+    "text": "Employer that sends the monthly first-effective-day communication late (RVA guidance E29).",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Must pay wage from the first day of actual suspension up to the day before the start date of temporary unemployment accepted by the RVA; the RVA accepts the unemployment from the working day before the day the late communication was sent.",
+    "evidenceIds": ["e2", "e3"]
+  },
+  "conditions": [
+    {
+      "text": "A communication is late if made more than 1 working day after the first effective unemployment day.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Normal wage for the first 7 days; capped wage (unemployment-benefit ceiling, leaflet T66) for later unemployment days in the gap.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "limitations": [
+    "Source is RVA information sheet E29 (archive title: update of 16 June 2026): administrative guidance (INSTRUCTION) stating the RVA's practice, not legislation. The underlying statutory rules (art. 50 of the Employment Contracts Act of 3 July 1978, the unemployment royal decree of 25 November 1991 and its ministerial decree) were not read for this proposition and prevail over the leaflet.",
+    "The leaflet's worked example (Monday sending for a period starting the previous Wednesday, accepted from Friday) is RVA practice; the statutory text was not read.",
+    "Current version of the leaflet after the archived update, its effective period and later changes to the underlying rules were not verified. Not legal advice; no executable rule; empty collections mean not recorded, not that none exist.",
+    "Second-reader check 2026-12-08: no claim changed; limitation added because the law text is archived and reads differently. Art. 50, last paragraph, of the Employment Contracts Act (employment-contracts-act-1978) says that where the employer complies late, the duty to pay wage applies only during the period preceding the communication ('enkel gedurende de periode voorafgaand aan de mededeling'). The leaflet's rule that the RVA accepts the unemployment from the working day before the day of sending is not in the Act, in the royal decree of 14 November 2011 (art. 1bis) or in the royal decree of 3 May 1999 defining the normal wage; it is RVA practice and can end the wage period one working day earlier than the Act's wording. Both readings are recorded; the law text prevails. Flie computes no wage from either."
+  ],
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rva-infoblad-e29-construction-bad-weather",
+      "sourceSha256": "69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2",
+      "passageId": "p-5b650332081dddd908632581",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een mededeling wordt als te laat beschouwd als ze meer dan 1 werkdag na de eerste effectieve werkloosheidsdag is gedaan."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rva-infoblad-e29-construction-bad-weather",
+      "sourceSha256": "69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2",
+      "passageId": "p-5b650332081dddd908632581",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Als u de maandelijkse mededeling van de eerste effectieve werkloosheidsdag te laat verstuurt, aanvaardt de RVA de tijdelijke werkloosheid vanaf de werkdag voor de dag van verzending van de laattijdige mededeling."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rva-infoblad-e29-construction-bad-weather",
+      "sourceSha256": "69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2",
+      "passageId": "p-5b650332081dddd908632581",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "In dat geval moet u loon betalen vanaf de eerste dag van de werkelijke schorsing van de uitvoering van de arbeidsovereenkomst tot en met de dag die voorafgaat aan de startdatum van de tijdelijke werkloosheid die de RVA heeft aanvaard."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rva-infoblad-e29-construction-bad-weather",
+      "sourceSha256": "69736276a9df80a5be686cc240df96921a44b21351af9cf2d311723853927ed2",
+      "passageId": "p-5b650332081dddd908632581",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Voor de eerste 7 dagen is dat het normale loon. Voor de dagen van werkloosheid die erop volgen, is dat een begrensd loon (plafond dat geldt voor de berekening van de werkloosheidsuitkeringen - zie infoblad T66)."
+    }
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-bad-weather-and-the-1991-unemployment-decree"
+    }
+  ],
+  "review": null
+}

@@ -1,0 +1,433 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ec23101a997d334a6589272d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-ec23-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1d69acce052f6e38e4627fe563cc1c7e3ec144aa",
+  "startedAt": "2026-12-12T00:09:02Z",
+  "completedAt": "2026-12-12T00:10:37Z",
+  "assigned": [
+    "lk-4c139294-bcb4-41e8-b824-af79b9646f77",
+    "lk-4c6205c1-bdc3-464b-b49f-d11038bdad71",
+    "lk-4d1422fa-92ac-416a-a0fb-445c7785f71a",
+    "lk-508790c3-7860-4377-9722-3f9153c89885",
+    "lk-53666ff2-4454-418c-b35d-6b8daaec7ab3",
+    "lk-54f4b069-3d78-4469-9102-41972e11137d",
+    "lk-54fc6ccb-432f-4d37-99c2-a732d1907d5c",
+    "lk-596ddd81-42fc-413a-a5eb-8be6d5c9a4a0",
+    "lk-5a54ee82-ea3f-4abd-84bc-c5e91295acef",
+    "lk-5acec25c-a2d7-477d-8250-22e5d80bdad7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4c139294-bcb4-41e8-b824-af79b9646f77",
+      "inputSha256": "9db9bb213c6fd261bb2dff1e5aefd11cbe95908bfe2c9521a834b3bbdf6d07f7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f010ee0b383dce136786b7e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f53c5e648e403ad239fe2bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b34e1a24ce046dd0b2da04b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9db9bb213c6fd261bb2dff1e5aefd11cbe95908bfe2c9521a834b3bbdf6d07f7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. IV.4-18 applies to every employer using lifting equipment and expressly names construction-site machines, so it applies directly to Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Quotes and the closed list of five equipment types match art. IV.4-18. The cross-referenced art. IV.4-7 and follow-on arts. IV.4-19 (load halving, 80 kg + 40 kg per person, inspections) and IV.4-20 (manned controls, communication, evacuation) were read; they are separate requirements with their own records and do not change this claim."
+    },
+    {
+      "propositionId": "lk-4c6205c1-bdc3-464b-b49f-d11038bdad71",
+      "inputSha256": "7685062a6b7d1a215cf7d2bddfb9cb4905b003c343df7aee15534458fba2e450",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. V.7-37 (same chapter VIII) provides that the derogations of art. V.7-36 are granted by the Minister or a delegated official, after examination and advice of the inspection official; absent advice within two months of the employer's request the advice is deemed favourable. The proposition presents the temporary exceedance under art. V.7-36 as something the employer may do on its own when the conditions are met, omitting the required ministerial grant.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add to the V.7-36 exception and to the title: the temporary exceedance needs a derogation granted by the Minister (or delegated official) on the employer's request, after the inspection official's examination and advice, which is deemed favourable if not given within two months (art. V.7-37); cite passage p-2954f39d25da54c43360fa0f.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The conditions array carries only art. V.7-35 c). The cumulative conditions a) risk assessment shows exceedance, b) state-of-the-art measures, d) workplace characteristics considered and e) employer demonstrates continued protection (for MRI after Committee and occupational-physician advice, including following the manufacturer's instructions) appear only in the title; art. V.7-36 has its own a)-d) defining 'duly justified'. Both derogations also leave art. V.7-20 first and second paragraphs (eliminate or minimise risks) unaffected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4", "e6"],
+          "proposedCorrection": "List the cumulative conditions of each article as separate condition entries (AND), and add that art. V.7-20 first and second paragraphs continue to apply.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2175cde744b6616878dcd56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f97956f725232fc3d8f65fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90d20c35be80af78a04b91f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2954f39d25da54c43360fa0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7685062a6b7d1a215cf7d2bddfb9cb4905b003c343df7aee15534458fba2e450",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code applies to construction employers; the MRI derogation is health-sector only and the art. V.7-36 derogation could in principle concern a construction activity but is rare.",
+        "blind": true
+      },
+      "notes": "Quotes accurate; the omission of the ministerial grant under art. V.7-37 makes the V.7-36 limb read as a self-assessed permission."
+    },
+    {
+      "propositionId": "lk-4d1422fa-92ac-416a-a0fb-445c7785f71a",
+      "inputSha256": "73cf795efa1112631d3b75e10ab1cbb196741855ceb0b7a77a695af96003bb25",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1591d68ced679aa4a32096de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9943f9e33ac142e84b1d08c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcd5d9a2408ce51ce39e7fc0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f41e77e2e5a06582e4e4022",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6831bb8afe0e423d842ef7d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "73cf795efa1112631d3b75e10ab1cbb196741855ceb0b7a77a695af96003bb25",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. V.4-2, 4 defines caisson work as work forming a temporary or mobile construction site under the royal decree of 25 January 2001, so the prohibitions apply to construction companies doing such work.",
+        "blind": true
+      },
+      "notes": "Thresholds, units (relative overpressure, hPa) and the oxygen-decompression condition match arts. V.4-33 to V.4-35; no derogation found in the context read. Limitation calling it atypical is fair, though caisson work is by definition a construction-site activity."
+    },
+    {
+      "propositionId": "lk-508790c3-7860-4377-9722-3f9153c89885",
+      "inputSha256": "c866aa0f79c025604d041985f89e1f245281cb67b3b8cb8d0cc314d31fb1bc7b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-818c397d8c9ac8c17f1b3bec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71613ce231c6d52be6bc8a9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5db541d3f0ffbe0da0eb445f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c866aa0f79c025604d041985f89e1f245281cb67b3b8cb8d0cc314d31fb1bc7b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Hand-arm and whole-body vibration from construction tools and machines falls under book V title 3, which applies to construction employers.",
+        "blind": true
+      },
+      "notes": "Matches art. V.3-10 paragraphs one to three, including the reference to art. I.2-8 and measures under arts. V.3-11 to V.3-15."
+    },
+    {
+      "propositionId": "lk-53666ff2-4454-418c-b35d-6b8daaec7ab3",
+      "inputSha256": "82a0118eb32d28124598abee797213d7b421ed76d221d6187d0505c7a1a89a0c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8278b678beccb208c1450c82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ba31352a92026ecc92064bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4705cd0108a32262badd82c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "82a0118eb32d28124598abee797213d7b421ed76d221d6187d0505c7a1a89a0c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers use hazardous chemical agents (cement, solvents, dusts), so the book VI title 1 definitions apply to them.",
+        "blind": true
+      },
+      "notes": "Definitions 1 a) and b), 4 and 5 rendered faithfully; remaining definitions summarised in the title only. Text as amended by the royal decree of 12 May 2024."
+    },
+    {
+      "propositionId": "lk-54f4b069-3d78-4469-9102-41972e11137d",
+      "inputSha256": "9b317e1f6fc51ffefea623c20907bbd82faa8ff78393c341c2f04d37cd144762",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. II.7-1 provides that, for chapters II and III of title 7 (art. II.7-14 is in chapter III), 'Committee' means the Committee for prevention and protection at work, failing that the trade-union delegation, and failing that the workers themselves (art. 53 of the Act). Most of Flie's small construction companies have no Committee, so the proposition should say who receives the information there.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition or limitation: where there is no Committee, the information and documents go to the trade-union delegation or, failing that, to the workers themselves (art. II.7-1).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd2d47ec839356acea57a277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acb2236d09b7a1af657c912a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74040975901dc7702be41707",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annex II.1-1 of the Code (content of the documentation) not located as a separate passage; already recorded as unread in the proposition."
+      ],
+      "attestation": {
+        "propositionSha256": "9b317e1f6fc51ffefea623c20907bbd82faa8ff78393c341c2f04d37cd144762",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. II.7-14 binds every employer, with the Committee replaced by the union delegation or the workers in smaller companies (art. II.7-1).",
+        "blind": true
+      },
+      "notes": "Quotes accurate; obligations of paragraphs one, two and seven modelled, the others are noted as not modelled."
+    },
+    {
+      "propositionId": "lk-54fc6ccb-432f-4d37-99c2-a732d1907d5c",
+      "inputSha256": "10688aa2483d2ff2e6076ae3a6674f48b7cbba8cf077f7b38c020d39704776da",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-52b4b70f4b424d40d8ae5f20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74f98f713ffc024c54ecc825",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ed318a9d5176aa2b5bbddcc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "10688aa2483d2ff2e6076ae3a6674f48b7cbba8cf077f7b38c020d39704776da",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. I.2-7 is a general obligation of every employer under the Code, including construction employers.",
+        "blind": true
+      },
+      "notes": "Three levels, the ordering of measure groups and the non-exhaustive ('inzonderheid') list of twelve subjects match art. I.2-7; the conditions entry lists only some subjects but the title covers all."
+    },
+    {
+      "propositionId": "lk-596ddd81-42fc-413a-a5eb-8be6d5c9a4a0",
+      "inputSha256": "8a1fe6f01f60681579b1cc9cbefae97c97e42b78cb1c84a20104d44d121fac4c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7aa667c3891ce2f03ff36d5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08939359fab45105504963f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-586aedd184404671b4ca56d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8a1fe6f01f60681579b1cc9cbefae97c97e42b78cb1c84a20104d44d121fac4c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. III.1-1 excludes temporary or mobile construction sites from title 1 of book III, so the rule applies only to a construction company's own premises (office, depot), as the proposition states.",
+        "blind": true
+      },
+      "notes": "Values 2.5 m, 10 m3 and 2 m2 and the four cumulative derogation conditions (2 as replaced by the royal decree of 12 May 2024) match art. III.1-6. Scope exclusion in art. III.1-1 checked."
+    },
+    {
+      "propositionId": "lk-5a54ee82-ea3f-4abd-84bc-c5e91295acef",
+      "inputSha256": "1564513f4cfceb9fcc2d1a47f52285ffdaf9740c73a3410f8ff69f5c78ed47e9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2bc56a4678c7a4ddad668b87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02f4c17538c6c8b77e1c22bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cfe9c14aabf729fa24e4957",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d093796284f50da968b942a7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1564513f4cfceb9fcc2d1a47f52285ffdaf9740c73a3410f8ff69f5c78ed47e9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers store and use CLP-classified products on sites and in depots; book III title 6 signage applies to them.",
+        "blind": true
+      },
+      "notes": "Arts. III.6-10 and III.6-11 rendered faithfully, including the short-duration/changing-contents exception and the individual-package labelling exception for stores; annex III.6-2 unread, as recorded."
+    },
+    {
+      "propositionId": "lk-5acec25c-a2d7-477d-8250-22e5d80bdad7",
+      "inputSha256": "8b49f03fcb17b0f2cafb3b5e9261f1b902e04b4108f996ffe1f01a41b474b2f7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-720d37d457b8b0831c968c54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b108a010cc7267351f2e023",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c33ed672907d4facd451a5e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8b49f03fcb17b0f2cafb3b5e9261f1b902e04b4108f996ffe1f01a41b474b2f7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Outdoor construction work exposes workers to climatic heat and cold, so the thermal risk analysis of art. V.1-1 applies to construction employers.",
+        "blind": true
+      },
+      "notes": "The eight factors and workload classes (W, continuous 8-hour work) match art. V.1-1 para. 1; the cited passage also contains art. IV.5-19, which is not part of the claim. The following paragraph (seasonal variation, measurement methods after advice and Committee agreement) is acknowledged in limitations."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.8,
+      "detail": "run once by the orchestrator at 1d69acce052f6e38e4627fe563cc1c7e3ec144aa for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.3,
+      "detail": "run once by the orchestrator at 1d69acce052f6e38e4627fe563cc1c7e3ec144aa for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

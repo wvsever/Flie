@@ -1,0 +1,464 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-ae5cbf9db565cab96bd1c202",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-ae5c-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "de19b881579495a241ba831ad63cd6f099a7acdd",
+  "startedAt": "2026-12-10T23:47:52Z",
+  "completedAt": "2026-12-10T23:49:33Z",
+  "assigned": [
+    "lk-1fa9d88c-d368-4d76-b1ba-3a1b01dc88aa",
+    "lk-43246147-c5d2-4f78-bd91-ed50c6db27ca",
+    "lk-4954f3a4-6923-4429-90c3-ab96391da3b5",
+    "lk-72747e17-681b-444b-afae-a33dd8e23edc",
+    "lk-9de34325-7eaf-4a0b-8af3-506b18cb2e9f",
+    "lk-abd95904-7ee4-47cf-905d-4169aba39be0",
+    "lk-ad315efe-6d5d-4c45-8f11-c0b0ccc73672",
+    "lk-b8c62e17-d86d-4673-86d4-9ed69327d93c",
+    "lk-bf226084-6a40-4352-97fa-36af425ea03b",
+    "lk-f7450113-cb4c-443b-9d7c-2c2876403ca5"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1fa9d88c-d368-4d76-b1ba-3a1b01dc88aa",
+      "inputSha256": "5e4fd2ca01eee499c36336f0df80a7a177dfe4c8554051849519ef95707ad825",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions is empty although art. 54, § 7 (p-2972ee5f2782dd611601d0cd: 'De in dit artikel bedoelde hoofdelijke aansprakelijkheid ... is niet van toepassing') and art. 58 (natural-person principal for purely private purposes, 'De artikelen 54 en 55 zijn niet van toepassing') reach the whole of article 54, including the § 8 chain liability. Separate propositions cover them and the limitations disclaim empty arrays, so this is not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a cross-reference exception: art. 54, § 7 and art. 58 also limit the § 8 liability (see their separate propositions).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The text names the trigger for moving up the chain as failure by 'de in het tweede lid vermelde aannemer' (the contractor that engaged the defaulting subcontractor) to pay within thirty days after service of a dwangbevel; 'the contractor concerned' generalises this to each later step, which the text does not expressly say.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Say: applied to earlier-stage contractors and last to the principal when the contractor referred to in § 8, second paragraph, has failed to pay within thirty days after service of a writ of execution; whether the same trigger applies at each further step is not stated.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2972ee5f2782dd611601d0cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db38d9a6a5ee242177fc6071",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5e4fd2ca01eee499c36336f0df80a7a177dfe4c8554051849519ef95707ad825",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "FisconetPlus consolidated recovery code text; Flie's company acts as contractor or subcontractor in article 53 works, so this rule reaches it.",
+        "blind": true
+      },
+      "notes": "Faithful to § 8. Two minor completeness/precision points only."
+    },
+    {
+      "propositionId": "lk-43246147-c5d2-4f78-bd91-ed50c6db27ca",
+      "inputSha256": "db43a5f072827069f981790a0dba9b62858f984d45fb260e8ffbffc5a180e829",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c239040729e2b95b2c9be4ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-367d1b5ba568b7eb4d93d588",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08b87a9e9be09a817c70876d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "db43a5f072827069f981790a0dba9b62858f984d45fb260e8ffbffc5a180e829",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "RD 27-12-2007 implements the social-security chain withholding that applies to construction contractors and subcontractors requesting a refund.",
+        "blind": true
+      },
+      "notes": "Faithful to RD 27-12-2007 art. 25, § 2; term reference to § 1 correct. Actor is RSZ; relevant to the company as refund requester."
+    },
+    {
+      "propositionId": "lk-4954f3a4-6923-4429-90c3-ab96391da3b5",
+      "inputSha256": "c4065132ac6b66b642115d634d3efd2aedde79b297d2f8899c5ad1d2896452d7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The historical validity window is not stated in the claims: art. 43 of the decree sets entry into force on 1 January 2008 (with exceptions not affecting arts. 20-22), and the limitation records repeal of KB/WIB 92 arts. 207-209 from 1 January 2020. Also KB/WIB 92 art. 209, § 3 (receiver notifies use of the amount, p-39545a52db508118056192e9) is not summarised.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing: applied from 1 January 2008 (RD 27-12-2007 art. 43) until the repeal of KB/WIB 92 arts. 207-209 on 1 January 2020.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-afa8aedf26663a8db348c936",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d07bbd445e2ccfcaf7eae58f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91cc5fa85dbcef46cd323464",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a58ee9a241d0e336461f9c4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eba5bf61355d7d25f421031b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39545a52db508118056192e9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c4065132ac6b66b642115d634d3efd2aedde79b297d2f8899c5ad1d2896452d7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical KB/WIB 92 modalities repealed from 1 January 2020; relevant only for past withholdings of a construction contractor.",
+        "blind": true
+      },
+      "notes": "Historical amendment correctly summarised and flagged as not current law."
+    },
+    {
+      "propositionId": "lk-72747e17-681b-444b-afae-a33dd8e23edc",
+      "inputSha256": "ae0f17a4acd96abcc5d449acf45f8a9f647d9a324b95f2034a26477041814379",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ae0f17a4acd96abcc5d449acf45f8a9f647d9a324b95f2034a26477041814379",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "FisconetPlus consolidated recovery code text; Flie's company acts as contractor or subcontractor in article 53 works, so this rule reaches it.",
+        "blind": true
+      },
+      "notes": "Faithful to art. 55, § 5; VAT basis of the 7,143 euro threshold correctly left open with guidance labelled as guidance."
+    },
+    {
+      "propositionId": "lk-9de34325-7eaf-4a0b-8af3-506b18cb2e9f",
+      "inputSha256": "3686b0b31f7e472d8f952adb2e2acc091c892c8a4729551fcdef49974bbca114",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-09cd636441a49a7fcd17daae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0efd8e5d3aecc5d521db4e14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3686b0b31f7e472d8f952adb2e2acc091c892c8a4729551fcdef49974bbca114",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "FisconetPlus consolidated recovery code text; Flie's company acts as contractor or subcontractor in article 53 works, so this rule reaches it.",
+        "blind": true
+      },
+      "notes": "Faithful to art. 55, §§ 1-3; modalities by royal decree correctly referenced as limitation."
+    },
+    {
+      "propositionId": "lk-abd95904-7ee4-47cf-905d-4169aba39be0",
+      "inputSha256": "e0436c47fe2952471b7bf9633c4b23274e1339f4cf518c49ad018e15d907ed07",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-82386ce7af8b966824855dbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54dfe4105857b24085801843",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e0436c47fe2952471b7bf9633c4b23274e1339f4cf518c49ad018e15d907ed07",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "FisconetPlus consolidated recovery code text; Flie's company acts as contractor or subcontractor in article 53 works, so this rule reaches it.",
+        "blind": true
+      },
+      "notes": "Faithful to art. 58; mixed-use limit correctly left open; RSZ guidance labelled as not law."
+    },
+    {
+      "propositionId": "lk-ad315efe-6d5d-4c45-8f11-c0b0ccc73672",
+      "inputSha256": "9d0ab784912e65fe316a887738187018eabbce14e31f1b8a446893928179734f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09cd636441a49a7fcd17daae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0efd8e5d3aecc5d521db4e14",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9d0ab784912e65fe316a887738187018eabbce14e31f1b8a446893928179734f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "FisconetPlus consolidated recovery code text; Flie's company acts as contractor or subcontractor in article 53 works, so this rule reaches it.",
+        "blind": true
+      },
+      "notes": "Faithful to art. 55, § 4, both paragraphs; the two consequences share one trigger and are acceptable together."
+    },
+    {
+      "propositionId": "lk-b8c62e17-d86d-4673-86d4-9ed69327d93c",
+      "inputSha256": "8e9df243ce54eb28004224828cbf5f49be1ffe0ac0cad4b8cc5eb8c1649c569b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8b1b19126d574efa3707e54d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5998899fe58a59894274c8f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c321c4a3656fc2aa98f03ac8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1155ca601a8191ea7a48d4f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0ba965b5ddf336a82b0af03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d22328da3ac76e998785adc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee3900eb7aca95b2eaf67fd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2972ee5f2782dd611601d0cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db38d9a6a5ee242177fc6071",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb3b7b39b51fa15c5cb201df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8e9df243ce54eb28004224828cbf5f49be1ffe0ac0cad4b8cc5eb8c1649c569b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "FisconetPlus consolidated recovery code text; Flie's company acts as contractor or subcontractor in article 53 works, so this rule reaches it.",
+        "blind": true
+      },
+      "notes": "Faithful to art. 54, §§ 1-7 as amended by the Act of 10 February 2026 (Civil Code reference only); 35% cap, VAT basis and exceptions correctly evidenced."
+    },
+    {
+      "propositionId": "lk-bf226084-6a40-4352-97fa-36af425ea03b",
+      "inputSha256": "793fb472f421682837f270f462436dc4cab7fcc675cd2ed0dd2868534e8ad42b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d6e0acba46cb3ad2b05c47d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bce7cf4f3abf43d13f95723",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "793fb472f421682837f270f462436dc4cab7fcc675cd2ed0dd2868534e8ad42b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "FisconetPlus consolidated recovery code text; Flie's company acts as contractor or subcontractor in article 53 works, so this rule reaches it.",
+        "blind": true
+      },
+      "notes": "Faithful to art. 53, 5° and the carve-outs; the chapeau 'Voor de toepassing van de artikelen 54 tot 59' was checked in the archived HTML."
+    },
+    {
+      "propositionId": "lk-f7450113-cb4c-443b-9d7c-2c2876403ca5",
+      "inputSha256": "42bfcc313b2aa720ef61a2ad9003d701fc76b0adca320b1d16c318dfccaddd52",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ee3900eb7aca95b2eaf67fd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2972ee5f2782dd611601d0cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db38d9a6a5ee242177fc6071",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "42bfcc313b2aa720ef61a2ad9003d701fc76b0adca320b1d16c318dfccaddd52",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "FisconetPlus consolidated recovery code text; Flie's company acts as contractor or subcontractor in article 53 works, so this rule reaches it.",
+        "blind": true
+      },
+      "notes": "Faithful to art. 54, § 7; the open meaning of 'reeds is toegepast' and the reverse 65% rule are kept as limitations."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

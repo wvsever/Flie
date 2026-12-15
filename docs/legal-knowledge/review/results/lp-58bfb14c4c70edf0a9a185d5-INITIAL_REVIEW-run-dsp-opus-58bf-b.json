@@ -1,0 +1,529 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-58bfb14c4c70edf0a9a185d5",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-dsp-opus-58bf-b",
+    "assignedBy": "run-dsp-orchestrator"
+  },
+  "baseCommit": "7c1b6a4436f51d42b11f1efc8cff1be3aecce583",
+  "startedAt": "2026-12-10T22:10:01Z",
+  "completedAt": "2026-12-10T22:15:07Z",
+  "assigned": [
+    "lk-18d6ecc4-a4b1-46d6-88ed-4e20bac44ab5",
+    "lk-25478b45-b3e3-40ce-863f-ba4dc70600d4",
+    "lk-28c98d0c-bf64-4ad4-bb12-ae4cd5d4982b",
+    "lk-3c374592-bc38-49e6-9eae-af017b6f48fb",
+    "lk-7eced298-a7ee-4563-9c9b-90737e9a874b",
+    "lk-8498a857-c309-4ebe-b2f5-ce053465220c",
+    "lk-8693455c-f216-411c-9362-330f6889ca1c",
+    "lk-92eeb115-b4e7-4a1d-93b5-89c77cdeeab7",
+    "lk-cdb67d81-013f-4928-8e3b-257ff1e01b24",
+    "lk-e111bca8-51d5-480d-8487-3f92342bf663",
+    "lk-e64aaa5c-f639-4112-95ba-3dfbb6b00583",
+    "lk-f77f992a-00de-4954-9c34-d1fced6402c0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-f77f992a-00de-4954-9c34-d1fced6402c0",
+      "inputSha256": "225b8ac25c1b3d529150320d801d053245823fc7a8e4ae56a642e8a57f14bae0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/title",
+          "explanation": "Title and action say the judge 'is not bound by the advice'; art. 962 last paragraph says the judge is not obliged to follow it 'indien het strijdig is met zijn overtuiging'. The paraphrase is acceptable but drops the stated reference to the judge's conviction.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Optionally: 'the judge need not follow the advice where it conflicts with the judge's conviction'."
+        }
+      ],
+      "passages": [
+        { "passageId": "p-072bd34ae6a6f344e5782bc2", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-84038bcf1f0316606954abf6", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-fbcaab14f5e4102dae60f90c", "outcome": "CONTEXT_ONLY" }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Case law on judicial expertise (none archived)"],
+      "attestation": {
+        "propositionSha256": "225b8ac25c1b3d529150320d801d053245823fc7a8e4ae56a642e8a57f14bae0",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 962 governs court-ordered expertise in civil disputes, which a Belgian construction company meets in defect and neighbour disputes.",
+        "blind": true
+      },
+      "notes": "All four quoted sentences match p-072bd34a; modality 'kan' kept; agreed-expert, mission and non-binding rules correctly stated; procedure arts. 963 ff. correctly flagged as not researched."
+    },
+    {
+      "propositionId": "lk-e64aaa5c-f639-4112-95ba-3dfbb6b00583",
+      "inputSha256": "749134c038288b9329ffda160d7ca76977423acba03eb863d23e8e50487e335c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Action says 'only a default judgment challenged by the defaulting party is suspended'. Art. 1397 first paragraph lets statutory exceptions and a specially reasoned decision of the judge (of the judge's own motion or on request) exclude provisional enforcement of any final judgment, and Part V itself lists statutory cases where opposition and appeal suspend enforcement (art. 1399, p-f794589b30d03c3556a46ae1) and lets the appeal court be asked for provisional enforcement the first judge excluded (art. 1401). 'Only' contradicts the proposition's own conditions field and would hide that a specific judgment may not be provisionally enforceable. The title's second clause (default judgments) also drops its own saving clause ('behoudens de uitzonderingen ... tenzij de rechter ... anders beveelt en onverminderd artikel 1414'), which e2 omits by starting mid-sentence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Action: 'As a rule a final judgment can be enforced pending appeal unless a statutory exception applies or the judge excluded it by a specially reasoned decision; as a rule opposition or appeal by the defaulting party suspends enforcement of a default judgment, subject to the same exceptions; judgments before deciding, including provisional measures, are provisionally enforceable by law.' Quote e2 from 'Behoudens de uitzonderingen' and note arts. 1399-1402 (archived) as the statutory exceptions/appeal rules to research.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation states as fact that the rule was introduced by the Act of 19 October 2015 and that its art. 50 'ties it to the date the case was brought'. That Act is not archived; the archived art. 1397 annotation names only the Act of 6 July 2017 (art. 155, in force 3 August 2017), which replaced the article, and its transitional rules were not read either. The content of art. 50 is therefore unsupported.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say that the archived text carries the 6 July 2017 replacement, that neighbouring arts. 1398-1401 carry the annotation 'Overgangsbepalingen: art. 50, L2' of the Act of 19 October 2015, and that neither act's transitional provisions were read; list both acts as unread.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "'Art. 1414 (Part V) was not read' although it is archived (p-235ca1f66dee30975cf5f725): every judgment, even one not enforceable notwithstanding opposition or appeal, authorises conservatory attachment unless decided otherwise. This is what 'onverminderd artikel 1414' preserves.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the limitation with a one-line statement of art. 1414 cited to p-235ca1f66dee30975cf5f725, or keep it as context."
+        }
+      ],
+      "passages": [
+        { "passageId": "p-fd35d0e7eedc01aa60075ad3", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-a129f637d0360debb59a1f17", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-0750e28bedc8f7845fbf4c77", "outcome": "CONTEXT_ONLY" }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 19 October 2015 (art. 50 transitional provisions) - not archived",
+        "Act of 6 July 2017 (transitional provisions) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "749134c038288b9329ffda160d7ca76977423acba03eb863d23e8e50487e335c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Provisional enforceability of judgments applies to a Belgian construction company as party to civil proceedings, e.g. a judgment ordering works to stop.",
+        "blind": true
+      },
+      "notes": "Quotes match; title first clause correct; action overstates exclusivity of the default-judgment suspension. Also read arts. 1399-1402 and 1414."
+    },
+    {
+      "propositionId": "lk-e111bca8-51d5-480d-8487-3f92342bf663",
+      "inputSha256": "6efeb6b7a4cc67e949714d3e5ab9f3c691540e541cfa8469b2dcf9526f4b25eb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The art. 55 extension (defendant without domicile, residence or elected domicile in Belgium) cites e2, but e2 quotes only 'De termijn van dagvaarding bedraagt ten minste twee dagen.'; the extension sentence is in the cited passage but not in any quotation. The limitation also misdescribes this as a quotation 'cut before the word België'. The U+FFFD in 'Belgi�' is a known extraction artefact and other propositions quote through such characters.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add an evidence quote of the second sentence of art. 1035 second paragraph (up to 'gekozen woonplaats in Belgi' or including the artefact) and cite it from the exception; correct the limitation's wording. Optionally add 'or the judge who replaces the president' to the title."
+        }
+      ],
+      "passages": [
+        { "passageId": "p-bfa2eb848fbf54e4845afb8e", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-eed58f508e168f256ecbd6a4", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-585fdd5438c74dcc9be491ad", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-5005dfeeb5f4cd44d3bc4ee4", "outcome": "CONTEXT_ONLY" }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Judicial Code Part I (arts. 52-55: computation of periods and extension for defendants abroad) - not archived",
+        "Judicial Code Part III (art. 584: competence of the president in kort geding) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "6efeb6b7a4cc67e949714d3e5ab9f3c691540e541cfa8469b2dcf9526f4b25eb",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Interim proceedings are commonly brought against or by construction companies (neighbour nuisance, stop of works); the proposition is context only for Flie.",
+        "blind": true
+      },
+      "notes": "Two-day minimum, president's permission in urgent cases and holiday/day-to-day/hour-to-hour summons correctly stated; the proposition rightly refuses to compute dates."
+    },
+    {
+      "propositionId": "lk-cdb67d81-013f-4928-8e3b-257ff1e01b24",
+      "inputSha256": "c5a56e5f6bcde7059573239681f65a8f49a8a892f7afe6df45e3444c48b15988",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/limitations/2",
+          "explanation": "The statement that contested forfeiture is decided by the attachment judge is a reading about Part V not cited to any passage; it is hedged ('was not researched') and changes no behaviour.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "None required; cite a Part V passage when that procedure is researched."
+        }
+      ],
+      "passages": [
+        { "passageId": "p-f3af61ceb2e9036af203fc84", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-996e6e73c6afcb1c18c1b4c3", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-216a2d55024eb536949cb6d5", "outcome": "CONTEXT_ONLY" }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c5a56e5f6bcde7059573239681f65a8f49a8a892f7afe6df45e3444c48b15988",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company may owe or obtain penalty payments under civil orders.",
+        "blind": true
+      },
+      "notes": "Quote and title match art. 1385quater first paragraph; second paragraph (labour courts) correctly excluded."
+    },
+    {
+      "propositionId": "lk-92eeb115-b4e7-4a1d-93b5-89c77cdeeab7",
+      "inputSha256": "4eea54185d670d660a3d971b4981ec4c830e1c2b3b0803da46e95eec1c5d2eeb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "'Can be enforced immediately' renders 'uitvoerbaar bij voorraad' (provisionally enforceable). The text does not say enforcement needs no prior step; art. 1041 (archived, p-b2dc31030d8d320192a31b17) provides enforcement on the minute only 'bij uiterste noodzaak' on the judge's order, which implies the ordinary route runs through the engrossed order, and art. 1398 puts provisional enforcement at the enforcing party's risk. Neither is mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use 'is provisionally enforceable notwithstanding opposition or appeal' and add a limitation naming art. 1041 (enforcement on the minute in extreme necessity) and art. 1398 (risk of the enforcing party)."
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The meaning given to 'brengen geen nadeel toe aan de zaak zelf' (does not bind the merits court) is a doctrinal reading stated as fact; no source for it was read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mark it as the reviewer's/author's reading, not quoted law."
+        }
+      ],
+      "passages": [
+        { "passageId": "p-b0cba1bbc06cd0444b7e0cd0", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-72fb32cb4cedcd9a28f229d1", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-35b17bfc1c9be05b33a5379c", "outcome": "CONTEXT_ONLY" }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Judicial Code Part III (art. 584: conditions for interim relief) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "4eea54185d670d660a3d971b4981ec4c830e1c2b3b0803da46e95eec1c5d2eeb",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Interim orders (e.g. to stop works) are a common construction-dispute outcome binding the company.",
+        "blind": true
+      },
+      "notes": "Quote matches art. 1039 first paragraph; security only if ordered correctly stated; Part III limitation correct."
+    },
+    {
+      "propositionId": "lk-8693455c-f216-411c-9362-330f6889ca1c",
+      "inputSha256": "d514da9dea2d744137eef621a544ddf7552fb832a32f28c7b1e4c9b82b69b090",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The statement that art. 1385bis implements the Benelux Uniform Law and that the Benelux Court's interpretation binds Belgian courts rests on texts not archived (Benelux Convention of 26 November 1973, Benelux Court treaty/case law); it is stated as fact without a source.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State it as unverified background ('reported to implement ...; not archived') and list the Benelux Convention and Benelux Court case law as unread sources."
+        }
+      ],
+      "passages": [
+        { "passageId": "p-650382d9c8dcdd892f8e90f0", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-deb3f66fd3085c148f3391c8", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-996e6e73c6afcb1c18c1b4c3", "outcome": "CONTEXT_ONLY" }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Benelux Convention on penalty payments (Uniform Law) of 26 November 1973 - not archived",
+        "Benelux Court of Justice case law on penalty payments - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "d514da9dea2d744137eef621a544ddf7552fb832a32f28c7b1e4c9b82b69b090",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Penalty payments attach to orders to do or stop works against a construction company; the money-order exclusion matters for invoice disputes.",
+        "blind": true
+      },
+      "notes": "Quotes match; 'kan' modality, party-request condition, 2018 trade-secret addition (in force 24-08-2018), both exclusions and first claim on opposition/appeal correct."
+    },
+    {
+      "propositionId": "lk-8498a857-c309-4ebe-b2f5-ce053465220c",
+      "inputSha256": "7b948706be37d645809b482da1db0654115bc18d331b98dce382beeaff1259b4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 1385octies states a limitation rule ('verjaart'), not a duty to enforce within six months. Phrasing the action as 'Enforce ... within six months' omits interruption (governed by general law, as the limitation notes), so a restarted period could be misread as expired.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Action: 'A forfeited penalty becomes time-barred six months after the day it was forfeited, subject to suspension (and to interruption under general limitation law, not researched).'"
+        }
+      ],
+      "passages": [
+        { "passageId": "p-17b4119259f1307a527ab065", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-be72bf2adcb9fa1ff446e2c5", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-7cad7c1b9119b0afd15bdd14", "outcome": "CONTEXT_ONLY" }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Old Civil Code arts. 2242 et seq. (interruption of limitation) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "7b948706be37d645809b482da1db0654115bc18d331b98dce382beeaff1259b4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Limitation of forfeited penalties affects a construction company's exposure or recovery under orders with penalty payments.",
+        "blind": true
+      },
+      "notes": "Six months, both suspension grounds and the per-forfeiture start (correctly flagged as a reading) are accurate."
+    },
+    {
+      "propositionId": "lk-7eced298-a7ee-4563-9c9b-90737e9a874b",
+      "inputSha256": "23a10b1b92c3777bd07fe792809170213b47bc3c3bbb4641aa2b6306974e5b4b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "Timing says forfeiture starts 'at the earliest on service, or after the period the judge fixed, whichever the decision provides'. The two rules are cumulative: art. 1385bis third paragraph bars forfeiture before service in every case, and the fourth paragraph lets the judge add a further delay. A decision cannot replace the service requirement by a period, so 'or ... whichever the decision provides' misstates the logic and could make exposure appear to accrue on an unserved decision once a grace period ends. The action field states it correctly ('nor').",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Timing: 'No forfeiture before service of the decision; where the judge set a period, also not before that period has run (its starting point is whatever the decision states).'",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "'Service means formal service by a bailiff under the Judicial Code' is stated as fact, but the definition of betekening (art. 32, Judicial Code Part I) is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that the definition is in Part I (not archived) and list it as unread."
+        }
+      ],
+      "passages": [
+        { "passageId": "p-650382d9c8dcdd892f8e90f0", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-deb3f66fd3085c148f3391c8", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-996e6e73c6afcb1c18c1b4c3", "outcome": "CONTEXT_ONLY" }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Judicial Code Part I (art. 32: definition of betekening) - not archived"],
+      "attestation": {
+        "propositionSha256": "23a10b1b92c3777bd07fe792809170213b47bc3c3bbb4641aa2b6306974e5b4b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The start of penalty exposure under an order against a construction company depends on service and any grace period.",
+        "blind": true
+      },
+      "notes": "Title, action and quotes are correct; only the timing field's 'or/whichever' is wrong."
+    },
+    {
+      "propositionId": "lk-3c374592-bc38-49e6-9eae-af017b6f48fb",
+      "inputSha256": "97c0eaeed59d4bf88131839045095c128b0213599e356d4ef752c30c12be3855",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "'Since 1 September 2018 bankruptcy is governed by Book XX of the Code of Economic Law' is not supported by the archive: the archived Code of Economic Law (economic-law-code-2013, p-058b182b72b84a3746ae4360) annotates Book XX's provisions with the Act of 11 August 2017 / Act of 15 April 2018, in force 1 May 2018.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace '1 September 2018' with '1 May 2018 (annotation of art. XX.1 in the archived Code of Economic Law, p-058b182b72b84a3746ae4360)', or drop the date.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        { "passageId": "p-92455d35ab4fd34475e5cdae", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-216a2d55024eb536949cb6d5", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-be72bf2adcb9fa1ff446e2c5", "outcome": "CONTEXT_ONLY" }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "97c0eaeed59d4bf88131839045095c128b0213599e356d4ef752c30c12be3855",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Insolvency of a subcontractor, client or the company itself affects penalty exposure in construction disputes.",
+        "blind": true
+      },
+      "notes": "Both quotes and the title match art. 1385sexies; the open question on judicial reorganisation is correctly left open."
+    },
+    {
+      "propositionId": "lk-28c98d0c-bf64-4ad4-bb12-ae4cd5d4982b",
+      "inputSha256": "6641822730d01c0b8833c1a4982238b5b4e6f42be75cd69371f78639f50cc09a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        { "passageId": "p-996e6e73c6afcb1c18c1b4c3", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-650382d9c8dcdd892f8e90f0", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-f3af61ceb2e9036af203fc84", "outcome": "CONTEXT_ONLY" }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6641822730d01c0b8833c1a4982238b5b4e6f42be75cd69371f78639f50cc09a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The form and ceiling of a penalty set against a construction company determine its exposure.",
+        "blind": true
+      },
+      "notes": "Three forms and the optional ceiling for the last two match art. 1385ter exactly; 'kan' kept; no default assumed."
+    },
+    {
+      "propositionId": "lk-25478b45-b3e3-40ce-863f-ba4dc70600d4",
+      "inputSha256": "060e8c37e72d2da72b38b3a58db567f373ad5918f21897aef97f30a08d51e262",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The consignment chapter (Hoofdstuk IV, Kantonnement) runs from art. 1403 to art. 1407bis; art. 1408 opens Hoofdstuk V on goods exempt from attachment, so 'arts. 1403 to 1408' is wrong. These articles are archived; art. 1404 (a debtor ordered by an enforceable decision under opposition or appeal may consign) and art. 1406 (the merits judge may exclude consignment) bear directly on art. 1398. The limitations also omit the annotation 'Overgangsbepalingen: art. 50, L2' (Act of 19 October 2015) on art. 1398, whose transitional rule was not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Write 'arts. 1403 to 1407bis'; cite arts. 1404 and 1406 (p-8e8abaf6ebf1175378d4f49d, p-2fbd8aac170c83874931c372) or say they were not used; add that the 2015 transitional provision (art. 50) was not read."
+        }
+      ],
+      "passages": [
+        { "passageId": "p-0750e28bedc8f7845fbf4c77", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-fd35d0e7eedc01aa60075ad3", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-a45b286686901b8780d87c5a", "outcome": "CONTEXT_ONLY" }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Act of 19 October 2015 (art. 50 transitional provisions) - not archived"],
+      "attestation": {
+        "propositionSha256": "060e8c37e72d2da72b38b3a58db567f373ad5918f21897aef97f30a08d51e262",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company enforcing or suffering enforcement of a first-instance judgment bears or meets this risk.",
+        "blind": true
+      },
+      "notes": "Quotes and title match art. 1398; 'if later reversed' in the action is a fair reading and the extent of liability is correctly left open."
+    },
+    {
+      "propositionId": "lk-18d6ecc4-a4b1-46d6-88ed-4e20bac44ab5",
+      "inputSha256": "1e1dc9cf52e275598aba1b9e6f69523718f86c2fb5045ea7178bceba0d57495d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Action says 'Only the judge who imposed the penalty can cancel, suspend or reduce it ... on the ground of impossibility'. Art. 1385quinquies grants that judge the power ('kan'); it does not itself state exclusivity, and art. 1385septies (heirs) and 1385sexies (bankruptcy) give other routes that end or limit forfeiture. The third paragraph also says only 'de rechter', not the same judge. The title is accurate.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Action: 'The judge who imposed the penalty may, on the ordered party's claim, cancel, suspend or reduce it on the ground of impossibility (not for penalties forfeited before the impossibility); the party that obtained it may ask the judge for an additional or higher penalty on persistent non-compliance.'"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The third paragraph (increase on persistent non-compliance, inserted by the Act of 31 July 2020, in force 17 August 2020) has a different actor, trigger and consequence from the relief rule and is not an exception; it is independently amended.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Consider splitting the increase rule into its own proposition (kind 'reference' or 'financial')."
+        }
+      ],
+      "passages": [
+        { "passageId": "p-216a2d55024eb536949cb6d5", "outcome": "YIELDED_CLAIMS" },
+        { "passageId": "p-f3af61ceb2e9036af203fc84", "outcome": "CONTEXT_ONLY" },
+        { "passageId": "p-92455d35ab4fd34475e5cdae", "outcome": "CONTEXT_ONLY" }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 31 July 2020 (transitional effect of art. 37) - not archived",
+        "Case law on impossibility under art. 1385quinquies - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "1e1dc9cf52e275598aba1b9e6f69523718f86c2fb5045ea7178bceba0d57495d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company unable to comply (e.g. refused permit, access denied) faces this relief route under a penalty order.",
+        "blind": true
+      },
+      "notes": "Quotes, title, forfeited-before-impossibility exception and 17 August 2020 date correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 22,
+      "detail": "exit 0; warnings only (version-status notices), no errors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "6183 records, 61 edges: 0 error(s), 0 warning(s), 0 dependency cycle(s), 0 unresolved dependencies; register errors 0, warnings 0"
+    }
+  ],
+  "effort": { "toolCalls": 27 }
+}

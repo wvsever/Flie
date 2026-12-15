@@ -1,0 +1,1126 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-0110f9d6658633c159ed1343",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n53-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "722bdb39fbeff5df6d97530ca69db44e7c669a09",
+  "startedAt": "2026-12-11T05:15:13Z",
+  "completedAt": "2026-12-11T05:19:01Z",
+  "assigned": [
+    "lk-184a284d-0122-40b1-b4f1-5dfc6732683f",
+    "lk-23236fa4-f425-4b38-80bf-a78114252b06",
+    "lk-238ccbaf-e0d4-438e-9acf-1f46cb65a260",
+    "lk-7428c7a2-e2b5-4617-a3b3-e682f259aa9e",
+    "lk-7f4c1d20-2cb4-4051-acea-a329ebda6381",
+    "lk-8a7c12a0-3d7a-4ed9-b45a-2fd923f3a99b",
+    "lk-a5ed4a2c-5eb9-4acc-98b1-c959d9500ebb",
+    "lk-ab2fe062-e476-42d7-ac89-ef4c0911c429",
+    "lk-d068f894-2ae0-4532-91e4-256a26f1762c",
+    "lk-eaf26ee7-9cdc-4be7-9ac5-bbef39b8d1bc"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-184a284d-0122-40b1-b4f1-5dfc6732683f",
+      "inputSha256": "832f569a5491b7c09d62d3baa8eb7e66a4b3c9a388c64d1852821a50b160c8ed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "Art. 32 of the Act of 5 December 1968 (collective-agreements-act-1968, p-0bdd4ed71d11f396d4bbc92d, archived consolidated text, no amendment marker) says a royal decree declaring an agreement generally binding takes effect from the agreement's entry into force but never more than one year before the decree's publication. The decree of 6 September 2020 was published on 7 October 2020, so the general binding effect of the annexed agreement runs from its entry into force on 1 December 2019 (within the one-year limit), but the retroactive effect of arts. 1 and 10 from 1 January 2019 (art. 12 § 3) cannot be extended to non-signatory employers before 7 October 2019. The limitation says the binding-effect date was not verified from the Act, though the Act is archived. The limitation also has a doubled comma ('wording,, and').",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e9"],
+          "proposedCorrection": "Replace the unverified-date sentence: under art. 32 of the Act of 5 December 1968 (collective-agreements-act-1968 p-0bdd4ed71d11f396d4bbc92d; art. 31 p-577d811dd337a771f8867700 for the erga omnes effect) the decree, published 7 October 2020, binds all PC 124 employers from 1 December 2019; for arts. 1 and 10 (effect from 1 January 2019 in the agreement) the binding effect cannot run before 7 October 2019. Fix the doubled comma.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2ea7b7bdf00ece43f5a51340",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a53255fc3d1bd0c39471a5c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f1e22026bff8b2811e48e85",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e2cfa2094d9c720769c7c00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0ca026f5264d89acb617943",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b840e083428d4c78d360f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2e31b08ac953248532881dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e039303bf87e4359f6a75525",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47a0d51bd5e07fe4c6e6d87e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f225974f6fee2172acb7043b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "832f569a5491b7c09d62d3baa8eb7e66a4b3c9a388c64d1852821a50b160c8ed",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Each agreement's art. 1 scope clause covers employers of undertakings under Joint Committee 124 (construction) and their workers, so the rule applies to a Belgian PC 124 construction company, for the historical period stated.",
+        "blind": true
+      },
+      "notes": "Decree, annex heading, replacement clause and art. 12 §§ 2-3 match the archived Justel text. Later amendments verified: 2023 amending CAO 181686/CO/124 and its binding decree of 1 September 2024 are archived (mobility-day threshold changed to 30 000 km); the 2026 amendment 198496/CO/124 is archived as deposited text. One MINOR art. 32 timing point."
+    },
+    {
+      "propositionId": "lk-23236fa4-f425-4b38-80bf-a78114252b06",
+      "inputSha256": "fcf419ade0e64734b3a2c6405d7b9ddc5ab174a1d671094b95c917ecd4a07833",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-638e29f8862107375ff24e08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f7be50f40f1a0ddca275855",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c36695fa71be414be30c851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4cff17a2a082e1f1c296475",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afe74e8e30f4004fb79b57a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-150b85320014a83cf4898dfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cd0f8e16e414ccd4c827a74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24ff730dd2565320c7e476ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f75dff7ef885f5e110c7999e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4746db85f08f33c27ef4746f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67b327980df3f5b98664e477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-299fe52dcba03a63b09da961",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-410d04a0d55473da687e6bcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication date of the royal decree of 20 September 2012 (only relevant to the binding date of the 2011 agreement, which the proposition does not state)"
+      ],
+      "attestation": {
+        "propositionSha256": "fcf419ade0e64734b3a2c6405d7b9ddc5ab174a1d671094b95c917ecd4a07833",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Each agreement's art. 1 scope clause covers employers of undertakings under Joint Committee 124 (construction) and their workers, so the rule applies to a Belgian PC 124 construction company, for the historical period stated.",
+        "blind": true
+      },
+      "notes": "Historical (2011 art. 30 and 2014 art. 2) rule; quotes match; the art. 32 computation (2015 decree published 6 May 2015, agreement in force 1 July 2014, inside one year) is correct. Current-rule pointers to the 2019 agreement and its 2020 binding decree are correct."
+    },
+    {
+      "propositionId": "lk-238ccbaf-e0d4-438e-9acf-1f46cb65a260",
+      "inputSha256": "269fa775208df107327048d3a80359e3244695d0e6fc2988b84d011a0c7624cb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-150b85320014a83cf4898dfc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24ff730dd2565320c7e476ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0aa82286abc791a91a873144",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86ce34c41bf059fa55b0816c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92c5224ff56643e9da7c8f5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4cff17a2a082e1f1c296475",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f7be50f40f1a0ddca275855",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-605abf84e2d27269a214178b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c36695fa71be414be30c851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9f4596174759da3571e8d14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9690e14723a534efa59fd75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d994aa9657e5de7c9726964",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b9e9ab7b1f1726c8ca23618",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f75dff7ef885f5e110c7999e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4746db85f08f33c27ef4746f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67b327980df3f5b98664e477",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-299fe52dcba03a63b09da961",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-410d04a0d55473da687e6bcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree making the PC 124 agreement of 11 February 2016 (132620/CO/124) generally binding (not archived; the proposition cites the deposited text and says so)"
+      ],
+      "attestation": {
+        "propositionSha256": "269fa775208df107327048d3a80359e3244695d0e6fc2988b84d011a0c7624cb",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Each agreement's art. 1 scope clause covers employers of undertakings under Joint Committee 124 (construction) and their workers, so the rule applies to a Belgian PC 124 construction company, for the historical period stated.",
+        "blind": true
+      },
+      "notes": "2011 art. 30 § 3 and the 2014 changes (art. 4 reimbursement from the first km, art. 5 10 km minimum only for the mobility allowance) are read correctly from the 2015 Gazette annex; art. 32 computation correct; 2016 Google Maps replacement matches the deposited 2016 text. Historical; current rule pointers are correct."
+    },
+    {
+      "propositionId": "lk-7428c7a2-e2b5-4617-a3b3-e682f259aa9e",
+      "inputSha256": "342b88948af1e1237a5bb7f869ca3a952603a8f197559c55fa4e3107cdf42b2e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "Art. 32 of the Act of 5 December 1968 (collective-agreements-act-1968, p-0bdd4ed71d11f396d4bbc92d, archived consolidated text, no amendment marker) says a royal decree declaring an agreement generally binding takes effect from the agreement's entry into force but never more than one year before the decree's publication. The training agreement entered into force on 1 September 2021, but its binding royal decree of 7 October 2022 was published on 30 January 2023, so the generally binding (erga omnes) effect can run only from 30 January 2022; from 1 September 2021 to 29 January 2022 the agreement did not bind PC 124 employers through the decree. The timing entry sets the binding decree beside the 1 September 2021 - 31 December 2022 term without stating this limit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Add to the binding-decree timing entry (citing collective-agreements-act-1968 p-0bdd4ed71d11f396d4bbc92d): under art. 32 of the Act of 5 December 1968 the decree, published 30 January 2023, gives the agreement generally binding effect only from 30 January 2022, not from 1 September 2021.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the French Gazette text could not be read because ejustice rejected the scripted request, but the French Gazette text of the royal decree of 7 October 2022 is archived as pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr (it is cited by sibling proposition lk-eaf26ee7 of the same package). The statement is stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the sentence with: the French Gazette text is archived as pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr; state whether the cited article was compared with it (this reviewer found the corresponding article in both Gazette annexes with the same rule).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-64f907bdd47ac3d1511e3f3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50d0a4f8e20fcefb985feeac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7555311eead3e5e649055b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f48cc3b9071087234b4a5cfb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "342b88948af1e1237a5bb7f869ca3a952603a8f197559c55fa4e3107cdf42b2e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Each agreement's art. 1 scope clause covers employers of undertakings under Joint Committee 124 (construction) and their workers, so the rule applies to a Belgian PC 124 construction company, for the historical period stated.",
+        "blind": true
+      },
+      "notes": "Art. 47 §§ 1-2 (3 and 9 workers) confirmed in the deposited text and in the Dutch Gazette annex 1. Historical rule; 2023 successor pointer noted."
+    },
+    {
+      "propositionId": "lk-7f4c1d20-2cb4-4051-acea-a329ebda6381",
+      "inputSha256": "65ed2bee86b1f9aff8d41fa68a974667a30f4c390b62ad45bc101ee665497d2d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "Art. 32 of the Act of 5 December 1968 (collective-agreements-act-1968, p-0bdd4ed71d11f396d4bbc92d, archived consolidated text, no amendment marker) says a royal decree declaring an agreement generally binding takes effect from the agreement's entry into force but never more than one year before the decree's publication. The training agreement entered into force on 1 September 2021, but its binding royal decree of 7 October 2022 was published on 30 January 2023, so the generally binding (erga omnes) effect can run only from 30 January 2022; from 1 September 2021 to 29 January 2022 the agreement did not bind PC 124 employers through the decree. The timing entry sets the binding decree beside the 1 September 2021 - 31 December 2022 term without stating this limit. Likewise the risk-groups agreement (in force 1 January 2021 under its art. 34) was made binding by the royal decree of 1 May 2022 published on 20 September 2022, so its binding effect runs only from 20 September 2021.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15", "e16", "e20"],
+          "proposedCorrection": "Add to the binding-decree timing entry (citing collective-agreements-act-1968 p-0bdd4ed71d11f396d4bbc92d): under art. 32 of the Act of 5 December 1968 the decree, published 30 January 2023, gives the agreement generally binding effect only from 30 January 2022, not from 1 September 2021. For the risk-groups decree (timing 3): binding effect from 20 September 2021, not 1 January 2021.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says the French Gazette text could not be read because ejustice rejected the scripted request, but the French Gazette text of the royal decree of 7 October 2022 is archived as pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr (it is cited by sibling proposition lk-eaf26ee7 of the same package). The statement is stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the sentence with: the French Gazette text is archived as pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr; state whether the cited article was compared with it (this reviewer found the corresponding article in both Gazette annexes with the same rule).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-edc060ba716d6479065d7fd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ec382bb78d5af87b807cd43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba088acb410d403240c0918b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e091b962b8895edd79bb0faf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81de14b4343547a1d5163fa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d64f5e0a3db32280761db97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61e0d59ff182cf08b5e3cfd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dcca5a52b8b7a832ca1366b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-629c777fcf0d167ccf2d736c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8ecb322b4eee6b04224865a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d384a3d8257f36907a3ceb98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7256056988e0c8c23a7b7a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63614f227be4331467de9740",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-410a1f8e4460fff1ea4b5e0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bfb6d98de4a02b9f4b16762",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "65ed2bee86b1f9aff8d41fa68a974667a30f4c390b62ad45bc101ee665497d2d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Each agreement's art. 1 scope clause covers employers of undertakings under Joint Committee 124 (construction) and their workers, so the rule applies to a Belgian PC 124 construction company, for the historical period stated.",
+        "blind": true
+      },
+      "notes": "Art. 11 EUR 700 premium, arts. 12 § 2 and 13 § 3 cross-references and art. 15 budget limit confirmed in the deposited text and the Dutch Gazette annex. Payer is Constructiv, not the employer."
+    },
+    {
+      "propositionId": "lk-8a7c12a0-3d7a-4ed9-b45a-2fd923f3a99b",
+      "inputSha256": "2f5bf61ec42ffb60a62d426affff973043336ba6460b0f4310eadede42537c12",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "Art. 32 of the Act of 5 December 1968 (collective-agreements-act-1968, p-0bdd4ed71d11f396d4bbc92d, archived consolidated text, no amendment marker) says a royal decree declaring an agreement generally binding takes effect from the agreement's entry into force but never more than one year before the decree's publication. The training agreement entered into force on 1 September 2021, but its binding royal decree of 7 October 2022 was published on 30 January 2023, so the generally binding (erga omnes) effect can run only from 30 January 2022; from 1 September 2021 to 29 January 2022 the agreement did not bind PC 124 employers through the decree. The timing entry sets the binding decree beside the 1 September 2021 - 31 December 2022 term without stating this limit. Likewise the risk-groups agreement (in force 1 January 2021 under its art. 34) was made binding by the royal decree of 1 May 2022 published on 20 September 2022, so its binding effect runs only from 20 September 2021.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e12", "e16"],
+          "proposedCorrection": "Add to the binding-decree timing entry (citing collective-agreements-act-1968 p-0bdd4ed71d11f396d4bbc92d): under art. 32 of the Act of 5 December 1968 the decree, published 30 January 2023, gives the agreement generally binding effect only from 30 January 2022, not from 1 September 2021. For the risk-groups decree (timing 2): binding effect from 20 September 2021, not 1 January 2021.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says the French Gazette text could not be read because ejustice rejected the scripted request, but the French Gazette text of the royal decree of 7 October 2022 is archived as pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr (it is cited by sibling proposition lk-eaf26ee7 of the same package). The statement is stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the sentence with: the French Gazette text is archived as pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr; state whether the cited article was compared with it (this reviewer found the corresponding article in both Gazette annexes with the same rule).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c7256056988e0c8c23a7b7a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e091b962b8895edd79bb0faf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bce7ab4ee4b5f48ba717d3d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdfa9a81c3ca9ce69f90e45b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81de14b4343547a1d5163fa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d64f5e0a3db32280761db97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61e0d59ff182cf08b5e3cfd6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a77e2baf103be1ce379f10a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba088acb410d403240c0918b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63614f227be4331467de9740",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-231dfe8a48c62a2a560c95d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-790fd65d65861e4d6c11b67f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b681dc62ee6d4de741d1815",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33516a311fb5fc5763025bcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-410a1f8e4460fff1ea4b5e0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bfb6d98de4a02b9f4b16762",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72f270dfdf7203208cea3a5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fad9b5dc70a699a64b67a0b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "2f5bf61ec42ffb60a62d426affff973043336ba6460b0f4310eadede42537c12",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Each agreement's art. 1 scope clause covers employers of undertakings under Joint Committee 124 (construction) and their workers, so the rule applies to a Belgian PC 124 construction company, for the historical period stated.",
+        "blind": true
+      },
+      "notes": "Art. 14 (premium only after an art. 13 premium) and the link to art. 28 of the risk-groups CAO (EUR 700) and art. 13 2° (age 26) confirmed; the link is correctly bounded as a reading. Note: the Dutch art. 29 of the risk-groups CAO lists 'artikelen 27 en 27bis' while the French lists 27 and 28, not relied on here."
+    },
+    {
+      "propositionId": "lk-a5ed4a2c-5eb9-4acc-98b1-c959d9500ebb",
+      "inputSha256": "9db7c900625a765f42fa11c5c135ccf658961395b01bff526342b8af74c266f9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/2",
+          "explanation": "Art. 32 of the Act of 5 December 1968 (collective-agreements-act-1968, p-0bdd4ed71d11f396d4bbc92d, archived consolidated text, no amendment marker) says a royal decree declaring an agreement generally binding takes effect from the agreement's entry into force but never more than one year before the decree's publication. The training agreement entered into force on 1 September 2021, but its binding royal decree of 7 October 2022 was published on 30 January 2023, so the generally binding (erga omnes) effect can run only from 30 January 2022; from 1 September 2021 to 29 January 2022 the agreement did not bind PC 124 employers through the decree. The timing entry sets the binding decree beside the 1 September 2021 - 31 December 2022 term without stating this limit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16", "e17"],
+          "proposedCorrection": "Add to the binding-decree timing entry (citing collective-agreements-act-1968 p-0bdd4ed71d11f396d4bbc92d): under art. 32 of the Act of 5 December 1968 the decree, published 30 January 2023, gives the agreement generally binding effect only from 30 January 2022, not from 1 September 2021.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The limitation says the French Gazette text could not be read because ejustice rejected the scripted request, but the French Gazette text of the royal decree of 7 October 2022 is archived as pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr (it is cited by sibling proposition lk-eaf26ee7 of the same package). The statement is stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the sentence with: the French Gazette text is archived as pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr; state whether the cited article was compared with it (this reviewer found the corresponding article in both Gazette annexes with the same rule).",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says the opening words of art. 31 § 3 are lost in the deposited PDF and § 3 is reconstructed. The Dutch Gazette annex 1 (pc124-training-cao-2021-binding-royal-decree-2022-10-07) and the French annex give art. 31 § 3 in full ('Als het aantal opleidingsuren gevolgd per werknemer en per jaar dat begint op 1 september ... de minimumduur bereikt ...'), which confirms the reconstruction.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Cite art. 31 § 3 from the Dutch Gazette annex 1 for condition 1 and replace the reconstruction caveat with the confirmed wording.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d34e974b62911e2f818487f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5bc5e6b25743bc292b0ecbbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-436a6ee16f19fa20da5f3962",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e6a9334d45901d53efca8c5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403ab7e8ec6d66c1fd6a6116",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41f65fa6c2ad6161b01f84e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-336b8199708dbdc48349beef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regional paid educational leave / training leave rules and amounts (not archived for this check; the proposition says so)"
+      ],
+      "attestation": {
+        "propositionSha256": "9db7c900625a765f42fa11c5c135ccf658961395b01bff526342b8af74c266f9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Each agreement's art. 1 scope clause covers employers of undertakings under Joint Committee 124 (construction) and their workers, so the rule applies to a Belgian PC 124 construction company, for the historical period stated.",
+        "blind": true
+      },
+      "notes": "Art. 31 §§ 2-4 (EUR 25 advance, top-up = regional intervention minus EUR 15, not for in-company training, settlement before end of quarter after the art. 30 § 2 year) confirmed in both Gazette annexes."
+    },
+    {
+      "propositionId": "lk-ab2fe062-e476-42d7-ac89-ef4c0911c429",
+      "inputSha256": "5d5526a77b8381eaf180d90888ef7be839f423e928314924ea83d6e6faba0581",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "Art. 32 of the Act of 5 December 1968 (collective-agreements-act-1968, p-0bdd4ed71d11f396d4bbc92d, archived consolidated text, no amendment marker) says a royal decree declaring an agreement generally binding takes effect from the agreement's entry into force but never more than one year before the decree's publication. The training agreement entered into force on 1 September 2021, but its binding royal decree of 7 October 2022 was published on 30 January 2023, so the generally binding (erga omnes) effect can run only from 30 January 2022; from 1 September 2021 to 29 January 2022 the agreement did not bind PC 124 employers through the decree. The timing entry sets the binding decree beside the 1 September 2021 - 31 December 2022 term without stating this limit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Add to the binding-decree timing entry (citing collective-agreements-act-1968 p-0bdd4ed71d11f396d4bbc92d): under art. 32 of the Act of 5 December 1968 the decree, published 30 January 2023, gives the agreement generally binding effect only from 30 January 2022, not from 1 September 2021.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the French Gazette text could not be read because ejustice rejected the scripted request, but the French Gazette text of the royal decree of 7 October 2022 is archived as pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr (it is cited by sibling proposition lk-eaf26ee7 of the same package). The statement is stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the sentence with: the French Gazette text is archived as pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr; state whether the cited article was compared with it (this reviewer found the corresponding article in both Gazette annexes with the same rule).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fdc691ca89255ea38349680e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69788da4426985f03bda3db5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83dcd907764ad6ed47fd13c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "5d5526a77b8381eaf180d90888ef7be839f423e928314924ea83d6e6faba0581",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Each agreement's art. 1 scope clause covers employers of undertakings under Joint Committee 124 (construction) and their workers, so the rule applies to a Belgian PC 124 construction company, for the historical period stated.",
+        "blind": true
+      },
+      "notes": "Art. 35 § 1 (EUR 10 per hour, evening capped at 40 h per worker per September-August year) confirmed in the deposited text and both Gazette annexes; art. 55 § 1 refers to a separate CAO on employment or training premiums, as stated."
+    },
+    {
+      "propositionId": "lk-d068f894-2ae0-4532-91e4-256a26f1762c",
+      "inputSha256": "29f3dce8f1ed6e96a40c3d5c859b6459242128f7c305b67a5192f7ba1219e000",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "Art. 32 of the Act of 5 December 1968 (collective-agreements-act-1968, p-0bdd4ed71d11f396d4bbc92d, archived consolidated text, no amendment marker) says a royal decree declaring an agreement generally binding takes effect from the agreement's entry into force but never more than one year before the decree's publication. The training agreement entered into force on 1 September 2021, but its binding royal decree of 7 October 2022 was published on 30 January 2023, so the generally binding (erga omnes) effect can run only from 30 January 2022; from 1 September 2021 to 29 January 2022 the agreement did not bind PC 124 employers through the decree. The timing entry sets the binding decree beside the 1 September 2021 - 31 December 2022 term without stating this limit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Add to the binding-decree timing entry (citing collective-agreements-act-1968 p-0bdd4ed71d11f396d4bbc92d): under art. 32 of the Act of 5 December 1968 the decree, published 30 January 2023, gives the agreement generally binding effect only from 30 January 2022, not from 1 September 2021.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says the French Gazette text could not be read because ejustice rejected the scripted request, but the French Gazette text of the royal decree of 7 October 2022 is archived as pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr (it is cited by sibling proposition lk-eaf26ee7 of the same package). The statement is stale.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the sentence with: the French Gazette text is archived as pc124-training-cao-2021-binding-royal-decree-2022-10-07-fr; state whether the cited article was compared with it (this reviewer found the corresponding article in both Gazette annexes with the same rule).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e6bca10949a10df821933ddb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-905df2e6c119c52c9b1490e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ea9fd02413f94bd6d36f399",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-814e4223f3eeffab6eae5920",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da1f2123a8a9e715e76bf712",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-399fb23ea6b7f9ca79c21a07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "29f3dce8f1ed6e96a40c3d5c859b6459242128f7c305b67a5192f7ba1219e000",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Each agreement's art. 1 scope clause covers employers of undertakings under Joint Committee 124 (construction) and their workers, so the rule applies to a Belgian PC 124 construction company, for the historical period stated.",
+        "blind": true
+      },
+      "notes": "Art. 6 §§ 1-2 and 4 (training table, first application assimilated, return via a local employers' organisation to the Constructiv regional manager, union consultation) confirmed in the deposited text and both Gazette annexes."
+    },
+    {
+      "propositionId": "lk-eaf26ee7-9cdc-4be7-9ac5-bbef39b8d1bc",
+      "inputSha256": "2849fcc5581691a7fd0a8df069ee1f569ec412cf56047e5ea2be850f34922a67",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/4",
+          "explanation": "Art. 32 of the Act of 5 December 1968 (collective-agreements-act-1968, p-0bdd4ed71d11f396d4bbc92d, archived consolidated text, no amendment marker) says a royal decree declaring an agreement generally binding takes effect from the agreement's entry into force but never more than one year before the decree's publication. The training agreement entered into force on 1 September 2021, but its binding royal decree of 7 October 2022 was published on 30 January 2023, so the generally binding (erga omnes) effect can run only from 30 January 2022; from 1 September 2021 to 29 January 2022 the agreement did not bind PC 124 employers through the decree. The timing entry sets the binding decree beside the 1 September 2021 - 31 December 2022 term without stating this limit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e17", "e20"],
+          "proposedCorrection": "Add to the binding-decree timing entry (citing collective-agreements-act-1968 p-0bdd4ed71d11f396d4bbc92d): under art. 32 of the Act of 5 December 1968 the decree, published 30 January 2023, gives the agreement generally binding effect only from 30 January 2022, not from 1 September 2021.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-629c777fcf0d167ccf2d736c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8ecb322b4eee6b04224865a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d384a3d8257f36907a3ceb98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e091b962b8895edd79bb0faf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24eb0f022bb574667f1d0703",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e70c505d1ebf27a9aeb4366",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d23c1f7b072a5a3b99b2cf34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b44c42ae752b8896aed383dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a17050e697340b125590ae0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9970c457d749caf1cde21394",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a0fc4c9de80002889a0f837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2179d509b7516c1465eba1d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91dfe164eb42e539457dcba7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-330aec7694b59b72192fb91e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edc060ba716d6479065d7fd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ec382bb78d5af87b807cd43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba088acb410d403240c0918b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7256056988e0c8c23a7b7a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63614f227be4331467de9740",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbc951de9dbd883139962086",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56375bf9e2c1c74657e012ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb3a2d1677a64b7bcf231253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eac2f8ce51a973bfacd70aed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a68d5f1da3c7c6d9c6998080",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bf86f4b71cd13b9acd83447",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f382171b5dd06a4d658b1a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18273e6b5f913087acec935f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7bab99b026ba7588647e0d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5f623e0e6a30c7bc4ac8aaa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "2849fcc5581691a7fd0a8df069ee1f569ec412cf56047e5ea2be850f34922a67",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Each agreement's art. 1 scope clause covers employers of undertakings under Joint Committee 124 (construction) and their workers, so the rule applies to a Belgian PC 124 construction company, for the historical period stated.",
+        "blind": true
+      },
+      "notes": "Arts. 12 § 1 and 13 §§ 1-2 (EUR 400, EUR 500, payment dates) confirmed in both Gazette annexes; the Dutch/French difference in art. 13 § 1 is shown with both readings and recorded as documentation only in row 32 of Q-e694eb3e, consistent with D-047877e9 (historical text, no behaviour). 2023 erratum read."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19,
+      "detail": "exit 0, 0 errors; warnings only for unrelated propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6235 records, 153 edges: 0 errors, 3 warnings (unrelated), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 48
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-aaa04c225a7c6a2d3141bcd3",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-imp-aaa0",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "22ad07c502e794f31a6ae049391c67b82c444e42",
+  "startedAt": "2026-12-10T20:58:27Z",
+  "completedAt": "2026-12-10T21:01:56Z",
+  "assigned": ["lk-a85f8103-e75d-4a7c-beca-cfdf1c3719eb"],
+  "items": [
+    {
+      "propositionId": "lk-a85f8103-e75d-4a7c-beca-cfdf1c3719eb",
+      "inputSha256": "6a12f51bda23b111cd0dc245868171fd836c316e17bc8249cb600f19c3918c49",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[reviewer a, f1] Art. 40 grants two separate powers: 1° the posting order and 2° the instruction to social security institutions. The record files the whole 2° power under conditions; only 'indien ze zulks nodig achten in het belang van de rechthebbenden ...' is a condition, and it qualifies 2° alone, not the posting order in the action. The text of the condition says it is a second order, so the law is not misstated, but the structure invites reading it as a prerequisite of the 1° order.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "State both powers in the action (1° posting order; 2° instruction to social security institutions where the inspectors consider it necessary in the interest of persons entitled to or claiming social security) and leave conditions empty, or split the 2° power into its own proposition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split: lk-821f32b2-3562-4429-b7e9-448d63b90c84 states art. 40, 1° with no condition; lk-902015b6-faaa-461f-b8fd-f20bcf61e44e states art. 40, 2° with its own condition (interest of persons entitled to or claiming social security) and addressee."
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[reviewer b, f1] Art. 40 grants two independent powers: 1° ordering that documents required to be posted are actually posted, and 2° instructing social security institutions about personal social data. The record makes 1° the action and files 2° as a condition. As a condition it attaches to 1° a prerequisite the text does not set ('indien ze zulks nodig achten in het belang van de rechthebbenden van de sociale zekerheid' governs only 2°), and it treats a separate power with a different addressee as part of the posting order. The explanatory sentence inside the condition does not cure the structure.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "proposedCorrection": "Leave conditions empty for the posting order of 1° (power of social inspectors, 'mogen'; the employer's duty to post arises from the supervised legislation and the order sets a term or 'zonder uitstel'). Move 2° to a separate proposition (actor social inspectors, addressee social security institutions, condition 'where they consider it necessary in the interest of persons entitled to or claiming social security') or, given its stated irrelevance to Flie, to a limitation only. Retitle accordingly.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against the archived art. 40 (passage p-66cb644169763ff6b3575d7a): '1°' and '2°' are separate items under 'De sociaal inspecteurs mogen :' and the 'indien ze zulks nodig achten' clause opens 2° only. Split into lk-821f32b2-3562-4429-b7e9-448d63b90c84 (1°: actor social inspectors, posting order, timing 'binnen een termijn die zij bepalen of zonder uitstel', no conditions) and lk-902015b6-faaa-461f-b8fd-f20bcf61e44e (2°: addressee social security institutions, its condition and term). Separate sanctions confirm they are separate rules: art. 210 § 2 for the employer's non-compliance with 1° (p-1b43e771fcb0daa52f02e4f5) and art. 215 § 3, 2° for institutions not carrying out 2° (p-7819339e720fba8fc6d5d724). Original kept as history with lifecycle SPLIT; each successor has a SPLIT_FROM edge with evidence.",
+          "resolutionEvidence": [
+            "p-66cb644169763ff6b3575d7a",
+            "p-1b43e771fcb0daa52f02e4f5",
+            "p-7819339e720fba8fc6d5d724"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "[reviewer b, f2] Art. 40 is a discretionary power of social inspectors ('mogen'), not an obligation; kind 'obligation' with actor 'social inspectors' may be read as a duty to order. The schema has no 'power' kind.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "State in the action or a limitation that this is a power of inspectors and that the employer's obligation is to comply with an order once given; keep kind as the closest available or use 'reference' if that is the project's convention for powers.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The kind enum has no power value; both successors keep 'obligation', the convention for the Code's other inspector powers (arts. 28, 37, 45), with 'may' in title and action and a limitation that art. 40 is a power, not a duty of the inspectors. Each successor points to the sanction for the addressee's non-compliance (art. 210 § 2; art. 215 § 3, 2°) without stating it."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-66cb644169763ff6b3575d7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d011a9824134d693136fb56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cac397b365a49aade154be8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b43e771fcb0daa52f02e4f5",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 210 § 2, read outside the bundle for the sanction of 1°"
+        },
+        {
+          "passageId": "p-7819339e720fba8fc6d5d724",
+          "outcome": "CONTEXT_ONLY",
+          "note": "art. 215 § 3, read outside the bundle for the sanction of 2°"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["French and German texts of the Social Penal Code - not checked"],
+      "notes": "Quotes, actor, 'mogen' modality and terms match art. 40; the defect was structure. Successor digests: lk-821f32b2-3562-4429-b7e9-448d63b90c84 ca7b330452a1aa1fe5fe0f9259f6bf8451c8958d3c12c350f63c55d59883a400; lk-902015b6-faaa-461f-b8fd-f20bcf61e44e aa583a89c1872dd32e0c72afb4e11eb46065006728812f375b7caabbc0471c83.",
+      "outputSha256": "23d09c67f4209f116feb20b8d61937afc46ae3eb2df7b83356d10c0b8aaa5283",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-821f32b2-3562-4429-b7e9-448d63b90c84",
+        "lk-902015b6-faaa-461f-b8fd-f20bcf61e44e"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16,
+      "detail": "exit 0; warnings only for other propositions' version status"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6173 records, 63 edges: 0 errors, 0 warnings, 0 cycles, 0 unresolved dependencies"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

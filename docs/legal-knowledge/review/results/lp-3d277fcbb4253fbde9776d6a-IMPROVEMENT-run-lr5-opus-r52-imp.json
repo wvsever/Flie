@@ -1,0 +1,2571 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-3d277fcbb4253fbde9776d6a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r52-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d83c6a038684f0a817e5699d3510f37cfde28955",
+  "startedAt": "2026-12-11T05:15:15Z",
+  "completedAt": "2026-12-11T05:22:08Z",
+  "assigned": [
+    "lk-4126323b-c74e-4de9-aa44-f19ca53a404e",
+    "lk-43fd402a-6c3b-4aaa-83d6-e8f8a738b490",
+    "lk-ee114bef-2619-46df-b06d-c72364bead7c",
+    "lk-350a901b-b074-4ac6-b67f-f6455c9fae30",
+    "lk-c6ec76a3-1089-4218-ad4f-398493c09b68",
+    "lk-e66b3a26-880c-4af4-9c13-94756f696d63",
+    "lk-aca396ce-45e2-4e06-8d12-16ab43cf9217",
+    "lk-a82a0bfb-4ea3-432e-b293-e200488e98bd",
+    "lk-d03882f8-bb29-492e-a7de-9e1d0e1bcd09",
+    "lk-0ffcc0dc-3590-432a-ba7c-a409b4974031",
+    "lk-47eacb02-0a9b-47d5-b6bf-b8ae66dcef11",
+    "lk-b9fead0b-a2de-416c-b2d2-c74fd023fe64",
+    "lk-cdffb593-366c-409e-911e-eeb19ccc4d3f",
+    "lk-a781b8a8-0acb-4a8c-8d11-03890337b73b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4126323b-c74e-4de9-aa44-f19ca53a404e",
+      "inputSha256": "78e27dc2c54e0aebd00271b2f25f964ced80221607748e28996baa0eba7dd4ac",
+      "outputSha256": "772aa184d080f5987e09ed6941a1ad9ffa815d7c47d4668560abdf933da702b9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The time-only rule of list B (2011 art. 23, first paragraph; art. 3, first paragraph of agreement 123049/CO/124: the supplements are due only for the time the works are actually performed) determines the amount but appears only inside a partly superseded limitation, not as a condition with a quotation; companion lk-47eacb02 carries it as a condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e20"],
+          "proposedCorrection": "Add a condition 'Due only for the time during which the works are actually performed' quoting p-f2508cdd54ddf66605b8e6a5 (2011) and p-66bcf6b3bc44746783360b19 (2014, art. 3).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a first condition 'Due only for the time during which the works are actually performed', quoting 2011 Art. 23 (binding decree) and art. 3 of 123049/CO/124.",
+          "resolutionEvidence": ["p-f2508cdd54ddf66605b8e6a5", "p-66bcf6b3bc44746783360b19"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/entryIntoForce",
+          "explanation": "[Opus b f1] The 2011 agreement entered into force on 1 January 2011 (Art. 35), but its generally binding royal decree of 20 September 2012 was published on 11 October 2012 (source pc124-conditions-cao-2011-binding-2012-09-20-a, passage p-2e0e9c2149be74c81b5839dc: 'Inhoudstafel van 11 oktober 2012'). Under art. 32 of the Act of 5 December 1968, which the record applies to the 2014 decree, the 2012 decree reaches back at most to 11 October 2011, so the 2011 wording bound employers outside the signatory organisations only from that date. The 2011-01-01 date and the timing sentence 'applied in this wording from 1 January 2011' do not distinguish the agreement's own entry into force from its erga omnes effect. History only; the current rule from 1 July 2014 is unaffected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add to the legalValidity note and the timing entry that the 2011 agreement is generally binding only from 11 October 2011 (publication 11 October 2012, art. 32 of the Act of 5 December 1968), and that 1 January 2011 is the agreement's own entry into force.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the 2011 decree's Gazette page reads 'Inhoudstafel van 11 oktober 2012' and art. 32 of the Act of 5 December 1968 bars effect more than one year before publication, so generally binding from 11 October 2011; art. 19, 1° binds signatory organisations and member employers from entry into force. Added to the timing entry and the entryIntoForce note (value 2011-01-01 kept as the agreement's own date) with quotations of both passages and art. 19; one LR5 limitation line.",
+          "resolutionEvidence": [
+            "p-2e0e9c2149be74c81b5839dc",
+            "p-d48b0ff3e2349efc67b77c9a",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2508cdd54ddf66605b8e6a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882fa18d3cbeb63fe9f2c651",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a5776d92f1fffe336215e5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fe03841ddcede5f989af9e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2df1826967734ad49ebf559c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c80802500f02a3c75c49c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68550cecf3f2c69f0b4e8c77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae0c654c1f1a29d990439f52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad22f4b428cc007967513b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-903b1e9eb15ce8d0a59f77f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99bd15ab06a6e7227a7487f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07dc62f8c19c9365ba773406",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29b88c4a09599f34b1290995",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a06133e552139c674bdb00f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e02ea4cd78163852cdb8e4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7fb04535dfe3b853a1fb17b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd58d9118fc006509f5857f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2e8b457c1ae1751f7cca34f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a5ef7877bc1f9e45de50333",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6606ba3411b9e510e733ee83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c0f9d22cc19a38477e939f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e0e9c2149be74c81b5839dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d48b0ff3e2349efc67b77c9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66bcf6b3bc44746783360b19",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any PC 124 agreement after 2015 amending or replacing agreement 123049/CO/124 (none archived; the FPS Employment posting sheet of 13/10/2026, guidance, still cites 123049)",
+        "Later PC 124 agreements amending or replacing agreement 123049/CO/124 outside the archive (FOD WASO agreement registry and deposit notices after 2014 only partly archived); the archived deposit notices and the FPS posting sheet of 13/10/2026 (guidance) show none."
+      ],
+      "notes": "LR5 improvement 2026-12-11: CONDITIONS; TIME findings resolved from the archived texts (see each resolutionNote).",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-43fd402a-6c3b-4aaa-83d6-e8f8a738b490",
+      "inputSha256": "8c3f741a8f7468dbfd8a043e0dac0ef6031db28939e70159043f468ed36249c0",
+      "outputSha256": "9a26f8fd5cc3d1bd8eaf301212f6be02651e371dbc5f436bb151d2088fef6c63",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/entryIntoForce",
+          "explanation": "[Opus b f1] The 2011 agreement entered into force on 1 January 2011 (Art. 35), but its generally binding royal decree of 20 September 2012 was published on 11 October 2012 (source pc124-conditions-cao-2011-binding-2012-09-20-a, passage p-2e0e9c2149be74c81b5839dc: 'Inhoudstafel van 11 oktober 2012'). Under art. 32 of the Act of 5 December 1968, which the record applies to the 2014 decree, the 2012 decree reaches back at most to 11 October 2011, so the 2011 wording bound employers outside the signatory organisations only from that date. The 2011-01-01 date and the timing sentence 'applied in this wording from 1 January 2011' do not distinguish the agreement's own entry into force from its erga omnes effect. History only; the current rule from 1 July 2014 is unaffected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Add to the legalValidity note and the timing entry that the 2011 agreement is generally binding only from 11 October 2011 (publication 11 October 2012, art. 32 of the Act of 5 December 1968), and that 1 January 2011 is the agreement's own entry into force.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the 2011 decree's Gazette page reads 'Inhoudstafel van 11 oktober 2012' and art. 32 of the Act of 5 December 1968 bars effect more than one year before publication, so generally binding from 11 October 2011; art. 19, 1° binds signatory organisations and member employers from entry into force. Added to the timing entry and the entryIntoForce note (value 2011-01-01 kept as the agreement's own date) with quotations of both passages and art. 19; one LR5 limitation line.",
+          "resolutionEvidence": [
+            "p-2e0e9c2149be74c81b5839dc",
+            "p-d48b0ff3e2349efc67b77c9a",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f2] The refinery/nuclear row (25%, floor 15%) is recorded without noting that the FPS posting sheet (guidance, section 2.2.9) lists a separate PC 124 agreement of 10 May 1990 (25432/CO/124, amended by 59961/CO/124) granting an indexed hourly supplement for work inside operating petrochemical plants. That agreement is not archived, so whether the two supplements cumulate is unknown; the record should say so rather than leave the refinery case looking complete.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e27"],
+          "missingSource": "PC 124 agreement of 10 May 1990 (25432/CO/124) and its amendment 59961/CO/124 with their binding royal decrees",
+          "proposedCorrection": "Add a limitation naming the 1990 petrochemical-plant hourly supplement (per the posting sheet, guidance) as an unread related instrument whose relation to the 25% refinery row is unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a limitation naming the PC 124 agreement of 10 May 1990 (25432, amended by 59961) from the posting sheet (guidance, section 2.2.9) as an unarchived related instrument; whether it and the 25% refinery row can both be due is unknown; points to lk-bbdec8aa-fa38-4271-9582-bb7bdac79f16. No content invented.",
+          "resolutionEvidence": [
+            "p-fa9b2c03d4f202f9baf36b5f",
+            "p-e2eec1abb943ba98d0b5dc51",
+            "p-978a8636a5bbd65fa3ba785a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-90c779544b3dee3c80f784c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3ef18a6eb5e9f1dd163031b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e534c30dabedefad43d0c96b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98289d18cea630c10b4f5fc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2508cdd54ddf66605b8e6a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2df1826967734ad49ebf559c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c80802500f02a3c75c49c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68550cecf3f2c69f0b4e8c77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae0c654c1f1a29d990439f52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad22f4b428cc007967513b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-903b1e9eb15ce8d0a59f77f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99bd15ab06a6e7227a7487f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07dc62f8c19c9365ba773406",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29b88c4a09599f34b1290995",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a06133e552139c674bdb00f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e02ea4cd78163852cdb8e4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7fb04535dfe3b853a1fb17b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd58d9118fc006509f5857f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33a8a433b17da8ccb8efe4e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b43fada2203d1ffa2198c653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f28ab27064dec2a14d508d13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5a540f7fc67f963490559fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c08e612312e2041214b4815",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-167b1a9f743ac0ebbba20037",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66bcf6b3bc44746783360b19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e0e9c2149be74c81b5839dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d48b0ff3e2349efc67b77c9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa9b2c03d4f202f9baf36b5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2eec1abb943ba98d0b5dc51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-978a8636a5bbd65fa3ba785a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any PC 124 agreement after 2015 amending or replacing agreement 123049/CO/124 (none archived; the FPS Employment posting sheet of 13/10/2026, guidance, still cites 123049)",
+        "Later PC 124 agreements amending or replacing agreement 123049/CO/124 outside the archive (FOD WASO agreement registry and deposit notices after 2014 only partly archived); the archived deposit notices and the FPS posting sheet of 13/10/2026 (guidance) show none.",
+        "PC 124 agreement of 10 May 1990 (25432/CO/124, amended by 59961/CO/124) on an indexed hourly supplement for work inside operating petrochemical plants, cited only by the FPS posting sheet (guidance, section 2.2.9); not archived, so its relation to the 25% refinery row is unknown."
+      ],
+      "notes": "LR5 improvement 2026-12-11: COVERAGE; TIME findings resolved from the archived texts (see each resolutionNote).",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-ee114bef-2619-46df-b06d-c72364bead7c",
+      "inputSha256": "1d26ebe0f40f5f8574fe93eb1e0d72e5577424a8c8f24cb1c7b897a2674b163e",
+      "outputSha256": "b21fb83b64904b8f69bd1200668c13e941fa2c08480834c20d4473d56219cfb9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/entryIntoForce",
+          "explanation": "[Opus b f1] The 2011 agreement entered into force on 1 January 2011 (Art. 35), but its generally binding royal decree of 20 September 2012 was published on 11 October 2012 (source pc124-conditions-cao-2011-binding-2012-09-20-a, passage p-2e0e9c2149be74c81b5839dc: 'Inhoudstafel van 11 oktober 2012'). Under art. 32 of the Act of 5 December 1968, which the record applies to the 2014 decree, the 2012 decree reaches back at most to 11 October 2011, so the 2011 wording bound employers outside the signatory organisations only from that date. The 2011-01-01 date and the timing sentence 'applied in this wording from 1 January 2011' do not distinguish the agreement's own entry into force from its erga omnes effect. History only; the current rule from 1 July 2014 is unaffected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add to the legalValidity note and the timing entry that the 2011 agreement is generally binding only from 11 October 2011 (publication 11 October 2012, art. 32 of the Act of 5 December 1968), and that 1 January 2011 is the agreement's own entry into force.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the 2011 decree's Gazette page reads 'Inhoudstafel van 11 oktober 2012' and art. 32 of the Act of 5 December 1968 bars effect more than one year before publication, so generally binding from 11 October 2011; art. 19, 1° binds signatory organisations and member employers from entry into force. Added to the timing entry and the entryIntoForce note (value 2011-01-01 kept as the agreement's own date) with quotations of both passages and art. 19; one LR5 limitation line.",
+          "resolutionEvidence": [
+            "p-2e0e9c2149be74c81b5839dc",
+            "p-d48b0ff3e2349efc67b77c9a",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-90c779544b3dee3c80f784c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3ef18a6eb5e9f1dd163031b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e534c30dabedefad43d0c96b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98289d18cea630c10b4f5fc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2508cdd54ddf66605b8e6a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2df1826967734ad49ebf559c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c80802500f02a3c75c49c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68550cecf3f2c69f0b4e8c77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae0c654c1f1a29d990439f52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad22f4b428cc007967513b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-903b1e9eb15ce8d0a59f77f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99bd15ab06a6e7227a7487f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07dc62f8c19c9365ba773406",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29b88c4a09599f34b1290995",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a06133e552139c674bdb00f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e02ea4cd78163852cdb8e4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7fb04535dfe3b853a1fb17b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd58d9118fc006509f5857f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33a8a433b17da8ccb8efe4e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b43fada2203d1ffa2198c653",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f28ab27064dec2a14d508d13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c08e612312e2041214b4815",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-167b1a9f743ac0ebbba20037",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66bcf6b3bc44746783360b19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e0e9c2149be74c81b5839dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d48b0ff3e2349efc67b77c9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any PC 124 agreement after 2015 amending or replacing agreement 123049/CO/124 (none archived; the FPS Employment posting sheet of 13/10/2026, guidance, still cites 123049)",
+        "Later PC 124 agreements amending or replacing agreement 123049/CO/124 outside the archive (FOD WASO agreement registry and deposit notices after 2014 only partly archived); the archived deposit notices and the FPS posting sheet of 13/10/2026 (guidance) show none."
+      ],
+      "notes": "LR5 improvement 2026-12-11: TIME findings resolved from the archived texts (see each resolutionNote).",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-350a901b-b074-4ac6-b67f-f6455c9fae30",
+      "inputSha256": "964be63ee7d18edf2817f6059c48a30bc7474530e084b10a6612f22daa37c6a3",
+      "outputSha256": "ec1e8b1bcc09b4b13b5e06d68eb9f8f416f8e6f2b84307bce3777267d16894b0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/entryIntoForce",
+          "explanation": "[Opus a f1] The generally binding effect of the 2011 agreement is dated from its entry into force (1 January 2011), but the binding royal decree of 20 September 2012 was published in the Gazette of 11 October 2012 (p-2e0e9c2149be74c81b5839dc, 'Inhoudstafel van 11 oktober 2012'), and under art. 32 of the Act of 5 December 1968 (p-0bdd4ed71d11f396d4bbc92d) it can never take effect more than one year before publication, so erga omnes from 11 October 2011; between 1 January and 10 October 2011 the agreement bound only the signatory organisations' members (art. 19 of the Act). The record applies art. 32 to the 2015 decree but not to the 2012 decree, which defines the whole validity window of this historical record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e10", "e11"],
+          "proposedCorrection": "State in timing and in the legalValidity note that the 2011 wording bound all PC 124 employers only from 11 October 2011 (decree of 20 September 2012, Gazette 11 October 2012, art. 32 of the Act of 5 December 1968) and before that only members of the signatory organisations (art. 19); keep entryIntoForce 2011-01-01 as the agreement's own date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the 2011 decree's Gazette page reads 'Inhoudstafel van 11 oktober 2012' and art. 32 of the Act of 5 December 1968 bars effect more than one year before publication, so generally binding from 11 October 2011; art. 19, 1° binds signatory organisations and member employers from entry into force. Added to the timing entry and the entryIntoForce note (value 2011-01-01 kept as the agreement's own date) with quotations of both passages and art. 19; one LR5 limitation line.",
+          "resolutionEvidence": [
+            "p-2e0e9c2149be74c81b5839dc",
+            "p-d48b0ff3e2349efc67b77c9a",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/entryIntoForce",
+          "explanation": "[Opus b f1] The 2011 agreement entered into force on 1 January 2011 (Art. 35), but its generally binding royal decree of 20 September 2012 was published on 11 October 2012 (source pc124-conditions-cao-2011-binding-2012-09-20-a, passage p-2e0e9c2149be74c81b5839dc: 'Inhoudstafel van 11 oktober 2012'). Under art. 32 of the Act of 5 December 1968, which the record applies to the 2014 decree, the 2012 decree reaches back at most to 11 October 2011, so the 2011 wording bound employers outside the signatory organisations only from that date. The 2011-01-01 date and the timing sentence 'applied in this wording from 1 January 2011' do not distinguish the agreement's own entry into force from its erga omnes effect. History only; the current rule from 1 July 2014 is unaffected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add to the legalValidity note and the timing entry that the 2011 agreement is generally binding only from 11 October 2011 (publication 11 October 2012, art. 32 of the Act of 5 December 1968), and that 1 January 2011 is the agreement's own entry into force.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the 2011 decree's Gazette page reads 'Inhoudstafel van 11 oktober 2012' and art. 32 of the Act of 5 December 1968 bars effect more than one year before publication, so generally binding from 11 October 2011; art. 19, 1° binds signatory organisations and member employers from entry into force. Added to the timing entry and the entryIntoForce note (value 2011-01-01 kept as the agreement's own date) with quotations of both passages and art. 19; one LR5 limitation line.",
+          "resolutionEvidence": [
+            "p-2e0e9c2149be74c81b5839dc",
+            "p-d48b0ff3e2349efc67b77c9a",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db2ffcd567559c7af30d92b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e21f99d86f3b07fa8741972",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-414354f98a09699c78d9c0b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2df1826967734ad49ebf559c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c80802500f02a3c75c49c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68550cecf3f2c69f0b4e8c77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-372a1a2ae52f30f5b81e6fbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5eba4aea34d80da9eaa7685",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efd654be7d561dbf05b1eae7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39ac4e92aa0e38a268a17fbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91216db11f3c844809c0464c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99713c8655cb1befaf26bedd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-069a7d65cf9989efc6ed0de6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6926ea9932cf28451ca813cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e0e9c2149be74c81b5839dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d48b0ff3e2349efc67b77c9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: TIME findings resolved from the archived texts (see each resolutionNote).",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-c6ec76a3-1089-4218-ad4f-398493c09b68",
+      "inputSha256": "ffcfd188c02e36c8844a693a3bb34b47d3ecd90147acffe109822915ed089f94",
+      "outputSha256": "aeb051ae22bc2c5225280df819aa21450e42c569eeaf212ba257e4fb334e9b16",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/entryIntoForce",
+          "explanation": "[Opus a f1] The generally binding effect of the 2011 agreement is dated from its entry into force (1 January 2011), but the binding royal decree of 20 September 2012 was published in the Gazette of 11 October 2012 (p-2e0e9c2149be74c81b5839dc, 'Inhoudstafel van 11 oktober 2012'), and under art. 32 of the Act of 5 December 1968 (p-0bdd4ed71d11f396d4bbc92d) it can never take effect more than one year before publication, so erga omnes from 11 October 2011; between 1 January and 10 October 2011 the agreement bound only the signatory organisations' members (art. 19 of the Act). The record applies art. 32 to the 2015 decree but not to the 2012 decree, which defines the whole validity window of this historical record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e9", "e10"],
+          "proposedCorrection": "State in timing and in the legalValidity note that the 2011 wording bound all PC 124 employers only from 11 October 2011 (decree of 20 September 2012, Gazette 11 October 2012, art. 32 of the Act of 5 December 1968) and before that only members of the signatory organisations (art. 19); keep entryIntoForce 2011-01-01 as the agreement's own date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the 2011 decree's Gazette page reads 'Inhoudstafel van 11 oktober 2012' and art. 32 of the Act of 5 December 1968 bars effect more than one year before publication, so generally binding from 11 October 2011; art. 19, 1° binds signatory organisations and member employers from entry into force. Added to the timing entry and the entryIntoForce note (value 2011-01-01 kept as the agreement's own date) with quotations of both passages and art. 19; one LR5 limitation line.",
+          "resolutionEvidence": [
+            "p-2e0e9c2149be74c81b5839dc",
+            "p-d48b0ff3e2349efc67b77c9a",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/entryIntoForce",
+          "explanation": "[Opus b f1] The 2011 agreement entered into force on 1 January 2011 (Art. 35), but its generally binding royal decree of 20 September 2012 was published on 11 October 2012 (source pc124-conditions-cao-2011-binding-2012-09-20-a, passage p-2e0e9c2149be74c81b5839dc: 'Inhoudstafel van 11 oktober 2012'). Under art. 32 of the Act of 5 December 1968, which the record applies to the 2014 decree, the 2012 decree reaches back at most to 11 October 2011, so the 2011 wording bound employers outside the signatory organisations only from that date. The 2011-01-01 date and the timing sentence 'applied in this wording from 1 January 2011' do not distinguish the agreement's own entry into force from its erga omnes effect. History only; the current rule from 1 July 2014 is unaffected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to the legalValidity note and the timing entry that the 2011 agreement is generally binding only from 11 October 2011 (publication 11 October 2012, art. 32 of the Act of 5 December 1968), and that 1 January 2011 is the agreement's own entry into force.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the 2011 decree's Gazette page reads 'Inhoudstafel van 11 oktober 2012' and art. 32 of the Act of 5 December 1968 bars effect more than one year before publication, so generally binding from 11 October 2011; art. 19, 1° binds signatory organisations and member employers from entry into force. Added to the timing entry and the entryIntoForce note (value 2011-01-01 kept as the agreement's own date) with quotations of both passages and art. 19; one LR5 limitation line.",
+          "resolutionEvidence": [
+            "p-2e0e9c2149be74c81b5839dc",
+            "p-d48b0ff3e2349efc67b77c9a",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db2ffcd567559c7af30d92b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e21f99d86f3b07fa8741972",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-414354f98a09699c78d9c0b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2df1826967734ad49ebf559c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c80802500f02a3c75c49c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68550cecf3f2c69f0b4e8c77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-372a1a2ae52f30f5b81e6fbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5eba4aea34d80da9eaa7685",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efd654be7d561dbf05b1eae7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39ac4e92aa0e38a268a17fbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91216db11f3c844809c0464c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99713c8655cb1befaf26bedd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-069a7d65cf9989efc6ed0de6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6926ea9932cf28451ca813cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e0e9c2149be74c81b5839dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d48b0ff3e2349efc67b77c9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: TIME findings resolved from the archived texts (see each resolutionNote).",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-e66b3a26-880c-4af4-9c13-94756f696d63",
+      "inputSha256": "f8209d3de6bab39628d5aa797db6c05161e1835c9d22a2212929433bf790d384",
+      "outputSha256": "3c2c274a9cefc0f0b4425086f2f2b54f58e0afe6309855bd842e1f41167b7619",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/entryIntoForce",
+          "explanation": "[Opus a f1] The generally binding effect of the 2011 agreement is dated from its entry into force (1 January 2011), but the binding royal decree of 20 September 2012 was published in the Gazette of 11 October 2012 (p-2e0e9c2149be74c81b5839dc, 'Inhoudstafel van 11 oktober 2012'), and under art. 32 of the Act of 5 December 1968 (p-0bdd4ed71d11f396d4bbc92d) it can never take effect more than one year before publication, so erga omnes from 11 October 2011; between 1 January and 10 October 2011 the agreement bound only the signatory organisations' members (art. 19 of the Act). The record applies art. 32 to the 2015 decree but not to the 2012 decree, which defines the whole validity window of this historical record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e9", "e10"],
+          "proposedCorrection": "State in timing and in the legalValidity note that the 2011 wording bound all PC 124 employers only from 11 October 2011 (decree of 20 September 2012, Gazette 11 October 2012, art. 32 of the Act of 5 December 1968) and before that only members of the signatory organisations (art. 19); keep entryIntoForce 2011-01-01 as the agreement's own date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the 2011 decree's Gazette page reads 'Inhoudstafel van 11 oktober 2012' and art. 32 of the Act of 5 December 1968 bars effect more than one year before publication, so generally binding from 11 October 2011; art. 19, 1° binds signatory organisations and member employers from entry into force. Added to the timing entry and the entryIntoForce note (value 2011-01-01 kept as the agreement's own date) with quotations of both passages and art. 19; one LR5 limitation line.",
+          "resolutionEvidence": [
+            "p-2e0e9c2149be74c81b5839dc",
+            "p-d48b0ff3e2349efc67b77c9a",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/entryIntoForce",
+          "explanation": "[Opus b f1] The 2011 agreement entered into force on 1 January 2011 (Art. 35), but its generally binding royal decree of 20 September 2012 was published on 11 October 2012 (source pc124-conditions-cao-2011-binding-2012-09-20-a, passage p-2e0e9c2149be74c81b5839dc: 'Inhoudstafel van 11 oktober 2012'). Under art. 32 of the Act of 5 December 1968, which the record applies to the 2014 decree, the 2012 decree reaches back at most to 11 October 2011, so the 2011 wording bound employers outside the signatory organisations only from that date. The 2011-01-01 date and the timing sentence 'applied in this wording from 1 January 2011' do not distinguish the agreement's own entry into force from its erga omnes effect. History only; the current rule from 1 July 2014 is unaffected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add to the legalValidity note and the timing entry that the 2011 agreement is generally binding only from 11 October 2011 (publication 11 October 2012, art. 32 of the Act of 5 December 1968), and that 1 January 2011 is the agreement's own entry into force.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the 2011 decree's Gazette page reads 'Inhoudstafel van 11 oktober 2012' and art. 32 of the Act of 5 December 1968 bars effect more than one year before publication, so generally binding from 11 October 2011; art. 19, 1° binds signatory organisations and member employers from entry into force. Added to the timing entry and the entryIntoForce note (value 2011-01-01 kept as the agreement's own date) with quotations of both passages and art. 19; one LR5 limitation line.",
+          "resolutionEvidence": [
+            "p-2e0e9c2149be74c81b5839dc",
+            "p-d48b0ff3e2349efc67b77c9a",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db2ffcd567559c7af30d92b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e21f99d86f3b07fa8741972",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-414354f98a09699c78d9c0b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2df1826967734ad49ebf559c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c80802500f02a3c75c49c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68550cecf3f2c69f0b4e8c77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-372a1a2ae52f30f5b81e6fbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5eba4aea34d80da9eaa7685",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efd654be7d561dbf05b1eae7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39ac4e92aa0e38a268a17fbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91216db11f3c844809c0464c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99713c8655cb1befaf26bedd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-069a7d65cf9989efc6ed0de6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6926ea9932cf28451ca813cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e0e9c2149be74c81b5839dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d48b0ff3e2349efc67b77c9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-11: TIME findings resolved from the archived texts (see each resolutionNote).",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-aca396ce-45e2-4e06-8d12-16ab43cf9217",
+      "inputSha256": "1c09217750e139b1732198790714393beb3be6f8dd23b7ed3230e656e4375409",
+      "outputSha256": "30265c3b98889693f31659ebaa9e7275e8de000531b70d299520534f21b25a7f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/entryIntoForce",
+          "explanation": "[Opus a f1] The generally binding effect of the 2011 agreement is dated from its entry into force (1 January 2011), but the binding royal decree of 20 September 2012 was published in the Gazette of 11 October 2012 (p-2e0e9c2149be74c81b5839dc, 'Inhoudstafel van 11 oktober 2012'), and under art. 32 of the Act of 5 December 1968 (p-0bdd4ed71d11f396d4bbc92d) it can never take effect more than one year before publication, so erga omnes from 11 October 2011; between 1 January and 10 October 2011 the agreement bound only the signatory organisations' members (art. 19 of the Act). The record applies art. 32 to the 2015 decree but not to the 2012 decree, which defines the whole validity window of this historical record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e10", "e11"],
+          "proposedCorrection": "State in timing and in the legalValidity note that the 2011 wording bound all PC 124 employers only from 11 October 2011 (decree of 20 September 2012, Gazette 11 October 2012, art. 32 of the Act of 5 December 1968) and before that only members of the signatory organisations (art. 19); keep entryIntoForce 2011-01-01 as the agreement's own date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the 2011 decree's Gazette page reads 'Inhoudstafel van 11 oktober 2012' and art. 32 of the Act of 5 December 1968 bars effect more than one year before publication, so generally binding from 11 October 2011; art. 19, 1° binds signatory organisations and member employers from entry into force. Added to the timing entry and the entryIntoForce note (value 2011-01-01 kept as the agreement's own date) with quotations of both passages and art. 19; one LR5 limitation line.",
+          "resolutionEvidence": [
+            "p-2e0e9c2149be74c81b5839dc",
+            "p-d48b0ff3e2349efc67b77c9a",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f2] The second limitation still says Art. 36 is 'outside the assigned passages', while the exception now quotes Art. 36 as e12; the stale wording contradicts the record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Drop 'outside the assigned passages' from the second limitation; keep that whether the royal decree under art. 19 of the Labour Act exists is unknown.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Limitation 1 prefixed with a dated correction: Art. 36 is quoted by the exception (e12); whether the art. 19 Labour Act decree exists stays unknown; text kept for history.",
+          "resolutionEvidence": ["e12"]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/entryIntoForce",
+          "explanation": "[Opus b f1] The 2011 agreement entered into force on 1 January 2011 (Art. 35), but its generally binding royal decree of 20 September 2012 was published on 11 October 2012 (source pc124-conditions-cao-2011-binding-2012-09-20-a, passage p-2e0e9c2149be74c81b5839dc: 'Inhoudstafel van 11 oktober 2012'). Under art. 32 of the Act of 5 December 1968, which the record applies to the 2014 decree, the 2012 decree reaches back at most to 11 October 2011, so the 2011 wording bound employers outside the signatory organisations only from that date. The 2011-01-01 date and the timing sentence 'applied in this wording from 1 January 2011' do not distinguish the agreement's own entry into force from its erga omnes effect. History only; the current rule from 1 July 2014 is unaffected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add to the legalValidity note and the timing entry that the 2011 agreement is generally binding only from 11 October 2011 (publication 11 October 2012, art. 32 of the Act of 5 December 1968), and that 1 January 2011 is the agreement's own entry into force.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the 2011 decree's Gazette page reads 'Inhoudstafel van 11 oktober 2012' and art. 32 of the Act of 5 December 1968 bars effect more than one year before publication, so generally binding from 11 October 2011; art. 19, 1° binds signatory organisations and member employers from entry into force. Added to the timing entry and the entryIntoForce note (value 2011-01-01 kept as the agreement's own date) with quotations of both passages and art. 19; one LR5 limitation line.",
+          "resolutionEvidence": [
+            "p-2e0e9c2149be74c81b5839dc",
+            "p-d48b0ff3e2349efc67b77c9a",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-414354f98a09699c78d9c0b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63d4fc4d62c2df3e029a038d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3bf616e3bddf2bc95d306af7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2df1826967734ad49ebf559c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c80802500f02a3c75c49c3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68550cecf3f2c69f0b4e8c77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-372a1a2ae52f30f5b81e6fbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5eba4aea34d80da9eaa7685",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efd654be7d561dbf05b1eae7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39ac4e92aa0e38a268a17fbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91216db11f3c844809c0464c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99713c8655cb1befaf26bedd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-069a7d65cf9989efc6ed0de6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6926ea9932cf28451ca813cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c08c2d5735bed063f12ca113",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e0e9c2149be74c81b5839dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d48b0ff3e2349efc67b77c9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree under art. 19 of the Labour Act of 16 March 1971 that would give effect to the loading exception (Art. 36 / art. 12 of 123027); not found in the archive"
+      ],
+      "notes": "LR5 improvement 2026-12-11: COVERAGE; TIME findings resolved from the archived texts (see each resolutionNote).",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-a82a0bfb-4ea3-432e-b293-e200488e98bd",
+      "inputSha256": "3428afee6e448a21cdfa8958a3f4729fc39364c04bab5fecc8b87770db70b4f5",
+      "outputSha256": "6e8325aedc9bd9c9f33cd93a0768d2de4cabe9852530a78fac01d02f4745d76f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/legalValidity",
+          "explanation": "[Opus a f1] Unlike the other records of this package, this P0 financial record has no legalValidity and no lifecycle (schema 1.1.0), although it now carries both the 2011 amounts (history until 30 June 2014) and the current base amounts of art. 5 of agreement 123026/CO/124 (12.47 EUR lodging, 26.11 EUR board, starting index 100.355; in force 1 July 2014 for an indefinite period by art. 8, generally binding by the royal decree of 10 April 2015, Gazette 29 April 2015, so from 1 July 2014 under art. 32 of the 1968 Act). Its fourth limitation still says 'probably historical; do not use as the current rule', which contradicts the current 2014 quantity recorded in the same file. A reader or the product cannot tell which part is in force.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22"
+          ],
+          "proposedCorrection": "Migrate to schema 1.2.0 and add legalValidity (entryIntoForce 2014-07-01 from e19/e16/e17/e21/e22 for the current rule, applicationUntil OPEN_ENDED: indefinite duration, no amendment of arts. 4-5 found in the archive; note that the 2011 amounts applied until 30 June 2014) and lifecycle ACTIVE with that reason; mark the 2026-12-09 'probably historical; do not use as the current rule' limitation as superseded by the 2026-12-10 updates.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Migrated to schema 1.2.0 with `legal-review.py migrate`; added legalValidity (entryIntoForce 2014-07-01 from art. 8 of 123026/CO/124, the royal decree of 10 April 2015, Gazette 29 April 2015, and art. 32 of the 1968 Act; applicationUntil OPEN_ENDED, indefinite duration, no change to arts. 4-5 in the archive) and lifecycle ACTIVE; the 2026-12-09 'probably historical; do not use as the current rule' limitation is marked superseded (text kept).",
+          "resolutionEvidence": [
+            "e9",
+            "e16",
+            "e17",
+            "e19",
+            "e21",
+            "e22",
+            "p-62a424969c50b5880c737b80",
+            "p-5b2d817a0ef729f2b1a03ed0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/5",
+          "explanation": "[Opus a f2] The record states that the posting sheet's decree date (21 April 2015, Gazette 8 May 2015) is wrong against the Gazette (10 April 2015, 29 April 2015); that law-versus-guidance conflict is already row 59 of the open-question register (Q-e694eb3e family, open-questions-details.md, documentation only), but the record does not link it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e16", "e17"],
+          "proposedCorrection": "Cite the register row (documentation only) in the limitation instead of restating the conflict.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The new LR5 limitation cites row 59 of Q-e694eb3e (documentation only) for the posting sheet's wrong decree and Gazette dates.",
+          "resolutionEvidence": ["e16", "e17"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b f1] The limitation 'Follow-up 2026-12-09: probably historical; do not use as the current rule' is no longer true of this record: the record now carries the binding 2014 base amounts (EUR 12.47 and EUR 26.11, starting index 100.355) of art. 5 of agreement 123026/CO/124, verified against the Gazette of 29 April 2015. The note contradicts the timing and quantities, and the record has no legalValidity or lifecycle fields (schema 1.1.0) to show which part is current.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10", "e11", "e12"],
+          "proposedCorrection": "Mark the 2026-12-09 follow-up as superseded (text kept for history) and add legalValidity/lifecycle (schema 1.2.0): 2011 amounts until 30 June 2014, art. 5 of 123026/CO/124 from 1 July 2014, open-ended.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Same fix as review A f1: stale note marked superseded; legalValidity and lifecycle added (schema 1.2.0).",
+          "resolutionEvidence": ["e9", "e10", "e11", "e12"]
+        },
+        {
+          "id": "f4",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus b f2] 'Base amounts valid from 1 January 2011' is the agreement's own date; the 2011 agreement's binding royal decree was published on 11 October 2012 (passage p-2e0e9c2149be74c81b5839dc), so under art. 32 of the Act of 5 December 1968 its erga omnes effect starts on 11 October 2011. History only.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Note that the 2011 amounts bound all PC 124 employers only from 11 October 2011.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "timing[0] now says the 2011 amounts bound all PC 124 employers only from 11 October 2011 (decree published 11 October 2012; art. 32), with quotations.",
+          "resolutionEvidence": [
+            "p-2e0e9c2149be74c81b5839dc",
+            "p-d48b0ff3e2349efc67b77c9a",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cebd4326e27a88f31b4785d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc569a3834620489a02da508",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-678ef1314d89a07e1761b99f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24a1683fb97071a42659221f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62a424969c50b5880c737b80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a91be3ac39eb5894fabed00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92a00f778fd0a8e5a16bcb0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a9e5ea5e179cd4bc81ce6b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2c0ae38e398888d86f59aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0da968be700c53621d3c56b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-413664857022c437399ab350",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79954457e6b2d80951e2e9bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2885f53596d5e439543c582",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98757d8e8c1759f5d686f794",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-690f3e0d762ca1fef3c8bb73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3874b65e820b4486bed8247a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b2d817a0ef729f2b1a03ed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7cb1aed208936c2a13a36d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27888d2c0a0489815e29e4f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13894706699c67e8ae12d0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e0e9c2149be74c81b5839dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d48b0ff3e2349efc67b77c9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any PC 124 agreement after 2019 amending agreement 123026/CO/124 (none archived)",
+        "Amendments of agreement 123026/CO/124 after 2019 outside the archive."
+      ],
+      "notes": "LR5 improvement 2026-12-11: CURRENCY; GRAPH; TIME findings resolved from the archived texts (see each resolutionNote).",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d03882f8-bb29-492e-a7de-9e1d0e1bcd09",
+      "inputSha256": "b2416a2df14df2566c2be973f5e0077e3e12f877e8f446fdbad71599d055f8ae",
+      "outputSha256": "53eb2ea6fcdc2119134b320e3c4fb1aaee594e8a6714c1b33cff7a90d9aa0f51",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/entryIntoForce",
+          "explanation": "[Opus b f1] The 2011 agreement entered into force on 1 January 2011 (Art. 35), but its generally binding royal decree of 20 September 2012 was published on 11 October 2012 (source pc124-conditions-cao-2011-binding-2012-09-20-a, passage p-2e0e9c2149be74c81b5839dc: 'Inhoudstafel van 11 oktober 2012'). Under art. 32 of the Act of 5 December 1968, which the record applies to the 2014 decree, the 2012 decree reaches back at most to 11 October 2011, so the 2011 wording bound employers outside the signatory organisations only from that date. The 2011-01-01 date and the timing sentence 'applied in this wording from 1 January 2011' do not distinguish the agreement's own entry into force from its erga omnes effect. History only; the current rule from 1 July 2014 is unaffected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e24"],
+          "proposedCorrection": "Add to the legalValidity note and the timing entry that the 2011 agreement is generally binding only from 11 October 2011 (publication 11 October 2012, art. 32 of the Act of 5 December 1968), and that 1 January 2011 is the agreement's own entry into force.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the 2011 decree's Gazette page reads 'Inhoudstafel van 11 oktober 2012' and art. 32 of the Act of 5 December 1968 bars effect more than one year before publication, so generally binding from 11 October 2011; art. 19, 1° binds signatory organisations and member employers from entry into force. Added to the timing entry and the entryIntoForce note (value 2011-01-01 kept as the agreement's own date) with quotations of both passages and art. 19; one LR5 limitation line.",
+          "resolutionEvidence": [
+            "p-2e0e9c2149be74c81b5839dc",
+            "p-d48b0ff3e2349efc67b77c9a",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f2] The limitation says Art. 24 'was not found in any existing proposition'; lk-0ffcc0dc-3590-432a-ba7c-a409b4974031 now records the cumulation rule in its 2011 and 2014 wording, and this record's own conditions point to it. The sentence is stale.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Replace the stale sentence with a pointer to lk-0ffcc0dc-3590-432a-ba7c-a409b4974031.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Limitation 1 prefixed with a dated correction pointing to lk-0ffcc0dc-3590-432a-ba7c-a409b4974031 for Art. 24 / art. 4; text kept for history.",
+          "resolutionEvidence": ["p-7c4296cc60e5c5d07cb8d749", "p-6c0f9d22cc19a38477e939f5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-260fefe7b37975f05dfcb867",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbdbf67a4dc461a13f79b000",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e7c493c57440a8a6299238d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e52c3f4d3317dfed09b0e9f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf37263c5a070647126622bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-857149795cfe569f168147c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d839e7c2edddee3bafef8f7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f85f47c66c24b91a7a0b6b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c4296cc60e5c5d07cb8d749",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-277fe6d490c8b20243106362",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63d566f513e3286a09301489",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc77b9ad1279c86dde911ccf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1e2aa396eeac74dfa6d3d23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d46be5e39404138ca48880dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67c3598c414a0f595ec91698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7dea1eff90987b8f87f8804f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2ad57b0bf83df9a11db3621",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab2d696b6c32661e6a9302ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-580b3607063b82a16b0b9547",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d462fa77aca15a4ce58f3444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd8c5efc7ba1245654f3f0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99713c8655cb1befaf26bedd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-069a7d65cf9989efc6ed0de6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6926ea9932cf28451ca813cd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4450e199c96195c8fbfb7918",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-217e707b42c30b48cca0c5cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf93a8d426df4a629ab9b45f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-698215664c3a50b2aa2e7747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2915084e2999628771dc720",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-898cb4f327f3aeec17cd45a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb953e0223bae1ca12747afc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae0c654c1f1a29d990439f52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad22f4b428cc007967513b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-903b1e9eb15ce8d0a59f77f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99bd15ab06a6e7227a7487f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07dc62f8c19c9365ba773406",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29b88c4a09599f34b1290995",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a06133e552139c674bdb00f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e02ea4cd78163852cdb8e4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7fb04535dfe3b853a1fb17b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd58d9118fc006509f5857f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33a8a433b17da8ccb8efe4e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b43fada2203d1ffa2198c653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f28ab27064dec2a14d508d13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5a540f7fc67f963490559fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c08e612312e2041214b4815",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-167b1a9f743ac0ebbba20037",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66bcf6b3bc44746783360b19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e0e9c2149be74c81b5839dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d48b0ff3e2349efc67b77c9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c0f9d22cc19a38477e939f5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any PC 124 agreement after 2015 amending or replacing agreement 123049/CO/124 (none archived; the FPS Employment posting sheet of 13/10/2026, guidance, still cites 123049)",
+        "Later PC 124 agreements amending or replacing agreement 123049/CO/124 outside the archive (FOD WASO agreement registry and deposit notices after 2014 only partly archived); the archived deposit notices and the FPS posting sheet of 13/10/2026 (guidance) show none."
+      ],
+      "notes": "LR5 improvement 2026-12-11: GRAPH; TIME findings resolved from the archived texts (see each resolutionNote).",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-0ffcc0dc-3590-432a-ba7c-a409b4974031",
+      "inputSha256": "ad23237b42bee187a8b12a2d146b51cb04edb30db729897784443695981d6eeb",
+      "outputSha256": "70ff408f49f472fd03c24da2ada1cba703df93690a546b05007ec8b2e168c25e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/8",
+          "explanation": "[Opus a f1] The binding text (2011 art. 24; art. 4 of agreement 123049/CO/124: 'in eenzelfde artikel' / 'dans un même article') and the FPS posting sheet (guidance: NL 'in dezelfde rubriek', EN 'same section') disagree on which supplements may not be combined, which changes the computed amount (list A with list B). The record correctly defaults to the instrument in force, but states that 'no open question is needed' because the disagreement is guidance against law; the company-value rule (D-047877e9) covers disagreements between law texts and official guidance and asks that the conflict be recorded once in the open-question register (as the register does for comparable PC 124 rows, e.g. row 59). The list rows in the condition are also quoted only from the guidance; the binding rows are quoted in companion records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e19", "e36", "e38", "e39"],
+          "proposedCorrection": "Record the 'same article' versus 'same heading' conflict once in the open-question register (law: art. 4 of 123049/CO/124, default; guidance: posting sheet), as documentation only while Flie computes no supplements, and link it here; say in the condition that the binding rows are quoted in lk-47eacb02 and lk-b9fead0b / lk-4126323b.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Conflict recorded once as row 67 of Q-e694eb3e in docs/open-questions-details.md (law: 'in eenzelfde artikel' / 'dans un même article', art. 4 of 123049 and 2011 Art. 24, default; guidance: 'in dezelfde rubriek' / 'same section'; documentation only, company value if built); limitation 8's 'no open question is needed' marked withdrawn and a new limitation cites the row; condition points to the companion records with the binding rows.",
+          "resolutionEvidence": [
+            "p-6c0f9d22cc19a38477e939f5",
+            "p-3fe03841ddcede5f989af9e3",
+            "p-cb40e55580f8dc3c7d7c1be3",
+            "p-d462fa77aca15a4ce58f3444"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/limitations/8",
+          "explanation": "[Opus b f1] The record finds that the binding text (2011 art. 24; art. 4 of 123049/CO/124: 'niet mogelijk voor de in eenzelfde artikel vermelde werken') and the FPS posting sheet (NL 'in dezelfde rubriek', EN 'same section') give different results for combining a list A with a list B supplement, and correctly takes the instrument in force as the default. It then states that this 'is guidance departing from the instrument, not a conflict between legal instruments, so no open question is needed for it under D-047877e9; the registers were not edited'. D-047877e9 covers disagreements between law texts and official guidance and requires every conflict found to be recorded once, with both readings and sources, in Q-e694eb3e (as documentation only or company value if built where Flie's behaviour does not yet depend on it); the register records comparable law-versus-guidance rows (e.g. rows 15-22). No row for this conflict exists in docs/open-questions-details.md. Under D-17105b00 a proposition with an unregistered conflict between sources stays PROPOSED.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e19", "e21", "e38", "e39"],
+          "proposedCorrection": "Record the conflict once in Q-e694eb3e (binding: 'same article', so list A and list B items, both in art. 3, cannot be combined; guidance NL/EN: 'same heading/section'; kind: documentation only, or company value if built for a supplement calculation; default the binding wording), link the row from this record, and delete the sentence that no open question is needed.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Row 67 added to Q-e694eb3e (both readings with sources; default the instrument in force, 'same article'; documentation only while Flie computes no wage supplements, company value if built); the record cites it and the 'no open question is needed' sentence is marked withdrawn (text kept for history). `npm run check:docs` passes.",
+          "resolutionEvidence": [
+            "p-6c0f9d22cc19a38477e939f5",
+            "p-3fe03841ddcede5f989af9e3",
+            "p-cb40e55580f8dc3c7d7c1be3",
+            "p-d462fa77aca15a4ce58f3444"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] The example list of items and rates is evidenced only by quotations from the posting sheet (guidance). The binding rows are quoted in companion records and I verified them against art. 3 of the Gazette annex (same items and rates), but this record itself does not cite them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e6", "e16", "e18"],
+          "proposedCorrection": "Say in the condition that the rates are those of art. 3 A and B of 123049/CO/124 as quoted in lk-47eacb02-0a9b-47d5-b6bf-b8ae66dcef11, lk-b9fead0b-a2de-416c-b2d2-c74fd023fe64 and lk-4126323b-c74e-4de9-aa44-f19ca53a404e, or add binding quotations.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "The condition now quotes the binding rows of art. 3 A and B of 123049/CO/124 from the Gazette annex for each listed item (cutting disk, cement bags, wood impregnation and roofer exclusion, pick-hammer wells, cement-gum outside and inside, roofing, glass wool, breakers, 15 kg drill, paving, thermal lance, compressed air 50% and 300%) and names the companion records.",
+          "resolutionEvidence": [
+            "p-66bcf6b3bc44746783360b19",
+            "p-e2e8b457c1ae1751f7cca34f",
+            "p-7a5ef7877bc1f9e45de50333",
+            "p-6606ba3411b9e510e733ee83"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba26a39cd2bad151751ca144",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26408cc76ead80c6c0ca28d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83a96805d70870efa39b588b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-580b3607063b82a16b0b9547",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d462fa77aca15a4ce58f3444",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebd8c5efc7ba1245654f3f0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-deae41a2d0d4ff9a29aada56",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d789a9db4cc7ab79bd51a0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af1d38ee3476adf2f2d975c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-362dec85df35164842c49474",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf20268c4056e2aee410f6e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6648878b7afda4d1a5ef49ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5788a289d4fb633c7acb44b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb40e55580f8dc3c7d7c1be3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c41695dea23aeea4ad0d6101",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a5776d92f1fffe336215e5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fe03841ddcede5f989af9e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ff947e94d116ec1264d4bcc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98289d18cea630c10b4f5fc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2508cdd54ddf66605b8e6a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-882fa18d3cbeb63fe9f2c651",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f85f47c66c24b91a7a0b6b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c4296cc60e5c5d07cb8d749",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-277fe6d490c8b20243106362",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae0c654c1f1a29d990439f52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad22f4b428cc007967513b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-903b1e9eb15ce8d0a59f77f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99bd15ab06a6e7227a7487f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07dc62f8c19c9365ba773406",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29b88c4a09599f34b1290995",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a06133e552139c674bdb00f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e02ea4cd78163852cdb8e4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7fb04535dfe3b853a1fb17b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd58d9118fc006509f5857f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6606ba3411b9e510e733ee83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c0f9d22cc19a38477e939f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-940f9462d4d2f8cce4a7ee82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33a8a433b17da8ccb8efe4e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b43fada2203d1ffa2198c653",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c08e612312e2041214b4815",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-167b1a9f743ac0ebbba20037",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66bcf6b3bc44746783360b19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2e8b457c1ae1751f7cca34f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a5ef7877bc1f9e45de50333",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any PC 124 agreement after 2015 amending or replacing agreement 123049/CO/124 (none archived; the FPS Employment posting sheet of 13/10/2026, guidance, still cites 123049)",
+        "Later PC 124 agreements amending or replacing agreement 123049/CO/124 outside the archive (FOD WASO agreement registry and deposit notices after 2014 only partly archived); the archived deposit notices and the FPS posting sheet of 13/10/2026 (guidance) show none."
+      ],
+      "notes": "LR5 improvement 2026-12-11: AUTHORITY; GRAPH findings resolved from the archived texts (see each resolutionNote).",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-47eacb02-0a9b-47d5-b6bf-b8ae66dcef11",
+      "inputSha256": "14fbab4fe8ca5e411a078cb4b099ecb4c6f4b0d20a74789365a5784543bfb543",
+      "outputSha256": "292ae0ce71c047f8f8592cce01940b3c3d7a0a6351544e4a25d53f991d6e1b13",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/entryIntoForce",
+          "explanation": "[Opus b f1] The 2011 agreement entered into force on 1 January 2011 (Art. 35), but its generally binding royal decree of 20 September 2012 was published on 11 October 2012 (source pc124-conditions-cao-2011-binding-2012-09-20-a, passage p-2e0e9c2149be74c81b5839dc: 'Inhoudstafel van 11 oktober 2012'). Under art. 32 of the Act of 5 December 1968, which the record applies to the 2014 decree, the 2012 decree reaches back at most to 11 October 2011, so the 2011 wording bound employers outside the signatory organisations only from that date. The 2011-01-01 date and the timing sentence 'applied in this wording from 1 January 2011' do not distinguish the agreement's own entry into force from its erga omnes effect. History only; the current rule from 1 July 2014 is unaffected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e34"],
+          "proposedCorrection": "Add to the legalValidity note and the timing entry that the 2011 agreement is generally binding only from 11 October 2011 (publication 11 October 2012, art. 32 of the Act of 5 December 1968), and that 1 January 2011 is the agreement's own entry into force.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the 2011 decree's Gazette page reads 'Inhoudstafel van 11 oktober 2012' and art. 32 of the Act of 5 December 1968 bars effect more than one year before publication, so generally binding from 11 October 2011; art. 19, 1° binds signatory organisations and member employers from entry into force. Added to the timing entry and the entryIntoForce note (value 2011-01-01 kept as the agreement's own date) with quotations of both passages and art. 19; one LR5 limitation line.",
+          "resolutionEvidence": [
+            "p-2e0e9c2149be74c81b5839dc",
+            "p-d48b0ff3e2349efc67b77c9a",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d839e7c2edddee3bafef8f7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f11cc6629cceb4b3786db3c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4edf397b2ed8c413f5ac613b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-059ff60975efac927b35cc80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-673ecefdd10aa02f08382ee5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f85f47c66c24b91a7a0b6b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c4296cc60e5c5d07cb8d749",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-277fe6d490c8b20243106362",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf37263c5a070647126622bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-857149795cfe569f168147c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae0c654c1f1a29d990439f52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad22f4b428cc007967513b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-903b1e9eb15ce8d0a59f77f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99bd15ab06a6e7227a7487f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07dc62f8c19c9365ba773406",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29b88c4a09599f34b1290995",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a06133e552139c674bdb00f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e02ea4cd78163852cdb8e4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7fb04535dfe3b853a1fb17b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd58d9118fc006509f5857f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1e2aa396eeac74dfa6d3d23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d46be5e39404138ca48880dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67c3598c414a0f595ec91698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-167b1a9f743ac0ebbba20037",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66bcf6b3bc44746783360b19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2e8b457c1ae1751f7cca34f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a5ef7877bc1f9e45de50333",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6606ba3411b9e510e733ee83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e0e9c2149be74c81b5839dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d48b0ff3e2349efc67b77c9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any PC 124 agreement after 2015 amending or replacing agreement 123049/CO/124 (none archived; the FPS Employment posting sheet of 13/10/2026, guidance, still cites 123049)",
+        "Later PC 124 agreements amending or replacing agreement 123049/CO/124 outside the archive (FOD WASO agreement registry and deposit notices after 2014 only partly archived); the archived deposit notices and the FPS posting sheet of 13/10/2026 (guidance) show none."
+      ],
+      "notes": "LR5 improvement 2026-12-11: TIME findings resolved from the archived texts (see each resolutionNote).",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-b9fead0b-a2de-416c-b2d2-c74fd023fe64",
+      "inputSha256": "0daa317a2b2433b45f30f2e7fce1477e242c6911db56a7ad450f08e06ed8cb26",
+      "outputSha256": "851d82d22090457db86653df5cca2996805406a5f12b10aacb13ca2643af111a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/entryIntoForce",
+          "explanation": "[Opus b f1] The 2011 agreement entered into force on 1 January 2011 (Art. 35), but its generally binding royal decree of 20 September 2012 was published on 11 October 2012 (source pc124-conditions-cao-2011-binding-2012-09-20-a, passage p-2e0e9c2149be74c81b5839dc: 'Inhoudstafel van 11 oktober 2012'). Under art. 32 of the Act of 5 December 1968, which the record applies to the 2014 decree, the 2012 decree reaches back at most to 11 October 2011, so the 2011 wording bound employers outside the signatory organisations only from that date. The 2011-01-01 date and the timing sentence 'applied in this wording from 1 January 2011' do not distinguish the agreement's own entry into force from its erga omnes effect. History only; the current rule from 1 July 2014 is unaffected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e20"],
+          "proposedCorrection": "Add to the legalValidity note and the timing entry that the 2011 agreement is generally binding only from 11 October 2011 (publication 11 October 2012, art. 32 of the Act of 5 December 1968), and that 1 January 2011 is the agreement's own entry into force.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the 2011 decree's Gazette page reads 'Inhoudstafel van 11 oktober 2012' and art. 32 of the Act of 5 December 1968 bars effect more than one year before publication, so generally binding from 11 October 2011; art. 19, 1° binds signatory organisations and member employers from entry into force. Added to the timing entry and the entryIntoForce note (value 2011-01-01 kept as the agreement's own date) with quotations of both passages and art. 19; one LR5 limitation line.",
+          "resolutionEvidence": [
+            "p-2e0e9c2149be74c81b5839dc",
+            "p-d48b0ff3e2349efc67b77c9a",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4edf397b2ed8c413f5ac613b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-059ff60975efac927b35cc80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-673ecefdd10aa02f08382ee5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f85f47c66c24b91a7a0b6b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c4296cc60e5c5d07cb8d749",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-277fe6d490c8b20243106362",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae0c654c1f1a29d990439f52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad22f4b428cc007967513b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-903b1e9eb15ce8d0a59f77f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99bd15ab06a6e7227a7487f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07dc62f8c19c9365ba773406",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29b88c4a09599f34b1290995",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a06133e552139c674bdb00f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e02ea4cd78163852cdb8e4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7fb04535dfe3b853a1fb17b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd58d9118fc006509f5857f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1e2aa396eeac74dfa6d3d23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d46be5e39404138ca48880dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67c3598c414a0f595ec91698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2e8b457c1ae1751f7cca34f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a5ef7877bc1f9e45de50333",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6606ba3411b9e510e733ee83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c0f9d22cc19a38477e939f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e0e9c2149be74c81b5839dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d48b0ff3e2349efc67b77c9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any PC 124 agreement after 2015 amending or replacing agreement 123049/CO/124 (none archived; the FPS Employment posting sheet of 13/10/2026, guidance, still cites 123049)",
+        "Later PC 124 agreements amending or replacing agreement 123049/CO/124 outside the archive (FOD WASO agreement registry and deposit notices after 2014 only partly archived); the archived deposit notices and the FPS posting sheet of 13/10/2026 (guidance) show none."
+      ],
+      "notes": "LR5 improvement 2026-12-11: TIME findings resolved from the archived texts (see each resolutionNote).",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-cdffb593-366c-409e-911e-eeb19ccc4d3f",
+      "inputSha256": "95e26da88143725916b6219c258b66269b28aacdb884cf8b6eeee861cef34d8c",
+      "outputSha256": "a3a093894a19435ba3e7161ef78f4d44b10b07b974621ec6e415d653d1993c07",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f1] Workers of PC 124 ready-mixed concrete undertakings working under the new work regimes have their own night and early/late supplements (agreement of 26 June 2006, generally binding by the royal decree archived as pc124-ready-mixed-work-regimes-cao-binding-2008-05-18, art. 10: 10% before 7:00 and after 19:00, 25% between 22:00 and 6:00, not cumulative); the archived amendments of 2009 and 19 March 2026 do not change art. 10. The record presents the 125% rule for all PC 124 workers without mentioning that sub-sector regime or how it relates to art. 7 of 123049.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e26"],
+          "proposedCorrection": "Add a limitation pointing to art. 10 of the ready-mixed concrete work-regimes agreement (2006, binding decree archived 2008-05-18) and state that its relation to art. 7 of 123049/CO/124 was not analysed.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a cross-reference limitation (no restatement) to art. 10 of the ready-mixed concrete work-regimes agreement of 26 June 2006 (80435/CO/124, binding royal decree of 18 May 2008), saying its relation to art. 7 of 123049/CO/124 was not analysed and stays unknown.",
+          "resolutionEvidence": ["p-cccc1acf11550cebf4167fb7", "p-7106f84ffa33bb2975393248"]
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/entryIntoForce",
+          "explanation": "[Opus b f1] The 2011 agreement entered into force on 1 January 2011 (Art. 35), but its generally binding royal decree of 20 September 2012 was published on 11 October 2012 (source pc124-conditions-cao-2011-binding-2012-09-20-a, passage p-2e0e9c2149be74c81b5839dc: 'Inhoudstafel van 11 oktober 2012'). Under art. 32 of the Act of 5 December 1968, which the record applies to the 2014 decree, the 2012 decree reaches back at most to 11 October 2011, so the 2011 wording bound employers outside the signatory organisations only from that date. The 2011-01-01 date and the timing sentence 'applied in this wording from 1 January 2011' do not distinguish the agreement's own entry into force from its erga omnes effect. History only; the current rule from 1 July 2014 is unaffected.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e18"],
+          "proposedCorrection": "Add to the legalValidity note and the timing entry that the 2011 agreement is generally binding only from 11 October 2011 (publication 11 October 2012, art. 32 of the Act of 5 December 1968), and that 1 January 2011 is the agreement's own entry into force.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: the 2011 decree's Gazette page reads 'Inhoudstafel van 11 oktober 2012' and art. 32 of the Act of 5 December 1968 bars effect more than one year before publication, so generally binding from 11 October 2011; art. 19, 1° binds signatory organisations and member employers from entry into force. Added to the timing entry and the entryIntoForce note (value 2011-01-01 kept as the agreement's own date) with quotations of both passages and art. 19; one LR5 limitation line.",
+          "resolutionEvidence": [
+            "p-2e0e9c2149be74c81b5839dc",
+            "p-d48b0ff3e2349efc67b77c9a",
+            "p-0bdd4ed71d11f396d4bbc92d",
+            "p-384076158ee5caffb9ca3388"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] The actor is all PC 124 employers. The archived generally binding PC 124 agreement for ready-mixed concrete plants (agreement of 26 June 2006, 80435/CO/124, binding royal decree of 18 May 2008, art. 10) grants its own supplements: 10% of the scale hourly wage before 07:00 and after 19:00 and 25% between 22:00 and 06:00, not cumulable with each other; 2011 art. 3 (chapter I, still in force) says supplementary agreements regulate certain conditions of ready-mix and dredging workers. How the 125% night rule of art. 7 of 123049/CO/124 relates to the ready-mix supplement is not stated in either text and the record does not mention it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e26"],
+          "proposedCorrection": "Add a limitation naming the ready-mixed concrete agreement (80435/CO/124, art. 10) and its separate early, late and night supplements, and say that the relation to the 125% night rule is not settled by the texts read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same cross-reference limitation as for review A f1.",
+          "resolutionEvidence": ["p-cccc1acf11550cebf4167fb7", "p-7106f84ffa33bb2975393248"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6ea749d90d316010203ffb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f58a2035c307a5ee432ba00d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29f822022c4dcec698463269",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae0c654c1f1a29d990439f52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad22f4b428cc007967513b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-903b1e9eb15ce8d0a59f77f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99bd15ab06a6e7227a7487f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07dc62f8c19c9365ba773406",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29b88c4a09599f34b1290995",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a06133e552139c674bdb00f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e02ea4cd78163852cdb8e4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7fb04535dfe3b853a1fb17b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd58d9118fc006509f5857f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1e2aa396eeac74dfa6d3d23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d46be5e39404138ca48880dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67c3598c414a0f595ec91698",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b60663d7928a689521a7070c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e0e9c2149be74c81b5839dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d48b0ff3e2349efc67b77c9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cccc1acf11550cebf4167fb7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7106f84ffa33bb2975393248",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any PC 124 agreement after 2015 amending or replacing agreement 123049/CO/124 (none archived; the FPS Employment posting sheet of 13/10/2026, guidance, still cites 123049)",
+        "Later PC 124 agreements amending or replacing agreement 123049/CO/124 outside the archive (FOD WASO agreement registry and deposit notices after 2014 only partly archived); the archived deposit notices and the FPS posting sheet of 13/10/2026 (guidance) show none."
+      ],
+      "notes": "LR5 improvement 2026-12-11: EXCEPTIONS; SCOPE; TIME findings resolved from the archived texts (see each resolutionNote).",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-a781b8a8-0acb-4a8c-8d11-03890337b73b",
+      "inputSha256": "6402813801cf1bb5f08a566c10fad7438ad9dfd92511aadaf714e039640123d6",
+      "outputSha256": "51594911fcdd33e0b07534655e0f5cdbd8ba55a36780af8feea507b196105718",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] 'Cornice' renders two different Dutch terms: 'kroonlijsten' (slate/tile roofs and spire/dome coverings 'when the cornices are missing') and 'dakgoten' (gutter rows: plasterers, painters, plumbers-zinc workers, 'work inside the cornices is excluded'). Companion lk-d03882f8-bb29-492e-a7de-9e1d0e1bcd09 renders 'dakgoten' as gutters. Using one English word for both can mis-map tasks.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e38", "e39", "e43", "e52"],
+          "proposedCorrection": "Use 'gutters' for 'dakgoten/corniches' in the three trade rows and the exclusion, and keep 'cornices' only for 'kroonlijsten'.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Verified in the binding Dutch text: 'kroonlijsten' for the slate/tile and spire/dome rows, 'dakgoten' for the plasterers', painters' and plumbers-zinc workers' rows and 'Werken in de dakgoten zijn uitgesloten'. The three trade conditions and the exclusion now say 'gutters' with binding quotations; 'cornices' kept only for 'kroonlijsten'.",
+          "resolutionEvidence": [
+            "p-6c08e612312e2041214b4815",
+            "p-167b1a9f743ac0ebbba20037",
+            "p-b43fada2203d1ffa2198c653",
+            "p-b5a540f7fc67f963490559fc"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] Same gap as the refinery row elsewhere: the posting sheet lists a separate hourly supplement for work inside operating petrochemical plants (agreement of 10 May 1990, 25432/CO/124), not archived; its relation to the 25% refinery row is unknown and not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "missingSource": "PC 124 agreement of 10 May 1990 (25432/CO/124) and amendment 59961/CO/124",
+          "proposedCorrection": "Add a limitation naming the unread 1990 petrochemical-plant supplement.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same unresolved-reference limitation as in lk-43fd402a (agreement 25432 of 10 May 1990, not archived; relation unknown).",
+          "resolutionEvidence": [
+            "p-fa9b2c03d4f202f9baf36b5f",
+            "p-e2eec1abb943ba98d0b5dc51",
+            "p-978a8636a5bbd65fa3ba785a"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f2ad57b0bf83df9a11db3621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab2d696b6c32661e6a9302ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8658bb3b52b325ce5f9e703",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3efeb48d26eea251dd724289",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba26a39cd2bad151751ca144",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26408cc76ead80c6c0ca28d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54741bc3473ecff206aaf3a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce7cd897d75a9acef860a983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6131614100eced0f8c37f81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-603d29b491623098dd2334a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-deae41a2d0d4ff9a29aada56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d789a9db4cc7ab79bd51a0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-efbf655ea85b73a369b7dbd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0865510d3a91bc31d6fbe19a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-131ff526bc2f37fdd94c22c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-260fefe7b37975f05dfcb867",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbdbf67a4dc461a13f79b000",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e7c493c57440a8a6299238d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13a197a1644c7280389ed4e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73664ef86c0f47714baa8148",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e52c3f4d3317dfed09b0e9f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf37263c5a070647126622bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-857149795cfe569f168147c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d839e7c2edddee3bafef8f7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae0c654c1f1a29d990439f52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad22f4b428cc007967513b0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-903b1e9eb15ce8d0a59f77f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99bd15ab06a6e7227a7487f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07dc62f8c19c9365ba773406",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29b88c4a09599f34b1290995",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a06133e552139c674bdb00f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e02ea4cd78163852cdb8e4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7fb04535dfe3b853a1fb17b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd58d9118fc006509f5857f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33a8a433b17da8ccb8efe4e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b43fada2203d1ffa2198c653",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f28ab27064dec2a14d508d13",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b5a540f7fc67f963490559fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c08e612312e2041214b4815",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-167b1a9f743ac0ebbba20037",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa9b2c03d4f202f9baf36b5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2eec1abb943ba98d0b5dc51",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-978a8636a5bbd65fa3ba785a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Any PC 124 agreement after 2015 amending or replacing agreement 123049/CO/124 (none archived; the FPS Employment posting sheet of 13/10/2026, guidance, still cites 123049)",
+        "Later PC 124 agreements amending or replacing agreement 123049/CO/124 outside the archive (FOD WASO agreement registry and deposit notices after 2014 only partly archived); the archived deposit notices and the FPS posting sheet of 13/10/2026 (guidance) show none.",
+        "PC 124 agreement of 10 May 1990 (25432/CO/124, amended by 59961/CO/124) on an indexed hourly supplement for work inside operating petrochemical plants, cited only by the FPS posting sheet (guidance, section 2.2.9); not archived, so its relation to the 25% refinery row is unknown."
+      ],
+      "notes": "LR5 improvement 2026-12-11: COVERAGE; EVIDENCE findings resolved from the archived texts (see each resolutionNote).",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "FAIL",
+      "kind": "OTHER"
+    },
+    {
+      "command": "npm run check:docs",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 56
+  }
+}

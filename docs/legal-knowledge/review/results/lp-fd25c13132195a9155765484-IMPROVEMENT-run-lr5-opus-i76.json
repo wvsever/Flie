@@ -1,0 +1,584 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-fd25c13132195a9155765484",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-i76",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "79235c4aed14b7f710bf7db1927a8fa28b889b58",
+  "startedAt": "2026-12-11T07:33:27Z",
+  "completedAt": "2026-12-11T07:37:25Z",
+  "assigned": [
+    "lk-5d513030-cd9f-43d8-b5c0-69ab269a5ff0",
+    "lk-78b0ec4a-f7b8-431f-a8a5-15d539f756f6",
+    "lk-7adc52ab-5c89-44bd-9265-a70d04946de3",
+    "lk-9cadcb26-d791-40e3-82c3-62f6096c0b68",
+    "lk-a0505f3f-0a2a-4e21-9e85-c0d41919ebbb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5d513030-cd9f-43d8-b5c0-69ab269a5ff0",
+      "inputSha256": "4592ffd4baa0948b0846fc65fd6330052c19df1f234a3b5f644765d641dd416c",
+      "outputSha256": "73fce501f9e7423821ae5e78fbaf56f54bae418b092ff40c5237a221b0e8b65c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus a f1] For the primary audience (PC 124 construction firms) the archived sector agreement of 22 December 2005 on working-time organisation (pc124-cao-2005-12-22-working-time, 78810/CO/124; still amended in 2009, 2014 and 2023 and not found repealed in the archived texts) provides its own route: after adhesion to the sector flexible-week regime (ch. 4, s. 2, 'an alternative to' Labour Act art. 20bis, art. 14) or the 10-hour regime (ch. 5) via the adhesion act / collective adhesion agreement approved by the Restricted Committee (arts. 39-46; for small firms without a union delegation an 8-day observations register, art. 42), art. 47 § 1 provides that joining the schedules to the work rules modifies the work rules 'van rechtswege' for the application period, with prior posting 'in de gebouwen van de onderneming of op de bouwplaatsen' (art. 47 § 2). This bypasses the art. 12 15-day register and the 15th-day entry into force, yet it is neither listed under exceptions nor in the Flie note, which reads as an exhaustive list of the other routes. The limitation also describes lk-41d7f90f as the adhesion procedure 'for the sector working-time regime', but that proposition concerns the 2014 adhesion to raise the Labour Act art. 26bis § 2bis quota to 143 hours, not the 2005 flexible-week regime.",
+          "proposedCorrection": "Add an exception (bounded): PC 124 CAO of 22 December 2005, arts. 39-47, especially art. 47 § 1 (schedules joined to the work rules modify them by right for the application period after Restricted Committee approval of the adhesion), citing the archived passages, and state as unverified (a) whether the 2005 agreement itself was declared generally binding (only the 2009 amending agreement's royal decree of 13 June 2010 is archived) and (b) whether Work Rules Act art. 12ter § 4 is its legal basis given that the sector regime is described as an alternative to art. 20bis. Link the existing 2005-adhesion propositions (lk-d445b94b-bfe1-4c69-9563-b626e44319d0, lk-fea31cde-b1f1-4c21-9ec0-2116db9b1c99) and correct the description of lk-41d7f90f to the art. 26bis § 2bis 143-hour adhesion. Extend the Flie note so it does not imply the listed routes are exhaustive for PC 124 firms.",
+          "resolutionNote": "Verified in the archived PC 124 agreement of 22 December 2005 (pc124-cao-2005-12-22-working-time): art. 47 § 1 (p-a3dc2c4bcb7313d4faed831d) says joining the schedules to the work rules 'brengt, tijdens de toepassingsduur, van rechtswege de wijziging van het arbeidsreglement mee'; arts. 38, 14, 40, 42 to 46 and 7 § 1 give scope, adhesion and approval. The archived amending agreements of 2009 (art. 54), 2014 (art. 53bis; own 143-hour adhesion) and 2023 (arts. 53bis, 54) do not repeal arts. 38-47. Added as an exception with 17 verbatim quotes (e47-e63); generally binding status (royal decree of 24 September 2006 listed only on the FOD WASO posting sheet, not archived) and the Work Rules Act basis (e.g. art. 12ter § 4) kept unknown; the 2005-adhesion propositions are linked. Structural fix: the For Flie note now says the listed routes are those identified in the archived Work Rules Act, Labour Act and PC 124 agreements and that other statutory or sector routes may exist (a limitation, not a completeness claim). The lk-41d7f90f description was corrected after reading it: it covers the 2014 adhesion raising the Labour Act art. 26bis § 2bis quota to 143 hours, not the sector working-time regime.",
+          "resolutionEvidence": [
+            "e47",
+            "e48",
+            "e49",
+            "e50",
+            "e51",
+            "e52",
+            "e53",
+            "e54",
+            "e55",
+            "e56",
+            "e57",
+            "e58",
+            "e59",
+            "e60",
+            "e61",
+            "e62",
+            "e63",
+            "p-a3dc2c4bcb7313d4faed831d",
+            "p-e5361f062f926b56d3ab0dac",
+            "p-a69b4039acd31f4d4a276269",
+            "p-849202d769a2bd0bd21c1405"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6351960701595729fabbfa77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a063ae74e768efe03f789929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10d5d216c57db84506d3ed7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b288f306174d95be2235327",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01bfd71e158239e41c9a7a2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ed9b49468cac45d1f9fe135",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-478bf5d4b733f9310fa538a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0397a79e945492870dc25f2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b02893c9d9d5bcbbfb842842",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68d67576153180eaabb523d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6570aad551552c3a6f6946f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3741880a08baa1469c4a2ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a588de5e5dd15054a87adbce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6d7aa774c8c5d647972f888",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a5e742519652ba0b24b6d24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fdd7b7d5a130a168f1ee3102",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68390c1a6cd21b2ae1e8f0d2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette wording and any amendment of the Act of 8 April 1965 after the Justel consolidation of 1 June 2026 (not archived)",
+        "Royal decree implementing Labour Act art. 26bis § 2bis (130/143-hour procedures) and the royal decree under Labour Act art. 38 § 4 defining a night-work regime (not archived)",
+        "Any royal decree declaring the PC 124 agreement of 22 December 2005 on working-time organisation generally binding (not archived)",
+        "Act of 18 May 2026 (labour-act-2026-05-18) as published in the Belgian Official Gazette; read only as consolidated by Justel",
+        "Royal decree under Labour Act art. 26bis, para. 2bis (procedures for raising the 91 hours), not archived",
+        "Royal decree under Labour Act art. 38, para. 4 (definition of a night-work regime), not archived",
+        "NAR collective agreement no. 46 of 23 March 1990, not archived",
+        "Amendments to the Work Rules Act after the Justel update of 1 June 2026"
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "notes": "Reviews differed (A CORRECT with a MAJOR, B PASS); decided for A from the archived 2005 agreement. PC 124 2005 adhesion route added as a bounded exception, route list explicitly non-exhaustive, lk-41d7f90f description corrected."
+    },
+    {
+      "propositionId": "lk-78b0ec4a-f7b8-431f-a8a5-15d539f756f6",
+      "inputSha256": "0019265853dd8f741818a9be43390de6816361155e83af7cab6fd30608779292",
+      "outputSha256": "639ac8c123935e2facdd7e70633b9f77bc3aec7329df8c41218749a595e346ec",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus b f1] Art. 6, para. 1, 4 b) lists the urgent reasons that justify termination of the contract without notice 'door de ene of de andere partij' (by either party), 'onder voorbehoud van de beoordelingsbevoegdheid van de rechtbanken'. The action calls these 'the serious reasons for dismissal without notice', which narrows them to the employer and drops the reservation of the courts' assessment. Items 10 a) and 18 also allow a reference to the statutory provisions instead of the content, which the action omits for those two items.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e8", "e14"],
+          "proposedCorrection": "Write 4 b) as 'the urgent reasons justifying termination without notice by either party, subject to the courts' assessment', and add 'or a reference to the statutory provisions' to 10 a) and 'or a reference to the statutory or regulatory provisions or collective agreements that govern it' to 18.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified in p-b02ac756b6b83d0db22bbfa4: 4° b) reads 'door de ene of de andere partij zonder opzegging ... onder voorbehoud van de beoordelingsbevoegdheid van de rechtbanken', 10° a) and 18° include 'of de verwijzing naar ...'. Action corrected for all three items with new quotes e34-e36.",
+          "resolutionEvidence": ["e4", "e34", "e35", "e36"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b849f16b65bd55ee87954a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-452a68e64179b767dfbfa286",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73c1225cdc4252cb356409c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9df20394deab7df7f705bc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70c79e3e4807ca3e0aedd08a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6570aad551552c3a6f6946f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette wording and any amendment of the Act of 8 April 1965 after the Justel consolidation of 1 June 2026 (not archived)",
+        "The amending acts behind footnotes [2] to [7] of art. 6 (read only as consolidated by Justel)",
+        "Amending acts of 7 October 2022, 17 July 2023 and 19 December 2025 (read only as consolidated by Justel)",
+        "Act of 26 January 1951 (scanned Gazette excerpt without extractable text), relevant only to the art. 9 exception already marked unvalidated"
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "notes": "Items 4° b), 10° a) and 18° aligned with art. 6 § 1."
+    },
+    {
+      "propositionId": "lk-7adc52ab-5c89-44bd-9265-a70d04946de3",
+      "inputSha256": "2212374c2b3e635b3d023d5bf04bcd06362061a426e58c6e7141aa990a41ac12",
+      "outputSha256": "968b577ac3185af2f26582dc89df58dec6f342744ea962a7625f454097b71e6e",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus b f1] The action says the extension of the quarterly reference period 'may be made by work rules failing a collective agreement'. The archived Labour Act art. 26bis, para. 1, fourth paragraph (inserted by the Act of 4 December 1998, in force 27 December 1998) adds that the period can be extended only by the King or by a generally binding collective agreement where it applies to night workers. For night workers no work-rules draft, and hence no register observation under this route, arises.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Add after the work-rules route: 'except for night workers (Labour Act art. 26bis, para. 1, fourth paragraph), for whom only the King or a generally binding collective agreement may extend the period', quoting passage p-121770d601780853e9c32a7a.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in p-121770d601780853e9c32a7a: art. 26bis § 1, fourth paragraph (Act of 4 December 1998, in force 27 December 1998 per Justel) allows extension for night workers only by the King or a generally binding agreement; night worker as in art. 38 § 4. Added to the action with quotes e15-e17.",
+          "resolutionEvidence": ["e15", "e16", "e17", "p-121770d601780853e9c32a7a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b02893c9d9d5bcbbfb842842",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68d67576153180eaabb523d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad623f544f59068205dde56b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6351960701595729fabbfa77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a063ae74e768efe03f789929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10d5d216c57db84506d3ed7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f52df6beb161628fb21c586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3109fb071461ab8f338e1e84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a93b9d7d2cb5b0b7c2dbbeab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b98c5e13ff09d6c2bcaedaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c613b790b105f0c04bdf611",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d544809b76eb4e626d4b14f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68543fbab7bba94f9ebd98fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b2195e033e123ece9a7d14a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffbe4d680e14e798b6ddb3ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette wording and any amendment of the Act of 8 April 1965 after the Justel consolidation of 1 June 2026 (not archived)",
+        "Act of 21 December 1994 (wording of Labour Act arts. 20bis § 1 and 26bis § 1 referred to by art. 12quater; not archived)",
+        "Royal decree fixing the entry into force of chapter V of Title III of the Act of 26 July 1996 before 1 May 1997, if any (not archived)",
+        "Act of 21 December 1994 in the wording to which art. 12quater refers (not archived)",
+        "Royal decree fixing the entry into force of chapter V of Title III of the Act of 26 July 1996 (not archived; art. 51 sets 1 May 1997 at the latest)"
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "notes": "Night-worker limit of Labour Act art. 26bis § 1, fourth paragraph, added."
+    },
+    {
+      "propositionId": "lk-9cadcb26-d791-40e3-82c3-62f6096c0b68",
+      "inputSha256": "b9ae9ec1cdd3b131edb3fa45d3ca88188ba772dc4b43f7494b6ab167a44a6f1b",
+      "outputSha256": "3529a84f8017de44eab946ca5cfcdd5c06ae0d8f484d57fa7d9fd7b18ff32401",
+      "digestVersion": "2",
+      "changeKind": "NON_MATERIAL",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "resolution": "RESOLVED",
+          "rootCause": "TRANSLATION",
+          "evidenceIds": ["e8"],
+          "explanation": "[Opus a f1] Royal decree of 8 August 1980, art. 26, says the social documents prescribed by the 1951 Act 'worden bewaard' under that decree, i.e. retained (the article follows art. 25 on five-year retention). 'Are kept under' can be read as ongoing keeping of current documents.",
+          "proposedCorrection": "Write 'Social documents prescribed under the 1951 Act are retained (bewaard) in accordance with the royal decree of 8 August 1980 (its art. 26).'",
+          "resolutionNote": "Verified in p-6ca1a3c2c354e1c67e6105f7 ('worden bewaard overeenkomstig de bepalingen van dit besluit'). Condition now says 'are to be retained (bewaard)'.",
+          "resolutionEvidence": ["e8"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "[Opus b f1] Royal decree of 8 August 1980, art. 26, says the social documents prescribed by the 1951 Act 'worden bewaard' under that decree; in its context (chapter IV, after the five-year retention rule of art. 25) this is about retaining the old documents, not about keeping them up to date. 'Are kept under the royal decree of 8 August 1980' can be read as the latter.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Write 'Social documents prescribed under the 1951 Act are to be retained (bewaard) in accordance with the royal decree of 8 August 1980 (art. 26).'",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "Same correction as Opus a f1.",
+          "resolutionEvidence": ["e8"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d4815a8e7abd01dc64bde7ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31e57246bfbaa2fb6c9b5461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9ff50085f0fa30dab25dcf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a7a4f978232dbe7be3e3bc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1bcc3a4e4236332f1665a9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86bb215dad2be0dd37caae26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b539033fb1c01142218d726c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa45be5e7bc2b99f351ce4cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-638e420579de95affb304683",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eec69824dbb5009ec0310eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ca1a3c2c354e1c67e6105f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57894018f1b8f2749a9ebef5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b10bd71e4c05ee71492e0706",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38c54ecee3019747ef76cacb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3279ad10bc169c6ffa105c02",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette wording and any amendment of the Act of 8 April 1965 after the Justel consolidation of 1 June 2026 (not archived)",
+        "Act of 26 January 1951 (archived only as a scanned Gazette excerpt without text)",
+        "Transitional royal decrees under royal decree no. 5, art. 28, and any royal decree under Work Rules Act art. 20, second paragraph (not archived)",
+        "Act of 26 January 1951 (scanned Gazette excerpt without extractable text)",
+        "Transitional provisions of the King under royal decree no. 5, art. 28 (not archived)",
+        "Any royal decree under Work Rules Act art. 20, second paragraph (not checked)"
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "notes": "'bewaard' rendered as retained."
+    },
+    {
+      "propositionId": "lk-a0505f3f-0a2a-4e21-9e85-c0d41919ebbb",
+      "inputSha256": "2fa68bd59b51eb4b6d8d994adaf0b962107983e4b46dae47572483dde50988d4",
+      "outputSha256": "0dff740fcef57af5a5dcfa843d91e098dd1f0748d5bc90a71f8b65b2e0d44864",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "resolution": "RESOLVED",
+          "rootCause": "MISREAD_TEXT",
+          "evidenceIds": ["e14"],
+          "explanation": "[Opus a f1] Art. 14, 2°, q) covers changes to the entry on the termination procedure itself, including formal requirements, notice periods and appeal periods, or the reference to the rules; 'termination-procedure references' narrows it to references.",
+          "proposedCorrection": "Replace 'termination-procedure references' with 'the termination procedure, notice and appeal periods (or the reference to the rules on them)'.",
+          "resolutionNote": "Verified in p-0397a79e945492870dc25f2a: q) covers the termination procedure with formal requirements and notice periods, the appeal periods, or the reference to the rules. Exception text corrected; quote e18 added.",
+          "resolutionEvidence": ["e14", "e18"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0397a79e945492870dc25f2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83fbcc521b5b16f817cf2bb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fd53ed5abc9ae7491e10405",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-920ef5bdbb166703e504bb67",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette wording and any amendment of the Act of 8 April 1965 after the Justel consolidation of 1 June 2026 (not archived)",
+        "Amendments to the Work Rules Act after the Justel update of 1 June 2026"
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "notes": "Art. 14, 2°, q) described as the termination-procedure entry itself."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 6252 propositions; warnings only, none for this package"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "detail": "536 valid result files, 0 invalid"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "6252 records, 169 edges: 0 errors, 3 warnings (other propositions), 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER",
+      "detail": "guard: ok; 64 changed files checked"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

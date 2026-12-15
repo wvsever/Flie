@@ -1,0 +1,663 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-96b3bf8d0ca87708c7f2f2c2",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-96b3-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b519954d9b409ab3985b793b8c60b577dea4731d",
+  "startedAt": "2026-12-11T00:13:11Z",
+  "completedAt": "2026-12-11T00:16:44Z",
+  "assigned": [
+    "lk-118ac8a1-9d76-4463-944f-abb3d7fa735f",
+    "lk-2b09051b-99e8-4eef-9626-773bec983aac",
+    "lk-309c8e54-e915-4a12-980f-9b952e00bf34",
+    "lk-30c9c4b6-29a3-4843-9381-1ef4c8bd567d",
+    "lk-576853eb-7578-416a-82ce-6e3451c8f949",
+    "lk-66525bae-6be6-4af1-891c-6fd250d5a6a2",
+    "lk-66bdf050-9cf3-4caf-a70e-3237ad725c7f",
+    "lk-779d3696-bfdc-4084-9c84-e2ecd192aafc",
+    "lk-b0f85255-cef9-4ca8-a3d1-3c61e7faf5ef",
+    "lk-e93bd9f2-6752-4fd0-bff9-e8e309675362"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-118ac8a1-9d76-4463-944f-abb3d7fa735f",
+      "inputSha256": "b77860f844cf662e56140322008f360690a51ff88aeddd521455a5c007240583",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af1069c8c6ad47cdba6ebd46",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b77860f844cf662e56140322008f360690a51ff88aeddd521455a5c007240583",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction joint ventures (temporary partnerships) performing art. 30bis works are within § 6.",
+        "blind": true
+      },
+      "notes": "§ 6 quoted correctly in both the current and the future-law version; claim entailed. Partnership-form renaming under the CCA remains a stated limitation."
+    },
+    {
+      "propositionId": "lk-2b09051b-99e8-4eef-9626-773bec983aac",
+      "inputSha256": "3102924e261c31817785fa29d550dde50f4179a86aaf612209e6d25553b7bce7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-62f5b1b07e136da829f175aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c17d9b1881032ca4403351b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-810194da1ba63880aac46468",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree setting specific consultation conditions and the RSZ database usage policy (art. 12 § 4, second and fourth paragraphs): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "3102924e261c31817785fa29d550dde50f4179a86aaf612209e6d25553b7bce7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction principals and contractors that can be jointly liable under art. 30bis are the database users from 1 January 2027.",
+        "blind": true
+      },
+      "notes": "Art. 12 § 4 (future law, Justel 1 January 2027) read in full; art. 204 of the Act of 15 May 2024 confirmed in the archived Act (chapter 12, King's date, at the latest 1 January 2027). Five-year login retention not recorded; not material."
+    },
+    {
+      "propositionId": "lk-309c8e54-e915-4a12-980f-9b952e00bf34",
+      "inputSha256": "2aac072e4ae90352550627fb4f8ba5a154251069ed4518905e392d3ec587e197",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "explanation": "Exceptions are empty although art. 30ter itself releases the § 2 joint liability where the § 4 withholding and payment were made correctly at each payment (§ 4, fourth paragraph), caps claimed amounts plus surcharges at the co-contractor's debt (§ 5, third paragraph) and excludes a natural-person principal acting exclusively for private purposes (§ 10), all in the archived passage p-81c700faff01c9b309822f48 / p-b93fb53b5a53c168e799bf4d.",
+          "proposedCorrection": "Add exceptions citing art. 30ter § 4 fourth paragraph (no joint liability where withholding was made correctly at every payment), § 5 third paragraph (claims and surcharges capped at the co-contractor's debt) and § 10 (private-purpose natural-person principal).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2cb6eaeb3ed75a7ea7fd01ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b2cc2930a5bc682b64a5828",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81c700faff01c9b309822f48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b93fb53b5a53c168e799bf4d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2aac072e4ae90352550627fb4f8ba5a154251069ed4518905e392d3ec587e197",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 30ter applies only to designated security and meat-sector activities; construction falls under art. 30bis.",
+        "blind": true
+      },
+      "notes": "Claims, § 3/1 thresholds, cap and 65% rule entailed. Verified in royal-decree-2007-12-27 (PDF p. 3) that arts. 1-3 designate security/surveillance and meat-sector activities only; construction is outside art. 30ter."
+    },
+    {
+      "propositionId": "lk-30c9c4b6-29a3-4843-9381-1ef4c8bd567d",
+      "inputSha256": "b48b3669b05dc0caeb190c0fe89ebda6aa80c55ba585641e1a604e1d6695742b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "explanation": "Exceptions are empty although art. 30bis § 4, fourth paragraph (p-07a31f6a647d23be01194a45) disapplies the § 3 joint liability where the withholding and payment were made correctly at every payment, and § 10 excludes a private-purpose natural-person principal. The release is stated in lk-66bdf050 but not linked here.",
+          "proposedCorrection": "Add an exception citing § 4, fourth paragraph (and the fifth paragraph deduction of amounts paid) and § 10, or a GRAPH link to lk-66bdf050-9cf3-4caf-a70e-3237ad725c7f.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6ff24808159ae86777dbf21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8899f3390ee9a107ba7d658a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b48b3669b05dc0caeb190c0fe89ebda6aa80c55ba585641e1a604e1d6695742b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis § 3 applies to principals and contractors of works in immovable property, the core activity of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "§ 3 joint liability, cap and 65% rule entailed in current and future text."
+    },
+    {
+      "propositionId": "lk-576853eb-7578-416a-82ce-6e3451c8f949",
+      "inputSha256": "c1a607b1b6bdd7dde5074098443b3ff3c461ca9559d6a4450710abe751039982",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8899f3390ee9a107ba7d658a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c1a607b1b6bdd7dde5074098443b3ff3c461ca9559d6a4450710abe751039982",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The cascade applies along construction subcontracting chains under art. 30bis.",
+        "blind": true
+      },
+      "notes": "§ 3/2 cascade (contractor first, earlier contractors, principal last; 30 days after registered notice) entailed in both versions."
+    },
+    {
+      "propositionId": "lk-66525bae-6be6-4af1-891c-6fd250d5a6a2",
+      "inputSha256": "6f4a262f7f19d5660f15389641ca3ed5360e91da3e255e8b6d4d5f6df6aac5d3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-36d2ffb1818387d6e6aa7cac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68efc980ccdd8f47e947b07b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-839872c9a78640c0106eee38",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6f4a262f7f19d5660f15389641ca3ed5360e91da3e255e8b6d4d5f6df6aac5d3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 30quinquies covers removal activities (PC 140 art. 4/2), not construction works, and is future law.",
+        "blind": true
+      },
+      "notes": "Art. 30quinquies (future, removals) § 9 and § 10 entailed; § 1 confirms removal activities; § 8 registration duty checked in the archived HTML. Art. 204 of the Act of 15 May 2024 confirmed (at the latest 1 January 2027). Entry date only in limitations, acceptable."
+    },
+    {
+      "propositionId": "lk-66bdf050-9cf3-4caf-a70e-3237ad725c7f",
+      "inputSha256": "d9e5cdcd2e85d52e9166918e6cd54dce19315ffa94ddc82788f284904dc30f87",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "explanation": "Exceptions are empty although § 4 in the cited passage p-07a31f6a647d23be01194a45 states that the withholdings do not apply to payments owed to a contractor that is an employer not established in Belgium, with no social debts in Belgium and whose workers all hold a valid posting certificate; § 10 excludes the private-purpose natural-person principal.",
+          "proposedCorrection": "Add exceptions quoting the § 4 non-established-employer/posting-certificate rule and § 10; optionally note the EUR 7,143 invoice threshold for requesting a debt certificate (likely a separate proposition).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8899f3390ee9a107ba7d658a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees implementing art. 30bis § 4 (modalities, certificate validity, allocation): not read"
+      ],
+      "attestation": {
+        "propositionSha256": "d9e5cdcd2e85d52e9166918e6cd54dce19315ffa94ddc82788f284904dc30f87",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The 35% withholding applies to payments for art. 30bis construction works.",
+        "blind": true
+      },
+      "notes": "35% withholding, cap at debts and release/deduction rules entailed."
+    },
+    {
+      "propositionId": "lk-779d3696-bfdc-4084-9c84-e2ecd192aafc",
+      "inputSha256": "3e1bde05543858c5be7dcd8342247f6c703e09177ff9077496cb9aa0f4edf722",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The title promises 'who counts as a social debtor' but the action gives only the deemed-debtor rule for missing declarations / unavailable wage data. It omits the base definition (sums owed to RSZ or a subsistence fund as employer) and the § 3/1 carve-outs in the same passage: not a debtor towards RSZ with all declarations sent and at most EUR 2,500 owed (for PC 124, provisions of art. 34bis paid), and not a debtor towards the fund for a PC 124 employer with wage data available to the PDOK and at most EUR 70 owed. These are covered by lk-2e3e088f / lk-c75d68a8 / lk-b62565af but not linked; the proposition also combines the debtor definition and the database listing of jointly liable parties (two independently amendable rules).",
+          "proposedCorrection": "Add the base 'eigen sociale schulden' definition and a cross-reference (GRAPH) to the § 3/1 thresholds propositions, or narrow the title to 'deemed debtor for missing declarations; listing of jointly liable parties without staff'.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3e1bde05543858c5be7dcd8342247f6c703e09177ff9077496cb9aa0f4edf722",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The debtor definition governs art. 30bis withholding and liability for construction co-contractors.",
+        "blind": true
+      },
+      "notes": "Quoted definitions and listing rule entailed; completeness gap is MINOR because the thresholds are covered by other propositions."
+    },
+    {
+      "propositionId": "lk-b0f85255-cef9-4ca8-a3d1-3c61e7faf5ef",
+      "inputSha256": "8cd0ae7d0f4115d7ba25adf961dc51714a74123b0e4f904de43ea25aeff65ff6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-451fd146a9729a9ca9b7dd23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-380a85876ce192ad42e6f666",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54e582109b981e4c1ed91ad2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-941cdaff49f9648ee7c2d504",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c52db8eeea98f7f32638b2e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5fba820a0b29a2be5a4385d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decrees made under the Wage Protection Act section 1/2: no list archived"
+      ],
+      "attestation": {
+        "propositionSha256": "8cd0ae7d0f4115d7ba25adf961dc51714a74123b0e4f904de43ea25aeff65ff6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Section 1/2 governs removals work only; construction has its own regimes in sections 1 and 1/1.",
+        "blind": true
+      },
+      "notes": "Art. 151 / art. 35/6/7 and art. 179 first paragraph entailed; Justel footnote 01-07-2025 matches the statutory latest date. Secondary implementing-decree list correctly labelled."
+    },
+    {
+      "propositionId": "lk-e93bd9f2-6752-4fd0-bff9-e8e309675362",
+      "inputSha256": "07705c1dd3e7423065eb682fef6ffbfa687ef36e099018d42913dadc10c15f24",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/1",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e8", "e21", "e22"],
+          "explanation": "The title ('entry into force end of October') and timing claim 2 ('The withholding obligation enters into force at the end of October (2026)') state RSVZ's press release as the entry into force without labelling it guidance, while the claims from Securex/DLPA/Liantis/OECCBB are labelled SECONDARY. The archived law gives a different value: art. 15/1 of royal decree no. 38 was inserted by the Programme Act of 22 December 2023, art. 65, with Justel 'Inwerkingtreding : 01-07-2024' (footnote (1) in the cited passage p-d1fd1bc5f33efbce48d7361d), and art. 77 sets 1 July 2024 as the latest date; no archived instrument defers it. Open question Q-e694eb3e row 4 records this conflict and sets the company-value default to the law text's value (in force from 1 July 2024 at the latest). Under D-047877e9 guidance never sets the default, so presenting the RSVZ date as entry into force is guidance stated as law. The limitations explain the gap, but the claims and title do not.",
+          "proposedCorrection": "Retitle to e.g. 'RSVZ withholding: RSVZ guidance announces warning letters from 1 October 2026 and withholding from end of October 2026; law in force from 1 July 2024 at the latest (conflict Q-e694eb3e row 4)'. Prefix timing claims 1 and 2 and the actor/action with 'RSVZ guidance (press release of 28 September 2026), not law'. Add a law timing claim quoting footnote (1) '(1)<Ingevoegd bij W 2023-12-22/06, art. 65, 098; Inwerkingtreding : 01-07-2024>' with e22, and a limitation that the company-value default is the law value per Q-e694eb3e row 4 and D-047877e9, the October dates being the company's own unvalidated choice if it applies them.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d4fe553620b0324611b8bafb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9821f76d7f3ab432c9559aba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a19892e5d747a06f79f40d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d3df61857b34ccc5971cbf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc87e38539ba4a87762e31f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68630e150f3dac5bd771768c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0816f0ee3c579c91e09a22ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1d5522ba97ace5ef7908e48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b0bfbb4c81384243efc60ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85b28a80085a7b6b10d7bf4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c305d9f7a3aa57c15192a718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce7056ea43db75ec865c2e32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9c633b8b13e015179f09593",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec2e3a49263535ba004866b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-234261845802ecc2b5a7d0f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c1d5dff22339172a4742dfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abdb076a6b6c468fc4aefdd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8d825df830661651b38a6c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42e1640fab4bce60885bc4d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad29a8559e24bac338d3da2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e033a047f270419287c36ddc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30d77c2f99fc61e4d60d94c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ef373184393e3bc381923fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1209211899216a970c4b61c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9225c39e4c3c859b1bd8a4c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-214dd4e1e693052aadee6916",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-911c7fd057dff04ae445d016",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1f0c9994b16001a0e3ea78",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb0607041ddfbbee386cc898",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9456777709dcfcc56f039770",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9a192b1149e2e4c883e550f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5294aead765ac16d3fcd1313",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Instrument setting the 30 October 2026 start (registry rsvz-withholding-start-2026-10-30): EXISTENCE_UNCONFIRMED, not archived",
+        "RSVZ web page rsvz-withholding (30 October 2026, Friday update): not opened in this review"
+      ],
+      "attestation": {
+        "propositionSha256": "07705c1dd3e7423065eb682fef6ffbfa687ef36e099018d42913dadc10c15f24",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The RSVZ withholding targets principals and contractors of works in immovable property in construction and cleaning.",
+        "blind": true
+      },
+      "notes": "Law claims on art. 15/1 § 4 (notice, 15 calendar days, listing; in force 11 June 2026) entailed. Guidance date presented as entry into force conflicts with the law default recorded in Q-e694eb3e row 4.",
+      "registerLinks": [
+        "Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d",
+        "D-047877e9-2593-41f5-8123-bc55b8264a28"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15,
+      "detail": "exit 0; 6217 propositions, no errors; no warnings for the assigned IDs"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6217 records, 126 edges: 0 errors, 1 unrelated warning, 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

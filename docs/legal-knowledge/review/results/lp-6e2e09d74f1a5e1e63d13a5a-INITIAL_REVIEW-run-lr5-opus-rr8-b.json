@@ -1,0 +1,792 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-6e2e09d74f1a5e1e63d13a5a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-rr8-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e6a86fbbd869d83f336f93ed640b51df89f3a667",
+  "startedAt": "2026-12-10T21:46:54Z",
+  "completedAt": "2026-12-10T21:50:54Z",
+  "assigned": [
+    "lk-872f3f50-a38c-4d1e-b1c4-07e7112315c8",
+    "lk-6afcd544-60ba-4302-90b2-77d469514e3b",
+    "lk-8260b0de-b775-43c4-bb62-bb3c10b0fddf",
+    "lk-f2e26f9a-4834-412e-be65-27ef0749911f",
+    "lk-22fcf66f-7d6f-4b7c-9b3a-be728e04d9db",
+    "lk-c6fc3274-ffe6-4173-bf07-f28faa5a9f3e",
+    "lk-40107040-0c11-4314-b1f3-ba9aea971a5e",
+    "lk-b97d2f96-2234-4d3b-ac94-1660527ce5e3",
+    "lk-121ae916-3334-48d7-bfa4-7f65469b22a7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-872f3f50-a38c-4d1e-b1c4-07e7112315c8",
+      "inputSha256": "27dd6367f97e226bb6063a5ab5c3008cc095b7b667b665cd2b604c8fb281620d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The record lists the employer's dwelling (art. III.1-46 § 1) and shared building facilities (§ 2) as alternatives, but not art. I.5-5 § 2 of the same Code: after advice of the prevention adviser-occupational physician, the first-aid room (verzorgingslokaal) may serve as the room made available to pregnant and breastfeeding workers (see also the definition in art. I.5-1, 2°, p-73b1ec21f7e7314ecf4c0d33). This is a further way of meeting art. III.1-62, not a relaxation of the room's requirements.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a short exception or limitation: art. I.5-5 § 2 allows the first-aid room, after advice of the prevention adviser-occupational physician, to serve as this room (cite p-73b1ec21f7e7314ecf4c0d33 and the art. I.5-5 passage).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-baca40cafc8fd46cd00d1c54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3373b0c25772573d32fb690",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f23eb317ab6e507670a3812",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff5861b406fdf77e4959d701",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a97cb8c4a9b7c252f002552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3067a632b80098a1ba8021d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35d7c8bc2703d7cb0b12bcc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef86947d74fde23782eb21a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c9ed949bab88deffd214006",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75a904cafe8e8d0d928d838d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a1b3ab0f14bc80c377c9fcc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b2553af0-3f68-4794-866f-93dfe1c73d4d": "15fc35d7c9357be0ced3e87e6976403826e7dc6c7105adb4c79a4fb7a4f49629"
+      },
+      "unreadSources": [
+        "NAR collective agreement on breastfeeding breaks (not archived; already stated as a limitation)"
+      ],
+      "attestation": {
+        "propositionSha256": "27dd6367f97e226bb6063a5ab5c3008cc095b7b667b665cd2b604c8fb281620d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction employer's own buildings and grounds (offices, depots, workshops) and, by art. III.1-1, 2°, not to its temporary or mobile construction sites.",
+        "blind": true
+      },
+      "notes": "Art. III.1-62, III.1-1, III.1-39 and III.1-46 read; quotes, scope exclusion, the six cumulative dwelling conditions and the shared-building rule are correct. DEPENDS_ON digest bound from the bundle."
+    },
+    {
+      "propositionId": "lk-6afcd544-60ba-4302-90b2-77d469514e3b",
+      "inputSha256": "1c66fbe921c58976810e342f02d8622db84690c7d1b028e2633d87b041235505",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5847f44b5dd9af406d03742f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24cb3e6af08192803e42b43b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b493694d273dbb5da7430c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a830ae57adb1306a5ce5577",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-313b5b0c043fce25b63a8ca8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-972d7ecd33390a2304ec0ce1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9970137737a6eb60099c5dfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee077b1b70ee34f7e9520e45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-edf28d32bf0df7f72e2dab72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7005e9e7291c5af686c8f12",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1c66fbe921c58976810e342f02d8622db84690c7d1b028e2633d87b041235505",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title VII.1 applies to any activity where workers are or may be exposed to biological agents (art. VII.1-1); construction work with unintentional exposure falls under art. VII.1-18 unless the employer's risk assessment shows the measures unnecessary.",
+        "blind": true
+      },
+      "notes": "Arts. VII.1-1, VII.1-17, VII.1-18 (2024 wording), VII.1-36, VII.1-39 and VII.1-40 read. Training, written instructions and information duties correctly stated; the unknown under art. VII.1-17 is properly flagged. The record bundles three articles of one chapter with the same actor; acceptable as stated."
+    },
+    {
+      "propositionId": "lk-8260b0de-b775-43c4-bb62-bb3c10b0fddf",
+      "inputSha256": "fc96b2f4d31d6312bbc9f0120bf2e882875131887e264cc71b2d9ea70985d428",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-26cbdf92570b3570bc6b7533",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73b1ec21f7e7314ecf4c0d33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddb6969417bd8f0cd764342b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d08e8df0dfcf4cfbef7f4e59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-953841121bb82aa2e2c87252",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42c53349af4fdadf6603c768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fc080a4b663b863891f67a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8267cd55137f163ccf934a4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd3b3b9a75aadc251af83966",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ce1a139c427878468ccaa36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df56bb43394b3598c3ac2b2b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fc96b2f4d31d6312bbc9f0120bf2e882875131887e264cc71b2d9ea70985d428",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book I title 5 applies to all employers under the Welfare Act, including construction employers designating first-aiders.",
+        "blind": true
+      },
+      "notes": "Arts. I.5-1, I.5-8, I.5-9, I.5-10, I.5-13 read. Presumption, two-yearly derogation with its conditions, 12-month catch-up, and the course minimums placed on training bodies are correctly stated and correctly separated from the presumption. Art. I.5-5 § 2 (first-aid room) is not relevant here."
+    },
+    {
+      "propositionId": "lk-f2e26f9a-4834-412e-be65-27ef0749911f",
+      "inputSha256": "637685b2b4ff6dc8061be0e539f632b8c898c3d37a73719d66bcd2ecab6d5ee5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-29fca285325490240506693a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32b2b19009bb24d4edb37aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad10a47392abdb9656cf827e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "637685b2b4ff6dc8061be0e539f632b8c898c3d37a73719d66bcd2ecab6d5ee5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book IV title 3 on mobile work equipment has no scope limitation excluding construction; it applies to construction employers using such equipment.",
+        "blind": true
+      },
+      "notes": "Art. IV.3-7, 4 read; both limbs of point 4 are stated as duties, not conditions. Split from lk-a3fea9c4 is atomic."
+    },
+    {
+      "propositionId": "lk-22fcf66f-7d6f-4b7c-9b3a-be728e04d9db",
+      "inputSha256": "037865875830a59af082d76233c02b77f4cc628d2b799296a43cc88272e7c7d6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition points to chapter V, section 4 of the Welfare Act but does not say that this section only applies to temporary or mobile construction sites with works of at least EUR 500,000 excluding VAT (art. 31bis § 2, p-d03fc06e3dd6188a0260f476), nor that the statute does not say whether the system must be used on every site or only for the hours claimed. That gap is what the per-site guidance (lk-b97d2f96) fills.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add to the condition or limitations: section 4 applies to sites with works of at least EUR 500,000 excl. VAT (art. 31bis § 2); the statute does not say whether use on all sites or only on the sites where the overtime is worked is required (unknown; see guidance lk-b97d2f96).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-18ce0a54a1e4769fa28bdb6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a43f4d596ed6eebfcecb89d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02ad4c95f890cf73374f1ce0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-669bc7eac53eb13a42f1e380",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef72e969dcd96fb71f971e83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e866512378dda94ee4b0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4025ec83925091df3ef7cc7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8f95c7194d40eae7e49cb27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-339778fe3192c901481f11f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a8f45901d2b6dd94223209b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96ff18537ce9e0515a2e20a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82caa5076a80b53bea13fa02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ed6786922d758fdb28c3844",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f0ad1f52094601c3f81fb45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa00c3b5da4207dc76905d84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2a7d7af22e58996220b598b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8667bfabf2ab633b8052b27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e409bb31c9deec5af3084c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37e6893031054149d376ced9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a782c83d8bbe0f03aaf18e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "037865875830a59af082d76233c02b77f4cc628d2b799296a43cc88272e7c7d6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer performs work on immovable property and may claim the art. 2751 overtime exemption for overtime performed from 1 June 2024 to 31 December 2025.",
+        "blind": true
+      },
+      "notes": "Checked that the Programme Act of 18 July 2025 (arts. 65, 66, 69) changed only the temporary seventh paragraph, not the eighth, and that art. 45 of the Act of 15 July 2026 changed only the eleventh paragraph; the stated period 2024-06-01 to 2026-01-01 (exclusive) holds. Guidance/report conflict on origin is handled correctly."
+    },
+    {
+      "propositionId": "lk-c6fc3274-ffe6-4173-bf07-f28faa5a9f3e",
+      "inputSha256": "f1629b434f00a4b8fab64cbd9370baa3a9c67690a36f4434a5ccd367f46e7dcd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-18ce0a54a1e4769fa28bdb6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a43f4d596ed6eebfcecb89d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02ad4c95f890cf73374f1ce0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-669bc7eac53eb13a42f1e380",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef72e969dcd96fb71f971e83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e866512378dda94ee4b0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4025ec83925091df3ef7cc7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8f95c7194d40eae7e49cb27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-339778fe3192c901481f11f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a8f45901d2b6dd94223209b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcda5d880c95a41919c0c26f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8667bfabf2ab633b8052b27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e409bb31c9deec5af3084c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37e6893031054149d376ced9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a782c83d8bbe0f03aaf18e5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f1629b434f00a4b8fab64cbd9370baa3a9c67690a36f4434a5ccd367f46e7dcd",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to Belgian construction employers mainly doing road or rail works on which authorities impose weekend, holiday or night work; not to others.",
+        "blind": true
+      },
+      "notes": "Art. 66 second dash, art. 67 and the 2026 replacement read; exclusion of underground pipes and cables, registration condition and the 'all overtime hours' condition are correct; report-to-the-King statements are labelled explanatory. Same EUR 500,000 scope point as lk-22fcf66f applies but is less material here."
+    },
+    {
+      "propositionId": "lk-40107040-0c11-4314-b1f3-ba9aea971a5e",
+      "inputSha256": "69defe59acb3938a0a9d6ab7d59c91a53193c0abdb663c146b2988d9902b6c64",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-322529676b4eb74e6e68156d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ac707a5f6d617be686597f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8ee102c06776d411fa6431e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac9a0b3175231184ed1dc3ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2337c2a18a61a85c873ecdd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fae39a465d79e681666581ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b505f99194ade089b60b4e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75d33c6d31a21242d58fece5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7afeb1667363c4f3d4007ba4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e44e00e0ca6473033c9cd213",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af92da9983ca5ffd99dea70b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18ce0a54a1e4769fa28bdb6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a43f4d596ed6eebfcecb89d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02ad4c95f890cf73374f1ce0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-669bc7eac53eb13a42f1e380",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef72e969dcd96fb71f971e83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e866512378dda94ee4b0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4025ec83925091df3ef7cc7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b36aaa47aea0a5d474855dda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc4512cc320f1ecef0b991e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f0ad1f52094601c3f81fb45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa00c3b5da4207dc76905d84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2a7d7af22e58996220b598b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Programme Act of 26 December 2013 (arts. 52 and 55): not archived; the 1 April 2014 start rests on the FisconetPlus historical annotation, as the record states"
+      ],
+      "attestation": {
+        "propositionSha256": "69defe59acb3938a0a9d6ab7d59c91a53193c0abdb663c146b2988d9902b6c64",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical rule for construction employers performing work on immovable property, for overtime up to 31 May 2024.",
+        "blind": true
+      },
+      "notes": "FisconetPlus historical versions, art. 34 and 37 of the Act of 16 November 2015 and art. 66-67 of the Act of 12 May 2024 read; the 2014 and 2015 steps, the paid-or-granted vs performed keying and the SUPERSEDED lifecycle are correct."
+    },
+    {
+      "propositionId": "lk-b97d2f96-2234-4d3b-ac94-1660527ce5e3",
+      "inputSha256": "34442aa7d3046a028975b9f32f69614cd3f74d013e65da336e4ee2451ef94243",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The page (p-b992be0994d592688fa8c107) gives EUR 800,000 excl. VAT as the threshold above which an EARS is compulsory, but art. 31bis § 2 of the Welfare Act sets EUR 500,000 since 1 March 2016 (royal decree of 15 February 2016, p-d03fc06e3dd6188a0260f476). The record does not repeat the figure, but its condition on voluntary use 'where not compulsory' depends on it and the page's staleness should be stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a limitation: the page's EUR 800,000 compulsory-use threshold is outdated; the Welfare Act sets EUR 500,000 from 1 March 2016 (art. 31bis § 2).",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The cited passage p-05f37d00ace24f299db3e7ed also states that overtime worked at the head office or another administrative location where no work on immovable property is done is excluded from the increase. The action implies this ('worked on construction sites') but does not say it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a condition quoting 'Overuren gepresteerd op de hoofdzetel van een werkgever of op een andere administratieve locatie waar geen werken in onroerende staat worden verricht, zijn uitgesloten.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b36aaa47aea0a5d474855dda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc4512cc320f1ecef0b991e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fc56c2d4632a9cabd5da48f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05f37d00ace24f299db3e7ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-655e2ee3d4fe417a3224b0ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c6316fc57e1164af723150e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa9de019f89d3f1fb77d21ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d62a36f754d2aabe5ce5161",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f9183293d5896f9a4b57c65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b992be0994d592688fa8c107",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-135c8b9f9b35237a7197fc1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d6b3b3716d71cb1b0d4a142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dceaefc2d5de6a0ee74fc554",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "34442aa7d3046a028975b9f32f69614cd3f74d013e65da336e4ee2451ef94243",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Guidance aimed at construction employers claiming the extra 50 overtime hours under the immovable-works ceiling (until 31 December 2025).",
+        "blind": true
+      },
+      "notes": "Guidance correctly labelled INSTRUCTION; per-site counting, prior-period exclusion and voluntary use are correctly extracted."
+    },
+    {
+      "propositionId": "lk-121ae916-3334-48d7-bfa4-7f65469b22a7",
+      "inputSha256": "948d1de97be88114d38a6832e5f78d30b10b5e6c89bd134e73472a53978a6a27",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The quoted coordinated text (p-8c40651a50904483d3e73b2c) continues: the ceiling is also raised to 180 hours for remuneration paid or granted in 2021 where the extra 50 hours are performed from 1 July to 31 December 2021. The timing claim lists only 2019-2020 and 2022-2025 and so omits 2021.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add: and for remuneration paid or granted in 2021 where the extra 50 hours are performed from 1 July 2021 to 31 December 2021.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Read alone, 'except sectors with an existing permanent increase' suggests a construction employer cannot use the temporary increase at all. Circular 2024/C/6 no. 30 (continuation of p-6ed6786922d758fdb28c3844) shows a construction employer claiming codes 58/59 for overtime on sites without registration and 51/52 for sites with it, together up to 50 hours. The action states the combined cap correctly; the condition should not contradict it. Separately, the statutory wording of both paragraphs ('opgetrokken tot 180 uren') already supports non-cumulation, so the limitation 'no archived statutory text ... states the 50-hour cap' understates the support.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4", "e5"],
+          "proposedCorrection": "Add to the condition: per circular 2024/C/6 no. 30 a construction employer may use the temporary hours (codes 58/59) for overtime on sites without registration, the two increases together capped at 50; note that both statutory paragraphs raise the ceiling 'to 180 hours', consistent with the guidance.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-96ff18537ce9e0515a2e20a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82caa5076a80b53bea13fa02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ed6786922d758fdb28c3844",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e0b9585eccf76116d2ac8ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64022ffa2d68e2168d9361b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35205d19c03b11b3655a8713",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f821f972d56b74652b9a67d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55114c1cb6ff51c5c01afaee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ca3ab2c55771c7ce4a503a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c40651a50904483d3e73b2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a780695f01af65c62d75ac6e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "948d1de97be88114d38a6832e5f78d30b10b5e6c89bd134e73472a53978a6a27",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns construction employers combining the permanent construction increase with the temporary all-sector increase for 2019-2025 remuneration.",
+        "blind": true
+      },
+      "notes": "Guidance correctly labelled INSTRUCTION; combined cap of 50 extra hours is accurately extracted from circular 2024/C/6 no. 25."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

@@ -1,0 +1,620 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-8486916e33f30f0ec4b1ff61",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-8486-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "695323e949197306892facd99573884b0eedc07b",
+  "startedAt": "2026-12-10T22:04:10Z",
+  "completedAt": "2026-12-10T22:07:11Z",
+  "assigned": [
+    "lk-109ac083-a305-425a-a366-743a8d0f4081",
+    "lk-4aae1a0a-cf78-49f8-ada4-a8828b0e8906",
+    "lk-5c6afba1-80ef-443d-92bb-81ddfa5846cf",
+    "lk-735d44a9-0610-4ffe-ae6e-695ce1aef55a",
+    "lk-7b2e814c-591b-4a46-bced-9e38f8baa645",
+    "lk-80abac44-1556-497d-8a44-b0268160292a",
+    "lk-8a1af178-38d3-4e88-8331-46b6aee0e99b",
+    "lk-946a6365-1058-49c3-a086-cb79f17fd260",
+    "lk-df7970ae-cc93-4ff3-b7e8-aa0c6708e87c",
+    "lk-f1cb7ff9-b8a3-45f4-877c-6b89bdd68c39"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-109ac083-a305-425a-a366-743a8d0f4081",
+      "inputSha256": "488043a60bc3e59d4c25c935098e2ece1d82f7a724e2360885057100e65567bc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The decree only replaces the criteria of art. 337/2 § 1, which applies to the relationships of art. 337/1 § 1. Art. 337/1 § 3 (context passage p-36b798a508a2a69aa05bf051) excludes family labour relations (relatives and in-laws to the third degree, legal cohabitants, and companies more than 50% held by such relatives) from the whole chapter, so the construction criteria do not apply to them either. The exceptions array is empty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception citing Programme Act art. 337/1 § 3 (p-36b798a508a2a69aa05bf051): the chapter, and hence these replacement criteria, do not apply to family labour relations as defined there.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ea761e342d3be4ca35fd3495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9f9ef4a6e1ed2f1869562cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f41d707a3b87d586a891fcb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37d321e1b3a0b0cca9f045b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06af2bb9e340670d7f591f89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71e905d61bbc49066f9a951c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-113b852e81770eeee189942d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36b798a508a2a69aa05bf051",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5ea0ab9f4a550c0ddaf3a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99ed02cb476a0226e91e353f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e724ae7986ec5754f147c238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0542dc753c47b2c702379999",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7703eab45d89716f788bdc62",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fda8de635dd50658c7f425a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46bc135223c6fec54420a15c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc00b2de2b37863536feddda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fa13276411003f21c80cdaa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Justel consolidated page of the 7 June 2013 decree (not archived; used only to confirm absence of amendments)",
+        "Joint-committee scope decrees of 18 May 1973, 4 March 1975, 5 July 1978 and 13 March 1985 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "488043a60bc3e59d4c25c935098e2ece1d82f7a724e2360885057100e65567bc",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree applies to labour relations for immovable works within PC 124 (and PC 126/149 subcommittees), the core of Belgian construction subcontracting.",
+        "blind": true
+      },
+      "notes": "Arts. 1 § 2 and 2 of the 7 June 2013 decree match the Gazette text; nine criteria, timing (5 July 2013) and scope correct. Only a minor missing family-relations exclusion."
+    },
+    {
+      "propositionId": "lk-4aae1a0a-cf78-49f8-ada4-a8828b0e8906",
+      "inputSha256": "90dee80c2c1de6261ede0c527f186ff226f9eb27ac10af0965fa48d8a4e84c9d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d82efe54064af5d9954df742",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0dce7d590b38522112e11886",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9cee5c8d2c750c3d3a3215f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8174f568efdd6658a75468e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1f67ce899a0c795fb0eb277",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4c8bf998245631c246f1b98",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Posting Act amendments after 11 July 2022 (consolidation date of the archive)"
+      ],
+      "attestation": {
+        "propositionSha256": "90dee80c2c1de6261ede0c527f186ff226f9eb27ac10af0965fa48d8a4e84c9d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction relationships and posted workers on Belgian construction sites fall within PC 124 / construction scope, which is Flie's first audience.",
+        "blind": true
+      },
+      "notes": "Art. 5 §§ 1 and 3 accurately rendered, including the travel/meal/lodging limitation and supplementary-pension exclusion; art. 6 assembly exception does not apply to construction activities set by the King (art. 6 § 2)."
+    },
+    {
+      "propositionId": "lk-5c6afba1-80ef-443d-92bb-81ddfa5846cf",
+      "inputSha256": "8304480321d12e350ef9c067ef01680df2dab2427a1552f99eb2b66a76f03690",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f249017e6f302403c854b228",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-963fa7e66d09dced1b8bf5f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-732bbec2483bbe5e946367b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53f4d577d01610752fb647a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7119f362778e61cd9ccc021",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-326bd90601b4014878457d0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Programme Act of 22 December 1989 Title II ch. IV section 2 (described as part-time rules; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "8304480321d12e350ef9c067ef01680df2dab2427a1552f99eb2b66a76f03690",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Foreign subcontractors posting workers to Belgian construction sites are the employers concerned.",
+        "blind": true
+      },
+      "notes": "Art. 8 text, 2006 replacement, 2016 repeal of the third paragraph and 2022 road-transport exclusion correct; art. 138 second paragraph of the current Programme Act still contains the King's exclusion power, so the cross-reference holds."
+    },
+    {
+      "propositionId": "lk-735d44a9-0610-4ffe-ae6e-695ce1aef55a",
+      "inputSha256": "ecfdda10225855485d1d669ed5655b87f2e9afec362446e091dc66a48c3352e8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d82efe54064af5d9954df742",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0dce7d590b38522112e11886",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9cee5c8d2c750c3d3a3215f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Posting Act amendments after 11 July 2022"],
+      "attestation": {
+        "propositionSha256": "ecfdda10225855485d1d669ed5655b87f2e9afec362446e091dc66a48c3352e8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction relationships and posted workers on Belgian construction sites fall within PC 124 / construction scope, which is Flie's first audience.",
+        "blind": true
+      },
+      "notes": "Art. 5 § 2 long-term posting rule, replacement cumulation, 6-month extension with motivated notification and transitional 30 July 2020 rule correctly stated."
+    },
+    {
+      "propositionId": "lk-7b2e814c-591b-4a46-bced-9e38f8baa645",
+      "inputSha256": "38467e672c5c658dbd089d7455223ecfaa4c072e384f4e9d37ec277957bbc201",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The § 3 exemption power has been used: royal decree of 1 April 2007 art. 2, second paragraph (as replaced by the royal decree of 5 December 2017, in force 1 February 2018; archived posting-act-royal-decree-2007-04-01, passage p-eec3902923ef946b7f38556f) exempts employers for one year from supplying the art. 7/1 §§ 1-2 documents for the workers listed in art. 1, 4° to 11° of the royal decree of 20 March 2007 (Limosa-exempt categories). The proposition says only that the King 'may' exempt and the limitation says exemption decrees were not checked, although the text is archived.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Extend exception 0 (or its limitation) with the implementing exemption of RD 1 April 2007 art. 2 second paragraph, citing p-eec3902923ef946b7f38556f, and note that the exempt categories are those of RD 20 March 2007 art. 1, 4°-11°.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c1f67ce899a0c795fb0eb277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4c8bf998245631c246f1b98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03860e821d471c882af66ff6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 20 March 2007 art. 1 (categories exempt from Limosa; not checked)"
+      ],
+      "attestation": {
+        "propositionSha256": "38467e672c5c658dbd089d7455223ecfaa4c072e384f4e9d37ec277957bbc201",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Inspectors can request these documents, including daily time records, from foreign construction subcontractors on Belgian sites.",
+        "blind": true
+      },
+      "notes": "Art. 7/1 list, translation duty, one-year post-posting period and road-transport exclusion correct; minor gap on the implementing exemption decree."
+    },
+    {
+      "propositionId": "lk-80abac44-1556-497d-8a44-b0268160292a",
+      "inputSha256": "ec754e66cec8857291ba23fcca3edfe84052d535c7a69d69cc74f0e1f352ae6a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The timing claim reproduces the FPS posting sheet (guidance) as a rule: 'provisions take effect 10 days after the royal decree's publication ... with retroactive effect of at most one year'. The binding rule is art. 32 of the Act of 5 December 1968 on collective agreements (archived collective-agreements-act-1968, passage p-0bdd4ed71d11f396d4bbc92d): the royal decree declaring an agreement generally binding takes effect from the date the agreement enters into force, but can never reach back more than one year before its publication. The '10 days after publication' element is not the date from which binding effect runs, and the title repeats the guidance wording as if it were law. For a payroll or posting check this changes the date from which a PC 124 wage condition binds a posted worker's employer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Restate timing from art. 32 of the Collective Agreements Act 1968 (cite p-0bdd4ed71d11f396d4bbc92d): binding effect from the agreement's entry into force, at most one year before publication of the royal decree. Keep the sheet's '10 days after publication' sentence only as attributed guidance wording, and drop it from the title.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The action says employers in PC 124 'must pay at least the wages ... fixed by the committee's CLAs' without distinguishing non-declared CLAs (binding on members of signatory organisations, art. 19 of the 1968 Act) from generally binding ones (art. 31, all employers in the committee). This is the sheet's simplification.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Attribute the general minimum-pay statement to the sheet and note that for all employers, including posting employers, the binding basis is a declaration of general binding force (art. 31 of the 1968 Act; Posting Act art. 5 § 1).",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5dea6e057fdb7de714848e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05aefb71ec58ed02c94b975c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd61114ab1988eb647552089",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1449039ae2819a1b117a7c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42bfffb6c627a48ed5c92ca3",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ec754e66cec8857291ba23fcca3edfe84052d535c7a69d69cc74f0e1f352ae6a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The PC 124 posting sheet concerns construction employers and workers posted to Belgian construction sites.",
+        "blind": true
+      },
+      "notes": "Guidance-only reference; timing claim restates guidance as law and differs from art. 32 of the 1968 Act."
+    },
+    {
+      "propositionId": "lk-8a1af178-38d3-4e88-8331-46b6aee0e99b",
+      "inputSha256": "7cf00760a916b87cc9c107deb1bbf621b81f08633e4877e8e6f462795e3e0c7a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-faad2a4439087f48d5961ee3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8d6a1eef80518c0bf0828fad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdf01779297ee4fee379a7b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5cf809c95100a3fc716c265",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e34689b339a90022a23727e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7119f362778e61cd9ccc021",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-326bd90601b4014878457d0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0d27a99bab6fff83f98e71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e3b073ec08ad7f0d20a9b80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebf4260176f58a6228b75671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2451785af2eaf4b45001c283",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-577b34ffebd96c6c280f17ec",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree No. 5 of 23 October 1978 consolidated (arts. 6ter-6septies current wording not re-read)"
+      ],
+      "attestation": {
+        "propositionSha256": "7cf00760a916b87cc9c107deb1bbf621b81f08633e4877e8e6f462795e3e0c7a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical regime for foreign employers' social documents, relevant only as context for posting on Belgian construction sites.",
+        "blind": true
+      },
+      "notes": "Historical art. 6ter-6quinquies text and its replacement by Programme Act 2006 arts. 143 ff. from 1 April 2007 (art. 167, end of chapter VIII) correctly stated and marked HISTORICAL."
+    },
+    {
+      "propositionId": "lk-946a6365-1058-49c3-a086-cb79f17fd260",
+      "inputSha256": "649ba1f5bc82c42f3e08f32e8b4ead5da2e0f861823cfe1bf1a218aea33fe7af",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7e97273d9b6875796b1c1dc1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1687a4f55f54c881ed9763ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa7fe89b8fc30ba3f2df7fd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d63293b9d4e6ce0dfc6d6d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Later PC 124 amendments of the 2013 stamps CAO after 2019 (not searched by the proposition)"
+      ],
+      "attestation": {
+        "propositionSha256": "649ba1f5bc82c42f3e08f32e8b4ead5da2e0f861823cfe1bf1a218aea33fe7af",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 CAO declared generally binding; concerns foreign employers posting construction workers to Belgium.",
+        "blind": true
+      },
+      "notes": "Art. 1 § 3 (added by the 2019 CAO art. 3) correctly rendered; bilingual column extraction in quotes is exact substring but interleaves NL/FR."
+    },
+    {
+      "propositionId": "lk-df7970ae-cc93-4ff3-b7e8-aa0c6708e87c",
+      "inputSha256": "a629d4e57b61fd102f429d6c5777c1829b74673646c0ddcf72617399a5c8db8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4559eda960173cb7f0cdb102",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-206e94735a37712e7e019199",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c2331d36f16420c62f5465e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc1d96d38dc79a178d98b200",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3394423aebe19728bd0da889",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09f29ea23ef097b3738792f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66e26472dc0a3b144dce0a0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e97273d9b6875796b1c1dc1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1687a4f55f54c881ed9763ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa7fe89b8fc30ba3f2df7fd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d63293b9d4e6ce0dfc6d6d8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a629d4e57b61fd102f429d6c5777c1829b74673646c0ddcf72617399a5c8db8d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 fidelity/bad-weather stamp rules for foreign construction employers posting to Belgium.",
+        "blind": true
+      },
+      "notes": "2013 art. 1 § 2 and 2019 replacement correctly distinguished: fidelity exemption only for EU employers with a comparable premium; bad-weather stamps disapplied for all foreign employers with guaranteed-day-wage rule retained."
+    },
+    {
+      "propositionId": "lk-f1cb7ff9-b8a3-45f4-877c-6b89bdd68c39",
+      "inputSha256": "fb74deedcf6bab7acf19857496cdd5bf558bc73857605f30bf01c3c97969a639",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Since 1 January 2019 the bad-weather stamp provisions no longer apply to foreign employers, and the fidelity-stamp provisions do not apply to EU employers paying a comparable premium (2019 CAO art. 2, replacing art. 1 § 2). The timing still gives the 29 April bad-weather date without qualification and the exceptions array is empty; the 2019 change appears only in the limitations.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move the 2019 disapplication into /exceptions (cite pc124-cao-2019-02-14-stamps art. 2) and mark the 29 April bad-weather date as relevant to foreign employers only for stamp years before 2019.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ef41c6bbcd5b0a7d417d581",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec04cd92792c0a37d686fd24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a53ae21f60efea458caa6e72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d40a2ca2c7dfa47ef546b82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b7d06506ac1239a240bde21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3dd5a8375a28c03ad157055",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fb74deedcf6bab7acf19857496cdd5bf558bc73857605f30bf01c3c97969a639",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 stamp delivery duty for foreign construction employers posting to Belgium.",
+        "blind": true
+      },
+      "notes": "Art. 14 and art. 13 dates verified against the PDF (art. 11 stamp years: 1 July-30 June fidelity, calendar year bad weather); minor currency qualification."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16,
+      "detail": "exit 0; 6196 propositions; only ENDS_SOON/NOT_YET_IN_FORCE/ENDED warnings for unrelated propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6196 records, 98 edges, 0 errors, 0 warnings"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

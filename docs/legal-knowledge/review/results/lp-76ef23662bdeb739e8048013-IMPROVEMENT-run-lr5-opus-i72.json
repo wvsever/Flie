@@ -1,0 +1,700 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-76ef23662bdeb739e8048013",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-i72",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "124445246557dd425f8c44f69bbf16212f74f0a2",
+  "startedAt": "2026-12-11T07:12:03Z",
+  "completedAt": "2026-12-11T07:17:20Z",
+  "assigned": [
+    "lk-5d513030-cd9f-43d8-b5c0-69ab269a5ff0",
+    "lk-78b0ec4a-f7b8-431f-a8a5-15d539f756f6",
+    "lk-7adc52ab-5c89-44bd-9265-a70d04946de3",
+    "lk-88434593-6337-457f-91b4-3de21c9dd3c0",
+    "lk-90bbca6b-f1dd-4fe5-aca3-9693e1b938c8",
+    "lk-96e357b5-c507-470e-91e5-39b6c8f49c80",
+    "lk-9cadcb26-d791-40e3-82c3-62f6096c0b68",
+    "lk-a0505f3f-0a2a-4e21-9e85-c0d41919ebbb",
+    "lk-ab893221-553c-472a-8697-85318077aa24",
+    "lk-adfcfe59-cdef-4122-a768-9e101f422f08"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5d513030-cd9f-43d8-b5c0-69ab269a5ff0",
+      "inputSha256": "064efad61a2c73368a868358d73bc03d1403204aef9f453456e8498b2e1997ca",
+      "outputSha256": "3c3989df6b791e94812ae8923d866e8b32f3eeda6da67da4fca7e3c5b38a9fe2",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The claim that workers may send signed written observations to the official within the same 15 days rests only on e4 (anonymity sentence); the sentence granting the letter route (art. 12, fourth paragraph) is not quoted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add a quote of 'Gedurende dezelfde termijn van vijftien dagen kunnen de werknemers of hun afgevaardigden ... hun opmerkingen ook bij een behoorlijk ondertekend schrijven toezenden aan de ambtenaar' and cite it with e4.",
+          "resolutionNote": "Art. 12, fourth paragraph, quoted as e15 and cited with e4 in conditions[0].",
+          "resolutionEvidence": ["e15", "p-a063ae74e768efe03f789929"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f2] The 2026 relaxed voting rule added to art. 12, eleventh paragraph, applies only to an 'ontwerp van wijziging van het bestaand arbeidsreglement' (both sentences), not to a first set of work rules; the condition says 'drafts'. The condition also omits the NAR route where no joint committee exists and the special minutes content for firms under 50 workers without union delegation (art. 20bis / 26bis disputes).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e13"],
+          "proposedCorrection": "Say 'draft amendments of existing work rules' for the 2026 rule and mention briefly the NAR route and the art. 20bis/26bis minutes content for small firms.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified: both 2026 sentences speak of 'ontwerp van wijziging van het bestaand arbeidsreglement' / 'van dit arbeidsreglement'. conditions[1] now limits the lighter rule to draft amendments of existing work rules and adds the NAR referral and the small-firm minutes content (e16 to e19).",
+          "resolutionEvidence": ["e16", "e17", "e18", "e19", "p-a063ae74e768efe03f789929"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus b f1] The art. 12 procedure itself is rendered correctly (paragraph count, 15-day register, 4 days, 30 days, 8th/15th day, 75 % rule and the lighter rule added to the 11th paragraph by art. 4 of the Act of 18 May 2026, in force 1 June 2026 under its art. 27 as part of section 1). But exceptions is empty and the Flie limitation states that a change of standard working hours in the work rules is not in force until this procedure ends 'except temporary changes under art. 14'. The same Act contains further statutory derogations from arts. 11 and 12 under which work-rules changes take effect without this procedure: art. 12bis (CAO under NAR CAO 46 on night work, inserted from deposit), art. 12ter (§ 1 CAO introducing flexible schedules under Labour Act art. 20bis, inserted from deposit; § 3 employer adapts after deposit of a joint-committee CAO; § 4 a joint-committee CAO may lay down its own procedure), art. 12ter/1 (CAO extending the reference periods of Labour Act art. 26bis / Act of 3 July 1978 art. 11bis, inserted from deposit) and art. 6/1 § 3 (company CAO on flexitime). Labour Act art. 26bis § 2bis also lets the King derogate from arts. 11 and 12 (the PC 124 adhesion-act route only covers that). For a PC 124 employer, sector working-time CAOs make these routes directly relevant, so the Flie note overstates when a working-hours change can take effect.",
+          "proposedCorrection": "Add exceptions citing arts. 12bis, 12ter §§ 1, 3, 4, 12ter/1 and 6/1 § 3 of the Work Rules Act (and the art. 26bis § 2bis delegation of the Labour Act) as routes that derogate from art. 12, and rewrite the Flie limitation: 'a change of the working hours in the work rules made under art. 12 takes effect only when this procedure ends; temporary changes under art. 14 and changes inserted from the deposit of a collective agreement under arts. 6/1 § 3, 12bis, 12ter or 12ter/1 follow their own rules.'",
+          "resolutionNote": "Each route verified in the archived texts and added to exceptions with quotes: art. 14 (e20), art. 12bis (e21, e22), art. 12ter §§ 1, 3, 4 (e23 to e26), art. 12ter/1 (e27), art. 6/1 § 3 (e28), and from the Labour Act art. 26bis § 2bis (e29, a delegation to the King only) and art. 20bis/1 § 4 (e30, e31, found while checking). The Flie limitation was rewritten so the procedure is not presented as the only route; art. 14bis is mentioned as a separate notice. A limitation says other laws may contain further derogations.",
+          "resolutionEvidence": [
+            "e20",
+            "e21",
+            "e23",
+            "e25",
+            "e26",
+            "e27",
+            "e28",
+            "e29",
+            "e30",
+            "p-10d5d216c57db84506d3ed7b",
+            "p-b02893c9d9d5bcbbfb842842",
+            "p-53e118b1a4f71c40a5cc9329",
+            "p-121770d601780853e9c32a7a",
+            "p-66070b577cdd04f21eae9bf8"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "rootCause": "OTHER",
+          "explanation": "[Opus b f2] The condition that workers may send signed observations to the official within the same 15 days rests only on e4 ('Hun naam mag niet medegedeeld ...'); the sentence that grants the right ('Gedurende dezelfde termijn van vijftien dagen kunnen de werknemers ... toezenden aan de ambtenaar') is in the same passage but not quoted.",
+          "proposedCorrection": "Add a quote of the fourth paragraph of art. 12 ('Gedurende dezelfde termijn van vijftien dagen kunnen de werknemers of hun afgevaardigden ... hun opmerkingen ook bij een behoorlijk ondertekend schrijven toezenden aan de ambtenaar') and cite it in conditions[0].",
+          "resolutionNote": "Same as review A f1: e15 quotes the letter route.",
+          "resolutionEvidence": ["e15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6351960701595729fabbfa77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a063ae74e768efe03f789929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10d5d216c57db84506d3ed7b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b288f306174d95be2235327",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01bfd71e158239e41c9a7a2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ed9b49468cac45d1f9fe135",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddac4ba095c1cfb9a5c6b7ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7941fd8be18b89d8707f501",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-478bf5d4b733f9310fa538a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b02893c9d9d5bcbbfb842842",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees, if any, made under Labour Act art. 26bis § 2bis (not checked)."
+      ],
+      "notes": "Disagreement settled for B: seven statutory routes outside art. 12 added as exceptions; Flie note narrowed; 2026 rule limited to amendments."
+    },
+    {
+      "propositionId": "lk-78b0ec4a-f7b8-431f-a8a5-15d539f756f6",
+      "inputSha256": "ebceb6c483e259c201912825700ca7a406417993ae61f351fc7087f2551fdf99",
+      "outputSha256": "8900f03d10a87a1850011f061c3c3745a9bfc1247ac6b781da1e6b66aff78e4a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The title claims art. 6, § 1, 2° to 20°, but the action omits four mandatory entries present in the cited passage p-b02ac756b6b83d0db22bbfa4: 5° rights and duties of supervisory staff, 7° the appeal open to workers against penalties notified to them, 14° names of the designated doctors for work-accident victims, and 17° the identity of the electronic archiving provider and how workers keep access. As a list of mandatory contents of a P0 document, the omission (notably 7°) makes the record unreliable as a checklist; 'among others' does not cure a title that claims the full range.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add 5°, 7°, 14° and 17° with quotes from p-b02ac756b6b83d0db22bbfa4, or retitle as a non-exhaustive selection and list the omitted items in limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Completeness chosen: 5° (e27), 7° (e28), 14° (e29), 17° (e30, e31) and the dismissal-appeal period of 4° a) (e26) added verbatim from p-b02ac756b6b83d0db22bbfa4; the action now lists 2° to 20° with item numbers and drops \"among others\".",
+          "resolutionEvidence": [
+            "e26",
+            "e27",
+            "e28",
+            "e29",
+            "e30",
+            "e31",
+            "p-b02ac756b6b83d0db22bbfa4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f2] The art. 8, 2° limb (employer derogations from general working conditions) is not quoted; e18 covers only 1°. The actor is supported by e1, which is a content item, not the opening words of art. 6.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e17", "e18"],
+          "proposedCorrection": "Quote art. 8, 2° and the art. 6 opening 'Het arbeidsreglement moet vermelden'.",
+          "resolutionNote": "Art. 6 opening 'Het arbeidsreglement moet vermelden:' (e32) now supports the actor; art. 8, 2° quoted as e33 in conditions[0].",
+          "resolutionEvidence": ["e32", "e33"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "rootCause": "OTHER",
+          "explanation": "[Opus b f1] The title promises art. 6 § 1, 2° to 20°, but the action (worded 'among others') omits 5° (rights and duties of supervisory staff), 7° (appeal against penalties), 14° (doctors for work-accident victims), 17° (electronic archiving provider) and, in 4° a), the time limit for appealing a dismissal. Each is in the cited passages; the omission is not misleading because of 'among others' but the list is not complete.",
+          "proposedCorrection": "Either add 5°, 7°, 14°, 17° and the dismissal-appeal period of 4° a) to the action, or retitle as 'selected mandatory contents of art. 6 § 1, 2° to 20°'.",
+          "resolutionNote": "Same as review A f1.",
+          "resolutionEvidence": ["e26", "e27", "e28", "e29", "e30"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b849f16b65bd55ee87954a50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b02ac756b6b83d0db22bbfa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-452a68e64179b767dfbfa286",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73c1225cdc4252cb356409c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9df20394deab7df7f705bc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70c79e3e4807ca3e0aedd08a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6570aad551552c3a6f6946f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Disagreement settled for completeness: all items 2° to 20° now listed."
+    },
+    {
+      "propositionId": "lk-7adc52ab-5c89-44bd-9265-a70d04946de3",
+      "inputSha256": "382628c6008fe8bd8255f2a642d0f87006df863562f08ebcfb27adbab30de2a5",
+      "outputSha256": "993f57c62e8dffc0944a7924fb0b541c8f1a7dea89d226acd04e7e7b815cdbea",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Art. 12quater protects workers who made observations 'in het kader van de bepalingen van artikel 20bis, § 1, laatste lid, en artikel 26bis, § 1, derde lid' of the Labour Act. In the archived current Labour Act (text to 1 June 2026), art. 20bis § 1 was rewritten by the Act of 5 March 2017 (art. 2) and its last paragraph now only requires new schedules to be written into the work rules under art. 6 of the Work Rules Act, with no register-observation rule. In art. 26bis § 1 the extension 'of bij ontstentenis, door het arbeidsreglement' carries a deletion '(....)' by the Act of 26 July 1996, art. 38 (Justel: in force 'onbepaald'), and a night-worker paragraph was inserted in 1998, so which paragraph is now the 'third' and whether it still contains the observation mechanism is unclear. The cross-references in art. 12quater therefore no longer point to the register-observation rules they were written for, and the proposition states the protection as a plainly current rule 'under art. 20bis or 26bis' without checking the provisions it relies on. Whether, and for which drafts, the six-month protection still applies is not established by the saved texts.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e2", "e6", "e7"],
+          "proposedCorrection": "Add a limitation that the referenced paragraphs of Labour Act arts. 20bis § 1 and 26bis § 1 have been replaced or renumbered (Acts of 26 July 1996, 4 December 1998, 5 March 2017) and in their current wording contain no register-observation rule; state the protected group as workers who entered observations in the art. 12 register on a work-rules draft applying art. 20bis or extending the art. 26bis reference period, with current scope unverified; do not present it as a validated current prohibition until the original 1994 wording and any later reading are checked.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Partly not confirmed: in the archived Labour Act the last paragraph of art. 20bis § 1 carries the 1994 mark (only the first paragraph and 1° were replaced in 2017) and still requires new schedules to be written into the work rules; the third paragraph of art. 26bis § 1 still allows the reference period to be extended 'bij ontstentenis, door het arbeidsreglement' (the 1996 art. 38 deletion, archived, only removed the small-firm restriction; the 1998 night-worker sentence follows it). Work Rules Act art. 12, ninth paragraph, names the same two situations. The action now states the reach on that basis (e8 to e11); the 1994 wording is not archived, so a limitation records the reach as unvalidated.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "p-3187d811727ce7eb439c21fa",
+            "p-121770d601780853e9c32a7a",
+            "p-3109fb071461ab8f338e1e84"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The text joins the two references with 'en'; the proposition uses 'or'. The alternative reading is reasonable but should be stated as an interpretation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Note that 'en' is read as covering either situation.",
+          "resolutionNote": "The limitation now says 'en' is read as covering either situation.",
+          "resolutionEvidence": ["e6", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b02893c9d9d5bcbbfb842842",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68d67576153180eaabb523d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a063ae74e768efe03f789929",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3109fb071461ab8f338e1e84",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 21 December 1994 (original wording of Labour Act art. 20bis § 1, last paragraph, and art. 26bis § 1, third paragraph, referred to by art. 12quater) - not archived."
+      ],
+      "notes": "Disagreement settled between A and B: the referenced Labour Act paragraphs still exist in the current text; reach bounded as unvalidated because the 1994 wording is not archived."
+    },
+    {
+      "propositionId": "lk-88434593-6337-457f-91b4-3de21c9dd3c0",
+      "inputSha256": "bc909a3f9e1faa63cb122b5cbd6701d86b75bb5327e68734756441b77e8bfcc0",
+      "outputSha256": "bc909a3f9e1faa63cb122b5cbd6701d86b75bb5327e68734756441b77e8bfcc0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-48a6757a7bf9ea857c74271e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6570aad551552c3a6f6946f0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-90bbca6b-f1dd-4fe5-aca3-9693e1b938c8",
+      "inputSha256": "5b93026aefbf83937e3fbdd1ef2ae07014531bfc3f30b7332e373114c82837a2",
+      "outputSha256": "5b93026aefbf83937e3fbdd1ef2ae07014531bfc3f30b7332e373114c82837a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6ff3396d430c1d2b7d62871b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ad2e9a4d83318daac06f839",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b849f16b65bd55ee87954a50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d86ce5d023ec0adfa04ea80",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-96e357b5-c507-470e-91e5-39b6c8f49c80",
+      "inputSha256": "d64bc8c2dd9b369a97bdec1ab5d9d595f1cb28fca6e223f7dcc905424465405d",
+      "outputSha256": "d64bc8c2dd9b369a97bdec1ab5d9d595f1cb28fca6e223f7dcc905424465405d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-53e118b1a4f71c40a5cc9329",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6570aad551552c3a6f6946f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-452a68e64179b767dfbfa286",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-9cadcb26-d791-40e3-82c3-62f6096c0b68",
+      "inputSha256": "39b308f6c58553f10886077fc96c74fafd8cadfeb0b53f1dcc0022e011afece8",
+      "outputSha256": "770a5cad4079be21159fc0c959c14d3db2334164c4817d6ae38cace1ec6f93d0",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The repeal took effect on 1 January 1981 (royal decree of 8 August 1980, art. 28, putting royal decree no. 5 in force), which the condition does not date. The archived Justel texts of royal decree no. 5 and of the 1980 decree are updated only to 11 July 2022 and 29 July 2019; later amendments were not checked.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Add the 1 January 1981 date with the 1980 decree's art. 28 and the update dates of the two consolidated texts.",
+          "resolutionNote": "Timing added: royal decree no. 5 in force 1 January 1981 under art. 28 of the 1980 decree (e9); its art. 28 sits in chapter VI (e10), outside the exceptions with earlier dates. A limitation says the consolidated texts were not re-checked after their consolidation dates.",
+          "resolutionEvidence": ["e9", "e10", "p-b10bd71e4c05ee71492e0706"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "rootCause": "MISSING_CONTEXT",
+          "explanation": "[Opus b f1] The repeal of the Act of 26 January 1951 by royal decree no. 5, art. 28, 1°, is correct, but timing is empty: royal decree no. 5 entered into force on 1 January 1981 under art. 28 of the royal decree of 8 August 1980 (passage after p-6ca1a3c2c354e1c67e6105f7), and art. 27, 1°, of that 1980 decree also repealed the royal decree of 12 November 1952, the implementing decree of the 1951 Act to which art. 20 points. The proposition says the 1951 Act was repealed but not that its implementing decree was, so the title still reads as a live duty.",
+          "proposedCorrection": "Add timing: '1951 Act repealed with effect from 1 January 1981 (royal decree of 8 August 1980, art. 28, bringing royal decree no. 5 into force)'; add to conditions that the royal decree of 12 November 1952 implementing the 1951 Act was repealed by art. 27, 1°, of the royal decree of 8 August 1980 (p-57894018f1b8f2749a9ebef5); qualify the title as a spent reference.",
+          "resolutionNote": "Timing added (e9, e10); repeal of the royal decree of 12 November 1952 by art. 27, 1°, of the 1980 decree added as a condition (e11, e12); title qualified as a spent reference.",
+          "resolutionEvidence": ["e9", "e11", "e12", "p-57894018f1b8f2749a9ebef5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d4815a8e7abd01dc64bde7ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31e57246bfbaa2fb6c9b5461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9ff50085f0fa30dab25dcf8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a7a4f978232dbe7be3e3bc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1bcc3a4e4236332f1665a9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86bb215dad2be0dd37caae26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b539033fb1c01142218d726c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa45be5e7bc2b99f351ce4cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-638e420579de95affb304683",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eec69824dbb5009ec0310eab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ca1a3c2c354e1c67e6105f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57894018f1b8f2749a9ebef5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b10bd71e4c05ee71492e0706",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 26 January 1951 and royal decree of 12 November 1952 (not archived; repealed)."
+      ],
+      "notes": "Repeal dates and the 1952 decree repeal added from the archived 1980 decree."
+    },
+    {
+      "propositionId": "lk-a0505f3f-0a2a-4e21-9e85-c0d41919ebbb",
+      "inputSha256": "6b3f69b248ca37108f3686327189e126a0459f791cb6a83db9f2b17050b2945b",
+      "outputSha256": "7ce943a06b760b3af6a99e97f03f98ff1e6302f559380e0691152da0926b614f",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus a f1] The Flie note says a temporary change of a site's start or end time 'that departs from the work rules' needs only the 24-hour notice; art. 14, 1° covers only temporary changes made 'ingevolge een afwijking van de bij de wetgeving op de arbeidsduur vastgelegde algemene arbeidsregeling'. The action states this correctly; the product note drops it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add 'made under a statutory working-time derogation' to the Flie note.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Flie limitation now requires that the change follows a derogation from the statutory working-time regime.",
+          "resolutionEvidence": ["e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "rootCause": "OVERGENERALISED",
+          "explanation": "[Opus b f1] Art. 14, 1° only covers a temporary change 'ingevolge een afwijking van de bij de wetgeving op de arbeidsduur vastgelegde algemene arbeidsregeling'. The action states this, but the title and the Flie limitation ('a temporary change of a site's daily start or end time that departs from the work rules needs this ... notice') drop the condition and can be read as allowing any temporary schedule change with 24 hours' notice.",
+          "proposedCorrection": "Title: '... temporary changes of working-day start and end or breaks following a derogation permitted by working-time legislation need ...'; add the same qualifier to the Flie limitation.",
+          "resolutionNote": "Title and Flie limitation now carry the art. 14, 1° condition.",
+          "resolutionEvidence": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0397a79e945492870dc25f2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83fbcc521b5b16f817cf2bb6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Title and Flie note carry the derogation condition."
+    },
+    {
+      "propositionId": "lk-ab893221-553c-472a-8697-85318077aa24",
+      "inputSha256": "e70800063b54f825c4a937a70d13625e25472c1d27b33f428ac0951e246a0d7e",
+      "outputSha256": "e70800063b54f825c4a937a70d13625e25472c1d27b33f428ac0951e246a0d7e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-83fbcc521b5b16f817cf2bb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fd53ed5abc9ae7491e10405",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-920ef5bdbb166703e504bb67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-329cf198c26aa16203ec8405",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b98c5e13ff09d6c2bcaedaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c613b790b105f0c04bdf611",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d544809b76eb4e626d4b14f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68543fbab7bba94f9ebd98fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b2195e033e123ece9a7d14a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffbe4d680e14e798b6ddb3ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-958c1015e01558683561458a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a6ddc46e9f1c1d0e452be0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f52df6beb161628fb21c586",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-adfcfe59-cdef-4122-a768-9e101f422f08",
+      "inputSha256": "8e0e3dcfc7219fdb411216995a81ba9902e707e1cdc44396426b5b9c019f4069",
+      "outputSha256": "8e0e3dcfc7219fdb411216995a81ba9902e707e1cdc44396426b5b9c019f4069",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6f3e9fbde22c39b71a4c6862",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7666f49430ee2ba2d624a82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b5a10c4824fcdd6bcf8c73b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87a39baf9545433d47210edc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No findings; unchanged."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0 (run with --blind); 6252 propositions; warnings only, none for this package"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "6252 records, 169 edges: 0 errors, 4 warnings (unrelated), 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

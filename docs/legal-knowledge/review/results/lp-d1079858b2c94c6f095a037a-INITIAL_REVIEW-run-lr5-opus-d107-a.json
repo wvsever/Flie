@@ -1,0 +1,574 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-d1079858b2c94c6f095a037a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-d107-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fe6f623822ddeebc5f3b0ac15ccf499e88cc7610",
+  "startedAt": "2026-12-10T21:16:58Z",
+  "completedAt": "2026-12-10T21:22:34Z",
+  "assigned": [
+    "lk-8260b0de-b775-43c4-bb62-bb3c10b0fddf",
+    "lk-872f3f50-a38c-4d1e-b1c4-07e7112315c8",
+    "lk-91b76a25-a7b3-4df1-a714-c5fc54c989d0",
+    "lk-933e74e0-8b43-485b-a879-9b69ce4d5f39",
+    "lk-a3fea9c4-80e8-4fce-a244-a4f677898e3e",
+    "lk-a77c5244-0880-4e46-9f1f-5a1721a8707d",
+    "lk-a9bbe44e-d9d7-48ce-a6d8-243ad6e1b0b1",
+    "lk-aac767c2-7875-4d8d-8fc2-8a50166202c5",
+    "lk-b19a4df1-f63d-472e-9110-060c55cfdaa8",
+    "lk-b775567a-c5d0-4056-9001-7078b1bfd2c6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8260b0de-b775-43c4-bb62-bb3c10b0fddf",
+      "inputSha256": "8dd6674ae080f2a3586529406a2b90fc475850a3e359710dd805ecede5933c44",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The 15 teaching hours (3 + 6 + 6) and the 4-hour yearly refresher are conditions that art. I.5-10, first paragraph, 4 and 5, puts on listed bodies or employers that train the basic knowledge and skills. The courses for specific knowledge and skills (art. I.5-13, read in the archive, passage p-5ce1a139c427878468ccaa36) have no hour minimum, and the text does not state the refresher length when the refresher is held every two years. The title reads as if the presumption itself depends on a 15-hour course.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e12"],
+          "proposedCorrection": "Say that the hour minimums are conditions on the listed body's basic-knowledge course and yearly refresher (art. I.5-10), that specific-knowledge courses (art. I.5-13) carry no hour minimum, and that the refresher length for a two-yearly refresher is not stated.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-26cbdf92570b3570bc6b7533",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73b1ec21f7e7314ecf4c0d33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddb6969417bd8f0cd764342b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d08e8df0dfcf4cfbef7f4e59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-953841121bb82aa2e2c87252",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42c53349af4fdadf6603c768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fc080a4b663b863891f67a7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "8dd6674ae080f2a3586529406a2b90fc475850a3e359710dd805ecede5933c44",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book I title 5 binds every employer, including a Belgian construction employer that designates first-aiders.",
+        "blind": true
+      },
+      "notes": "Presumption, two-yearly derogation (with prior risk analysis kept for the inspector and prior advice of the occupational physician and Committee) and 12-month make-up rule match art. I.5-9; no transitional rule found in arts. I.5-1 to I.5-13."
+    },
+    {
+      "propositionId": "lk-872f3f50-a38c-4d1e-b1c4-07e7112315c8",
+      "inputSha256": "7991f6902466c21f239cff6869861775aaa8bf5693ec178be14380bc5dccbb51",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. III.1-62 belongs to Book III title 1, which by art. III.1-1 (passage p-aa0e03bae59da47b0a11d80b, read in the archive) applies to workplaces in the buildings of the undertaking and other places on its grounds, and by its second paragraph, 2, does not apply to temporary or mobile construction sites (nor to means of transport used outside the undertaking). The proposition states the duty without this scope, so it reads as applying to a construction company's sites. For a Belgian construction company it applies to its own premises (offices, workshops, depots), not to its sites; no equivalent site rule was found in the Code.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing art. III.1-1: the duty applies to workplaces in the employer's buildings and on its grounds and not to temporary or mobile construction sites (art. III.1-1, second paragraph, 2). Say in the title that it concerns the company's premises.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Related rules not mentioned: art. III.1-39 lists this room among the social facilities whose location and fitting the employer sets after advice of the occupational physician and the Committee, and art. I.5-5, section 2 (passage p-d024e38846f954497fdfdead) lets the first-aid room serve as this room after the occupational physician's advice.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Mention arts. III.1-39 and I.5-5, section 2, as context in the limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-baca40cafc8fd46cd00d1c54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3373b0c25772573d32fb690",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f23eb317ab6e507670a3812",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "7991f6902466c21f239cff6869861775aaa8bf5693ec178be14380bc5dccbb51",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company's own premises only; art. III.1-1 excludes temporary or mobile construction sites.",
+        "blind": true
+      },
+      "notes": "Wording of art. III.1-62 is rendered correctly; the scope exclusion of art. III.1-1 is the open point."
+    },
+    {
+      "propositionId": "lk-91b76a25-a7b3-4df1-a714-c5fc54c989d0",
+      "inputSha256": "04e09ddcf7b566603603869504bea965e09af626de969ca26e8ef91dfe546df1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b12075effa657f2c5dd53207",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ece96dffae6f05f9b430b78f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b57b3a900cd2c2a0c40b96af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c6bd9534bb1a7399d8c0c5d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d88de9cb7024fc39b5582b97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e7d44936de778a00d4429ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a33e5c879520f16e42840ea6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-67161068c8cbe7479fdfc216",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "04e09ddcf7b566603603869504bea965e09af626de969ca26e8ef91dfe546df1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book I title 3 binds every employer, including a Belgian construction employer, when a collective formal psychosocial request is made.",
+        "blind": true
+      },
+      "notes": "Three months from the adviser's notice (art. I.3-17), extendable by at most three months when the employer carries out the art. I.3-4 risk analysis of a specific work situation; Committee/union steps apply only where one exists, as the action says. Context: art. I.3-20 (adviser's precautionary proposals) and art. I.3-21 (individual treatment if the deadline is missed) are related but separate."
+    },
+    {
+      "propositionId": "lk-933e74e0-8b43-485b-a879-9b69ce4d5f39",
+      "inputSha256": "75eb4852692c3a71f3d6a62db609884ee28b63a37a00e28ed0df06b2c19a49d9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ae1e8c3ca12d197ca7c4ad45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47f36fc23b1835e765ca1d44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-444a980b5e9180fe44cd4c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-60054fd6a397ab82fee7ba0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "75eb4852692c3a71f3d6a62db609884ee28b63a37a00e28ed0df06b2c19a49d9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book V title 4 chapter II covers work in a hyperbaric environment, including compressed-air caissons, which art. V.4-2, 4, defines as temporary or mobile construction sites.",
+        "blind": true
+      },
+      "notes": "Checked art. V.4-1 scope (diving with breathing apparatus and caisson work; exclusions) and art. V.1-1, section 1, 5 (medium 235-360 W, heavy 361-468 W). Relative vs absolute overpressure reproduced as written. Two rules in one record, acceptable as one hyperbaric rest rule."
+    },
+    {
+      "propositionId": "lk-a3fea9c4-80e8-4fce-a244-a4f677898e3e",
+      "inputSha256": "89e9d3ae86907b1c2091c0bf4fb2e1fd7e1c5afe86847fe13e7480315c2282d1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. IV.3-7 makes the employer take the necessary measures so that mobile work equipment is used in line with five parallel rules (1 to 5). Points 2 to 5 (traffic rules, keeping pedestrians out or protecting them, riding only on safe places, combustion engines only with safe air) are independent duties, not prerequisites of the driver-training rule. Recording them under conditions makes the action (only trained drivers) read as conditional on them, which inverts the Boolean structure; the title states them correctly as separate duties.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Move points 2 to 5 into the action as further duties of the employer (or split them into separate propositions, one per point), leave conditions empty, and phrase the actor as the employer who takes the necessary measures so that mobile work equipment is used under these rules.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Point 4 also requires speed to be adapted where needed when work is done during movement; this sentence is omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add: if work is done while the equipment moves, its speed is adapted where needed."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-29fca285325490240506693a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32b2b19009bb24d4edb37aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad10a47392abdb9656cf827e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "89e9d3ae86907b1c2091c0bf4fb2e1fd7e1c5afe86847fe13e7480315c2282d1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book IV applies to work equipment used by any employer, including excavators and telehandlers on Belgian construction sites.",
+        "blind": true
+      },
+      "notes": "Quotes and actor are right; the defect is the structure of conditions vs action."
+    },
+    {
+      "propositionId": "lk-a77c5244-0880-4e46-9f1f-5a1721a8707d",
+      "inputSha256": "3e5b35732e7e603aef5c26bda89b279712bc00bf744f319601246116c0c18476",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The recognition duty covers demolition or removal work in which significant quantities of asbestos may be released: art. VI.4-1, 2 (context passage p-8662a5687d6e965715d351ce) defines the term that way for this chapter, and art. 6bis of the Welfare Act (welfare-act-1996, passage p-3ab1e924d89b64a881e5081a, archived and read; the limitation wrongly says it was not read) sets the same threshold. The title, actor and action say only 'asbestos demolition or removal', so a reader will apply the recognition duty to all asbestos work, while simple operations fall under the separate listing scheme of arts. VI.4-19 to VI.4-24.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Add to title, actor and conditions: 'demolition or removal work in which significant quantities of asbestos may be released (art. VI.4-1, 2; art. 6bis, first and second paragraphs, of the Act of 4 August 1996)'; cite p-8662a5687d6e965715d351ce and the art. 6bis passage; correct the limitation that says art. 6bis was not read. Note separately that art. 6bis, first paragraph, makes every employer use a recognised company for such work in its own undertaking.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. VI.4-2, second paragraph (employer recognised only for its own undertaking may not work for third parties) is a restriction, not an exception to the recognition duty. Condition 7 of art. VI.4-4 also limits deployed staff to the persons of 4 (lasting cooperation) who followed the training; 'only trained staff' drops that link.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5"],
+          "proposedCorrection": "Move the own-undertaking rule to the action or a condition as a restriction; state condition 7 as 'only persons in lasting cooperation (4) who followed the basic training and yearly refreshers of arts. VI.3-67 to VI.3-72'."
+        },
+        {
+          "id": "f3",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/limitations",
+          "explanation": "The limitation says lk-370dc726-e0bf-4284-b1b0-f8cf59f32248 states conditions 7 to 12 of art. VI.4-4 as well; the two records overlap without a graph edge. Also, 'ter beschikking gestelde werknemers' is not limited to agency workers (Act of 24 July 1987, chapters II and III), which this record correctly leaves untranslated.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider a MERGE or an explicit relation with lk-370dc726-e0bf-4284-b1b0-f8cf59f32248."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8662a5687d6e965715d351ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f0a5af4af88f5c5d4aff43c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-978a7f39c401646ab7c828c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-255f3e3cc540e047213b6c92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cd3cdbc6e3098192a3d1c97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45a98a69b63c4a1f4588852e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3769324eb1928cbc0aaf20f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annexes VI.4-1 and VI.4-2 (quality system and reference framework) are not in the extraction."
+      ],
+      "attestation": {
+        "propositionSha256": "3e5b35732e7e603aef5c26bda89b279712bc00bf744f319601246116c0c18476",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction companies that themselves carry out asbestos demolition or removal releasing significant quantities of asbestos.",
+        "blind": true
+      },
+      "notes": "Conditions 1-12 and the procedure match the consolidated text (version from 22 December 2025); the open point is the significant-quantity threshold."
+    },
+    {
+      "propositionId": "lk-a9bbe44e-d9d7-48ce-a6d8-243ad6e1b0b1",
+      "inputSha256": "68048e2f863ea44905fbc65f84368126aa8f1f55263cd4187d7fb70c69e7715a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. VI.4-21, 8, forbids using 'ter beschikking gestelde werknemers' (workers made available). The Code does not define the term or limit it to agency workers, and the Act of 24 July 1987 (temporary-work-act-1987, archived; chapter II on temporary agency work and chapter III, arts. 31-32, on making workers available to users) covers both. Title and action render it as 'no agency workers', narrowing the ban: a worker seconded by another employer under art. 32 would wrongly appear allowed. The companion record lk-a77c5244 keeps the Dutch term and flags it as unverified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Replace 'no agency workers' with 'no workers made available by another employer (ter beschikking gestelde werknemers), which includes at least temporary agency workers', and keep a limitation that the exact reach of the term was not settled.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-815fa7730379833a757b4fd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72e97cdb7fbaa679f6b0c058",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26b62002128c9ed1198f9185",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e2318c5150cb3df83bb4440",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annex VI.4-2 (reference framework) and annex VI.4-3 (non-exhaustive list of asbestos materials) are not in the extraction."
+      ],
+      "attestation": {
+        "propositionSha256": "68048e2f863ea44905fbc65f84368126aa8f1f55263cd4187d7fb70c69e7715a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction companies that remove asbestos by the simple-operations technique, for clients or in their own undertaking.",
+        "blind": true
+      },
+      "notes": "Reviewer read arts. 56 and 59-64 of asbestos-codex-amendment-royal-decree-2025-12-19: in force 22 December 2025, delayed repeals concern limit values and measuring only, no transitional rule for simple operations, as the limitation says."
+    },
+    {
+      "propositionId": "lk-aac767c2-7875-4d8d-8fc2-8a50166202c5",
+      "inputSha256": "3429d3aab02cd3d4a89877d3c87a329b66b6d2c4de76c11877547fb785cab15c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ea27eb23e5f559702cf5732b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a529772133db06f0e25e2f3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdc27900721e58b7c59b49d6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Annex X.2-1 (model workstation sheet) is not in the extraction."],
+      "attestation": {
+        "propositionSha256": "3429d3aab02cd3d4a89877d3c87a329b66b6d2c4de76c11877547fb785cab15c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Belgian construction company as user of temporary agency workers on posts with compulsory health surveillance.",
+        "blind": true
+      },
+      "notes": "Reviewer read art. 17 of the Act of 24 July 1987 (archived): it governs the written agency-user contract, including the specific features of the post, and does not conflict with art. X.2-3. Art. X.2-17 (context) bans employment on a post without the required sheet."
+    },
+    {
+      "propositionId": "lk-b19a4df1-f63d-472e-9110-060c55cfdaa8",
+      "inputSha256": "8eba8a01188521b99ce311c42e488bb6a907d241c93f8aab21979dd36bf66f43",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. II.3-21 (passage p-cdebd53359d222a75ba26592, read in the archive): the employer gives the external service written notice of default if it did not perform the services of art. II.3-16; if the service then manifestly stays in default, the employer does not owe the flat-rate minimum contribution of art. II.3-15. The exceptions array is empty, so the record states an unconditional financial duty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the exception of art. II.3-21 with a citation to p-cdebd53359d222a75ba26592: after written notice of default, the contribution is not owed if the external service manifestly remains in default of performing the art. II.3-16 services.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title states EUR 41.50 to 112.00 and EUR 35.50 to 95.00 as the amounts owed. Art. II.3-20 (p-06fad1d9b98f1f8943e2126a and its continuation p-ed3a2f92096baed1c8e8220e in the bundle) makes these base amounts at pivot index 101.02, adjusted each 1 January to the pivot index, so the amounts payable in 2026 differ. The quantities mention index linking but omit the base index and the yearly 1 January adjustment, and the title does not say the amounts are unindexed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e5", "e6", "e10"],
+          "proposedCorrection": "Call them base amounts in the title ('base amounts at pivot index 101.02, adjusted each 1 January'), add the base index and the 1 January adjustment to the quantities with a quote from p-ed3a2f92096baed1c8e8220e, and keep the note that the current amounts were not computed.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-637233e14ba8cc05032b3eb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39f217fa064c235d8866e495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc07b1aa3c3ff5bdbab54d35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b84d02040f40b16653c25047",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06fad1d9b98f1f8943e2126a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ed3a2f92096baed1c8e8220e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annex II.3-1 (tariff groups by main activity) is not in the extraction, so the construction tariff group is unknown."
+      ],
+      "attestation": {
+        "propositionSha256": "8eba8a01188521b99ce311c42e488bb6a907d241c93f8aab21979dd36bf66f43",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every Belgian employer, including a construction company, that uses an external prevention service (art. II.3-14).",
+        "blind": true
+      },
+      "notes": "Base amounts, the five-worker reduction and the Dimona proration match art. II.3-15."
+    },
+    {
+      "propositionId": "lk-b775567a-c5d0-4056-9001-7078b1bfd2c6",
+      "inputSha256": "1c4a1f31abb1ff23f1b2d9461014cf0e408099d70e0e386c0e7c06a08026ef68",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1d95737bb46d6bb5a767da25",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5017784164864b3b219f11c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00bca84a22204d18aa770113",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 14 January 1992 on fumigation is not archived; the fumigation part is stated only by reference."
+      ],
+      "attestation": {
+        "propositionSha256": "1c4a1f31abb1ff23f1b2d9461014cf0e408099d70e0e386c0e7c06a08026ef68",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction companies as users of agency workers and to agencies; the asbestos ban has no threshold.",
+        "blind": true
+      },
+      "notes": "Ban is unqualified (all asbestos demolition and removal, including simple operations). Since 22 December 2025 arts. VI.4-4, 10, and VI.4-21, 8, also bar recognised or listed companies from using any workers made available; a link to those records would help."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 42
+  }
+}

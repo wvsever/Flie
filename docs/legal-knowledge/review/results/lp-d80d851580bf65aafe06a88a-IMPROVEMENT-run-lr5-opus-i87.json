@@ -1,0 +1,234 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-d80d851580bf65aafe06a88a",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-i87",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "7db72918bd8f8c236aa0c60e800bbbeea0e59087",
+  "startedAt": "2026-12-11T08:30:43Z",
+  "completedAt": "2026-12-11T08:34:23Z",
+  "assigned": ["lk-2f144c70-517c-4253-a53a-fb56b7bfbe31"],
+  "items": [
+    {
+      "propositionId": "lk-2f144c70-517c-4253-a53a-fb56b7bfbe31",
+      "inputSha256": "88bbc07d20d4ad8c22f2f00a16eaaa470b125918e331daa56abe06037e09d7d1",
+      "outputSha256": "54de058d5bbab5138c47f83a5e1cf3213dc8441f5e17130182c84aba857cf4de",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus b f1] The proposition labels the contractor certificate as agency guidance only ('Agency guidance (not law): the premium application must always be accompanied by one or more correctly completed contractor certificates') and presents the invoice particulars only as the information sheet's guidance. Binding law in force says more. The single-desk decree of 4 February 2022, art. 3, first paragraph (flemish-single-desk-premiums-decree-2022-02-04, p-ac52bfad5e28fefa8e518381; version after BVR 23 May 2025, in force 1 July 2025), requires every application under art. 1 (the Codex Wonen tegemoetkoming and the Energiebesluit premiums of art. 6.4.1/6, § 1) to contain, among other things, '2° een gedetailleerde opsomming van de uitgevoerde werkzaamheden', '3° een kopie van de facturen ...' and '4° een attest van de aannemer over de uitgevoerde werkzaamheden', and 7° all evidence imposed by the ministers. The ministerial decree of 25 February 2026 (mvp-technical-ministerial-decree-2026, in force 1 March 2026, arts. 3 and 6, e.g. p-5a70408ba277ba7fcefa3b02 and p-c74da19f7d08e35c0cc05983) then provides, per category, that 'het aanvraagformulier, het door de aannemer ingevulde en ondertekende attest, de facturen en andere bewijsstukken ... bevatten samen minstens' listed particulars (date of the works, type/brand/type of material, cost of material and installation, surfaces, Rd/U values, etc.). The certificate requirement and a minimum content of the documents taken together are therefore binding, not merely agency guidance; the sheet's own item list remains guidance where it goes beyond them. A reader would be told the certificate has no legal basis.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e3"],
+          "proposedCorrection": "Rewrite conditions[3] as binding with new evidence from flemish-single-desk-premiums-decree-2022-02-04 art. 3, first paragraph, 2°, 3°, 4° and 7° (p-ac52bfad5e28fefa8e518381), and add a binding condition that, under the ministerial decree of 25 February 2026 (arts. 3 and 6, from 1 March 2026; art. 8 keeps the decree of 26 June 2025 for applications before 1 March 2026), the application form, the contractor's completed and signed certificate, the invoices and other evidence together contain at least the particulars listed per category; keep the information sheet's list labelled as guidance and state that the binding minimum is met by the documents together, not by the invoice alone. Update the limitation that says the ministerial decrees were not read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified verbatim in the archive. Single-desk decree art. 3 lists in its second paragraph (not the first, which deals with filing from 1 September 2025; the ministerial decree itself cites 'artikel 3, tweede lid, 7°') that applications contain 'een gedetailleerde opsomming van de uitgevoerde werkzaamheden;', 'een kopie van de facturen ...;', 'een attest van de aannemer over de uitgevoerde werkzaamheden;' and 'alle bewijsstukken die opgelegd zijn door de Vlaamse minister ...'. conditions[3] is now binding on these quotes (e31-e35), with the sheet's 'correctly completed / one or more' wording kept as guidance (e12). New condition: ministerial decree of 25 February 2026 arts. 3 (1° h) and 6 (1° p), from 1 March 2026: the application form, the contractor's completed and signed certificate, the invoices and other evidence 'bevatten samen minstens' the listed particulars (e36, e37); art. 8 keeps the decree of 26 June 2025 for applications before 1 March 2026 (e38). The per-category particulars are not copied (atomicity); the record points to the separate per-category records (e.g. lk-6f77973c). The sheet's own invoice list stays labelled guidance. Title updated.",
+          "resolutionEvidence": [
+            "e31",
+            "e32",
+            "e33",
+            "e34",
+            "e35",
+            "e36",
+            "e37",
+            "e38",
+            "p-ac52bfad5e28fefa8e518381",
+            "p-5a70408ba277ba7fcefa3b02",
+            "p-c74da19f7d08e35c0cc05983",
+            "p-785b981678b3fbf508619d1c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] Two binding invoice/application rules of the same chapter of the Besluit Vlaamse Codex Wonen van 2021 are not mentioned: art. 5.190, § 1 (p-a123eb0f3464e53b694472de, version from 1 July 2025): the application is filed after the works of art. 5.189, § 2, first paragraph, 1° to 6° have been carried out (the Codex counterpart of the Energiebesluit 'after the final invoice' condition the proposition does cite); and art. 5.194, second and third paragraphs (p-06b96f6f112cc5194a622f67): invoices or parts of invoices already taken into account for a tegemoetkoming under this chapter or Energiebesluit art. 6.4.1/1 as in force before 1 July 2025 with an application before that date, or under chapter 2, are not eligible. The Energiebesluit reuse rule is covered by a separate proposition (lk-ffd6353d), but the Codex Wonen rule is not referenced here.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e16", "e30"],
+          "proposedCorrection": "Add a binding condition from art. 5.190, § 1 (application after the works are carried out) and an exception/limitation from art. 5.194, second and third paragraphs (invoices already used are excluded), or state explicitly that they are covered elsewhere.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified verbatim: Codex Wonen art. 5.190, § 1 (version 1527421 from 1 July 2025, no later version archived) and art. 5.194, second and third paragraphs (version 1527425 from 1 July 2025; the second paragraph also names Energiebesluit art. 6.4.1/9, which the review omitted). Added a binding condition (e39) and a binding exception (e40, e41), with pointers to the fuller records lk-c8998190 (art. 5.190) and lk-8ddf65e8 (art. 5.194).",
+          "resolutionEvidence": [
+            "e39",
+            "e40",
+            "e41",
+            "p-a123eb0f3464e53b694472de",
+            "p-06b96f6f112cc5194a622f67"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-da2df13f6fb33d3ddcd407e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cfea8d849d31da31e8a450b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcfba12963b825e43414f559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6bd16e53a7ef76b59c53ff96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae008a4f13c92912eeb01d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a1acc49ff737f3dd350cc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35edb1bf69889c5331b2f853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73cea6099c65273d8e6d19a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9aeaad294d0285faeac63b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db05b827b639e0eb3d0a1483",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-213f97515681c185d8ce8d02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3510e8d61cd7c3dcc8cf01e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f221693726ca0ee2ecfbe0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1129a990aaf95c3582fc549",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1bd7ff91e1e6804818b7f0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e330c2f301946885529868c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb0a392ad11f1612f02ff194",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdfec301d5909e7120e3380a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8388591caba5324b18fcc817",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b0fc5d43d00c7b7d45d39a2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac52bfad5e28fefa8e518381",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a70408ba277ba7fcefa3b02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c74da19f7d08e35c0cc05983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a123eb0f3464e53b694472de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06b96f6f112cc5194a622f67",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current Mijn VerbouwPremie agency web pages to which the 1 June 2026 information sheet defers (whether the sheet is still current on 11 December 2026 not verified)",
+        "Ministerial decree of 26 June 2025 (particulars required for applications before 1 March 2026), archived but not read for this record",
+        "Content of art. 5.191, § 1, second paragraph, 3° of the Besluit Vlaamse Codex Wonen van 2021 (archived Codex text reads only '...')"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Reviewer a (PASS) raised no findings; reviewer b's two findings resolved. Record kept atomic: the per-category minimum particulars and the full arts. 5.190 and 5.194 are left to existing records (lk-6f77973c and the other per-category records, lk-c8998190, lk-8ddf65e8, lk-42f2777e for the single-desk list) and named in the text and limitation; no new records and no relationships were added. The single-desk art. 3 quotations carry no version identifier in the archive (empty version dates). The record's quoted-version period is now 2026-03-01 to 2026-12-31 (ENDS_SOON warning, as before the end date was already 2026-12-31 from the Energiebesluit quotations). review was already null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17,
+      "detail": "exit 0; one warning for the package member: ENDS_SOON (quoted version 2026-03-01 to 2026-12-31), end date from the Energiebesluit quotations as before"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "seconds": 1,
+      "detail": "580 valid result files, 0 invalid"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6258 records, 175 edges: 0 errors, 3 warnings, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "FAIL",
+      "kind": "OTHER",
+      "seconds": 1,
+      "detail": "before this result file: 1 problem on lk-2f144c70 (no IMPROVEMENT result yet); after: 1 problem on lk-44442d37, a non-member edited by a concurrent session; none on this package"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  },
+  "notes": "Claim fence 507. Only lk-2f144c70 and this result file were edited by this session; other modified propositions in the worktree belong to concurrent improvers."
+}

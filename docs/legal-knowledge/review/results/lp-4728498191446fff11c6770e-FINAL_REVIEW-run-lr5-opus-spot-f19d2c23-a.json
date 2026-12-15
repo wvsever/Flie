@@ -1,0 +1,535 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4728498191446fff11c6770e",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-spot-f19d2c23-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "0ec9ba07cfd569ddedf4c8d28b03b0d99b9780f2",
+  "startedAt": "2026-12-11T17:59:45Z",
+  "completedAt": "2026-12-11T18:01:18Z",
+  "assigned": [
+    "lk-32d255b2-eb78-4493-9f1a-b141ecd3166d",
+    "lk-5e43ecbb-4227-458d-8ca9-e3dec70293fb",
+    "lk-667e879a-cb38-4a6d-8c4e-2d8c9dda984f",
+    "lk-7a3e90a5-8c1f-4bfa-8abb-2dc5a6d68a47",
+    "lk-9cd6ce49-c7f5-488e-93e3-43f50b5b8531",
+    "lk-bf244fd4-8fa6-479d-a700-f5bb41bf2887",
+    "lk-db569018-5d31-4d40-a247-49a71adc4ff6",
+    "lk-e8c8f514-a7c7-47e6-a8dc-43e2c083fac5",
+    "lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8",
+    "lk-ffc013b2-8064-498f-a437-0b4dacf3c525"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-32d255b2-eb78-4493-9f1a-b141ecd3166d",
+      "inputSha256": "b53537ba1936df6cae34461ad7f723ccced7c21068118a3a6aed0b875bef3275",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b4dba33c250c01ca9294a416",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6b08808d447b97ba370501e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c7148898fa1096b613572df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62be14c5f6fd6727c6ce4bb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3763d4943f490eacf25d3347",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6f1cf9efffaf50b8edbdd93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfd190c47798070e3704145e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b3e6ec1dcce75a07c447afe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43d4c4a22fcd32381611ec58",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b53537ba1936df6cae34461ad7f723ccced7c21068118a3a6aed0b875bef3275",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title 4 Chapter 1 of the Programme Act of 26 December 2022 binds contractors, subcontractors and their workers at workplaces where cleaning and/or maintenance activities within art. 22, 2 are carried out, which a Belgian construction company meets when it performs or subcontracts such work (e.g. cleaning after renovation).",
+        "blind": true
+      },
+      "notes": "Art. 24 s.1 is passive; contractor actor is supported by art. 137/3, 1 (art. 41) and the operative art. 36 third paragraph; art. 38 split between 23,1 and 23,2-3 persons is correctly flagged. Proof of start/end applies to the alternative method only, as the action wording allows. Negative scenario: a workplace with no art. 22, 2 cleaning/maintenance activity is outside art. 23."
+    },
+    {
+      "propositionId": "lk-5e43ecbb-4227-458d-8ca9-e3dec70293fb",
+      "inputSha256": "c5c579d32194d06d817ff06fbdb6b3286e5b60d6d1803180309267e62f21e10c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles three independently amendable duties with different duty bearers, triggers and sanctions: (a) art. 37 first paragraph, the employer delivers a compatible registration means to its employees (sanctioned at level 3 under Social Penal Code art. 137/3, 2, against the employer); (b) art. 37 second to fourth paragraphs, the contractor or subcontractor engaging a self-employed person verifies, supplies or contractually arranges the registration, and the contractor working personally bears responsibility for its own means (art. 137/3, 1, against contractors and subcontractors); (c) art. 39, the employer duties rest on the user of temporary or made-available workers via art. 19 of the Act of 24 July 1987 (a transfer of duty bearer, no own sanction line). No other proposition covers arts. 37 or 39, so the composite is the only record and cannot serve one actor and trigger.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Retain this record as SPLIT and create three successors: (1) employer supplies compatible registration means to its employees (art. 37 first para; sanction art. 137/3, 2); (2) contractor/subcontractor engaging a self-employed person verifies a compatible means, otherwise supplies one or contractually provides registration via an art. 24 s.1, 2 method, and a contractor working personally is responsible for its own compatible means (art. 37 second to fourth paras; sanction art. 137/3, 1); (3) user of temporary or made-available workers bears the employer's presence-registration duties (art. 39 with temporary-work-act-1987 art. 19). Keep the compatibility royal-decree condition (art. 37 fifth para, executed by cleaning-attendance-royal-decree-2024 ch. IV art. 12) on (1) and (2).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The actor lists the contractor personally performing the work (e4, art. 37 fourth paragraph) but the action never states its duty (responsibility for a compatible registration means).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the art. 37 fourth paragraph duty to the action of the contractor successor.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7a8ba394d30c01cd4d4566f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfd190c47798070e3704145e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b3e6ec1dcce75a07c447afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43d4c4a22fcd32381611ec58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62be14c5f6fd6727c6ce4bb3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c5c579d32194d06d817ff06fbdb6b3286e5b60d6d1803180309267e62f21e10c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title 4 Chapter 1 of the Programme Act of 26 December 2022 binds contractors, subcontractors and their workers at workplaces where cleaning and/or maintenance activities within art. 22, 2 are carried out, which a Belgian construction company meets when it performs or subcontracts such work (e.g. cleaning after renovation).",
+        "blind": true
+      },
+      "notes": "Content matches art. 37 and art. 39 but bundles three duty bearers with different sanctions; split."
+    },
+    {
+      "propositionId": "lk-667e879a-cb38-4a6d-8c4e-2d8c9dda984f",
+      "inputSha256": "8ae3297b10df7cf7ae7038b2ed3622de872e1cab7b4866477653705b731d2820",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The controller status of RSZ and FPS Employment is set by art. 26 second paragraph (passage p-800d66ec6630d5f01c97a0a1), but the actor cites only e1 (art. 27 purpose sentence), which does not name the controllers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an evidence quote from art. 26 second paragraph ('zijn de verwerkingsverantwoordelijken') and cite it on the actor.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-800d66ec6630d5f01c97a0a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e3d089523667a473a77568f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36a8443e6251bdc6c9a52069",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3cbc17791b078651095c489",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ba36c733b0f14bc12229e21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b16239fa7e5b7dacb5f8046a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df98e0635a0002978e29035e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f456e99a9c83b409c09799f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8ae3297b10df7cf7ae7038b2ed3622de872e1cab7b4866477653705b731d2820",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title 4 Chapter 1 of the Programme Act of 26 December 2022 binds contractors, subcontractors and their workers at workplaces where cleaning and/or maintenance activities within art. 22, 2 are carried out, which a Belgian construction company meets when it performs or subcontracts such work (e.g. cleaning after renovation).",
+        "blind": true
+      },
+      "notes": "Arts. 26-32 faithfully summarised; government-database rules only, retention conflict with RD 2024 art. 8 properly preserved. Reference kind; combining purposes, retention and transparency is acceptable for a reference record."
+    },
+    {
+      "propositionId": "lk-7a3e90a5-8c1f-4bfa-8abb-2dc5a6d68a47",
+      "inputSha256": "2c85b433c07ee953011a25d0610768cb4cb3f8435a688e05179328a9e0333381",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ecb70b6f1b047791a186efbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e2f13afb8ba9725839187ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27cb870173d7974c2e43d2a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a5e583ca1e33c8240bfec05",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d8b8a222afec5e26b0043760",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca209c82208d6c4c58feabfc",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2c85b433c07ee953011a25d0610768cb4cb3f8435a688e05179328a9e0333381",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title 4 Chapter 1 of the Programme Act of 26 December 2022 binds contractors, subcontractors and their workers at workplaces where cleaning and/or maintenance activities within art. 22, 2 are carried out, which a Belgian construction company meets when it performs or subcontracts such work (e.g. cleaning after renovation).",
+        "blind": true
+      },
+      "notes": "Art. 48 quoted exactly. Verified in legal-sources/cleaning-attendance-royal-decree-2024.html that art. 13 only says 'Dit besluit treedt in werking op 1 september 2024' and does not fix the commencement of the Act's chapter, so the limitation is correct. Guidance conflicts and owner decision D-f3eae8fb are preserved, not reopened."
+    },
+    {
+      "propositionId": "lk-9cd6ce49-c7f5-488e-93e3-43f50b5b8531",
+      "inputSha256": "79b003ee17615271fe1fcae0924f1e196cbe876f87d04456a379cdab57ccc73a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-63bfc0831ceebbe3c3c790cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecb70b6f1b047791a186efbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e2f13afb8ba9725839187ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "79b003ee17615271fe1fcae0924f1e196cbe876f87d04456a379cdab57ccc73a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title 4 Chapter 1 of the Programme Act of 26 December 2022 binds contractors, subcontractors and their workers at workplaces where cleaning and/or maintenance activities within art. 22, 2 are carried out, which a Belgian construction company meets when it performs or subcontracts such work (e.g. cleaning after renovation).",
+        "blind": true
+      },
+      "notes": "Art. 47 quoted exactly and summarised correctly; mixed-site treatment left as guidance-only with limitation. Negative scenario: construction workers on the same site not doing cleaning/maintenance are not covered by the art. 47 exclusion."
+    },
+    {
+      "propositionId": "lk-bf244fd4-8fa6-479d-a700-f5bb41bf2887",
+      "inputSha256": "77f67eaa5bfb7968e9d546253438a8bab7a4f22ddf21ecf391258d2950bb9d5b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b16239fa7e5b7dacb5f8046a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6db135e4eb3f35149dec6fb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07c15ba6bd7cd876368ff73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a8ba394d30c01cd4d4566f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "77f67eaa5bfb7968e9d546253438a8bab7a4f22ddf21ecf391258d2950bb9d5b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title 4 Chapter 1 of the Programme Act of 26 December 2022 binds contractors, subcontractors and their workers at workplaces where cleaning and/or maintenance activities within art. 22, 2 are carried out, which a Belgian construction company meets when it performs or subcontracts such work (e.g. cleaning after renovation).",
+        "blind": true
+      },
+      "notes": "Art. 34 and art. 35 correctly stated, including the alternative equivalent-method branch for subcontractors and the mutual-agreement exception to art. 34 first paragraph."
+    },
+    {
+      "propositionId": "lk-db569018-5d31-4d40-a247-49a71adc4ff6",
+      "inputSha256": "c43763b9f3f87910ad79fc086cc2de748652f1d6a3eb41edfc29d509fc26eace",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-43d4c4a22fcd32381611ec58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62be14c5f6fd6727c6ce4bb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3763d4943f490eacf25d3347",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f1cf9efffaf50b8edbdd93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d806d6b42985933bebc89ba2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c43763b9f3f87910ad79fc086cc2de748652f1d6a3eb41edfc29d509fc26eace",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title 4 Chapter 1 of the Programme Act of 26 December 2022 binds contractors, subcontractors and their workers at workplaces where cleaning and/or maintenance activities within art. 22, 2 are carried out, which a Belgian construction company meets when it performs or subcontracts such work (e.g. cleaning after renovation).",
+        "blind": true
+      },
+      "notes": "Arts. 40-42 correctly summarised: level 3 for arts. 24, 34-36 and 37 second-fourth paras (contractors) and 37 first para (employer); level 1 under 137/4; multiplication per person only for 137/3. Spot-checked fine arithmetic in limitations; consistent; no payable amount asserted."
+    },
+    {
+      "propositionId": "lk-e8c8f514-a7c7-47e6-a8dc-43e2c083fac5",
+      "inputSha256": "71c51f3cee1671bc9e79884f610fd2d89c59b1014df8baa06e48351de6dfbcc5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-07c15ba6bd7cd876368ff73a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a8ba394d30c01cd4d4566f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfd190c47798070e3704145e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "71c51f3cee1671bc9e79884f610fd2d89c59b1014df8baa06e48351de6dfbcc5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title 4 Chapter 1 of the Programme Act of 26 December 2022 binds contractors, subcontractors and their workers at workplaces where cleaning and/or maintenance activities within art. 22, 2 are carried out, which a Belgian construction company meets when it performs or subcontracts such work (e.g. cleaning after renovation).",
+        "blind": true
+      },
+      "notes": "Art. 36 first to third paragraphs faithfully stated, including timing at the moment activities begin and end; royal-decree power in fourth paragraph noted."
+    },
+    {
+      "propositionId": "lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8",
+      "inputSha256": "aa01979b7fef514d09cabfd1e0616bec6d7d10e92e76df8da7b070da01034cb3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The art. 90, first paragraph, 1 bis ITC exclusion sits inside art. 23, 1, a) only (persons working under another's authority other than under an employment contract); the text says it excludes them 'from the persons assimilated to employees' generally.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Say the exclusion applies within art. 23, 1, a) (persons working under authority without an employment contract).",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a7d96bbf0b5867d464604d0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fc14d2c5c093cce4712085",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4dba33c250c01ca9294a416",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6b08808d447b97ba370501e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "VAT Code art. 19 s.2 (not archived; definition of work on immovable property)"
+      ],
+      "attestation": {
+        "propositionSha256": "aa01979b7fef514d09cabfd1e0616bec6d7d10e92e76df8da7b070da01034cb3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title 4 Chapter 1 of the Programme Act of 26 December 2022 binds contractors, subcontractors and their workers at workplaces where cleaning and/or maintenance activities within art. 22, 2 are carried out, which a Belgian construction company meets when it performs or subcontracts such work (e.g. cleaning after renovation).",
+        "blind": true
+      },
+      "notes": "Arts. 22-23 faithfully stated; dependence on external instruments, unarchived VAT Code art. 19 s.2 and the vijfde/zesde lid divergence preserved as open."
+    },
+    {
+      "propositionId": "lk-ffc013b2-8064-498f-a437-0b4dacf3c525",
+      "inputSha256": "1d8c53c7f678cef0e3e3ca76ce6407b5452b709957a63ec28ed5cfe02cf74375",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a6f1cf9efffaf50b8edbdd93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d806d6b42985933bebc89ba2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70d7191bfc0011badab1e12c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d311cecdd0f71971e2263d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63bfc0831ceebbe3c3c790cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecb70b6f1b047791a186efbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1386ec570b0bed86431693ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb0d4c05eddcce966b496d2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f16afc7718a07d68bc23f3b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annexed model of the royal decree of 8 March 1990 (Gazette copy not extracted)"
+      ],
+      "attestation": {
+        "propositionSha256": "1d8c53c7f678cef0e3e3ca76ce6407b5452b709957a63ec28ed5cfe02cf74375",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title 4 Chapter 1 of the Programme Act of 26 December 2022 binds contractors, subcontractors and their workers at workplaces where cleaning and/or maintenance activities within art. 22, 2 are carried out, which a Belgian construction company meets when it performs or subcontracts such work (e.g. cleaning after renovation).",
+        "blind": true
+      },
+      "notes": "Arts. 43-46 and the 1989 Act art. 164 conditions a)-d) correctly applied; the 'onder de hierboven bedoelde voorwaarden' reading is supported by the text."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.6,
+      "detail": "run once by the orchestrator at 0ec9ba07cfd569ddedf4c8d28b03b0d99b9780f2 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.7,
+      "detail": "run once by the orchestrator at 0ec9ba07cfd569ddedf4c8d28b03b0d99b9780f2 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 16
+  }
+}

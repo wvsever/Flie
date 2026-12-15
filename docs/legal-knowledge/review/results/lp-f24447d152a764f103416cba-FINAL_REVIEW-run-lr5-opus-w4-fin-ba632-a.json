@@ -1,0 +1,461 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f24447d152a764f103416cba",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w4-fin-ba632-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f110d345cdf269c82df8abd5877867a8d3710ba3",
+  "startedAt": "2026-12-12T01:55:11Z",
+  "completedAt": "2026-12-12T01:56:54Z",
+  "assigned": [
+    "lk-9cfb02f4-ad6a-4fe3-9c33-6e2de2a99392",
+    "lk-9f7d6910-cca4-486b-a149-c861c825dd0f",
+    "lk-a33bc6c1-e79b-4bbb-a844-8a6f9b1e2967",
+    "lk-abfaf23c-446e-45a4-973e-e171f0f89b20",
+    "lk-c7a77374-1a4b-465d-9855-e4edbba66a74",
+    "lk-d8b0ceaf-69e0-4292-8748-8185f897c941",
+    "lk-e0200a69-711f-4b64-a8b5-910c50a3e678",
+    "lk-e3e7bea6-80c6-41ed-a268-6188c62f2e78",
+    "lk-e4532d12-7060-4a20-a503-872ebfec1abd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9cfb02f4-ad6a-4fe3-9c33-6e2de2a99392",
+      "inputSha256": "dd56f0798ccb42f206c2f49d3970172526c3f8dfdcb22a0fb838cfc90c00c9d7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action joins two duties with different triggers: the sealed-zone method of art. VI.3-61, § 1 (all demolition/removal outside sections 3 and 4) and the listing of specialist staff and their asbestos training in the work plan of § 3 (only where the nature of the construction requires staff with special competences). The § 3 duty is independently amendable and is already recorded in lk-3aed2585-4d3c-4f77-bf4b-1d5fdc684b18, as the record's own limitation notes. Not misleading as stated (the § 3 condition is given), so MINOR.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e6"],
+          "proposedCorrection": "Remove the § 3 specialist-staff sentence from the title and action (and evidence e10/e6) and rely on lk-3aed2585-4d3c-4f77-bf4b-1d5fdc684b18, or add a separate atomic successor for § 3 with a SPLIT edge.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-296fdba47166381747822a1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59ab263d900a790e2990faf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fff5aa897918b53ab0eca300",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-664fcdd9241fe12fd83e120d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e13fc2b194c1e38eafd1c97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8662a5687d6e965715d351ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dd56f0798ccb42f206c2f49d3970172526c3f8dfdcb22a0fb838cfc90c00c9d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies that demolish or remove asbestos (or hold an asbestos removal recognition) fall within book VI titles 3 and 4 of the Codex.",
+        "blind": true
+      },
+      "notes": "Checked arts. VI.3-61 and VI.3-73 against the archived Justel text, with VI.3-52 to VI.3-55 (sections 3 and 4 are simple operations and the glove-bag method), VI.3-1 and VI.3-27. Both exceptions, the attachment of the approval to the work plan, the VI.3-27 notice, the company/site limitation and the 22 December 2025 dates are correct. Annex VI.3-4 is archived but its content is not stated as claims, which the limitation records."
+    },
+    {
+      "propositionId": "lk-9f7d6910-cca4-486b-a149-c861c825dd0f",
+      "inputSha256": "e80c5dd101ae0840afed370066d3c077e7c07df9c9edc8c847a02de35ce6d56b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-851c9b6bedeeb32014a658dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b80729a7a7deca2a6847ffdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5fd3ec382825d0f223e9879",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e80c5dd101ae0840afed370066d3c077e7c07df9c9edc8c847a02de35ce6d56b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VI title 1 applies wherever chemical agents presenting risks are or may be present, including on temporary or mobile construction sites (art. VI.1-1).",
+        "blind": true
+      },
+      "notes": "Definition and the respiratory-protection exclusion match art. VI.1-46; 'kan worden beoordeeld' correctly kept as a method, not a duty; VI.1-1 scope statement correct."
+    },
+    {
+      "propositionId": "lk-a33bc6c1-e79b-4bbb-a844-8a6f9b1e2967",
+      "inputSha256": "9ebd3ccc19d637d94e89ff9cec75a6596ff448a6b524220d6749f74df829afde",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. VI.1-53 describes the sampler's qualifications impersonally; who may take samples is set by art. VI.1-51 (the employer, the competent prevention adviser or the delegate of an accredited laboratory, and an accredited laboratory in case of dispute). The actor text's parenthetical 'the employer who organises the measurement' is an inference without cited support.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State in the actor or a limitation that under art. VI.1-51 sampling is done by the employer, the competent prevention adviser or an accredited laboratory's delegate, and mark the employer's responsibility for the qualification as an inference.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2279e403a9e7a055543df986",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ccc508d59411d40ac3c8ec4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16157e435ada219dd264b671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-569cee8213d132de67b56346",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4286c416c1d5d3edde8a8094",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5edd7569f3d51fad28102f89",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9ebd3ccc19d637d94e89ff9cec75a6596ff448a6b524220d6749f74df829afde",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VI title 1 applies wherever chemical agents presenting risks are or may be present, including on temporary or mobile construction sites (art. VI.1-1).",
+        "blind": true
+      },
+      "notes": "Qualification, written instructions and knowledge of technique limits match art. VI.1-53, first paragraph; condition from VI.1-49 correct; the rest of VI.1-53 is correctly listed as not recorded."
+    },
+    {
+      "propositionId": "lk-abfaf23c-446e-45a4-973e-e171f0f89b20",
+      "inputSha256": "8c50dc9789e3f3b397a3fa754e97ca953f140d2797b799c009f8cdbe2e08004b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a5fd3ec382825d0f223e9879",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2279e403a9e7a055543df986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ccc508d59411d40ac3c8ec4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-92ff03ca-5948-4b56-991a-df9ad8c525c9": "644ccbdbe999410bb1e302242b82e4d89d78a21d1e0a519193d4abf3686e7571"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8c50dc9789e3f3b397a3fa754e97ca953f140d2797b799c009f8cdbe2e08004b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VI title 1 applies wherever chemical agents presenting risks are or may be present, including on temporary or mobile construction sites (art. VI.1-1).",
+        "blind": true
+      },
+      "notes": "Matches art. VI.1-48, § 2 1° and 2° ('onverwijld', 'onmiddellijk', reassessment); trigger and dependency on the assessment record correct; no derogation found in book VI title 1 chapter X."
+    },
+    {
+      "propositionId": "lk-c7a77374-1a4b-465d-9855-e4edbba66a74",
+      "inputSha256": "93a64c911d714fc43181de2d29b3b2666a7c200dd1b02b9721e9419245c54b9f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bb5183f7320336d2c4aea9d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4bf29715aa989ba4ddc3dac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c04b582ad29de4d07eb17bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cedee06916a7047087278aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d4743ff99c08c778a4e8555",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9693c674148b7477f0fa5d3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c236d623672d255703fc6eb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-46822d0a-2ab2-4f5b-b3a1-aa2969a6a7cb": "973958259ba0c7277596ec03ee70ffdf8f3b1bcb22e4584aecd2e94a786831a5"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "93a64c911d714fc43181de2d29b3b2666a7c200dd1b02b9721e9419245c54b9f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Compressed-air caisson work is by definition a temporary or mobile construction site (art. V.4-2, 4°), so a construction company doing caisson or diving work in a hyperbaric environment is within book V title 4.",
+        "blind": true
+      },
+      "notes": "Art. V.4-5, 2° quoted exactly; title-wide scope of V.4-1, both exclusions and the 100 hPa threshold (V.4-2, 2°, at least atmospheric plus 100 hPa) are stated; no derogation chapter exists in book V title 4 (table of contents checked)."
+    },
+    {
+      "propositionId": "lk-d8b0ceaf-69e0-4292-8748-8185f897c941",
+      "inputSha256": "0769038d3f57db8fc273a013a6e235c50318e4e2988164a2e4914f323892b8c1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bb5183f7320336d2c4aea9d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4bf29715aa989ba4ddc3dac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c04b582ad29de4d07eb17bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cedee06916a7047087278aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d4743ff99c08c778a4e8555",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9693c674148b7477f0fa5d3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c236d623672d255703fc6eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36f09cf51e7dfc595890caf4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-46822d0a-2ab2-4f5b-b3a1-aa2969a6a7cb": "973958259ba0c7277596ec03ee70ffdf8f3b1bcb22e4584aecd2e94a786831a5"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0769038d3f57db8fc273a013a6e235c50318e4e2988164a2e4914f323892b8c1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Compressed-air caisson work is by definition a temporary or mobile construction site (art. V.4-2, 4°), so a construction company doing caisson or diving work in a hyperbaric environment is within book V title 4.",
+        "blind": true
+      },
+      "notes": "Art. V.4-5, 1° and the eleven items and last paragraph of V.4-6 are correctly rendered; V.4-1 scope and exclusions stated; V.4-22 minimum diving team correctly noted as linked; adaptation/correction rules are filed under timing, acceptable."
+    },
+    {
+      "propositionId": "lk-e0200a69-711f-4b64-a8b5-910c50a3e678",
+      "inputSha256": "bd0d4a2c1894808b2a1990bce1959b181c4221f625bc7e1ca64d28294d0a896e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bb5183f7320336d2c4aea9d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4bf29715aa989ba4ddc3dac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c04b582ad29de4d07eb17bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cedee06916a7047087278aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d4743ff99c08c778a4e8555",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9693c674148b7477f0fa5d3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c236d623672d255703fc6eb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-46822d0a-2ab2-4f5b-b3a1-aa2969a6a7cb": "973958259ba0c7277596ec03ee70ffdf8f3b1bcb22e4584aecd2e94a786831a5"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bd0d4a2c1894808b2a1990bce1959b181c4221f625bc7e1ca64d28294d0a896e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Compressed-air caisson work is by definition a temporary or mobile construction site (art. V.4-2, 4°), so a construction company doing caisson or diving work in a hyperbaric environment is within book V title 4.",
+        "blind": true
+      },
+      "notes": "Art. V.4-5, 3° quoted exactly; V.4-1 scope and exclusions stated; book IX title 2 content correctly marked as not read and not claimed."
+    },
+    {
+      "propositionId": "lk-e3e7bea6-80c6-41ed-a268-6188c62f2e78",
+      "inputSha256": "4954c1956d8e861ec066cd1f3278729a967f198d998e7e75a5f928217e2f6c7e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-83e3c7eb5cc3c4b521dabe11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-faa609bd6e87ac040d9373a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-335635e5d58af47e72689924",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57086ee801c6694d84929f27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bfa6bf639d29fe79f662dfb4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dafa1b60548aeb55877dde80",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4954c1956d8e861ec066cd1f3278729a967f198d998e7e75a5f928217e2f6c7e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies that demolish or remove asbestos (or hold an asbestos removal recognition) fall within book VI titles 3 and 4 of the Codex.",
+        "blind": true
+      },
+      "notes": "Two-year first recognition, the three minimum duties of VI.4-13, § 1 and the ex officio lapse of VI.4-16, 2° (as amended 22 December 2025, 'gemeld en uitgeoefend') match the text; the limitation correctly says VI.4-16, 2° is not confined to a first recognition. The lapse is the legal consequence of the same period, so the combination is acceptable."
+    },
+    {
+      "propositionId": "lk-e4532d12-7060-4a20-a503-872ebfec1abd",
+      "inputSha256": "030c6c478ee9da002b30bb07b4e392c91dd7d2a4ade1b2975f6af9765bb2a956",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-44aa4b666e8c68d2908a265e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83e3c7eb5cc3c4b521dabe11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-faa609bd6e87ac040d9373a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "030c6c478ee9da002b30bb07b4e392c91dd7d2a4ade1b2975f6af9765bb2a956",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies that demolish or remove asbestos (or hold an asbestos removal recognition) fall within book VI titles 3 and 4 of the Codex.",
+        "blind": true
+      },
+      "notes": "Matches art. VI.4-12, § 1 (as replaced 22 December 2025); the inference from VI.4-2/VI.4-3 is correctly marked as inference; VI.4-2, second paragraph (own-company recognitions) does not change this rule."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.4,
+      "detail": "run once by the orchestrator at f110d345cdf269c82df8abd5877867a8d3710ba3 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at f110d345cdf269c82df8abd5877867a8d3710ba3 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 26
+  }
+}

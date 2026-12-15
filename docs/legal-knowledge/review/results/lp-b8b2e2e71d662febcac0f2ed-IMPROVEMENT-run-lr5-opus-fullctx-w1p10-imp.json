@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b8b2e2e71d662febcac0f2ed",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w1p10-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c170cb73938953165a03cd68775eeb1c3c2dd2d3",
+  "startedAt": "2026-12-11T22:48:58Z",
+  "completedAt": "2026-12-11T22:51:05Z",
+  "assigned": ["lk-1632c950-82b8-460c-a6ee-a6130e87be84"],
+  "items": [
+    {
+      "propositionId": "lk-1632c950-82b8-460c-a6ee-a6130e87be84",
+      "inputSha256": "74ec7b77e48883cfc0fd8034722ca7d9a9f5ca332fb51325815276133afca6e3",
+      "outputSha256": "bba1e837044189c78fe4ca13076a3aff0ce681765806259ff0f549763aae8ae6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The title presents the exceptions of arts. 70, 73 and 73/1 as the limits of the art. 70 wage, but art. 31 § 3/1 and § 4 of the same Act (shown in the full context as derogating from art. 70) let the employer refuse the art. 70 wage for days before late notification, late medical certificate or evaded control, and from the first control date for contested incapacity. Omission only leads to over-payment, so not material, but worth listing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception (or a limitation pointing to the existing deadline proposition) citing art. 31 § 3/1 and § 4: the wage of art. 70 may be refused for the days of incapacity preceding notification, submission of the certificate or the control, and from the first control for contested incapacity; adjust the title to \"including\" rather than an exhaustive list.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Art. 31 § 3/1 (p-2400fd446a6de41f5c360b48; inserted by W 2013-12-26/08, art. 61, in force 1 January 2014, footnote in p-9f8478b4d71842e23bc0c19b) lets the art. 70 wage be refused for days before late notification, late certificate or evaded control; § 4 from the first control for disputed incapacity, with § 6 restoring the wage for the period recognised after arbitration. Added as two exceptions with verbatim quotes, stated as discretionary refusals ('kan ... worden ontzegd'), not automatic exclusions; title now names art. 31 §§ 3/1 and 4; limitation says the list is not exhaustive.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "p-2400fd446a6de41f5c360b48",
+            "p-9f8478b4d71842e23bc0c19b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The title presents arts. 70, 73 and 73/1 as the exceptions to the art. 70 guaranteed wage, but art. 31 of the same Act expressly limits it: under art. 31 § 3/1 the right to the wage of arts. 52, 70, 71 and 112 can be refused for the days of incapacity before the notification, if the employee fails (save force majeure) to inform the employer immediately, fails to submit the medical certificate in time, or evades the medical check without legitimate reason; under art. 31 § 4 the wage can be refused from the first control examination or home visit for any disputed period of incapacity. A payroll rule built from this record would treat the 30-day wage as unconditional.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception citing art. 31 § 3/1 and § 4 of the Act of 3 July 1978 (quote \"kan het recht worden ontzegd op het in de artikelen 52, 70, 71 en 112 bedoelde loon voor de dagen van ongeschiktheid die de dag van deze verwittiging, voorlegging of controle voorafgaan\"), and reword the title so the listed exceptions are not presented as exhaustive (e.g. \"subject to the exceptions of arts. 31, 70, 73 and 73/1\").",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Accepted. Art. 31 § 3/1 (p-2400fd446a6de41f5c360b48; inserted by W 2013-12-26/08, art. 61, in force 1 January 2014, footnote in p-9f8478b4d71842e23bc0c19b) lets the art. 70 wage be refused for days before late notification, late certificate or evaded control; § 4 from the first control for disputed incapacity, with § 6 restoring the wage for the period recognised after arbitration. Added as two exceptions with verbatim quotes, stated as discretionary refusals ('kan ... worden ontzegd'), not automatic exclusions; title now names art. 31 §§ 3/1 and 4; limitation says the list is not exhaustive.",
+          "resolutionEvidence": [
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "p-2400fd446a6de41f5c360b48",
+            "p-9f8478b4d71842e23bc0c19b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-41a4f362b8056ac07e725614",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b501366fff4b81727ff0aaee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4588adc6f6c492c1cfe8cb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2400fd446a6de41f5c360b48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f8478b4d71842e23bc0c19b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9f49dd33ecdedb93741bc29",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 19 December 2025 (W 2025-12-19/20) amending arts. 73 and 73/1, not archived",
+        "Collective agreements or work rules setting the certificate period referred to by art. 31 § 2, third paragraph"
+      ],
+      "notes": "Art. 31 §§ 3/1, 4 and 6 added as discretionary refusal grounds with verbatim quotes and a cross-reference to the deadline record lk-5a9b2e15-d768-4124-95d3-d6ce682831ea (no typed relationship added); title names them; non-exhaustiveness stated. Formal review was already null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

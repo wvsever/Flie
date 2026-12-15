@@ -1,0 +1,659 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6a733c2088f67d5474a96cc2",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-6a73-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1d69acce052f6e38e4627fe563cc1c7e3ec144aa",
+  "startedAt": "2026-12-12T00:09:01Z",
+  "completedAt": "2026-12-12T00:11:29Z",
+  "assigned": [
+    "lk-4430b8ac-d39c-4b97-ba5a-d560736d9621",
+    "lk-45f5326a-3892-4b16-a9e1-2176338c4427",
+    "lk-46822d0a-2ab2-4f5b-b3a1-aa2969a6a7cb",
+    "lk-4708d252-dc6d-4d32-8617-fff3523b0bef",
+    "lk-487c535e-9dba-4308-a985-84e8373f5404",
+    "lk-499530af-8ce4-4c11-af76-f9bfe7da3360",
+    "lk-49fedd88-d46a-4c97-9070-6dd2eae2d758",
+    "lk-4a4f12aa-154b-4ac5-ad46-d40888b7f627",
+    "lk-4b234454-a645-4b75-bb52-cb2f97ff4378",
+    "lk-4b2344a6-d32a-4867-98a7-16c9261c50cc"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4430b8ac-d39c-4b97-ba5a-d560736d9621",
+      "inputSha256": "93199da078bfd6d09cf1767c05760f9f67801329e2d519a525ed8609ae016c84",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins two independently amendable obligations of the employer: the risk analysis of art. VIII.3-2 and the separate duty of art. VIII.3-3 to take organisational measures and use or provide means (in particular lifting equipment) to avoid manual handling. VIII.3-3 does not depend on the analysis; VIII.3-4 (measures when handling cannot be avoided) is what builds on the analysis.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Split into (a) VIII.3-2 risk analysis with the factor list and (b) VIII.3-3 duty to avoid manual handling by organisation and suitable means, linked by a reference edge.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. VIII.3-5 (same title, refers to VIII.3-2) requires the employer to establish the risk analysis and the measures of VIII.3-2 to VIII.3-4 after obtaining the advice of the competent prevention adviser, the occupational physician and the Committee. Not mentioned, not even in limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition or limitation citing art. VIII.3-5 (p-0b1e44420158142497a03921) on the advice to be obtained.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-775b658c9ba44fef40be8e37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59dfc82d5fbbaab6cd74bbd5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc01a420ea9825a64b2e4b67",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd93665df07f2ffa71b96c27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-044a3916da8156f99cd36d90",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "93199da078bfd6d09cf1767c05760f9f67801329e2d519a525ed8609ae016c84",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian Codex title on manual handling applies to any employer whose workers may lift or carry loads, which is routine in construction.",
+        "blind": true
+      },
+      "notes": "VIII.3-2 and VIII.3-3 quotes verified; factor list is accurate."
+    },
+    {
+      "propositionId": "lk-45f5326a-3892-4b16-a9e1-2176338c4427",
+      "inputSha256": "98901980689a6372bea8bda893d3ea31d9f7f6da7f68d48b989b509bf1c1acc1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception says the content of art. IX.2-12, first paragraph, 2 was not read, and limitations say IX.2-12 was not read, but that article is archived and in the bundle (p-a665475faf211b83486f8a5a): 2 covers supplements and accessories of the PPE meeting the most suitable recognised rules of good craftsmanship; 3 covers additional requirements indispensable for well-being. A repeat order of identical PPE therefore still needs the procedure for the supplements and accessories aspect.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e8"],
+          "proposedCorrection": "State the content of IX.2-12, first paragraph, 2 and 3 and drop the 'not read' limitation.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says the report establishes that the supplier's delivery declaration meets the requirements; art. IX.2-13 section 3 says the report establishes compliance with the provisions referred to in section 2 (that the obligations of IX.2-12, 2 and 3 were met), not merely that the declaration is adequate.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Reword: a report establishing that the requirements referred to in the delivery declaration were complied with."
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Supplier and employer are different actors; the supplier's delivery document is kept here only as the input of the employer's report, which is a justified non-split, but the supplier duty is not one a Flie company performs.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Either note the non-split justification or move the supplier duty to its own record."
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. IX.2-15 (neighbouring): the documents of this section are communicated to the Committee and kept available for the inspector. Not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add IX.2-15 as a related requirement or limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a665475faf211b83486f8a5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23bf49b17851a49baad86ad4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0da17e32edefc0c348e250ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df6733568c4183b1f0d53b92",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "98901980689a6372bea8bda893d3ea31d9f7f6da7f68d48b989b509bf1c1acc1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book of the Code on well-being at work binds every Belgian employer, including construction employers that orders PPE with requirements in the purchase order.",
+        "blind": true
+      },
+      "notes": "Quotes verified against IX.2-13 and IX.2-14."
+    },
+    {
+      "propositionId": "lk-46822d0a-2ab2-4f5b-b3a1-aa2969a6a7cb",
+      "inputSha256": "5af4fdbf52fef6df1d32633dbb5aaf398fa97819422fe9dc1fe7852f7a0d3c53",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record states that compressed-air caisson work 'is a temporary or mobile construction site'. Art. V.4-2, 4 defines caisson work as work in horizontal and vertical hyperbaric caissons 'that constitute a temporary or mobile construction site as determined in art. 2, section 1 of the royal decree of 25 January 2001'. Being a construction site is a defining condition that narrows the term, not a deeming rule that turns all caisson work into a construction site. The title repeats the inversion.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Rephrase: within title 4, caisson work means work in horizontal and vertical hyperbaric caissons that form a temporary or mobile construction site within art. 2, section 1 of the royal decree of 25 January 2001; move this to a condition of the caisson definition.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The second exclusion compares with 'de atmosferische druk' while the hyperbaric definition uses 'plaatselijke atmosferische druk'; also diving work itself is defined (V.4-2, 3) as work with breathing apparatus under a liquid surface, which explains exclusion 1. Worth stating for precision.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Mention the diving-work definition and keep the text's wording for each pressure reference."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bb5183f7320336d2c4aea9d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4bf29715aa989ba4ddc3dac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c04b582ad29de4d07eb17bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cedee06916a7047087278aa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5af4fdbf52fef6df1d32633dbb5aaf398fa97819422fe9dc1fe7852f7a0d3c53",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian employers whose workers dive or work in compressed-air caissons, including construction firms doing foundation or hydraulic works, though rare.",
+        "blind": true
+      },
+      "notes": "Definitions and exclusions verified against V.4-1 and V.4-2."
+    },
+    {
+      "propositionId": "lk-4708d252-dc6d-4d32-8617-fff3523b0bef",
+      "inputSha256": "c0397495018941315e50042ac561b554c279b49b7954ec2939f3fef8627f7042",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Part B says methods are used 'bij voorkeur, in de volgorde' (preferably, in the order): reference, standardised, published by occupational-hygiene bodies, in-house validated. The action states the order as an unconditional requirement ('Choose measurement methods in the order ...'), dropping 'preferably'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write: preferably, in this order, use reference methods, then standardised methods, then methods published by specialised occupational-hygiene bodies, then in-house validated methods.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The title cites parts B to D but part C (pump flow calibration before and checking after sampling, at least six observations, relative standard deviation at most 2.5%, before/after difference at most 5%) is not covered; the mandatory use of the listed European standards 'voor zover ze relevant zijn' and report item 11 (any additional data needed to interpret results) are also omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Cover part C and the EN-standards sentence in this or a separate record, or limit the title to parts B and D and list the omissions in limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The rule on which confidence limit the inspector uses to establish an exceedance addresses a different actor (the official in charge of supervision) and is an evidential rule, not a condition of the employer's report.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Record the employer's upper-limit rule and the inspector's lower-limit rule as quantities/rules, or split the inspector rule."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d557f8372962c513911f7e82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-461162a8f360ff127ab22a54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86aed881f92d52ad031b329a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-61ba61891c816dffa450336c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aad7eb694cd48c5cfc8c5ce4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c0397495018941315e50042ac561b554c279b49b7954ec2939f3fef8627f7042",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex VI.1-1 governs exposure measurements of chemical agents (e.g. silica, wood dust) that Belgian construction employers have performed.",
+        "blind": true
+      },
+      "notes": "Quotes verified against annex VI.1-1 parts B and D as amended by the royal decree of 25 May 2026."
+    },
+    {
+      "propositionId": "lk-487c535e-9dba-4308-a985-84e8373f5404",
+      "inputSha256": "ad12611ca516d481bd25bdcf8581adb83f0fcc2fc1866d61e49cb4e4093c3dfc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. IV.5-11, section 3, second paragraph: where the configuration of the building or the work equipment does not allow the distance to be respected (no dangerous gaps between floor edges and the building), the fall risk must be prevented by protective measures, with priority to collective over personal protection. The title and action state 'no dangerous gaps' absolutely and omit this alternative.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the section 3 second-paragraph alternative as an exception with its collective-before-personal priority.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Fall and falling-object protection at every level during erection, dismantling, alteration and use (section 5) is an obligation, not a condition of the others.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e10"],
+          "proposedCorrection": "Move it to the action."
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Section 1 fourth paragraph (bearing surface firm enough to prevent deformation of supports) and section 2 first paragraph (floor dimensions, shape and position suited to work and loads) appear in the title but not in the action and have no evidence quotes.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add quotes and action text for these two requirements."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-504b8df9f35876ab7eac7f76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5ca6069ff4bf4ca455861f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72bcc49e845ab20b290e21b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ad12611ca516d481bd25bdcf8581adb83f0fcc2fc1866d61e49cb4e4093c3dfc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book of the Code on well-being at work binds every Belgian employer, including construction employers whose workers erect or use scaffolds.",
+        "blind": true
+      },
+      "notes": "Verified against IV.5-11; IV.5-13 assigns continued compliance during use to the user employer."
+    },
+    {
+      "propositionId": "lk-499530af-8ce4-4c11-af76-f9bfe7da3360",
+      "inputSha256": "0b53ba90c6fe574d8d0eb5284030d325e030cc668059062cfa9ee9380bce9342",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. I.3-43 covers violence, harassment ('pesterijen') and unwanted sexual behaviour at work; the title and action omit unwanted sexual behaviour.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Name all three: violence, harassment or unwanted sexual behaviour at work."
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The first paragraph is an entitlement of the outside worker ('kan een beroep doen'), the second an obligation of the host employer; the action phrases both as the host's duty ('Let the outside worker use').",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "State the worker's entitlement as such and the host's duty to make useful contacts as the obligation."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ff9a9fbbe8b5e39e7e2ad275",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1111cf0b7c6a00b9cd3dd0c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-555623145705440f99c1cd7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd27312152f83e440c7424aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09168745a720e46dc0295782",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c1d31203c99b5f9b2d28e56",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0b53ba90c6fe574d8d0eb5284030d325e030cc668059062cfa9ee9380bce9342",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian employers hosting workers of outside firms permanently; the record correctly flags that art. 13 of the Welfare Act takes temporary or mobile construction sites out of the referenced section.",
+        "blind": true
+      },
+      "notes": "Construction-site exclusion is labelled as a reading, which is appropriate."
+    },
+    {
+      "propositionId": "lk-49fedd88-d46a-4c97-9070-6dd2eae2d758",
+      "inputSha256": "038365186d2402bfcd564f25041051d99d977edee7c6b50ae70972bcbb74db07",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Three independently amendable obligations are combined: the technical composition of every caisson (four compartments, V.4-27 first paragraph), the appointment of a chief of hyperbaric works (V.4-27 second paragraph) and the content of the hyperbaric register (V.4-29).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into caisson composition, chief appointment and register content records.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "V.4-29, 1 applies 'in afwijking van artikel V.4-12, tweede lid, 5' (derogating from the general register's name-and-function item); item 3 c (information needed to treat decompression sickness) is omitted; V.4-30 adds recompression time, maximum pressure and duration of therapeutic recompression, decompression duration and oxygen circumstances when the recompression chamber was used; V.4-12 requires the register to stay on site and be kept 20 years.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the derogation, item 3 c and a link to V.4-30 and V.4-12.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-34fc9c268e6e9a8268a08fb5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b61d926b60844c29a440bcfb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f9f4d430f9b852281e4f277",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-986291d3ed20205c24aecedd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07dadfc0f13c9e86c38338d5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "038365186d2402bfcd564f25041051d99d977edee7c6b50ae70972bcbb74db07",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian employers carrying out compressed-air caisson work on construction sites; rare for small firms.",
+        "blind": true
+      },
+      "notes": "Quotes verified against V.4-27 and V.4-29."
+    },
+    {
+      "propositionId": "lk-4a4f12aa-154b-4ac5-ad46-d40888b7f627",
+      "inputSha256": "d6240ba5f7bd08d1cdf02e6392db743a870cbaf7117b1874bb2568bdca572b10",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "The limit value with its transitional values (4 and 4/1, the latter removed with effect from 21 December 2029) is amended on its own timetable and is the product-relevant threshold, while the material definitions and the inventory-expert definition are stable. Keeping them in one 'threshold' record is acceptable but a separate limit-value record would ease versioning.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "Optionally split the limit value from the definitions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aef756fd49661ab3563aaa0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fac31ca15e05925591276a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fd27f0124239f38da31999f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d6240ba5f7bd08d1cdf02e6392db743a870cbaf7117b1874bb2568bdca572b10",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VI title 3 on asbestos applies to Belgian employers whose workers may be exposed, which includes renovation and demolition firms.",
+        "blind": true
+      },
+      "notes": "Definitions, transitional values and dates verified; 0.01 f/cm3 applies on 12 December 2026."
+    },
+    {
+      "propositionId": "lk-4b234454-a645-4b75-bb52-cb2f97ff4378",
+      "inputSha256": "599f7e21beb80197d13bda370cbc02bff06a6d16143a4c84c82a3d1014a466e3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. II.7-24 sets further deadlines not recorded: annual report of the internal service to each ordinary member at least fifteen days before the February meeting and a copy within thirty days after drawing it up (2); the occupational physician's report at least one month before the health-surveillance meeting (3); copies of monthly and annual reports to works council and union delegation members within thirty days (10). The monthly-report deadline (9) is in the action but not in the title. The convocation must state place, date, hour and agenda and include the monthly report.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add items 2, 3 and 10 and the convocation content, or state in the title that only items 1, 5, 6, 7 and 9 are covered.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5e2a3c5f9f1d1b9d9c2f4e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5787a4e4d0465118b2f5801c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-841f60ab80da856a00504a34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4fcc67a8fed14142bd57136",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "599f7e21beb80197d13bda370cbc02bff06a6d16143a4c84c82a3d1014a466e3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian employers that must set up a Committee (in principle 50 or more workers), including larger construction employers.",
+        "blind": true
+      },
+      "notes": "Deadlines quoted are correct."
+    },
+    {
+      "propositionId": "lk-4b2344a6-d32a-4867-98a7-16c9261c50cc",
+      "inputSha256": "c2920a7d9974f84e479e4eb853dc2be52cde7792b528efe35875e72858195199",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/evidenceIds",
+          "explanation": "The action's first part (information on risks and prevention measures at organisation, workstation-group and individual level) is supported by e1, which is not listed in the action's evidenceIds.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add e1 to action.evidenceIds."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a9da3ee6fa33518e97f69299",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be8d3a87017a6faabd5ab53c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e090d76653949122e4e0272e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c2920a7d9974f84e479e4eb853dc2be52cde7792b528efe35875e72858195199",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "General information duty of every Belgian employer, including construction employers.",
+        "blind": true
+      },
+      "notes": "Text verified against I.2-16 as amended in 2024."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.8,
+      "detail": "run once by the orchestrator at 1d69acce052f6e38e4627fe563cc1c7e3ec144aa for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.3,
+      "detail": "run once by the orchestrator at 1d69acce052f6e38e4627fe563cc1c7e3ec144aa for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

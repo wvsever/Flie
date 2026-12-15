@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-1e61fc96-47f0-4145-9d78-6d4f291e2e8c",
+  "kind": "threshold",
+  "title": "Labour Act art. 21: each work period lasts at least three hours unless the King or a collective agreement provides otherwise",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-b58b64eeb717814fbde42e44",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De duur van elke werkperiode mag niet korter zijn dan drie uren."
+    },
+    {
+      "id": "e2",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-b58b64eeb717814fbde42e44",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze duur kan gewijzigd worden door de Koning of door een collectieve arbeidsovereenkomst"
+    },
+    {
+      "id": "e3",
+      "sourceId": "labour-act-1971",
+      "sourceSha256": "d63ea33f765701b15730d04b6ff6acae631b2e2d35d1b60b3f4433d73d46bcee",
+      "passageId": "p-b58b64eeb717814fbde42e44",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "kan de Koning voorwaarden stellen aan de verdeling van prestaties in verschillende werkperiodes tijdens eenzelfde dag."
+    }
+  ],
+  "actor": {
+    "text": "Employers scheduling employees under the Labour Act.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Each work period must last at least three hours.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [],
+  "exceptions": [
+    {
+      "text": "The King or a collective agreement may change this duration; the King may set conditions for splitting work into several periods on the same day.",
+      "evidenceIds": ["e2", "e3"]
+    }
+  ],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Minimum 3 hours per work period.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-d10b393bac42c9a3d738159922fdc88e. Reading of the archived Justel consolidated Labour Act of 16 March 1971 (text updated to 1 June 2026); generally binding federal legislation. Effective period and current wording of this provision are not independently verified; check Justel and later amendments before relying on it.",
+    "The archived HTML contains legacy-encoded characters rendered as U+FFFD (for §, °, é and similar); quotes were chosen or cut so that they are exact extracted text.",
+    "In force in this wording since 9 January 1990 according to the Justel annotation (not quoted). Part-time minimum rules elsewhere were not checked.",
+    "For PC 124 construction workers, sector collective agreements and royal decree no. 213 (construction) may set specific working-time, overtime and catch-up-rest rules; those texts are not cited here and must be checked separately. No executable rule; empty collections do not imply absence."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Opus",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
+    "propositionSha256": "fda5a696074c0ef83d67682b247eded0896d7bc96ba5b983109dc35e6ae2f472",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Opus against the saved texts: read Labour Act art. 21 (each work period at least three hours, changeable by the King or a collective agreement; the King may set conditions on splitting work into several periods a day). It applies to scheduling site work in the register's working-time scope."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-036-040-review.md"
+    }
+  ]
+}

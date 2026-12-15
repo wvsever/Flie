@@ -1,0 +1,383 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0d6dc880a59638d58bfc726c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w1-0d6d-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f580540eb453535fd69d898932ead0bb788b072e",
+  "startedAt": "2026-12-11T22:15:41Z",
+  "completedAt": "2026-12-11T22:20:21Z",
+  "assigned": [
+    "lk-b27e60c0-16c5-492b-b0af-67a14edcccda",
+    "lk-c20c00dd-1d7d-450d-aab3-d25daee8a0df",
+    "lk-cc0ed7d1-9e0c-4b33-a413-0213d82625e7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b27e60c0-16c5-492b-b0af-67a14edcccda",
+      "inputSha256": "db51d44db033ee86a83b07bdb02be8919d7bcbfc7a71b967bcd60c34f56026b3",
+      "outputSha256": "746e35882be2d508c3bdb6f957ae6a966d09c5765448d16b83554b503b326349",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] § 2, 4° requires the operations before commissioning to follow EN 378 'of een gelijkwaardige code van goede praktijk'. The title ('commissioning follows EN 378') and the action ('in line with EN 378') drop the equivalent-code alternative and so make EN 378 sound mandatory.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Write 'in line with EN 378 or an equivalent code of good practice' in the title and in the action.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Title and action now say 'EN 378 or an equivalent code of good practice' for pre-commissioning operations, as § 2, 4° reads.",
+          "resolutionEvidence": ["e12", "p-5e16bd475214ec7e16606597"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f2] The limitation says it was not verified whether the version from 1 January 2026 is still in force on 9 December 2026. The archived Codex copy of 10 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-10) shows ART. 5.16.3.3 (vanaf 2026-01-01) with identical text at the same position, so that note is stale.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Update the limitation: the Codex copy published on 10 December 2026 still shows the version from 1 January 2026 unchanged; the authentic Belgian Official Gazette text was not checked.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Diffed § 2 in both archives: identical. Limitation 0 now cites the 10 December 2026 Codex copy (new evidence e23) and says the Official Gazette text was not checked.",
+          "resolutionEvidence": ["e23", "p-83e7f5a913c05f213a52336b"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. 5.16.3.1 limits section 5.16.3 to establishments under subrubric 16.3 of the classification list. For non-classified stationary refrigeration installations, chapter 6.8 has no equivalent certificate duty: art. 6.8.1.3 applies only art. 5.16.3.3, § 3, 4°. The title, actor and empty conditions read as a duty on any operator of a refrigeration installation or heat pump. The restriction appears only in a limitation, so the title is not self-contained and overstates the scope.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Put 'classified (subrubric 16.3)' in the title and actor, and add a condition citing art. 5.16.3.1 (VLAREM II passage for art. 5.16.3.1) that the duty applies only to classified installations; state that non-classified installations have no corresponding pressure-test certificate duty (art. 6.8.1.3).",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified art. 5.16.3.1 (section applies to subrubric 16.3 establishments) and art. 6.8.1.3 (non-classified stationary installations: only art. 5.16.3.3, § 3, 4°). Title and actor now say 'classified (subrubric 16.3)', and a new condition cites both articles (evidence e21, e22).",
+          "resolutionEvidence": [
+            "e21",
+            "e22",
+            "p-7f587e773f780f5c9fe9d66f",
+            "p-361c3634d533370540abf974"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus b f2] The archived Codex copy of 10 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-10) shows art. 5.16.3.3 in the same 'vanaf 2026-01-01' version with identical § 2 wording. The limitation saying force on 9 December 2026 was not verified can be updated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note that the 10 December 2026 Codex copy shows the same version and wording.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Same fix as reviewer a f2: currency note updated with the 10 December 2026 Codex copy.",
+          "resolutionEvidence": ["e23", "p-83e7f5a913c05f213a52336b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e42692225315c930593290ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e16bd475214ec7e16606597",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96c670cf8f08b43a3ea7fe58",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "All findings verified against the archived text and corrected in place; no split needed."
+    },
+    {
+      "propositionId": "lk-c20c00dd-1d7d-450d-aab3-d25daee8a0df",
+      "inputSha256": "820fc36094d864115616cb785521f88853ea74ebe30e971d5c96ddb5ed06d291",
+      "outputSha256": "b2c60d6a203ef2dba976a0ab0f46c2cd9d0f81aa4eea0ad878a2d21f1950a94f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] In annex 3, 5°, the MA lines are the sampling packages: they sit under the heading 'MA. monsternemingen van afvalstoffen en andere materialen en monstervoorbehandeling ter plaatse' and carry no parameters. The analysis packages follow as A.2 to A.7 with parameter lists, including A.3 'gebruik als bouwstof' (A.3.1 to A.3.5, with PFAS in building material), A.5 'storten' (A.5.1, A.5.2) and A.7 'asbest'. The record presents MA.3 as 'use as building material — solids', MA.5 as 'landfilling' and MA.7.1/MA.7.2 as asbestos packages, and omits the A packages entirely. A company that checks a laboratory's recognition for 'MA.3' to have recycled aggregates analysed would be checking for a sampling package, not the analysis.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Describe MA.1 to MA.7.2 as sampling (and on-site pre-treatment) packages for each destination, for example 'MA.3 sampling for use as building material — solids'. Add the construction-relevant analysis packages of annex 3, 5°: A.3 (use as building material, including A.3.5 PFAS), A.5 (landfilling, A.5.1 and A.5.2) and A.7 (asbestos), citing the passages that list them. Revise the title to match.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified in annex 3, 5° (lines 4430-4574): the MA lines sit under the sampling heading without parameters, and A.2-A.7 carry parameter lists. Title and action now describe MA.x as the sampling series and add the analysis packages A.3 (A.3.4, A.3.5 PFAS), A.5 (A.5.1, A.5.2) and A.7 with new evidence e16-e25. A limitation states that the sampling/analysis reading rests on the heading and the parameter lists, and that A.3.1/A.3.2 are elided ('...') in the archive.",
+          "resolutionEvidence": [
+            "e3",
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "e25",
+            "p-931048c9a2dc51319926ef73",
+            "p-f18e10e73c904d6b77295e70",
+            "p-5fec183ff821d95b8b6c69b7",
+            "p-6214afad17e3b2bbd2f4c976",
+            "p-c3b9d6178a4519e0beb64652"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] The 'MA.' line can also be read as the group heading for all sampling packages (MA.2 to MA.7.2), not as a garbled MA.1. Art. 25 shows that an MA.1 package exists, but its exact wording is not in the archived annex.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e15"],
+          "proposedCorrection": "Keep MA.1 as uncertain and say that the 'MA.' line is either the heading of the sampling packages or MA.1 with its digit lost.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Title and action now give both readings: the 'MA.' line is either the series heading or MA.1 with its digit lost; MA.1 exists per art. 25.",
+          "resolutionEvidence": ["e3", "e15"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Annex 3, 5° has two series: MA.x sampling packages ('MA. monsternemingen van afvalstoffen ... en monstervoorbehandeling ter plaatse', then MA.2 to MA.7.2 by destination) and A.x analysis packages (A.2, A.3 'gebruik als bouwstof' with A.3.4 and A.3.5 'PFAS in bouwstof', A.4, A.5 'storten' with A.5.1/A.5.2, A.6, A.7 'asbest'). Art. 25, second subparagraph, 4° treats MA.1 to MA.7.2 like the other sampling-only packages (W.1, M-M1). The record presents MA.3, MA.5 and MA.7.1/7.2 as the construction-relevant packages for building material, landfilling and asbestos, and omits the analysis packages A.3, A.3.5, A.5 and A.7. A company checking a laboratory for analysis of recycled aggregates or asbestos would look for the wrong (sampling) code. The waste side of the soil-remediation list is complete, but the waste-material side is materially misdescribed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e15"],
+          "proposedCorrection": "Describe MA.1 to MA.7.2 as sampling (and on-site pre-treatment) packages per destination, and add the analysis packages A.3 (use as building material, incl. A.3.4 and A.3.5 PFAS), A.5 (landfilling, A.5.1/A.5.2) and A.7 (asbestos) from annex 3, 5° with their passages.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Same correction as reviewer a f1: MA.x described as sampling packages, A.3/A.3.4/A.3.5, A.5/A.5.1/A.5.2 and A.7 added with passages; the action notes that an MA recognition does not show recognition for the matching A package.",
+          "resolutionEvidence": [
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "p-f18e10e73c904d6b77295e70",
+            "p-5fec183ff821d95b8b6c69b7",
+            "p-6214afad17e3b2bbd2f4c976",
+            "p-c3b9d6178a4519e0beb64652"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0a232e8b40c2c14e9d3dc819",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4928544dceeba0615a6167bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-966d1b0d196c38925b00da98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f58611f9ed97cc3aef096b47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-931048c9a2dc51319926ef73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42191917017617e23ced8543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6214afad17e3b2bbd2f4c976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3b9d6178a4519e0beb64652",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d8ea750ee6956fe4e2b8004",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb58e943dce870477415328a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e5d78a8932a1f2b447c6bc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4190b689823f94bcacabdabe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f92605f6a45319d2a2a29260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2159a9688e74fe7b131d156",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b836f64f4ab9dda3c95104f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "All findings verified against the archived text and corrected in place; no split needed."
+    },
+    {
+      "propositionId": "lk-cc0ed7d1-9e0c-4b33-a413-0213d82625e7",
+      "inputSha256": "e32c3fea72acbd168099bf2ba522f46b89359c9dffb182f101bd85e4ff7e2c55",
+      "outputSha256": "a9f487f75cdb72dc1b4dfab8a9175bfbb2b12b5380f16789cf1ba8d1da867110",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f1] The quantities give the caps of the Act as 20 percent of the reference value and 50 percent for very large prior investments, but leave out the absolute cap in art. 12/1, last subparagraph: arts. 12/1 to 12/8 never give an advance above EUR 225,000, except in the art. 12/4, § 2 cases. They also leave out the Act's default offsetting rule. Both are in the dependency lk-f95eccd4, but this record states caps as though they were complete.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e15"],
+          "proposedCorrection": "Add 'and in any case at most EUR 225,000 (art. 12/1, last subparagraph), save the art. 12/4, § 2 cases', or point the quantities to lk-f95eccd4 for the full cap and offsetting rules.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same fix as reviewer b f1: the EUR 225,000 cap is added to the title, the statutory condition and the quantities, and the quantities point to lk-f95eccd4 for the mandatory advances.",
+          "resolutionEvidence": ["e17", "p-f8f067c3a46d31395ce78984"]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus b f1] The record states the Act's advance caps (at most 20 % of the reference value; 50 % of the original amount for very large prior investments) in the title and quantities. It omits the absolute cap in the last subparagraph of art. 12/1 (same cited passage p-f8f067c3a46d31395ce78984): apart from the art. 12/4, § 2 cases and without prejudice to art. 12/4, § 1, fourth sentence, applying arts. 12/1 to 12/8 does not lead to an advance above EUR 225,000, an amount the King may index. For a works contract this cap can change the advance amount materially.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e14"],
+          "proposedCorrection": "Add to quantities and title: 'and in any case at most EUR 225,000 (art. 12/1, last subparagraph), except in the art. 12/4, § 2 cases', citing p-f8f067c3a46d31395ce78984; note that any royal indexation was not checked.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. 12/1, last subparagraph, in the archived Act. Added e17 (the EUR 225,000 cap, adjustable by the King) and e18 (art. 12/4 § 1, fourth sentence: possible royal absolute cap) to the title, condition 1, quantities and the DEPENDS_ON evidence. Indexation was not checked and is stated as such.",
+          "resolutionEvidence": [
+            "e17",
+            "e18",
+            "p-f8f067c3a46d31395ce78984",
+            "p-2d8f0208baccd91d518ac357"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f2] The Act of 17 June 2016 (a statute) outranks the royal decree. Arts. 12/1 and 12/4, § 2 allow an advance of up to 20 % in any contract whose documents provide for one, not only in the art. 67, § 1 cases. The title still presents the art. 67 list as the cases in which advances 'may be granted'. The limitation leaves the relationship undetermined; the title should not suggest the decree's list still restricts advances.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e4", "e12", "e14"],
+          "proposedCorrection": "Say in the title that, since 1 January 2024, the Act's regime prevails over the decree's list.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The title now says that the decree's art. 67 list is 'in its own wording' and that the Act is a statute ranking above the decree. It still leaves undetermined how far the decree's list and cap operate beside the Act, because that is interpretation the texts do not settle.",
+          "resolutionEvidence": ["e4", "e12", "e14"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f70783c406067329513b0c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22363f1786abe4bff8dd9257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd81e7cb0cc54ad417413b47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-175120853aab21dee8450506",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-267db119de407830f8121925",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5ebcb13cda022839d37320e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60be53c0160709ea9a1751c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8f067c3a46d31395ce78984",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d88d021286a5b54d6932e241",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc8a5a275566441aed10937e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d8f0208baccd91d518ac357",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3daf9e6156ac956f2230777",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "All findings verified against the archived text and corrected in place; no split needed.",
+      "dependencyDigests": {
+        "lk-f95eccd4-d3ce-40d7-9ced-76eff72f0418": "89462d2e01ad6e564e1c469be929909484a5e871200ddcb6076863cfb76c82e3"
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

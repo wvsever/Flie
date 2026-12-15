@@ -1,0 +1,800 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-8c5e44b3e00d4ad6b5746c06",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r12-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c95cb909a0634e43e7a16a3b5afb7b26dc36f47a",
+  "startedAt": "2026-12-10T22:25:39Z",
+  "completedAt": "2026-12-10T22:28:31Z",
+  "assigned": [
+    "lk-1ab5af47-da96-4f74-8a42-5f8fe863ee83",
+    "lk-e0917bbc-aba5-45b6-9ff9-bf6709a21426",
+    "lk-0dd3bfbc-e2c5-4335-88f9-7a843cbdf592",
+    "lk-80abac44-1556-497d-8a44-b0268160292a",
+    "lk-d5c2dd93-8b00-4ae4-9c76-e7c907ad545b",
+    "lk-2db04352-87d9-4450-ab73-014b4bb1a78b",
+    "lk-00229757-866c-4d48-a32f-7686e41437c6",
+    "lk-bade9f6a-1460-4914-b2c1-3890a9550667"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  },
+  "items": [
+    {
+      "propositionId": "lk-1ab5af47-da96-4f74-8a42-5f8fe863ee83",
+      "inputSha256": "5b7af96ca4184c2e30aa7077fc47e40f479a6c4a43301a4e303a69d7b26d1901",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "passages": [
+        {
+          "passageId": "p-68bd240c1f461ae91e1475dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cdf2b07963c5b506ef38db4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ae4797c472da929137286c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-339778fe3192c901481f11f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4617b88c54dead12f42851db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6175793e8ece9fa4d3e1ed76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25f371e1113041ed758bc460",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6393a50b6bff817441c78085",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09f1c32cefff2cab45e67547",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acdc708404197f2bf4df9764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28b27154dc40c3df74ea3f01",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "outputSha256": "5b7af96ca4184c2e30aa7077fc47e40f479a6c4a43301a4e303a69d7b26d1901",
+      "findings": [],
+      "notes": "Unchanged; no findings in either review."
+    },
+    {
+      "propositionId": "lk-e0917bbc-aba5-45b6-9ff9-bf6709a21426",
+      "inputSha256": "b807ff7923ff5a1e3e7eec1e3ff22afe33871e3db1cb4db24b7af041e151283b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "passages": [
+        {
+          "passageId": "p-3d5c05af5c549bde1596fa06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d35d2d317a24334578231c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68bd240c1f461ae91e1475dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09f1c32cefff2cab45e67547",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acdc708404197f2bf4df9764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28b27154dc40c3df74ea3f01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8230046f85589b2e80adcbae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1525ce967fc7662bf0065994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04e791e223909a40d165830a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ef7f2c3988df4afdd6dae3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52ae50679d4e47da7d307aef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d6d348d25f25dec12645d00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29d41f2b2f3dd64539e86322",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-704ad14f90013fc9041292c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4df8753d33f184739255ac32",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cb396e4c9a16a44854e23f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbd557c43ffbcc5ca9bafe79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46534e39e9fd84e2639f95b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22208fd269158bae3587fb95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd136e3cdc14d2d1361e6f8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f62e14a21f716067c3ed15c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91d278f8b0e1fb6715456796",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-684e757d7515ff91cb3daf66",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dad4c71f48f81b06a2585811",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1a5018998a2debb80b4a6d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53b2450c31c8663d5ce8efed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-641cebde95f9dd3aa4ddd8f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28c919c227d4b4a905e3c395",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d8f1e7afa149161d40947d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f45c7903d3e138bf58d2fab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4617b88c54dead12f42851db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6175793e8ece9fa4d3e1ed76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25f371e1113041ed758bc460",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6393a50b6bff817441c78085",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-339778fe3192c901481f11f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47597634d45b168bbc6e784a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b279b0d240c651b857093dd1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6c92090c-6c28-48df-b379-c858c73b7630": "1b861c22c22afbf5060d1f534c8c7ecea2e57a7fad63b43dff4074301d175717",
+        "lk-6ecc6830-a6ed-4548-ba31-5cf46b80c52c": "1b363c9aed31c117be5c4c3b1dd55cfc2816086c4b3ae82b33d2fe3a8cb28912"
+      },
+      "unreadSources": [],
+      "outputSha256": "b807ff7923ff5a1e3e7eec1e3ff22afe33871e3db1cb4db24b7af041e151283b",
+      "findings": [],
+      "notes": "Unchanged; no findings in either review."
+    },
+    {
+      "propositionId": "lk-0dd3bfbc-e2c5-4335-88f9-7a843cbdf592",
+      "inputSha256": "320ec3d485d4c9336c1d9381d73dccdadd27ff25b27fe3a25888677fb7a79168",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "passages": [
+        {
+          "passageId": "p-5ae4797c472da929137286c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38872d2e908bcb3b8ed23e19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ece70ab99569aedae306df63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-339778fe3192c901481f11f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4617b88c54dead12f42851db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-234af3c95525b1b18e73b4d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6175793e8ece9fa4d3e1ed76",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25f371e1113041ed758bc460",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-217a232c81a3b94c5be967dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6393a50b6bff817441c78085",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09f1c32cefff2cab45e67547",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-acdc708404197f2bf4df9764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28b27154dc40c3df74ea3f01",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "outputSha256": "320ec3d485d4c9336c1d9381d73dccdadd27ff25b27fe3a25888677fb7a79168",
+      "findings": [],
+      "notes": "Unchanged; no findings in either review."
+    },
+    {
+      "propositionId": "lk-80abac44-1556-497d-8a44-b0268160292a",
+      "inputSha256": "3602c1ecf699b738094fc7eaa7f8bad7ee535cc9527ccee45f4aa666a3828a80",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-e5dea6e057fdb7de714848e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05aefb71ec58ed02c94b975c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd61114ab1988eb647552089",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1449039ae2819a1b117a7c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42bfffb6c627a48ed5c92ca3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a697d61c3b1144682431b98f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e368a41bca44b22b1a24544",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Act of 5 March 2002 on posting (posting-law reference to generally binding CLAs, not re-read)",
+        "posting-act-2002 (not re-read; the record says so)"
+      ],
+      "outputSha256": "6c644b253e01e3dd2a174db87c4c26ecc24c45a88f6dea480dcf715863ba98b2",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a] The action gives the binding basis of joint-committee CLAs only as art. 19 (signatory organisations and their member employers) and art. 31 (all employers once generally binding). That omits art. 26 of the Act of 5 December 1968, which I read in the archived collective-agreements-act-1968 (passage p-a697d61c3b1144682431b98f). Under art. 26, the individual normative clauses of a CLA concluded in a joint body also bind all other employers and workers within the committee's remit and the CLA's scope, unless the individual employment contract contains a written contrary clause. This supplementary effect starts fifteen days after the publication referred to in art. 25. Read as written, the record suggests that a Belgian PC 124 employer that is not a member of a signatory organisation is bound only once the CLA is declared generally binding. That is a material misstatement of who must pay the listed minimums. The sheet's 'workers employed in Belgium' sentence depends on arts. 19, 26 and 31 together.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Add art. 26 of the Act of 5 December 1968 (passage p-a697d61c3b1144682431b98f) as evidence. State that a joint-committee CLA's clauses on individual employer-worker relations also bind non-member employers and their workers within the committee's remit and the CLA's scope, unless a written contrary clause is in the individual contract, from fifteen days after the publication under art. 25. Keep the general-binding requirement only for posted workers, and for clauses outside the individual normative part.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Act of 5 December 1968: art. 26 (p-a697d61c3b1144682431b98f) makes the clauses of a joint-committee CLA on individual employer-worker relations binding on all employers and workers in the committee's remit other than those of art. 19, unless the individual contract contains a written contrary clause, from fifteen days after the art. 25 Gazette notice (p-7e368a41bca44b22b1a24544). Title, action, exceptions and timing now state this with new evidence e12 to e15; the general-binding condition stays attributed to the sheet for posted workers, art. 31 and art. 32 are kept. Which clauses of each PC 124 CLA are individual clauses, the notice dates, and the Posting Act reading stay unknown and are stated in a limitation.",
+          "resolutionEvidence": [
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "p-a697d61c3b1144682431b98f",
+            "p-7e368a41bca44b22b1a24544"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b] The action gives the binding basis of a joint-committee CLA as art. 19 (signatory organisations and their member employers) and art. 31 (all employers once declared generally binding). It omits art. 26 of the Act of 5 December 1968 (archived, passage p-a697d61c3b1144682431b98f): the provisions of a joint-committee CLA on individual employer-worker relations bind all other employers and workers within the committee's remit and the CLA's scope, unless the individual employment contract contains a contrary written clause, from fifteen days after the art. 25 notice in the Belgian Official Gazette. Read as written, the record implies that a Belgian PC 124 employer that is not a member of a signatory organisation is not bound by the sheet's wage minimums until the royal decree, which is a material misstatement of when Belgian construction employers must apply the listed wages. The sheet's 'must therefore be paid at least' statement for workers employed in Belgium rests on arts. 19 and 26 together; the generally-binding condition in the sheet concerns posted workers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Add art. 26 (with art. 25 for the notice) from collective-agreements-act-1968 to the action and timing: for employers established in Belgium within PC 124, the individual normative provisions bind members of signatory organisations from the CLA's entry into force (art. 19) and all other employers in the committee's remit fifteen days after the Gazette notice of art. 25, unless a written contrary clause in the individual contract (which cannot go below a generally binding CLA); once declared generally binding, art. 31 binds all and art. 32 governs the decree's effect. Keep the posted-worker condition attributed to the sheet and state that the Posting Act's reference to generally binding CLAs was not re-read.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived Act of 5 December 1968: art. 26 (p-a697d61c3b1144682431b98f) makes the clauses of a joint-committee CLA on individual employer-worker relations binding on all employers and workers in the committee's remit other than those of art. 19, unless the individual contract contains a written contrary clause, from fifteen days after the art. 25 Gazette notice (p-7e368a41bca44b22b1a24544). Title, action, exceptions and timing now state this with new evidence e12 to e15; the general-binding condition stays attributed to the sheet for posted workers, art. 31 and art. 32 are kept. Which clauses of each PC 124 CLA are individual clauses, the notice dates, and the Posting Act reading stay unknown and are stated in a limitation.",
+          "resolutionEvidence": [
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "p-a697d61c3b1144682431b98f",
+            "p-7e368a41bca44b22b1a24544"
+          ]
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Corrected; see the LR5 improvement limitation line dated 2026-12-10."
+    },
+    {
+      "propositionId": "lk-d5c2dd93-8b00-4ae4-9c76-e7c907ad545b",
+      "inputSha256": "eb4a5a5a496a7b8516e1c4aa2c04a95245eec1aba9c6730b699bcce2c39b95b3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-14a69a76698aa81f86c18665",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0816f0ee3c579c91e09a22ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a55e93fc9d656e6b85cd8355",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "royal-decree-38-1967 art. 20 (not in the archived extract; the record says so)"
+      ],
+      "outputSha256": "e40725fe91e32a217d05f929874d00e06f4694e7b5a7f95743a9a03bc636e2a7",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b] The limitation says the archived royal-decree-38-1967 contains 'arts. 15/1 and 17bis only'. The archived PDF is the full 38-page Justel consolidation (its passage index lists arts. 1 to 38, and art. 16 follows art. 15/1 in the bundle context). Art. 20, § 1, fourth paragraph, c) is archived (page 23): the funds must, at the request of the FPS Social Security or RSVZ, supply all data in their possession needed to apply and enforce the self-employed social-status legislation. It is not 'not read/not archived'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Describe the source as the full consolidated decree (copy dated 9 June 2026) and replace the limitation on art. 20 with a short statement of art. 20, § 1, fourth paragraph, c), cited from the archived consolidation.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified: the archived PDF holds the full consolidation (passages up to art. 38, page 38). The source description is corrected, and the art. 20, § 1, fourth paragraph, c) limitation now states the archived provision (page 23) with new evidence e3.",
+          "resolutionEvidence": ["e3", "p-a55e93fc9d656e6b85cd8355"]
+        }
+      ],
+      "changeKind": "STALE_LIMITATION",
+      "notes": "Corrected; see the LR5 improvement limitation line dated 2026-12-10."
+    },
+    {
+      "propositionId": "lk-2db04352-87d9-4450-ab73-014b4bb1a78b",
+      "inputSha256": "d21064dd11bfc560470d194a306ce46e0113fc0b5bdbb7850f8cf0035c7dd14c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a69a76698aa81f86c18665",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0816f0ee3c579c91e09a22ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "outputSha256": "a706fe722c125bb990582088961d1d20213f579cb0bc7a64de5a0fe86be7ac86",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b] The limitation says the archived royal-decree-38-1967 contains 'arts. 15/1 and 17bis only'. The archived PDF is the full 38-page Justel consolidation (its passage index lists arts. 1 to 38, and art. 16 follows art. 15/1 in the bundle context). ",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Describe the source as the full consolidated decree (copy dated 9 June 2026).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified: the archived PDF holds the full consolidation (passages up to art. 38, page 38). The source description is corrected.",
+          "resolutionEvidence": ["e1", "p-fc7eac60fbe228b73f724c97"]
+        }
+      ],
+      "changeKind": "STALE_LIMITATION",
+      "notes": "Corrected; see the LR5 improvement limitation line dated 2026-12-10."
+    },
+    {
+      "propositionId": "lk-00229757-866c-4d48-a32f-7686e41437c6",
+      "inputSha256": "f85e9470effa63fc20ca9254763390a98a43cdac2781c7994578f0990bc55b5f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "passages": [
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-692043f80134e76e962c7885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2db04352-87d9-4450-ab73-014b4bb1a78b": "d21064dd11bfc560470d194a306ce46e0113fc0b5bdbb7850f8cf0035c7dd14c"
+      },
+      "unreadSources": [
+        "Act of 22 December 2023, art. 65 (pre-2026 wording of § 5 asserted in the transitional note; not in this bundle)"
+      ],
+      "outputSha256": "a5301c0117ea762ec4d65954d6239e211e1e9e813b15e5aa7ba70345cf2292a8",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a] The exceptions are empty, but art. 15/1, para. 7 (passage p-d12402609870d65fa559f543, shown as context) says the article does not apply to a natural-person principal who has the works done exclusively for private purposes. The actor 'every principal' should carry that exclusion. It does not change the company's own position as contractor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add para. 7 as an exception: art. 15/1 does not apply to a natural-person principal who has the works carried out exclusively for private purposes.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived art. 15/1, § 7 (p-d12402609870d65fa559f543): added as an exception with new evidence e5.",
+          "resolutionEvidence": ["e5", "p-d12402609870d65fa559f543"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus b] The limitation says the archived royal-decree-38-1967 contains 'arts. 15/1 and 17bis only'. The archived PDF is the full 38-page Justel consolidation (its passage index lists arts. 1 to 38, and art. 16 follows art. 15/1 in the bundle context). ",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Describe the source as the full consolidated decree (copy dated 9 June 2026).",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified: the archived PDF holds the full consolidation (passages up to art. 38, page 38). The source description is corrected.",
+          "resolutionEvidence": ["e1", "p-fc7eac60fbe228b73f724c97"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b] Art. 15/1, § 7 (in the bundle context, p-d12402609870d65fa559f543): the article does not apply to a natural-person principal who has the works carried out exclusively for private purposes. The actor 'every principal' and the empty exceptions omit it. It is not material for a construction company, which is never such a principal.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add § 7 as an exception to the actor: the natural-person principal for exclusively private purposes is outside art. 15/1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived art. 15/1, § 7 (p-d12402609870d65fa559f543): added as an exception with new evidence e5.",
+          "resolutionEvidence": ["e5", "p-d12402609870d65fa559f543"]
+        }
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Corrected; see the LR5 improvement limitation line dated 2026-12-10."
+    },
+    {
+      "propositionId": "lk-bade9f6a-1460-4914-b2c1-3890a9550667",
+      "inputSha256": "fea48115225aa3b547b13541b7d7777882ffab3fe9683e878d46cc21295685d7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "passages": [
+        {
+          "passageId": "p-1e52f69b4271fedc1af8cd3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f55f58892d764b66146247f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8033d8ae4f27258a43b5fad1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8258c512f0d239941dd8026b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76f4fe0a0de42ea6c5946337",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f8f03a2be305ce6318ae767",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa45bc888d690c3544b6d9a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51f87849a6b8bfed755d8674",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f1a6b72d9902b3b0a5294fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a9f5a248ae3763f398aac1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09599c0e1ded748326109d49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3420b51f0b29b7a11ee99075",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9479f47d14636fdbf65f4e8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fdd0b396b8f19ae3dcacf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3639d2f20ab1e0aa6ba0ae78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6db50a680cb8d09b84670a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d82cab9b44277444b636d4dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1955a1c739da6f80118266e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Act of 23 December 2009, art. 67 (original text not archived; effect read from the Justel consolidation note 1)"
+      ],
+      "outputSha256": "fea48115225aa3b547b13541b7d7777882ffab3fe9683e878d46cc21295685d7",
+      "findings": [],
+      "notes": "Unchanged; no findings in either review."
+    }
+  ]
+}

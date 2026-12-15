@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-a17d37432162b5d0e53abc8f",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w6p70-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c557593f3c108a44741afaa926fb08cac7174119",
+  "startedAt": "2026-12-12T00:55:12Z",
+  "completedAt": "2026-12-12T00:56:43Z",
+  "assigned": ["lk-1fa9d88c-d368-4d76-b1ba-3a1b01dc88aa"],
+  "items": [
+    {
+      "propositionId": "lk-1fa9d88c-d368-4d76-b1ba-3a1b01dc88aa",
+      "inputSha256": "5e4fd2ca01eee499c36336f0df80a7a177dfe4c8554051849519ef95707ad825",
+      "outputSha256": "1ce92855927e35a505e6c4ded0e2a61d7875b11d8ae643b0ee87aff95549d4d0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-fullctx-w6p70-a] The exceptions array is empty and no limitation names the two exclusions that bound this chain liability. Art. 54 § 7 (p-2972ee5f2782dd611601d0cd), which immediately precedes § 8, disapplies 'de in dit artikel bedoelde hoofdelijke aansprakelijkheid in hoofde van de opdrachtgever of aannemer' where the social joint liability of art. 30bis § 3 or 30ter § 2 of the Act of 27 June 1969 was already applied to the same principal or contractor; on its wording it covers the § 8 liability. Art. 58 (recovery-code-art-58, p-54dfe4105857b24085801843) makes arts. 54 and 55 inapplicable to a natural-person principal in so far as the works are for purely private purposes, so such a principal is not the last link. The record states that the principal and every contractor 'are jointly and severally liable' without these limits; a contractor held liable under § 8 would not see the § 7 defence. The sibling circular record lk-e98271ec already carries both exceptions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exceptions: (1) art. 54 § 7 (p-2972ee5f2782dd611601d0cd): no liability under art. 54 for a principal or contractor against whom the art. 30bis § 3 or 30ter § 2 social joint liability was already applied; (2) art. 58 (p-54dfe4105857b24085801843): arts. 54 and 55 do not apply to a natural-person principal having the works carried out for purely private purposes, so the cascade does not reach such a principal. Keep the note that the meaning of 'applied' in § 7 is unresolved.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 54 § 7 (p-2972ee5f2782dd611601d0cd) disapplies 'de in dit artikel bedoelde hoofdelijke aansprakelijkheid' where the art. 30bis § 3 / 30ter § 2 social liability was already applied to the same principal or contractor, which on its wording covers § 8; art. 58 (p-54dfe4105857b24085801843) makes arts. 54 and 55 inapplicable to a natural-person principal for purely private works. Both added as exceptions with quoted evidence e4-e6 (as in lk-e98271ec); meaning of 'applied' kept unresolved with a pointer to lk-f7450113.",
+          "resolutionEvidence": ["p-2972ee5f2782dd611601d0cd", "p-54dfe4105857b24085801843"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-fullctx-w6p70-b] Exceptions array is empty. Art. 58 Recovery Code (arts. 54 and 55 do not apply to a natural-person principal having works done for purely private purposes) removes such a principal as the last link of the § 8 cascade, and art. 54 § 7 (no liability 'in dit artikel' where art. 30bis § 3 / 30ter § 2 social joint liability was already applied to the same principal or contractor) also covers § 8. Both are recorded in the sibling circular record lk-e98271ec but not here. Not material for a construction company's own position as contractor, since it is first in line either way.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add exceptions citing recovery-code-art-58 p-54dfe4105857b24085801843 (private natural-person principal) and recovery-code-art-54 p-2972ee5f2782dd611601d0cd (§ 7), as in lk-e98271ec-97f0-479c-a613-8a82f1a326f9.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. 54 § 7 (p-2972ee5f2782dd611601d0cd) disapplies 'de in dit artikel bedoelde hoofdelijke aansprakelijkheid' where the art. 30bis § 3 / 30ter § 2 social liability was already applied to the same principal or contractor, which on its wording covers § 8; art. 58 (p-54dfe4105857b24085801843) makes arts. 54 and 55 inapplicable to a natural-person principal for purely private works. Both added as exceptions with quoted evidence e4-e6 (as in lk-e98271ec); meaning of 'applied' kept unresolved with a pointer to lk-f7450113.",
+          "resolutionEvidence": ["p-2972ee5f2782dd611601d0cd", "p-54dfe4105857b24085801843"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db38d9a6a5ee242177fc6071",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2972ee5f2782dd611601d0cd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54dfe4105857b24085801843",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-12: art. 54 § 7 and art. 58 exceptions added (e4-e6); limitation notes the 10 Feb 2026 amendment touches only § 3; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 14
+  }
+}

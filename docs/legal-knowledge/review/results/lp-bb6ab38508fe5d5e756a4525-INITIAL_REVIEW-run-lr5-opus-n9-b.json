@@ -1,0 +1,442 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-bb6ab38508fe5d5e756a4525",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n9-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "545b8582dab37331ec5152abf86c5fa24cd4db2f",
+  "startedAt": "2026-12-11T00:59:28Z",
+  "completedAt": "2026-12-11T01:02:05Z",
+  "assigned": [
+    "lk-1b7354a2-db77-4b8c-ab44-2eb0514bba00",
+    "lk-1f161aa2-3220-4a8b-989a-ada973200ea3",
+    "lk-2c4fa429-644c-4c9a-b6f1-ab4a39aa997e",
+    "lk-2ea600c0-942b-45ed-8db8-b2770dcc9c5e",
+    "lk-31d9f301-4c14-4917-a7f6-a0544345db0b",
+    "lk-61851787-f495-4337-98dd-7d7ab90e3825",
+    "lk-63cca143-8f82-4f71-9fe3-bd3a731f6dc3",
+    "lk-7c9dc345-e1ee-4633-bda8-9234cb2c0e9d",
+    "lk-7e31c352-99f5-4c33-b5fa-30fb9d494e71",
+    "lk-c53a394b-c673-48db-abbd-352eef4d81d3"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1b7354a2-db77-4b8c-ab44-2eb0514bba00",
+      "inputSha256": "da2a96003c4dc1e5a49527cb2e8bbb2eac962c8026fca2481303a258f7f904d7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The agreement text (199091) is archived as pc124-cao-2026-03-19-ready-mixed-amendment. It shows the amendment replaces art. 11 of the 2006 agreement (meal allowances of EUR 6.00 and 3.25 from 1 April 2026; EUR 6.50 and 3.75 from 1 April 2027), and that the notice's 'behoudens andersluidende bepalingen' is art. 4 entering into force on 1 April 2027 (art. 5). The limitations still say the content is unverified and describe it only as working-time arrangements, which is stale.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Update the limitations to point to the archived agreement text, state that its subject is the meal-allowance amounts in art. 11 of the 2006 ready-mix agreement with a second step on 1 April 2027 (art. 4, art. 5 second paragraph), and that the source manifest records no binding royal decree found on 8 December 2026.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4ed2da57cb0153f1f146da6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d2c84fc3e7501fffe8a074b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-304f2149250b39257009546a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "da2a96003c4dc1e5a49527cb2e8bbb2eac962c8026fca2481303a258f7f904d7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 construction-sector agreement identified by the federal deposit notice; reference only, no obligation asserted.",
+        "blind": true
+      },
+      "notes": "Notice entry quoted exactly; scope, amended agreement, validity and registration number match. Archived agreement text read for context."
+    },
+    {
+      "propositionId": "lk-1f161aa2-3220-4a8b-989a-ada973200ea3",
+      "inputSha256": "673eeb965fd06cee4ecffb47f97d9637a3e023c7984bfa6cc68d1e6865db57a8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-97c22ac8b0fdcb6374cbc68c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35ca40bb0667cdf436a7123d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-693ed3ac2732522e6efd4ae0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "673eeb965fd06cee4ecffb47f97d9637a3e023c7984bfa6cc68d1e6865db57a8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Reference only; relevant to a field-service employer whose manual workers fall under PC 100, not to PC 124 construction workers.",
+        "blind": true
+      },
+      "notes": "Entries 199077 and 199078 quoted exactly; family-undertaking exclusion is attached to the 199077 entry. Residual-committee description of PC 100 is a framing note, not a claim drawn from the notice."
+    },
+    {
+      "propositionId": "lk-2c4fa429-644c-4c9a-b6f1-ab4a39aa997e",
+      "inputSha256": "c0af71becf3092de4d28cbc2d17195e826d9693b1d2cff0d0fdaab2524e7f7b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 2.3.27 (the company updates its transport plan in line with arts. 2.3.23 to 2.3.26) and art. 2.3.28 (a company is in default if within the prescribed term it does not send the form or plan, does not implement the mandatory actions or does not send the update) are not mentioned; the limitations name only 2.3.24 and 2.3.26 as read and not covered. The prescribed terms are set by government decree, which is not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add a limitation noting arts. 2.3.27 (update duty) and 2.3.28-2.3.29 (default, registered warning) as not covered, and that the sending and update terms are fixed by the Brussels Government in an implementing decree that is not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "The condition text for the joint plan in one building omits that each company employs fewer than one hundred workers (art. 2.3.22 par. 4); the title and evidence e3 state it correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Read: 'or in one building (each fewer than one hundred but together more than one hundred)'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-268e4e7c606331d718fdd231",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1588274c9dfc7eaff091b962",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bab55cdd9b7b09caa372ba17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a39805c3a99a35483090cead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74e31cb2e473c6167c8e9559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f60d37d51281f983ec1ccac5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels Government implementing decree on company transport plans (forms and terms)"
+      ],
+      "attestation": {
+        "propositionSha256": "c0af71becf3092de4d28cbc2d17195e826d9693b1d2cff0d0fdaab2524e7f7b2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to companies with more than one hundred workers on one Brussels site; a construction company may be the obligated employer at its own premises or be counted in a client's diagnosis.",
+        "blind": true
+      },
+      "notes": "Arts. 2.3.22, 2.3.23, 2.3.25 quoted exactly from the archived consolidation; amendment markers and in-force dates (2018, 2024) checked; art. 2.3.1 definitions of site, bedrijf and werknemers confirm the limitation. Construction-site applicability correctly left open."
+    },
+    {
+      "propositionId": "lk-2ea600c0-942b-45ed-8db8-b2770dcc9c5e",
+      "inputSha256": "121b5adbaf94507a3da6699b9394d5ddebddbc7e6cdedadd32e4ff947bb75e18",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-84e7a997708db3c0f5b5373e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4ed2da57cb0153f1f146da6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d2c84fc3e7501fffe8a074b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "121b5adbaf94507a3da6699b9394d5ddebddbc7e6cdedadd32e4ff947bb75e18",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 construction-sector agreement identified by the federal deposit notice; reference only, no obligation asserted.",
+        "blind": true
+      },
+      "notes": "Entry 199088 quoted exactly. Limitations checked against the archived agreement text (ends 181687 on 31 March 2026, last eco-cheques in May 2026 for 1 April 2025-31 March 2026) and the 17 August 2026 notice (200904 implements 199088 from 1 July 2026)."
+    },
+    {
+      "propositionId": "lk-31d9f301-4c14-4917-a7f6-a0544345db0b",
+      "inputSha256": "dbbcd270d98a54d11b510eedeef3c1e31a58bc2dc3633b2f067e5b24631d75c5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f1c2cef976fdd4e8592bfae4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9826725a4a6b2df2609045f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f3684be46b33186f3665cc8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dbbcd270d98a54d11b510eedeef3c1e31a58bc2dc3633b2f067e5b24631d75c5",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Cross-sector NAR agreement reaching employees of any Belgian employer, construction included, as a floor.",
+        "blind": true
+      },
+      "notes": "NAR entry 198963 quoted exactly; scope and student exclusion match. Art. 26 of the 1968 Act applies to agreements of a 'paritair orgaan', which includes the National Labour Council, so the boilerplate limitation is not misleading."
+    },
+    {
+      "propositionId": "lk-61851787-f495-4337-98dd-7d7ab90e3825",
+      "inputSha256": "0fcc48099b4f257815d0729314e31e59aedde6fdbc45aab738c4e414363d1d8e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-122d9885c548002599a6d196",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75072585d51f96525ed93e55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d86f2bfe2c0534cf8c4a1f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0fcc48099b4f257815d0729314e31e59aedde6fdbc45aab738c4e414363d1d8e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Reference only; relevant to electrical installation companies under PSC 149.01, not PC 124.",
+        "blind": true
+      },
+      "notes": "Entries 183589 and 183590 quoted exactly; successor 199074 confirmed in the 2026 notice."
+    },
+    {
+      "propositionId": "lk-63cca143-8f82-4f71-9fe3-bd3a731f6dc3",
+      "inputSha256": "3755df95f27f28310c5e85c09a29cb5ff3f904bb616b5e05c05c0edb21913b9b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8926815dfd205cebb2487f8c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b17eb49c051ff9c4e90c8d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ad0e7a32104a9e91a4502c5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3755df95f27f28310c5e85c09a29cb5ff3f904bb616b5e05c05c0edb21913b9b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Describes the federal deposit notice used to identify sector agreements, including PC 124.",
+        "blind": true
+      },
+      "notes": "Notice header quoted exactly; descriptive claim about entry structure matches the notice."
+    },
+    {
+      "propositionId": "lk-7c9dc345-e1ee-4633-bda8-9234cb2c0e9d",
+      "inputSha256": "59327e5d20e6997933fd51b564d84749289179129dfac34a3b4b9f5396836664",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a7470766299776fe83ff3631",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-223ef70bab11ccc32e565a7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d028f9ec1a4b05b54823d619",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "59327e5d20e6997933fd51b564d84749289179129dfac34a3b4b9f5396836664",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 construction-sector agreement identified by the federal deposit notice; reference only, no obligation asserted.",
+        "blind": true
+      },
+      "notes": "Entry 183494 quoted exactly; validity ends 31 December 2026 and the limitation asks to check for a successor."
+    },
+    {
+      "propositionId": "lk-7e31c352-99f5-4c33-b5fa-30fb9d494e71",
+      "inputSha256": "bf15e3c906fba65aa198256a730caef96672650353066316b916257efa93015c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception (metal-processing undertakings excluded) cites e1, whose quote stops at 'monteren' and does not include the 'niet van toepassing op' line; the action's 'extending 173795 and 174554' is in passage p-10de4f8baeabfc96ab093ef3 but not in e3's quote. Both facts are in the archived notice (entry contiguity checked), so the claims are true but not entailed by the quotes.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Extend e1 to include '- niet van toepassing op :\\n- Ondernemingen die tot de sector van de metaalverwerking behoren' and e3 to begin with the two 'verlenging van overeenkomst nummer' lines.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-223ef70bab11ccc32e565a7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d028f9ec1a4b05b54823d619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10de4f8baeabfc96ab093ef3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a374b4baa71645bd9ce41de",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bf15e3c906fba65aa198256a730caef96672650353066316b916257efa93015c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Reference only; steel-structure erection companies under PC 111, construction-adjacent, and both agreements expired.",
+        "blind": true
+      },
+      "notes": "Entries 183497 and 183498 match the notice; the passage split between p-d028f9ec1a4b05b54823d619 and p-10de4f8baeabfc96ab093ef3 was checked against the original HTML."
+    },
+    {
+      "propositionId": "lk-c53a394b-c673-48db-abbd-352eef4d81d3",
+      "inputSha256": "e7730fc0a339d3f2fe5e3bccc0f64a37c8d371f9ea89114e17e03c6d339092e3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-223ef70bab11ccc32e565a7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d028f9ec1a4b05b54823d619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10de4f8baeabfc96ab093ef3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e7730fc0a339d3f2fe5e3bccc0f64a37c8d371f9ea89114e17e03c6d339092e3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 construction-sector agreement identified by the federal deposit notice; reference only, no obligation asserted.",
+        "blind": true
+      },
+      "notes": "Entries 183495 and 183496 quoted exactly; 2026 amendment 199090 of 174204 confirmed in the 2026 notice and archived text."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 14
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

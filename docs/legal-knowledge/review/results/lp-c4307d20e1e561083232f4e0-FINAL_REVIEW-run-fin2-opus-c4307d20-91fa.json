@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "1.0.0",
+  "protocolVersion": "1.0.0",
+  "packageId": "lp-c4307d20e1e561083232f4e0",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-fin2-opus-c4307d20-91fa",
+    "assignedBy": "orchestrator-session_01J1edSHpbsmeEQRfwcwy69y"
+  },
+  "baseCommit": "0161cc2dbdf2c970275a7a423f4b852d143228d5",
+  "startedAt": "2026-12-10T15:26:30Z",
+  "completedAt": "2026-12-10T15:28:03Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "pc124-cao-2005-12-22-working-time",
+      "sourceSha256": "97e57cbd61426c84efc3403e7b8261936546312dc404e19fdbfb31c365c72dae"
+    }
+  ],
+  "assigned": ["lk-27b5c5f7-98e2-4dc6-b86a-d15e68f5da12"],
+  "items": [
+    {
+      "propositionId": "lk-27b5c5f7-98e2-4dc6-b86a-d15e68f5da12",
+      "inputSha256": "232279b6c1a11eac291fbd40429ae417979a89fd2323e48dc9ebfbdc459e4698",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e12", "e13", "e14", "e15", "e16", "e17"],
+          "explanation": "Round-1 final MAJOR (both families): arts. 36 and 38 were recorded as unknown. Now conditions 3 and 4 state them. I read both in the archived PDF (page 10): art. 36 applies to 'de arbeiders die betrokken zijn bij de toepassing van een in hoofdstuk 4, afdeling 2, of hoofdstuk 5 bedoelde arbeidsregeling' and requires an open-ended contract or a contract for a clearly defined work; art. 38 requires the undertaking of art. 1, during the application of such a regime, to commit itself to keep its employment level during the application period. Arts. 29-35 stand under 'Hoofdstuk 5 - 10 uren per dag' (PDF page 8) and arts. 36-38 under chapter 6 section 1 'Beginselen'. Quotes e12-e17 are exact fragments of the cited passages and support the condition texts; actor (workers concerned / undertaking) and modality (must) are rendered correctly, and the 'unknown' limitation was replaced.",
+          "resolution": "RESOLVED"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "The last limitation lists as 'the rest of chapter 6' only art. 37, art. 39 and arts. 40-47. In the archived agreement chapter 6 runs to art. 52 (chapter 7 'Andere arbeidsregelingen' starts at art. 53): section 3 'Naleving van de gemiddelde arbeidsduur' (art. 48: 40-hour average kept over an uninterrupted 12-month period fixed in the accession act, default 1 April to 31 March; art. 49: extra hours of the art. 30 weekly credit paid at the normal hourly rate when the full rest days are granted; art. 50: pay of outstanding extra hours at the end of the contract) and section 4 'Loondocumenten' (arts. 51-52). These are also uncovered here, so the list is not exhaustive as worded. It does not change any claim of this record (Flie computes no pay; the averaging is the subject of lk-77ffb7c5 per the merge note), hence MINOR.",
+          "proposedCorrection": "Name chapter 6 as arts. 36-52 and add arts. 48-52 (12-month averaging period, pay of extra hours, end-of-contract pay, payroll documents) to the not-covered list.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/limitations/4",
+          "explanation": "Art. 39 (one to two 12-month application periods), art. 37 (guaranteed pay one fifth of the art. 8 weekly pay) and art. 30 § 2 (availability time unaffected) are correctly described and named as not covered; the round-1 INFO on art. 39 is bounded.",
+          "resolution": "BOUNDED"
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "No royal decree making agreement 78810 generally binding is archived (the posting-sheet reference to the decree of 24 September 2006 is unverified); binding force beyond the signatories is stated as unverified. Unchanged and adequately bounded.",
+          "resolution": "BOUNDED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2e56c354bf1d27a5207b4c4c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Arts. 29 and 30 § 1: maximum 10 hours a week more or less; maximum 2 hours a day Monday to Friday against the work-rules day. Quotes e1-e7 match."
+        },
+        {
+          "passageId": "p-0d2f65d91e5ca0c669ef5122",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 30 § 2, availability time unaffected; named as not covered."
+        },
+        {
+          "passageId": "p-1c9e5442543f368f5fad8425",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Chapter 5 heading '10 uren per dag' on PDF page 8."
+        },
+        {
+          "passageId": "p-491c64f5ab751b917871e70c",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 35 accession condition; chapter 6 heading follows."
+        },
+        {
+          "passageId": "p-14791ddea49229c8a78465ae",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 32 § 1, 6-hour daily minimum."
+        },
+        {
+          "passageId": "p-a20fc9ad7ae77bdaffa6e630",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 36: open-ended or clearly-defined-work contract for workers of a chapter 4 s.2 or chapter 5 regime. Quotes e12, e13, e16 match."
+        },
+        {
+          "passageId": "p-914ef690f303c9b0135d8c17",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 38: undertaking keeps employment level during the application period. Quotes e14, e15, e17 match."
+        },
+        {
+          "passageId": "p-80a71aaa840cbd68dfb3dad1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 37 § 1, guaranteed pay; named as not covered."
+        },
+        {
+          "passageId": "p-27762598926a4a6086a1fe8e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 39 accession period; named as not covered."
+        },
+        {
+          "passageId": "p-58aaff95c440fed03e42dc72",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 58: in force 1 January 2006, indefinite period."
+        },
+        {
+          "passageId": "p-92827e4fef6b1243f03a6eb6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "French model accession act: 6-hour minimum (e11)."
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 24 September 2006 reportedly making agreement 78810 generally binding: not archived.",
+        "pc124-cao-2014-06-12-working-time-organisation: archived PDF yields no text layer to pdftotext; not re-read in this round (earlier rounds' finding that it only inserts art. 53bis was relied on)."
+      ],
+      "registerLinks": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+      "notes": "Formal review: read arts. 1, 28-52 and 58 of the deposited PC 124 working-time agreement of 22 December 2005 (78810/CO/124) in the archived PDF (pdftotext, sha256 verified) and the cited French model accession act, confirmed that arts. 36 and 38 apply to the chapter 5 ten-hours regime and are now correctly stated as conditions with exact quotes (round-1 MAJOR resolved), that the ±10 hours a week, ±2 hours a day, 6-hour minimum, accession and in-force claims are right, and that the only defect left is the incomplete not-covered list for chapter 6 (arts. 48-52 omitted, MINOR, open); the regime concerns PC 124 construction employers (art. 1) that have adhered to it (art. 35), with binding force beyond the signatories unverified. Applicability checked: yes."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "sha256sum legal-sources/pc124-cao-2005-12-22-working-time.pdf",
+      "result": "PASS",
+      "detail": "matches sourceSha256 of all evidence items"
+    },
+    {
+      "command": "git rev-parse HEAD (worktree wt-r2c)",
+      "result": "PASS",
+      "detail": "0161cc2dbdf2c970275a7a423f4b852d143228d5"
+    },
+    {
+      "command": "packet digest line vs assigned digest",
+      "result": "PASS",
+      "detail": "232279b6c1a11eac291fbd40429ae417979a89fd2323e48dc9ebfbdc459e4698"
+    }
+  ],
+  "effort": { "wallSeconds": 93 },
+  "notes": "Second final review after improvement round 2. The lk-d22cf733 change from that improvement was reverted and not assigned; not reviewed."
+}

@@ -1,0 +1,962 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-438db7628bec4f049307a330",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-438d-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "3e992f64627d48751877e4d1e8a982a6d741e7dd",
+  "startedAt": "2026-12-10T21:34:16Z",
+  "completedAt": "2026-12-10T21:37:45Z",
+  "assigned": [
+    "lk-092a37fd-953c-44e3-9bc1-cbb80ca68b6f",
+    "lk-0f7f8acd-f12d-4440-b129-834dd5e1dc25",
+    "lk-24fbefad-dee6-4203-82e0-eecab5da5a30",
+    "lk-2f99a4df-b856-4954-8aac-b624085c8ded",
+    "lk-56dbe30a-5d72-4170-8144-12602a9a96f3",
+    "lk-9e78337b-42f6-4c9e-bc35-3fa64392cd8b",
+    "lk-e83c30d0-5465-40f4-9ebf-b8776daf3f91",
+    "lk-e927961f-d556-4427-b16d-c83243629466",
+    "lk-f2e26f9a-4834-412e-be65-27ef0749911f",
+    "lk-f6e5f11a-59c9-41a1-92f6-0fe10ff8d4ad"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-092a37fd-953c-44e3-9bc1-cbb80ca68b6f",
+      "inputSha256": "56d7025964c4696b84f79f61c809f2d1cb18af846e2dc8fc0c14b944a4a9522e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The only 'condition' combines the delegation to the King to set the equivalent guarantees (bill art. 31ter § 1, second paragraph) with the memorandum's example of extending existing social-security databases (Dimona, works notifications). Neither is a prerequisite of the definition; the memorandum example is commentary, not bill text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e9", "e10"],
+          "proposedCorrection": "Move the delegation to limitations or timing as 'equivalent guarantees to be set by royal decree', and move the Dimona example to limitations marked as explanatory memorandum.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-596d7e61f80c89d34267a9b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d4d74c8993e02429c2204d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c7da4698e3c59503d881598",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-156a10709b02580b7d1343db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5418dee14aac38f4d65cd35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e580e6cb367a2b33e83e626",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35dfe962cfa1a8c88eefe2a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b358518c0823e9567c47da15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e32a85c282fd3c6c68d3c5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e9c736bb6faa56607706697",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-374ec3f4f94e52e4bf349154",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4329f632d8ca587129280c7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ccac22de74bb9ddbf248ae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b90cd90eaea1887de5c981b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b6d835ba6f2ab7793f55c0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed7b3cf68bb2e0f68a7676ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca134017fd48a815f78557b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87774ce7286230edb3d8d213",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "56d7025964c4696b84f79f61c809f2d1cb18af846e2dc8fc0c14b944a4a9522e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The bill text concerns presence registration on temporary or mobile construction sites; the cross-checked current art. 31ter § 1 of the Welfare Act keeps the same three components and the equivalent alternative method."
+      },
+      "notes": "Bill text (FR/NL) read in pages 33-35 and 67-69 and memorandum p. 14-15; cross-check against welfare-act-1996 art. 31ter (p-fee3bfac…) and royal-decree-2014-02-11 arts. 9 and 11 confirmed. Small wording drift: the current law refers to equivalence with the 'registratiesysteem', the bill with the 'registratieapparaat'; no change needed for a background record."
+    },
+    {
+      "propositionId": "lk-0f7f8acd-f12d-4440-b129-834dd5e1dc25",
+      "inputSha256": "da5926b759d0e1314d60f8419edebb921cf70616e18e2010d3bce2c26ecf9c5b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition is the memorandum's explanation of when a geographic description is used (road works, trenching for cables or sewers). It explains item 2° of the action and is not a prerequisite of the duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Fold the explanation into the action text of item (2) or into limitations as memorandum commentary; leave conditions empty.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c7da4698e3c59503d881598",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-156a10709b02580b7d1343db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-880fa6b9c1ae2de04db9e81a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a72d7e58f5a2a9e5943d3cd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5418dee14aac38f4d65cd35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e580e6cb367a2b33e83e626",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35dfe962cfa1a8c88eefe2a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffe67ff15019b27bb822600e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ecf85fbe1fe8a02254dc1ed7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "da5926b759d0e1314d60f8419edebb921cf70616e18e2010d3bce2c26ecf9c5b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The data list belongs to presence registration on temporary or mobile construction sites; the current art. 31ter § 2 (with items 5° to 7° replaced or added from 1 January 2027 by the Act of 30 May 2026, art. 124, Justel note 4) is correctly flagged as the regime in force."
+      },
+      "notes": "Six bill items and memorandum p. 15-16 match. Cross-check verified in welfare-act-1996 p-fee3bfac… and its note passage p-0a8f4590… (note 4: W 2026-05-30/01, art. 124, in force 01-01-2027)."
+    },
+    {
+      "propositionId": "lk-24fbefad-dee6-4203-82e0-eecab5da5a30",
+      "inputSha256": "75e769d994825372978ba4b669a4947b84c676e00e36ee3de8937aad9d708401",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-29fca285325490240506693a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32b2b19009bb24d4edb37aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad10a47392abdb9656cf827e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "75e769d994825372978ba4b669a4947b84c676e00e36ee3de8937aad9d708401",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The Code on well-being at work applies to employers whose workers use mobile work equipment, which includes Belgian construction companies using excavators, telehandlers and similar self-propelled equipment on site."
+      },
+      "notes": "Art. IV.3-7, 1° checked against the Justel text and the neighbouring arts. IV.3-6 and IV.4-1. The point stands on its own after the split. Driver-training duty stated alone; the Flie relevance note keeps the record off worker screens and never blocking."
+    },
+    {
+      "propositionId": "lk-2f99a4df-b856-4954-8aac-b624085c8ded",
+      "inputSha256": "d0ab93aff486f56a9fa50a9ac2077c49fd9cab8b8be7a24b2867cbe8289dab8b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-29fca285325490240506693a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32b2b19009bb24d4edb37aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad10a47392abdb9656cf827e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d0ab93aff486f56a9fa50a9ac2077c49fd9cab8b8be7a24b2867cbe8289dab8b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The Code on well-being at work applies to employers whose workers use mobile work equipment, which includes Belgian construction companies using excavators, telehandlers and similar self-propelled equipment on site."
+      },
+      "notes": "Art. IV.3-7, 5° checked against the Justel text and the neighbouring arts. IV.3-6 and IV.4-1. The point stands on its own after the split. Combustion-engine air duty; the bracketed 'het welzijn' amendment (RD 12 May 2024, art. 103, in force 20 June 2024) is disclosed."
+    },
+    {
+      "propositionId": "lk-9e78337b-42f6-4c9e-bc35-3fa64392cd8b",
+      "inputSha256": "af085faa0bae9a90de503c2ca7af8550f4b37994bd7bdabda64f923653ac9234",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-29fca285325490240506693a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32b2b19009bb24d4edb37aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad10a47392abdb9656cf827e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "af085faa0bae9a90de503c2ca7af8550f4b37994bd7bdabda64f923653ac9234",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The Code on well-being at work applies to employers whose workers use mobile work equipment, which includes Belgian construction companies using excavators, telehandlers and similar self-propelled equipment on site."
+      },
+      "notes": "Art. IV.3-7, 3° checked against the Justel text and the neighbouring arts. IV.3-6 and IV.4-1. The point stands on its own after the split. Both limbs of 3° are rightly in the action: the second limb applies where presence on foot is needed, and is not a precondition of the first."
+    },
+    {
+      "propositionId": "lk-f6e5f11a-59c9-41a1-92f6-0fe10ff8d4ad",
+      "inputSha256": "a415850b241ee04f99cf8d15c41174ad431dd5e1a37d9aeb3cf1e6b222796a6d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-29fca285325490240506693a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32b2b19009bb24d4edb37aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad10a47392abdb9656cf827e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "a415850b241ee04f99cf8d15c41174ad431dd5e1a37d9aeb3cf1e6b222796a6d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The Code on well-being at work applies to employers whose workers use mobile work equipment, which includes Belgian construction companies using excavators, telehandlers and similar self-propelled equipment on site."
+      },
+      "notes": "Art. IV.3-7, 2° checked against the Justel text and the neighbouring arts. IV.3-6 and IV.4-1. The point stands on its own after the split. The trigger 'where work equipment moves within a work zone' is correctly a condition of the traffic-rules duty."
+    },
+    {
+      "propositionId": "lk-f2e26f9a-4834-412e-be65-27ef0749911f",
+      "inputSha256": "03c5bf11d8cf83111cd024d23fef3a5df015d5a82402c97e4e622ed43384170a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. IV.3-7, 4°, has two independent rules: (a) workers may ride on mechanically driven mobile work equipment only in safe places fitted for it; (b) if work must be done during movement, the speed must be adapted as needed. The record files (b) as a condition of (a). Read as a prerequisite, the ride-on rule would apply only when work is done during movement, which narrows the rule wrongly. This is the same kind of error the split of lk-a3fea9c4 was meant to remove. The sibling record for 3° (lk-9e78337b) rightly puts its conditional second limb in the action.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Empty conditions[]. Action: 'Ensures workers ride on mechanically driven mobile work equipment only in safe places specially fitted for that purpose; where work must be carried out during movement, ensures the speed is adapted as needed.' evidenceIds e1, e2, e3.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-29fca285325490240506693a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32b2b19009bb24d4edb37aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad10a47392abdb9656cf827e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "03c5bf11d8cf83111cd024d23fef3a5df015d5a82402c97e4e622ed43384170a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "The Code on well-being at work applies to employers whose workers use mobile work equipment, which includes Belgian construction companies using excavators, telehandlers and similar self-propelled equipment on site."
+      },
+      "notes": "Title and evidence are right; only the structure of the claim is wrong."
+    },
+    {
+      "propositionId": "lk-56dbe30a-5d72-4170-8144-12602a9a96f3",
+      "inputSha256": "76ad38ef106f6913458bb503387662dc6fcaba910d32699a49312c8cf699e8ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Both 'conditions' set out the content of the referenced user regulations (one main access manager, the annex 1 key level for 'Check In and Out at Work', evidential value, the user's duty to check content, no guaranteed access). These are terms of the referenced instrument, which applies through art. 13, and not prerequisites for art. 13 to apply. The quotes and the annex table reading (Nee/Ja on page 11, in annex 1 before BIJLAGE 2) are accurate.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e9", "e10", "e11", "e12", "e13", "e14", "e15", "e16"],
+          "proposedCorrection": "Move the two items to limitations, or to a separate proposition on the user regulations with a DEPENDS_ON link, and keep the INSTRUCTION classification visible.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-824bdc24b496b64eb80dec5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-776dd9685320bc18838c81e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bc664e431a39245ef83bc88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-496631c6750f699c6d9f6fa3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f615b14417e74a5b70015dc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8169b92f9a6441fcc056cdc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82714c7b17c633855d88481e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1572f15827d5706821c9807",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02d1a99f300cd3b662fc17d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7ba36ed613f004550f863bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df017f4ec32c2128cb4cec1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01d0e9433cfd36eedb523c6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3985ab746e0455e1f00156e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b21bb53ec1f0cf607307b10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ffb39e20cd9a33231ab0145",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7becae1d8e59efd697e682a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c93715217caf7b66eb37bee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f71c23743d4118d950cc4b6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb0b401075e3e9893a809b0b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Gebruikersreglement voor burgers en hun lasthebbers (user regulations for citizens and their mandataries): not archived; the record already treats it as limited"
+      ],
+      "attestation": {
+        "propositionSha256": "76ad38ef106f6913458bb503387662dc6fcaba910d32699a49312c8cf699e8ae",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Art. 13 governs registration through secured RSZ or FOD ICT applications, the route a Belgian construction company uses for Checkinatwork registrations."
+      },
+      "notes": "Art. 13 is not among the articles the royal decree of 16 September 2026 amends (arts. 1, 4 and 7 to 11 according to the record), so the 2022 Justel text is adequate for art. 13."
+    },
+    {
+      "propositionId": "lk-e83c30d0-5465-40f4-9ebf-b8776daf3f91",
+      "inputSha256": "ef1918e4aef296c0dfd1ede4c6ba67f3ab22e3fdedba069431a51afab7719fd1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action leaves out art. 2, 5° (the registration adds the actual presence day(s) to the art. 9, first paragraph, 4° timestamp). 'Data identical to arts. 9 and 10' (art. 2, 2°) has no quotation; it is supported only by the context passage.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add art. 2, 2° and 5° with quotations from p-5970ab0a19f991b3d6ce4724, or name them in limitations as not stated.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5208533ad9be31af313c2377",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c33a7a892909be8feb206fc3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5970ab0a19f991b3d6ce4724",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c5b538aa5e08c9402fbac7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "ef1918e4aef296c0dfd1ede4c6ba67f3ab22e3fdedba069431a51afab7719fd1",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Cleaning and maintenance regime (Programme Act 26 December 2022, arts. 22-23). Whether a construction company falls within it depends on doing cleaning or maintenance activities as defined there; the record's limitation says not to transpose it to construction sites. Arts. 1 and 2 match the text."
+    },
+    {
+      "propositionId": "lk-e927961f-d556-4427-b16d-c83243629466",
+      "inputSha256": "7eafc483a9b850a4ad5b1c2dd33e27f3b3b1ed9a5050ec39c04e2977a3a8ed06",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The 280-hour ceiling covers employers that mainly do road works 'met uitsluiting van het aanleggen van ondergrondse leidingen en kabels' (excluding the laying of underground pipes and cables), or rail works. The exclusion appears in the cited art. 66 of the Act of 12 May 2024 (p-1a43f4d5…), in the 2026 text of art. 2751 (p-7be0f569…), in the Act of 15 July 2026, art. 48 (p-6e409bb3…) and in circular 2026/C/40. The record leaves it out of the actor, conditions and quantities. For a Belgian construction company that lays cables or pipes in trenches, this decides whether it can claim 280 hours.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e7", "e15", "e26"],
+          "proposedCorrection": "Add an exception: 'Road works consisting of laying underground pipes and cables are excluded from the 280-hour ceiling (art. 2751, eighth paragraph, second dash, as replaced by the Act of 12 May 2024, art. 66; seventh paragraph from 1 January 2026).' Quote the exclusion from p-1a43f4d596ed6eebfcecb89d and p-7be0f569a2c820eb982d6790.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "The record titled 'Report to the King … 180 h … 280 h' holds at least six separate rules from different instruments and periods: the 2014/2015 construction ceiling with registration, the 2019-2025 temporary all-sector ceiling and its legal chain, the 2024 ceilings (130 to 180 and 280 hours), the 2026 reform (general 180 hours, road/rail-only 280 hours), the employee-side art. 154bis, and the exemption rates of 24.75%, 32.19% and 41.25%. It also mixes legislation with guidance from circulars and the FOD page. One claim cannot be validated or superseded without re-reviewing all the others, and the record notes that an earlier reviewer could not read all of its roughly 60 passages.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7", "e14", "e27", "e47", "e53"],
+          "proposedCorrection": "Split by period and instrument: (1) art. 2751 eighth paragraph as replaced by the Act of 12 May 2024 (overtime from 1 June 2024 to 31 December 2025, both dashes, with the exclusion of f1); (2) the 2026 seventh paragraph (road/rail-only 280 hours, 'directly or indirectly' imposed, temporary-agency workers included); (3) the history of the construction ceiling from 2014/2015; (4) the exemption rates under art. 95/1 KB/WIB 92; (5) guidance-only claims from the FOD page and the circulars, marked INSTRUCTION. Point the employee side to the existing art. 154bis proposition. Keep this record as the report-to-the-King summary with SPLIT_FROM links.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The record says that from 1 January 2026 art. 2751 'keeps this condition together with the registration condition'. The 2026 text also widens the trigger to works the authorities impose 'rechtstreeks of onrechtstreeks' (directly or indirectly), and adds a second dash for temporary-work agencies whose agency workers do those works. Neither change is recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e15", "e26"],
+          "proposedCorrection": "Record both 2026 changes in the 2026 successor proposition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ef72e969dcd96fb71f971e83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-141e866512378dda94ee4b0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4025ec83925091df3ef7cc7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcda5d880c95a41919c0c26f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18ce0a54a1e4769fa28bdb6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a43f4d596ed6eebfcecb89d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02ad4c95f890cf73374f1ce0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-669bc7eac53eb13a42f1e380",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8f95c7194d40eae7e49cb27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-339778fe3192c901481f11f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a8f45901d2b6dd94223209b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8667bfabf2ab633b8052b27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e409bb31c9deec5af3084c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37e6893031054149d376ced9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a782c83d8bbe0f03aaf18e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c61dd0d642cda39f6a10ef7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7be0f569a2c820eb982d6790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-936b38ad5da2aa533d28d860",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6badeb4bff1d7ded2fefee5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4745c2b4f2e0c15de615f2c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96ff18537ce9e0515a2e20a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82caa5076a80b53bea13fa02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ed6786922d758fdb28c3844",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f821f972d56b74652b9a67d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55114c1cb6ff51c5c01afaee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e0b9585eccf76116d2ac8ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64022ffa2d68e2168d9361b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35205d19c03b11b3655a8713",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f0ad1f52094601c3f81fb45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa00c3b5da4207dc76905d84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2a7d7af22e58996220b598b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ca3ab2c55771c7ce4a503a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c40651a50904483d3e73b2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a780695f01af65c62d75ac6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a454a626b374c263eaa3d4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd5564e7bd99a335b4e4526d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d5df833993fc858c5ad4607",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f51c4d254188891ed8d1d75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-980a8e01e7306a54855f5784",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff31efde1626f3f3401068be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8497067759df0dfcd9fa88f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcde47aa5ecb7c400c805c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-811de9cd5127e512dff09065",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08acbc123e5fd3613dc8e95c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2303f7ae247ef50a738430c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-668fec4074fd33185ff93162",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46ae91778c1f0d43b9a1cf44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a0f78537c8ef18cce341fa8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04f4eae0bc2ba70c50e1eb45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-594274be144c094d750e107e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b36aaa47aea0a5d474855dda",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc4512cc320f1ecef0b991e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fc56c2d4632a9cabd5da48f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05f37d00ace24f299db3e7ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-655e2ee3d4fe417a3224b0ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c6316fc57e1164af723150e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa9de019f89d3f1fb77d21ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d62a36f754d2aabe5ce5161",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f9183293d5896f9a4b57c65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b992be0994d592688fa8c107",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-135c8b9f9b35237a7197fc1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d6b3b3716d71cb1b0d4a142",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dceaefc2d5de6a0ee74fc554",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cee9295c2cafbe296559f787",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d599d9e6f359c5d379e8c418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-322529676b4eb74e6e68156d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ac707a5f6d617be686597f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8ee102c06776d411fa6431e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac9a0b3175231184ed1dc3ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2337c2a18a61a85c873ecdd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fae39a465d79e681666581ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b505f99194ade089b60b4e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75d33c6d31a21242d58fece5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7afeb1667363c4f3d4007ba4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e44e00e0ca6473033c9cd213",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af92da9983ca5ffd99dea70b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cd3794a56b5bb88120d330f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac076f2346391004b686c29e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4226b8ca2a4b8dce28f61eb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68a1bc1ff81acf5fdabf13a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8ec13402d2675427262e47e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4605cce88ad3ee651a3ec062",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-328394a86a3ae9478b4af5b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4123cde08d7215830c475750",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7ae995bf492f86a549345b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e0078011b25912abfd88bcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bea7f67a54af61edaa9fa887",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94a0dd1733abe485aebb82e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12d0667663bae88f93a24b65",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Programme Act of 26 December 2013, arts. 52 and 55 (known only through the FisconetPlus historical art. 2751)",
+        "Act of 31 July 2023, numac 2023044881 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7eafc483a9b850a4ad5b1c2dd33e27f3b3b1ed9a5050ec39c04e2977a3a8ed06",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "blind": true,
+        "applicabilityBasis": "Art. 2751 WIB 92 overtime ceilings for employers doing work on immovable property and road or rail works apply directly to Belgian construction employers."
+      },
+      "notes": "Checked: Act of 12 May 2024 arts. 65-67 (1 June 2024 start, publication 29 May 2024); Act of 15 July 2026 arts. 47-49; art. 2751 in the income-2026 and historical texts; Act of 16 November 2015 arts. 34 and 37; Acts of 23 March 2019 and 12 December 2021; Programme Act of 18 July 2025 arts. 65, 66 and 69; RD 18 August 2025; art. 95/1 and RD 3 June 2007; circulars 2024/C/6, 2025/C/53 and 2026/C/40; FOD page. The quantities and dates I checked match, but the omitted exclusion and the compound structure block a pass."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

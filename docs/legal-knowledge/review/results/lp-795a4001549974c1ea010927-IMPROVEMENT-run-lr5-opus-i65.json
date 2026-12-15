@@ -1,0 +1,733 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-795a4001549974c1ea010927",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-i65",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "b0ee5303447e85a9b6b6a276c384a7b70af5db36",
+  "startedAt": "2026-12-11T06:37:47Z",
+  "completedAt": "2026-12-11T06:40:59Z",
+  "assigned": [
+    "lk-04962908-1428-44b4-9c82-48a8430488b0",
+    "lk-22741d4b-a464-4839-a0a4-c3f626ea8cab",
+    "lk-39fb0d38-5c12-4477-b459-56f132054553",
+    "lk-4490edba-5311-43c4-850e-102a492b2f1f",
+    "lk-5e8a94ca-a660-463c-b343-e5bf1b4c04e4",
+    "lk-6d162466-df3d-4e21-9845-6769164a077a",
+    "lk-7bb932a2-b8ab-471e-b5d6-6d2e211e48c7",
+    "lk-d9707a41-d4aa-412c-9b0f-8cbaafcf88f3",
+    "lk-e97c56f9-e876-40c1-8b41-72296f86874f",
+    "lk-f386f890-6de1-4aec-931c-1f300c10c705"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-04962908-1428-44b4-9c82-48a8430488b0",
+      "inputSha256": "6f87f06160a7deb2013bf694c8ad790ff7760f3f23e4c634a078b1a329237e6b",
+      "outputSha256": "6f87f06160a7deb2013bf694c8ad790ff7760f3f23e4c634a078b1a329237e6b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c568ebabe89c7b8a7b5118f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c094245ae73cb7cce723c8ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbd6932a9b57f52753c0be8d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette original of the Act of 15 May 2024 (art. 65)",
+        "Royal decree implementing the Public Holidays Act of 4 January 1974 that sets the underlying 15 December posting duty (not checked; the proposition states only the penal provision)"
+      ],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-22741d4b-a464-4839-a0a4-c3f626ea8cab",
+      "inputSha256": "d55f5ba97851d8374b30ad3b6a5b0377866c717c66694feef8da1ddbc0719ccb",
+      "outputSha256": "0b262ec8436009c1bb8bc360a63461dca1ace06ac99601bb6571f49a9348e721",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The title promises 'the list of social documents' (articles 4 to 6bis), but the list omits art. 4, § 4 (documents for PWA employment contracts) and art. 6bis a), b), c) and e); the condition says only that 'the other items of article 6bis are not reproduced'. Not material for construction, but the title overstates completeness.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e11"],
+          "proposedCorrection": "Either list art. 6bis a) (art. 119.4 writing of the Act of 3 July 1978), b) (professional immersion agreement), c) (art. 4 writing of the Act of 24 July 1987, see lk-f386f890), e) (mobility budget agreement) and art. 4, § 4 (PWA), or narrow the title to the items reproduced.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The art. 6/6bis condition now lists all items a) to e) of art. 6bis with verbatim quotes (e18-e21, e11), and a new condition records art. 4, § 4 (PWA employment contracts, e17); the title 'the list of social documents' is now accurate for arts. 4 to 6bis. The PWA documents set by the King are recorded as unknown.",
+          "resolutionEvidence": [
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "p-b766be45c2b4e56bcf23d7ee",
+            "p-2721b2268f7c34ea0c131f7d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b f1] The Justel title block of the royal decree of 17 June 1994 (cited passage p-f0a15e222acb903a90c75d03) lists '20 uitvoeringbesluiten': designations of further branches are made by separate implementing decrees, not by amending art. 15. The limitation names only the unread decree of 14 October 2005, so 'the saved text designates no other sector' can read as more settled than it is.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e14", "e15", "e16"],
+          "proposedCorrection": "State in the limitation that the Justel page lists 20 implementing decrees of the 1994 decree, none of which was read, so whether any designates construction (PC 124) under art. 4, § 2 remains unknown; keep the 14 October 2005 decree as one example.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The attendance-register condition and a dated limitation now quote the Justel title block's '20 uitvoeringbesluiten' (e22) and state that none was read, so whether any designates construction under art. 4, § 2 remains unknown; the 14 October 2005 decree is kept as one unread example.",
+          "resolutionEvidence": ["e22", "p-f0a15e222acb903a90c75d03"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1701321579b8bfee4dbd8c17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b766be45c2b4e56bcf23d7ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb6a4bd79e910ba3b9198a62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd17952e04340ed04357a556",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2721b2268f7c34ea0c131f7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e68d695bc29f708a419597f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5403bf92584c83ca6c9cf84d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d65c8e787b0f079b1eb346d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-942f632877a9707e65ac6446",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2de119f01bb711163968fc3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-654f9b3e6a3a0026546fc33d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77220fe918b34446d0e94e89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35007805349a4f5305501076",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fc41a9168dc14fd0401e571",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d078d7c829a9310731d57052",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0a15e222acb903a90c75d03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9df45a1f9217d7667eb4471e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 14 October 2005 on an attendance register in certain sectors (numac 2005012500)",
+        "Royal decree designating sectors for the working-time register (art. 4, § 3)",
+        "The 20 implementing decrees of the royal decree of 17 June 1994 listed by Justel",
+        "Any royal decree designating sectors for the working-time register of art. 4, § 3 of royal decree No. 5"
+      ],
+      "notes": "Corrected from archived texts; formal review set to null for re-review."
+    },
+    {
+      "propositionId": "lk-39fb0d38-5c12-4477-b459-56f132054553",
+      "inputSha256": "2e6055f0a78abe730e17bdff9d6ae8684d1893ccf647e3824354fb6c8445d672",
+      "outputSha256": "31d6a4548ccdcf2927f480df810cd09b6d436ce3ea9ad877dac6021b8f0530ae",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus a f1] The Flie relevance note says Flie 'should not ask about or record other employment of a worker'. Article 174/1 penalises forbidding work for other employers outside the schedule (or unfavourable treatment for it); it does not prohibit asking about or recording other employment. The note reads as derived from the article.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Rephrase as a product inference: Flie must not offer a means to forbid or penalise work for other employers outside the schedule; whether Flie asks about other employment is a separate data-minimisation choice, not set by art. 174/1.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Removed the unsupported statement that Flie should not ask about or record other employment; the note is now labelled a product inference (no means to forbid such work or treat the worker unfavourably for it) and says the article does not regulate asking or recording.",
+          "resolutionEvidence": ["e2", "e3", "p-257b04d0de4d21d197c9162a"]
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b f1] 'Flie should not ask about or record other employment of a worker' is not entailed by art. 174/1, which punishes forbidding work for other employers outside the schedule or treating the worker unfavourably for it; it says nothing about asking or recording. Stated as a consequence of the article it overreaches.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Reword as a product choice: 'Flie relevance (product inference): Flie offers no feature to forbid or penalise work for other employers; whether to record other employment is a data-minimisation choice, not set by this article.'",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Same correction as Opus a f1.",
+          "resolutionEvidence": ["e2", "e3", "p-257b04d0de4d21d197c9162a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-979223ca757177a52820d1d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-257b04d0de4d21d197c9162a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-814574f54593a52254b3c360",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 7 October 2022 partially transposing Directive (EU) 2019/1152 (cases provided by law where other employment may be restricted)",
+        "Act of 7 October 2022 partially transposing Directive (EU) 2019/1152 (the cases in which a prohibition is allowed by law)"
+      ],
+      "notes": "Corrected from archived texts; formal review set to null for re-review."
+    },
+    {
+      "propositionId": "lk-4490edba-5311-43c4-850e-102a492b2f1f",
+      "inputSha256": "06181d6b7984e89751735a0ad620b917e83b9b9c426109c799b47aa1023b6307",
+      "outputSha256": "06181d6b7984e89751735a0ad620b917e83b9b9c426109c799b47aa1023b6307",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2a9119a5c0a42fc353d6778f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84b213d8ea46f93aac0dadcf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86ae03a30f4919ad89c83615",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5def618912b75c0227d1a451",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72b916c29144fce8866a0fd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17b6e326d25be2b03f625f9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b0c28523eb570fd9637a451",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df747e3f5b484d582ef896da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a12d2c38de2088a7bc91a091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a0542255d9c3f88498beefe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea8259e6e30475c7a8f416f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9020382b12299dc8f6b69df4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f6336fd88748af33b6cab1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8f272d4fbaa418ee716ab8f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Social Penal Code book 1 inspection powers (arts. 23-39), not needed for this claim",
+        "Holiday-fund documents for construction blue-collar workers (not archived here)"
+      ],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-5e8a94ca-a660-463c-b343-e5bf1b4c04e4",
+      "inputSha256": "a8d76d1e4d9fa16e04171f1d8e9447f452226f87ace45b36ed0da62f531d273a",
+      "outputSha256": "a99f8515c8d466a2a6b67ba9363bac89b414b25e04650910f4f29ec41a4a2003",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Article 202, § 2, 3° (and art. 14bis, fourth paragraph, of the Work Rules Act) require the notice to be kept 'tot zes maanden na het einde van de periode gedurende welke de wekelijkse arbeidsduur gemiddeld moet worden nageleefd', i.e. six months after the end of the reference period over which the average weekly working time must be respected. The action says 'until six months after the period ends', which in context reads as the period during which the alternative schedule applies. For a deadline proposition this misplaces the anchor of the retention deadline and can shorten it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "State: 'or not keeping the notice until six months after the end of the period over which the average weekly working time must be respected (the reference period)', quoting the end of the § 2, 3° line, and add the same anchor to the art. 14bis condition and the Flie relevance note.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Action now reads 'until six months after the end of the period over which the average weekly working time must be respected (the reference period)', quoting the continuation line of § 2, 3° (e14); the art. 14bis condition quotes its fourth paragraph with the same anchor (e15) and the Flie relevance note uses that anchor. The length of the reference period is recorded as unknown.",
+          "resolutionEvidence": [
+            "e6",
+            "e14",
+            "e15",
+            "p-bcb6faac0c1685fa6c54b2fb",
+            "p-83fbcc521b5b16f817cf2bb6"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] The actor names only 'an employer applying flexible working time under article 20bis', but § 2 also punishes its appointee or agent, and the § 1 offence recorded in the conditions applies to any employer, appointee or agent making a temporary change following a working-time derogation, not only to art. 20bis employers.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Actor: 'the employer, its appointee or agent (§ 1); the employer applying article 20bis of the Labour Act, its appointee or agent (§ 2)', or split § 1 into its own proposition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Actor now names the § 2 employer applying art. 20bis, its appointee or agent (e1, e16), and records that § 1 applies to any employer, its appointee or agent (e17); the § 1 condition says the same. Not split: § 1 is kept as a condition, as before.",
+          "resolutionEvidence": [
+            "e16",
+            "e17",
+            "p-bcb6faac0c1685fa6c54b2fb",
+            "p-9fbbfac2e3d19a669c82167e"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The action says the notice must be kept 'until six months after the period ends', just after mentioning the period during which the schedule applies. Art. 202, § 2, 3° and art. 14bis, fourth paragraph, run the six months from the end of the period over which the average weekly working time must be respected (the reference period), which can differ from the application period of the alternative schedule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Write: 'or not keeping the notice until six months after the end of the period over which the average weekly working time must be respected'.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Same correction as Opus a f1: retention runs to six months after the end of the period over which the average weekly working time must be respected (e14, e15).",
+          "resolutionEvidence": [
+            "e14",
+            "e15",
+            "p-bcb6faac0c1685fa6c54b2fb",
+            "p-83fbcc521b5b16f817cf2bb6"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] Both paragraphs of art. 202 also punish the employer's appointee or agent ('zijn aangestelde of zijn lasthebber'), and § 1 applies to any employer, not only one applying art. 20bis. The actor text names only the § 2 employer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Actor: 'The employer, its appointee or agent; for § 2, an employer applying art. 20bis of the Labour Act of 16 March 1971, its appointee or agent.'",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Same correction as Opus a f2 (e16, e17).",
+          "resolutionEvidence": ["e16", "e17", "p-9fbbfac2e3d19a669c82167e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9fbbfac2e3d19a669c82167e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcb6faac0c1685fa6c54b2fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3131339ad727fd1b9b81e856",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4c41570ac6046f041091d11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0397a79e945492870dc25f2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83fbcc521b5b16f817cf2bb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fd53ed5abc9ae7491e10405",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32bab221b13f5525e0fd6f06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14934ed1853f7af5150a274c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab9259e574e50e6d29c546af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3544c67f2f558086927ae262",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b870cd2065df1fdddc351c1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Labour Act of 16 March 1971, article 20bis (not archived text checked here)"
+      ],
+      "notes": "Corrected from archived texts; formal review set to null for re-review."
+    },
+    {
+      "propositionId": "lk-6d162466-df3d-4e21-9845-6769164a077a",
+      "inputSha256": "232972f327eae3be45c164711880e3f6c5330cf7e3dd88ef286117a8edd62ca7",
+      "outputSha256": "89c8bda01dbd71f6655df8ee5956fb90222f5ff8ede563bc523b2002a9fa7803",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The action omits the legal basis that bounds the offence: denial 'in strijd met de herstelwet van 22 januari 1985 ..., met de koninklijke besluiten ... alsmede met de terzake geldende collectieve arbeidsovereenkomsten'. Without it the right to a career break or reduced performance reads as unbounded, whereas it exists only under those instruments (including the time-credit CLA).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add: 'contrary to the Recovery Act of 22 January 1985, its implementing royal decrees and the applicable collective labour agreements' to the action, quoting the relevant line.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a condition quoting the legal basis of art. 149 (Recovery Act of 22 January 1985, its implementing royal decrees and the applicable collective labour agreements; heading names time credit), e6-e8. The Recovery Act and its decrees are not archived; the content of the right is recorded as unknown in a dated limitation.",
+          "resolutionEvidence": ["e6", "e7", "e8", "p-dde65a1ad62c83b30afffae9"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The offence exists only 'in strijd met de herstelwet van 22 januari 1985 ..., met de koninklijke besluiten ... alsmede met de terzake geldende collectieve arbeidsovereenkomsten'; the right is the one those instruments grant (the article heading names time credit, 'tijdskrediet'). The proposition drops this legal basis, so the action can read as any refusal of a requested break.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a condition: 'The right denied is the right to a career break or reduced performance (including time credit) under the Recovery Act of 22 January 1985, its implementing royal decrees and applicable collective agreements; the offence requires a breach of those instruments.'",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same correction as Opus a f1, as a condition (e6-e8).",
+          "resolutionEvidence": ["e6", "e7", "e8", "p-dde65a1ad62c83b30afffae9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b47b27ed0d27e5284536f9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dde65a1ad62c83b30afffae9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be5f0ccb31b15b8d34897b36",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Recovery Act of 22 January 1985 and CLA No. 103 as currently in force (not needed for the penal wording)",
+        "Recovery Act of 22 January 1985 (social provisions), its implementing royal decrees and the applicable time-credit collective agreements (the content of the right)"
+      ],
+      "notes": "Corrected from archived texts; formal review set to null for re-review."
+    },
+    {
+      "propositionId": "lk-7bb932a2-b8ab-471e-b5d6-6d2e211e48c7",
+      "inputSha256": "f94770a51f63e693a071b8a66710c4c1e4012e8cc746fa82dc6018235a18b58d",
+      "outputSha256": "631a43d360e9a69eff41b4a427cc7c35ec3f6dc5c4a3a410ee7947acabef263b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The title and action state as a current obligation that employers 'must comply with the decrees implementing the Act of 26 January 1951', although that Act and its implementing decree of 12 November 1952 were repealed with effect from 1 January 1981; the repeal is only in the exceptions array. A reader of the title alone gets a stale obligation.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e6"],
+          "proposedCorrection": "Add to the title: '(reference to a repealed Act; read as pointing to royal decree No. 5 and the royal decree of 8 August 1980)', and move the repeal note from exceptions to limitations or timing, since it is not an exception to art. 47.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Title now says art. 47 is an unadapted reference to the Act of 26 January 1951, repealed with effect from 1 January 1981; the action states the historical status. The repeal statement moved unchanged from exceptions to timing. The reading as pointing to the current rules stays in that entry, labelled a reading.",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e6",
+            "p-fb4b4c46563c6a6714f0b259",
+            "p-5339006e21b14608a981e385"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Title and action present a current duty to comply with 'the decrees implementing the Act of 26 January 1951', although that Act and its implementing royal decree of 12 November 1952 were repealed with effect from 1 January 1981; the repeal is recorded under exceptions, which it is not (it is a currency fact). A reader of the title alone sees a live obligation with a dead object.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e6"],
+          "proposedCorrection": "Title: 'Annual holidays laws art. 47: unadapted reference to the repealed Act of 26 January 1951 on social documents (read as the current social-documents rules)'; move the repeal text from exceptions to limitations or timing.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Same correction as Opus a f1.",
+          "resolutionEvidence": ["e2", "e3", "e4", "e6", "p-fb4b4c46563c6a6714f0b259"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5430d384cd60c8644bce1526",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60b5d22395a1f2ee4b7c62a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2c65aedf93b86ef2b1bd6b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1729b9a372e35939ad7d589b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb4b4c46563c6a6714f0b259",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-422ee9d26bcc1840ff472cb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2344ee8465ec45204692c97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5339006e21b14608a981e385",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d653b89fa25b3d748fed78e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16f6336fd88748af33b6cab1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8f272d4fbaa418ee716ab8f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 26 January 1951 (Gazette image without extractable text)",
+        "Gazette image of the Act of 26 January 1951 (no extractable text)",
+        "Any transitional royal decree under art. 28 of royal decree No. 5"
+      ],
+      "notes": "Corrected from archived texts; formal review set to null for re-review."
+    },
+    {
+      "propositionId": "lk-d9707a41-d4aa-412c-9b0f-8cbaafcf88f3",
+      "inputSha256": "3d601d5bc537df7403259a9257bb8328bf6abef6da4c0fa247c9a82cff7e57d2",
+      "outputSha256": "3d601d5bc537df7403259a9257bb8328bf6abef6da4c0fa247c9a82cff7e57d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7df673acc769cc725fb83bae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ec3415978652db79d9a1eee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92b5dde5909ff784005bffa3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a08747f84ee8789f06bf1d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-763ba46b02f559ebb9566c2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8180cfd4cdae47961609e242",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Act of 12 April 1965 on wage protection, art. 15 (pay statement)"],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-e97c56f9-e876-40c1-8b41-72296f86874f",
+      "inputSha256": "14e65933b21210d3f6b42ea46f117ad58ea6b023f6232c3abcae5e15bc7c3b75",
+      "outputSha256": "14e65933b21210d3f6b42ea46f117ad58ea6b023f6232c3abcae5e15bc7c3b75",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c847b606b0b0e2a774767360",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4895e13181969609dff5a391",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99dc3c419a78aaf744b81134",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1701321579b8bfee4dbd8c17",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b766be45c2b4e56bcf23d7ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 24 December 2020 (footnote 2 of art. 1)",
+        "Act of 18 July 2018 on economic recovery",
+        "Royal decree of 28 November 1969, art. 17",
+        "Act of 18 July 2018 on economic recovery (title 2, art. 26)",
+        "Act of 24 December 2020, art. 51 (footnote (2) of art. 1)"
+      ],
+      "notes": "No findings; unchanged."
+    },
+    {
+      "propositionId": "lk-f386f890-6de1-4aec-931c-1f300c10c705",
+      "inputSha256": "2dd7f01de559a0c399ec36b022c1b0a7d9094650c3116258baf3a934a8b68a76",
+      "outputSha256": "2dd7f01de559a0c399ec36b022c1b0a7d9094650c3116258baf3a934a8b68a76",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dd17952e04340ed04357a556",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2721b2268f7c34ea0c131f7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e68d695bc29f708a419597f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aba640a41a729a653285cbbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7e6698841eecec6d50484ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c308957dbae2eae3979e2ff3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "No findings; unchanged."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

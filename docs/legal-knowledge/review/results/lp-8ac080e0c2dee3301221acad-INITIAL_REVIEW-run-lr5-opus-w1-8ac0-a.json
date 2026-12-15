@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8ac080e0c2dee3301221acad",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w1-8ac0-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f580540eb453535fd69d898932ead0bb788b072e",
+  "startedAt": "2026-12-11T22:03:55Z",
+  "completedAt": "2026-12-11T22:05:10Z",
+  "assigned": ["lk-00229757-866c-4d48-a32f-7686e41437c6"],
+  "items": [
+    {
+      "propositionId": "lk-00229757-866c-4d48-a32f-7686e41437c6",
+      "inputSha256": "5b39196347341a0825a685aacebaae7f44a115b066258843f30a5dadbd3b5408",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/legalValidity/entryIntoForce",
+          "explanation": "The value 2024-07-01 is evidenced only by the Justel annotation (e3). The binding commencement rule is art. 77 of the Programme Act of 22 December 2023 (archived as programme-act-2023-12-22): the chapter enters into force 'op een door de Koning te bepalen datum ... en uiterlijk op 1 juli 2024'. 1 July 2024 is the statutory latest date; no commencement royal decree is archived, so an earlier date set by the King is not excluded by the archive. The value is acceptable but the note should cite the operative instrument and say it is the backstop date.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add evidence from programme-act-2023-12-22 art. 77 and state in the note that 1 July 2024 is the statutory latest commencement date, no commencement royal decree being archived; keep the 30 October 2026 RSVZ date as guidance only.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/legalValidity/transitional/0",
+          "explanation": "The prior wording of § 5 ('de in § 4 bedoelde verplichting', 'de gegevens bedoeld in paragraaf 2') is not in the cited evidence e4, which is only the Justel annotation. It is confirmed by art. 142, 2°, of the Programme Act of 30 May 2026 (programme-act-2026-05-30-justel), which is archived but not cited. The record also does not say expressly that the title's 'from the § 4 data' wording applies only from 11 June 2026; from 1 July 2024 to 10 June 2026 § 5 referred to the § 2 data.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Cite programme-act-2026-05-30-justel art. 142, 2°, for the replaced wording, and state that the § 4 (public database) reference applies from 11 June 2026, the earlier version referring to the § 2 data.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-692043f80134e76e962c7885",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2db04352-87d9-4450-ab73-014b4bb1a78b": "a706fe722c125bb990582088961d1d20213f579cb0bc7a64de5a0fe86be7ac86"
+      },
+      "unreadSources": [
+        "rsvz-withholding-start-2026-10-30 (EXISTENCE_UNCONFIRMED, no copy archived)",
+        "Any royal decree fixing the commencement of Title 5, Chapter 1 of the Programme Act of 22 December 2023 (not archived)",
+        "French text of art. 15/1 of royal decree no. 38 and Belgian Official Gazette originals"
+      ],
+      "attestation": {
+        "propositionSha256": "5b39196347341a0825a685aacebaae7f44a115b066258843f30a5dadbd3b5408",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that orders or subcontracts works of art. 30bis, § 1, 1°, a) is a principal or contractor under art. 15/1, § 1, and is not excluded by § 7.",
+        "blind": true
+      },
+      "notes": "Read art. 15/1 §§ 1-8 in the consolidated PDF, art. 77 of the Programme Act of 22 December 2023 and art. 142 of the Programme Act of 30 May 2026. Modality correctly stated as an entitlement ('kan ... nagaan'), separate from the § 6 duty; guidance (RSVZ page, check service) is correctly labelled as not law; § 7 exception correct; atomic. Negative scenario: a natural person having works done exclusively for private purposes is outside art. 15/1 (§ 7). Only minor citation and versioning improvements."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20.2,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.1,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    }
+  ],
+  "effort": { "toolCalls": 12 }
+}

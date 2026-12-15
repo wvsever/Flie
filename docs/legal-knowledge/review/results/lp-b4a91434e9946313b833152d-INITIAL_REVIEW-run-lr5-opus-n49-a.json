@@ -1,0 +1,620 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-b4a91434e9946313b833152d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n49-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ebce51c07c9641211bac8d49376044a70f82c140",
+  "startedAt": "2026-12-11T04:38:54Z",
+  "completedAt": "2026-12-11T04:44:50Z",
+  "assigned": [
+    "lk-350a901b-b074-4ac6-b67f-f6455c9fae30",
+    "lk-4126323b-c74e-4de9-aa44-f19ca53a404e",
+    "lk-43fd402a-6c3b-4aaa-83d6-e8f8a738b490",
+    "lk-a82a0bfb-4ea3-432e-b293-e200488e98bd",
+    "lk-aca396ce-45e2-4e06-8d12-16ab43cf9217",
+    "lk-aeab4141-11d3-4367-9a17-29192da1327c",
+    "lk-c6ec76a3-1089-4218-ad4f-398493c09b68",
+    "lk-e66b3a26-880c-4af4-9c13-94756f696d63",
+    "lk-eae89cc0-71cd-4a11-a804-8c60dd0de86e",
+    "lk-ee114bef-2619-46df-b06d-c72364bead7c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-350a901b-b074-4ac6-b67f-f6455c9fae30",
+      "inputSha256": "c656be3df88e5cbbb87793c982ff1cdc416fe298657bde619ec189b2de29baf3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The first limitation still says the agreement 'has very likely been amended or replaced ... not verified', which the later notes contradict: the archive confirms that chapters 2 and 5 to 8 (arts. 4 and 14-19) were replaced from 1 July 2014 by art. 11 of the wage-scales agreement of 12 June 2014 (bound by the archived royal decree of 10 April 2015), whose arts. 6 and 8 repeat the rule and are not amended by the archived amending decrees up to 15 September 2026. The historical end date (30 June 2014) is only in the limitations, not in a structured timing entry.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the stale first limitation with the confirmed replacement and add a timing entry: the 2011 wording applied until 30 June 2014; from 1 July 2014 the wage-scales agreement of 12 June 2014 (123027/CO/124, art. 11; royal decree of 10 April 2015) applies.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0e21f99d86f3b07fa8741972",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db2ffcd567559c7af30d92b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-414354f98a09699c78d9c0b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c656be3df88e5cbbb87793c982ff1cdc416fe298657bde619ec189b2de29baf3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The cited agreements apply by their art. 1 to employers of PC 124 (construction) undertakings and their blue-collar workers, which covers a Belgian construction company in that committee; the 2011 wording is applied here as history where replaced.",
+        "blind": true
+      },
+      "notes": "Art. 15 paras 1, 2, 4 and 5 read correctly (higher wages: agreed increases added to wages actually paid; new employer need not match previous wage). Replacement by art. 6 of 123027/CO/124 confirmed in pc124-cao-2014-06-12-wage-scales art. 11 and pc124-wage-scales-cao-binding-2015-04-10; amending decrees 2016-2026 change arts. 4, 8/1 and 10 only. Historical record correctly flagged."
+    },
+    {
+      "propositionId": "lk-4126323b-c74e-4de9-aa44-f19ca53a404e",
+      "inputSha256": "9d6c79f266789f6d4c75e30e4b6c7b324210b26b3e207ca9d9bfbbf2a1c71be8",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The proposition rests only on chapter X (arts. 22-24) of the 2011 agreement and presents it without an end date. The archive shows that the 12 June 2014 agreements replaced chapters 2-9, 11 and 14-17 of that agreement but not chapter 10; the FPS Employment posting sheet for PC 124 (guidance, 13/10/2026) attributes the special-work supplements, with the same lists and the 50% cumulation cap, to a separate agreement of 12 June 2014 (123049/CO/124, royal decree of 10 April 2015, Gazette 6 May 2015, in force 1 July 2014), which is not archived. Whether the 2011 text is the version in force is therefore unknown, and the record does not say so. The second-reader note 'No replacement of chapter 10 was found in the archive' reads as if the 2011 text were current; it is true only of the archive and is contradicted by the guidance.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e9"],
+          "proposedCorrection": "Add a limitation (and, once read, a timing entry) stating that the posting sheet (guidance, not law) places these supplements under agreement 123049/CO/124 of 12 June 2014 made generally binding by the royal decree of 10 April 2015 (Gazette 6 May 2015), which is not archived; that whether it replaced chapter X from 1 July 2014 and with what wording is unknown; and that the 2011 wording must not be shown as the current rule until 123049 and its decree are archived, read and the proposition re-anchored (or marked as history until 30 June 2014). Link the sibling records lk-d03882f8-bb29-492e-a7de-9e1d0e1bcd09, lk-a781b8a8-0acb-4a8c-8d11-03890337b73b and lk-0ffcc0dc-3590-432a-ba7c-a409b4974031, which already carry this limitation.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-882fa18d3cbeb63fe9f2c651",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a5776d92f1fffe336215e5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2508cdd54ddf66605b8e6a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fe03841ddcede5f989af9e3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 collective agreement of 12 June 2014 on wage supplements for special works, shift work and work outside normal hours (123049/CO/124) and its royal decree of 10 April 2015 (Belgian Official Gazette 6 May 2015): not archived; the FPS Employment posting sheet for PC 124 (guidance, latest modification 13/10/2026, passages p-13785ee87444126e867574d8, p-f2ad57b0bf83df9a11db3621, p-ab2d696b6c32661e6a9302ee, p-26408cc76ead80c6c0ca28d1, p-580b3607063b82a16b0b9547, p-d462fa77aca15a4ce58f3444) attributes the special-work supplements (its arts. 2 to 4) to it, in force 1 July 2014 for an indefinite period. Whether and how it replaced chapter X of the 2011 agreement could not be checked against binding text."
+      ],
+      "attestation": {
+        "propositionSha256": "9d6c79f266789f6d4c75e30e4b6c7b324210b26b3e207ca9d9bfbbf2a1c71be8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The cited agreements apply by their art. 1 to employers of PC 124 (construction) undertakings and their blue-collar workers, which covers a Belgian construction company in that committee; the 2011 wording is applied here as history where replaced.",
+        "blind": true
+      },
+      "notes": "Percentages (roofing 4, paving 10, drill/breaker >=15 kg 15, lime 25, compressed air 50-300) and shift table match the list B text; the guidance list is identical in substance. Only the in-force status is open."
+    },
+    {
+      "propositionId": "lk-43fd402a-6c3b-4aaa-83d6-e8f8a738b490",
+      "inputSha256": "ab34aa77de9efef05d54a0b5dedcb2f42b5aa44c57136e5c4ee1ed23fea6119c",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The proposition rests only on chapter X (arts. 22-24) of the 2011 agreement and presents it without an end date. The archive shows that the 12 June 2014 agreements replaced chapters 2-9, 11 and 14-17 of that agreement but not chapter 10; the FPS Employment posting sheet for PC 124 (guidance, 13/10/2026) attributes the special-work supplements, with the same lists and the 50% cumulation cap, to a separate agreement of 12 June 2014 (123049/CO/124, royal decree of 10 April 2015, Gazette 6 May 2015, in force 1 July 2014), which is not archived. Whether the 2011 text is the version in force is therefore unknown, and the record does not say so. The record keeps the generic 'very likely amended ... not verified' limitation instead of the specific currency question.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "proposedCorrection": "Add a limitation (and, once read, a timing entry) stating that the posting sheet (guidance, not law) places these supplements under agreement 123049/CO/124 of 12 June 2014 made generally binding by the royal decree of 10 April 2015 (Gazette 6 May 2015), which is not archived; that whether it replaced chapter X from 1 July 2014 and with what wording is unknown; and that the 2011 wording must not be shown as the current rule until 123049 and its decree are archived, read and the proposition re-anchored (or marked as history until 30 June 2014). Link the sibling records lk-d03882f8-bb29-492e-a7de-9e1d0e1bcd09, lk-a781b8a8-0acb-4a8c-8d11-03890337b73b and lk-0ffcc0dc-3590-432a-ba7c-a409b4974031, which already carry this limitation.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3ef18a6eb5e9f1dd163031b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e534c30dabedefad43d0c96b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98289d18cea630c10b4f5fc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90c779544b3dee3c80f784c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2508cdd54ddf66605b8e6a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 collective agreement of 12 June 2014 on wage supplements for special works, shift work and work outside normal hours (123049/CO/124) and its royal decree of 10 April 2015 (Belgian Official Gazette 6 May 2015): not archived; the FPS Employment posting sheet for PC 124 (guidance, latest modification 13/10/2026, passages p-13785ee87444126e867574d8, p-f2ad57b0bf83df9a11db3621, p-ab2d696b6c32661e6a9302ee, p-26408cc76ead80c6c0ca28d1, p-580b3607063b82a16b0b9547, p-d462fa77aca15a4ce58f3444) attributes the special-work supplements (its arts. 2 to 4) to it, in force 1 July 2014 for an indefinite period. Whether and how it replaced chapter X of the 2011 agreement could not be checked against binding text."
+      ],
+      "attestation": {
+        "propositionSha256": "ab34aa77de9efef05d54a0b5dedcb2f42b5aa44c57136e5c4ee1ed23fea6119c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The cited agreements apply by their art. 1 to employers of PC 124 (construction) undertakings and their blue-collar workers, which covers a Belgian construction company in that committee; the 2011 wording is applied here as history where replaced.",
+        "blind": true
+      },
+      "notes": "Selected Art. 22 rows (trenches >=1.70 m 10, unstable demolition 25, chimneys 40 for specialised non-ground workers, height bands 10-40 with foundation-slab rule for cooling towers, scaffolding 10/25, refinery 15-25, roofer exclusion) read correctly. Overlaps lk-d03882f8-bb29-492e-a7de-9e1d0e1bcd09 and lk-a781b8a8-0acb-4a8c-8d11-03890337b73b; consider consolidation when re-anchoring."
+    },
+    {
+      "propositionId": "lk-a82a0bfb-4ea3-432e-b293-e200488e98bd",
+      "inputSha256": "af0814ff1ab852b735dd0e392b9d1cbd73a40fd2d927bb1766ba3f0c9478d0e6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The trigger of the underlying duty (worksite so far from home that the worker cannot return daily: 2011 art. 31, 2014 art. 4) and the optional character of the allowance (the employer 'kan zich ... kwijten') appear only in the actor text, not as a condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add a condition: applies where the worker is employed on a worksite so far from his home that he cannot return daily, and the employer chooses to discharge the board-and-lodging duty by paying the allowance (2011 art. 31-32; 2014 arts. 4-5)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc569a3834620489a02da508",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62a424969c50b5880c737b80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a91be3ac39eb5894fabed00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b2d817a0ef729f2b1a03ed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98757d8e8c1759f5d686f794",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2c0ae38e398888d86f59aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-413664857022c437399ab350",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cebd4326e27a88f31b4785d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24a1683fb97071a42659221f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-690f3e0d762ca1fef3c8bb73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amendments of agreement 123026/CO/124 after 2019: none found in the archive; not searched beyond it."
+      ],
+      "attestation": {
+        "propositionSha256": "af0814ff1ab852b735dd0e392b9d1cbd73a40fd2d927bb1766ba3f0c9478d0e6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The cited agreements apply by their art. 1 to employers of PC 124 (construction) undertakings and their blue-collar workers, which covers a Belgian construction company in that committee; the 2011 wording is applied here as history where replaced.",
+        "blind": true
+      },
+      "notes": "2011 amounts (11.71/24.21, index 114.48) and 2014 amounts (12.47/26.11, index 100.355, same steps) verified. Replacement of chapter XVI by art. 8 of 123026 from 1 July 2014 verified; art. 32 of the 1968 Act applied correctly (decree published 29 April 2015, retroactivity limit 29 April 2014, so effect from 1 July 2014). Posting-sheet decree date (21 April 2015, Gazette 8 May 2015) is correctly flagged as wrong against the Gazette. October 2026 indexed amounts are guidance only and labelled so."
+    },
+    {
+      "propositionId": "lk-aca396ce-45e2-4e06-8d12-16ab43cf9217",
+      "inputSha256": "e436d792e3f6d78e004ace2587cbb581daccb085a6c2e635dede7850ec545dc6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The first limitation still says the agreement 'has very likely been amended or replaced ... not verified', which the later notes contradict: the archive confirms that chapters 2 and 5 to 8 (arts. 4 and 14-19) were replaced from 1 July 2014 by art. 11 of the wage-scales agreement of 12 June 2014 (bound by the archived royal decree of 10 April 2015), whose arts. 6 and 8 repeat the rule and are not amended by the archived amending decrees up to 15 September 2026. The historical end date (30 June 2014) is only in the limitations, not in a structured timing entry.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the stale first limitation with the confirmed replacement and add a timing entry: the 2011 wording applied until 30 June 2014; from 1 July 2014 the wage-scales agreement of 12 June 2014 (123027/CO/124, art. 11; royal decree of 10 April 2015) applies.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63d4fc4d62c2df3e029a038d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-414354f98a09699c78d9c0b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bf616e3bddf2bc95d306af7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68550cecf3f2c69f0b4e8c77",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree under art. 19 of the Labour Act of 16 March 1971 on which the loading exception depends (2011 art. 36; 2014 art. 12): not archived; the exception's effect stays unknown, as the record says."
+      ],
+      "attestation": {
+        "propositionSha256": "e436d792e3f6d78e004ace2587cbb581daccb085a6c2e635dede7850ec545dc6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The cited agreements apply by their art. 1 to employers of PC 124 (construction) undertakings and their blue-collar workers, which covers a Belgian construction company in that committee; the 2011 wording is applied here as history where replaced.",
+        "blind": true
+      },
+      "notes": "Art. 17 read correctly; exception limited to the paid-time paragraph; Art. 36 deferral recorded. Replacement by art. 8 of 123027/CO/124 confirmed."
+    },
+    {
+      "propositionId": "lk-aeab4141-11d3-4367-9a17-29192da1327c",
+      "inputSha256": "376bbc6882d94790253f2c9624ac203d234a6aa333bd0442728be3b19dedd2e2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c08c2d5735bed063f12ca113",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3584e7c8b10aff7c282c4396",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6eb79df602c7bac53e83d817",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3db7e2cded4cebdef0d376f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-410d04a0d55473da687e6bcd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be0b0d189a43f90eb4d943e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3dd5dc2ffa780e7d52e631c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-952176e8187fc951aa2fc823",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4cff17a2a082e1f1c296475",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e62ec8f3e163a3bc368ec3d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ded36e78378a8a556dcf46b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68550cecf3f2c69f0b4e8c77",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree making the agreement of 11 February 2016 (132620/CO/124) binding: not archived; the 2016 scales are cited only for dating, as the record says."
+      ],
+      "attestation": {
+        "propositionSha256": "376bbc6882d94790253f2c9624ac203d234a6aa333bd0442728be3b19dedd2e2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The cited agreements apply by their art. 1 to employers of PC 124 (construction) undertakings and their blue-collar workers, which covers a Belgian construction company in that committee; the 2011 wording is applied here as history where replaced.",
+        "blind": true
+      },
+      "notes": "150 km rows (82.00 / 12.2700 and 13.0500) and the per-km consistency check verified; round-trip footnote verified. Replacement of chapter XV by art. 11 of 123377/CO/124 from 1 July 2014 (decree of 10 April 2015, Gazette 6 May 2015 ed. 2) and of 123377 by the 2019 agreement art. 12 para 2 from 1 December 2019 verified. Correctly framed as history."
+    },
+    {
+      "propositionId": "lk-c6ec76a3-1089-4218-ad4f-398493c09b68",
+      "inputSha256": "5482012010649ce35717d4ff7f4bde4600bbde14e7c19236beea0fb900949489",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The first limitation still says the agreement 'has very likely been amended or replaced ... not verified', which the later notes contradict: the archive confirms that chapters 2 and 5 to 8 (arts. 4 and 14-19) were replaced from 1 July 2014 by art. 11 of the wage-scales agreement of 12 June 2014 (bound by the archived royal decree of 10 April 2015), whose arts. 6 and 8 repeat the rule and are not amended by the archived amending decrees up to 15 September 2026. The historical end date (30 June 2014) is only in the limitations, not in a structured timing entry.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the stale first limitation with the confirmed replacement and add a timing entry: the 2011 wording applied until 30 June 2014; from 1 July 2014 the wage-scales agreement of 12 June 2014 (123027/CO/124, art. 11; royal decree of 10 April 2015) applies.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0e21f99d86f3b07fa8741972",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db2ffcd567559c7af30d92b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-414354f98a09699c78d9c0b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5482012010649ce35717d4ff7f4bde4600bbde14e7c19236beea0fb900949489",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The cited agreements apply by their art. 1 to employers of PC 124 (construction) undertakings and their blue-collar workers, which covers a Belgian construction company in that committee; the 2011 wording is applied here as history where replaced.",
+        "blind": true
+      },
+      "notes": "Art. 15 paras 7-9 read correctly, including 'without prejudice to' the Wage Protection Act. Same wording in art. 6 of 123027/CO/124 confirmed."
+    },
+    {
+      "propositionId": "lk-e66b3a26-880c-4af4-9c13-94756f696d63",
+      "inputSha256": "ca23908df431be62f571ff35f701de6a154a120fea6d07db8961353133814db4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The first limitation still says the agreement 'has very likely been amended or replaced ... not verified', which the later notes contradict: the archive confirms that chapters 2 and 5 to 8 (arts. 4 and 14-19) were replaced from 1 July 2014 by art. 11 of the wage-scales agreement of 12 June 2014 (bound by the archived royal decree of 10 April 2015), whose arts. 6 and 8 repeat the rule and are not amended by the archived amending decrees up to 15 September 2026. The historical end date (30 June 2014) is only in the limitations, not in a structured timing entry.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the stale first limitation with the confirmed replacement and add a timing entry: the 2011 wording applied until 30 June 2014; from 1 July 2014 the wage-scales agreement of 12 June 2014 (123027/CO/124, art. 11; royal decree of 10 April 2015) applies.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0e21f99d86f3b07fa8741972",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db2ffcd567559c7af30d92b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-414354f98a09699c78d9c0b5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current Belgian gender equal-pay legislation: not reviewed for this record, as its limitation says."
+      ],
+      "attestation": {
+        "propositionSha256": "ca23908df431be62f571ff35f701de6a154a120fea6d07db8961353133814db4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The cited agreements apply by their art. 1 to employers of PC 124 (construction) undertakings and their blue-collar workers, which covers a Belgian construction company in that committee; the 2011 wording is applied here as history where replaced.",
+        "blind": true
+      },
+      "notes": "Art. 15 equal-pay paragraphs read correctly; repeated in art. 6 of 123027/CO/124."
+    },
+    {
+      "propositionId": "lk-eae89cc0-71cd-4a11-a804-8c60dd0de86e",
+      "inputSha256": "bf630d003c65d4ee26c73da94a715f3c9da7432361974418aa7d689e1b0cd844",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1ff947e94d116ec1264d4bcc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2070dd04b192864bc462a631",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b2d817a0ef729f2b1a03ed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98757d8e8c1759f5d686f794",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2c0ae38e398888d86f59aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-413664857022c437399ab350",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fe03841ddcede5f989af9e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-690f3e0d762ca1fef3c8bb73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87eb9dd7bed8e7ac61130178",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amendments of agreement 123026/CO/124 after 2019: none found in the archive; not searched beyond it."
+      ],
+      "attestation": {
+        "propositionSha256": "bf630d003c65d4ee26c73da94a715f3c9da7432361974418aa7d689e1b0cd844",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The cited agreements apply by their art. 1 to employers of PC 124 (construction) undertakings and their blue-collar workers, which covers a Belgian construction company in that committee; the 2011 wording is applied here as history where replaced.",
+        "blind": true
+      },
+      "notes": "2011 art. 25 and 2014 art. 2 have the same duty and reference to ARAB, Codex and Well-being Act; replacement of chapter XI from 1 July 2014 and the art. 32 effective date verified."
+    },
+    {
+      "propositionId": "lk-ee114bef-2619-46df-b06d-c72364bead7c",
+      "inputSha256": "e9ca9dfe4cd6feb3a549bf72d1b06686304b396705f7e398c424ed8540a56342",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The proposition rests only on chapter X (arts. 22-24) of the 2011 agreement and presents it without an end date. The archive shows that the 12 June 2014 agreements replaced chapters 2-9, 11 and 14-17 of that agreement but not chapter 10; the FPS Employment posting sheet for PC 124 (guidance, 13/10/2026) attributes the special-work supplements, with the same lists and the 50% cumulation cap, to a separate agreement of 12 June 2014 (123049/CO/124, royal decree of 10 April 2015, Gazette 6 May 2015, in force 1 July 2014), which is not archived. Whether the 2011 text is the version in force is therefore unknown, and the record does not say so. The record keeps the generic 'very likely amended ... not verified' limitation instead of the specific currency question.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add a limitation (and, once read, a timing entry) stating that the posting sheet (guidance, not law) places these supplements under agreement 123049/CO/124 of 12 June 2014 made generally binding by the royal decree of 10 April 2015 (Gazette 6 May 2015), which is not archived; that whether it replaced chapter X from 1 July 2014 and with what wording is unknown; and that the 2011 wording must not be shown as the current rule until 123049 and its decree are archived, read and the proposition re-anchored (or marked as history until 30 June 2014). Link the sibling records lk-d03882f8-bb29-492e-a7de-9e1d0e1bcd09, lk-a781b8a8-0acb-4a8c-8d11-03890337b73b and lk-0ffcc0dc-3590-432a-ba7c-a409b4974031, which already carry this limitation.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3ef18a6eb5e9f1dd163031b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98289d18cea630c10b4f5fc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90c779544b3dee3c80f784c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e534c30dabedefad43d0c96b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2508cdd54ddf66605b8e6a5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "PC 124 collective agreement of 12 June 2014 on wage supplements for special works, shift work and work outside normal hours (123049/CO/124) and its royal decree of 10 April 2015 (Belgian Official Gazette 6 May 2015): not archived; the FPS Employment posting sheet for PC 124 (guidance, latest modification 13/10/2026, passages p-13785ee87444126e867574d8, p-f2ad57b0bf83df9a11db3621, p-ab2d696b6c32661e6a9302ee, p-26408cc76ead80c6c0ca28d1, p-580b3607063b82a16b0b9547, p-d462fa77aca15a4ce58f3444) attributes the special-work supplements (its arts. 2 to 4) to it, in force 1 July 2014 for an indefinite period. Whether and how it replaced chapter X of the 2011 agreement could not be checked against binding text."
+      ],
+      "attestation": {
+        "propositionSha256": "e9ca9dfe4cd6feb3a549bf72d1b06686304b396705f7e398c424ed8540a56342",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The cited agreements apply by their art. 1 to employers of PC 124 (construction) undertakings and their blue-collar workers, which covers a Belgian construction company in that committee; the 2011 wording is applied here as history where replaced.",
+        "blind": true
+      },
+      "notes": "Art. 22 time-spent rule, calculation on the regulated wage and 'not compensation for danger' read correctly. The Art. 24 50% cumulation cap is not mentioned (MINOR, folded into the re-anchoring)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17,
+      "detail": "exit 0; no errors; warnings only for unrelated propositions' version windows"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6235 records, 153 edges: 0 errors, 2 warnings (unrelated), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 38
+  },
+  "notes": "Blind initial review. Three chapter-X (special-work supplement) records are INCOMPLETE because the guidance points to an unarchived replacing agreement 123049/CO/124; the other seven pass with minor notes."
+}

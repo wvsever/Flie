@@ -1,0 +1,490 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0e623060e7cea53112593b0b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n31-h-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "52488c019e30c2dc1b2eb304e60c920b7d597d09",
+  "startedAt": "2026-12-11T16:41:30Z",
+  "completedAt": "2026-12-11T16:44:44Z",
+  "assigned": [
+    "lk-102a9f81-895e-4602-84de-ee6d79426188",
+    "lk-4483fae1-ff83-45e7-ac26-cd2f30a5bf56",
+    "lk-d29c1a7d-ca66-41bd-9c57-61958c5a0ce6",
+    "lk-df949b75-ce32-4c92-a549-4d69ebc50011",
+    "lk-f82ea037-9697-4344-ae9c-89892ed720d8",
+    "lk-f8f2ee0f-bfc9-46d6-ad1c-09fd3e149665"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-102a9f81-895e-4602-84de-ee6d79426188",
+      "inputSha256": "f827b37ecfef68e4d49c93183b216865fbf961a73e9c1cab0e97f438cbefceee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[run-lr5-opus-n31-h-a f1] The record is a future-version exemption to the archaeology-note duty and depends on the current rule lk-d29c1a7d-ca66-41bd-9c57-61958c5a0ce6, which it names only in limitations. It has no relationships, so the graph does not show that it is an exception to that rule or bind the rule's digest.",
+          "resolution": "DISMISSED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a relationship (EXCEPTION_TO or RELATED, per corpus convention for future versions) to lk-d29c1a7d-ca66-41bd-9c57-61958c5a0ce6 with evidence e1/e2.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "No edge is evidenced: this record is the future version (1513604) of exemption 6°, while lk-d29c1a7d records the duty in the current version (1455665), whose own exemption 6° (art. 81) already applies; an EXCEPTION_TO edge would attach a not-yet-in-force exemption to the current duty, and AMENDS would need the amending act, which is not archived. The cross-reference stays in the limitations.",
+          "resolutionEvidence": ["e1", "e2", "p-1d887400c37a314050e1a07d"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf818ff501e3fafd31dd7e68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3c30e0afaa2c1d78b199278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f42677b1622f9fd40545a7c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4c6929ca011b4ef39afadf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a31f939d7d7e2cf30e8639c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-123d59093f571f0d98029c3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d887400c37a314050e1a07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87cb585128ffa1af6a8af2fd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "outputSha256": "f827b37ecfef68e4d49c93183b216865fbf961a73e9c1cab0e97f438cbefceee",
+      "dependencyDigests": {},
+      "notes": "Unchanged; graph finding dismissed (no evidenced edge between a future-version exemption and the current-version duty)."
+    },
+    {
+      "propositionId": "lk-4483fae1-ff83-45e7-ac26-cd2f30a5bf56",
+      "inputSha256": "fc8d33291c58208d0c9a688ab373b13f47ca698cad90b627014050b7bd35ca5d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[run-lr5-opus-n31-h-a f1] Art. 5.4.9, second paragraph, and art. 5.4.17, second paragraph (versions from 1 January 2023, p-7eabe0505115ef06a717755c, p-900af9c7c772191bdd534479), provide that the agency or recognised heritage municipality is deemed to have taken acknowledgement when the fifteen-day term is exceeded. 'Acknowledged under art. 5.4.9/5.4.17' therefore includes a deemed acknowledgement; the negative scenario ('no acknowledgement was taken') could be misread to exclude that case. Both articles also let the acknowledgement carry conditions, which the record flags as not researched.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the limitations that an acknowledgement deemed taken after the fifteen-day term (arts. 5.4.9 and 5.4.17, second paragraph) also counts, and narrow the negative scenario to an explicit refusal of acknowledgement.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in arts. 5.4.9 and 5.4.17, second paragraph (version 2023-01-01): 'geacht akte te hebben genomen' after the fifteen-day term. Added as condition with new evidence e2/e3; negative scenario narrowed to an express refusal; conditions of the acknowledgement still flagged as not researched.",
+          "resolutionEvidence": ["e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[run-lr5-opus-n31-h-b f1] Art. 5.4.9, second paragraph (p-7eabe0505115ef06a717755c, version from 1 January 2023) and art. 5.4.17, second paragraph (p-900af9c7c772191bdd534479) provide that the agency or recognised heritage municipality is deemed to have taken acknowledgement ('geacht akte te hebben genomen') when the fifteen-day term is exceeded. The condition speaks only of a note 'acknowledged under art. 5.4.9/5.4.17' and the negative scenario mentions refusal, so a reader may miss that a tacitly acknowledged note also triggers the deeming. The agency may also attach conditions in the acknowledgement (same paragraphs), which the record mentions as not researched.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the condition: 'including a note deemed acknowledged because the agency or recognised heritage municipality did not respond within fifteen days (art. 5.4.9, second paragraph; art. 5.4.17, second paragraph)', citing those passages.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as the other reviewer's finding: deemed acknowledgement added as a condition citing e2 (art. 5.4.9) and e3 (art. 5.4.17).",
+          "resolutionEvidence": ["e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-807c5b5f940d34543805490c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c346ea6f00868d0223edb87c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78768a8689465dd99a200a69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-512517ad10fca0575061b2f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7eabe0505115ef06a717755c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-900af9c7c772191bdd534479",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "outputSha256": "e1606a6788f89ec5b8760d091a4e5a0458e88adf6cd921d98862df3e10069ab4",
+      "dependencyDigests": {},
+      "notes": "Deemed acknowledgement after fifteen days added with new evidence e2/e3 (sourceSha256 and version fields copied from the index; check passes).",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d29c1a7d-ca66-41bd-9c57-61958c5a0ce6",
+      "inputSha256": "d24b3920e6c3713f9fffce10b4b8df27e83d42b8108c64b8f02ac11c4c14c2e1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "INFO",
+          "path": "/exceptions",
+          "explanation": "[run-lr5-opus-n31-h-a f1] One obligation (one actor, one trigger: any of three alternative situations) with its nine statutory exemptions and the 2016 transitional rule in one record. Keeping the exemptions with the duty they qualify is a justified non-split; the future-version change to 6° and the reuse rule of the fourth paragraph are already separate records. The justification is not written in the record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Optionally add a one-line limitation explaining why the exemptions are kept in this record.",
+          "resolutionNote": "Added a limitation explaining why the nine exemptions and the transitional rule stay with the duty they qualify.",
+          "resolutionEvidence": ["e1", "e6"]
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[run-lr5-opus-n31-h-b f1] The limitation calls the reuse rule 'art. 5.4.1, fourth paragraph'. In the archived Codex text (legal-sources JSON, ArtikelVersies/182) paragraphs are separated by blank lines: first = situations 1-3, second = land without cadastral number, third = exemptions 1-9 (confirmed by 'In het derde lid wordt verstaan'), fourth = 'De Vlaamse Regering kan de nadere regels voor deze vrijstellingen bepalen.', fifth = reuse of an acknowledged note, sixth = definition. The reuse rule is the fifth paragraph.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "Replace 'art. 5.4.1, fourth paragraph (reuse of an already acknowledged note' with 'art. 5.4.1, fifth paragraph (reuse of an already acknowledged note'; mention the fourth paragraph (delegation to the Flemish Government for the exemptions).",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified in the archived JSON (ArtikelVersies/182): paragraphs separated by '<br>\\n<br>'; fourth = delegation sentence, fifth = reuse rule. Limitation corrected and the fourth paragraph named.",
+          "resolutionEvidence": ["e15", "p-1d887400c37a314050e1a07d"]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/4",
+          "explanation": "[run-lr5-opus-n31-h-b f2] 'vernieuwbouw' is rendered as 'new construction replacing existing buildings', which reads like full demolition and rebuilding (herbouw). The Decree does not define the term and the archived texts were not shown to define it; a looser gloss avoids overstating the exemption's scope. Impact is limited because the exemption also requires no additional permit-bound soil intervention, and the Dutch term is kept.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Translate as 'alteration works or renovation-rebuild works (verbouwingswerken of vernieuwbouw; the latter term is not defined in the Decree)'.",
+          "rootCause": "TRANSLATION",
+          "resolutionNote": "'vernieuwbouw' no longer glossed as new construction replacing existing buildings; rendered as renovation-rebuild works with a note that the Decree does not define the term.",
+          "resolutionEvidence": ["e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d887400c37a314050e1a07d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-949e318595c906f4f5fefea2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3265583087cc27982e4b2f8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-855eb990a7ed614d6472ab4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb84cc4a554a6b08d51e4faa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e262affa7c0a5adcb7319a23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cbfb509860fc3fa49aebb6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95941c6eabb820cc45d941a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9270579c13eed2df6674696",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15112970e2b09bb85b733f6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c76b200a7d9d339d7e7a9254",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "outputSha256": "201bcab02da706e65102141caf9f915486762d22ee7c013ac91e931a18745512",
+      "dependencyDigests": {},
+      "notes": "Reuse rule relocated to the fifth paragraph; vernieuwbouw gloss loosened; non-split justification added.",
+      "changeKind": "NON_MATERIAL"
+    },
+    {
+      "propositionId": "lk-df949b75-ce32-4c92-a549-4d69ebc50011",
+      "inputSha256": "aed2128cdd5e3f9eddd4be2d1999d0e832ae83495b7649a7fbd411e232d9ff37",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[run-lr5-opus-n31-h-a f1] The duty presupposes that an acknowledged archaeology note exists for the application (the sentence speaks of 'de archeologienota waarvan akte is genomen'). The record leaves conditions empty and lists only the exemption cases as exceptions, so a permit for which no note was required because none of the three situations of art. 5.4.1 or 5.4.2 applies is not addressed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the condition 'an acknowledged archaeology note applies to the application' and a negative scenario for a permit below the art. 5.4.1 thresholds without a note.",
+          "resolutionNote": "Added the condition that an acknowledged note exists ('de archeologienota waarvan akte is genomen') and a negative scenario for a permit below the thresholds without a note.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[run-lr5-opus-n31-h-b f1] The obligation binds only the permit-granting authority; no construction company is its addressee. A company is affected only indirectly, as holder of (or contractor under) a permit carrying the condition. The record says this in a limitation marked as inference, but the relevance classification should make clear that this is not an obligation of the company.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in the relevance limitation: 'No construction-company obligation: authority-only duty; indirect effect through the permit condition binding the permit holder.'",
+          "rootCause": "OTHER",
+          "resolutionNote": "Relevance limitation now states that there is no construction-company obligation (authority-only duty) and the indirect effect through the permit condition.",
+          "resolutionEvidence": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-807c5b5f940d34543805490c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d887400c37a314050e1a07d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e262affa7c0a5adcb7319a23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c346ea6f00868d0223edb87c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78768a8689465dd99a200a69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb84cc4a554a6b08d51e4faa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef9588df22ca4bfffe325d9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-512517ad10fca0575061b2f2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "outputSha256": "94c9fbfe7e4e64dc59fb8111b82db3bfcc32ef9c40b27debbb14ae9e230b145f",
+      "dependencyDigests": {},
+      "notes": "Presupposed acknowledged note added as condition; authority-only relevance stated.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f82ea037-9697-4344-ae9c-89892ed720d8",
+      "inputSha256": "372494d59f72c1bed0dd3459fef215294f982b2fd6bf8d0219b67b76988e2bf3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[run-lr5-opus-n31-h-a f1] The grammatical and legal subject of art. 5.4.4, third paragraph, is the permit-granting authority in first or last administrative instance ('De verlener ... kan ... alleen maar een beslissing nemen ... als de aktename ... bezorgd is'); the title says so. The actor and action fields instead make the applicant the actor and turn the delivery of the acknowledgement into the applicant's duty under this paragraph. In the cited text the delivery is a condition on the authority's power to decide; the applicant's duty to deliver is in art. 5.4.3, third paragraph (future version p-f4c6929ca011b4ef39afadf6, not cited), and the refusal consequence in Permit Decree art. 37 § 2. Title and actor contradict each other and the action is not entailed by e1.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Set the actor to the authority granting the permit in first or last administrative instance; action: may decide on such an application within the expiry periods of arts. 34 and 62 only if the applicant delivered the acknowledgement before the grant. Move the applicant's delivery duty to a condition or cite art. 5.4.3, third paragraph (future version) for it.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified in e1 (art. 5.4.4, third paragraph, future version 1513606): the subject is 'De verlener in eerste of laatste administratieve aanleg ... kan ... alleen maar een beslissing nemen ... als de aktename ... bezorgd is door de vergunningsaanvrager'. Actor and action now name the permit-granting authority; the applicant's delivery is recorded as a condition of the authority's power to decide; the applicant's own duty is pointed to art. 5.4.3 and the refusal consequence to future Permit Decree art. 37, § 2 (e2, e3).",
+          "resolutionEvidence": ["e1", "e2", "e3", "p-512517ad10fca0575061b2f2"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[run-lr5-opus-n31-h-b f1] Art. 5.4.4, third paragraph is addressed to the permit-granting authority ('De verlener ... kan ... alleen maar een beslissing nemen'); the applicant's delivery is a condition of the authority's power to decide, and the applicant's own duty to deliver is in (future) art. 5.4.3, third paragraph (p-f4c6929ca011b4ef39afadf6). The title states this correctly, but the actor/action fields recast it as an applicant duty with the deadline 'before the permit is granted', which differs from the applicant's actual deadline (before the decision period expires, future Permit Decree art. 37, par. 2). The timing entries mitigate this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Actor: the permit-granting authority in first or last administrative instance. Action: may decide on an application with a notified archaeology note within the periods of arts. 34 and 62 only if the applicant has delivered the acknowledgement before the permit is granted. Mention the applicant's effect (refusal under future art. 37, par. 2) as consequence.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Same correction as the MAJOR actor finding: actor is the authority, action the conditional power to decide, applicant's consequence (refusal under future art. 37, § 2) named in timing and limitations.",
+          "resolutionEvidence": ["e1", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-512517ad10fca0575061b2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8272a3f5438c0494b1c7ab2f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a31a067aac3eccf5e125fa3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4c6929ca011b4ef39afadf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58bf64f399030bf743c535d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e5298d1066d0bf71a7927ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a678cfcebd14c953e7fb94f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f4c07a122b6062643a89a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30734181c74f29637e8abf3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-807c5b5f940d34543805490c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-311fed2871f52784174f0792",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "outputSha256": "e4329639675ead0da5051e08f1a25a8c363f21a98cac99d92a17afd8dd2af47e",
+      "dependencyDigests": {},
+      "notes": "Actor corrected from applicant to permit-granting authority (MAJOR resolved).",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-f8f2ee0f-bfc9-46d6-ad1c-09fd3e149665",
+      "inputSha256": "ae296caaa51014348ee0439529ceff8271d92cae15f5f573a9c1abfeca1d5ae7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/relationships",
+          "explanation": "[run-lr5-opus-n31-h-a f1] The record is an exception (reuse of an acknowledged note) to the duty in lk-d29c1a7d-ca66-41bd-9c57-61958c5a0ce6 and names it only in limitations; there is no relationship edge binding that record's digest.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an EXCEPTION_TO relationship to lk-d29c1a7d-ca66-41bd-9c57-61958c5a0ce6 with evidence e1.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added EXCEPTION_TO lk-d29c1a7d with evidence e1: same article and version 1455665, the fifth paragraph lets the applicant submit an already acknowledged note instead of drawing up a new one.",
+          "resolutionEvidence": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[run-lr5-opus-n31-h-b f1] The title and the version limitation call the reuse rule 'art. 5.4.1, fourth paragraph'. The archived Codex text (legal-sources JSON, ArtikelVersies/182 and ToekomstigeArtikelVersies/2) separates paragraphs by blank lines: the third paragraph is the exemption list (confirmed by 'In het derde lid wordt verstaan'), the fourth is 'De Vlaamse Regering kan de nadere regels voor deze vrijstellingen bepalen.', and the reuse rule is the fifth paragraph. The quotes themselves are exact.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace 'fourth paragraph' with 'fifth paragraph' in the title and in the version limitation.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified: reuse rule is the fifth paragraph (blank-line breaks in ArtikelVersies/182; 'In het derde lid' confirms the third). Title and version limitation corrected.",
+          "resolutionEvidence": ["e1", "p-1d887400c37a314050e1a07d"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[run-lr5-opus-n31-h-b f2] The limitation says the archive does not show section and subsection headings so 'onderafdeling 7' could not be confirmed. The archived JSON (legal-sources/flemish-heritage-decree-2013.json) does carry the heading 'Onderafdeling 7 Procedure bij de onmogelijkheid of de onwenselijkheid om voorafgaand aan het aanvragen van de vergunning een archeologisch vooronderzoek met ingreep in de bodem uit te voeren', containing arts. 5.4.12 to 5.4.19 (not 5.4.12 to 5.4.17 as guessed).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State that subsection 7 (procedure where preliminary research with soil intervention before the application is impossible or undesirable) comprises arts. 5.4.12 to 5.4.19 in the archived Codex structure.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Verified in the archived JSON table of contents: Onderafdeling 7 'Procedure bij de onmogelijkheid of de onwenselijkheid ...' of Afdeling 4 holds arts. 5.4.12 to 5.4.19. Limitation rewritten accordingly.",
+          "resolutionEvidence": ["e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d887400c37a314050e1a07d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb84cc4a554a6b08d51e4faa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e262affa7c0a5adcb7319a23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf818ff501e3fafd31dd7e68",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "outputSha256": "77c55910bd20b62745f30a4aa74fae60dae627666f2ee5984229a0ea9bb06af5",
+      "dependencyDigests": {
+        "lk-d29c1a7d-ca66-41bd-9c57-61958c5a0ce6": "201bcab02da706e65102141caf9f915486762d22ee7c013ac91e931a18745512"
+      },
+      "notes": "Fifth paragraph; subsection 7 = arts. 5.4.12-5.4.19 confirmed; EXCEPTION_TO lk-d29c1a7d added.",
+      "changeKind": "NON_MATERIAL"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 22.8,
+      "detail": "run by the improver after editing; exit 0, warnings only"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.1,
+      "detail": "6329 records, 243 edges: 0 errors, 3 warnings, 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

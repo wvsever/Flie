@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0e623060e7cea53112593b0b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n31-fin2-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d747d0f444cb730cf226d019d5a53f0a0a350d9a",
+  "startedAt": "2026-12-11T16:56:35Z",
+  "completedAt": "2026-12-11T16:58:19Z",
+  "assigned": ["lk-d29c1a7d-ca66-41bd-9c57-61958c5a0ce6"],
+  "items": [
+    {
+      "propositionId": "lk-d29c1a7d-ca66-41bd-9c57-61958c5a0ce6",
+      "inputSha256": "d543d2267d2b117d58c52a32efb024d67fa31950be46252af4c85389b6bbe841",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-bb84cc4a554a6b08d51e4faa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d887400c37a314050e1a07d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e262affa7c0a5adcb7319a23",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cbfb509860fc3fa49aebb6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-949e318595c906f4f5fefea2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3265583087cc27982e4b2f8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95941c6eabb820cc45d941a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9270579c13eed2df6674696",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-855eb990a7ed614d6472ab4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15112970e2b09bb85b733f6c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Inventory of archaeological zones and protected archaeological sites; agency GIS layers; municipal exemption regulations (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "d543d2267d2b117d58c52a32efb024d67fa31950be46252af4c85389b6bbe841",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies when a construction company is itself the applicant for an environmental permit for urban-planning acts in Flanders (developer, design-and-build); otherwise its client is the applicant.",
+        "blind": true
+      },
+      "notes": "Read art. 5.4.1 (v1455665) whole and compared line by line with future v1513604 (only 81->87 in exemption 6°); thresholds, AND/OR logic, nine exemptions, sixth-paragraph definition, GvtDecree 5.4.1, 5.4.1/1, 13.3.10 verified. Paragraph numbering (4th delegation, 5th reuse, 6th definition) correct. No open material finding."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 26.3,
+      "detail": "run once by the orchestrator at 6e174cb4c78aef12571b54bce14ba5d959bc8d13 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.9,
+      "detail": "run once by the orchestrator at 6e174cb4c78aef12571b54bce14ba5d959bc8d13 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

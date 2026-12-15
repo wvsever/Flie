@@ -1,0 +1,616 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-075ea369bc4c3fde84b06e6d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-075e-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1d69acce052f6e38e4627fe563cc1c7e3ec144aa",
+  "startedAt": "2026-12-12T00:04:38Z",
+  "completedAt": "2026-12-12T00:07:31Z",
+  "assigned": [
+    "lk-0499b346-2525-4783-ae2a-4d04875c6385",
+    "lk-0a89f633-336a-4599-b2ab-2599b32dfd97",
+    "lk-3e8f3086-0e98-48e7-98ab-28688888a67b",
+    "lk-7bae5884-aa12-4459-9f73-46528e5d138c",
+    "lk-ce9fe105-5271-4f7c-b52a-b0f0dda61673",
+    "lk-daeb792d-d8f6-474e-926a-1242fb43da41",
+    "lk-defe0d2e-0040-4152-9d5f-1f15b27f515a",
+    "lk-e5d9eab7-449f-447f-a8af-c59e57b88337",
+    "lk-e6ceefdf-35d3-486c-952b-56b2733a9568",
+    "lk-eb601678-d742-4ee6-b884-3bcf25dc8a11"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0499b346-2525-4783-ae2a-4d04875c6385",
+      "inputSha256": "3981f0619f34eff62e983dccee1e6966ac657a13054f60128deda473e82821a5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 31 § 3 (passage p-5a545146ec549bf21584f589, read in the bundle and full-context file) extends the same rights to data held in a computer system, in Belgium or abroad, that is not managed by the employer, its appointees, agents or the self-employed person, where the data are electronically accessible in Belgium from the supervised place. The record omits it although its own Flie note concerns cloud hosting, which is exactly the third-party-managed case; § 2 alone covers only storage location abroad.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Add a condition citing p-5a545146ec549bf21584f589: the rights also apply where the data sit in a system or device, in Belgium or abroad, not managed by the employer, appointees, agents or self-employed person, if electronically accessible in Belgium from the workplace or other supervised place. Mention § 4 (inspectors ensure integrity of collected data and equipment) as context.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 36 (translation into a national language) is a separate inspector power over all art. 28 data, not a condition of the art. 31 access duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Move the art. 36 translation power to a limitation or a separate record; describe § 2 as an extension of scope rather than a prerequisite.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e3e325e04964bd41b4c885f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c62e0e260c501edf0148dd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e70205fe247a97fd48f6f5ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a545146ec549bf21584f589",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3981f0619f34eff62e983dccee1e6966ac657a13054f60128deda473e82821a5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies are employers subject to social inspection under the Social Penal Code.",
+        "blind": true
+      },
+      "notes": "Quotes and § 1/§ 2 accurate; § 3 (systems not managed by the employer) missing."
+    },
+    {
+      "propositionId": "lk-0a89f633-336a-4599-b2ab-2599b32dfd97",
+      "inputSha256": "a1af9ff6945a91c0798ea4dad2bea211892985ee93c57aa3baf44661f080a276",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8f0ba0a56afcc8555a90cec9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba0b7898575514c197f7dc8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec24e2a6ade2ff4ff998d7c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1553893e052bafe2ceb0a38a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92b8b930523e52df4f1b5468",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b49010060ccb2e281a2222a5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a1af9ff6945a91c0798ea4dad2bea211892985ee93c57aa3baf44661f080a276",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The paragraph is not in force on the archived texts (entry into force tied to an undetermined royal decree), so it applies to no company today.",
+        "blind": true
+      },
+      "notes": "Verified arts. 22 and 24 of the Act of 15 January 2018; chapter 5 covers arts. 11-24 (chapter 4 is arts. 8-10). Not-in-force status correctly stated."
+    },
+    {
+      "propositionId": "lk-3e8f3086-0e98-48e7-98ab-28688888a67b",
+      "inputSha256": "6631ac0ee526a60e06d76bbf062ad266d10bab1316c2b9dd0c6f68991ca256ce",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 45 § 2 (ordering measures recommended by prevention advisers, or equivalent alternatives) is an independent power with its own trigger (employer did not take recommended measures and thereby breaches welfare rules). Placing it under 'conditions' of the § 1 power reads as a cumulative prerequisite for § 1 orders, which the text does not support.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e8", "e11", "e9"],
+          "proposedCorrection": "Split: one record for § 1 (organisational measures regarding the internal prevention service, endangerment trigger, term) and one for § 2 (recommended measures or equivalent alternatives, breach trigger, term).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Kind 'obligation' with inspectors as actor describes a discretionary power ('mogen bevelen'); the employer's duty arises only once an order is given.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Describe as an inspector power whose consequence is an employer duty to comply with the order within the set term.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "§ 3 (no internal service set up or no external service used) and § 4 (insurer or prevention-institute action plan after aggravated-risk accidents, inserted by the Act of 15 May 2024, in force 1 July 2024) are not mentioned; the title 'orders to take ... prevention measures' suggests the whole article.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Narrow the title to §§ 1-2 and note §§ 3-4 (passage p-a00b55500cef7f4a45f94d4e) as uncovered or cover them in separate records.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fb065cb3a6f50879a877b606",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89167555e318ddef9da461a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a00b55500cef7f4a45f94d4e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6631ac0ee526a60e06d76bbf062ad266d10bab1316c2b9dd0c6f68991ca256ce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies are employers subject to social inspection under the Social Penal Code.",
+        "blind": true
+      },
+      "notes": "Text accurate; §§ 1 and 2 are distinct powers bundled with § 2 as a condition."
+    },
+    {
+      "propositionId": "lk-7bae5884-aa12-4459-9f73-46528e5d138c",
+      "inputSha256": "b8769a75ed078f589c7e55d0bc975ff0f17b2e38c0bde214d4e30fd7cb566ed3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The guidance lists only two cases for entering inhabited rooms ('enkel'); binding art. 24 § 1 of the Code also allows access in flagrante delicto, at the occupant's request, on a call from the place and in case of fire or flood, and the warrant is issued by the investigating judge. Repeating the checklist's 'only' without noting the fuller statutory list overstates the restriction.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Add that the checklist's list is incomplete relative to art. 24 § 1 of the Social Penal Code, which governs.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The proces-verbaal for obstruction and the date discrepancy are not conditions; the checklist ties the PV to preventing access to the workplace, narrower than 'obstructing the check'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e10", "e11"],
+          "proposedCorrection": "Move the obstruction note to consequences/limitations with the checklist's wording (prevents access to the workplace) and the date note to limitations.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a9a29f98e15786be182af802",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40118a48c0d94df9b89f3f2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf172df9f62b1f56735e4528",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-073c66597db8ee58018adff7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b8769a75ed078f589c7e55d0bc975ff0f17b2e38c0bde214d4e30fd7cb566ed3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The SIOD checklist addresses the construction sector and on-site inspections of construction employers.",
+        "blind": true
+      },
+      "notes": "Guidance correctly labelled; date discrepancy correctly resolved (Code is the Act of 6 June 2010). Checked art. 23-24 of the Code in the archived PDF."
+    },
+    {
+      "propositionId": "lk-ce9fe105-5271-4f7c-b52a-b0f0dda61673",
+      "inputSha256": "31683c60e9961538237157f438244206e181a4e30c55c6085f477e099e01b966",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 3, 6° to 9° are definitions; the action 'Use the decree's defined coordination instruments' and the actor 'All parties ... (principal, managements, contractors, coordinator)' imply a duty on all parties that the cited definitions do not impose (only 7° names the coordinator, as keeper of the journal).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "State the action as defining the four instruments and refer to the operative articles for who must draw up, keep or hand them over; drop the unsupported actor list.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-88ce35842f9d6692666c258e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d7c36e1fae7b94acc23d946",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f77171c3a75f2a18bd8f873",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "31683c60e9961538237157f438244206e181a4e30c55c6085f477e099e01b966",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 25 January 2001 governs temporary or mobile construction sites, the core activity of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Definitions accurately rendered."
+    },
+    {
+      "propositionId": "lk-daeb792d-d8f6-474e-926a-1242fb43da41",
+      "inputSha256": "48630bde221c75a004fb5d226bcd715a95f28a28d367a58621a877d62bbf7c3a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Three independent annex III, part B, section II requirements (item 2 energy installations and overhead lines, item 3 adverse weather, item 10 excavations and earthworks) are combined, and items 2, 3 and 10.c-d are placed under 'conditions' of the earthworks action although they are separate duties, not prerequisites. This misstates the logic and mixes independently amendable requirements.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e12", "e7", "e10"],
+          "proposedCorrection": "Split into separate records for item 2 (energy distribution and overhead lines), item 3 (weather) and item 10 (excavations; 10.a-d as parts of the action), each keeping the art. 50 framing that annex III applies unless specific or stricter rules exist.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Item 2.c, third sentence, is omitted: where vehicles must pass under power lines, warnings and protection beneath the lines are required.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the vehicles-under-power-lines requirement in the item 2 record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6edb3788e87485e275df4164",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-458f8b9a502300f9070207db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa36f16447307b86d6f1f33a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "48630bde221c75a004fb5d226bcd715a95f28a28d367a58621a877d62bbf7c3a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 25 January 2001 governs temporary or mobile construction sites, the core activity of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Wording accurate; composite of three distinct site requirements."
+    },
+    {
+      "propositionId": "lk-defe0d2e-0040-4152-9d5f-1f15b27f515a",
+      "inputSha256": "08db9435fc197c4b7af285be355cdb86661f13601af5a96450eed1c716949d3f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The Justel 'toekomstig recht' version of art. 29 adds that a principal that is a contracting authority under the public procurement act of 15 June 2006 may choose between a safety and health plan under art. 28 and the written agreement (RD 15 July 2011 art. 158, entry into force 1 July 2013 for contracts published or invited from that date). The record states the written agreement as the only route for section II § 3 sites without noting this option or its uncertain status.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11"],
+          "proposedCorrection": "Add an exception or limitation: for public contracting-authority principals, art. 29 last paragraph (shown by Justel as future law, application from 1 July 2013 for certain public contracts) allows a simplified plan instead of the written agreement; status not verified.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dd0c419931ba278b48d23e00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88f22802df89078f9b211037",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3677a48c5e8bf95089ed9bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d8d65b4f6f5ff751cf52588",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-283b4c50158b9588e1124213",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03ac2b16bda7c29c69602a4a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal decree of 15 July 2011 (public procurement), art. 158: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "08db9435fc197c4b7af285be355cdb86661f13601af5a96450eed1c716949d3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 25 January 2001 governs temporary or mobile construction sites, the core activity of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Thresholds (more than 30 working days and more than 20 workers, or more than 500 man-days) and related-works rule verified."
+    },
+    {
+      "propositionId": "lk-e5d9eab7-449f-447f-a8af-c59e57b88337",
+      "inputSha256": "51dd208fcd746f50a3fc6827ef8affc34b7d65b02c1aeb4f43eef0aa5507f116",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0c7d82b1610b5e55622f4b02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cd18be837c0324bcaffcc77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-924ca04c8059d3f6b78bc6a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d8ef1a82ce644a9fe965346",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "51dd208fcd746f50a3fc6827ef8affc34b7d65b02c1aeb4f43eef0aa5507f116",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 25 January 2001 governs temporary or mobile construction sites, the core activity of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Arts. 4, 4bis, 4ter accurate; annex V list (bridges, tunnels, viaducts, aqueducts, water towers, towers, pylons, factory chimneys) checked in the archived PDF. Instrument-wide exclusions of art. 2 § 2 apply as usual."
+    },
+    {
+      "propositionId": "lk-e6ceefdf-35d3-486c-952b-56b2733a9568",
+      "inputSha256": "44bb960dce52a6b056210b148c3bd362326bfd0edede041278139a963d7d9e84",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 58 § 8 (passage p-c558bdb11bcb0778b10aa0a2, in the bundle) equates with the level A specific course persons who completed an architect training integrating all final attainment targets of annex IV, part B, section I, closed by an exam verifying them. This alternative route to the art. 58 § 1 proof is omitted, so the record's 'proof of one of three' understates who qualifies.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e18", "e8"],
+          "proposedCorrection": "Add an exception citing p-c558bdb11bcb0778b10aa0a2: architects whose training integrated all annex IV part B section I targets and was closed by an exam verifying them are treated as having completed the level A specific course.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The specific exam (3°) is also level A or B according to whether a coordination structure is required; the level A course admits only holders of art. 56 § 1, 1° diplomas; and for candidates whose experience is limited to art. 60 works the course certificate carries that restriction. None is stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e21", "e11", "e14"],
+          "proposedCorrection": "Add the level A/B split of the exam, the level A admission restriction and the art. 60 restriction recorded on the certificate.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36c7df92215318a0b2340204",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df8652ef41956138a4bb6fbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0fbf915404554cdec1ae1218",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60684b45f8974e2452cc1a65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5aae59c4d5fe83dc6b8132c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92952d5002751089d8aee3b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ed07ca00a39d36340bd96da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50830b2bd800c31dfcc1a8db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e7bbdad53f129b938f3c216",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6b91f0492a224ec7ee81bcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cb2071bf41fe9e9ee327f83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c558bdb11bcb0778b10aa0a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-207fa7f94e3ae5553902f13a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0cd93b461a2ff5fb15e5c8d6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "44bb960dce52a6b056210b148c3bd362326bfd0edede041278139a963d7d9e84",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 25 January 2001 governs temporary or mobile construction sites, the core activity of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Years, hours and levels verified; architect equivalence of art. 58 § 8 missing."
+    },
+    {
+      "propositionId": "lk-eb601678-d742-4ee6-b884-3bcf25dc8a11",
+      "inputSha256": "74a668273eb864073320678090fe341f2b24c5a6a1e8abfb54fa02bfd332eed3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8223994ab218d6a347a74ffe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5276170001d49793ec39ac4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82e001d2f840f07d46047a4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2508d05341e3fad7107fc743",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "74a668273eb864073320678090fe341f2b24c5a6a1e8abfb54fa02bfd332eed3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 25 January 2001 governs temporary or mobile construction sites, the core activity of a Belgian construction company.",
+        "blind": true
+      },
+      "notes": "Arts. 4sexies and 11 rendered accurately, including the section II-only written-notice task and section III handover recording; parallel section II/III lists justify one record."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 21.8,
+      "detail": "run once by the orchestrator at 1d69acce052f6e38e4627fe563cc1c7e3ec144aa for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.3,
+      "detail": "run once by the orchestrator at 1d69acce052f6e38e4627fe563cc1c7e3ec144aa for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

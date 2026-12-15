@@ -47,12 +47,22 @@ import { personDuties, type PersonDuties } from './compliance-summary';
         </ul>
         <p class="small muted">{{ i18n.t('personDuties.fromAssignments') }}</p>
       }
+      @if (ciawRequired()) {
+        <p class="small muted">{{ i18n.t('personDuties.ciawOwnDuty') }}</p>
+      }
     </details>
   `,
 })
 export class CompliancePeople {
   protected readonly i18n = inject(I18n);
   readonly people = input.required<readonly PersonOnSite[]>();
+  /**
+   * Whether the company must register this site's people in CIAW today. Each person then also
+   * has a duty of their own (Welfare Act art. 31sexies, § 1, as the Act of 8 December 2013,
+   * art. 11, inserted it, until 31 December 2026; not where registration is made elsewhere than
+   * on the site, § 3). Flie asks workers for no CIAW step, so only the office pages say so.
+   */
+  readonly ciawRequired = input(false);
 
   protected duties(person: PersonOnSite): PersonDuties {
     return personDuties(person.evaluations);

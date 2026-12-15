@@ -1,0 +1,650 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-be5de4aa4ac3489be94f71a4",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n14-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "6116d1f246597c9e8faf3d8eaa566d982825864f",
+  "startedAt": "2026-12-11T01:21:11Z",
+  "completedAt": "2026-12-11T01:24:29Z",
+  "assigned": [
+    "lk-2108465c-10de-45e1-abc4-a21d1b6161dc",
+    "lk-3b3d3879-f11b-4cae-9537-3b8110b1e1c6",
+    "lk-73b1e560-7bba-4836-b040-ffed7e2669cb",
+    "lk-764001e2-cfd2-473a-a933-8f079270ef98",
+    "lk-839c9a72-6a92-4c64-995f-db19ae4c18dd",
+    "lk-c488298d-5570-48e2-bc30-45b080afd54f",
+    "lk-db28f869-44f3-4ffa-ac97-b79c43071bfc",
+    "lk-deca7c41-a81c-4364-8a62-6d92a942a210",
+    "lk-e4957e58-817e-4dd6-b01e-abfd13b62785",
+    "lk-fec6f464-94fa-46a3-8f54-d68ac4831b5a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2108465c-10de-45e1-abc4-a21d1b6161dc",
+      "inputSha256": "f19a94d6da9612822b26d56f0782f1d4e391ec6c8bc72568ebde3d0f338a8599",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "For large enterprises (chapter 3, 'openbare gerechtelijke reorganisatie door een collectief akkoord toepasselijk op de grote ondernemingen'), art. XX.83/11 § 6 repeats the duty to inform the employee representatives of art. XX.74/1, third paragraph. The condition mentions only art. XX.83/8 and XX.83/4. Art. XX.66/1 also confirms that the chapter holding XX.74/1 and XX.77 applies only to debtors other than those of art. XX.83/1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add art. XX.83/11 § 6 (information duty in the large-enterprise chapter) and art. XX.66/1 (scope split) as evidence and mention them in the third condition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c2271c5d542349bab606b274",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bcae0f8d44af6627a0f9d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1230ed42d83cfa2f87e4ff4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c826efdb30dd847471766429",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c4dde5aca5a5cf61769dc60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f10372c54b62a55510fe84e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7b123ae96304aa56d4040ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07b0c1b38e7429f2720932e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e1386d6baaf569648a14bb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3ecf84fde57066cd9d68642",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Code of Economic Law art. XX.83/1 thresholds (in archive, not quoted)",
+        "Collective dismissal rules in employment law (not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "f19a94d6da9612822b26d56f0782f1d4e391ec6c8bc72568ebde3d0f338a8599",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Belgian enterprise, including a construction company, that is in judicial reorganisation by collective agreement and needs a smaller wage bill.",
+        "blind": true
+      },
+      "notes": "Text of XX.74/1, XX.77 § 7, XX.83/4 § 2 7° c)-d) and XX.83/8 matches the quotes and translation; one minor completeness edit."
+    },
+    {
+      "propositionId": "lk-3b3d3879-f11b-4cae-9537-3b8110b1e1c6",
+      "inputSha256": "713d3c28db6685f1bd5855611a25332e6667a6c831a4bd2638ae9ea49f0286b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The statement that the address replaces sending the student contract to the inspection rests only on the 2002 Report to the King. The binding basis is in the archive: Employment Contracts Act 1978, art. 125, third paragraph, exempts the employer who communicated the Dimona data (under art. 38 of the Act of 26 July 1996) from sending the copies (W 2002-02-21, in force 1 October 2001).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Cite employment-contracts-act-1978 art. 125, third paragraph, as operative evidence for the exemption and keep the report as context.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation 'Operative art. 7 (current wording) not in the package and not read' contradicts the later second-reader note and the e3-e5 evidence from operative art. 7.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Delete or rewrite the stale limitation.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8cd62201e494caf667eca4e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98327094f52e4ba9f19b720b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32343b9ac5a45ae8f23be148",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64104650f21c35c487e74712",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1b07d6d360e4e5b819fcb8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fb209e0e3006eae1a6e01b1e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 28 November 1969 art. 17bis (student hours)",
+        "Amendments to the Dimona decree after 31 March 2022"
+      ],
+      "attestation": {
+        "propositionSha256": "713d3c28db6685f1bd5855611a25332e6667a6c831a4bd2638ae9ea49f0286b9",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that hires students under title VII of the Employment Contracts Act declares them in Dimona.",
+        "blind": true
+      },
+      "notes": "Art. 7 data correctly stated; kind 'definition' is loose but harmless."
+    },
+    {
+      "propositionId": "lk-73b1e560-7bba-4836-b040-ffed7e2669cb",
+      "inputSha256": "991cb23ce1edd182170b20d908d6988ea32d37269623d50644aec060f98aac7a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3279475c267de8638d7e6b0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36cadf589131f2f9fab1d2ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-416033577be867e70ff52c00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8efb5544403bf2965410e7ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23ee406f7dfdf156c4475a1a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Amendments to the Dimona decree after 31 March 2022"],
+      "attestation": {
+        "propositionSha256": "991cb23ce1edd182170b20d908d6988ea32d37269623d50644aec060f98aac7a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 9sexies is worded generally and applies to every employer filing a Dimona, including construction employers.",
+        "blind": true
+      },
+      "notes": "Quotes, modality (may) and both deadlines match art. 9sexies; art. 9quater basis correct."
+    },
+    {
+      "propositionId": "lk-764001e2-cfd2-473a-a933-8f079270ef98",
+      "inputSha256": "98205c96fcf621d232c207c5f4690c735dd6ea4208ff16165ad8698d87df79cb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action still opens with the 2002 exclusion list as if it qualified the obligation; operative art. 3 § 1 as archived keeps only point 2° (1° repealed by KB 2018-05-15, 3°-4° removed, 5°-6° removed by W 2018-12-21). The qualifier is present, so this is not misleading enough to be material, but the operative text should lead.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "proposedCorrection": "State the obligation with the current operative exclusion (art. 3 § 1, 2°) and move the 2002 list into a historical note.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation 'operative art. 3 (current wording) was not in the package' contradicts the second-reader note that arts. 1, 3, 7/2 and 13 were read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Delete or rewrite the stale limitation.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ceebf788a16547c797f1671e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f125515e82f072faaa76d961",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85480e90dbf748cb10295dcc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fca1c0633a17a2e1adde389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54f1db756e22d6cabebb690c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32293333ff4e353386df3bd8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2c80bb76d8701858e8d451f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-637d76a352a16fd09b16a8c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-383c723c1867d3d705485d7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-600810abf268859626c60a7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0bb6c7987a9c2e01262733d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb209e0e3006eae1a6e01b1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb5fed4974108b53302c68de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2065431f26a0d48fc7dde59",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 28 November 1969 arts. 16, 16bis, 17ter, 17quinquies, 17sexies and 18",
+        "Amendments to the Dimona decree after 31 March 2022"
+      ],
+      "attestation": {
+        "propositionSha256": "98205c96fcf621d232c207c5f4690c735dd6ea4208ff16165ad8698d87df79cb",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Dimona applies to all employers and employees, including construction employers; no operative exclusion in art. 3 § 1 covers construction workers.",
+        "blind": true
+      },
+      "notes": "The 2005/2006 end-date discrepancy for the horticulture/horeca exclusion is historical and changes no current behaviour."
+    },
+    {
+      "propositionId": "lk-839c9a72-6a92-4c64-995f-db19ae4c18dd",
+      "inputSha256": "82d6bead18f2f54d4329ea073aa280f063959d6484bd61074511b88707fd644d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-45118158c16774ab680d4ca8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afcc666280f409bcce311959",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-059f4452a729911af3bc6887",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-383c723c1867d3d705485d7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-600810abf268859626c60a7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0bb6c7987a9c2e01262733d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "82d6bead18f2f54d4329ea073aa280f063959d6484bd61074511b88707fd644d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Metadata of the Dimona decree that governs construction employers' declarations.",
+        "blind": true
+      },
+      "notes": "Title, publication date, consolidation date and art. 13 match the archive."
+    },
+    {
+      "propositionId": "lk-c488298d-5570-48e2-bc30-45b080afd54f",
+      "inputSha256": "2683645aaf4a71534fdc5b2d8740c93eb59e35a7a3405913261dfb0f5b6b790d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The action says only that 'the King sets the deadline for extensions'; the King did so in art. 9quinquies (within eight hours after the initially declared end; until 8 a.m. next day when that end is between 20 and 24 h). The limitation also omits that the third paragraph covers student hours (art. 7, 4°), not only occasional workers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Cross-reference art. 9quinquies for the extension deadline and add student hours (art. 7, 4°) to the scope limitation; consider splitting the student-hours rule.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8c72551f8e1aff97d8e968c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8efb5544403bf2965410e7ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee406f7dfdf156c4475a1a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Act of 27 June 1969 art. 21, last paragraph"],
+      "attestation": {
+        "propositionSha256": "2683645aaf4a71534fdc5b2d8740c93eb59e35a7a3405913261dfb0f5b6b790d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 9ter covers hour-based data for occasional workers (arts. 5bis, 6, 6°, 7/1) and student hours (art. 7, 4°), not the ordinary Dimona of a PC 124 employer.",
+        "blind": true
+      },
+      "notes": "Quotes and modality correct."
+    },
+    {
+      "propositionId": "lk-db28f869-44f3-4ffa-ac97-b79c43071bfc",
+      "inputSha256": "8660fcd2a35f3830a8a3d63d7f86a3b5cde141eaf49e20399323ba9bed1b4f7b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7744be163d22f8d3dce2fd99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9add839c3a5e69398edb453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-383c723c1867d3d705485d7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ceebf788a16547c797f1671e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f125515e82f072faaa76d961",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85480e90dbf748cb10295dcc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8660fcd2a35f3830a8a3d63d7f86a3b5cde141eaf49e20399323ba9bed1b4f7b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Enabling power over the Dimona scope and data that bind construction employers.",
+        "blind": true
+      },
+      "notes": "Art. 12ter matches; art. 3 § 2 repeats the scope power (not needed for correctness)."
+    },
+    {
+      "propositionId": "lk-deca7c41-a81c-4364-8a62-6d92a942a210",
+      "inputSha256": "4707766686823b6030ef3108f6d76c980d9872d38eead3c41e5816ebcb8d4b7d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception and the electronic filing rule cite only the 2002 Report to the King (e3, e4). Operative art. 9, second paragraph (already in passage p-d3c39f5d951b9639cf9a23fe) and art. 9bis § 1 state them in binding form.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add quotes from art. 9, second paragraph, and art. 9bis § 1 as evidence for the exception and the electronic filing.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2065431f26a0d48fc7dde59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3c39f5d951b9639cf9a23fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c72551f8e1aff97d8e968c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32343b9ac5a45ae8f23be148",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f73e2a1eea659b4830be85f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42f6d97c4543a8d4f272cd41",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Meaning of 'werkdag' for Saturdays (not defined in the decree)"],
+      "attestation": {
+        "propositionSha256": "4707766686823b6030ef3108f6d76c980d9872d38eead3c41e5816ebcb8d4b7d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every construction employer must declare the exit of an employee in Dimona.",
+        "blind": true
+      },
+      "notes": "Deadline and content of the exit declaration match operative art. 9."
+    },
+    {
+      "propositionId": "lk-e4957e58-817e-4dd6-b01e-abfd13b62785",
+      "inputSha256": "8cbe12d6d74473698c1c7727c947d02379adeb82cd4bceb270f5172057b835f6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Operative art. 5 (2006 version) names the employer under the Joint Committee for construction without the words 'for their manual workers'; that restriction comes from the 2002 report on the original art. 5. It matches PC 124's competence over manual workers in practice, but the basis should be stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Base the actor on operative art. 5 and explain that the restriction to manual workers follows from PC 124's scope, citing the report only as context.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-207bd2b3a680052df7190ed8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cd62201e494caf667eca4e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98327094f52e4ba9f19b720b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-637d76a352a16fd09b16a8c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9da2fa795c9dced0061bb348",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05e73db9aed7743d13a7601d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 25 November 1991 on unemployment, art. 137 § 4",
+        "Royal decree of 28 November 1969, art. 4"
+      ],
+      "attestation": {
+        "propositionSha256": "8cbe12d6d74473698c1c7727c947d02379adeb82cd4bceb270f5172057b835f6",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Directly applies to employers under the Joint Committee for construction (PC 124).",
+        "blind": true
+      },
+      "notes": "Data items and in-force date correct."
+    },
+    {
+      "propositionId": "lk-fec6f464-94fa-46a3-8f54-d68ac4831b5a",
+      "inputSha256": "dab5ad0b3bc91f4a835579d3d07e1ce3328e3934147e9a9ab220f6726494e24a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cb5fed4974108b53302c68de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2065431f26a0d48fc7dde59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3c39f5d951b9639cf9a23fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98327094f52e4ba9f19b720b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32343b9ac5a45ae8f23be148",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f73e2a1eea659b4830be85f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df488782640fee1bf1dbb84f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6c1e111815a9cc647d72a4f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a7c4230f3c9646a2f203401",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Amendments to the Dimona decree after 31 March 2022"],
+      "attestation": {
+        "propositionSha256": "dab5ad0b3bc91f4a835579d3d07e1ce3328e3934147e9a9ab220f6726494e24a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every construction employer must file the Dimona entry declaration before work starts.",
+        "blind": true
+      },
+      "notes": "Arts. 8 and 10 match; Flie limitation (no check-in as Dimona) is correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18,
+      "detail": "exit 0; 6217 propositions, warnings only"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6217 records, 0 errors, 1 warning (unrelated DEPENDENCY_ON_INACTIVE)"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

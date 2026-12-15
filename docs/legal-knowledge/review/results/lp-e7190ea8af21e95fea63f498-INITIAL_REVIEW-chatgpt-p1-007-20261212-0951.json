@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e7190ea8af21e95fea63f498",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-007-20261212-0951"
+  },
+  "baseCommit": "11e940c1c67dac2d8731b0578f562756e192fddb",
+  "startedAt": "2026-12-14T13:57:49Z",
+  "completedAt": "2026-12-14T13:57:50Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-reach-regulation-1907-2006",
+      "sourceSha256": "182c33ea9dde31f807023b41b65e428e70ed9aa8b7c911bda8152e7b71c5f093"
+    }
+  ],
+  "assigned": [
+    "lk-ea7b0dc8-230e-45c1-bc60-2372517faf32",
+    "lk-ed299e8f-9a50-4bc3-b6f9-647f0e92e55c",
+    "lk-f3ed4130-874d-4c12-8d90-37a0caef1c3e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-f3ed4130-874d-4c12-8d90-37a0caef1c3e",
+      "inputSha256": "2f0da6c5eb1aaf978cd6e61fd84dd685d106559ca62af6a940c00a2b7e8df0c1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Article 31(9)(a) triggers revision as soon as information that MAY affect risk-management measures or new hazard information is available. The current 'affecting' wording narrows the statutory trigger.",
+          "proposedCorrection": "Restore potential impact and availability trigger; preserve prompt update and other alternatives.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Article 31(9) requires the registration number in updates after registration and separately requires delivery of a dated revision to prior recipients supplied within the preceding twelve months. The record leaves this context unspecified.",
+          "proposedCorrection": "Add registration number to update content with evidence. Explicitly document distinct redistribution duty and recipient lookback in context; do not compound separate duties or treat twelve months as an update grace period.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c104dc3a25c3c7fa91c1b676",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3322fd2f0a6771672b0a6645",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "unreadSources": [
+        "Full Title IV general scope and complete current amendment chain not verified; findings are confined to the archived Article 31/32 wording, corroborated for the update obligation by the EUR-Lex 17 December 2022 consolidation."
+      ],
+      "notes": "Targeted non-blind review; no independent PASS or readiness assertion. Prior legacy review was seen in this session."
+    },
+    {
+      "propositionId": "lk-ea7b0dc8-230e-45c1-bc60-2372517faf32",
+      "inputSha256": "357bb967570882d68546eebfd9fe6225048783703b46e126419064dc5e21d4f3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Article 32(2) applies to all paragraph 1 information, including (c)-(d): free on paper or electronically no later than first delivery after 1 June 2007. Empty timing omits the enforceable deadline.",
+          "proposedCorrection": "Add the first-delivery timing and free paper/electronic format with exact evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Article 32(1)(d) explicitly includes the specific conditions resulting from Annex XI section 3; the current action does not represent that inclusion.",
+          "proposedCorrection": "Clarify the scope, retain the (c)-(d) focus and identify Article 32(3) as a distinct update/distribution duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-87a45f3b3b6510e099eb0a9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb2becad2c0a1f877a0eb532",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3322fd2f0a6771672b0a6645",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8"],
+      "unreadSources": [
+        "Full Title IV general scope and complete current amendment chain not verified; findings are confined to the archived Article 31/32 wording, corroborated for the update obligation by the EUR-Lex 17 December 2022 consolidation."
+      ],
+      "notes": "Targeted non-blind review; no independent PASS or readiness assertion. Prior legacy review was seen in this session."
+    }
+  ],
+  "blocked": [
+    {
+      "propositionId": "lk-ed299e8f-9a50-4bc3-b6f9-647f0e92e55c",
+      "inputSha256": "1ae2c3a6c2d8152843ce6ae45308aa458ad10ae6b7776855f7d583ca8faf5732",
+      "reason": "Archived Article 31(8) supports the first-delivery date and free paper/electronic supply; no material defect established in that scoped timing claim. Full Title IV exclusions and request-only timing interaction not fully verified, so no PASS claimed."
+    }
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 9102c3caaacc5dc7ec092fd02d690147dc161881",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 7.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 9102c3caaacc5dc7ec092fd02d690147dc161881",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.2
+    }
+  ],
+  "notes": "Targeted follow-up to merged P1-007 SDS findings. Current digests revalidated against main in fr-66c28fe3-b4ef-4efb-925a-c51b03799585. Two candidate corrections are separately validated; no edits to authoritative propositions or self-approval. Distinct distribution obligations identified as coverage gaps, not automatically generated or approved."
+}

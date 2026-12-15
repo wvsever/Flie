@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-09e26db0-f0bc-462c-b461-385608a7dcd6",
+  "kind": "deadline",
+  "title": "Monthly publication of withholding statuses on the Friday after the last Thursday",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-7e97c5d518e9031e741e504a",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Maandelijkse publicatie: de statuten van ondernemingen worden maandelijks bijgewerkt. Dit gebeurt op elke vrijdag na de laatste donderdag van de maand."
+    },
+    {
+      "id": "e2",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-3facccfc250e8073957717a1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De databank wordt maandelijks bijgewerkt op elke vrijdag die volgt op de laatste donderdag van de maand."
+    },
+    {
+      "id": "e3",
+      "sourceId": "rsz-withholding-faq-invoice",
+      "sourceSha256": "57a933b6954ad21f90af04d3c4764f614362582b4efd25f5b1df9b8191696849",
+      "passageId": "p-3facccfc250e8073957717a1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een groen statuut (in orde) blijft geldig tot de volgende bijwerking."
+    },
+    {
+      "id": "e4",
+      "sourceId": "rsz-withholding-overview",
+      "sourceSha256": "40cc844cbb65d62a8c22ab9867e23c4da505acc1fdc073ee6c7d4035c8f18600",
+      "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De bijwerking en de publicatie van het statuut van de verplichting tot inhouding op facturen voor sociale en fiscale schulden voor de maand december 2026 zullen plaatsvinden op 1 januari 2027."
+    }
+  ],
+  "actor": {
+    "text": "RSZ (database behind checkinhoudingsplicht.be).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Updates and publishes undertakings' withholding statuses monthly.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Each Friday following the last Thursday of the month; green status valid until the next update. RSZ's overview page announces the December 2026 update and publication on 1 January 2027, which is the Friday after the last Thursday of December 2026 (31 December 2026), so the ordinary rule applies on a public holiday.",
+      "evidenceIds": ["e1", "e2", "e3", "e4"]
+    }
+  ],
+  "quantities": [],
+  "limitations": [
+    "Source is an archived RSZ guidance web page (INSTRUCTION), not legislation; verify against the authentic, currently consolidated text of art. 30bis/30ter of the Act of 27 June 1969, arts. 53-59 of the Recovery Code of 13 April 2019 and art. 15/1 of royal decree no. 38 of 27 July 1967, and their effective dates.",
+    "RSZ's overview page (rsz-withholding-overview, p-d1e19cd9b3e9dc0a6018bc3e, INSTRUCTION) confirms the December 2026 update on 1 January 2027 (e4); 31 December 2026 is the last Thursday of December, so this is the ordinary rule, not an exception. No legal text read sets the publication day.",
+    "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing.",
+    "LR5 improvement 2026-12-11: the stale note that the December 2026 date was 'not in the assigned passages' and 'moves' the update is replaced: the date is archived (e4) and follows the ordinary Friday-after-the-last-Thursday rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-royal-decree-no-38-and-rsz-withholding-guidance"
+    }
+  ],
+  "review": null
+}

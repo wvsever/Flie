@@ -1,0 +1,523 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-498c157968d8639d3c4cb02d",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w2p12-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c170cb73938953165a03cd68775eeb1c3c2dd2d3",
+  "startedAt": "2026-12-11T22:54:43Z",
+  "completedAt": "2026-12-11T22:56:54Z",
+  "assigned": [
+    "lk-41b4413e-b2e0-4eb6-988c-dd250bb86702",
+    "lk-4a87503f-a2c6-45c5-a806-049693287cd9",
+    "lk-4d073ff5-da6b-4c99-aa0b-4e2d1675767e",
+    "lk-4e5334ab-3fe6-4d9b-9f5a-209252f9260a",
+    "lk-504ab0db-b3cd-4992-a3ab-babb82100402",
+    "lk-5a9b2e15-d768-4124-95d3-d6ce682831ea",
+    "lk-60c39269-9105-4655-8fa2-7c9115176ab7",
+    "lk-62bd095c-85dd-47b5-8420-9925fd0d1aea",
+    "lk-66fc0ac5-4368-4838-9533-0a2cf8de4f7b",
+    "lk-692207fa-08c8-4c5a-810c-3b04242065c2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-41b4413e-b2e0-4eb6-988c-dd250bb86702",
+      "inputSha256": "40f5bf410112f3acc770c414cc0742d40c744717c846a8f1e5eaaa806fbd3a77",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 119.9 displaces art. 31 § 2, first and second paragraphs, for homeworkers and makes a certificate always due within two working days. Art. 31 § 2/1 (twice a year no certificate for the first day of incapacity, in force 28 November 2022, 'twice' from 1 January 2026) derogates from art. 31 § 2, second and third paragraphs, not from art. 119.9, so whether the first-day exemption reaches homeworkers is unresolved on the text (art. 119.2 applies the general rules only where Title VI does not derogate). The record's limitation still says art. 31 was not read although it is now in the context.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation: art. 31 § 2/1 first-day exemption derogates only from art. 31 § 2; its application to homeworkers under art. 119.9 is not settled by the text and is left unknown. Drop the statement that art. 31 was not read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91c08314f3d6bf195d33da22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8def1398d6ac545da0060126",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c58bedfbb236ee45cc052851",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ccaa28238a67ee0cf50909a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d98cca7e5a7e61bf7682dd8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc76265c08c8e65ebb78476e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "40f5bf410112f3acc770c414cc0742d40c744717c846a8f1e5eaaa806fbd3a77",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Belgian employer of homeworkers under Title VI not covered by the NAR telework agreement; rare in construction but not excluded.",
+        "blind": true
+      },
+      "notes": "Art. 119.9 quotes, force-majeure, CAO/work-rules derogation and the art. 119.1 § 2 telework exclusion verified against the archived text. Minor: interplay with art. 31 § 2/1 (first-day certificate exemption) not addressed."
+    },
+    {
+      "propositionId": "lk-4a87503f-a2c6-45c5-a806-049693287cd9",
+      "inputSha256": "55d43585de9d1fcbae4006354d01ce73ca3decb3007ef8cfbc461d04999d899a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 11quater, inserted by the Act of 20 March 2023 (in force 8 May 2023) and expressly 'onverminderd' art. 11ter, limits the total duration of an uninterrupted succession of one or more fixed-term or specific-work contracts AND one or more replacement contracts to two years; beyond that the contract is open-ended. Paragraph 2 disregards once a replacement contract following justified successive fixed-term contracts (art. 10), with an absolute cap of three years. The record states the two-year cap only for replacement contracts alone and successive replacement contracts, so a company chaining fixed-term contracts with a replacement contract would wrongly believe a fresh two years is available.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e6"],
+          "proposedCorrection": "Add art. 11quater (passage p-39e2e9df92a433190e7978c6) as evidence and a quantity: an uninterrupted chain mixing fixed-term/specific-work contracts and replacement contracts may not exceed two years in total, otherwise open-ended terms apply; once, a replacement contract following justified successive fixed-term contracts is disregarded, but the whole chain may not exceed three years. Link or create the art. 11quater record.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 11ter § 2 (replacing a person under a statutory public-law regime who does not or only part-time exercises the office) and § 3 (replacing, for the hours not worked, an incapacitated worker doing adapted work under art. 31/1, in force 15 February 2018) extend the same derogation beyond a suspended contract; the record does not mention them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention §§ 2 and 3 as further cases where the § 1 regime applies, or state that the record covers § 1 only.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f77167a08001748b66b18ced",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b909ef42984111f801179c22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39e2e9df92a433190e7978c6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "55d43585de9d1fcbae4006354d01ce73ca3decb3007ef8cfbc461d04999d899a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Employment Contracts Act applies to Belgian construction employers; the bad-weather exclusion is specifically relevant to PC 124.",
+        "blind": true
+      },
+      "notes": "Art. 11ter § 1 quotes verified. Misses art. 11quater (in force 8 May 2023), which caps mixed chains of fixed-term and replacement contracts at two years (once three years), and §§ 2-3."
+    },
+    {
+      "propositionId": "lk-4d073ff5-da6b-4c99-aa0b-4e2d1675767e",
+      "inputSha256": "0114ce44c1aa9b12969f80f5aa4b059feb04b0f715388df6f2a7497dc86f3def",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 11quater (in force 8 May 2023), 'onverminderd' art. 10bis, caps an uninterrupted chain that combines fixed-term and replacement contracts at two years (once three years). It does not change a pure fixed-term chain under art. 10bis but matters as soon as a replacement contract is added; the record does not mention it. The limitation that art. 10 was not read is stale: art. 10 is in the bundle context.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation or exception: when the chain also includes replacement contracts, art. 11quater limits the total to two years (once three years). Update the art. 10 limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-444497f8c536a59fe5c208af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ecfef1dc816c5105dbcf78a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01e2236eda6aa43a6844a5cb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0114ce44c1aa9b12969f80f5aa4b059feb04b0f715388df6f2a7497dc86f3def",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian employers concluding successive fixed-term contracts, including construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 10bis §§ 1-3 quotes and quantities verified. Minor: art. 11quater cumulative cap for chains mixing fixed-term and replacement contracts not linked; stale limitation says art. 10 not read."
+    },
+    {
+      "propositionId": "lk-4e5334ab-3fe6-4d9b-9f5a-209252f9260a",
+      "inputSha256": "615557faf04d4da8f0b899ecf6142d25387a918b312867bbec262737e34bb0d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e40b69505aba3fa2f9381171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b501366fff4b81727ff0aaee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4588adc6f6c492c1cfe8cb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f23e22860dc770fe9c88976",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 19 December 2025 (W 2025-12-19/20), arts. 40-41 and any transitional provision: not archived",
+        "Coordinated health insurance law of 14 July 1994, art. 100 § 2: not archived as read"
+      ],
+      "attestation": {
+        "propositionSha256": "615557faf04d4da8f0b899ecf6142d25387a918b312867bbec262737e34bb0d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Guaranteed-wage rules of arts. 52 and 73/1 apply to construction employers of workers and employees resuming adapted work.",
+        "blind": true
+      },
+      "notes": "Arts. 52 § 5 and 73/1 quotes and the 1 January 2026 amendment footnotes verified; no derogation found in the context. Transitional provisions of the 2025 Act not archived."
+    },
+    {
+      "propositionId": "lk-504ab0db-b3cd-4992-a3ab-babb82100402",
+      "inputSha256": "e2dc0162735f666a79c4a11faa6ad90cb96f8c295bf9622d6192d828a22418e8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b8d00c6820f4e740a4088899",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79d7e5f02b18b8787d0530d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd994e92c6b8e4c23f983959",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8bc7b51d1c3b2a050cdc2cdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fbf286b61b3b41a9aec17d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0046eb510e0efb9291f79a08",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Current indexed amount of the art. 104 threshold (annual Belgian Official Gazette notices after 2016): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "e2dc0162735f666a79c4a11faa6ad90cb96f8c295bf9622d6192d828a22418e8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Commercial-representative contracts (art. 4) are not typical construction employment; applies only if a company employs sales representatives.",
+        "blind": true
+      },
+      "notes": "Arts. 104 and 106 quotes verified; current indexed threshold correctly left unverified; art. 105 read."
+    },
+    {
+      "propositionId": "lk-5a9b2e15-d768-4124-95d3-d6ce682831ea",
+      "inputSha256": "823749dae936819714ee6e76d5fa73d5ef02775a92b31f924b83c403b479c5b8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 31/2, inserted by the Act of 17 July 2023 (in force 1 January 2024), provides that when incapacity occurs during a period of annual holiday the worker must inform the employer immediately of the residence address if not at home and, 'in afwijking van artikel 31, § 2, tweede lid, en § 2/1', always present a medical certificate (within a reasonable time in case of force majeure), and must ask by that time to keep holiday days. The record presents the certificate as due only when a CAO, work rules or the employer require it and the twice-yearly first-day exemption as unconditional; for incapacity during holiday both are wrong, which a company or Flie would act on.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e8"],
+          "proposedCorrection": "Add an exception citing art. 31/2 (passage p-d9f49dd33ecdedb93741bc29): during annual holiday the certificate is always required and the first-day exemption does not apply; the worker reports the stay address and, by the time of the certificate, asks to retain holiday days. Link or create the art. 31/2 record (lk-743f70c5-4d32-4360-8d6f-678420f71758 exists for it).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "When the first-day exemption is used, art. 31 § 2/1 requires the worker to tell the employer immediately at which address he stays that day unless it is his usual known residence; not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the address-notice condition to the first-day exemption.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e84e365305c5a137ed37b5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2400fd446a6de41f5c360b48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f8478b4d71842e23bc0c19b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b94c2313351d6a3e81d08133",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 19 December 2025 (W 2025-12-19/20), art. 33 and any transitional provision: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "823749dae936819714ee6e76d5fa73d5ef02775a92b31f924b83c403b479c5b8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 31 applies to all employees of Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "Art. 31 quotes verified. Misses art. 31/2 (in force 1 January 2024): incapacity during annual holiday always requires a certificate, overriding both the 'only if required or requested' rule and the first-day exemption."
+    },
+    {
+      "propositionId": "lk-60c39269-9105-4655-8fa2-7c9115176ab7",
+      "inputSha256": "1d4cb33d1a68fb5750c6a93f497cbefb6f36419267c6a00caa0eb674e8ef4228",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-716c1f815dffb732a083133e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35f0a8a41e4a3be370ccacd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a851ebcda6c7c46f0e521e57",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1d4cb33d1a68fb5750c6a93f497cbefb6f36419267c6a00caa0eb674e8ef4228",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any Belgian employer that took over an employee's mobile number, including construction companies.",
+        "blind": true
+      },
+      "notes": "Art. 21/1 quotes and entry into force verified; no derogation in the context."
+    },
+    {
+      "propositionId": "lk-62bd095c-85dd-47b5-8420-9925fd0d1aea",
+      "inputSha256": "be03bfc100c4a44cf6b3b31129a7b5cac9e6d2491f220aee72f96cd8d263301d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says 'Employer may recover guaranteed wage' without limiting it to manual workers, while the record covers only arts. 52 § 4 and 54 § 4. Art. 75 gives the same right for employees (arts. 70, 71 and 72) and also covers occupational disease; a reader of the title alone cannot tell the scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Say 'manual worker' in the title, or add art. 75 as evidence for employees.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e40b69505aba3fa2f9381171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69fcc97c862d58a29ee90970",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e03c260d8c67bd2376e3bd1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c14a7f48a2970b475137b222",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "be03bfc100c4a44cf6b3b31129a7b5cac9e6d2491f220aee72f96cd8d263301d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. 52 § 4 and 54 § 4 apply to construction employers of manual workers.",
+        "blind": true
+      },
+      "notes": "Quotes verified; art. 52 § 4 is limited to accidents and the record says so. Minor: the equivalent employee rule in art. 75 is not cross-referenced although the title is generic."
+    },
+    {
+      "propositionId": "lk-66fc0ac5-4368-4838-9533-0a2cf8de4f7b",
+      "inputSha256": "d03ec0bcdd9fe87008a4dc3b8a308cd5bb88ff1c6fe6c09a48b6f28b93277a19",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-45afdad22fd4bd8305d241e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7624e41109c28d34f01f6afb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f347f80fa509adfc5c59ed7e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d03ec0bcdd9fe87008a4dc3b8a308cd5bb88ff1c6fe6c09a48b6f28b93277a19",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Metadata record about the archived source; no obligation for a company.",
+        "blind": true
+      },
+      "notes": "Title, publication, entry-into-force and consolidation date quotes verified against the archived Justel header."
+    },
+    {
+      "propositionId": "lk-692207fa-08c8-4c5a-810c-3b04242065c2",
+      "inputSha256": "9d84defa2496129ab8fefdf3041cc888a463677e2066f62670e0e73d3823b356",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9c9e135144d2300a0293d37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e40b69505aba3fa2f9381171",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 28 November 1969, art. 17 (categories of occasional workers): not read"
+      ],
+      "attestation": {
+        "propositionSha256": "9d84defa2496129ab8fefdf3041cc888a463677e2066f62670e0e73d3823b356",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 52 guaranteed wage applies to construction employers of manual workers.",
+        "blind": true
+      },
+      "notes": "Art. 52 §§ 3 and 7 quotes verified; § 3 exclusions correctly limited to the art. 52 wage (not art. 54). Art. 17 RD 1969 categories not read and stated as such."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

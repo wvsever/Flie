@@ -1,0 +1,236 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-ca9b294ecdaa81bb710e3227",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Sonnet",
+    "sessionId": "run-lr5-sonnet-imp-ca9b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "94c3c60193145cbd2df05179babbd69e96ef919f",
+  "startedAt": "2026-12-10T20:20:25Z",
+  "completedAt": "2026-12-10T20:25:18Z",
+  "assigned": [
+    "lk-9c22cd0e-38b7-4367-9da8-55d17be233e9",
+    "lk-d9a1ce9e-c46f-4c04-8790-ca62ef18ec41",
+    "lk-042bdc67-3661-43d1-91a6-9181240af3f3",
+    "lk-6b343ada-a1a7-4358-a523-7771fcde12ce",
+    "lk-562d121f-11db-4a2f-a379-78edf53d6976",
+    "lk-17591583-30b3-45b8-9824-bdbf0c74d172"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9c22cd0e-38b7-4367-9da8-55d17be233e9",
+      "inputSha256": "56df212046455eea6999a37a2cb36d69df6bc492f6d2a2476a565e6d7a700a45",
+      "outputSha256": "ed9d0e38a3ddee074c358566fad4bf5689c45337a5607a703543ab96885ad763",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e1", "e8", "e7"],
+          "explanation": "[Opus a] Art. 7 § 3 literally says the CAO training is due when the foreign training does not meet § 2, OR proof is not submitted, OR 'een van de door artikel 6 ... voorziene gelijkstellingen niet kan worden ingeroepen' (deposited FR text: 'qu'une des dispenses prevues par l'article 6 ... ne peut etre invoquee'). The proposition adopts that literal OR as the operative logic ('i.e. or'). Read so, the training would be due whenever any single art. 6 ground is unavailable (every worker lacks some of the five grounds), and also where the foreign training fails § 2 although the worker meets another art. 6 ground. That contradicts art. 6, under which a worker who proves any one ground 'voldoet aan de verplichting', and § 1 (a valid VCA from another EU country is assimilated). The coherent reading with art. 6 is: the training is due within one month only when the foreign training is not assimilated under § 1 or § 2 (fails § 2 or no proof) AND no art. 6 ground can be invoked. A rule built from the current text would demand training from workers who are exempt. Improver: Both readings of art. 7 § 3 are now stated with the verbatim Dutch and French wording (e8, e13) next to art. 6 (e14): reading A (any one art. 6 equivalence missing triggers the training) and reading B (training only when no equivalence applies). The structure of arts. 6 and 7 is said to support reading B, but the record does not decide; a dated limitation says the interpretation is unresolved, that the company's administrator decides after consulting its own advisor (D-047877e9), and that no Flie behaviour depends on either reading.",
+          "proposedCorrection": "Keep the literal wording quoted, but state the trigger as: the foreign training is not assimilated (it does not meet § 2 or no proof is submitted) and none of the art. 6 equivalences can be invoked; add that this reading follows from art. 6 and § 1 and is an interpretation of an ambiguous drafting ('een van ... niet'), not the text itself. Remove 'i.e. or' as the governing logic. If an improver disagrees, record both readings and route to NEEDS_HUMAN rather than asserting the literal OR.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Both readings of art. 7 § 3 are now stated with the verbatim Dutch and French wording (e8, e13) next to art. 6 (e14): reading A (any one art. 6 equivalence missing triggers the training) and reading B (training only when no equivalence applies). The structure of arts. 6 and 7 is said to support reading B, but the record does not decide; a dated limitation says the interpretation is unresolved, that the company's administrator decides after consulting its own advisor (D-047877e9), and that no Flie behaviour depends on either reading.",
+          "resolutionEvidence": [
+            "e8",
+            "e13",
+            "e14",
+            "p-b14f8248f188cd10de314836",
+            "p-abb01d0f12b8298090ad777c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "missingSource": "pc124-basic-safety-cao-binding-2024-02-21 (CAO 14 September 2023 art. 4); pc124-safety-cao-binding-2026-09-03 (CAO 19 March 2026 arts. 3-5); royal-decree-2001-01-25 art. 50septies",
+          "explanation": "[Opus a] Art. 7 § 3 refers to the art. 6 equivalences, whose third indent (5 years' experience) the CAO of 14 September 2023 replaced from 15 April 2023 (5 years within 10 instead of 15 years); the limitation does not say so. The CAO of 19 March 2026 (in force 1 April 2026) only adds arts. 11/1-11/3 on refresher training and does not touch art. 7, so the 'not checked' note can be closed. Art. 50septies of the royal decree of 25 January 2001 (comparable training under another EU member state, for employers established there) is the statutory counterpart for foreign training and is not mentioned. Improver: Limitation updated with the 2023 amendment of art. 6 (5 years in the last 10, e15; transitional rule e16) and the 2026 decree's chapter IVbis (e17). Art. 50septies of the royal decree of 25 January 2001 was not archived for this record and stays out.",
+          "proposedCorrection": "In limitations: note the 2023 change to art. 6 (5 years within the last 10 years from 15 April 2023), record that the 2026 amendment leaves art. 7 unchanged, and point to art. 50septies of the royal decree of 25 January 2001 for posted workers of EU employers.",
+          "rootCause": "STALE_NOTE",
+          "resolution": "RESOLVED"
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b] The proposition reads art. 7 § 3 as three free-standing alternatives and states that training is required whenever 'one of the art. 6 equivalences cannot be invoked'. Art. 6 lists five alternative equivalences joined by 'of' (valid VCA certificate, Constructiv certificate, five years' experience, Constructiv-validated safety training, agency-work CAO art. 3); a worker meets the obligation with any one of them. Read literally as stated, nearly every foreign-trained worker lacks at least one of the five and would have to train, even with a valid VCA certificate assimilated under § 1 or training attested under § 2, which would empty §§ 1-2 and art. 6. The French text ('ou qu'une des dispenses prévues par l'article 6 de cette convention ne peut être invoquée') has the same wording, so the ambiguity is in the source. The systematic reading is that training is due when the foreign training is not assimilated under § 1 or § 2 (conditions or proof missing) and no art. 6 equivalence applies. Improver: Same as reviewer a: both readings and verbatim NL/FR wording recorded, the reviewer's reading B named as the one the structure supports but not adopted, limitation records the unresolved point; no behaviour set.",
+          "resolution": "BOUNDED",
+          "evidenceIds": ["e8", "e1", "e6"],
+          "proposedCorrection": "Rewrite /exceptions/0: 'If the foreign training is not assimilated (no valid VCA certificate with proof under § 1, or the § 2 content is not met or not attested, or proof is not submitted) and the worker cannot invoke any art. 6 equivalence, the worker must follow a CAO-compliant basic safety training under art. 4 or art. 5.' Add a limitation quoting the literal Dutch and French wording ('wanneer een van de door artikel 6 ... voorziene gelijkstellingen niet kan worden ingeroepen' / 'qu'une des dispenses prévues par l'article 6 ... ne peut être invoquée') and stating that the literal stand-alone reading would require training from any worker lacking a single art. 6 equivalence; Flie should show the duty as uncertain where the readings differ and never block.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Same as reviewer a: both readings and verbatim NL/FR wording recorded, the reviewer's reading B named as the one the structure supports but not adopted, limitation records the unresolved point; no behaviour set.",
+          "resolutionEvidence": [
+            "e8",
+            "e13",
+            "e14",
+            "p-b14f8248f188cd10de314836",
+            "p-abb01d0f12b8298090ad777c"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "[Opus b] The amendments were read: the CAO of 14 September 2023 (royal decree of 21 February 2024, in force 15 April 2023) does not change art. 7 but replaces the third art. 6 equivalence with 'five years' experience in the construction sector in the last 10 years' (formerly 15) and rewrites art. 8; the CAO of 19 March 2026 (royal decree of 3 September 2026, in force 1 April 2026) only adds arts. 11/1-11/3 (ten-yearly refresher) and does not change art. 7. Since § 3 refers to the art. 6 equivalences, the 10-year change matters and the limitation says the 2026 amendment was not checked. Improver: Limitation updated with verbatim evidence of the 2023 amendment (e15, e16) and the 2026 chapter IVbis addition (e17); whether the 2026 refresher duty also applies to art. 6 workers was not added because it was not verified against art. 11/1.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Update the limitation: neither amendment changes art. 7; the art. 6 experience equivalence is five years in the last ten years from 15 April 2023 (pc124-basic-safety-cao-binding-2024-02-21, art. 4); the 2026 refresher duty (art. 11/1) also applies to workers who met the obligation through art. 6.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [],
+      "notes": "Exception rewritten to state both readings; art. 6 amendment and 2026 chapter added as evidence; unresolved-interpretation limitation added; review set to null.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-d9a1ce9e-c46f-4c04-8790-ca62ef18ec41",
+      "inputSha256": "a89e8494e6c774ba4a07df2b8d81923ba96e88ac43c88a186ed000c0b1147c85",
+      "outputSha256": "5fbd6a9a4a0f1b290c8506b3288f73c80fb4a017bc42032074c0c55fcb824c41",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e7", "e8"],
+          "missingSource": "pc124-agency-work-binding-2015-10-26, art. 3 of the CAO of 4 December 2014 (passage p-502fe3da9537254ce449a857)",
+          "explanation": "[Opus a] The condition says that for a PC 124 user the agency worker 'must have followed the 16-hour safety training' of the CAO of 4 December 2014, and the limitation says that CAO was not read. It is archived with its binding royal decree of 26 October 2015. Art. 3 obliges the user to see to it that the agency worker can show an attest (veiligheidspas) of a safety training of at least 16 hours, programme and attest by Constructiv, and exempts agency workers who hold a Constructiv attest issued at the end of their apprenticeship, or have at least 5 years' construction experience in the last 15 years, or can prove a prior 'bouw' safety training. The FAQ omits these exemptions; the proposition relays the FAQ as the condition, so a rule built on it would require the training from exempt agency workers. Whether later PC 124 agreements amended art. 3 was not checked. Improver: Successor lk-17591583-30b3-45b8-9824-bdbf0c74d172 cites art. 3 of the CAO of 4 December 2014 (binding royal decree of 26 October 2015) with its three exemptions (end-of-apprenticeship attest, 5 years in the last 15 years, earlier construction safety training) as verbatim evidence; later amendments of art. 3 stay marked unchecked.",
+          "proposedCorrection": "Cite art. 3 of the CAO of 4 December 2014 (p-502fe3da9537254ce449a857) for the PC 124 user case: the user ensures the agency worker can show an attest of a safety training of at least 16 hours, unless the worker holds a Constructiv end-of-apprenticeship attest, has at least 5 years' construction experience in the last 15 years, or proves a prior construction safety training; mark that later amendments of art. 3 were not checked; keep the FAQ as guidance for the non-PC 124 user case.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Successor lk-17591583-30b3-45b8-9824-bdbf0c74d172 cites art. 3 of the CAO of 4 December 2014 (binding royal decree of 26 October 2015) with its three exemptions (end-of-apprenticeship attest, 5 years in the last 15 years, earlier construction safety training) as verbatim evidence; later amendments of art. 3 stay marked unchecked.",
+          "resolutionEvidence": ["p-502fe3da9537254ce449a857", "p-e699a9bfa05b207e91682a74"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b] One proposition carries at least five independently amendable rules with different actors and sources: interns and dual-learning pupils (assimilation, school VCA or curriculum exemption, observation-only interns), job students (exemption), agency workers with a non-PC 124 user (statutory basic safety training of the royal decree of 25 January 2001, arts. 50bis ff.) and agency workers with a PC 124 user (16-hour training under the agency-work CAO of 4 December 2014, binding by royal decree of 26 October 2015). The actor field mixes contractors and user undertakings. A change to the agency-work CAO alone would change this record. Improver: Split by actor and source into four successors (interns and dual-learning pupils; job students; agency workers with a user outside PC 124; agency workers with a PC 124 user); original has lifecycle SPLIT and each successor a SPLIT_FROM edge.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e14", "e15", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into (a) interns and dual-learning pupils, with exemptions and observation-only interns; (b) job students, with the exemption; (c) agency workers with a user outside PC 124; (d) agency workers with a PC 124 user, citing the binding agency-work CAO art. 3 directly.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split by actor and source into four successors (interns and dual-learning pupils; job students; agency workers with a user outside PC 124; agency workers with a PC 124 user); original has lifecycle SPLIT and each successor a SPLIT_FROM edge.",
+          "resolutionEvidence": [
+            "p-223d637d5d15c786492c3bd4",
+            "p-e9d7c3fb6bc2bdf89ba641e1",
+            "p-502fe3da9537254ce449a857"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b] The binding agency-work CAO (pc124-agency-work-binding-2015-10-26, art. 3, last paragraphs) makes the PC 124 user see to it that the agency worker can show a certificate ('veiligheidspas') of a safety training of at least 16 hours, but exempts agency workers who already hold a certificate issued or validated by Constructiv at the end of their apprenticeship, who have at least 5 years' experience in the construction sector in the last 15 years, or who can prove an earlier 'construction' safety training. The condition states the 16-hour training as absolute and omits these exemptions; the limitation says the CAO was not read although it is archived. Later amendments of that article were not checked. Improver: Same as reviewer a: exemptions added in lk-17591583-30b3-45b8-9824-bdbf0c74d172 with verbatim evidence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8"],
+          "missingSource": "pc124-agency-work-binding-2015-10-26 (archived, not cited)",
+          "proposedCorrection": "In the agency-worker/PC 124 user proposition: 'The PC 124 user ensures the agency worker can show a certificate of a safety training of at least 16 hours (Constructiv programme), unless the agency worker holds a Constructiv certificate issued or validated at the end of an apprenticeship, has at least 5 years' construction experience in the last 15 years, or proves an earlier construction safety training (agency-work CAO of 4 December 2014, art. 3, binding by royal decree of 26 October 2015).' Add evidence from that source and note that later amendments were not checked.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Same as reviewer a: exemptions added in lk-17591583-30b3-45b8-9824-bdbf0c74d172 with verbatim evidence.",
+          "resolutionEvidence": ["p-502fe3da9537254ce449a857"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b] For job students the exception cites only a passed school VCA training, but the FAQ's timing answer (p-e9d7c3fb6bc2bdf89ba641e1 to p-f4083470bc92a996ea21bec1) also exempts a student-intern or job student whose school training demonstrably meets the objectives of the basic safety training. The binding basis is art. 50bis § 2 of the royal decree of 25 January 2001 (presumption: a certificate of another training giving the knowledge, or 5 years' site experience in the last 10 years). Improver: Curriculum route for job students added in lk-6b343ada-a1a7-4358-a523-7771fcde12ce from the FAQ timing answer (e5); the binding basis in art. 50bis § 2 of the royal decree was not added because that article was not re-read here.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the curriculum route for job students and cite royal-decree-2023-04-07 art. 50bis § 2 as the binding basis of the exemptions.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f5",
+          "code": "AUTHORITY",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "explanation": "[Opus b] The timing matches binding art. 50bis § 3 of the royal decree of 25 January 2001 as inserted by the royal decree of 7 April 2023 ('indien mogelijk vooraleer de werkzaamheden ... aan te vatten, en in elk geval, binnen een termijn van één maand'); citing it would ground the guidance. Improver: Not changed; the royal decree article was not cited in the successors.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [],
+      "notes": "Split into four successors; original kept with lifecycle SPLIT and review set to null; schemaVersion 1.2.0.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-042bdc67-3661-43d1-91a6-9181240af3f3",
+        "lk-6b343ada-a1a7-4358-a523-7771fcde12ce",
+        "lk-562d121f-11db-4a2f-a379-78edf53d6976",
+        "lk-17591583-30b3-45b8-9824-bdbf0c74d172"
+      ]
+    },
+    {
+      "propositionId": "lk-042bdc67-3661-43d1-91a6-9181240af3f3",
+      "inputSha256": "3127c3bf5f16d44f9441a750f0f2b4bcc7dd8c8170945c9f852c30c396f9b2d2",
+      "outputSha256": "3127c3bf5f16d44f9441a750f0f2b4bcc7dd8c8170945c9f852c30c396f9b2d2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "notes": "New successor of lk-d9a1ce9e-c46f-4c04-8790-ca62ef18ec41: interns and dual-learning pupils; SPLIT_FROM edge; review null."
+    },
+    {
+      "propositionId": "lk-6b343ada-a1a7-4358-a523-7771fcde12ce",
+      "inputSha256": "f8d844eaad2e34383686990e358c477b7aad640cbb1f9d813042260b2e36c2c1",
+      "outputSha256": "f8d844eaad2e34383686990e358c477b7aad640cbb1f9d813042260b2e36c2c1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "notes": "New successor of lk-d9a1ce9e-c46f-4c04-8790-ca62ef18ec41: job students; SPLIT_FROM edge; review null."
+    },
+    {
+      "propositionId": "lk-562d121f-11db-4a2f-a379-78edf53d6976",
+      "inputSha256": "b5968b5648eae0bd33e875e2a113a2c2d2206dba92291c145f00e1ec0e36c1a2",
+      "outputSha256": "b5968b5648eae0bd33e875e2a113a2c2d2206dba92291c145f00e1ec0e36c1a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "notes": "New successor of lk-d9a1ce9e-c46f-4c04-8790-ca62ef18ec41: agency workers with a user outside PC 124; SPLIT_FROM edge; review null."
+    },
+    {
+      "propositionId": "lk-17591583-30b3-45b8-9824-bdbf0c74d172",
+      "inputSha256": "0092ef303293c37b12496876e57772fd897e47c0bf6977500d7078c9726071b6",
+      "outputSha256": "0092ef303293c37b12496876e57772fd897e47c0bf6977500d7078c9726071b6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [],
+      "notes": "New successor of lk-d9a1ce9e-c46f-4c04-8790-ca62ef18ec41: agency workers with a PC 124 user (binding CAO art. 3 with exemptions); SPLIT_FROM edge; review null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

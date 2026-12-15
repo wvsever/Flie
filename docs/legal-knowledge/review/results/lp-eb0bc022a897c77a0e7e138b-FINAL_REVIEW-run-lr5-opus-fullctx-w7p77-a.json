@@ -1,0 +1,452 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-eb0bc022a897c77a0e7e138b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w7p77-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ab70bb7bd3ef2cba9c137c07b66bef472591f205",
+  "startedAt": "2026-12-12T01:15:39Z",
+  "completedAt": "2026-12-12T01:18:44Z",
+  "assigned": [
+    "lk-90720c23-a27b-45e2-84ec-7ec14f0e62b7",
+    "lk-ac6abf37-43f5-46e0-8ab2-c676aa24bb50",
+    "lk-b0f85255-cef9-4ca8-a3d1-3c61e7faf5ef",
+    "lk-fd279b78-fb81-431d-8e12-d86f1b3e9cfd",
+    "lk-0779cf71-3265-4015-9623-866e26f582de",
+    "lk-08fab884-fb5a-4549-81c3-2440e1767fe0",
+    "lk-0f8a2b7a-15e8-45c7-aa25-03acbfd87071",
+    "lk-118ac8a1-9d76-4463-944f-abb3d7fa735f",
+    "lk-177442f5-965f-49d0-8615-f2000ddd5676",
+    "lk-2b09051b-99e8-4eef-9626-773bec983aac"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-90720c23-a27b-45e2-84ec-7ec14f0e62b7",
+      "inputSha256": "d0475f02db1a0f59f77147013b2aae1d73177e9a80619fa3957c122687129cf1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1110af1bbcfa3b670675303f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d0475f02db1a0f59f77147013b2aae1d73177e9a80619fa3957c122687129cf1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Lists which undertakings, including Belgian construction contractors and foreign construction undertakings known to PDOK, can appear in the RSZ withholding status; guidance only, as the record says.",
+        "blind": true
+      },
+      "notes": "Guidance-only scope list correctly flagged as INSTRUCTION with a verification limitation; art. 30bis § 3 fifth and sixth paragraphs support the joint-liability item. No material error found."
+    },
+    {
+      "propositionId": "lk-ac6abf37-43f5-46e0-8ab2-c676aa24bb50",
+      "inputSha256": "a53424066255d286b41f4187bf0d44434445255e288d2c4718499212e54ca583",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The RSVZ part is said to be not assessed and only art. 15/1 § 4 of royal decree no. 38 (15-day listing rule) is mentioned. The consolidated art. 15/1 § 1, 5°, second paragraph, third dash (royal-decree-38-1967, inserted by the Programme Act of 22 December 2023) itself provides that amounts under a correctly respected payment plan with the social insurance fund or the bailiff are not social debts within the meaning of that article. Since the title covers the social withholding generally, this is the RSVZ counterpart of the rule and is worth stating.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a condition or limitation: RSVZ part (art. 15/1 § 1, 5°, second paragraph, third dash, of royal decree no. 38): amounts subject to a correctly respected payment plan with the social insurance fund or the bailiff are not social debts within the meaning of art. 15/1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-41e4c0f75b643f196b2721e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62f5b1b07e136da829f175aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bce7cf4f3abf43d13f95723",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "King's list of social debts under art. 12 § 3 of the Act of 27 June 1969 (cases 'bepaald door de Koning'), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "a53424066255d286b41f4187bf0d44434445255e288d2c4718499212e54ca583",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors and subcontractors with social or tax debts are within art. 30bis and Recovery Code arts. 53-59.",
+        "blind": true
+      },
+      "notes": "Law (art. 12 § 3, second paragraph; Recovery Code art. 53 last paragraph) and guidance readings correctly separated; quotes verified; future art. 12 wording unchanged."
+    },
+    {
+      "propositionId": "lk-b0f85255-cef9-4ca8-a3d1-3c61e7faf5ef",
+      "inputSha256": "8cd0ae7d0f4115d7ba25adf961dc51714a74123b0e4f904de43ea25aeff65ff6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-380a85876ce192ad42e6f666",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c52db8eeea98f7f32638b2e6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees made under the Wage Protection Act for section 1/2 (removals), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "8cd0ae7d0f4115d7ba25adf961dc51714a74123b0e4f904de43ea25aeff65ff6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Removals work (verhuissector) is not construction work; relevant only to a company that also performs removals.",
+        "blind": true
+      },
+      "notes": "Art. 35/6/7 quote verified in both the Act of 15 May 2024 (art. 151) and the consolidated Wage Protection Act; in force 1 July 2025 per art. 179 and the Justel note. The RSZ notice of 23/10/2026 suspending removals obligations concerns chapter 12 (chain declaration, presence registration, art. 30quinquies withholding/liability), not this wage-liability section."
+    },
+    {
+      "propositionId": "lk-fd279b78-fb81-431d-8e12-d86f1b3e9cfd",
+      "inputSha256": "c947eb6d890910d4d306c04e54f71ae4376e6287749e14f0371ca4d3f57d82d0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f6a17ef20d0e4fb1134f48de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1ca2951e549d4573a3eef74",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees made under the Wage Protection Act for section 1/2 (removals), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "c947eb6d890910d4d306c04e54f71ae4376e6287749e14f0371ca4d3f57d82d0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Removals work (verhuissector) is not construction work; relevant only to a company that also performs removals.",
+        "blind": true
+      },
+      "notes": "Art. 35/6/12 quote verified; actor and subsidiary duty of the art. 35/6/8 jointly liable persons correct; in force 1 July 2025 (art. 179, Justel note). RSZ's 23/10/2026 suspension notice concerns chapter 12 removals obligations, not this article."
+    },
+    {
+      "propositionId": "lk-0779cf71-3265-4015-9623-866e26f582de",
+      "inputSha256": "8cca635961ea766271a221054a1ed9a13ca99d8ecb8d7766bb0ccca7bd7c5aed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The entry-into-force statement relies on the Justel footnote ('Inwerkingtreding : 01-01-2027') and says 'possibly earlier by royal decree' without citing the legal basis. Art. 204 of the Act of 15 May 2024 (subcontracting-act-2024-05-15, passage p-2d116f1cb6561a70e0193a9f) brings chapter 12, which contains art. 202, into force on a date set by royal decree deliberated in the Council of Ministers and at the latest on 1 January 2027; the sibling record lk-2b09051b cites it. RSZ's notice of 23/10/2026 (rsz-withholding-overview, guidance) announces a temporary suspension of chapter-12 removals obligations; it does not name art. 12 § 4, but the date basis should be the statute.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add a timing claim citing art. 204 of the Act of 15 May 2024 (chapter 12 in force on a date set by royal decree, at the latest 1 January 2027) and note that no start decree was found in the archive.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c17d9b1881032ca4403351b9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8cca635961ea766271a221054a1ed9a13ca99d8ecb8d7766bb0ccca7bd7c5aed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction principals and contractors that consult the RSZ withholding databases are the consulting undertakings concerned.",
+        "blind": true
+      },
+      "notes": "Quotes verified in the future-law art. 12 § 4 (inserted by art. 202 of the Act of 15 May 2024). Timing basis could cite art. 204."
+    },
+    {
+      "propositionId": "lk-08fab884-fb5a-4549-81c3-2440e1767fe0",
+      "inputSha256": "c75e2147f93f5ecc40f24d4ac31d5a32ad9afc7e2463635b0edee793f0f27646",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0ee4bffe381d021be804e4ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c75e2147f93f5ecc40f24d4ac31d5a32ad9afc7e2463635b0edee793f0f27646",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 construction employers are the employers whose PDOK data and stamp contributions are tested.",
+        "blind": true
+      },
+      "notes": "Art. 30bis § 3 seventh paragraph and § 3/1 second paragraph verified (current and future versions identical on this point); disjunctive debtor test correctly derived from the cumulative 'not a debtor' conditions; foreign-undertaking item correctly marked guidance-only."
+    },
+    {
+      "propositionId": "lk-0f8a2b7a-15e8-45c7-aa25-03acbfd87071",
+      "inputSha256": "75194387d78ff7b60ab966fb6546c9387512f656f96a3a60024953182a7e07f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4510cd41d374c3d56a5f88c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22bc64a23a8a803ded8ca268",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40118ea9112b643eccb7f27c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "75194387d78ff7b60ab966fb6546c9387512f656f96a3a60024953182a7e07f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction principals and contractors that fail to pay over the 35% social withholding owe the surcharge.",
+        "blind": true
+      },
+      "notes": "Art. 30bis § 5 (NL and FR) verified; art. 28 of the royal decree of 27 December 2007 is shown as repealed from 12 November 2020 in the archived consolidation, so the guidance's 100%/50% exemptions are outdated; law shown as default and conflict 38 readings preserved."
+    },
+    {
+      "propositionId": "lk-118ac8a1-9d76-4463-944f-abb3d7fa735f",
+      "inputSha256": "b77860f844cf662e56140322008f360690a51ff88aeddd521455a5c007240583",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b77860f844cf662e56140322008f360690a51ff88aeddd521455a5c007240583",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies working in temporary partnerships (joint ventures) are within art. 30bis.",
+        "blind": true
+      },
+      "notes": "Art. 30bis § 6 quote verified in the current and future versions; § 10 private-person exclusion concerns principals, not partners."
+    },
+    {
+      "propositionId": "lk-177442f5-965f-49d0-8615-f2000ddd5676",
+      "inputSha256": "d79a2b23c23a9b8d17adbce90b195b47e8fb4fd9c1dd3a5471dbb366bc40a071",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "The record lists 35% (RSZ), 15% (tax) and 15% (RSVZ) side by side without saying how they combine. Art. 15/1 § 1, 5°, second paragraph, fourth dash, of royal decree no. 38 (consolidated) provides that amounts are not RSVZ social debts insofar as the debtor already has a debt 'zoals bedoeld in de artikelen 30bis of 30ter' of the Act of 27 June 1969 'en zoals bedoeld in artikel 55' of the Recovery Code (whether both a social and a tax debt are required is a reading question); the same paragraph also excludes totals of at most EUR 558.55 (indexed) and amounts not yet due. A reader could otherwise add all three rates. The payer still follows the public database (§ 6), so the effect is limited, and RSZ's FAQ 'neutralisation' (RSVZ 15% not shown once 50% is reached) is a differently worded guidance version of the same idea.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add to quantities or limitations: under art. 15/1 § 1, 5°, second paragraph, of royal decree no. 38, RSVZ amounts are not social debts where the debtor already has a debt as referred to in arts. 30bis or 30ter and in Recovery Code art. 55 (quote the 'en' wording and leave open whether both are required; also below EUR 558.55 indexed, or not yet due), so the RSVZ 15% is not simply cumulated; the payer applies the status shown in the public database. Mention the FAQ neutralisation wording as guidance only.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-82748d2754e0597e53edb95b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e97c5d518e9031e741e504a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0092b24d6492a5a0f04cfbbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca666b97bb201a4a20e8cb9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bba2ae34f1f7d38f95a79c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54dfe4105857b24085801843",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d79a2b23c23a9b8d17adbce90b195b47e8fb4fd9c1dd3a5471dbb366bc40a071",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction principals and contractors paying for works in immovable property are within art. 30bis § 4, Recovery Code art. 55 and art. 15/1 of royal decree no. 38.",
+        "blind": true
+      },
+      "notes": "35%/15%/15% rates, moment-of-payment trigger, debt cap, private-person and posted-worker exclusions verified against the archived law. One non-cumulation rule of royal decree no. 38 is missing."
+    },
+    {
+      "propositionId": "lk-2b09051b-99e8-4eef-9626-773bec983aac",
+      "inputSha256": "44e552c3645307ddffcf8c5562ecf44d4734afca1f2551372903f3adf6dafeb0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c17d9b1881032ca4403351b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree on specific consultation conditions and RSZ database usage policy under art. 12 § 4, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "44e552c3645307ddffcf8c5562ecf44d4734afca1f2551372903f3adf6dafeb0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction principals and contractors that can be held jointly liable are the parties allowed to consult the databases.",
+        "blind": true
+      },
+      "notes": "Future-law art. 12 § 4 quotes and art. 204 verified; private-purpose exclusion correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 48
+  }
+}

@@ -866,6 +866,65 @@ describe('retention and erasure', () => {
       await env.DB.prepare('SELECT count(*) AS n FROM expense_receipt_rejections').first('n'),
     ).toBe(0);
   });
+
+  it('erasure keeps an invoice the archive still keeps, and erases one past its period (VAT Code art. 60 § 3)', async () => {
+    const userId = crypto.randomUUID();
+    const workerId = crypto.randomUUID();
+    const name = 'Sam Archive (synthetic)';
+    const at = '2026-03-03T07:00:00.000Z';
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO users (id, display_name, role, status, created_at, updated_at, deactivated_at) VALUES (?, ?, 'employee', 'deactivated', ?, ?, ?)",
+      ).bind(userId, name, at, at, at),
+      env.DB.prepare(
+        'INSERT INTO workers (id, display_name, user_id, active, created_at, updated_at) VALUES (?, ?, ?, 0, ?, ?)',
+      ).bind(workerId, name, userId, at, at),
+    ]);
+    // The archive keeps a file until 31 December of its last year. The comparison allows one
+    // day for a time zone behind UTC, which the database's clock cannot show here.
+    const year = new Date().getUTCFullYear();
+    const ids: Record<string, string> = {};
+    for (const [label, until] of [
+      ['lastDay', `${String(year)}-12-31`],
+      ['past', `${String(year - 2)}-12-31`],
+    ] as const) {
+      const id = crypto.randomUUID();
+      ids[label] = id;
+      const key = `receipts/${id}`;
+      await env.FILES.put(key, JPEG);
+      await env.DB.prepare(
+        "INSERT INTO expense_receipts (id, submitted_by, worksite_id, spent_on, amount_cents, category, object_key, content_type, size_bytes, sha256, state, decided_by, decided_at, created_at, submitted_at, archive_until) VALUES (?, ?, ?, '2019-03-03', 900, 'parking', ?, 'image/jpeg', ?, ?, 'approved', ?, ?, ?, ?, ?)",
+      )
+        .bind(
+          id,
+          userId,
+          HARBOUR,
+          key,
+          JPEG.byteLength,
+          'a'.repeat(64),
+          DEMO.supervisor,
+          at,
+          at,
+          at,
+          until,
+        )
+        .run();
+    }
+    const response = await call('/api/v1/privacy/erase', {
+      method: 'POST',
+      cookie: admin,
+      body: { workerId, confirmName: name },
+    });
+    expect(response.status, await response.clone().text()).toBe(200);
+    const key = async (id: string | undefined): Promise<unknown> =>
+      env.DB.prepare('SELECT object_key FROM expense_receipts WHERE id = ?')
+        .bind(id)
+        .first('object_key');
+    expect(await key(ids['lastDay'])).toBe(`receipts/${String(ids['lastDay'])}`);
+    expect(await env.FILES.get(`receipts/${String(ids['lastDay'])}`)).not.toBeNull();
+    expect(await key(ids['past'])).toBeNull();
+    expect(await env.FILES.get(`receipts/${String(ids['past'])}`)).toBeNull();
+  });
 });
 
 describe('the supplier and invoice number (ADR 0037 amendment of 6 December 2026)', () => {

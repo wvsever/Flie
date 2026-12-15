@@ -1,0 +1,444 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-798fd9458a0b3366159ee1cb",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-finF6-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "06966a5ccb0234683725b23e3a848f45e865bc48",
+  "startedAt": "2026-12-12T00:34:42Z",
+  "completedAt": "2026-12-12T00:36:24Z",
+  "assigned": [
+    "lk-04f27c3b-4b90-4374-8b07-d0b418bef9c9",
+    "lk-2ac28e7c-fe2d-45fd-9047-4907f94ac1dd",
+    "lk-35414f01-3fa6-4b7e-bb67-710d2a7fde95",
+    "lk-43f64d76-bffb-4ce1-9861-0ce38e2234d9",
+    "lk-6aaec34a-ec4b-4d58-9971-e546a7f2c491",
+    "lk-7e10e968-976c-47c5-b6af-1cc8f2fc4d9d",
+    "lk-8a75607a-8f01-440f-9228-bfaea384981c",
+    "lk-bda83d2d-2ded-40e2-b2a8-f73f30daf295"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-04f27c3b-4b90-4374-8b07-d0b418bef9c9",
+      "inputSha256": "405cc595bc202d0e3d7c1c496ed5af1af6b18f5fcd5ac23f6933bc10c3f2480e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7438188123880ecdfee8a591",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8844868fe344cd7d92deda77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74ec4a586110076767277c7a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6dde8eeb-6caf-4846-8bd0-7d4082b60493": "30f4a329158d7ae6c9ff5872e18c331bf9e0dae9d0d573204d3c9cb2732506dc"
+      },
+      "attestation": {
+        "propositionSha256": "405cc595bc202d0e3d7c1c496ed5af1af6b18f5fcd5ac23f6933bc10c3f2480e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title 5 storage rules apply to any employer storing flammable or combustible liquids above the art. III.5-1 thresholds, which a Belgian construction company with a depot can meet.",
+        "blind": true
+      },
+      "notes": "Atomic successor matches art. III.5-63 verbatim (maintenance; defects remedied without delay); scope via III.5-1/2 dependency; employer as actor of a passive sentence is a reasonable reading within a Code addressed to employers."
+    },
+    {
+      "propositionId": "lk-2ac28e7c-fe2d-45fd-9047-4907f94ac1dd",
+      "inputSha256": "30f5666f14d95cfb838803099d7a1fa5b91f31c8e51bc113510ef25b7fc757c6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e5a08be3da453993f01f47ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8844868fe344cd7d92deda77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fde3b7c5b91ab73e5915e2cf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6dde8eeb-6caf-4846-8bd0-7d4082b60493": "30f4a329158d7ae6c9ff5872e18c331bf9e0dae9d0d573204d3c9cb2732506dc"
+      },
+      "attestation": {
+        "propositionSha256": "30f5666f14d95cfb838803099d7a1fa5b91f31c8e51bc113510ef25b7fc757c6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title 5 storage rules apply to any employer storing flammable or combustible liquids above the art. III.5-1 thresholds, which a Belgian construction company with a depot can meet.",
+        "blind": true
+      },
+      "notes": "Matches art. III.5-65 second sentence; passive actor flagged as a reading; absence of a Committee and no time limit stated honestly as unknown."
+    },
+    {
+      "propositionId": "lk-35414f01-3fa6-4b7e-bb67-710d2a7fde95",
+      "inputSha256": "799d41f6f9a1766a767571481a1cdbdc461516da9960d65c7c38508c200418c0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record joins the location rule and basement ban of art. III.5-6 with independent, separately amendable duties of arts. III.5-7 (cabinet equipment), III.5-8 (outward-opening, fire-closing doors; ARAB art. 52), III.5-9 (bunded impermeable non-combustible floors), III.5-11 (ventilation of all stores), III.5-12 (closed containers, protection from sun and heat) and III.5-14 (annex III.5-1), and records them as conditions of the art. III.5-6 prohibition. They are not conditions of where storage may take place: storing in an open store that lacks ventilation breaches art. III.5-11, not art. III.5-6, and art. III.5-12 binds the liquids wherever kept. This is the same defect (independent duties recorded as conditions) that caused the split of lk-3c89cc9a and lk-36891c3e; no justification for the non-split is given.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6", "e7", "e9", "e10", "e11", "e14"],
+          "proposedCorrection": "Keep this record as SPLIT with successor edges: (1) prohibition of art. III.5-6 (only open stores, closed stores or safety cabinets; no stores in basements) with the title 5 scope and exceptions; (2) cabinet equipment, art. III.5-7; (3) rooms and doors, art. III.5-8 incl. the operational derogation and ARAB art. 52 unknown; (4) bunded floors, art. III.5-9 and annex III.5-1 point 1; (5) ventilation, art. III.5-11; (6) closed containers protected from sun and heat, art. III.5-12; (7) annex III.5-1, art. III.5-14 (annex unread). Each keeps the DEPENDS_ON edge to lk-6dde8eeb.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. III.5-13 (containers handled with due care) sits in the same chapter; the context lists lk-c0bb03ff as covering it, while the limitation names only art. III.5-10 as uncovered. Art. III.5-10 (electric lighting only; AREI) remains without a record.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "When splitting, add a record for art. III.5-10 or state its coverage explicitly.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-740fd908ee1308e9663732a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64660f9f1d31de2401c3984c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f11c4744fc8a013e256e654",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f458fdfc6a825c0309e84f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbd37e80b00af98a8922414a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfd59bfd155f475687292246",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5050a705ffa9b1818c9f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c80e0fb8c3669fbb3e15756",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a18a43ea1a76253fcfa803f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6cec0089aedf9f6867cad53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00b51a50e9885de6360a4a30",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6dde8eeb-6caf-4846-8bd0-7d4082b60493": "30f4a329158d7ae6c9ff5872e18c331bf9e0dae9d0d573204d3c9cb2732506dc"
+      },
+      "unreadSources": [
+        "ARAB art. 52",
+        "Annex III.5-1 to the Code (not in the archived consolidation)"
+      ],
+      "attestation": {
+        "propositionSha256": "799d41f6f9a1766a767571481a1cdbdc461516da9960d65c7c38508c200418c0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title 5 storage rules apply to any employer storing flammable or combustible liquids above the art. III.5-1 thresholds, which a Belgian construction company with a depot can meet.",
+        "blind": true
+      },
+      "notes": "Content is accurate against arts. III.5-1 to III.5-14 (scope, 50/500 l thresholds, exclusions, transport, derogation all correct), but the record is compound; split required."
+    },
+    {
+      "propositionId": "lk-43f64d76-bffb-4ce1-9861-0ce38e2234d9",
+      "inputSha256": "15b924f21996c8b45284a1c67532b6cd00bec98ca4852d76d2ac4a9010c1540e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a2e09c14d418589d63bead2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc0c14ff4db2125512c85eed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d06605e77c96d2b35d89cc01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-780769b1e5d947c074a3d446",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5e3f75c83ccee2a4f92def",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16157e435ada219dd264b671",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-569cee8213d132de67b56346",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5edd7569f3d51fad28102f89",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Annex VI.1-1 D", "NBN EN 689"],
+      "attestation": {
+        "propositionSha256": "15b924f21996c8b45284a1c67532b6cd00bec98ca4852d76d2ac4a9010c1540e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. VI.1-49 makes arts. VI.1-50 to VI.1-58 apply to every measurement in assessing chemical-agent exposure, which construction employers carry out (e.g. dust, solvents).",
+        "blind": true
+      },
+      "notes": "Faithful to all six paragraphs of art. VI.1-57; the approved-laboratory report is correctly conditional and the responsibility split is correct. Checked VI.1-49 in the archived source for scope."
+    },
+    {
+      "propositionId": "lk-6aaec34a-ec4b-4d58-9971-e546a7f2c491",
+      "inputSha256": "3b25e26eb001d6d6da3ce0758f2dd5b515378ee0e2ccdd23f2a1dbe6b42c3533",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-aad9c0bd7ff91b616aba2927",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc6cfc7b20c43fa6aaeb7b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4050d668394067574cf5365e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "3b25e26eb001d6d6da3ce0758f2dd5b515378ee0e2ccdd23f2a1dbe6b42c3533",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Equipment for lifting or moving workers (hoists, cages) is used on construction sites, and art. IV.4-4 applies to such equipment without further scope limits in chapter I.",
+        "blind": true
+      },
+      "notes": "Atomic successor reproduces art. IV.4-4 a) to d) and the cable fallback of the second paragraph accurately, with the daily check limited to the fallback case."
+    },
+    {
+      "propositionId": "lk-7e10e968-976c-47c5-b6af-1cc8f2fc4d9d",
+      "inputSha256": "722b1b5161b343cc7e0d3180739b8691062766f53f5ee7c6bc88cb40a1a99540",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e5a08be3da453993f01f47ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8844868fe344cd7d92deda77",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-6dde8eeb-6caf-4846-8bd0-7d4082b60493": "30f4a329158d7ae6c9ff5872e18c331bf9e0dae9d0d573204d3c9cb2732506dc"
+      },
+      "attestation": {
+        "propositionSha256": "722b1b5161b343cc7e0d3180739b8691062766f53f5ee7c6bc88cb40a1a99540",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title 5 storage rules apply to any employer storing flammable or combustible liquids above the art. III.5-1 thresholds, which a Belgian construction company with a depot can meet.",
+        "blind": true
+      },
+      "notes": "Matches art. III.5-65 first sentence incl. 'without prejudice to art. I.2-21'; does not overstate which workers are covered."
+    },
+    {
+      "propositionId": "lk-8a75607a-8f01-440f-9228-bfaea384981c",
+      "inputSha256": "5fdbe2cdefcefa672fab17faaaaa82af23197a39bb781d509e94712fdf1b0622",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. VI.1-55, 1° allows analysis by the employer's own laboratory; such a laboratory also 'performs analyses of such samples' and falls under art. VI.1-58. The actor text '(not the employer as such)' and the 'indirect' relevance note omit that case.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the actor or limitations: this includes an employer's own laboratory where it analyses the samples (art. VI.1-55, 1°).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e5e3f75c83ccee2a4f92def",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2e09c14d418589d63bead2d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "5fdbe2cdefcefa672fab17faaaaa82af23197a39bb781d509e94712fdf1b0622",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to laboratories analysing chemical-agent samples, including any in-house laboratory of a construction employer, and indirectly to the employer as client.",
+        "blind": true
+      },
+      "notes": "Faithful to art. VI.1-58 incl. the ambiguity of 'wanneer de algemene directie TWW erom verzoekt', repeat after mastery and prior fixing of criteria."
+    },
+    {
+      "propositionId": "lk-bda83d2d-2ded-40e2-b2a8-f73f30daf295",
+      "inputSha256": "e28a1f1286925e245e826c51eabf11db728a422116cd5fa6a7d631cd17b5ec4c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Art. IV.4-2, third paragraph (visible signage on work equipment not intended for lifting workers where confusion is possible) is an independent duty with its own trigger, but it is recorded as a condition of the stability, positioning and marking duties; read as a condition it would wrongly make those duties depend on possible confusion. The record also joins three articles with different scopes (arts. IV.4-1 and IV.4-3 only fixed-installed equipment; art. IV.4-2 all load-lifting machines and accessories) under one action. This repeats the defect that caused the split of lk-36891c3e.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e6", "e7", "e8"],
+          "proposedCorrection": "Keep as SPLIT with successor edges: (1) fixed-installed load-lifting equipment: stability (art. IV.4-1) and positioning against load hazards (art. IV.4-3); (2) marking of rated load on machines and of lifting accessories (art. IV.4-2, first and second paragraphs); (3) signage on equipment not intended for lifting workers where confusion is possible (art. IV.4-2, third paragraph), with that trigger as its condition. At minimum move the signage duty from conditions to the action.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ad10a47392abdb9656cf827e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b01dbc72466e0215c7e63b2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc6cfc7b20c43fa6aaeb7b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aad9c0bd7ff91b616aba2927",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32b2b19009bb24d4edb37aae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e28a1f1286925e245e826c51eabf11db728a422116cd5fa6a7d631cd17b5ec4c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies use cranes, hoists and lifting accessories covered by book IV title 4, chapter I.",
+        "blind": true
+      },
+      "notes": "Text is accurate against arts. IV.4-1 to IV.4-3 (fixed-installed limit correctly stated), but the signage duty is mis-modelled as a condition; split required."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20.9,
+      "detail": "run once by the orchestrator at 06966a5ccb0234683725b23e3a848f45e865bc48 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.5,
+      "detail": "run once by the orchestrator at 06966a5ccb0234683725b23e3a848f45e865bc48 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 19
+  }
+}

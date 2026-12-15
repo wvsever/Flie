@@ -1,0 +1,608 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-c91254dc91aaa260640dd71b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n11-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "21cd3983011d6da7f87e6454235f1936b41268dc",
+  "startedAt": "2026-12-11T01:07:13Z",
+  "completedAt": "2026-12-11T01:12:31Z",
+  "assigned": [
+    "lk-06dcbc67-54ba-4c67-bff5-e5abfce56883",
+    "lk-0b0d6e78-56cf-4318-8c5a-3b84443ff9cf",
+    "lk-2599975c-3933-4f88-8b47-508b49509d9b",
+    "lk-3d38dfbf-1900-4c07-9566-3b12f5a66ff9",
+    "lk-7db51bae-ff03-4731-b900-6f2ce2975612",
+    "lk-8ba23b8a-c5e5-4365-a463-9dcbc59ae1de",
+    "lk-da1ed738-1dc5-438b-9676-17b76ec29844",
+    "lk-e189757b-7e95-4fce-9edf-25a72672ec3d",
+    "lk-e54ebac6-a6f8-4ad6-8e2c-db85c0f01962",
+    "lk-f492871d-6a9e-4376-95d2-131ee1a3cf58"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-06dcbc67-54ba-4c67-bff5-e5abfce56883",
+      "inputSha256": "051e76e5e8184047f4c62d5ee7656a264c56f843065763cc0542bb555a40bef8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25af1a0f9166f7f0d871dec5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "NAR/CNT CAO no. 32bis on transfer of undertakings (not archived; interaction with art. 20 stated as not researched)"
+      ],
+      "attestation": {
+        "propositionSha256": "051e76e5e8184047f4c62d5ee7656a264c56f843065763cc0542bb555a40bef8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 20 of the 1968 Act binds any employer taking over all or part of an undertaking, including a Belgian construction employer in PC 124.",
+        "blind": true
+      },
+      "notes": "Art. 20 (p-f7af872a) entails actor, duty and end point; art. 19, 4 deg. supports the condition note; arts. 21-22 checked as neighbouring binding rules with different triggers."
+    },
+    {
+      "propositionId": "lk-0b0d6e78-56cf-4318-8c5a-3b84443ff9cf",
+      "inputSha256": "2548c3b3238ec0dba77db940032446791f0169c14ab0dd3f4ad6b0c935658f82",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e64f2b303cd1218bcf6c32ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e4b22bcc9d54648c854b1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a7c2d9a5af38a3a91bca6f70",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2548c3b3238ec0dba77db940032446791f0169c14ab0dd3f4ad6b0c935658f82",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 23 of the 1968 Act applies to individual employment contracts of any employer bound by a collective agreement, construction employers included.",
+        "blind": true
+      },
+      "notes": "Art. 23 entailed; \"de overeenkomst zelf\" refers to the collective agreement (art. 1, 1 deg. defines \"de overeenkomst\" as the CAO), so the exception is read correctly."
+    },
+    {
+      "propositionId": "lk-2599975c-3933-4f88-8b47-508b49509d9b",
+      "inputSha256": "e587fdcc82e53a7d0b4fe9dad4c4f8180ced23df73d2561187002b00716ed91b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 18, para. 1 requires deposit of a termination only for an agreement of indefinite duration or a fixed-term agreement with a renewal clause; the action says \"a termination\" without that qualifier.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Write \"a termination of an agreement of indefinite duration or of a fixed-term agreement with a renewal clause\".",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "\"Qualified electronic signature\" is right (art. 2, para. 1, second sub-para., 6 deg. defines the signature as the qualified electronic signature within art. 3(12) eIDAS), but that definition is not cited; art. 18 only refers to it. The actor \"parties\" is also an inference: art. 18 is passive and does not name who deposits.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Cite art. 2, para. 1, 6 deg. of the same Act for the qualified electronic signature and mark the depositing actor as an inference.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0515610c7e946541a576bd85",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees on deposit modalities under art. 18, para. 3 (not archived; stated in limitations)"
+      ],
+      "attestation": {
+        "propositionSha256": "e587fdcc82e53a7d0b4fe9dad4c4f8180ced23df73d2561187002b00716ed91b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer that concludes or accedes to a company-level collective agreement is within art. 18.",
+        "blind": true
+      },
+      "notes": "Checked arts. 13, 14, 15, 16 and 2 in the archived HTML: the refusal grounds are described correctly; footnote gives 1 March 2020 entry into force of the current art. 18."
+    },
+    {
+      "propositionId": "lk-3d38dfbf-1900-4c07-9566-3b12f5a66ff9",
+      "inputSha256": "6c681435b66c7436644c02a5822ac4326ad2f35f8141768b4ed2a27be6ec856f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e7f5ea724aa03a6d17323d7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0846ef8020a4e561844be32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23dac052335ede67c085d41b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b7bcf3d62f8ae60c4ff1c70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-451c348a1f7073d375a8f6b1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5082c6731aa72a61a5334151",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-004840144c13de2c4bedc28a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a20cdb9e0c92f55c534680d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Constitutional Court judgment 8/2025 (only the Justel note is archived; limitation states this)"
+      ],
+      "attestation": {
+        "propositionSha256": "6c681435b66c7436644c02a5822ac4326ad2f35f8141768b4ed2a27be6ec856f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The flexi-wage rules apply to any employer engaging flexi-job workers; PC 124 is within the flexi-job scope from 1 July 2026 on the archived texts, subject to the PC 124 agreement whose binding effect is open.",
+        "blind": true
+      },
+      "notes": "Claims match bill art. 184 and adopted Programme Act 2023 art. 184; verified flexi-job-act-2015-11-16 art. 5 (p-f8eae5c2): from 1 July 2026 ceiling excludes legal/CAO allowances, no generally-binding-CAO derogation, PC 302 ceiling EUR 21, PC 302 floor EUR 11.19 (Act 21 March 2024 art. 31, from 1 Jan 2024). Title and limitations clearly mark the text as historical bill wording; art. 194 annulment notes verified (p-16aab718)."
+    },
+    {
+      "propositionId": "lk-7db51bae-ff03-4731-b900-6f2ce2975612",
+      "inputSha256": "06570f2b1d4a3cbb9cd7f93c83aff4617db3f0767a95be4c694084228c1d6b04",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The T-3/T-4 rule (4/5 in T-3 after full-time in T-4 bars a flexi-job in T and T+1) is a separate, alternative exclusion added as a new sub-paragraph of art. 4, para. 1 (bill art. 183, 3 deg.; current flexi-job-act-2015-11-16 art. 4, para. 1, last sub-para.). Modelled as a condition, it makes the same-employer and affiliated-company exclusions apply only when that history exists, which inverts the rule: each of the three exclusions applies on its own (OR, not AND).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "Move the T-3/T-4 rule out of /conditions into the action as a third alternative exclusion (\"or the person worked 4/5 in T-3 after full-time in T-4, in which case no flexi-job in T and T+1\"), or split the three exclusions into separate propositions (title already lists three); keep /conditions for the T-3 4/5 eligibility baseline if wanted.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Three independently amendable exclusions (art. 4, para. 1, a), e) and the T-3/T-4 sub-paragraph) with different later amendments and different Constitutional Court annulments (8/2025 for 183, 2 deg.; 66/2025 for 183, 3 deg.) sit in one proposition.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider a SPLIT into three propositions, each with its own annulment and 2026 amendment notes.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-059090954e39b48ec5ed646a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd4844c9e4edad93d06c6c83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7f5ea724aa03a6d17323d7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0846ef8020a4e561844be32",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Constitutional Court judgments 8/2025 and 66/2025 (only Justel notes archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "06570f2b1d4a3cbb9cd7f93c83aff4617db3f0767a95be4c694084228c1d6b04",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The art. 4 flexi-job exclusions bind any employer engaging flexi-job workers; PC 124 is within the flexi-job scope from 1 July 2026 on archived texts, subject to the PC 124 agreement.",
+        "blind": true
+      },
+      "notes": "Quotes and the later-amendment notes verified against flexi-job-act-2015-11-16 art. 4 (p-d0880622) and programme-act-2023-12-22 art. 194 note (p-16aab718)."
+    },
+    {
+      "propositionId": "lk-8ba23b8a-c5e5-4365-a463-9dcbc59ae1de",
+      "inputSha256": "ed24aee2d664499aeb6cb420858b4d4914d8d9aa3a03cbc52ee1428365afb53f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the Programme Act (I) of 24 December 2002 is not archived. It is archived as programme-act-i-2002-12-24 (Justel consolidation), where art. 350 reads \"Opgeheven bij W 2026-05-30/01, art. 111; Inwerkingtreding: 01-07-2026\" (p-0e5a830710ee6fc49cf4f786). The pre-repeal wording of art. 350 is not in that consolidation, so the substance of the limitation (third paragraph not readable) still holds.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace the limitation with: archived as programme-act-i-2002-12-24; the consolidation shows art. 350 repealed from 1 July 2026 (p-0e5a830710ee6fc49cf4f786) and no longer holds its earlier wording.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f37005a40ee49da6d4d16514",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-6efea747075135ce631cdd56",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05128d434c4b56545bff9048",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d91a0aaa46810d50b33aed0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Pre-repeal wording of art. 350 Programme Act (I) 2002 (not in the archived consolidation)"
+      ],
+      "attestation": {
+        "propositionSha256": "ed24aee2d664499aeb6cb420858b4d4914d8d9aa3a03cbc52ee1428365afb53f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The target-group reduction for collective working-time reduction could be claimed by any private employer, construction included; repealed from 1 July 2026 with a transition for schemes introduced earlier.",
+        "blind": true
+      },
+      "notes": "Verified adopted text art. 90/91 (p-b15d870a, p-c7c5be13) and Programme Act 2026 arts. 111, 113, 114 (repeal from 1 July 2026, transition for earlier schemes)."
+    },
+    {
+      "propositionId": "lk-da1ed738-1dc5-438b-9676-17b76ec29844",
+      "inputSha256": "7b74d294957ee3385762ff110e4e4b4d4a5043cea287f7c65bfb1aae4c7b77fc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3c3ca82d92f8af14f8291021",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-136e34c3cd8291d12a62817d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-609d1ce284838627f9fd2f6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7944ae471592b59c2b5d3553",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2358ca7b1e1de9085fe004d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9dac1c6ab9031ebf540c3b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-059090954e39b48ec5ed646a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd4844c9e4edad93d06c6c83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-225e815ec5d8f770bb3a2564",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5082c6731aa72a61a5334151",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-004840144c13de2c4bedc28a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a20cdb9e0c92f55c534680d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Constitutional Court judgments 8/2025 and 66/2025 (only Justel notes archived; not material to this procedure)"
+      ],
+      "attestation": {
+        "propositionSha256": "7b74d294957ee3385762ff110e4e4b4d4a5043cea287f7c65bfb1aae4c7b77fc",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The sector authorisation/exclusion procedure governs whether PC 124 employers may use flexi-jobs; on archived texts PC 124 is within scope from 1 July 2026.",
+        "blind": true
+      },
+      "notes": "Bill art. 182 g)-h) and arts. 193-194 read correctly; current art. 2 of the 2015 Act (p-c1e140d9) and the royal decree of 30 August 2026 art. 1 (p-00a79072) checked: the 2026 replacement and the PC 124 position are disclosed in limitations."
+    },
+    {
+      "propositionId": "lk-e189757b-7e95-4fce-9edf-25a72672ec3d",
+      "inputSha256": "ca2d09f3b3cfb852b3d03fa579bcfa043a05cd2ca2114c4181ae308236d78d67",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Programme Act of 30 May 2026 art. 101 (programme-act-2026 p-f22df4f7e7459a81c7caffbb) amends art. 2, para. 1/1 of the work bonus Act (S2 and S1bis factors) from 1 January 2028 (art. 102, p-827740c8739e22977acf1fae). It does not touch the proportional-application point d), so the claims stand, but the later amendment of the same paragraph is not recorded; the bill's entry-into-force (1 April 2024 per the adopted art. 180) is also only in limitations, /timing is empty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation noting Programme Act 2026 arts. 101-102 (thresholds from 1 January 2028; point d) unchanged) and a /timing entry for 1 April 2024 citing the bill or adopted act.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-76507b6c100c14bee1d42397",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4b9c33c995ecc837034a201",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ffbb7c5708966e81673bb9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59626ab04e7a7dee8ad78758",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23de368e6126f0c45a73ff37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebb2322823bcf68f99d07f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree implementing the work bonus (proportional rules; not archived, as the limitation states)"
+      ],
+      "attestation": {
+        "propositionSha256": "ca2d09f3b3cfb852b3d03fa579bcfa043a05cd2ca2114c4181ae308236d78d67",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The work bonus is applied by every Belgian private employer to low-wage employees, construction included.",
+        "blind": true
+      },
+      "notes": "Verified against programme-act-2023-12-22 art. 179 (p-2f60489d, p-8143d1ed) and art. 180 (in force 1 April 2024)."
+    },
+    {
+      "propositionId": "lk-e54ebac6-a6f8-4ad6-8e2c-db85c0f01962",
+      "inputSha256": "5a95a286027fc6318385abb4c770c8692a33119630db11f03bf852b99120046a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The limitation says the Act of 29 June 1981 (art. 38, para. 3septdecies) is not archived; it is (social-security-principles-act-1981, p-11bd264b6be8df23a357693f, p-be836d663a4f0f15d405a434). The consolidated text shows what the proposition leaves unknown: the contribution is owed by employers under the 1968 Act and autonomous public enterprises, excludes statutory full suspensions and dispensation during notice (para. 1), is not owed for workers who entered full dispensation before 28 September 2017 or under a fixed-term CAO deposited before that date; the 50/45/40 pct. are of the gross quarterly wage by age band at dispensation for more than 2/3 of performance, with minimums of EUR 300 or EUR 225.60; the 60-hour outplacement is not a free-standing obligation but the condition for reducing the rate by 40 pct. during the four quarters; the employer is exempted where the worker effectively followed employer-organised training costing at least 20 pct. of gross annual wage; and contributions rise by 25 pct. where owed for at least 10 pct. of workers. The action's \"obligation to follow a 60-hour outplacement\" without that effect, and the bounded exception, misdescribe the mechanism.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Cite social-security-principles-act-1981 art. 38, para. 3septdecies (p-11bd264b, p-be836d66): state the age-band rates on gross quarterly wage with minimums, the 40 pct. rate reduction conditional on the 60-hour outplacement, the training exemption, the pre-28 September 2017 exclusions, the suspension/notice exclusions and the 25 pct. surcharge; drop the \"not archived\" limitation. Keep the bill text as the amending source and the adopted art. 92/93 as in-force evidence.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "\"replacing ... the condition of a training ... with the obligation to follow a 60-hour outplacement\" reads as an employer obligation; in the base text the worker's \"verplichting ... te volgen\" is the trigger of a rate reduction.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Reword as \"the rate reduction now depends on the worker having had to follow a 60-hour outplacement ... during the first four quarters\".",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-05128d434c4b56545bff9048",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d91a0aaa46810d50b33aed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fea8fbb79ea1ef2422f98c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70b51cb0a05059211c7bbc4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee222d321a21945b8e8a4988",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7f68764a6cb12630203d8d9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5a95a286027fc6318385abb4c770c8692a33119630db11f03bf852b99120046a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The activation contribution applies to private employers under the 1968 Act, construction employers included, for workers dispensed from performance.",
+        "blind": true
+      },
+      "notes": "Adopted art. 92/93 (p-d97c3d6c, p-d8f1763b) match the bill. Marginal to Flie, but the base text is archived and should be used."
+    },
+    {
+      "propositionId": "lk-f492871d-6a9e-4376-95d2-131ee1a3cf58",
+      "inputSha256": "8d4fad43260c6abc99646f40b10481c6d617daa60a149b33a2f300c3de8ef79c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The EUR 12,000 cap applied only for income year 2024 (assessment year 2025): act-2025-12-18-various-tax arts. 19 to 21 replace it with EUR 8,955 and make it indexable from income year 2025 (EUR 18,000 for income 2025, EUR 18,440 for income 2026). /timing gives only the start. In the limitations, the first \"Contradiction\" line still says art. 178 WIB 92 is not archived and must be archived to settle the point, while a later 2026-12-09 line records that it is archived and settled; the earlier line is stale. Programme Act 2023 art. 10 (bill art. 10, p-9090003b) also made the EUR 12,000 non-indexed, which the claims do not mention.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e6", "e7"],
+          "proposedCorrection": "Add a /timing entry: \"EUR 12,000 applies to income year 2024 only; replaced from income year 2025 by an indexed EUR 8,955 base amount (act-2025-12-18-various-tax arts. 19-21)\"; trim the stale \"not archived\" sentences in the first contradiction line.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1b92ba72c58229b50c68b864",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-873f4d45fda5d8eae56cf8b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05571e295c126779c7552228",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30bfe87f8d1686f5700f0148",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d84c473d38438d0541db9695",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9090003b91699e9c752e7500",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc1db6f01598c29f5836815a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-853f19751695df6ce700191b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8d4fad43260c6abc99646f40b10481c6d617daa60a149b33a2f300c3de8ef79c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The flexi-job income-tax exemption concerns pay of flexi-job workers of any employer, PC 124 included from 1 July 2026 on archived texts; Flie does not compute income tax.",
+        "blind": true
+      },
+      "notes": "Bill arts. 7, 9, 10, 11 match adopted arts. 7 and 11 (p-32d6b265, p-c0ba53a7); act-2025-12-18 arts. 19-21 and art. 178, para. 5 (income 2026) verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17,
+      "detail": "exit 0; 6217 propositions, 0 errors, version-status warnings only, none for this package"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6217 records, 128 edges: 0 errors, 1 warning (unrelated DEPENDENCY_ON_INACTIVE), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 48
+  }
+}

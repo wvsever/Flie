@@ -219,6 +219,7 @@ import {
   demoMode,
   demoResetStatements,
   demoRestricted,
+  demoCiSignIn,
   demoResets,
   resetDemoData,
   type DemoMode,
@@ -2003,6 +2004,9 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
       { status: report.status, checks: report.checks, apiVersion: API_VERSION },
       report.status === 'ok' ? 200 : 503,
       context.requestId,
+      context.demo !== 'none' && /^[0-9a-f]{40}$/.test(context.env.DEMO_RELEASE_SHA ?? '')
+        ? { 'x-flie-release': context.env.DEMO_RELEASE_SHA ?? '' }
+        : {},
     );
   },
 
@@ -2561,6 +2565,14 @@ const HANDLERS: Readonly<Record<RouteId, Handler>> = {
     return sessionResponse(context, await developmentReviewerSignIn(context.reviewerDeps));
   },
 
+  'demo.ciSignIn': async (context) => {
+    const exchange = context.demo === 'authenticated' ? demoCiSignIn(context.env) : null;
+    if (exchange === null) return failureResponse({ kind: 'not-found' }, context.requestId);
+    const session = await exchange(context.env, context.request, context.reviewerDeps);
+    if (session === null) return failureResponse({ kind: 'unauthenticated' }, context.requestId);
+    return sessionResponse(context, session);
+  },
+
   'demo.personas': async (context) => {
     if (context.demo !== 'authenticated')
       return failureResponse({ kind: 'not-found' }, context.requestId);
@@ -2704,6 +2716,7 @@ const PERSONA_FREE_ROUTES: ReadonlySet<RouteId> = new Set<RouteId>([
   'auth.methods',
   'auth.login',
   'auth.callback',
+  'demo.ciSignIn',
   'demo.personas',
   'demo.persona',
 ]);

@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-eebadd1d-c24b-4c03-ab25-849e8debb100",
+  "kind": "deadline",
+  "title": "VLAREM II art. 5.17.3.1.8 § 1, 5° (version from 23 February 2017): in an examination the environmental expert in the discipline of tanks for gases or dangerous substances checks that the safety devices work properly; for checking the safety valves of vacuum-insulated gas storage tanks the maximum interval of six years is replaced by three years; the safety valves of other gas storage tanks are reset at least every ten years",
+  "jurisdiction": "BE-VLG",
+  "regulatoryIds": [
+    "REG-fdaaffbd-d799-449e-9dbb-e0a7cd532c46",
+    "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
+    "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-8993d9f3bf3c2c1964d12c1c",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "ART. 5.17.3.1.8. (vanaf 2017-02-23)"
+    },
+    {
+      "id": "e2",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-186a4a6b2618825fd93c0fc6",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "5° de milieudeskundige in de discipline houders voor gassen of gevaarlijke stoffen controleert de goede werking van de veiligheidsvoorzieningen."
+    },
+    {
+      "id": "e3",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-186a4a6b2618825fd93c0fc6",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "Voor het nazicht van de veiligheidskleppen van vacuümgeïsoleerde gasopslagreservoirs wordt de maximumtussentijd van zes jaar vervangen door een maximumtussentijd van drie jaar."
+    },
+    {
+      "id": "e4",
+      "sourceId": "flemish-vlarem-ii-1995",
+      "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c",
+      "passageId": "p-186a4a6b2618825fd93c0fc6",
+      "versionId": "",
+      "versionStart": "2017-02-23",
+      "versionEnd": "",
+      "quote": "De veiligheidskleppen van de andere gasopslagreservoirs worden ten minste om de tien jaar herafgesteld;"
+    }
+  ],
+  "actor": {
+    "text": "The environmental expert in the discipline of tanks for gases or dangerous substances who carries out an examination under section 5.17.3; for the ten-year reset the text is impersonal ('worden herafgesteld') and does not name who resets the valves.",
+    "evidenceIds": ["e2", "e4"]
+  },
+  "action": {
+    "text": "Check that the safety devices work; check the safety valves of vacuum-insulated gas storage tanks at most every three years; have the safety valves of other gas storage tanks reset at least every ten years.",
+    "evidenceIds": ["e2", "e3", "e4"]
+  },
+  "conditions": [
+    {
+      "text": "Vacuum-insulated gas storage tanks: safety valves checked at a maximum interval of three years instead of six.",
+      "evidenceIds": ["e3"]
+    },
+    {
+      "text": "Other gas storage tanks: safety valves reset at least every ten years.",
+      "evidenceIds": ["e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Safety-valve check of vacuum-insulated tanks: at most every three years; reset of other tanks' safety valves: at least every ten years. Article version from 23 February 2017.",
+      "evidenceIds": ["e1", "e3", "e4"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Three years (vacuum-insulated); ten years (others).",
+      "evidenceIds": ["e3", "e4"]
+    }
+  ],
+  "limitations": [
+    "Read from the Codex Vlaanderen plain-text copy of VLAREM II (flemish-vlarem-ii-1995, SHA-256 1acee144…). The Codex Vlaanderen consolidation on 9 December 2026 showed art. 5.17.3.1.8 (version from 23 February 2017) and art. 5.17.3.3.8 (version from 5 September 2016) as current; the Official Gazette amending decrees were not read.",
+    "Passage p-186a4a6b2618825fd93c0fc6. The 'maximum interval of six years' that point 5° replaces is read as the six-year term of § 2 for vacuum-insulated tanks (lk-ddee66b7-4a51-492c-a506-62c2b523b05f); the text does not say so expressly. Art. 5.17.3.3.8 § 3 separately requires safety valves of fixed tanks to be reset at least every ten years (in lk-0f489d98-8c4b-4cd3-8e7f-bbe4154df7eb); whether that sentence also reaches vacuum-insulated fixed tanks, whose valves 5° only requires to be checked every three years, was not resolved.",
+    "Negative scenario: a check of the safety devices outside an expert examination is not this rule. For Flie: a tank record could hold the last valve check and reset dates from the certificates; Flie must not compute due dates as law.",
+    "LR5 improvement 2026-12-11 (Opus, run-lr5-opus-w1-dfc7-imp): split from the compound record lk-280bba18-b92b-4c0b-9e6d-8645a427f9d5, which two blind Opus initial reviews (run-lr5-opus-w1-dfc7-a and -b) found bundled independently amendable rules with different actors, triggers and intervals; this record states one of them. The original keeps its text and history.",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-280bba18-b92b-4c0b-9e6d-8645a427f9d5",
+      "evidenceIds": ["e1", "e2", "e3", "e4"],
+      "note": "Atomic successor of the compound original, from the same archived VLAREM II text."
+    }
+  ],
+  "review": null
+}

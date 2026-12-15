@@ -1,0 +1,946 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-6a6b32e84ff5ac0b5784edfd",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-6a6b-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "8f1dfefd532c540acbd3f6df9622f617fea5bae0",
+  "startedAt": "2026-12-11T00:02:35Z",
+  "completedAt": "2026-12-11T00:07:06Z",
+  "assigned": [
+    "lk-09e26db0-f0bc-462c-b461-385608a7dcd6",
+    "lk-0a6a177c-f1c1-483c-a511-6c40fd52a9ca",
+    "lk-0dc2dc18-ff4f-498b-9075-3bdeb26aa755",
+    "lk-1f4813a4-8299-4f50-bc48-7816f878108e",
+    "lk-33654d54-2488-4afc-979e-ba0b2b867810",
+    "lk-4f602d18-9019-42d6-aaf0-ff30bf4d5248",
+    "lk-7f247b86-362f-4f86-a85e-ba9ee726a18b",
+    "lk-9416e834-8d1c-4d22-897a-88eddb4c3862",
+    "lk-a1d46c78-ac19-4296-ba40-0e365afbd4a5",
+    "lk-e89abbb2-1201-48ea-80f7-3e1f67de779b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-09e26db0-f0bc-462c-b461-385608a7dcd6",
+      "inputSha256": "8e381f5760f59c5e5dc9a6bef506eb366395576ba1aa331b73024b1141a271d3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "resolution": "OPEN",
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The limitation says an RSZ notice 'moves' the December 2026 update to 1 January 2027 and that exceptional dates may occur. The last Thursday of December 2026 is 31 December and 1 January 2027 is the following Friday, so the notice on rsz-withholding-overview (p-d1e19cd9b3e9dc0a6018bc3e) applies the ordinary rule on a public holiday; it is not an exception.",
+          "proposedCorrection": "Reword: 'RSZ's overview page confirms the December 2026 update on 1 January 2027, which is the Friday after the last Thursday (31 December 2026), a public holiday; cite rsz-withholding-overview p-d1e19cd9b3e9dc0a6018bc3e.'",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7cd56ef9fff3f91ac7a313ec",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Site navigation or heading only."
+        },
+        {
+          "passageId": "p-7e97c5d518e9031e741e504a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39724ffff6e0abd8e3c59e11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15bee4ef2a912785b70b9baa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "registerLinks": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+      "attestation": {
+        "propositionSha256": "8e381f5760f59c5e5dc9a6bef506eb366395576ba1aa331b73024b1141a271d3",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The withholding on invoices (art. 30bis Act of 27 June 1969, Recovery Code art. 55, art. 15/1 royal decree no. 38) covers works in immovable property, so it applies to a Belgian construction company as payer or payee.",
+        "blind": true
+      },
+      "notes": "Guidance about the authority's own publication schedule, correctly attributed; the two RSZ texts agree. No legal text sets the schedule; the limitation says so."
+    },
+    {
+      "propositionId": "lk-0a6a177c-f1c1-483c-a511-6c40fd52a9ca",
+      "inputSha256": "be5d798a4da61fab32a917c690bfa3c55b177f233064155173dbc7df09a3145a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "resolution": "OPEN",
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+          "explanation": "The conflicting RSZ guidance (pay the whole social part to 'Retenue Sociale Inhoudingen') is placed in conditions, which reads as a prerequisite of the law's obligation. It is a competing guidance reading (register conflict 24), not a condition; under D-047877e9 the default is art. 53bis/2 and art. 15/1, § 6 ('storten aan het Rijksinstituut').",
+          "proposedCorrection": "Move the guidance text from conditions to limitations (or a conflict edge to lk-0dc2dc18), stating that the law text is the default and the account is a company value if built (Q-e694eb3e conflict 24).",
+          "rootCause": "OTHER"
+        },
+        {
+          "resolution": "OPEN",
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Limitation 2 and the 2026-12-10 follow-up say the RSVZ start is unfound/open. Register Q-e694eb3e conflict 4 was corrected on 10 December 2026: default is the law text, in force from 1 July 2024 at the latest (Programme Act of 22 December 2023, art. 77), the Justel footnote of art. 15/1 agrees, and the RSVZ date of 30 October 2026 is guidance.",
+          "proposedCorrection": "Replace with: 'Default start under register conflict 4: 1 July 2024 at the latest (law text); RSVZ's 30 October 2026 is guidance, a company value.'",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "resolution": "OPEN",
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Art. 53bis/2, second paragraph, also requires the payer to send RSVZ, simultaneously, the contractor's enterprise number, invoice date, number and amount excl. VAT and a copy of the invoice. Not part of this atomic claim; check that another proposition covers it."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2810d4244fa75833f90fb5bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9d6773462014da9695788aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-443122627e71cf3172e5c7c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3607327f989652af0f0cda81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45b42e3806f7a33108c54560",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85f1c8ef13552b5c7be1d1cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-842ff44eb86faa0df38fb5f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b47ea8befe15ace3cfdb5c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d100a31c61619d1b7775d90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd0292d3d485ef0ff2ee2896",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e98e921627d5e7089f18a3f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-039bf7209f2c87cc5e06d2a7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette publication of the royal decree of 17 July 2024 (only the Justel copy is archived); not needed for the claim."
+      ],
+      "registerLinks": [
+        "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
+        "Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d"
+      ],
+      "attestation": {
+        "propositionSha256": "be5d798a4da61fab32a917c690bfa3c55b177f233064155173dbc7df09a3145a",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The withholding on invoices (art. 30bis Act of 27 June 1969, Recovery Code art. 55, art. 15/1 royal decree no. 38) covers works in immovable property, so it applies to a Belgian construction company as payer or payee.",
+        "blind": true
+      },
+      "notes": "Law-based claim matches art. 53bis/2 and art. 15/1, § 6 (royal-decree-38-1967 p-b318df032fa7a5a808cf9e5c, read directly). Conflict 24 correctly recorded."
+    },
+    {
+      "propositionId": "lk-0dc2dc18-ff4f-498b-9075-3bdeb26aa755",
+      "inputSha256": "20211c7b8e31bc5ca5cd8bbc22f0dbfcdb313d220c273de0884778fdf83299dd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "resolution": "OPEN",
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "explanation": "Kind 'obligation' with an action stating that the payer pays the RSVZ part to 'Retenue Sociale Inhoudingen' 'rather than directly to RSVZ' rests on RSZ guidance alone and contradicts the instrument in force: art. 53bis/2 ('uitsluitend door overschrijving op de bankrekening van het Rijksinstituut') and art. 15/1, § 6 of royal decree no. 38 ('storten aan het Rijksinstituut'). The protocol forbids inferring an obligation from guidance alone, and under D-047877e9 / Q-e694eb3e conflict 24 the law is the default and the account is a company value. The law text sits in conditions, as if it qualified the guidance.",
+          "proposedCorrection": "Reframe as a guidance reading: action 'RSZ's FAQ, notice and BillRetainment page instruct payers to pay the social part, RSVZ part included, to Retenue Sociale Inhoudingen (BE76 6790 0001 9295)'; state in limitations that the default under D-047877e9 is art. 53bis/2 and art. 15/1, § 6 (payment to RSVZ's account), that no archived text says whose account BE76 6790 0001 9295 is, and link register conflict 24; move the law text out of conditions (or into a CONFLICTS_WITH edge to lk-0a6a177c).",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "resolution": "OPEN",
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Limitation 2 cites the RSVZ press release ('aan het RSVZ worden gestort') as a conflict source next to the law; the press release is guidance, so it supports the law's reading but is not a legal source.",
+          "proposedCorrection": "Label the press release and RSVZ page as guidance agreeing with the law text; the conflict is law versus RSZ guidance.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-962ad187875f4d757438a456",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Site navigation or heading only."
+        },
+        {
+          "passageId": "p-978d12cecfdd5777c072eb8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4f5f0002f385a443e459fcb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c23e67c62f4a4a3f58f89861",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Site navigation or heading only."
+        },
+        {
+          "passageId": "p-2810d4244fa75833f90fb5bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9d6773462014da9695788aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-443122627e71cf3172e5c7c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3607327f989652af0f0cda81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45b42e3806f7a33108c54560",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85f1c8ef13552b5c7be1d1cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-842ff44eb86faa0df38fb5f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b47ea8befe15ace3cfdb5c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d100a31c61619d1b7775d90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd0292d3d485ef0ff2ee2896",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e98e921627d5e7089f18a3f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-039bf7209f2c87cc5e06d2a7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "No text saying who holds account BE76 6790 0001 9295; the conflict stays open (register conflict 24)."
+      ],
+      "registerLinks": [
+        "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
+        "Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d"
+      ],
+      "attestation": {
+        "propositionSha256": "20211c7b8e31bc5ca5cd8bbc22f0dbfcdb313d220c273de0884778fdf83299dd",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The withholding on invoices (art. 30bis Act of 27 June 1969, Recovery Code art. 55, art. 15/1 royal decree no. 38) covers works in immovable property, so it applies to a Belgian construction company as payer or payee.",
+        "blind": true
+      },
+      "notes": "Quotes are exact; the problem is framing guidance that conflicts with law as an obligation."
+    },
+    {
+      "propositionId": "lk-1f4813a4-8299-4f50-bc48-7816f878108e",
+      "inputSha256": "12447daf5957f18ac37fe221485cfc6b0a7ed11c0280c5d1d4ce5e47b94e8490",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "resolution": "OPEN",
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "evidenceIds": ["e4", "e10"],
+          "explanation": "The statutory definitions and the exclusion of a natural-person principal acting exclusively for private purposes (art. 30bis, § 10) are placed in conditions. § 10 is an exception to the article, not a prerequisite of the definition, and is absolute for art. 30bis (the notice's 'in het algemeen' is softer, as the limitation notes).",
+          "proposedCorrection": "Move the § 10 exclusion (and art. 15/1, § 7 of royal decree no. 38, same wording) into exceptions; keep the statutory definitions as the primary claim with the guidance as agreeing wording.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d1e19cd9b3e9dc0a6018bc3e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82748d2754e0597e53edb95b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4cb9a08f36715be585e07a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f65e2c724b361ed10522c2c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f95d6ca468b7c394cc827a0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5db32d1792ae9049d88c4cdb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33970e9d69e24ef0ef666a39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c64116fc750852c466d7bd44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e912ae67d2080c9e4ec2ce1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a964831a4a1f524fc32f8353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Definitions in art. 30ter of the Act of 27 June 1969 and art. 53 of the Recovery Code not compared (the limitation says so for 30ter)."
+      ],
+      "registerLinks": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+      "attestation": {
+        "propositionSha256": "12447daf5957f18ac37fe221485cfc6b0a7ed11c0280c5d1d4ce5e47b94e8490",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The withholding on invoices (art. 30bis Act of 27 June 1969, Recovery Code art. 55, art. 15/1 royal decree no. 38) covers works in immovable property, so it applies to a Belgian construction company as payer or payee.",
+        "blind": true
+      },
+      "notes": "Compared art. 30bis, § 1, 2°-4° and § 10 in the current and the future-law Justel versions of social-security-act-1969 (definitions identical). Guidance matches the law in substance."
+    },
+    {
+      "propositionId": "lk-33654d54-2488-4afc-979e-ba0b2b867810",
+      "inputSha256": "c2831fbf1f771c223fe6c6a411dca40b608652e92e38dc97d87ce7888ddad5de",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "resolution": "OPEN",
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e1", "e5", "e6"],
+          "explanation": "The duty to consult 'at contract and before each payment' is guidance wording ('moet'); no archived law text imposes a consultation as such. The law ties joint liability to debts at the conclusion of the contract (art. 30bis, § 3) and withholding to debts at the moment of payment, established with the public database that has evidential force (art. 30bis, § 4; art. 15/1, § 6 royal decree no. 38). The claim is consistent with the law but should be anchored there.",
+          "proposedCorrection": "Add the statutory anchors (social-security-act-1969 art. 30bis §§ 3-4; royal-decree-38-1967 art. 15/1 § 6, p-b318df032fa7a5a808cf9e5c) and state that the consultation is RSZ's practical instruction for establishing those moments.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e97c5d518e9031e741e504a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39724ffff6e0abd8e3c59e11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f0d61f2a8e00db11d22a19e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd351af719a370b01b85c3c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86c00c41618dffb79526fc1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb9ee599f330198ee10332e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de56f64b3b46d3c02beff2d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-842ff44eb86faa0df38fb5f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b47ea8befe15ace3cfdb5c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d100a31c61619d1b7775d90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-336c6516056c7f964822f266",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8e5d5bed9e29a4b4d006591",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27d3370f8a41abf19cc4e381",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fed2588a6f6b5177ef4b467",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "registerLinks": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+      "attestation": {
+        "propositionSha256": "c2831fbf1f771c223fe6c6a411dca40b608652e92e38dc97d87ce7888ddad5de",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The withholding on invoices (art. 30bis Act of 27 June 1969, Recovery Code art. 55, art. 15/1 royal decree no. 38) covers works in immovable property, so it applies to a Belgian construction company as payer or payee.",
+        "blind": true
+      },
+      "notes": "Statuses, monthly update and validity faithfully reflect RSZ guidance; art. 12, § 4 restriction from 1 January 2027 checked in the Justel text (Act of 15 May 2024, art. 202, Inwerkingtreding 01-01-2027)."
+    },
+    {
+      "propositionId": "lk-4f602d18-9019-42d6-aaf0-ff30bf4d5248",
+      "inputSha256": "168af77fb406cf18398153eec8db231d03e39d2b744ee0c38dbd59fda1965865",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "resolution": "OPEN",
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "The percentages are cited only from guidance although the statutes are archived and agree: 35% of the amount owed excl. VAT (art. 30bis, § 4, Act of 27 June 1969), 15% (Recovery Code art. 55, § 1, read in recovery-code-art-55) and 15% (art. 15/1, § 6, royal decree no. 38). A financial amount should rest on the binding text; the 50% cap rightly stays guidance.",
+          "proposedCorrection": "Add statutory evidence for 35%, 15% (tax) and 15% (RSVZ), each of the amount owed per payment excl. VAT, and keep the 50% cap and the combined results as RSZ guidance.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e97c5d518e9031e741e504a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39724ffff6e0abd8e3c59e11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f0d61f2a8e00db11d22a19e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd351af719a370b01b85c3c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86c00c41618dffb79526fc1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66f6339d9ef92c4c4a52dab9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2539731b4a7b85ab392e8a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41e4c0f75b643f196b2721e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de56f64b3b46d3c02beff2d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-842ff44eb86faa0df38fb5f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b47ea8befe15ace3cfdb5c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27d3370f8a41abf19cc4e381",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fed2588a6f6b5177ef4b467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8a6a5ee0f7fb3907eebd075",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8af355c9f039f379825978e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Art. 30ter, § 4 (sector funds) rate not re-read here."],
+      "registerLinks": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+      "attestation": {
+        "propositionSha256": "168af77fb406cf18398153eec8db231d03e39d2b744ee0c38dbd59fda1965865",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The withholding on invoices (art. 30bis Act of 27 June 1969, Recovery Code art. 55, art. 15/1 royal decree no. 38) covers works in immovable property, so it applies to a Belgian construction company as payer or payee.",
+        "blind": true
+      },
+      "notes": "Test-scenario rows checked against the table (rows 1, 2 and 10). Values correct."
+    },
+    {
+      "propositionId": "lk-7f247b86-362f-4f86-a85e-ba9ee726a18b",
+      "inputSha256": "08aeb1514adf0b0f773ad03c1a1355d87d59136b87da19cc5f33b821a215af3c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "resolution": "OPEN",
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e6"],
+          "explanation": "The action states as an obligation that the payer prepares the payment via checkinhoudingsplicht.be or BillRetainment and states the structured communication. The sources make preparation optional ('U kunt de betaling ... voorbereiden', 'kan u ... voorbereiden') and present the communication as advisable ('Waarom is het aangewezen ...': faster processing); only 'Vermeld de gestructureerde mededeling' is imperative, and that is guidance. What is mandatory is the payment itself, at the time of the invoice payment (art. 30bis, § 4; art. 53bis/2). An option recorded as a duty could become a blocking rule.",
+          "proposedCorrection": "Rephrase: 'May prepare the social-part payment via checkinhoudingsplicht.be or BillRetainment, which returns a unique structured communication; RSZ asks that it be stated on the payment (guidance). For the tax part, FOD Financiën's attestation gives the communication.' Keep kind obligation only for the statutory payment, or change the kind.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "resolution": "OPEN",
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "For the RSVZ part the royal decree of 17 July 2024 (art. 53bis/2, second paragraph) requires sending RSVZ the enterprise number, invoice data and an invoice copy at the time of the transfer; the guidance procedure here does not mention it, and the certificate condition omits the notice's statement that the RSVZ rules provide no limitation.",
+          "proposedCorrection": "Add a limitation pointing to art. 53bis/2, second paragraph, and to the notice's 'De wetgeving ... van zelfstandigen voorziet geen beperking' (p-336c6516056c7f964822f266).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-39724ffff6e0abd8e3c59e11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15bee4ef2a912785b70b9baa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-950a1d0cbbf0d17303d83c3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46ca57f405b1a5b945019f36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66f6339d9ef92c4c4a52dab9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2539731b4a7b85ab392e8a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-842ff44eb86faa0df38fb5f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b47ea8befe15ace3cfdb5c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d100a31c61619d1b7775d90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8af355c9f039f379825978e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-301e41e91e46382ad901d53e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-336c6516056c7f964822f266",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40118ea9112b643eccb7f27c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["OpenAPI YAML of BillRetainment v2.1 not indexed (limitation says so)."],
+      "registerLinks": [
+        "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
+        "Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d"
+      ],
+      "attestation": {
+        "propositionSha256": "08aeb1514adf0b0f773ad03c1a1355d87d59136b87da19cc5f33b821a215af3c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The withholding on invoices (art. 30bis Act of 27 June 1969, Recovery Code art. 55, art. 15/1 royal decree no. 38) covers works in immovable property, so it applies to a Belgian construction company as payer or payee.",
+        "blind": true
+      },
+      "notes": "Quotes exact; conflict 24 noted in limitations. Fix is modality, not evidence."
+    },
+    {
+      "propositionId": "lk-9416e834-8d1c-4d22-897a-88eddb4c3862",
+      "inputSha256": "5bd22e29b65c76bdba4f1e3a14192b161be34b70280a45b169b68ee113f84b78",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-39724ffff6e0abd8e3c59e11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15bee4ef2a912785b70b9baa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cd56ef9fff3f91ac7a313ec",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Site navigation or heading only."
+        },
+        {
+          "passageId": "p-7e97c5d518e9031e741e504a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-962ad187875f4d757438a456",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Site navigation or heading only."
+        },
+        {
+          "passageId": "p-978d12cecfdd5777c072eb8b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4f5f0002f385a443e459fcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27d3370f8a41abf19cc4e381",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fed2588a6f6b5177ef4b467",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8a6a5ee0f7fb3907eebd075",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8af355c9f039f379825978e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "registerLinks": ["REG-d2071c64-671b-403c-ba2f-cf46b0781181"],
+      "attestation": {
+        "propositionSha256": "5bd22e29b65c76bdba4f1e3a14192b161be34b70280a45b169b68ee113f84b78",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The withholding on invoices (art. 30bis Act of 27 June 1969, Recovery Code art. 55, art. 15/1 royal decree no. 38) covers works in immovable property, so it applies to a Belgian construction company as payer or payee.",
+        "blind": true
+      },
+      "notes": "Correctly attributed to RSZ's publication system; cap and neutralisation have no statutory source and the limitations say so. Consistent with art. 15/1, § 6, which looks at the public database at the moment of payment."
+    },
+    {
+      "propositionId": "lk-a1d46c78-ac19-4296-ba40-0e365afbd4a5",
+      "inputSha256": "284a0c330746c50098ab8b933e387e36bb303967efdaa34efc3bf7f09a11ba9e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "resolution": "OPEN",
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e2", "e7"],
+          "explanation": "The timing attaches the press release's 'tenzij de inhoudingplicht eindigt en de status onmiddellijk wordt aangepast' to green and grey statuses. A green or grey status has no obligation that can end; the clause describes a red status changing, which RSZ's FAQ (e6) and overview (p-8bd92fb223d5ee0fb068a20a) state without any exception for green or grey.",
+          "proposedCorrection": "Timing: 'Green and grey statuses remain valid until the next monthly update (RSZ overview, FAQ; RSVZ press release). A red status applies only at consultation and can change to green at any moment when the obligation ends.'",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "resolution": "OPEN",
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says art. 15/1 of royal decree no. 38 and the start texts were not read; art. 15/1 is archived (royal-decree-38-1967) and the start is settled for Flie by register conflict 4 (law-text default, 1 July 2024 at the latest).",
+          "proposedCorrection": "Update to cite royal-decree-38-1967 art. 15/1, §§ 4 and 6, and register conflict 4.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d4fe553620b0324611b8bafb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9821f76d7f3ab432c9559aba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a19892e5d747a06f79f40d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55f9428ed90aac2177c0e1dc",
+          "outcome": "NO_RELEVANT_CLAIM",
+          "note": "Site navigation or heading only."
+        },
+        {
+          "passageId": "p-86c00c41618dffb79526fc1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb9ee599f330198ee10332e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8bd92fb223d5ee0fb068a20a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e97c5d518e9031e741e504a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39724ffff6e0abd8e3c59e11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3facccfc250e8073957717a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15bee4ef2a912785b70b9baa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "registerLinks": [
+        "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
+        "Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d"
+      ],
+      "attestation": {
+        "propositionSha256": "284a0c330746c50098ab8b933e387e36bb303967efdaa34efc3bf7f09a11ba9e",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The withholding on invoices (art. 30bis Act of 27 June 1969, Recovery Code art. 55, art. 15/1 royal decree no. 38) covers works in immovable property, so it applies to a Belgian construction company as payer or payee.",
+        "blind": true
+      },
+      "notes": "Status meanings match RSZ and RSVZ guidance."
+    },
+    {
+      "propositionId": "lk-e89abbb2-1201-48ea-80f7-3e1f67de779b",
+      "inputSha256": "5e4376a01a2f2cacb1d11f388ef39ecba8f0387eb6f41f0de1f18330f8a67628",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "resolution": "OPEN",
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "A P0 financial obligation is stated from an RSVZ press release only, while the binding text is archived and differs: art. 15/1, § 6 of royal decree no. 38 (royal-decree-38-1967, p-b318df032fa7a5a808cf9e5c) requires, at each payment of part or all of the price to a contractor found at that moment in the public database to have social debts, withholding 15% 'van het door hem verschuldigde bedrag, exclusief de belasting over de toegevoegde waarde' and paying it to RSVZ 'volgens de door de Koning bepaalde regels'. The release's '15 % van het factuurbedrag exclusief btw' and 'voor de betaling ... nagaan' misstate the base (amount owed per payment, not the invoice amount; matters for partial payments and advances) and the trigger (database status at payment).",
+          "proposedCorrection": "Cite art. 15/1, § 6 as primary evidence; restate action and quantity per the law (15% of the amount owed at each payment, excl. VAT, when the database shows social debts at that moment; payment to RSVZ per art. 53bis/2); keep the release's wording as a guidance reading in limitations.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "resolution": "OPEN",
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "No exceptions recorded although art. 15/1 has them: § 7 natural-person principal for private purposes; § 1 excludes debts not exceeding the indexed threshold, debts not yet due, debts under a respected payment plan and debtors already listed under arts. 30bis/30ter or Recovery Code art. 55.",
+          "proposedCorrection": "Add these exceptions from royal-decree-38-1967 art. 15/1 (§ 1 and § 7).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "resolution": "OPEN",
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Limitation 1 says art. 15/1 and any start text were not read; art. 15/1 is archived, and register Q-e694eb3e conflict 4 sets the default start as the law text's (1 July 2024 at the latest), with the release's 'eind oktober' as guidance.",
+          "proposedCorrection": "Update the limitation and add the start reading with register conflict 4.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d4fe553620b0324611b8bafb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9821f76d7f3ab432c9559aba",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "registerLinks": [
+        "REG-d2071c64-671b-403c-ba2f-cf46b0781181",
+        "Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d"
+      ],
+      "attestation": {
+        "propositionSha256": "5e4376a01a2f2cacb1d11f388ef39ecba8f0387eb6f41f0de1f18330f8a67628",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The withholding on invoices (art. 30bis Act of 27 June 1969, Recovery Code art. 55, art. 15/1 royal decree no. 38) covers works in immovable property, so it applies to a Belgian construction company as payer or payee.",
+        "blind": true
+      },
+      "notes": "Release quotes are exact; the problem is the source level and the divergence from art. 15/1, § 6 (read directly in the PDF)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15,
+      "detail": "exit 0; 6217 propositions; version-status warnings only, none for this package"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1,
+      "detail": "6217 records, 125 edges: 0 errors, 1 warning (unrelated DEPENDENCY_ON_INACTIVE), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

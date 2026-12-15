@@ -1,0 +1,1081 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dfc7af1ed4f922354ff329c7",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w1-dfc7-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f580540eb453535fd69d898932ead0bb788b072e",
+  "startedAt": "2026-12-11T22:06:56Z",
+  "completedAt": "2026-12-11T22:10:19Z",
+  "assigned": [
+    "lk-0441d431-ac3f-4106-88b9-5710788cd5b3",
+    "lk-1797bc92-7d1f-423d-9530-c8ee34e0eec5",
+    "lk-1e041aa8-6be6-4be1-8f17-9cb781c4da8a",
+    "lk-1ec33937-3aae-4fac-9572-6c731d53ea80",
+    "lk-22157659-3804-42da-99cf-3524c002f127",
+    "lk-280bba18-b92b-4c0b-9e6d-8645a427f9d5",
+    "lk-48c19ae8-b4f4-4f60-904f-6080338bd13c",
+    "lk-566aefbf-3005-44e3-954e-547b9c1c64f6",
+    "lk-71c1a965-11b8-4b1b-a0f7-d8d82a78c9a6",
+    "lk-f22a4af5-4e14-412a-ac37-ae9cd27ad88e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0441d431-ac3f-4106-88b9-5710788cd5b3",
+      "inputSha256": "81fd8cf02ed054832a8ff91ad9d47a06c1d8b97826a0110a309395661d3ce617",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The record does not point to related rules of the same section that bound its scope: art. 5.17.4.1.2 § 2 (short-term storage linked to transport is not subject to the rules) and art. 5.17.4.3.1 § 2, second paragraph (version from 1 January 2025: stores of group 1 liquids in portable containers may not be built in basements). The 'met behoud van' clause keeps them in force, but a reader of this record alone would not see them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation naming art. 5.17.4.1.2 § 2 (transport exclusion) and art. 5.17.4.3.1 § 2 second paragraph (basement prohibition) as related rules not claimed here.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d9c78135abda8c71f50e86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-828b6d89193f148c522bcffa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38e747cdd88a032a0754061f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "81fd8cf02ed054832a8ff91ad9d47a06c1d8b97826a0110a309395661d3ce617",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Flemish construction company only as operator of a rubric 17 store of group 1 liquids in portable containers (for example petrol or solvents at a depot), within section 5.17.4 (art. 5.17.4.1.1).",
+        "blind": true
+      },
+      "notes": "Quotes match art. 5.17.4.3.9 (from 1 June 2015); same version heading in the 10 December 2026 Codex copy. ARAB art. 52 currency caveat already stated in limitations. Non-triggering scenario: group 1 liquids kept only briefly during road transport (art. 5.17.4.1.2 § 2)."
+    },
+    {
+      "propositionId": "lk-1797bc92-7d1f-423d-9530-c8ee34e0eec5",
+      "inputSha256": "1e9c9080cf5d69d1f8d22b1fe30fb38311acd707ec458fd4b17efeb79a9df4c6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Section 5.17.4 applies to installations of rubric 17 'voor zover het gevaarlijke vaste stoffen of vloeistoffen betreffen' (art. 5.17.4.1.1), and art. 5.17.4.1.2 § 2 excludes short-term storage linked to transport. The actor text says 'store of dangerous solids or liquids (section 5.17.4)' without the rubric 17 classification condition.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State in the actor or a condition that the store must be a classified rubric 17 installation (art. 5.17.4.1.1) and note the transport exclusion of art. 5.17.4.1.2 § 2.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ac059135bd19e5b76dfd2f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c05e27222905a508a4cacee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ffa5b5d16b5b38545c5541f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "1e9c9080cf5d69d1f8d22b1fe30fb38311acd707ec458fd4b17efeb79a9df4c6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Flemish construction company that operates a rubric 17 store of dangerous solids or liquids at a depot (section 5.17.4, art. 5.17.4.1.1).",
+        "blind": true
+      },
+      "notes": "Faithful to art. 5.17.4.1.11; version unchanged in the 10 December 2026 Codex copy. Non-triggering scenario: a company whose depot storage stays below rubric 17 thresholds."
+    },
+    {
+      "propositionId": "lk-1e041aa8-6be6-4be1-8f17-9cb781c4da8a",
+      "inputSha256": "b9f49f8fe7fc4acdae3086f9ac85454367a24e2efc79d77f3c911683b9c61f2e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles two independently amendable rules with different scope, trigger and actor: (a) the repair procedure of art. 5.17.3.3.12, limited to fixed unrefrigerated tanks of liquefied commercial propane/butane and applicable also to stores existing on 1 May 1999 (art. 5.17.3.3.17 lists 5.17.3.3.12); (b) the commissioning ban and document-keeping duty of art. 5.17.3.3.16, which covers all fixed gas tanks of subsection 5.17.3.3 and is NOT listed in art. 5.17.3.3.17, so it does not apply to stores existing on 1 May 1999. The single actor/action merges the repairer and the operator, and a combined record cannot carry the different existing-store scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e11", "e12"],
+          "proposedCorrection": "Split into (1) LPG tank repair procedure (art. 5.17.3.3.12 §§ 1-8) and (2) commissioning of fixed gas tank stores only with the expert's report and keeping the approval certificate and report available (art. 5.17.3.3.16), each stating the art. 5.17.3.3.1 scope (rubric 17.1.2.2, fixed tanks) and its own position under art. 5.17.3.3.1 § 2 / 5.17.3.3.17.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 5.17.3.3.1 § 1 limits subsection 5.17.3.3 to stores of dangerous gases of rubric 17.1.2.2 in fixed tanks; the actor does not name the classification condition, and the limitation calls the subsection 'all fixed gas tanks'.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name rubric 17.1.2.2 (fixed tanks) as the scope condition, citing art. 5.17.3.3.1 § 1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f983229eba08444a4a6e629f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1309ce0598ea5f664496fa23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b59540112c8caac23cf12108",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44417223883389ff075be2b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c189e942e2b30e3cea612e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed12a76bae93f7196ce1b88c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b89108e92e14298fe6f2cd77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e722061f1f41c17b3f648223",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-274e78d9ee7623c1b849d0f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd95106dffec1588818dde70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "b9f49f8fe7fc4acdae3086f9ac85454367a24e2efc79d77f3c911683b9c61f2e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a Flemish contractor that operates or repairs a fixed LPG or gas tank of rubric 17.1.2.2; scope is that subsection only (art. 5.17.3.3.1).",
+        "blind": true
+      },
+      "notes": "Quotes are accurate. The literal rendering of § 4 ('in that case inert gas removes every trace') is kept as quoted, which is appropriate given the ambiguous source wording."
+    },
+    {
+      "propositionId": "lk-1ec33937-3aae-4fac-9572-6c731d53ea80",
+      "inputSha256": "fbb1cff42c67f19a384c444fd5938c38fc8031c6ce6eb45ce89d5b006a09f138",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title lists annex 6.12 measures in parentheses as if they were mandatory content; annex 6.12 is headed 'in overweging te nemen elementen' and art. 6.12.7 requires only 'de relevante elementen'. The conditions and limitations say this correctly, the title alone does not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "In the title, write 'at least the relevant elements of annex 6.12, a list of elements to consider (for example ...)'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5216def3cde0038e31859ab6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70c0024b3babbd976ae52dc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7994c675b60f28b2be8bcd8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f31bf73fdc503018778accd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c3bc4961222336ccb1fb5e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-851406d9466061975007eb50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-030fe5f1abc5bcd896afc365",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e86f6c159526a5ea369499",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-880f808d7ad283d5f0e9d0ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c55f993247e4c3872de6dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba0b0de9b2f5ff9755e3678c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1feb00f985dafda0c2b9a34d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "fbb1cff42c67f19a384c444fd5938c38fc8031c6ce6eb45ce89d5b006a09f138",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter 6.12 applies to all outdoor building, demolition and infrastructure works carried out by a contractor in Flanders (art. 6.12.1), so it directly covers a Flemish construction company as executor.",
+        "blind": true
+      },
+      "notes": "Art. 6.12.7 has no one-day exception (unlike arts. 6.12.3 and 6.12.4); correctly none recorded. Version heading unchanged in the 10 December 2026 Codex copy. Non-triggering scenario: indoor works, or works not carried out by a contractor."
+    },
+    {
+      "propositionId": "lk-22157659-3804-42da-99cf-3524c002f127",
+      "inputSha256": "2096b417e7768ec71c7537a682c5ded15e9a12d6a7ed2a86f305547149b1982c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "One record bundles at least five independently amendable rules from three articles and two instruments: the appointment duty by level (art. 4.1.9.2.1), the prior agreement of the prevention committee or union delegation (art. 4.1.9.2.4 § 1), the appointment file (§§ 2-3), the transitional derogations from the qualification rules (art. 4.1.9.2.2 §§ 2-3) and the VLAREL recognition requirement that lapses on 1 January 2027. They have different actors (operator, committee, supervisor), triggers and deadlines. The limitations themselves name four atomic propositions (lk-3a982ea7, lk-77a37ed6, lk-54e86423, lk-35be9e40) that already cover the same rules from the amending decree.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4", "e5", "e7", "e9"],
+          "proposedCorrection": "Split into atomic records (appointment by level with the N exemption; prior agreement for an employee coordinator; appointment file; transitional derogations; VLAREL recognition until 1 January 2027), or supersede this composite by the existing atomic propositions and keep the DABM basis as a separate record, with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The record lists two of the transitional derogations in art. 4.1.9.2.2 §§ 2-3 and leaves out others in the same paragraphs: the derogation from both the degree and the course requirements for an employee who already did the tasks before 4 July 1996; the § 3 rule that a person enrolled before 3 November 2026 in the second-level course who passes it is deemed to hold a listed diploma; and the § 8 rule mentioned in limitations. The title's 'may remain appointed' also does not say that the 1 January 2027 / 3 November 2026 derogation sets aside only the first paragraph (degrees).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "In the successor on transitional rules, list all derogations of §§ 2 and 3, and in the title say that the derogation concerns the degree requirement.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e470ba957c0325a64d136143",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77bb25f05e5556b37ad3644c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0fc41042f289e9b6cc62c2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19c33a7693cedd7fb89de47d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045e57febad1369a0b37196c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7a8f80a0cee093e2582c5ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8606cc602f2f0afa86f486e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-294bf99ec3b1f5e11c80823a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44f5a4aca38a6c4bd220fde8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c352732c0b26d9e332ee9b05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98539771df272c4ea247e326",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c99aaf635fd24d061767353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b30b7ebfafc5426b5e5d3ed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6704cd39ea95572aaaae14e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87f3905b22136d2222b1b1e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49d53191dccdae7fa7027151",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d236574b34ed7305239333dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8a7618044f530a947146eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95dd417bfc112566aac2abbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b38ace441c1329b577b77a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4570b75ce20a367b3bf6f4f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-448411d625fecb907efd785c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae5bdd3d71b47f7837240865",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14f625c101154c22e7cc4679",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a01a0e0d2e5f1930d1b301c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b506d6823180b5fda75b808d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fda55a5eaef2f3dcdda5334",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6440d1049d1cc403e9d02421",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-499ac9397219a75b8466f424",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9009d272fb4fd9b48083387",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-673d574fc6a45ed59149b7e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8396367cbb4965c960513e53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f75a1dcf9d75403cb114c4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41c7498fd8f9f15c46b534e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7fe0b220ca5fa2b96dcfd07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a58609721e4671e319b608aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57afb5df8b0a458e5df2343b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2aeab44d362956af6b767e0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-723e563840c82edfcbc68c3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56aa42b25869311391ff474b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5660294d95f21fc58fe34cb4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e61df1bab9a97b678c2c249",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b56c7a9d9ec2c19527654f9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d406cff1cdef8f3bbb9c89b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed5d33457c8a4da5b98b54c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b8541450932728292c2c06f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1617ea96699932cd15cd39db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cbcb75faf86b2fb50ec5da6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b622b2ab110673c3513fff6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fa11bc8dae3ce2778ed97b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d8f21de685001205e680053",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "2096b417e7768ec71c7537a682c5ded15e9a12d6a7ed2a86f305547149b1982c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Flemish construction company only as operator of a first- or second-class installation marked A or B in column 5; which depot installations carry those letters is not established.",
+        "blind": true
+      },
+      "notes": "Quotes, entry-into-force (art. 76: 3 Nov 2026; art. 75: 1 Jan 2027) and the DABM amendment chain check out. Article headings unchanged in the 10 December 2026 Codex copy. Non-triggering scenario: installation marked N, or third-class only."
+    },
+    {
+      "propositionId": "lk-280bba18-b92b-4c0b-9e6d-8645a427f9d5",
+      "inputSha256": "79ad323eb11bacbb91550872c102cc25e7b826652b6e008485c53084efdba603",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines the content of the expert examination (art. 5.17.3.1.8 § 1), the five/six-year periodicity (§ 2), the tank-type specific internal/external rules, the expert's and permit's power to change intervals, the yearly cathodic-protection check by a soil-corrosion expert, safety-valve resetting, and the operator's two-yearly check of vacuum-insulated fixed tanks (art. 5.17.3.3.8 § 3). These have different actors (operator, gas-tank expert, soil-corrosion expert, operator's appointee), triggers and intervals, and are independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5", "e8", "e11", "e12", "e16"],
+          "proposedCorrection": "Split at least into: examination content; periodic interval and its exceptions (including LPG <= / > 13,000 l and compressed-air rule); yearly cathodic-protection check; safety-valve check/reset intervals; operator's two-yearly check of vacuum-insulated fixed tanks.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/timing/3",
+          "explanation": "Art. 5.17.3.1.8 § 1, 5° also sets a maximum interval of three years (instead of six) for checking the safety valves of vacuum-insulated gas storage tanks; the record gives only the ten-year reset for other tanks. The 'other gas storage reservoirs' of point 5) (internal examination unless a risk analysis excludes internal corrosion) is also omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Add the three-year safety-valve check for vacuum-insulated tanks and the point 5) rule for other gas reservoirs in the successor records.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ba9f9e5ad6c1e3d257ebee9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8993d9f3bf3c2c1964d12c1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb7d19af952fe53e9c986cc0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b57d1eac1efe1065468121a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-186a4a6b2618825fd93c0fc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58d00983b70148a53179f1fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40254d6378318b79cb429433",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81ba8ca2ecfa14f064aa10fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cbfd3493fc2fc2aa55f4602",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db41fda4fc80c77c1e860707",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8702a5aef11c0669a6e95ef2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-332065edf87d03b5361e8489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d21196bf95a1111163db1fa6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "79ad323eb11bacbb91550872c102cc25e7b826652b6e008485c53084efdba603",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a Flemish contractor operating a dangerous-gas store of section 5.17.3 that the section subjects to expert examination (for example a fixed LPG tank at a depot).",
+        "blind": true
+      },
+      "notes": "Quotes accurate; versions unchanged in the 10 December 2026 Codex copy. Art. 5.17.3.3.8 applies to pre-1999 stores via art. 5.17.3.3.17."
+    },
+    {
+      "propositionId": "lk-48c19ae8-b4f4-4f60-904f-6080338bd13c",
+      "inputSha256": "895660a0679fdb3681bde4fc7e6ddbff77e5cec2129e667eabb084b9c4d2ba65",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Rubric 16.3, 2° classifies by the installed total motive power of all refrigeration installations, compressors, heat pumps, air conditioning and other gas-treatment installations together (5 kW to 200 kW class 3, above 200 kW class 2), not per compressor. The title's 'a classified air compressor (rubric 16.3, from 5 kW)' can be read as a per-machine threshold.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Write 'an air compressor in a rubric 16.3, 2° installation (installed total motive power of the listed installations from 5 kW)'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6be92769453c9643f4fb0e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f587e773f780f5c9fe9d66f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afccabccf53dbfaff318e710",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9be80d4a82f87227ffcdeb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-87c546f5f657a7bfbdd5f52d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37cda0860273520db78cf359",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cec4284b80abde436c874fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7b97cdaf96e1fdf778c27a7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e9e4e230e5f9bb0d5fe61ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81ba8ca2ecfa14f064aa10fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cbfd3493fc2fc2aa55f4602",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cd7f8a87622a826c1a4ac89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a56bdcf2e9b4cfdf5fe07d82",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e54b1929670da5b80b7ea8d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c97a5ee1dde2bda1758a9a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44902fa42b579fdec8c3c1c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-012134435d7e24cba1f99a22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35c8dbd653b321e47cb0392e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54d653da8be10204fbb416a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "895660a0679fdb3681bde4fc7e6ddbff77e5cec2129e667eabb084b9c4d2ba65",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Covers air compressors a Flemish construction company keeps classified at a depot or workshop; compressors used temporarily on road, construction and demolition sites are expressly not classified under rubric 16.3.",
+        "blind": true
+      },
+      "notes": "Thresholds, examination duty, transitional rule and the site-compressor exclusion match arts. 5.16.3.1, 5.16.3.2 §§ 1 and 4, 5.16.1.8 § 2 and 5.16.1.9 § 5. Version headings unchanged in the 10 December 2026 Codex copy. Non-triggering scenario: a compressor used temporarily on a construction site."
+    },
+    {
+      "propositionId": "lk-566aefbf-3005-44e3-954e-547b9c1c64f6",
+      "inputSha256": "15955c2f79f13a9faafa8068019f58a82445c9cb8d5d85f026a9ae1661e7d0aa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 5.16.1.2 § 3, 2° adds that the smoking ban need not be signed at the room when the room lies in a larger smoke-free zone signed at all its accesses; the title says the ban is 'signed' without that alternative.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the larger smoke-free-zone alternative for the signage.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The electrostatic-charge measure of § 1 is a separate obligation, not a condition of the prohibitions in § 3; § 3, 3°, 5° and 6° (non-combustible chimneys, no combustible storage within 5 m, sewer air traps) are not mentioned as read and not claimed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Remove § 1 from the conditions (or move it to a limitation) and note that § 3, 3°, 5° and 6° were read and not claimed.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-655f9e4187b12cf00e90ed9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb327aec715441cf601a052",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5a5b5dbfdcc3a8ba1672779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-182a5fd6c5e42c4f3084c097",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f52c88b09aee988bdd03b33b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9ff6bea8141a2cec9e1897e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25899327a8da70b915a15994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ac84703a9f7f2fadcf00d22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "15955c2f79f13a9faafa8068019f58a82445c9cb8d5d85f026a9ae1661e7d0aa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a Flemish construction company only as operator of a rubric 16 gas installation, or as contractor doing maintenance or construction work in such an installation under the operator's precautions.",
+        "blind": true
+      },
+      "notes": "Same actor and trigger for the three § 3 prohibitions, so keeping them together is justifiable. Version from 1 October 2019 unchanged in the 10 December 2026 Codex copy. Non-triggering scenario: a depot that only stores gas cylinders (rubric 17, not 16)."
+    },
+    {
+      "propositionId": "lk-71c1a965-11b8-4b1b-a0f7-d8d82a78c9a6",
+      "inputSha256": "d369b3514744e888eca925e1e8d9c1141d65194dca1c1ec56d2f29fa4190cf44",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/limitations/3",
+          "explanation": "The same paragraph is also proposed from the amending decree as lk-9aa831af-7eb8-420f-aa47-0d41a7c38b0a; the limitation discloses this. No content conflict found.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e470ba957c0325a64d136143",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77bb25f05e5556b37ad3644c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0fc41042f289e9b6cc62c2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19c33a7693cedd7fb89de47d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045e57febad1369a0b37196c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c6704cd39ea95572aaaae14e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87f3905b22136d2222b1b1e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-175512dc1fcca59c3b9eb741",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30946c15308755ad0982b554",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d242d8d09109471aec09dec5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d3a7534294b3ca9840eddcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49d53191dccdae7fa7027151",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d236574b34ed7305239333dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8a7618044f530a947146eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95dd417bfc112566aac2abbb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b38ace441c1329b577b77a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4570b75ce20a367b3bf6f4f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a58609721e4671e319b608aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57afb5df8b0a458e5df2343b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2aeab44d362956af6b767e0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-723e563840c82edfcbc68c3e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56aa42b25869311391ff474b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e61df1bab9a97b678c2c249",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b56c7a9d9ec2c19527654f9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d406cff1cdef8f3bbb9c89b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed5d33457c8a4da5b98b54c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b8541450932728292c2c06f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1617ea96699932cd15cd39db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7a8f80a0cee093e2582c5ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c99aaf635fd24d061767353",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b30b7ebfafc5426b5e5d3ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cbcb75faf86b2fb50ec5da6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b622b2ab110673c3513fff6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fa11bc8dae3ce2778ed97b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d369b3514744e888eca925e1e8d9c1141d65194dca1c1ec56d2f29fa4190cf44",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a Flemish construction company only if it operates a first- or second-class installation marked A or B and so has an environmental coordinator.",
+        "blind": true
+      },
+      "notes": "Art. 4.1.9.2.2 § 4 is rendered faithfully: thirty hours per calendar year, working time for an employee coordinator, costs reimbursed by the operator, hours of the supplementary course count. Version from 3 November 2026 unchanged in the 10 December 2026 Codex copy."
+    },
+    {
+      "propositionId": "lk-f22a4af5-4e14-412a-ac37-ae9cd27ad88e",
+      "inputSha256": "e6deacf71972a24244d76da7ce1915cac99df02a54b93ed200b3478c4b056de1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence",
+          "explanation": "The cited art. 6 version runs 1 January to 10 December 2026, so on 11 December 2026 it is no longer current; the current version (11 to 31 December 2026, archived at line 5238) has the same wording for 2°, a) to d), as the limitation states. Evidence should be anchored to the current version.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Re-cite e1 to e5 from the art. 6 version from 11 December 2026 (and note the 1 January 2027 version).",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says 'the consolidated text has no ... heating-audit technician category'. Art. 6 indeed has none, but the archived VLAREL still mentions the heating audit elsewhere (annex heading on certificates 'inzake de verwarmingsaudit', and the amending text defining 'erkende technicus verwarmingsaudit'). The claim should be limited to art. 6.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Write 'art. 6 has no solid-fuel or heating-audit technician category'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6c6164ef053fcbf5348a2cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-249bc6a48b44d16b96006a10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-418a79f396dce43d026840f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90bb5697c77a526a3d608f02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44cb3ed30a162be9018d15e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7854467f0543ccb3765985b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46b3e575b85bf330373e3693",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43463ff6f165fdd432007663",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32af783b4909785f1322ab00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12ac68192c4242feb91982df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f74e9e4c95cd430f64135d4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7fc6019a34d12a819c34a36c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "e6deacf71972a24244d76da7ce1915cac99df02a54b93ed200b3478c4b056de1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Defines the recognitions a Flemish heating installer's technicians may hold; relevant to construction companies that service central heating or fuel-oil tanks.",
+        "blind": true
+      },
+      "notes": "Categories, VEKA vs. department competence (art. 4, § 1, 43°) and the repeal of 2°, c) match the archive."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20.2,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.1,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

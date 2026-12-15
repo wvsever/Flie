@@ -1,0 +1,237 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-c91254dc91aaa260640dd71b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n11-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d76486f4d50ad9271b26a52a87c0111de334dffb",
+  "startedAt": "2026-12-11T01:13:37Z",
+  "completedAt": "2026-12-11T01:17:33Z",
+  "assigned": [
+    "lk-7db51bae-ff03-4731-b900-6f2ce2975612",
+    "lk-e54ebac6-a6f8-4ad6-8e2c-db85c0f01962"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7db51bae-ff03-4731-b900-6f2ce2975612",
+      "inputSha256": "06570f2b1d4a3cbb9cd7f93c83aff4617db3f0767a95be4c694084228c1d6b04",
+      "outputSha256": "e61484b65e26631d2ad63a1ca6caa3d56b84ca2ba2650d88d99238790f6fa432",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] The T-3/T-4 rule is a separate, alternative exclusion added as a new sub-paragraph of art. 4, § 1 (bill art. 183, 3°; flexi-job-act-2015-11-16 art. 4, § 1, last sub-paragraph); as a condition it made the same-employer and affiliated-company exclusions depend on that history (OR, not AND).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Move the T-3/T-4 rule out of /conditions into the action as a third alternative exclusion, or split.",
+          "resolutionNote": "The action now lists three alternative exclusions (a OR b OR c, each sufficient), with the T-3/T-4 rule as (c) citing e5-e7; the conditions array is empty. Confirmed against the consolidated art. 4, § 1, where the rule is the last sub-paragraph before § 2 (p-d088062295acde267cf1a236). Dated limitation added.",
+          "resolutionEvidence": [
+            "e5",
+            "e6",
+            "e7",
+            "p-e7f5ea724aa03a6d17323d7a",
+            "p-d088062295acde267cf1a236"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] Three independently amendable exclusions with different later amendments and different Constitutional Court annulments sit in one proposition.",
+          "resolution": "OPEN",
+          "rootCause": "COMPOUND",
+          "proposedCorrection": "Consider a SPLIT into three propositions, each with its own annulment and 2026 amendment notes.",
+          "resolutionNote": "Not split: with the Boolean logic fixed, the record is one art. 183 bill amendment whose annulment and 2026-amendment notes already name each exclusion separately; a split is optional and left for a later decision."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd4844c9e4edad93d06c6c83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7f5ea724aa03a6d17323d7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-059090954e39b48ec5ed646a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0846ef8020a4e561844be32",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Constitutional Court judgments 8/2025 and 66/2025 (only Justel notes archived)"
+      ],
+      "notes": "Boolean restructure only; quotes, evidence and earlier limitations kept; review set to null (re-recorded after review)."
+    },
+    {
+      "propositionId": "lk-e54ebac6-a6f8-4ad6-8e2c-db85c0f01962",
+      "inputSha256": "5a95a286027fc6318385abb4c770c8692a33119630db11f03bf852b99120046a",
+      "outputSha256": "93ef63d5e75f44a716907c48897b7dee1cf951e6745f98628cc26cf9206d155c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus a f1] The limitation and the correction note said the base text of art. 38, § 3septdecies, of the Act of 29 June 1981 is not archived; it is archived in social-security-principles-act-1981 (consolidated, footnote 57 = W 2023-12-22/06 art. 92, in force 1 January 2024).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5"],
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Replace the 'not archived' limitation and the correction note's last sentence with a cross-check against the consolidated art. 38, § 3septdecies.",
+          "resolutionNote": "Limitation 2 rewritten to cite the archived base text (p-11bd264b, p-be836d66) and footnotes 40, 54 and 57 (p-9ff1001e, p-42d67396); the correction note's last sentence now says the percentages are of the gross quarterly wage by age band. Verbatim Dutch evidence e9-e23 and e25 added for the employers concerned, trigger, age bands with minimums, exclusions, outplacement reduction, training exemption, proof duty and 25 pct. surcharge; boundary at exact ages left unknown.",
+          "resolutionEvidence": [
+            "e9",
+            "e11",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "e18",
+            "e22",
+            "e25",
+            "p-11bd264b6be8df23a357693f",
+            "p-be836d663a4f0f15d405a434",
+            "p-42d67396e8f055f754387a38"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f2] The exceptions entry left the effect of the outplacement or training condition unknown although the base text is archived; the bill's repeal of paragraphs 9 to 11 (p-70b51cb0a05059211c7bbc4d) was not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "State the effect from the archived base text and mention the repeal of paragraphs 9 to 11 by the bill.",
+          "resolutionNote": "Exceptions now state the 40 pct. reduction for outplacement and the training exemption from the base text; the action states the repeal of the ninth to eleventh paragraphs (e24).",
+          "resolutionEvidence": ["e19", "e20", "e21", "e24", "p-70b51cb0a05059211c7bbc4d"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f1] The base text is archived and shows the employers concerned, the suspension/notice and pre-28 September 2017 exclusions, the age-band rates on gross quarterly wage with minimums of EUR 300 or EUR 225.60, that the 60-hour outplacement conditions a 40 pct. rate reduction for four quarters, the training exemption (cost at least 20 pct. of gross annual wage) and the 25 pct. surcharge at 10 pct. of workers; the proposition misdescribed the mechanism.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "rootCause": "STALE_NOTE",
+          "proposedCorrection": "Cite art. 38, § 3septdecies (p-11bd264b, p-be836d66) for rates, minimums, reduction, exemption, exclusions and surcharge; drop the 'not archived' limitation; keep the bill as amending source and arts. 92/93 as in-force evidence.",
+          "resolutionNote": "Four exceptions now cover the suspension/notice exclusion (e10), the pre-28 September 2017 exclusions (e12, e13), the outplacement-based 40 pct. reduction stated explicitly as a reduction and not an exemption (e19, e20) and the training exemption (e21); quantities add bands, minimums, reduction, training cost and the 25 pct. surcharge (e22). Bill evidence e1-e8 and the arts. 92/93 limitation are kept.",
+          "resolutionEvidence": [
+            "e10",
+            "e12",
+            "e13",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "p-11bd264b6be8df23a357693f",
+            "p-be836d663a4f0f15d405a434"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "[Opus b f2] 'replacing ... the condition of a training ... with the obligation to follow a 60-hour outplacement' reads as an employer obligation; in the base text the worker's 'verplichting ... te volgen' is the trigger of a rate reduction.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "rootCause": "MISSING_CONTEXT",
+          "proposedCorrection": "Reword as 'the rate reduction now depends on the worker having had to follow a 60-hour outplacement ... during the first four quarters'.",
+          "resolutionNote": "Action now says the bill replaces the training condition by the worker's obligation to follow the outplacement, 'on which the 40 pct. rate reduction now depends'; a dated limitation records the modality change.",
+          "resolutionEvidence": ["e19", "e20", "p-be836d663a4f0f15d405a434"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7d91a0aaa46810d50b33aed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fea8fbb79ea1ef2422f98c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70b51cb0a05059211c7bbc4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee222d321a21945b8e8a4988",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11bd264b6be8df23a357693f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be836d663a4f0f15d405a434",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42d67396e8f055f754387a38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ff1001e8a92d80c756ea288",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Base text of art. 38, § 3septdecies, read in the archived consolidated Justel text; review set to null (re-recorded after review)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "seconds": 0
+    },
+    {
+      "command": "python3 scripts/legal-factory.py guard --base origin/main --worktree",
+      "result": "PASS",
+      "kind": "OTHER",
+      "seconds": 3
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

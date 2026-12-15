@@ -1,0 +1,542 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2e3ea3a37c35603b1659db00",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w6p60-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e0a10159fd714001b83bca7036df68ad2847feb9",
+  "startedAt": "2026-12-12T00:46:21Z",
+  "completedAt": "2026-12-12T00:48:56Z",
+  "assigned": [
+    "lk-f3611271-e3ab-4645-acf0-5525a8475811",
+    "lk-24b4292e-4f85-4b5e-89da-835d975f72b3",
+    "lk-82254ddd-d871-43b6-9091-b0ea3756481f",
+    "lk-0b8817b7-678b-4a9c-bb8c-24a81bdb7d03",
+    "lk-177c0fcd-941d-4474-a2e8-e6d8f940dd64",
+    "lk-30491791-cb74-4e13-a1c7-a16fa35a6506",
+    "lk-41d3e82c-e754-44c3-b43d-2d1fee09b066",
+    "lk-48cf27ab-d7ce-4899-ae4d-9c5778e34d19",
+    "lk-569ee0e7-91c7-4100-8451-1561735bebb5",
+    "lk-5e1470a1-fe23-44cd-bae0-11b281316c46"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-f3611271-e3ab-4645-acf0-5525a8475811",
+      "inputSha256": "f0aa0a836c4513f71378f48b8bbf3405ca14f6e676b5d04a568c64725c0034ae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5a3291174f1be0719739b8c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62420e9099e0ecae7918c12e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ffc08a41b12d86683d6c14e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f0aa0a836c4513f71378f48b8bbf3405ca14f6e676b5d04a568c64725c0034ae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company that uses agency workers as user is party to the agency-user relationship the Temporary Work Act governs.",
+        "blind": true
+      },
+      "notes": "Art. 16 verified verbatim; unamended in the archived consolidation. Art. 32bis references to \"art. 16\" are to an amending act, not to this article. No derogation found."
+    },
+    {
+      "propositionId": "lk-24b4292e-4f85-4b5e-89da-835d975f72b3",
+      "inputSha256": "3cb363e3e5be21e3961dacc6f0be306427c3efb2572f94c65a604283da70c1cc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 138bis, 1 of the same royal decree (amended by KB 2024-07-09, in force 1 January 2025) requires the employer to transmit the data of the documents of art. 137, 1 and 2 electronically; its exceptions list only the unemployment certificate, the work certificate and the wage book. The start-of-employment certificate and the monthly activation-allowance certificate (art. 137, 1, first paragraph, 4 and 5) are therefore electronic declarations, while the record speaks of giving and completing forms.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e12"],
+          "proposedCorrection": "Add a context note (or DEPENDS_ON link to the art. 138bis record lk-914e81db-7aee-4955-b564-b46b9425c11c) that the data of both certificates is transmitted electronically under art. 138bis, 1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91e9bf31cc57b11dc916253f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63946a8761b69b1cc3cc2b5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-775a8d45dbace6e2f4505741",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-068d0287c953ad99114285d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b9ae8025705010d443c2273",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03f9c371ff57b0670446cdde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5594792b199fce636e992f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-752970ddee3515a20a7e4605",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-118839aca43a2b1cecc96324",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea40487da96632fac0ac0c86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regional activation-allowance rules (Flanders, Wallonia, Brussels, German-speaking Community), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "3cb363e3e5be21e3961dacc6f0be306427c3efb2572f94c65a604283da70c1cc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Any Belgian employer, including a construction company, that hires a worker with a regional activation allowance has these employer duties.",
+        "blind": true
+      },
+      "notes": "Art. 152quater and art. 137, 1, 4 and 5 verified; art. 152quater unamended since 1 August 2015 in the archived consolidation. Regional schemes remain unknown, as the record says."
+    },
+    {
+      "propositionId": "lk-82254ddd-d871-43b6-9091-b0ea3756481f",
+      "inputSha256": "52104c28b84f708712a81a4bdd91580898dda795c638d5fabf059d7caef2f050",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Art. 56, 3 limits the \"employer contribution\" on which the credit is computed to the contribution exempt under art. 38, 1, first paragraph, 9, a, ITC 92 and, where applicable, to what a second-class ticket for the same period and distance would cost; art. 56, 5 measures the increased contribution as imposed by a collective or individual agreement (work rules are not named there, unlike art. 57, 1, 6). Art. 57, 1, 5 also limits the credit for non-resident taxpayers. These limits are not in the record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "State that the base is the tax-exempt employer contribution, capped at the second-class price for the same distance and period, and add the non-resident limitation of art. 57, 1, 5.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0a88afbe7a51d152f47a0e33",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-586c458d4878a2334fd74dd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e30bd877c4550155cdeee4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-98820bdd8b2f43f17f993f05",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c7e40971f899372709f2ae74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2492181937206913f2ab9310",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19c777947922027fe031bf38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c7638e7d7931eecfa89dc02",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Income Tax Code 1992, art. 38, 1, 9, a (consolidated), not archived"],
+      "attestation": {
+        "propositionSha256": "52104c28b84f708712a81a4bdd91580898dda795c638d5fabf059d7caef2f050",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company is an employer subject to the Act of 5 December 1968 and may claim the credit if it pays the qualifying train season-ticket contribution.",
+        "blind": true
+      },
+      "notes": "Arts. 56 to 61 verified; no amendment found in the Programme Acts of 18 July 2025 and 30 May 2026, the Act of 18 December 2025 or the Act of 10 February 2026."
+    },
+    {
+      "propositionId": "lk-0b8817b7-678b-4a9c-bb8c-24a81bdb7d03",
+      "inputSha256": "c25c60fb0d0fc8c7c6180e4fd775967060c37e4a1c0b5120e8d7a8aa6f1ce2c7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record lists the derogations from art. 9 and sets the payment-date rule for all wage, but omits derogations elsewhere that change when part of the wage is due. Royal decree no. 213 of 26 December 1983, art. 7, 1, fourth paragraph (in force 26 June 2008, archived as royal-decree-213-1983), applies to construction companies (PC 124 manual workers): where compensatory rest days are granted for the up to 180 extra hours, those hours are paid \"in afwijking van de bepalingen van artikel 9 van de wet van 12 april 1965\" when the compensatory rest is granted. Art. 7, 2 does the same for the normal wage for Saturday hours when the worker chooses compensatory rest. Art. 9bis, 1 of the Act itself has the normal wage for hours above 40 under art. 26bis of the Labour Act paid with the pay period in which the compensatory rest is granted. A construction company following the record would schedule the pay date for these hours on the art. 9 cycle, which the binding text sets differently.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "proposedCorrection": "Add exceptions: (1) RD no. 213 of 1983, art. 7, 1 and 2: in construction undertakings, extra hours (and the normal wage for Saturday hours) for which compensatory rest is granted are paid when the rest is granted, by derogation from art. 9; (2) art. 9bis, 1: wage for hours above 40 under art. 26bis Labour Act is paid with the pay period in which the compensatory rest is granted (link the art. 9bis record lk-ac0a9482-11ca-4091-ab88-76af187ee4b3). Mention both in the title or limitations so that the deadline is not applied to these hours.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0545a5565edea762c1a26bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d23edd388901c431da9d016f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75a485429338605511a09961",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-696a06c294f2f991fee4aa35",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1db3c3d98a6293750a5dd983",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b60b0cb5a9bb563c4311a5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95c9d2c4246e69f302e6fbd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08d687e7c48e9bba1e238134",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27861bf59b3c5ef04e7b34d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "PC 124 joint committee decisions under art. 9, fifth paragraph, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "c25c60fb0d0fc8c7c6180e4fd775967060c37e4a1c0b5120e8d7a8aa6f1ce2c7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Wage Protection Act applies to all employers and workers in Belgium, including Belgian construction companies (PC 124).",
+        "blind": true
+      },
+      "notes": "Art. 9 and art. 2 of the RD of 5 March 1986 verified. Royal decree no. 213 of 1983, art. 7 (construction working time) and art. 9bis of the Act derogate from art. 9 for compensated extra hours; not reflected."
+    },
+    {
+      "propositionId": "lk-177c0fcd-941d-4474-a2e8-e6d8f940dd64",
+      "inputSha256": "1a9a0c2050752bb07976a5fc785067419becbae087581c301bd2f5359976d965",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fb9c11f47c62cace6f69b970",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f60d41fe83b190fc6ddd74eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44e738e4a9114107d5c945fd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1a9a0c2050752bb07976a5fc785067419becbae087581c301bd2f5359976d965",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Wage Protection Act applies to all employers and workers in Belgium, including Belgian construction companies (PC 124).",
+        "blind": true
+      },
+      "notes": "Art. 36 verified; actor exclusion of art. 1, second paragraph, 2 persons is correct. The art. 15bis link in the context is to art. 36 of the Social Penal Code, not this article."
+    },
+    {
+      "propositionId": "lk-30491791-cb74-4e13-a1c7-a16fa35a6506",
+      "inputSha256": "4e03aeb9147b1585f12d14409275286665137bd750812b9908f5e2e19194bf8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f78b273552aebf88e0222b80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15cabdc4401969fe1d11c126",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb6bb5351a200a37b10ff0f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ec43794bc4c2929648b4bcb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4e03aeb9147b1585f12d14409275286665137bd750812b9908f5e2e19194bf8d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Wage Protection Act applies to all employers and workers in Belgium, including Belgian construction companies (PC 124).",
+        "blind": true
+      },
+      "notes": "Arts. 16 and 17 verified. Joint-liable contractors are assimilated to the employer for art. 16 (arts. 35/6, 35/6/3, 35/8), and art. 47bis deems such payment unpaid; not material to the prohibition."
+    },
+    {
+      "propositionId": "lk-41d3e82c-e754-44c3-b43d-2d1fee09b066",
+      "inputSha256": "60555cd9b4895fa01e503986c37403e1ea71546f243281ad7a931dbf08e07457",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 35 of the same Act provides that chapters V and VI (chapter V is repealed; chapter VI is the procedure on assignment of wages) apply to the payments excluded by art. 2, last paragraph, 1 (holiday pay and the supplements). The exclusion from \"wage\" is therefore not total for this Act.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10", "e11", "e12", "e13"],
+          "proposedCorrection": "Add to the first exception: except that, under art. 35, chapter VI (assignment of wages) still applies to these payments.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a4f71a00949df3e8773d7344",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bcb2e46fb15c55c31980f3d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc55ceb9bf0a226d98a5a442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74540d749d13c9d6b77479ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd63b65f0760819b5cfcb918",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8028c64d5405b5cfab566411",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76b530951cd02bd6b9601b7e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-108b51f52b5063f881e7e644",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "60555cd9b4895fa01e503986c37403e1ea71546f243281ad7a931dbf08e07457",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Wage Protection Act applies to all employers and workers in Belgium, including Belgian construction companies (PC 124).",
+        "blind": true
+      },
+      "notes": "Arts. 1, 1bis and 2 verified against the archived text."
+    },
+    {
+      "propositionId": "lk-48cf27ab-d7ce-4899-ae4d-9c5778e34d19",
+      "inputSha256": "8af22d9116a49ef32fe27a2279128d8dd8c1b0642e3ee1d7c75e3ab3042d6929",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-27c2e51343f7ce75089fcc09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb9b98830cf8341554c19cd8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d56a96736010119e27eedce0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a9b99c42e724bb6b549b3f7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8af22d9116a49ef32fe27a2279128d8dd8c1b0642e3ee1d7c75e3ab3042d6929",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Wage Protection Act applies to all employers and workers in Belgium, including Belgian construction companies (PC 124).",
+        "blind": true
+      },
+      "notes": "Arts. 13 and 14 verified; the limitation on cash payment under art. 5 is correctly stated."
+    },
+    {
+      "propositionId": "lk-569ee0e7-91c7-4100-8451-1561735bebb5",
+      "inputSha256": "8c57d9f2933c45f2cdec66da6eb5f9c164f42a368516b7589f9db4beb507ac9d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 47bis of the same Act deems the wage unpaid when paid in breach of arts. 4 to 6, so in-kind payment outside the art. 6 limits counts as unpaid wage. Art. 23, second paragraph, lets the King allow deduction of a worker contribution for art. 6 benefits on a joint committee proposal. Neither is mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add context: breach of art. 6 means the wage counts as unpaid (art. 47bis); art. 23 permits a contribution deduction for art. 6 benefits only by royal decree on a joint-committee proposal.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c4839a7bdee55a6279a9b36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3df9d7196edbf56881f4aee1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3787094b89ac0bdcc1e5c932",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-989e2e86baeb06045556e5a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8c57d9f2933c45f2cdec66da6eb5f9c164f42a368516b7589f9db4beb507ac9d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Wage Protection Act applies to all employers and workers in Belgium, including Belgian construction companies (PC 124).",
+        "blind": true
+      },
+      "notes": "Art. 6 verified, including the caps, the list and the valuation rules."
+    },
+    {
+      "propositionId": "lk-5e1470a1-fe23-44cd-bae0-11b281316c46",
+      "inputSha256": "b977177599d2c94538001359a8432bf360b7c6386f1fb1da518fdbeed05b2707",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-108b51f52b5063f881e7e644",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d04329a96b6bf2b2952a2a03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e27a51a10b6a5abb5dfa093c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90e60a778c8216a697caccd1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b977177599d2c94538001359a8432bf360b7c6386f1fb1da518fdbeed05b2707",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Wage Protection Act applies to all employers and workers in Belgium, including Belgian construction companies (PC 124).",
+        "blind": true
+      },
+      "notes": "Arts. 3 and 3bis verified verbatim."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 36
+  }
+}

@@ -1,0 +1,1055 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0d6dc880a59638d58bfc726c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w1-0d6d-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f580540eb453535fd69d898932ead0bb788b072e",
+  "startedAt": "2026-12-11T22:06:56Z",
+  "completedAt": "2026-12-11T22:11:17Z",
+  "assigned": [
+    "lk-253a81e8-61cd-470c-af0b-98a65d0cf544",
+    "lk-3fee5683-ec16-4cbb-ad2b-70a8efb37bea",
+    "lk-9ad43caf-ba81-43a6-a6f8-fce9bbafdb9e",
+    "lk-b27e60c0-16c5-492b-b0af-67a14edcccda",
+    "lk-c20c00dd-1d7d-450d-aab3-d25daee8a0df",
+    "lk-c4db21de-c974-4662-9163-303c64c1bd3b",
+    "lk-cc0ed7d1-9e0c-4b33-a413-0213d82625e7",
+    "lk-d585f6e6-3fb0-4973-a90c-8367aad92561",
+    "lk-f64d21e3-c05c-452a-a406-279fc0d93d6c",
+    "lk-fd5ee7e8-f6a5-4a96-9583-76923d8876f1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-253a81e8-61cd-470c-af0b-98a65d0cf544",
+      "inputSha256": "8802b87e54472c67ee087bdd186c4b3bf577749b6e9e4fb1a775eb8e52e9c5da",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "explanation": "The fee exemption for extending the recognition with another category comes from art. 54/1, § 4, 5° (a separate, independently amendable fee rule not named in the title). It is bundled into the recognition-by-right record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Move the fee exemption to a fee proposition or name art. 54/1, § 4, 5° in the title; the core recognition claim is unaffected.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 40/1, 4° (five-yearly actualisation exam as a use requirement, and passing it before using the recognition where the certificate is older than five years after the issue date) and art. 55, § 2/3 (recognition lapses if the actualisation exam is not passed in time) bear on whether a recognition by right remains usable. They are not recorded or cross-referenced. Note that art. 40/1, 4° counts from the issue date while art. 17/1, 2° counts from the exam date.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e6"],
+          "proposedCorrection": "Add a limitation pointing to art. 40/1, 4° and art. 55, § 2/3 (or the proposition that states them).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c1c256e6620333a0ccd02fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b5e68cee2f72f0f9e49c5c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c68374504d9888f251e54f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21e809de639142ac5015ab75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d664c85229c7e0f3cec31bc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-63cc7b45f86e0cae2ea3795a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e8a7f3f8ff9be486288012",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc930ebbf9c2aa058e2e4f90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526068b0af03f07f67f4407e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f74e9e4c95cd430f64135d4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fc6019a34d12a819c34a36c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22bcfafe5ee0b32b7c9ec273",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-973ef77545704b99a006f985",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2e52a9041e9e6698f0693f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d38b99ade3ee9fdcc16de03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3055dffbba9b9d5451d8814c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ffdbd49b3cf6a7806733f38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aed38ff61fc47a975f6c7f93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f18698fe15aea237113d4cd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c57a4c977ef2c4e79620047",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51b97d46d0a78c39a0e3e32e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eec6b26d15613f505dd4f0a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43c656f01510132aba3e3a4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a638b41063392e22465d023",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-396accb1a31fa2a2c575874f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8e0d81f68f9bcd790a21191",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fde56b28a1cff9f1f50d0f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d04eb0b383c6b31cff47666",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4321230bb365cd07d0fc5d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c88c0c78b9ffa72441812fcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05f1d5c0bc796a1f9906f534",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49e856619f4aeff8f9e64d93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ec293cc9b28631d9ff0d24a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8802b87e54472c67ee087bdd186c4b3bf577749b6e9e4fb1a775eb8e52e9c5da",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Flemish heat-pump, air-conditioning and refrigeration installers in construction need this recognition for F-gas work (VLAREM II art. 5.16.3.3 § 1bis and 6.8.1.1).",
+        "blind": true
+      },
+      "notes": "Checked art. 6, 17/1, 32 §§ 2-3, 8, 40/1, 54/1 § 4 and art. 3, 10, 11 and annex II (concordance art. 3 to art. 3) of 2024/2215. The category-to-activity mapping is correctly left unknown. Art. 55 § 2/3 lapse rule was found outside the cited passages."
+    },
+    {
+      "propositionId": "lk-3fee5683-ec16-4cbb-ad2b-70a8efb37bea",
+      "inputSha256": "1e2cc3248330fe62ca6d3188ce8cfd31a4f6e0cb77e63b644fdfda312001d0f7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "explanation": "The by-right effect on the certificate (art. 54, § 6) is a consequence rather than a timing rule; it sits in the timing array only because the schema has no consequence slot. No change needed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4e30776d889927fab9d82cd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae1f52b55da279a3a17f2396",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80e0b26354211fc3aac84364",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53bfc4f6df7696101519460c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-372c0053abd539cade670461",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e03ca736addc830c6cb9b60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-929aa433a5e0418aa5ada22d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a79116e49d42d1353fa1460",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-374cb3122c23187ce7b96d3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb4a33de1209b7572b17229a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f4fd8383f69e5caead85efd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1e2cc3248330fe62ca6d3188ce8cfd31a4f6e0cb77e63b644fdfda312001d0f7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies employing recognised refrigeration or other F-gas technicians are affected if a technician's recognition and certificate are suspended or revoked.",
+        "blind": true
+      },
+      "notes": "Art. 54 §§ 1-6 read in full; § 1, 3° and 4° concern laboratories; art. 55 (lapse by right) is a separate mechanism, not an exception to art. 54. Power correctly described as discretionary."
+    },
+    {
+      "propositionId": "lk-9ad43caf-ba81-43a6-a6f8-fce9bbafdb9e",
+      "inputSha256": "50b0ff3d2b65e341eea6d76e27751e2954b79975d036802aec086bdcbf377f4f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The title and action read as the list of the recognised company's duties, but art. 53/8 also requires showing the equipment on request (4°), ensuring technicians have equipment and materials (5°), preventing leaks (6°), arranging recycling, regeneration or destruction of removed cylinders (7°) and holding a translation of a foreign certificate (9°).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Say 'including' in the title or add arts. 53/8, 4° to 7° and 9° to the action.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The by-right route relies on art. 8 of Regulation (EC) No 304/2008, adopted under the repealed Regulation 842/2006. Regulation (EU) 2024/573, art. 10(8), requires new Commission implementing acts on certification minimum requirements for every equipment type by 12 March 2026. Whether 304/2008 has been repealed or replaced was not archived, and the record does not mention this, unlike the parallel refrigeration record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add a limitation that the status of Regulation 304/2008 after Regulation 2024/573 and any successor implementing act was not checked.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Recognition conditions (art. 25/5) and use requirements of the recognised company (art. 53/8) have different triggers and are separately amendable. They are bundled. The common actor makes this tolerable, but a split would be cleaner.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-adf5222c998169ea3903e6c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0783415fc995ea87fa41d188",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-97f81b3139c4262e6cef0788",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44a5a9eaff3948a206206839",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ffc68ab9bf79a9f6f4888ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2027af0c9b7a886dbcdf122",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98d55ec38f3f2e31a3b01215",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77599a0817932b03c4ed6fd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ca61ecdd7a34bcb013a44d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc930ebbf9c2aa058e2e4f90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-526068b0af03f07f67f4407e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3055dffbba9b9d5451d8814c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-743f7c4bdc979e7b19b4cbf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-671b168c3917a74eae75905a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf2368ed913f4ad41ded6ba7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "EU implementing act on certification for fire-protection equipment under Regulation (EU) 2024/573, art. 10(8) (successor of Regulation 304/2008), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "50b0ff3d2b65e341eea6d76e27751e2954b79975d036802aec086bdcbf377f4f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Fire-protection contractors servicing F-gas extinguishing systems in buildings in Flanders are covered by art. 6, 7°, c) and VLAREM II art. 6.8.2.1.",
+        "blind": true
+      },
+      "notes": "Art. 25/5, 53/8, 32 § 2, 13° and annex 18 A read. The decision-based recognition inference is flagged in the limitations and is plausible (annex 18 A fee row; art. 54/1 § 5 exempts only by-right recognitions)."
+    },
+    {
+      "propositionId": "lk-b27e60c0-16c5-492b-b0af-67a14edcccda",
+      "inputSha256": "db51d44db033ee86a83b07bdb02be8919d7bcbfc7a71b967bcd60c34f56026b3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 5.16.3.1 limits section 5.16.3 to establishments under subrubric 16.3 of the classification list. For non-classified stationary refrigeration installations, chapter 6.8 has no equivalent certificate duty: art. 6.8.1.3 applies only art. 5.16.3.3, § 3, 4°. The title, actor and empty conditions read as a duty on any operator of a refrigeration installation or heat pump. The restriction appears only in a limitation, so the title is not self-contained and overstates the scope.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Put 'classified (subrubric 16.3)' in the title and actor, and add a condition citing art. 5.16.3.1 (VLAREM II passage for art. 5.16.3.1) that the duty applies only to classified installations; state that non-classified installations have no corresponding pressure-test certificate duty (art. 6.8.1.3).",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The archived Codex copy of 10 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-10) shows art. 5.16.3.3 in the same 'vanaf 2026-01-01' version with identical § 2 wording. The limitation saying force on 9 December 2026 was not verified can be updated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note that the 10 December 2026 Codex copy shows the same version and wording.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e42692225315c930593290ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e16bd475214ec7e16606597",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96c670cf8f08b43a3ea7fe58",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "db51d44db033ee86a83b07bdb02be8919d7bcbfc7a71b967bcd60c34f56026b3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction firms installing refrigeration and heat-pump systems in Flanders deliver installations whose operator must hold this certificate where the installation is classified under subrubric 16.3.",
+        "blind": true
+      },
+      "notes": "Quoted thresholds, the 1.5 × p rule and exemptions match § 2. Article 5.16.3.1 scope rule and art. 6.8.1.3 were read outside the bundle."
+    },
+    {
+      "propositionId": "lk-c20c00dd-1d7d-450d-aab3-d25daee8a0df",
+      "inputSha256": "820fc36094d864115616cb785521f88853ea74ebe30e971d5c96ddb5ed06d291",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Annex 3, 5° has two series: MA.x sampling packages ('MA. monsternemingen van afvalstoffen ... en monstervoorbehandeling ter plaatse', then MA.2 to MA.7.2 by destination) and A.x analysis packages (A.2, A.3 'gebruik als bouwstof' with A.3.4 and A.3.5 'PFAS in bouwstof', A.4, A.5 'storten' with A.5.1/A.5.2, A.6, A.7 'asbest'). Art. 25, second subparagraph, 4° treats MA.1 to MA.7.2 like the other sampling-only packages (W.1, M-M1). The record presents MA.3, MA.5 and MA.7.1/7.2 as the construction-relevant packages for building material, landfilling and asbestos, and omits the analysis packages A.3, A.3.5, A.5 and A.7. A company checking a laboratory for analysis of recycled aggregates or asbestos would look for the wrong (sampling) code. The waste side of the soil-remediation list is complete, but the waste-material side is materially misdescribed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e15"],
+          "proposedCorrection": "Describe MA.1 to MA.7.2 as sampling (and on-site pre-treatment) packages per destination, and add the analysis packages A.3 (use as building material, incl. A.3.4 and A.3.5 PFAS), A.5 (landfilling, A.5.1/A.5.2) and A.7 (asbestos) from annex 3, 5° with their passages.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0a232e8b40c2c14e9d3dc819",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4928544dceeba0615a6167bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-966d1b0d196c38925b00da98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f58611f9ed97cc3aef096b47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-931048c9a2dc51319926ef73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-42191917017617e23ced8543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6214afad17e3b2bbd2f4c976",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3b9d6178a4519e0beb64652",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d8ea750ee6956fe4e2b8004",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb58e943dce870477415328a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e5d78a8932a1f2b447c6bc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4190b689823f94bcacabdabe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f92605f6a45319d2a2a29260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2159a9688e74fe7b131d156",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b836f64f4ab9dda3c95104f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "820fc36094d864115616cb785521f88853ea74ebe30e971d5c96ddb5ed06d291",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies commission laboratories for analysis of excavated soil, recycled aggregates and asbestos, so the package codes matter when checking a laboratory's recognition.",
+        "blind": true
+      },
+      "notes": "Read annex 3, 5° and 6° headings in full and art. 25 (sampling-package exemption list). The MA.1 inference is reasonable; the MA/A structure is not."
+    },
+    {
+      "propositionId": "lk-c4db21de-c974-4662-9163-303c64c1bd3b",
+      "inputSha256": "ab0e6ff29a72009428b403e75589c8cd55edc46f435558a25751e4d51489a4ed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record bundles four separately amendable rules of art. 17: the monthly deadline (§ 1), the quarterly option (§ 2), the forced switch (§ 3) and the correction of material errors (§ 4). The deadline core is coherent; the error-correction rule has its own trigger and could stand alone.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e6", "e8"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The exceptions array is empty. Art. 17, § 5 derogates from §§ 1 and 2 for the curator of a bankrupt taxable person (annual return by 28 February), and § 3, second subparagraph, lets the administration authorise other switches between regimes on express request. Neither is mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Add § 5 (curator) as an exception and § 3, second subparagraph, as a note.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24cfebfbd101468fbfd27562",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56fac0efda639e5cc344e921",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c965c874ccd40bb41c06dcb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83f4d94814f4700d6b956fb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-380a0c6f4d2bba3ab0964a3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a6f2a5c5cb5a534b9367233",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbb7e0af0e8084dfad5670fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8bfd5b63d5d1d8617306c55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8accbbebd3b15bba74c3560",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e2e461d262c23b930a855970",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39a95f95d8c2e9065d30d211",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-764c6c3b3c9ace797186c718",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1806d8d4486f191da8e1c44a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ab0e6ff29a72009428b403e75589c8cd55edc46f435558a25751e4d51489a4ed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every VAT-registered Belgian construction company files periodic VAT returns under art. 17 of royal decree no. 1.",
+        "blind": true
+      },
+      "notes": "Verified art. 6 of the royal decree of 17 December 2025 replacing § 2, first subparagraph, and its entry into force (published 31 December 2025, default 10 days; art. 33 sets other dates only for chapter 4 and art. 11). The 2,500,000 threshold is inclusive ('n'excède pas')."
+    },
+    {
+      "propositionId": "lk-cc0ed7d1-9e0c-4b33-a413-0213d82625e7",
+      "inputSha256": "e32c3fea72acbd168099bf2ba522f46b89359c9dffb182f101bd85e4ff7e2c55",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The record states the Act's advance caps (at most 20 % of the reference value; 50 % of the original amount for very large prior investments) in the title and quantities. It omits the absolute cap in the last subparagraph of art. 12/1 (same cited passage p-f8f067c3a46d31395ce78984): apart from the art. 12/4, § 2 cases and without prejudice to art. 12/4, § 1, fourth sentence, applying arts. 12/1 to 12/8 does not lead to an advance above EUR 225,000, an amount the King may index. For a works contract this cap can change the advance amount materially.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e14"],
+          "proposedCorrection": "Add to quantities and title: 'and in any case at most EUR 225,000 (art. 12/1, last subparagraph), except in the art. 12/4, § 2 cases', citing p-f8f067c3a46d31395ce78984; note that any royal indexation was not checked.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The Act of 17 June 2016 (a statute) outranks the royal decree. Arts. 12/1 and 12/4, § 2 allow an advance of up to 20 % in any contract whose documents provide for one, not only in the art. 67, § 1 cases. The title still presents the art. 67 list as the cases in which advances 'may be granted'. The limitation leaves the relationship undetermined; the title should not suggest the decree's list still restricts advances.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e12", "e14"],
+          "proposedCorrection": "Say in the title that, since 1 January 2024, the Act's regime prevails over the decree's list.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f70783c406067329513b0c63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22363f1786abe4bff8dd9257",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd81e7cb0cc54ad417413b47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-175120853aab21dee8450506",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-267db119de407830f8121925",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5ebcb13cda022839d37320e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60be53c0160709ea9a1751c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8f067c3a46d31395ce78984",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d88d021286a5b54d6932e241",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc8a5a275566441aed10937e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d8f0208baccd91d518ac357",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3daf9e6156ac956f2230777",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f95eccd4-d3ce-40d7-9ced-76eff72f0418": "89462d2e01ad6e564e1c469be929909484a5e871200ddcb6076863cfb76c82e3"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e32c3fea72acbd168099bf2ba522f46b89359c9dffb182f101bd85e4ff7e2c55",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors on Belgian public works contracts receive part payments and may receive advances under these rules.",
+        "blind": true
+      },
+      "notes": "Art. 66, 67, 12, 12/1 to 12/5 read. Mandatory SME advances (art. 12/1 second subparagraph, 12/2, 12/3) are left to the dependency lk-f95eccd4, whose digest is bound as given in the bundle."
+    },
+    {
+      "propositionId": "lk-d585f6e6-3fb0-4973-a90c-8367aad92561",
+      "inputSha256": "080fe2e9815c4297ca88eab0f40f63b1047f0eddc42bf9bdb29a3d152b295486",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 5, § 1 makes the section 2 exemption (goods taken by a non-established buyer) subject both to § 3 and to section 4 (travellers' personal luggage, arts. 8-9). Only § 3 is recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e9"],
+          "proposedCorrection": "Add the section 4 carve-out from art. 5, § 1 (passage p-a5c6c6ff056dab4af6bbadce).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 7 applies sections 1 and 2 only to works on movable goods acquired or imported for those works (other than services exempt under Code arts. 41-42), exported by the provider or by a non-established customer. Where the invoice lacks quantity and usual description, it also requires a delivery note referenced in the export declaration. The title's 'work on movable goods that are then exported' is broader.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Narrow the title wording and add art. 7, second subparagraph.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Sections 1, 2 and 3 implement three distinct exemptions (Code art. 39, § 1, 1°, 2° and 3°) with different actors and triggers. A split would be cleaner, though the low construction relevance makes it a low priority.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e8"],
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b0ec020956ed4f50f028fcb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73704d7f73b7f7afd0ea514c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e65001b5711bb0a023caab04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e45624a085af6bf3ab5373d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe1cc45076a04fa2bc87bf09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5c6c6ff056dab4af6bbadce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a5fd6a0c16435c2da6ab860",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-157e2210fd59adb9c5ce4ef6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b71b7511ea9d3c0ab6b4fe71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d3d642375b976531dd7cdd3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62ffd03d83b072d1c93620d8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "080fe2e9815c4297ca88eab0f40f63b1047f0eddc42bf9bdb29a3d152b295486",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rarely relevant: a Belgian construction company exporting goods or worked movable goods outside the EU would claim this exemption; immovable works are outside it.",
+        "blind": true
+      },
+      "notes": "Read arts. 1-8 of royal decree no. 18 in the FisconetPlus copy (PDF page 180 checked for art. 5 § 1). The secondary-source status is disclosed."
+    },
+    {
+      "propositionId": "lk-f64d21e3-c05c-452a-a406-279fc0d93d6c",
+      "inputSha256": "09638b512e6f73bd8df3ddbcc720b365726aa182f1ad0eacbd5efebde177c4d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Section 5.16.3 applies only to establishments under subrubric 16.3 (art. 5.16.3.1). The title presents art. 5.16.3.3, § 1bis as applying to all stationary installations. The limitation flags this, and the parallel art. 6.8.1.1 covers non-classified installations, so the practical rule is similar. The title should still say 'classified'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add 'classified (subrubric 16.3)' to the title, with a pointer to art. 6.8.1.1 for non-classified installations.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The 10 December 2026 Codex copy (flemish-vlarem-ii-1995-codex-2026-12-10) shows the same 'vanaf 2026-01-01' version of art. 5.16.3.3; the limitation can be updated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e42692225315c930593290ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e16bd475214ec7e16606597",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fde56b28a1cff9f1f50d0f17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d04eb0b383c6b31cff47666",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4321230bb365cd07d0fc5d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be2384705f42b14d2152c68e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45f54d5a7b59c6f3ec13ccfa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a481ae1342531a65d2da317f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c88c0c78b9ffa72441812fcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05f1d5c0bc796a1f9906f534",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49e856619f4aeff8f9e64d93",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "09638b512e6f73bd8df3ddbcc720b365726aa182f1ad0eacbd5efebde177c4d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Heat-pump and HVAC installers in Flemish construction do the listed F-gas work and must use recognised technicians within a recognised refrigeration company.",
+        "blind": true
+      },
+      "notes": "Art. 3(3) of 2015/2067 was compared with art. 3(3) of 2024/2215 (same content; category III replaced by D), so the concordance reading holds. The trainee exemption (2 years) is consistent with art. 3(4) of 2024/2215 (24 months)."
+    },
+    {
+      "propositionId": "lk-fd5ee7e8-f6a5-4a96-9583-76923d8876f1",
+      "inputSha256": "399e4afe146ba492ccde39d1aa399cdbb6691a941697b98be02955be7d61ab43",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 2, § 2 (the receiver can no longer request this expertise once a request under art. 19 has been made) is an exception adjacent to the two-year rule but is not recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add art. 2, § 2 as an exception (passage p-507c80a4e37284e5b8d568b3).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 9 (experts' single report within three months of the art. 8 notification) and art. 11 (registered-mail notification counts from the day after posting) affect the one-month challenge period and the procedure, but neither is noted. Art. 9 is a context passage, and the limitation says arts. 9-11 were not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add art. 9 and art. 11 timing to the record or limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0270f2f019ed889b412d3b61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13bdf0f603cae0d0e4e77d63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-accfc0d00c00243a76a3e286",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ef4770d559bd3226cdf2925",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-507c80a4e37284e5b8d568b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-413d1a0e22d470ab10de0eef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51d9f1e3b28e3b0cb8126f9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5a1680ec9f45b18ab3af1dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ddbf815dd976c1c9e706fd3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4c00791ca0190187ba97f45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8ad223fbad5e7172fd91195",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-025f28cbc3956de3ec53443f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0b19bc9e1a46a8e061e9e88a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f0afa0903e42dd7193f21b2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "399e4afe146ba492ccde39d1aa399cdbb6691a941697b98be02955be7d61ab43",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies selling new buildings with VAT can face this administration expertise on normal value.",
+        "blind": true
+      },
+      "notes": "Quantities (one eighth, an equal amount as a fine) and both two-year triggers match arts. 2 and 13. The title compresses the alternative two-year triggers, but the timing entry states them correctly."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 20.2,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.1,
+      "detail": "run once by the orchestrator at f580540eb453535fd69d898932ead0bb788b072e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 42
+  }
+}

@@ -1,0 +1,471 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-181bde24948b770fdcb41476",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w3-181b-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d99298d21577cf4b6b81312dd31f9165aa90a6da",
+  "startedAt": "2026-12-12T00:15:22Z",
+  "completedAt": "2026-12-12T00:21:54Z",
+  "assigned": [
+    "lk-35414f01-3fa6-4b7e-bb67-710d2a7fde95",
+    "lk-36891c3e-f9f7-4650-8d9c-f6363331326d",
+    "lk-38bf1383-40fd-48d2-89ca-ca93822eb336",
+    "lk-3c89cc9a-931b-4e70-b92a-2d65bdb4a305"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-35414f01-3fa6-4b7e-bb67-710d2a7fde95",
+      "inputSha256": "a4d57ee34219f7920ac877477c06d22707f5d7ff53632b6e5a9bb5160e4403cd",
+      "outputSha256": "799d41f6f9a1766a767571481a1cdbdc461516da9960d65c7c38508c200418c0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Scope limits of title 5 that bear on site use are not stated: art. III.5-2, § 1, 1° defines 'opslag' as keeping liquids in a quantity exceeding the daily (24 h) consumption, art. III.5-1 excludes transport vehicles, vehicle and engine fuel tanks, dispensers and quantities below 50 l / 500 l, art. III.5-3 excludes short-term transport-related storage, and art. III.5-5 allows ministerial derogations. The actor only alludes to the III.5-1 thresholds.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Add to conditions/exceptions: storage means more than one day's (24 h) consumption (art. III.5-2, § 1, 1°); exclusions of art. III.5-1 (vehicles, fuel tanks, dispensers, below 50 l extremely/highly flammable or 500 l flammable) and art. III.5-3; possible ministerial derogation under art. III.5-5.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the art. III.5-2, para. 1, 1° storage definition, the art. III.5-1 thresholds and exclusions, art. III.5-3 and the art. III.5-5 ministerial derogation as conditions, quantities and exceptions with evidence e16 to e26.",
+          "resolutionEvidence": [
+            "e17",
+            "e18",
+            "e23",
+            "e24",
+            "e25",
+            "p-9731886e2fcce40d31195b68",
+            "p-116dacb7c4db61b2bed3cfbe",
+            "p-8c80e0fb8c3669fbb3e15756",
+            "p-a18a43ea1a76253fcfa803f4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The actor refers to 'the art. III.5-1 thresholds' but the record never states them, and quantities is empty. Art. III.5-1 excludes from title 5 quantities below 50 litres of extremely/highly flammable liquids and below 500 litres of flammable liquids, as well as transport vehicles, production apparatus, vehicle and engine fuel tanks, liquefied flammable gases and dispensing pumps. Art. III.5-2, para. 1, 1 defines 'opslag' as keeping liquids in a quantity above daily (24-hour) consumption, and art. III.5-3 excludes short-term storage linked to transport. Without these, the prohibition reads as applying to any jerrycan on a site. Applicability to a construction company depends on these thresholds.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e13"],
+          "proposedCorrection": "Add conditions and quantities quoting art. III.5-1 (title applies only from 50 l extremely/highly flammable and 500 l flammable liquids; listed exclusions) and art. III.5-2, para. 1, 1 (storage = more than 24-hour consumption), plus art. III.5-3 (transport-related short-term storage excluded). Add a negative scenario: a site van holding 20 l of petrol for the day's use is outside this rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against arts. III.5-1 to III.5-3: thresholds (below 50 l extremely/highly flammable, below 500 l flammable) and exclusions now stated in conditions, quantities and exceptions, storage defined as more than 24-hour consumption; DEPENDS_ON edge to the threshold record lk-6dde8eeb. The suggested negative scenario is not added because the schema has no scenario field; the 24-hour and quantity limits cover it.",
+          "resolutionEvidence": [
+            "e16",
+            "e17",
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "e24",
+            "p-9731886e2fcce40d31195b68",
+            "p-116dacb7c4db61b2bed3cfbe",
+            "p-8c80e0fb8c3669fbb3e15756"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] Art. III.5-5 lets the Minister grant derogations from the technical rules of title 5 by reasoned ministerial decree after TWW advice; it is not recorded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add an exception citing art. III.5-5 (ministerial derogation, conditions set in the decree).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. III.5-5 ministerial derogation added as an exception.",
+          "resolutionEvidence": ["e25", "e26", "p-a18a43ea1a76253fcfa803f4"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f3] Art. III.5-8, para. 1 (rooms must also meet ARAB art. 52) and art. III.5-10 (only electric lighting; AREI and ATEX rules) belong to the same chapter on portable containers and are neither covered nor linked; ARAB art. 52 and annex III.5-1 (an image not in the archived text) are unread.",
+          "resolution": "BOUNDED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add art. III.5-10 as a condition or a separate linked record. State in limitations that annex III.5-1 is not reproduced in the archived consolidation (image, Gazette 2 June 2017, p. 61309) and that ARAB art. 52 is not archived.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "ARAB art. 52 reference of art. III.5-8, para. 1 added as a condition (content unknown); art. III.5-10 and the unreproduced annex III.5-1 recorded in limitations; no new record for art. III.5-10 created in this package.",
+          "resolutionEvidence": ["e27", "p-4f11c4744fc8a013e256e654", "p-d6cec0089aedf9f6867cad53"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4f11c4744fc8a013e256e654",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64660f9f1d31de2401c3984c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-740fd908ee1308e9663732a4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbd37e80b00af98a8922414a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfd59bfd155f475687292246",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f458fdfc6a825c0309e84f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5050a705ffa9b1818c9f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a18a43ea1a76253fcfa803f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6cec0089aedf9f6867cad53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c80e0fb8c3669fbb3e15756",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "ARAB art. 52",
+        "ARAB art. 52 (not archived)",
+        "Annex III.5-1 to the Code (not in the archived consolidation)",
+        "Code annex III.5-1 (image, not in archived text)"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "notes": "Corrected in place: title 5 scope, thresholds, exclusions, derogation and ARAB art. 52 reference added; DEPENDS_ON lk-6dde8eeb; review set to null."
+    },
+    {
+      "propositionId": "lk-36891c3e-f9f7-4650-8d9c-f6363331326d",
+      "inputSha256": "ae824a4265cb7a7282cb01aecd46c9e90f7da60d8f1f953cb751047f6651f309",
+      "outputSha256": "5176cb6d5533cd377913f0cfd8d78c2d5ba026ee27e88a660eead9e52932b513",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] Art. IV.4-4 (equipment for lifting or moving persons) is a distinct trigger and independently amendable consequence, recorded as a 'condition' of the load-lifting duties of arts. IV.4-1 to IV.4-3; its own trigger is stated in the text, so it is not misleading, but it would be cleaner as its own record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e8", "e9", "e10", "e11", "e5"],
+          "proposedCorrection": "Optionally split art. IV.4-4 into its own obligation record with trigger 'equipment used to lift or move persons'.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split: arts. IV.4-1 to IV.4-3 into lk-bda83d2d-2ded-40e2-b2a8-f73f30daf295, art. IV.4-4 into lk-6aaec34a-ec4b-4d58-9971-e546a7f2c491.",
+          "resolutionEvidence": [
+            "p-aad9c0bd7ff91b616aba2927",
+            "p-ad10a47392abdb9656cf827e",
+            "p-b01dbc72466e0215c7e63b2a",
+            "p-9bc6cfc7b20c43fa6aaeb7b7"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] Art. IV.4-4 states equipment requirements for equipment that lifts or moves persons: protection against cage fall, falling out, crushing and entrapment, release of trapped workers, and the reinforced cable checked every working day. These are independent obligations with a different trigger from arts. IV.4-1 to IV.4-3, which concern load-lifting equipment. The record encodes them as a 'condition' of the load-lifting duties, so the Boolean structure is wrong: it reads as a prerequisite rather than a separate duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5", "e8", "e9", "e10", "e11"],
+          "proposedCorrection": "Split art. IV.4-4 into its own obligation record (actor: employer providing equipment for lifting or moving persons; timing: daily cable check in the fallback case) and keep arts. IV.4-1 to IV.4-3 here with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. IV.4-4 has its own trigger (equipment for lifting or moving workers). Split into lk-bda83d2d-2ded-40e2-b2a8-f73f30daf295 (arts. IV.4-1 to IV.4-3) and lk-6aaec34a-ec4b-4d58-9971-e546a7f2c491 (art. IV.4-4 with the daily cable check as fallback condition and timing).",
+          "resolutionEvidence": [
+            "p-aad9c0bd7ff91b616aba2927",
+            "p-ad10a47392abdb9656cf827e",
+            "p-b01dbc72466e0215c7e63b2a",
+            "p-9bc6cfc7b20c43fa6aaeb7b7"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] The title says 'Lifting equipment is stable when installed'. Arts. IV.4-1 and IV.4-3 apply only to fixed-installed ('vast opgesteld') load-lifting equipment, so the title suggests broader scope than the action.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Say 'Fixed-installed load-lifting equipment is solid and stable in use and positioned so that loads do not hit workers, drift, fall freely or come loose'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Successor lk-bda83d2d-2ded-40e2-b2a8-f73f30daf295 title limits arts. IV.4-1 and IV.4-3 to fixed-installed load-lifting equipment.",
+          "resolutionEvidence": ["p-ad10a47392abdb9656cf827e", "p-9bc6cfc7b20c43fa6aaeb7b7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9bc6cfc7b20c43fa6aaeb7b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aad9c0bd7ff91b616aba2927",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad10a47392abdb9656cf827e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b01dbc72466e0215c7e63b2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4050d668394067574cf5365e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-bda83d2d-2ded-40e2-b2a8-f73f30daf295",
+        "lk-6aaec34a-ec4b-4d58-9971-e546a7f2c491"
+      ],
+      "notes": "Split into load-lifting (IV.4-1 to IV.4-3) and person-lifting (IV.4-4) successors; original kept as SPLIT with review null."
+    },
+    {
+      "propositionId": "lk-38bf1383-40fd-48d2-89ca-ca93822eb336",
+      "inputSha256": "ac2d8c1b0964acc3397dd10b6107b9a40625e4882ae0743716937d51c4739363",
+      "outputSha256": "deac5ce8b46131a266b63ba8bb62b6aa1f57c2d9c887d780be1fd350027ce252",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Title and action state that an approved laboratory's report is included, as if an approved laboratory were required. Art. VI.1-57, third paragraph, applies only 'wanneer voor de metingen een beroep wordt gedaan op een erkend laboratorium'; arts. VI.1-51 and VI.1-55 let the employer or prevention adviser sample and the employer's own laboratory analyse.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5"],
+          "proposedCorrection": "Make it conditional: where an approved laboratory is used for the measurements, its report forms an integral part of the employer's report; otherwise the employer bears responsibility for the whole report.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified against arts. VI.1-51, VI.1-55 and VI.1-57: successor lk-43f64d76-bffb-4ce1-9861-0ce38e2234d9 states the approved laboratory's report is part of the employer's report only where an approved laboratory is used.",
+          "resolutionEvidence": [
+            "p-a2e09c14d418589d63bead2d",
+            "p-bc0c14ff4db2125512c85eed",
+            "p-d06605e77c96d2b35d89cc01"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] Two distinct actors with independent duties: the employer's measurement report (art. VI.1-57) and the analysing laboratories' proficiency testing and invalidation regime (art. VI.1-58). The lab regime does not bind a construction employer as such.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6", "e7"],
+          "proposedCorrection": "Split into (a) employer obligation, art. VI.1-57, and (b) laboratory obligation, art. VI.1-58, with an edge between them.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-43f64d76-bffb-4ce1-9861-0ce38e2234d9 (employer, art. VI.1-57) and lk-8a75607a-8f01-440f-9228-bfaea384981c (laboratories, art. VI.1-58). No typed edge between them: neither article refers to the other and no relationship type fits on the text.",
+          "resolutionEvidence": ["p-a2e09c14d418589d63bead2d", "p-7e5e3f75c83ccee2a4f92def"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f3] Omitted: where analysis is outsourced, the external laboratory is responsible for the analysis report (art. VI.1-57, fifth paragraph); repeated measurements only after the laboratory shows it masters the technique, with assessment criteria set before the test (art. VI.1-58). Whether 'when TWW requests' qualifies all alternatives in VI.1-58 first paragraph is ambiguous; the title presents it as settled.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add the external laboratory's responsibility for the analysis report and the precondition for repeating measurements; quote the TWW-request clause without resolving its scope.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "External laboratory's responsibility for the analysis report added to lk-43f64d76-bffb-4ce1-9861-0ce38e2234d9; repeat-after-mastery and prior assessment criteria added to lk-8a75607a-8f01-440f-9228-bfaea384981c; the TWW-request clause is quoted and its scope left open as a reading.",
+          "resolutionEvidence": ["p-a2e09c14d418589d63bead2d", "p-7e5e3f75c83ccee2a4f92def"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The action says the employer must 'include an approved laboratory's report', and the title adds 'with an approved (erkend) laboratory's report forming part of it'. Both read as if an approved laboratory must always be used. Art. VI.1-57, third paragraph, only applies 'wanneer voor de metingen een beroep wordt gedaan op een erkend laboratorium'. Arts. VI.1-51 and VI.1-55 let the employer or the competent prevention adviser take the samples, and let the employer's own laboratory or an approved or accredited laboratory analyse them. The record turns a conditional rule into an unconditional duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move this to conditions: 'Where an approved laboratory carries out the measurements, its report forms an integral part of the employer's report.' Add from art. VI.1-57, fifth paragraph, that where analysis is outsourced, the external laboratory is responsible for the analysis report.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Made conditional in successor lk-43f64d76-bffb-4ce1-9861-0ce38e2234d9 (art. VI.1-57, third paragraph); fifth-paragraph external laboratory responsibility added.",
+          "resolutionEvidence": [
+            "p-a2e09c14d418589d63bead2d",
+            "p-bc0c14ff4db2125512c85eed",
+            "p-d06605e77c96d2b35d89cc01"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] The record joins two actors: the employer (art. VI.1-57) and analysing laboratories (art. VI.1-58, proficiency testing and invalidation). The invalidation consequence is recorded as a condition. The record also omits that a repeat measurement happens only after the laboratory shows it masters the technique.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Split art. VI.1-58 into a laboratory-actor record, or flag it as context. Record invalidation as a consequence, not a condition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Art. VI.1-58 split into the laboratory-actor record lk-8a75607a-8f01-440f-9228-bfaea384981c; invalidation recorded as a consequence in the action, not a condition; repeat-after-mastery added.",
+          "resolutionEvidence": ["p-7e5e3f75c83ccee2a4f92def"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e5e3f75c83ccee2a4f92def",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2e09c14d418589d63bead2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-780769b1e5d947c074a3d446",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc0c14ff4db2125512c85eed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d06605e77c96d2b35d89cc01",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Annex VI.1-1, D to the Code",
+        "Code annex VI.1-1 D (not read by the record)",
+        "NBN EN 689 (standard, not archived)"
+      ],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-43f64d76-bffb-4ce1-9861-0ce38e2234d9",
+        "lk-8a75607a-8f01-440f-9228-bfaea384981c"
+      ],
+      "notes": "Split into employer report (VI.1-57, approved lab conditional) and laboratory duties (VI.1-58); original kept as SPLIT with review null."
+    },
+    {
+      "propositionId": "lk-3c89cc9a-931b-4e70-b92a-2d65bdb4a305",
+      "inputSha256": "6d776adccb0a54392b4591448839d550aa3101b7ba7a17c6b3cc9d64d7230950",
+      "outputSha256": "9335b3633b9999cd071024470c26f78f7845e515e3c5e5572a5c4c5ef8d24e43",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] The training/information duty (art. III.5-65, first paragraph) and the duty to communicate control results to the Committee (second paragraph) are independent obligations in a different chapter, but are recorded as 'conditions' of the maintenance duty of art. III.5-63. Read as prerequisites they invert the logic (maintenance would only apply if training is given). Three independently amendable consequences in one record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Split into: (a) art. III.5-63 maintenance and immediate remedy of risky defects; (b) art. III.5-65 first paragraph specific training and information, without prejudice to art. I.2-21; (c) art. III.5-65 second paragraph communication of title 5 control results to the Committee. Each keeps the title 5 scope (art. III.5-1 thresholds).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into three: lk-04f27c3b-4b90-4374-8b07-d0b418bef9c9 (art. III.5-63), lk-7e10e968-976c-47c5-b6af-1cc8f2fc4d9d (art. III.5-65, first sentence, without prejudice to art. I.2-21) and lk-2ac28e7c-fe2d-45fd-9047-4907f94ac1dd (art. III.5-65, second sentence); each keeps the title 5 scope with a DEPENDS_ON edge to lk-6dde8eeb.",
+          "resolutionEvidence": [
+            "p-7438188123880ecdfee8a591",
+            "p-e5a08be3da453993f01f47ce",
+            "p-9731886e2fcce40d31195b68"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Art. III.5-65 imposes two duties: specific training and information for workers, and communicating control results to the Committee. The record lists both as 'conditions' of the art. III.5-63 maintenance duty. They are independent obligations, not prerequisites. Read as conditions, maintenance and remedying defects would apply only if training was given, which inverts the logic.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Keep art. III.5-63 (maintenance; remedy risky defects without delay) here. Move art. III.5-65 into its own obligation record (training and information, without prejudice to art. I.2-21; control results to the Committee), linked by successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. III.5-65 sits in chapter XIII (information of workers) and imposes two independent duties. Split into lk-04f27c3b-4b90-4374-8b07-d0b418bef9c9, lk-7e10e968-976c-47c5-b6af-1cc8f2fc4d9d and lk-2ac28e7c-fe2d-45fd-9047-4907f94ac1dd (three records, as the two duties of art. III.5-65 have different recipients).",
+          "resolutionEvidence": ["p-7438188123880ecdfee8a591", "p-e5a08be3da453993f01f47ce"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] Title 5 covers stores of extremely/highly flammable, flammable and combustible ('brandbare') liquids. It is bounded by the art. III.5-1 quantity thresholds and exclusions. The title says only 'flammable liquids' and states no threshold.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Name the scope as 'storage installations under Code book III title 5 (above the art. III.5-1 quantities)'.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Successor titles and scope conditions name stores of flammable and combustible liquids under Code book III title 5, subject to the art. III.5-1 thresholds and exclusions.",
+          "resolutionEvidence": ["p-9731886e2fcce40d31195b68"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7438188123880ecdfee8a591",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5a08be3da453993f01f47ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74ec4a586110076767277c7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8844868fe344cd7d92deda77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Code art. I.2-21 (not read in context; archived)"],
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-04f27c3b-4b90-4374-8b07-d0b418bef9c9",
+        "lk-7e10e968-976c-47c5-b6af-1cc8f2fc4d9d",
+        "lk-2ac28e7c-fe2d-45fd-9047-4907f94ac1dd"
+      ],
+      "notes": "Split into maintenance (III.5-63), training (III.5-65 first sentence) and Committee communication (III.5-65 second sentence); original kept as SPLIT with review null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "6453 records, 419 edges: 0 errors, 4 warnings (pre-existing), 0 cycles"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

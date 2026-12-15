@@ -1,0 +1,345 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-f066b95c3b85587355d8be83",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-r68-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9f8b4be6b206f2a768d7172e4322e62af29dd773",
+  "startedAt": "2026-12-11T06:50:39Z",
+  "completedAt": "2026-12-11T06:55:21Z",
+  "assigned": [
+    "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1",
+    "lk-c262bc5d-131c-4f9a-beb4-cc456398b539",
+    "lk-bda29778-fa3e-451d-9818-d1842019ef25",
+    "lk-da21432f-bb3d-45d2-b8de-f4257d203351",
+    "lk-f94c098d-3b39-4c9e-93ba-138f5b78125b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5f44f4fe-f22e-4d5c-ab91-ff315219e3a1",
+      "inputSha256": "c4e1e429e457a207dfdef577096655b47eae72867eef9ea39d373b509d8502e4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cb1643e119db2f18ea0fb3c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-281147da8d5991ef81f293d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20783b362f9a378287671cab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-feaec25a417a101fad006eb9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1deed6bd109dfc19ea25614a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-576f7660a80cc9ea97f6c8cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8b8c21d2b3ecefc6036adf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd059509e72943d64bc8bb43",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette notice of 13 November 2025 publishing the indexed art. 39ter budget (not archived; the indexed amount stays unknown, as the proposition states)",
+        "Royal decrees setting the RVA reimbursement modalities under art. 7, para. 1nonies, of the decree-law of 28 December 1944"
+      ],
+      "attestation": {
+        "propositionSha256": "c4e1e429e457a207dfdef577096655b47eae72867eef9ea39d373b509d8502e4",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 39ter applies to every employee dismissed by the employer with a theoretical notice of at least 30 weeks, including construction workers under PC 124; no sector derogation was found in the archived texts.",
+        "blind": true
+      },
+      "notes": "Consolidated art. 39ter (in force 1 April 2025; amended only by art. 10 of the Act of 18 May 2026: 'op het loon' deleted in para. 2 second paragraph and the evaluation date) and art. 131, second and third paragraphs (inserted for the budget by art. 140, in force 1 April 2025) match every claim. Art. 143 confirms the entry-into-force and application to dismissals from that date. EUR 1,800 correctly presented as the base amount with the indexed amount unknown; the FOD WASO EUR 1,840 figure is kept as unverified guidance, consistent with the company-value rule. No relationship edges or lifecycle fields to check; no open question cited. Side remark (no finding): the 2026-12-10 limitation says the notice-periods Act of 3 June 2026 rewrites art. 37/2 'for short seniority only'; its art. 3 replaces the whole employee scale in para. 2, but the employer scale relevant to the 30-week threshold is only rewritten below five years, so the conclusion for art. 39ter holds."
+    },
+    {
+      "propositionId": "lk-c262bc5d-131c-4f9a-beb4-cc456398b539",
+      "inputSha256": "6365d4221318647c845949100f35f3faf06f943eb34edebc36dedb5d3f5e59f7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception rests on art. 23, para. 3, of the Act of 27 June 1969 with the 8.75 pct. / 14.75 pct. figures of art. 17, para. 2, 1, f), and the limitation says the current rates, 'including any later rules in the Act of 29 June 1981', are not archived and stay unknown. They are archived: art. 38, para. 3, 8deg, of the Act of 29 June 1981 (social-security-principles-act-1981, p-ad8c4ad75043c7a378639488, continued in p-b887e2b013bf7a148b829bc9), in force, sets the employer annual-holiday contribution for manual workers at 16.27 pct. (replaced by 15.84 pct. from the first quarter of 2018, KB 2015-06-07, in force 1 April 2015) and provides that a part of 10.27 pct. included in it 'wordt slechts jaarlijks gestort in de loop van het jaar dat volgt op het vakantiedienstjaar op de datum vastgesteld door de Koning'. That is the provision in force a construction employer of manual workers applies; the 1969 figures are superseded wording and the default must be the instrument in force, not unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e10"],
+          "proposedCorrection": "Add evidence from social-security-principles-act-1981 p-ad8c4ad75043c7a378639488 and p-b887e2b013bf7a148b829bc9 and restate the exception: for manual workers the employer annual-holiday contribution is 15.84 pct. of wages from Q1 2018 (art. 38, para. 3, 8deg, Act of 29 June 1981), of which a part of 10.27 pct. is paid only yearly, in the year following the holiday service year, on the date set by the King. Keep the 1969 art. 23, para. 3, percentages as historical wording only, keep the yearly payment date unknown (not found in the archived royal decree of 28 November 1969), and delete the statement that the current rates are not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The advance-payment power and the quarterly due dates are implemented in art. 34 and art. 34bis (PC 124) of the royal decree of 28 November 1969, which are archived (rsz-royal-decree-1969 p-b92b94c3677ea3007097cfe9, p-8f327d75a41e1d939a376f21) and recorded in lk-00bdb5bb-4c66-4473-995d-4ae635f6144b and lk-0745d4b2-4a64-4082-a7e4-e1139f45080e; the limitation still says the implementing decrees were not verified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Point the condition and timing to lk-00bdb5bb-4c66-4473-995d-4ae635f6144b (due dates 31 March, 30 June, 30 September, 31 December; monthly advances) and lk-0745d4b2-4a64-4082-a7e4-e1139f45080e (PC 124 advances), and reword the limitation accordingly.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a8b14b157371f09d0516f504",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-559b6ef63bb67b0fb5541810",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b5837831c730289f5e058f5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad8c4ad75043c7a378639488",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b887e2b013bf7a148b829bc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b92b94c3677ea3007097cfe9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree fixing the yearly payment date of the 10.27 pct. part of the annual-holiday contribution (not found in the archived royal decree of 28 November 1969)"
+      ],
+      "attestation": {
+        "propositionSha256": "6365d4221318647c845949100f35f3faf06f943eb34edebc36dedb5d3f5e59f7",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 23 binds every employer liable to RSZ, including construction employers of manual workers, for whom the yearly holiday-contribution exception is directly relevant.",
+        "blind": true
+      },
+      "notes": "Art. 23, paras. 1 and 2, claims are correct and have no future-law version in the consolidation. The exception uses superseded 1969 percentages and wrongly calls the 1981 rules unarchived (MAJOR f1)."
+    },
+    {
+      "propositionId": "lk-bda29778-fa3e-451d-9818-d1842019ef25",
+      "inputSha256": "9ac93800d2b330d3f15cf32f74ca6af7111b86e1bd3a7d39133c85f120e27f98",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition and the LR5 limitation say art. 38, para. 3octies, of the Act of 29 June 1981 is not archived and its situations were not read. It is archived (social-security-principles-act-1981 p-b2cfedfe4385b85aac5c462e): the employer may not be in a situation where its declaration was drawn up or corrected ex officio under art. 22 of the 1969 Act, Dimona was not made in conformity, it employs non-EEA workers without residence or work permit, or it employs workers in conditions contrary to human dignity (the list continues).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Cite p-b2cfedfe4385b85aac5c462e and either list the excluding situations or point to a proposition that records them; remove 'not archived here'.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The royal decree that sets the fee is archived and already recorded: art. 54ter of the royal decree of 28 November 1969 (rsz-royal-decree-1969 p-06b84144933b9151e3ec49ff; lk-09cb3e22-78db-480e-9f33-f036186dc344) and the waiver in art. 55 (p-f18c1c947fd3f764a3caf647; lk-125e7a3c-5b54-40f5-9177-6df828745f37). The limitation still says the implementing decrees were not verified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Link the action to lk-09cb3e22-78db-480e-9f33-f036186dc344 and the waiver condition to lk-125e7a3c-5b54-40f5-9177-6df828745f37, and reword the limitation.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35f772e8f248f90b23f82edb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b237185ca00571803517f4a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce48f8bf9c2ce0e0b4b8a437",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2cfedfe4385b85aac5c462e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06b84144933b9151e3ec49ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f18c1c947fd3f764a3caf647",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9ac93800d2b330d3f15cf32f74ca6af7111b86e1bd3a7d39133c85f120e27f98",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 29 applies to every employer filing the art. 21 declaration, construction employers included.",
+        "blind": true
+      },
+      "notes": "Current art. 29 and its future version (arts. 21/1 and 21/2 added from 1 January 2028 by art. 117 of the Act of 30 May 2026) are stated correctly; only stale 'not archived' notes and missing links (MINOR)."
+    },
+    {
+      "propositionId": "lk-da21432f-bb3d-45d2-b8de-f4257d203351",
+      "inputSha256": "57866b3e301dfa2c38741ec0810eda73abdc6a83a323153977fe4b694c3843f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The exception says the art. 38, para. 3novies amount 'is not archived here and stays unknown'. Art. 38, para. 3novies, of the Act of 29 June 1981 is archived (social-security-principles-act-1981 p-bd5f5165c1b500f2e87a06f7): a ceiling of EUR 3,169 per calendar year per worker per employer, linked to the health index of November 2012 and adjusted every 1 January by a stated formula. The indexed amount for a given year is not in the archive, so the base and formula should be recorded and only the indexed amount kept unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Cite p-bd5f5165c1b500f2e87a06f7: excluded up to the art. 38, para. 3novies ceiling (base EUR 3,169, health index November 2012, adjusted yearly on 1 January); the indexed amount applying on a date is unknown.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The King's widening and narrowing of the wage concept is in art. 19 of the royal decree of 28 November 1969, archived and recorded (e.g. lk-c2a518e1-854c-4fdb-9f7d-4a47514c5657 holiday pay, lk-8df52547-763d-48ee-aba1-08d1ddbd4c8f travel reimbursements and sector mobility allowance, lk-efcbca33-67b6-4dd6-be8c-bef67414e55c gifts); the limitations still say the implementing decrees and sector travel allowances were not verified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Link the art. 14, para. 2, delegation to the art. 19 royal-decree propositions and reword the two limitations.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8376d1754d4c32ad1275def3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd5f5165c1b500f2e87a06f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52573a8ddf3aefc1ef19bf42",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9f25d3289a96e8c88a923d4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "57866b3e301dfa2c38741ec0810eda73abdc6a83a323153977fe4b694c3843f2",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 14 defines the contribution base for every employer subject to the 1969 Act, construction employers included; the hospitality flexi exclusions are recorded but rarely relevant to construction.",
+        "blind": true
+      },
+      "notes": "All exclusions of art. 14, paras. 3 to 3quater, match the consolidated text (no future version). Para. 4 (proof of costs) is procedural and rightly omitted. Stale 'not archived' notes only (MINOR)."
+    },
+    {
+      "propositionId": "lk-f94c098d-3b39-4c9e-93ba-138f5b78125b",
+      "inputSha256": "dc056774699e6e6d4dfbcdf295b741f130e8ecd29e084e08e322da15471d95ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The term set by royal decree is archived: art. 33, para. 2, of the royal decree of 28 November 1969 (rsz-royal-decree-1969 p-0189465e4133c72be59aba2c) sets the last day of the month after each calendar quarter, recorded in lk-9d5518bd-6606-4cc6-afa6-7e339410cca4; the limitation still says the implementing decrees were not verified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Point the timing entry to lk-9d5518bd-6606-4cc6-afa6-7e339410cca4 and reword the limitation.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e5ec0f9518e38143ae735d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50a41960f35e6899e3c677ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cef6b972d7891dd06e51c068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0189465e4133c72be59aba2c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dc056774699e6e6d4dfbcdf295b741f130e8ecd29e084e08e322da15471d95ca",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 21 binds every employer subject to RSZ, construction employers included; the future art. 21/2 monthly transfer will apply to all employers.",
+        "blind": true
+      },
+      "notes": "Art. 21 unchanged in the consolidation; art. 21/2 future-law dates (optional 1 January 2027, mandatory 1 January 2028; inserted by art. 115 of the Act of 30 May 2026) quoted correctly and kept as a pointer."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 25
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 44
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-f70ea5de-6e9c-4c03-a3bd-3b85dec405b0",
+  "kind": "exception",
+  "title": "An SME creditor whose damages clause provides for late-payment interest may, once the 14-day period has lapsed unpaid, let that interest run from the day after the first reminder was sent (Code of Economic Law art. XIX.2 § 4)",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-019a5498-2f02-43db-8529-6529811af2ee"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-4af995514d12ed5891750bbc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Als de consument zijn schuld niet heeft betaald wanneer de termijn van veertien kalenderdagen bedoeld in paragraaf 1, is afgelopen, en wanneer een schadebeding bepaalt dat er een verwijlinterest"
+    },
+    {
+      "id": "e2",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-4af995514d12ed5891750bbc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "kan de onderneming die een kmo is, beslissen om de verwijlinterest te laten lopen vanaf de kalenderdag die volgt op de dag waarop de herinnering aan de consument wordt verzonden."
+    },
+    {
+      "id": "e3",
+      "sourceId": "economic-law-code-2013",
+      "sourceSha256": "1a774e0644c7b57fbc008c3c2f0620d135951bde4c986632026d0735ac194349",
+      "passageId": "p-4af995514d12ed5891750bbc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Een kmo is elke onderneming die, op het moment van de toepassing van dit artikel, voldoet aan de criteria bedoeld in artikel 1:24"
+    }
+  ],
+  "actor": {
+    "text": "Creditor undertaking that is an SME, meaning it meets the criteria of art. 1:24 § 1 of the Companies and Associations Code when the article is applied.",
+    "evidenceIds": ["e2", "e3"]
+  },
+  "action": {
+    "text": "May decide to let late-payment interest run from the calendar day after the day the first reminder was sent to the consumer.",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [
+    {
+      "text": "Only if the consumer has not paid when the 14-day period has lapsed and a damages clause provides for late-payment interest within the art. XIX.4 cap.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Research package rq-6a09138403d9789dcb00d10c94785933.",
+    "Source: Code of Economic Law of 28 February 2013 (economic-law-code-2013), Justel consolidated Dutch text as archived. The archive carries amendments up to at least the law of 20 July 2026 (in force 20 November 2026). The passages have no version ID and the registry records no effective dates, so force on the research date (8 December 2026) and any later amendment were not verified against the Belgian Official Gazette.",
+    "The extracted text replaces accented characters, degree signs and the section sign with a replacement character; quotes are cut to avoid those characters, so some quotes stop mid-sentence. Read the original article before relying on the wording.",
+    "Book XIX title 1 was inserted by the law of 4 May 2023 and applies from 1 September 2023; transitional rules for debts or contracts predating that date were not located in this batch.",
+    "The SME criteria of art. 1:24 of the Companies and Associations Code were not read. Most small construction firms are likely SMEs, but the company must check this itself.",
+    "For Flie: an invoicing or payment-follow-up feature for private clients would need to respect these rules; Flie's current scope (REG-019a5498) was not compared. Whether a given client is a consumer is a fact the company must establish.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-09",
+      "verdict": "OK",
+      "report": "docs/legal-knowledge/research-results/p1-051-055-review.md"
+    }
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-09",
+    "registerId": "REG-019a5498-2f02-43db-8529-6529811af2ee",
+    "propositionSha256": "ca96750f36356bc1f445fb091a33f1f429677c55844f9df5a2b4702886f01bca",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: read art. XIX.2 in full; § 4 is read as an option for an SME, with its conditions and the reference to art. 1:24 § 1 of the Companies and Associations Code. It applies to a small or medium-sized company charging late interest to a consumer."
+  }
+}

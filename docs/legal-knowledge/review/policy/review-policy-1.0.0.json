@@ -1,0 +1,25 @@
+{
+  "policyVersion": "1.0.0",
+  "acceptedOn": "2026-12-10",
+  "basis": [
+    "ADR 0058 decision 4",
+    "D-17105b00-3bfb-4133-9f07-1270a1caa43b",
+    "D-9583b168-c77c-49d4-9987-ef999f187fab"
+  ],
+  "honours": [],
+  "scheduledFamilies": ["Fable", "Opus", "Sonnet"],
+  "qualifyingFamilies": ["Fable", "Opus"],
+  "tiers": {
+    "P0": {
+      "requirements": [
+        { "families": ["Fable"], "sessions": 1 },
+        { "families": ["Opus"], "sessions": 1 }
+      ],
+      "audit": null
+    },
+    "P1": { "requirements": [{ "families": ["Fable", "Opus"], "sessions": 1 }], "audit": null },
+    "P2": { "requirements": [{ "families": ["Fable", "Opus"], "sessions": 1 }], "audit": null },
+    "P3": { "requirements": [{ "families": ["Fable", "Opus"], "sessions": 1 }], "audit": null },
+    "UNKNOWN": { "requirements": [{ "families": ["Fable", "Opus"], "sessions": 1 }], "audit": null }
+  }
+}

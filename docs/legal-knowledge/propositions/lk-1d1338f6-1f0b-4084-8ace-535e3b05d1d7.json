@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-1d1338f6-1f0b-4084-8ace-535e3b05d1d7",
+  "kind": "exception",
+  "title": "Brussels electricity distribution technical regulation (Brugel decision 80, 2018) art. 194 § 2: after consultation between user and DSO, an installation's consumption may be set at a flat rate without a meter if three conditions are all met: (1) its connection capacity is at most 1.4 kVA, or it serves public lighting, or its capacity is at most 10 kVA with at least 4,000 hours of use a year, (2) its load diagram is known and (3) no further equipment can be connected; the DSO sets the flat consumption under Synergrid C3/2 and the connection offer, and may have the drawn power established by an accredited laboratory at the user's cost",
+  "jurisdiction": "BE-BRU",
+  "regulatoryIds": ["REG-21d350fa-36ce-433c-9ee8-9e67afa27362"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-c82b081983eb076f68a80491",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "§2. Par dérogation au paragraphe 1er, moyennant concertation entre l’utilisateur du réseau de\ndistribution et le gestionnaire du réseau de distribution, la consommation d’une installation raccordée\nau réseau de distribution peut être déterminée de manière forfaitaire sans placement d’un équipement\nde comptage, pour autant que les conditions suivantes soient réunies :\n1. a. l’installation a une capacité de raccordement limitée à 1, 4 kVA ou\nb. l’installation sert à l’éclairage public ou\nc. l’installation a une capacité de raccordement limitée à 10 kVA et une durée d’utilisation d’au moins\n4000 heures par an.\n2. le diagramme de prélèvement est connu.\n3. aucun équipement supplémentaire ne peut être raccordé à l’installation."
+    },
+    {
+      "id": "e2",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-c82b081983eb076f68a80491",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "La consommation forfaitaire est déterminée par le gestionnaire du réseau de distribution en fonction\nde la puissance prélevée et de la durée d’utilisation prévue de l’installation sur la base de critères\nobjectifs et non-discriminatoires et conformément à la norme Synergrid C3/2. Les forfaits applicables\nsont précisés dans l’offre de raccordement."
+    },
+    {
+      "id": "e3",
+      "sourceId": "brugel-decision-80-2018-technical-regulations",
+      "sourceSha256": "89ec6a193f51d2ae9d1345cdec0fedb6500f1577fe49631a939fb879013d9e0e",
+      "passageId": "p-c82b081983eb076f68a80491",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Pour la constatation de la puissance prélevée, le gestionnaire du réseau de distribution peut faire appel\nà un laboratoire accrédité. Les coûts de la constatation sont à la charge de l’utilisateur du réseau de\ndistribution."
+    }
+  ],
+  "actor": {
+    "text": "User of a small fixed installation (for example street furniture, signage, public lighting or a telecom cabinet) and the DSO.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Consumption may be invoiced as a flat rate without a meter, by agreement, when the listed conditions are met.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "All three: capacity at most 1.4 kVA, or public lighting, or at most 10 kVA with at least 4,000 hours of use a year; known load diagram; no further equipment can be connected.",
+      "evidenceIds": ["e1"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "The applicable flat rates are stated in the connection offer.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Thresholds 1.4 kVA; 10 kVA with at least 4,000 hours per year; laboratory cost on the user.",
+      "evidenceIds": ["e1", "e3"]
+    }
+  ],
+  "limitations": [
+    "Brugel decision 80 of 5 December 2018 (PDF, SHA-256 89ec6a19…, extracted with gaps), annex A: electricity distribution technical regulation for the Brussels-Capital Region, in force from 1 January 2019 according to the decision. Later amendments (for example Brugel decision 136 of 17 June 2020, source brugel-decision-136-2020-technical-regulations) and any later replacement were not checked; whether this article is still in force in this wording on 9 December 2026 was not verified.",
+    "The extracted text writes '1, 4 kVA' (with a space), read as 1.4 kVA. Synergrid C3/2 is not in the corpus.",
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+  ],
+  "secondOpinions": [
+    {
+      "reviewer": "Claude Opus",
+      "reviewedOn": "2026-12-10",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
+    }
+  ],
+  "review": null
+}

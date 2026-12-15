@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-92fa26a3e635f497dabaf5f0",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "claude-opus-final-b"
+  },
+  "baseCommit": "c8bba6e7b6b05b370e1c55b9157bfb8b1fa1b499",
+  "startedAt": "2026-12-12T06:43:20Z",
+  "completedAt": "2026-12-12T06:47:17Z",
+  "assigned": ["lk-ad49bad6-2270-4b3b-b268-50cc670ed884"],
+  "items": [
+    {
+      "propositionId": "lk-ad49bad6-2270-4b3b-b268-50cc670ed884",
+      "inputSha256": "6b164442e39451d13f0f10e4fa146341787cc2febee2c3bfa650d4948614e6c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The claim that chapter 4 of the royal decree of 17 December 2025 includes art. 10 cites only art. 33, first paragraph (e4), which does not show the chapter's boundaries. The binding text does support it: the heading 'HOOFDSTUK 4. - Gestructureerde elektronische facturen' closes the art. 7 passage (p-e2e461d262c23b930a855970) and 'HOOFDSTUK 5' follows art. 11 (p-1818cdd815e78e481c157441), so arts. 8 to 11 form chapter 4. No change of meaning; an evidence quotation of the chapter heading would make the claim self-supporting.",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add an evidence entry quoting 'HOOFDSTUK 4. - Gestructureerde elektronische facturen' from p-e2e461d262c23b930a855970 and cite it, with e7, in timing[1].",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "INFO",
+          "path": "/timing/0",
+          "explanation": "The publication date 31 December 2025 (e6) comes from the Justel title metadata, not from the decree's own text; art. 33, second paragraph (e5) only says 'the day of publication'. This is the appropriate source for a publication date and the circular 2026/C/65 (guidance) gives the same date, so the timing is correct. The proposition rightly prefers art. 33 over the Justel annotation on art. 4 of the decree of 8 July 2025 (e2, 1 January 2026) and ignores the Justel default 'Inwerkingtreding : 10 januari 2026' on the title page, which the decree's own commencement article overrides for chapter 4 and art. 11.",
+          "evidenceIds": ["e2", "e5", "e6"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "INFO",
+          "path": "/action/text",
+          "explanation": "'Royal decree no. 8, art. 1, fourth paragraph' is an inference from art. 10 ('wordt aangevuld met een lid' and 'In afwijking van het eerste tot en met het derde lid'); no consolidated royal decree no. 8 is archived. The inference is sound and the limitation already says so. The content of the current rule (the rounding rules inside the standards of art. 13ter of royal decree no. 1) is correctly stated as a reference only, without asserting what those standards prescribe.",
+          "evidenceIds": ["e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b3ca8a9011ff5ff7bdc8e2a9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Explanatory report on art. 4 of the RD of 8 July 2025: total-VAT rounding only for conforming structured invoices (e1)."
+        },
+        {
+          "passageId": "p-4867f58bde16a3b16bc21d9e",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Justel repeal marker with annotated date 01-01-2026 (e2)."
+        },
+        {
+          "passageId": "p-71399a57e858cec7c46288aa",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 6 RD 8 July 2025: in force 1 January 2026 (e8)."
+        },
+        {
+          "passageId": "p-8327c79033a12f2ce2455064",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 10 RD 17 December 2025: new paragraph in art. 1 RD no. 8 (e3)."
+        },
+        {
+          "passageId": "p-1818cdd815e78e481c157441",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 11 RD 17 December 2025 repeals art. 4 RD 8 July 2025 (e7); followed by the chapter 5 heading."
+        },
+        {
+          "passageId": "p-5d92e9d8e6bb36917069d1f6",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 33: chapter 4 from 1 January 2026; art. 11 from publication day (e4, e5)."
+        },
+        {
+          "passageId": "p-764c6c3b3c9ace797186c718",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Justel title metadata: publication 31 December 2025 (e6)."
+        },
+        {
+          "passageId": "p-e2e461d262c23b930a855970",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 7 RD 17 December 2025, ending with the heading of chapter 4 (structured electronic invoices)."
+        },
+        {
+          "passageId": "p-706534472942a08b3606bbbe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 8, first article of chapter 4."
+        },
+        {
+          "passageId": "p-6ad713955179c29b278b6615",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 9, chapter 4."
+        },
+        {
+          "passageId": "p-0a4a4576c251256c16cd56cd",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Report to the King on arts. 10 and 11: clarify and nuance the special rounding rule; art. 4 RD 8 July 2025 'zou' not apply."
+        },
+        {
+          "passageId": "p-dfcd06379ccdd5e8c901827e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Report to the King on art. 33: art. 11 from publication so that art. 4 RD 8 July 2025 can in no case enter into force; corroborates 'never applied'."
+        },
+        {
+          "passageId": "p-b90e52e3caeedf4b80665f62",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Report: arts. 10 and 11 concern structured invoices under art. 53, par. 2bis, and art. 13ter RD no. 1 standards."
+        },
+        {
+          "passageId": "p-24ec53ddf59c1b9fb1ea6d14",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Circular 2026/C/65 (guidance, not law): art. 11 in force on publication day, 31.12.2025."
+        },
+        {
+          "passageId": "p-1d73fede04037f3717a1dfb2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VAT Code art. 54 quoted in the 8 July 2025 report: legal basis for rounding rules."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6b164442e39451d13f0f10e4fa146341787cc2febee2c3bfa650d4948614e6c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian VAT, structured electronic invoices issued under VAT Code art. 53, par. 2bis: art. 10 of the RD of 17 December 2025 (chapter 4, arts. 8-11) is in force from 1 January 2026 under art. 33, first paragraph; art. 4 of the RD of 8 July 2025 was repealed by art. 11 from the publication day (31 December 2025) under art. 33, second paragraph, before that decree's commencement on 1 January 2026 (art. 6), so it never applied. Checked against the archived binding texts, not against a consolidated RD no. 8 or the EN 16931/Peppol rounding rules, which are not archived.",
+        "blind": true
+      },
+      "notes": "Independent blind final review. Every claim (actor, action, both timing items, limitations) is supported by the quoted binding texts; the current rounding rule (RD no. 8, art. 1, new paragraph added by art. 10 of the RD of 17 December 2025, deferring to the rounding rules of the standards in art. 13ter of RD no. 1) and its commencement on 1 January 2026 are stated correctly, and the repeal date follows art. 33, second paragraph, rather than the Justel annotation. One MINOR evidence gap (chapter boundaries) and two INFO observations. Research review, not legal validation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 18.1,
+      "detail": "run by the remote factory executor at d5aaa6eb547dd387d91b6726070124d02c2585ce"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.4,
+      "detail": "run by the remote factory executor at d5aaa6eb547dd387d91b6726070124d02c2585ce"
+    }
+  ]
+}

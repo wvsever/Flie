@@ -26,7 +26,9 @@ export type SafetyKind = (typeof SAFETY_KINDS)[number];
  * amendment of 5 December 2026): from the royal decree of 25 January 2001 (art. 50bis, § 2, and
  * art. 50septies) and from the PC 124 agreement of 12 May 2022 (art. 6, as amended on
  * 14 September 2023). Each needs proof the company keeps; Flie records the choice and does not
- * judge it.
+ * judge it. `agency-safety-pass` is art. 6's fifth dash, added by the owner's decision of
+ * 8 December 2026 (D-470ba215-7ab8-42d4-859a-212bd28412c4, migration 0090): the worker meets the
+ * conditions of art. 3 of the agency-work agreement of 4 December 2014 (125614/CO/124).
  */
 export const EXEMPTION_GROUNDS = [
   'other-training',
@@ -35,6 +37,7 @@ export const EXEMPTION_GROUNDS = [
   'vca-certificate',
   'constructiv',
   'sector-experience',
+  'agency-safety-pass',
 ] as const;
 export type ExemptionGround = (typeof EXEMPTION_GROUNDS)[number];
 

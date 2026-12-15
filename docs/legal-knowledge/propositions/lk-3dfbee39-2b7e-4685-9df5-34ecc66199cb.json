@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.1.0",
+  "id": "lk-3dfbee39-2b7e-4685-9df5-34ecc66199cb",
+  "kind": "obligation",
+  "title": "During notice the worker may be absent with pay to seek a new job: one day a week in the last 26 weeks, half a day before",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-f8914123-76ae-408a-ad42-755998d8c635"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-2f9d561492d4dde211c469bc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Tijdens de opzeggingstermijn mag de werknemer, binnen de grenzen bepaald in de paragrafen 2 tot 4, met behoud van loon van het werk wegblijven om een nieuwe dienstbetrekking te zoeken."
+    },
+    {
+      "id": "e2",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-2f9d561492d4dde211c469bc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Tijdens de laatste zesentwintig weken van de opzeggingstermijn mag de werknemer van dit recht om van het werk afwezig te zijn een- of tweemaal per week gebruik maken mits de duur van deze afwezigheid in totaal niet meer dan een arbeidsdag per week bedraagt."
+    },
+    {
+      "id": "e3",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-2f9d561492d4dde211c469bc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "in verhouding tot de duur van zijn arbeidsprestaties."
+    },
+    {
+      "id": "e4",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-2f9d561492d4dde211c469bc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Tijdens de voorafgaande periode mag hij slechts ��n halve dag per week afwezig zijn."
+    },
+    {
+      "id": "e5",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-2f9d561492d4dde211c469bc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "tijdens de volledige duur van de opzeggingstermijn een- of tweemaal per week van het werk afwezig zijn mits de duur van deze afwezigheid in totaal niet meer dan een arbeidsdag per week bedraagt."
+    }
+  ],
+  "actor": {
+    "text": "Employee serving a notice period.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "May be absent with pay to seek a new job within the limits.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "conditions": [
+    {
+      "text": "Part-time workers pro rata.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [
+    {
+      "text": "Last 26 weeks: once or twice a week, max one working day a week; before that, half a day a week; with outplacement, one day a week for the whole notice.",
+      "evidenceIds": ["e2", "e4", "e5"]
+    }
+  ],
+  "limitations": [
+    "Research package rq-c40633f1c74f5c00fb08d289bf0d25dd; reading of the archived Justel consolidated text of the Act of 3 July 1978 on employment contracts (law), text updated to 15 June 2026.",
+    "Amendments after 15 June 2026, implementing royal decrees, sector agreements, current applicability and effective period are unverified except where the footnoted entry-into-force dates are quoted. The archived HTML renders legacy-encoded characters as U+FFFD; quotes avoid or keep them.",
+    "Absence type for time records and payroll mapping; not a computed rule.",
+    "No executable rule; empty collections do not imply absence.",
+    "Second-reader check 2026-12-08: added supporting quote(s) from the cited archived passage for claim details that were stated but not quoted (half a day before the last 26 weeks; outplacement rule). No claim text changed."
+  ],
+  "review": {
+    "decision": "RESEARCH_REVIEWED",
+    "reviewer": "Fable",
+    "reviewedOn": "2026-12-10",
+    "registerId": "REG-f8914123-76ae-408a-ad42-755998d8c635",
+    "propositionSha256": "8fa4c9cc06d9ab9fce310f3d7e6dcfe97bcf5fb3180e6e08e3f7eb0a801cf767",
+    "originalChecked": true,
+    "applicabilityChecked": true,
+    "notes": "Reviewed by Fable against the saved texts: art. 41 was read in full and supports the paid job-search absence, its weekly limits, the outplacement rule and the pro rata for part-time workers. It applies to any employer recording absences during notice; not legal advice."
+  },
+  "secondOpinions": [
+    {
+      "reviewer": "Fable",
+      "reviewedOn": "2026-12-08",
+      "verdict": "CORRECTED",
+      "report": "docs/legal-knowledge/research-results/p1-031-035-check.md#second-reader-check-employment-contracts-act-1978-financial-deadline-threshold-and-obligation-propositions"
+    }
+  ]
+}

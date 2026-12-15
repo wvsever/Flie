@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3ef8884babc7be26d88ae118",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w3fin2-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "41cc8f70113f2ff01be44fe65c07e7f5252e8272",
+  "startedAt": "2026-12-11T23:40:38Z",
+  "completedAt": "2026-12-11T23:42:37Z",
+  "assigned": ["lk-fc876204-834e-4308-a492-f7c53de4dfde"],
+  "items": [
+    {
+      "propositionId": "lk-fc876204-834e-4308-a492-f7c53de4dfde",
+      "inputSha256": "f1de8ca65511f4fe0e50af60f4c7f24bc35c66f0790e3cad954e81922006de7d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says 'overtime pay does not apply to 240 of those hours' and 'not for young or pregnant workers'. Art. 25bis, § 3 removes only the overtime premium of art. 29, § 1 (normal wage stays due), as the quantities field says correctly. Art. 44 bars pregnant employees only from overtime within art. 29, § 2 (above 9 h a day, 40 h a week or lower art. 28 limits), and young workers are barred from overtime as defined in art. 30, 2° (above the art. 31 limits); the exceptions text states this precisely, but the title reads broader.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e24", "e25", "e27", "e28"],
+          "proposedCorrection": "In the title, write 'the overtime premium of art. 29, § 1 does not apply to 240 of those hours' and 'no voluntary overtime for young workers (art. 32) or, beyond the art. 29, § 2 limits, for pregnant employees (art. 44)'.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record covers the art. 26bis, § 1 average but says nothing about the internal limit of art. 26bis, § 1bis (143 hours, raised to 280 for PC 124 work by the binding sector agreement executing art. 26bis). Art. 3 of the Act of 18 May 2026 repealed the third paragraph of § 1bis with effect from 1 April 2026; the previous wording is not archived, so whether art. 25bis hours count toward the internal limit is not verified from binding text. The limitation 'Arts. 19 to 26 and 28 add no further restriction' therefore overstates what was checked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e31", "e32"],
+          "proposedCorrection": "Add a limitation: the effect of art. 26bis, § 1bis (internal limit; third paragraph repealed by art. 3 of the Act of 18 May 2026 from 1 April 2026, earlier wording not archived) on art. 25bis hours was not verified; treat as unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-51ce779de9f4a93954cf8def",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9752298e6496306b6c58778",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-abe38a8be61fbd4d86700f45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66070b577cdd04f21eae9bf8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cbac2e29f3698bfaeef673f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-df8bf2bbf90f3a6131585f5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02f08231cffd1fe35e64f302",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-267d9e455235e379c9137f5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdb0b025ce4eb15762f41169",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0b525ae0915dfbbda2ec0e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfefbe4c84cc587e828a584e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1457fc4996abf1e76d9c1b92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dd885806e7bf645e3bb084c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4d828ee38eeebc38b66f114",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aed6f064a130d2550d5d5ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25f9b0ff362a185c4190da2a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3741880a08baa1469c4a2ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee216fdfa4c29a5937de6588",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1c160fcdf42a9afa201be99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0eee8e198ce7f5e34d6a54a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5159e3ed5a47f964ed97d39d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a5e742519652ba0b24b6d24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Directive 2003/88/EC (not archived)",
+        "Pre-2026 wording of Labour Act art. 26bis, § 1bis, third paragraph (repealed by Act of 18 May 2026, art. 3; not archived)",
+        "Royal decrees under Labour Act art. 27, § 3 (not archived)",
+        "Codex on well-being at work, book X title 5 (maternity protection), not read"
+      ],
+      "attestation": {
+        "propositionSha256": "f1de8ca65511f4fe0e50af60f4c7f24bc35c66f0790e3cad954e81922006de7d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Labour Act chapter III, section 2 applies to private-sector employees of a Belgian construction employer (PC 124) not excluded by arts. 3 and 3bis, so art. 25bis voluntary overtime is available to them under the stated conditions.",
+        "blind": true
+      },
+      "notes": "Corrections checked against archived Labour Act (arts. 2, 3, 20bis/1, 20quater, 25bis, 26bis, 27, 29, 30, 32, 38ter, 44), Act of 18 May 2026 (arts. 2-8, read in original HTML) and flexi-job Act art. 31/1; all correct. Art. 27 § 1 cap applies to art. 25bis (only art. 22, 2° and art. 26 § 1, 1°-2° and § 2 excepted); negative scenarios are right. Two MINOR findings only."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.5,
+      "detail": "run once by the orchestrator at 41cc8f70113f2ff01be44fe65c07e7f5252e8272 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.1,
+      "detail": "run once by the orchestrator at 41cc8f70113f2ff01be44fe65c07e7f5252e8272 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 20
+  }
+}

@@ -1,0 +1,775 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f0e0ec1b32d90a5c71c2744c",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w4-f0e0-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "aa9030330c71e8966f6b1b95f1488229e4437e41",
+  "startedAt": "2026-12-12T01:33:51Z",
+  "completedAt": "2026-12-12T01:43:05Z",
+  "assigned": [
+    "lk-ae936683-78b8-4b5f-9a58-4729420024fc",
+    "lk-afcbd4dc-06b4-4cf3-a924-d6c32bd0f831",
+    "lk-b1e2f73c-bf40-49cb-9de7-2a245d3f32a8",
+    "lk-b65ea80e-614c-4c88-9859-ec873451ccfe",
+    "lk-b7246092-45ee-4c43-8cf9-a42ea1611f3e",
+    "lk-b82c4880-2a09-40c3-be85-8159ba4e0e85"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-ae936683-78b8-4b5f-9a58-4729420024fc",
+      "inputSha256": "6d3bafcdaf2557411240b82cc033c3b4cb0469d7bd787cc713d726726263ea5a",
+      "outputSha256": "5d0aca3689cbfd2e23b1ebc41fa607737f6527b98bb5565c49d3d6e764866a03",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. IV.5-19 (same instrument, next article, explicitly referring to art. IV.5-18) lifts the second line with fall arrester (IV.5-18, 2 and 3) in three cases: reaching a person during a rescue when circumstances require it (a second line is fitted for evacuation unless that makes evacuation more dangerous), non-vertical faces where a safety line is impossible (the worker is then protected by another worker), and pruning work where the risk analysis of IV.5-17, 1 shows the line is more dangerous (equivalent protection and supervision by the competent person of IV.5-18, 10). The title and action state 'at least two separately anchored lines' unconditionally and exceptions[] is empty. An existing exception record (lk-67d20084-e77e-4590-9442-6ec67e07b591) covers IV.5-19 but is not linked.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add an exception entry citing p-4b108a010cc7267351f2e023 (art. IV.5-19 paras 1-3), qualify the title ('unless art. IV.5-19 applies'), and add an EXCEPTION_TO edge from lk-67d20084-e77e-4590-9442-6ec67e07b591 to this record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: art. IV.5-19 §§ 1-3 (p-4b108a010cc7267351f2e023) lifts the second line with fall arrester for rescue (with a second line again for evacuation unless more dangerous), non-vertical faces (protection by another worker) and pruning where the IV.5-17 risk analysis shows it more dangerous (equivalent protection, supervision by the IV.5-18 10° person). Added as three exceptions with verbatim quotes; title now says IV.5-19 lifts the second line; exception text names lk-67d20084-e77e-4590-9442-6ec67e07b591. The EXCEPTION_TO edge belongs on lk-67d20084 (unassigned) and is reported to the orchestrator.",
+          "resolutionEvidence": [
+            "p-4b108a010cc7267351f2e023",
+            "p-720d37d457b8b0831c968c54",
+            "p-b34102c4198b109f4e7ec12f"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] Points 1 (all components conform to those required by book IX title 2) and 5 (anchor points at least as strong as those required by book IX title 2, without prejudice to art. IV.2-1) of art. IV.5-18 are omitted from title and action although the article makes all ten points cumulative.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add points 1 and 5 to the action, or state in limitations that they are covered elsewhere.",
+          "resolutionNote": "Points 1 and 5 of art. IV.5-18 (book IX title 2 conformity of components and anchor points, without prejudice to art. IV.2-1) added to title and action with quotes; point 8 moved into the action.",
+          "resolutionEvidence": [
+            "p-4b108a010cc7267351f2e023",
+            "p-720d37d457b8b0831c968c54",
+            "p-b34102c4198b109f4e7ec12f"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f3] The no-lone-worker rule (point 8) is a duty of the employer like the other nine points, not a precondition of the duty; the scope precondition is art. IV.5-17 (rope techniques allowed only where the risk analysis shows safer equipment impossible or more dangerous), which is mentioned only in the actor text.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Move point 8 to the action and put the art. IV.5-17 permission (p-b34102c4198b109f4e7ec12f) as the condition.",
+          "resolutionNote": "Point 8 moved to the action; the art. IV.5-17 permission (p-b34102c4198b109f4e7ec12f) is now the condition, with DEPENDS_ON lk-6653bf57-a61a-4e45-91c0-883f34afbb0a.",
+          "resolutionEvidence": [
+            "p-4b108a010cc7267351f2e023",
+            "p-720d37d457b8b0831c968c54",
+            "p-b34102c4198b109f4e7ec12f"
+          ]
+        },
+        {
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] exceptions is empty although art. IV.5-19 (context passage p-4b108a010cc7267351f2e023, which refers back to IV.5-18) derogates from the second-line requirement: § 1 during rescue of persons where circumstances require it (a second line is again required for evacuation unless that makes evacuation more dangerous), § 2 on non-vertical walls where a safety line with fall arrester is impossible (the worker must then be protected by another worker), § 3 for pruning where the IV.5-17 risk analysis shows a second line is more dangerous (equivalent protection and supervision by the IV.5-18 10° competent person required). Title and action present the two-line and safety-line requirements as unconditional.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add an exception citing art. IV.5-19 §§ 1-3 with their own conditions, or link the existing IV.5-19 exception record (lk-67d20084-e77e-4590-9442-6ec67e07b591) and say in the title 'subject to art. IV.5-19'.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: art. IV.5-19 §§ 1-3 (p-4b108a010cc7267351f2e023) lifts the second line with fall arrester for rescue (with a second line again for evacuation unless more dangerous), non-vertical faces (protection by another worker) and pruning where the IV.5-17 risk analysis shows it more dangerous (equivalent protection, supervision by the IV.5-18 10° person). Added as three exceptions with verbatim quotes; title now says IV.5-19 lifts the second line; exception text names lk-67d20084-e77e-4590-9442-6ec67e07b591. The EXCEPTION_TO edge belongs on lk-67d20084 (unassigned) and is reported to the orchestrator.",
+          "resolutionEvidence": [
+            "p-4b108a010cc7267351f2e023",
+            "p-720d37d457b8b0831c968c54",
+            "p-b34102c4198b109f4e7ec12f"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The title lists the conditions of art. IV.5-18 as if complete but omits 1° (all components conform to the components imposed by book IX title 2) and 5° (anchorage points at least as strong as those imposed by book IX title 2, without prejudice to art. IV.2-1). The no-lone-worker rule (8°) is a duty in its own right, not a prerequisite, but is placed under conditions.",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Add 1° and 5° to the action (quote them from p-720d37d457b8b0831c968c54) and move 8° from conditions to the action.",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Points 1 and 5 of art. IV.5-18 (book IX title 2 conformity of components and anchor points, without prejudice to art. IV.2-1) added to title and action with quotes; point 8 moved into the action.",
+          "resolutionEvidence": [
+            "p-4b108a010cc7267351f2e023",
+            "p-720d37d457b8b0831c968c54",
+            "p-b34102c4198b109f4e7ec12f"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-720d37d457b8b0831c968c54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b108a010cc7267351f2e023",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b34102c4198b109f4e7ec12f",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amending royal decrees named in the Justel markers (not archived)",
+        "Book I title 4 and book IX title 2 technical annexes were not assessed in detail"
+      ],
+      "notes": "LR5 improvement 2026-12-12: findings of reviews f0e0-a and f0e0-b verified against the archived Codex text and resolved; see resolutionNote."
+    },
+    {
+      "propositionId": "lk-afcbd4dc-06b4-4cf3-a924-d6c32bd0f831",
+      "inputSha256": "4ef860df46ef6e9b8299876274970d8ef15c8a9f1b94628fe620e885ed89e3e3",
+      "outputSha256": "13d540645d7ca4f54f6540e2ff9089b0cce2a55f5173fecdf44989697f734a3b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record bundles three independently amendable duties of art. VI.2-12 (para 1 training and individual note with yearly repetition; para 2 informing workers of installations and labelling containers, packaging and installations with warning signs; para 3 exposure list/register with access rights) and a fourth duty with a different actor: the forty-year retention is imposed on the department of the internal or external service in charge of medical surveillance, not on the employer (actor is 'the employer'). The 2023 amendment (marker 3) also changed only paras 1 and 3, showing they move independently.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into (a) training and individual note (para 1, incl. renewal triggers), (b) information and labelling (para 2), (c) exposure list kept by the employer with worker/Committee access and availability to the prevention adviser and inspectors (para 3), (d) forty-year retention by the medical surveillance department (para 3 last sentence, in force 14 December 2023). Keep the composite as SPLIT with SPLIT_FROM edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against art. VI.2-12 (p-c34548ab47fe3d41576e77f2): split into lk-5fba9641-917d-422d-879d-773e988be685 (§ 1 training and individual note, yearly repetition, 2023 renewal and adaptation triggers), lk-15a44e4c-c083-4291-b67d-60a442cdf41d (§ 2 information and labelling with hazard signs), lk-d3de8d1d-1e6a-43a6-96c6-66fac468f6ca (§ 3 employer's list, register, availability and access) and lk-179e47a6-dc34-45ce-9bff-d31e04d48e92 (§ 3 last sentence: forty-year keeping by the medical surveillance department, in force 14 December 2023 per footnote 3 in p-37f508280e5a554c6920c773). Each successor has SPLIT_FROM; original kept with lifecycle SPLIT.",
+          "resolutionEvidence": [
+            "p-c34548ab47fe3d41576e77f2",
+            "p-37f508280e5a554c6920c773",
+            "p-30a8fb87e84f43be3ba121eb"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] Art. VI.2-1 limits title 2: it does not apply where workers are exposed only to ionising radiation, and for annex VI.2-3 agents it applies only where the risk analysis shows a carcinogenic, mutagenic, reprotoxic or endocrine-disrupting effect for workers (as amended by RD 25 May 2026, in force 13 June 2026). Not stated.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. VI.2-1 scope limits as conditions or limitations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Every successor now carries the art. VI.2-1 scope (p-30a8fb87e84f43be3ba121eb: only-ionising-radiation exclusion; annex VI.2-3 agents only where the risk analysis shows the effect, wording in force 13 June 2026) and DEPENDS_ON the scope record lk-df14dedc-74e2-4f51-b5ba-a788c28bc09e.",
+          "resolutionEvidence": [
+            "p-c34548ab47fe3d41576e77f2",
+            "p-37f508280e5a554c6920c773",
+            "p-30a8fb87e84f43be3ba121eb"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus a f3] Para 1 says training must also be adapted to the development of risks, in particular on exposure to new CMR/endocrine agents or several such agents in hazardous medicinal products, and for healthcare workers using new hazardous medicinal products; para 2 also requires informing workers which installations and containers contain the agents. Omitted. Access rights (worker own data, Committee anonymous data) are entitlements, not conditions of the employer's duty.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the renewal triggers and the information duty; reclassify access rights.",
+          "resolutionNote": "Renewal/adaptation triggers (two listed cases) added to the § 1 successor; the duty to inform workers which installations and containers hold the agents and the hazard signs added to the § 2 successor; access rights stated in the § 3 successor's action as what the employer must allow, no longer as conditions.",
+          "resolutionEvidence": [
+            "p-c34548ab47fe3d41576e77f2",
+            "p-37f508280e5a554c6920c773",
+            "p-30a8fb87e84f43be3ba121eb"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] One record bundles three independently amendable duties of art. VI.2-12 with different triggers and objects: § 1 training and individual note (with yearly repetition and renewal), § 2 informing workers of installations containing the agents and labelling/hazard signs, § 3 exposure list/register with access rights; plus a fourth sentence (inserted by RD 16 November 2023) whose actor is the medical surveillance department of the internal or external prevention service, not the employer, which keeps the list for forty years. The record's single actor (employer) therefore misattributes the forty-year retention.",
+          "evidenceIds": ["e2", "e5", "e6", "e10", "e11"],
+          "proposedCorrection": "Split into (a) training and individual note (§ 1), (b) information and labelling (§ 2), (c) employer's exposure list/register with access rights (§ 3, first four sentences), (d) forty-year retention by the medical surveillance department (§ 3, last sentence), with successor edges.",
+          "rootCause": "COMPOUND",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified against art. VI.2-12 (p-c34548ab47fe3d41576e77f2): split into lk-5fba9641-917d-422d-879d-773e988be685 (§ 1 training and individual note, yearly repetition, 2023 renewal and adaptation triggers), lk-15a44e4c-c083-4291-b67d-60a442cdf41d (§ 2 information and labelling with hazard signs), lk-d3de8d1d-1e6a-43a6-96c6-66fac468f6ca (§ 3 employer's list, register, availability and access) and lk-179e47a6-dc34-45ce-9bff-d31e04d48e92 (§ 3 last sentence: forty-year keeping by the medical surveillance department, in force 14 December 2023 per footnote 3 in p-37f508280e5a554c6920c773). Each successor has SPLIT_FROM; original kept with lifecycle SPLIT.",
+          "resolutionEvidence": [
+            "p-c34548ab47fe3d41576e77f2",
+            "p-37f508280e5a554c6920c773",
+            "p-30a8fb87e84f43be3ba121eb"
+          ]
+        },
+        {
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] § 2 also obliges the employer to inform workers which installations and containers contain the agents and to put up clearly visible hazard signs; the training renewal clause also requires adaptation to the development of risks (with two listed cases). Neither is in the record.",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add these elements to the successor records for § 1 and § 2.",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Renewal/adaptation triggers (two listed cases) added to the § 1 successor; the duty to inform workers which installations and containers hold the agents and the hazard signs added to the § 2 successor; access rights stated in the § 3 successor's action as what the employer must allow, no longer as conditions.",
+          "resolutionEvidence": [
+            "p-c34548ab47fe3d41576e77f2",
+            "p-37f508280e5a554c6920c773",
+            "p-30a8fb87e84f43be3ba121eb"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f3] Scope article VI.2-1 (archived text) limits title 2: it does not apply where workers are exposed only to ionising radiation, and applies to the agents of annex VI.2-3 only where the risk analysis shows a carcinogenic, mutagenic, reprotoxic or endocrine-disrupting effect for the workers. The record does not mention this.",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add the VI.2-1 scope limits to the actor or limitations of the successor records.",
+          "id": "f6",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Every successor now carries the art. VI.2-1 scope (p-30a8fb87e84f43be3ba121eb: only-ionising-radiation exclusion; annex VI.2-3 agents only where the risk analysis shows the effect, wording in force 13 June 2026) and DEPENDS_ON the scope record lk-df14dedc-74e2-4f51-b5ba-a788c28bc09e.",
+          "resolutionEvidence": [
+            "p-c34548ab47fe3d41576e77f2",
+            "p-37f508280e5a554c6920c773",
+            "p-30a8fb87e84f43be3ba121eb"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c34548ab47fe3d41576e77f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37f508280e5a554c6920c773",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30a8fb87e84f43be3ba121eb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amending royal decrees named in the Justel markers (not archived)",
+        "Book I title 4 and book IX title 2 technical annexes were not assessed in detail"
+      ],
+      "notes": "LR5 improvement 2026-12-12: findings of reviews f0e0-a and f0e0-b verified against the archived Codex text and resolved; see resolutionNote.",
+      "successorIds": [
+        "lk-5fba9641-917d-422d-879d-773e988be685",
+        "lk-15a44e4c-c083-4291-b67d-60a442cdf41d",
+        "lk-d3de8d1d-1e6a-43a6-96c6-66fac468f6ca",
+        "lk-179e47a6-dc34-45ce-9bff-d31e04d48e92"
+      ]
+    },
+    {
+      "propositionId": "lk-b1e2f73c-bf40-49cb-9de7-2a245d3f32a8",
+      "inputSha256": "52915ba075f0d03d5fdaf916b6719a43518800c862d6d876c836bfed5c2e7c12",
+      "outputSha256": "7182e3da753b6be2baad53007923269e5d87a1d2ac36c3fff4dfc7164478f927",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Two articles with different triggers and several actors are combined: art. V.6-17 (standing duty: exposed workers under appropriate health surveillance unless the risk analysis shows no health risk) and art. V.6-21 (event-triggered: medical examination after exposure above limit values or a disease the occupational physician links to artificial optical radiation, followed by duties of the occupational physician towards the worker and of the employer to review the risk analysis and measures). The 'conditions' are in fact duties of the occupational physician, not conditions on the employer.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into (a) art. V.6-17 surveillance duty with art. V.6-18 criteria and V.6-19/V.6-20 references to book I title 4, and (b) art. V.6-21 post-incident examination and employer follow-up; state the occupational physician's information duty as its own claim or as a limitation with the correct actor.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: art. V.6-17 (standing surveillance) and art. V.6-21 (event-triggered examination and employer follow-up) have different triggers. Split into lk-31e9f423-50f7-4704-9deb-c7f2f50ce294 (V.6-17 with V.6-18 criteria, V.6-19 book I title 4, V.6-20 health file, V.6-3 artificial-radiation scope) and lk-e8755e95-e02d-40d8-9df2-70a240d62e2d (V.6-21 two alternative triggers, employer measures a)-d); the occupational physician's information to the worker is stated as a limitation naming the correct actor; DEPENDS_ON the V.6-17 successor).",
+          "resolutionEvidence": [
+            "p-e6e00674f2d7339740ec2ed2",
+            "p-5716b7d717fd9d1f3c2d4595",
+            "p-8d91811e4aa793c145b783d8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] Art. V.6-18 defines when surveillance is 'appropriate' (cumulative: link between exposure and an identifiable disease or harmful effect; disease likely in the worker's specific conditions; tested detection techniques exist), and art. V.6-19 sends its conduct to book I title 4. Omitted, so the scope of the surveillance duty is broader than the text. Also omitted: the worker gets information and advice on surveillance after exposure ends (V.6-21, 1).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. V.6-18 criteria and the post-exposure information.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. V.6-18's three cumulative criteria added as the condition of the V.6-17 successor; V.6-19/V.6-20 added to its action; the post-exposure information and advice to the worker (V.6-21, 1°) stated in the V.6-21 successor's limitations, as a duty of the occupational physician, not the employer.",
+          "resolutionEvidence": [
+            "p-e6e00674f2d7339740ec2ed2",
+            "p-5716b7d717fd9d1f3c2d4595",
+            "p-8d91811e4aa793c145b783d8"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record merges two articles with different triggers: V.6-17 (standing health surveillance of exposed workers unless the risk analysis shows no risk) and V.6-21 (medical examination after an exposure above the limit values or a disease linked by the occupational physician, followed by employer review duties). V.6-21 3° also involves a different actor: the occupational physician informs the worker (1°) and the employer is informed (2°).",
+          "evidenceIds": ["e1", "e2", "e6", "e8"],
+          "proposedCorrection": "Split into (a) V.6-17 surveillance duty with its exception and (b) V.6-21 exceedance/disease response (examination, information by the occupational physician, employer review of risk analysis and measures, continued surveillance and re-examination of similarly exposed workers).",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: art. V.6-17 (standing surveillance) and art. V.6-21 (event-triggered examination and employer follow-up) have different triggers. Split into lk-31e9f423-50f7-4704-9deb-c7f2f50ce294 (V.6-17 with V.6-18 criteria, V.6-19 book I title 4, V.6-20 health file, V.6-3 artificial-radiation scope) and lk-e8755e95-e02d-40d8-9df2-70a240d62e2d (V.6-21 two alternative triggers, employer measures a)-d); the occupational physician's information to the worker is stated as a limitation naming the correct actor; DEPENDS_ON the V.6-17 successor).",
+          "resolutionEvidence": [
+            "p-e6e00674f2d7339740ec2ed2",
+            "p-5716b7d717fd9d1f3c2d4595",
+            "p-8d91811e4aa793c145b783d8"
+          ]
+        },
+        {
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] Art. V.6-18 (context passage) defines when surveillance is 'appropriate' by three cumulative conditions (a link between exposure and an identifiable disease, likelihood in the worker's conditions, and validated detection techniques); V.6-19/V.6-20 require it to follow book I title 4 and a health file. V.6-21 1° also gives the worker information and advice on surveillance after exposure ends. None of this is recorded.",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "Add V.6-18's cumulative conditions to the V.6-17 successor and the post-exposure advice to the V.6-21 successor.",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Art. V.6-18's three cumulative criteria added as the condition of the V.6-17 successor; V.6-19/V.6-20 added to its action; the post-exposure information and advice to the worker (V.6-21, 1°) stated in the V.6-21 successor's limitations, as a duty of the occupational physician, not the employer.",
+          "resolutionEvidence": [
+            "p-e6e00674f2d7339740ec2ed2",
+            "p-5716b7d717fd9d1f3c2d4595",
+            "p-8d91811e4aa793c145b783d8"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e6e00674f2d7339740ec2ed2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5716b7d717fd9d1f3c2d4595",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d91811e4aa793c145b783d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-135e8acd4e8f86c555fcdfa0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5257d03c426f73e4c3504d9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6663873fb15ceb5737c433b4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amending royal decrees named in the Justel markers (not archived)",
+        "Book I title 4 and book IX title 2 technical annexes were not assessed in detail"
+      ],
+      "notes": "LR5 improvement 2026-12-12: findings of reviews f0e0-a and f0e0-b verified against the archived Codex text and resolved; see resolutionNote.",
+      "successorIds": [
+        "lk-31e9f423-50f7-4704-9deb-c7f2f50ce294",
+        "lk-e8755e95-e02d-40d8-9df2-70a240d62e2d"
+      ]
+    },
+    {
+      "propositionId": "lk-b65ea80e-614c-4c88-9859-ec873451ccfe",
+      "inputSha256": "6d772796d1627f0dfeb20c31f729b13030812f38760b45cb9e6e8ec8e835f9e7",
+      "outputSha256": "2f5a103aff3a82645f124f4ae85c22e27c40881d9b00f42f353f9a57771db2ee",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Four articles with independently amendable consequences are combined: IX.2-8 (only PPE complying with the manufacturing rules; accessories to good practice; pre-1 July 1995 PPE transitional rule), IX.2-9 (characteristics of every PPE), IX.2-10 (pre-choice assessment with contents, advice of the safety adviser and occupational physician, revision, availability to inspectors) and IX.2-12 (order form for every purchase with three mandatory statements, prepared with the prevention advisers and signed 'seen' by the prevention adviser heading the internal service, a different actor). IX.2-12 is further tied to the IX.2-13 supplier declaration and pre-commissioning report, not covered.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split into (a) conformity and characteristics (IX.2-8, IX.2-9), (b) pre-choice assessment (IX.2-10), (c) order form (IX.2-12, with its three mandatory statements and the signature by the head of the internal service), linking (c) to a record on IX.2-13. Retain the composite as SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: four independently amendable rules. Split into lk-f3123f09-40db-4803-be6c-72739041e58d (IX.2-8 conformity, accessories, pre-1 July 1995 exception), lk-df7fac0b-8e88-4d97-85fc-ac4caed69c34 (IX.2-9 characteristics), lk-b3681329-e38e-495e-94bb-befa47c8e99b (IX.2-10 assessment, advice, revision, availability) and lk-db0a9181-2e13-4cc9-b994-905526e2926b (IX.2-12 order form with its three statements, adviser participation and signature by the head of the internal service). IX.2-8 and IX.2-9 were split further than the reviewers proposed so that no successor bundles two articles; the IX.2-13 procedure is linked by name to lk-45f5326a-3892-4b16-a9e1-2176338c4427 in the order-form successor.",
+          "resolutionEvidence": [
+            "p-24aa1117893cacca03ac5cfc",
+            "p-08435fca4ce01504b64dfcce",
+            "p-cc0af8b3e6ca4a313999728e",
+            "p-a665475faf211b83486f8a5a",
+            "p-de9c96586444cd9b458b747b"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] Art. IX.2-1 excludes from title 2 ordinary and uniform workwear not specifically meant to protect, PPE for military/police, PPE of road transport means, sports equipment, self-defence equipment and portable devices for detecting and signalling risks. Not stated. The limitation 'who pays for PPE ... was not checked' is answerable from art. IX.2-3 (PPE provided free of charge), same title.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add the art. IX.2-1 exclusions and correct the limitation with art. IX.2-3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Every successor carries the art. IX.2-1 exclusions (p-de9c96586444cd9b458b747b) as a condition and DEPENDS_ON lk-5ee40a18-b906-48e5-ae22-affa9fece317; the 'who pays' limitation is replaced by a reference to art. IX.2-3 (PPE free of charge, p-a78aa8bd2a3376ba5abc507d).",
+          "resolutionEvidence": [
+            "p-24aa1117893cacca03ac5cfc",
+            "p-08435fca4ce01504b64dfcce",
+            "p-cc0af8b3e6ca4a313999728e",
+            "p-a665475faf211b83486f8a5a",
+            "p-de9c96586444cd9b458b747b"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record bundles three independently amendable duties with different triggers: PPE conformity requirements (IX.2-8 and IX.2-9), the prior assessment before choosing PPE with advice and keeping of reports (IX.2-10), and the order form for every purchase prepared with the advisers and signed by the head of the internal service (IX.2-12). The order-form duty also involves different actors (prevention advisers).",
+          "evidenceIds": ["e1", "e5", "e9", "e10"],
+          "proposedCorrection": "Split into (a) IX.2-8/IX.2-9 conformity and suitability, (b) IX.2-10 assessment, (c) IX.2-12 order form (link IX.2-13 delivery/report procedure), with successor edges.",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: four independently amendable rules. Split into lk-f3123f09-40db-4803-be6c-72739041e58d (IX.2-8 conformity, accessories, pre-1 July 1995 exception), lk-df7fac0b-8e88-4d97-85fc-ac4caed69c34 (IX.2-9 characteristics), lk-b3681329-e38e-495e-94bb-befa47c8e99b (IX.2-10 assessment, advice, revision, availability) and lk-db0a9181-2e13-4cc9-b994-905526e2926b (IX.2-12 order form with its three statements, adviser participation and signature by the head of the internal service). IX.2-8 and IX.2-9 were split further than the reviewers proposed so that no successor bundles two articles; the IX.2-13 procedure is linked by name to lk-45f5326a-3892-4b16-a9e1-2176338c4427 in the order-form successor.",
+          "resolutionEvidence": [
+            "p-24aa1117893cacca03ac5cfc",
+            "p-08435fca4ce01504b64dfcce",
+            "p-cc0af8b3e6ca4a313999728e",
+            "p-a665475faf211b83486f8a5a",
+            "p-de9c96586444cd9b458b747b"
+          ]
+        },
+        {
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] Scope article IX.2-1 (archived) excludes ordinary work clothing, PPE for military/police, PPE of road vehicles, sports equipment, self-defence equipment and portable risk-detection devices; not mentioned. The limitation that 'who pays for PPE ... was not checked' is answerable: art. IX.2-3 says PPE is provided free of charge to workers.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the IX.2-1 exclusions to the actor or limitations and replace the 'who pays' limitation with a reference to art. IX.2-3.",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Every successor carries the art. IX.2-1 exclusions (p-de9c96586444cd9b458b747b) as a condition and DEPENDS_ON lk-5ee40a18-b906-48e5-ae22-affa9fece317; the 'who pays' limitation is replaced by a reference to art. IX.2-3 (PPE free of charge, p-a78aa8bd2a3376ba5abc507d).",
+          "resolutionEvidence": [
+            "p-24aa1117893cacca03ac5cfc",
+            "p-08435fca4ce01504b64dfcce",
+            "p-cc0af8b3e6ca4a313999728e",
+            "p-a665475faf211b83486f8a5a",
+            "p-de9c96586444cd9b458b747b"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-24aa1117893cacca03ac5cfc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08435fca4ce01504b64dfcce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc0af8b3e6ca4a313999728e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a665475faf211b83486f8a5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de9c96586444cd9b458b747b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a78aa8bd2a3376ba5abc507d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23bf49b17851a49baad86ad4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amending royal decrees named in the Justel markers (not archived)",
+        "Book I title 4 and book IX title 2 technical annexes were not assessed in detail"
+      ],
+      "notes": "LR5 improvement 2026-12-12: findings of reviews f0e0-a and f0e0-b verified against the archived Codex text and resolved; see resolutionNote.",
+      "successorIds": [
+        "lk-f3123f09-40db-4803-be6c-72739041e58d",
+        "lk-df7fac0b-8e88-4d97-85fc-ac4caed69c34",
+        "lk-b3681329-e38e-495e-94bb-befa47c8e99b",
+        "lk-db0a9181-2e13-4cc9-b994-905526e2926b"
+      ]
+    },
+    {
+      "propositionId": "lk-b7246092-45ee-4c43-8cf9-a42ea1611f3e",
+      "inputSha256": "954051d43d6f851f5817187e8a719628546980a3c4e87d46687dd3177be66ac8",
+      "outputSha256": "aab37de83dcbd2b61d12fb09ad083ca73ee1dc6ec9a003e3989fc03c4b09fd2c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The binding retention rule is art. VII.1-11 (same archived instrument; the limitation wrongly says book VII title 1 was not read): the list of art. VII.1-10 (kept by the employer, for workers exposed to group 3 or 4 agents) is kept at the head office of the department or section in charge of medical surveillance of the internal or external service, not by the employer. The record makes the employer keep the list.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State that the list of art. VII.1-10 is drawn up by the employer for group 3 or 4 exposure and kept by the medical surveillance department of the internal or external service under art. VII.1-11; cite those passages.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified art. VII.1-11 (p-da06249398f2b0290dc7ce3c): the list is kept at the head office of the medical surveillance department of the internal or external service; art. VII.1-10 (p-4a7c418b2750113797b2d824) limits the list to group 3 or 4 exposures in VII.1-4 activities. The note-D successor lk-9f041e57-2cd4-41f0-8d60-640eb022db1f names that department as actor, the group 3/4 condition, and DEPENDS_ON lk-2928359a-caf4-4c31-990c-69e26a6c9ffa (art. VII.1-11 record).",
+          "resolutionEvidence": [
+            "p-da06249398f2b0290dc7ce3c",
+            "p-4a7c418b2750113797b2d824",
+            "p-9975648468976dfda83dc37e",
+            "p-01311236219cf1a29236daf5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f2] 'Longer than ten years' is the annex's descriptive note; art. VII.1-11 sets the actual periods: at least ten years after the end of exposure in general, and thirty years after the last known exposure for agents causing persistent or latent infections, infections recognisable only years later, long incubation, recurrent despite treatment or with serious long-term effects (the cases marked D). The record gives no concrete period.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Replace with: at least 10 years after end of exposure; 30 years after the last known exposure for the art. VII.1-11 cases (marked D in annex VII.1-1).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Successor lk-9f041e57-2cd4-41f0-8d60-640eb022db1f states 30 years after the last known exposure for the art. VII.1-11 infection cases and at least 10 years after the end of exposure otherwise, quoting art. VII.1-11; the annex wording 'longer than ten years' is kept as the annex's description, and reading D as flagging the art. VII.1-11 cases is marked as an interpretation.",
+          "resolutionEvidence": [
+            "p-da06249398f2b0290dc7ce3c",
+            "p-4a7c418b2750113797b2d824",
+            "p-9975648468976dfda83dc37e",
+            "p-01311236219cf1a29236daf5"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f3] 'Unlisted agents are not automatically group 1' is a classification rule, not an exception to the retention or risk-analysis duty; and the risk-analysis consideration of susceptible workers is a different duty from list retention.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Move the group-1 note to limitations or a definition record; consider separate records for the susceptibility rule and the retention marker.",
+          "resolutionNote": "Split: the susceptibility duty is lk-0d5d26f8-c107-4a13-a7c5-77442d2e64d0 (with the art. VII.1-1 scope); the group-1 rule is no longer an exception and is kept as classification context in its limitations.",
+          "resolutionEvidence": [
+            "p-da06249398f2b0290dc7ce3c",
+            "p-4a7c418b2750113797b2d824",
+            "p-9975648468976dfda83dc37e",
+            "p-01311236219cf1a29236daf5"
+          ]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "[Opus b f1] The operative retention rule is in arts. VII.1-10 and VII.1-11 (archived, not cited): the employer keeps a list only of workers exposed to group 3 or 4 agents in VII.1-4 activities; the list is kept at the medical surveillance department of the internal or external service for at least ten years after the end of exposure, and thirty years after the last known exposure for persistent/latent, late-recognised, long-incubation, recurrent or severe long-term infections. The annex note D merely flags agents for longer retention. The record's 'longer than ten years' with no upper rule and its employer actor for retention misstate the binding rule.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Link to the VII.1-10/VII.1-11 propositions (or create them) and state that note D flags agents for which the VII.1-11 thirty-year retention by the medical surveillance department applies; limit the list to group 3/4 exposures.",
+          "rootCause": "MISSING_CONTEXT",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Linked by DEPENDS_ON to the existing art. VII.1-11 record lk-2928359a-caf4-4c31-990c-69e26a6c9ffa; periods and actor corrected as in the ACTOR and QUANTITY findings.",
+          "resolutionEvidence": [
+            "p-da06249398f2b0290dc7ce3c",
+            "p-4a7c418b2750113797b2d824",
+            "p-9975648468976dfda83dc37e",
+            "p-01311236219cf1a29236daf5"
+          ]
+        },
+        {
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f2] Retention of the list is by the medical surveillance department of the prevention service (VII.1-11), not the employer; the employer draws up and keeps the list at the workplace (VII.1-10).",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the medical surveillance department as the retention actor.",
+          "id": "f5",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified art. VII.1-11 (p-da06249398f2b0290dc7ce3c): the list is kept at the head office of the medical surveillance department of the internal or external service; art. VII.1-10 (p-4a7c418b2750113797b2d824) limits the list to group 3 or 4 exposures in VII.1-4 activities. The note-D successor lk-9f041e57-2cd4-41f0-8d60-640eb022db1f names that department as actor, the group 3/4 condition, and DEPENDS_ON lk-2928359a-caf4-4c31-990c-69e26a6c9ffa (art. VII.1-11 record).",
+          "resolutionEvidence": [
+            "p-da06249398f2b0290dc7ce3c",
+            "p-4a7c418b2750113797b2d824",
+            "p-9975648468976dfda83dc37e",
+            "p-01311236219cf1a29236daf5"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f3] The risk-analysis consideration of susceptible workers and the D-note retention are unrelated duties; 'unlisted agents are not automatically group 1' is a classification rule, not an exception to either duty.",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Split the susceptibility point (linked to VII.1-3) from the retention point and record the group-1 rule as a definition/limitation.",
+          "id": "f6",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Split: the susceptibility duty is lk-0d5d26f8-c107-4a13-a7c5-77442d2e64d0 (with the art. VII.1-1 scope); the group-1 rule is no longer an exception and is kept as classification context in its limitations.",
+          "resolutionEvidence": [
+            "p-da06249398f2b0290dc7ce3c",
+            "p-4a7c418b2750113797b2d824",
+            "p-9975648468976dfda83dc37e",
+            "p-01311236219cf1a29236daf5"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9975648468976dfda83dc37e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01311236219cf1a29236daf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a7c418b2750113797b2d824",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da06249398f2b0290dc7ce3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a8148887b3828d1b19372f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amending royal decrees named in the Justel markers (not archived)",
+        "Book I title 4 and book IX title 2 technical annexes were not assessed in detail"
+      ],
+      "notes": "LR5 improvement 2026-12-12: findings of reviews f0e0-a and f0e0-b verified against the archived Codex text and resolved; see resolutionNote.",
+      "successorIds": [
+        "lk-9f041e57-2cd4-41f0-8d60-640eb022db1f",
+        "lk-0d5d26f8-c107-4a13-a7c5-77442d2e64d0"
+      ]
+    },
+    {
+      "propositionId": "lk-b82c4880-2a09-40c3-be85-8159ba4e0e85",
+      "inputSha256": "f2e358830ef7a26f6d949b80cdde3153e3c1252bfd04a9e64aed9679cab12e4f",
+      "outputSha256": "c160b4d4bcb4386132b55d9e997843695c464529ba84f3708c862af2cf125339",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Two actors and triggers in one record: para 1 (every employer, standing inventory of its workplace buildings and equipment, yearly and event-driven updates) and para 2 (the employer-client of removal, demolition or other works that may expose to asbestos, before the works start, extends the inventory to hard-to-reach parts, where sampling may then damage intact material). The actor field names both. For a construction company these are different roles (own premises vs commissioning works).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Split para 1 (with art. VI.3-5 method) and para 2 into separate records; retain the composite as SPLIT with SPLIT_FROM edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: § 1 (every employer, standing inventory and updates) and § 2 (employer-client, before removal, demolition or other exposing works) differ in actor and trigger. Split into lk-55be9bef-cc36-4f25-8808-ba7b6b51d4f6 (§ 1 with exclusion, sampling limit, updates and the art. VI.3-5 method) and lk-7838283e-aa9e-4db5-b7c2-4c68f6c9eb83 (§ 2 with the sampling allowance and the art. VI.3-5 method; DEPENDS_ON the § 1 successor).",
+          "resolutionEvidence": [
+            "p-a46095c2e8cf0a7d7c82e7fc",
+            "p-6597dcf2955fd98eab96b849",
+            "p-f94ee421cd150bcb92fdf019"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] Art. VI.3-6 (in force 22 December 2025, same RD that amended VI.3-4 and VI.3-5) requires the employer, after prior Committee advice, to have the inventory drawn up and extended by an asbestos-inventory expert applying art. VI.3-5, and to use an accredited laboratory when an inspector requires it or the Committee disputes the inventory. The title says inventories 'rest on visual inspection, sampling ... and the FPS model' without this. An existing record (lk-de593baa-3029-4938-a714-9e367d38a8b7) covers VI.3-4/VI.3-6 and is not linked. The limitation saying annex VI.3-5 was not read is outdated: the annex is in the archive (NVI.3-5).",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Add a DEPENDS_ON or related edge to lk-de593baa-3029-4938-a714-9e367d38a8b7 or mention art. VI.3-6 in limitations; fix the annex VI.3-5 note.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. VI.3-6 (p-f94ee421cd150bcb92fdf019, in force 22 December 2025: expert after Committee advice; approved laboratory on inspector request or Committee dispute) is stated in both successors' limitations with a pointer to lk-de593baa-3029-4938-a714-9e367d38a8b7; no typed edge was added because that record is a guidance (FAQ) record and VI.3-6 is a separate duty. The outdated note that annex VI.3-5 is not archived is corrected.",
+          "resolutionEvidence": [
+            "p-a46095c2e8cf0a7d7c82e7fc",
+            "p-6597dcf2955fd98eab96b849",
+            "p-f94ee421cd150bcb92fdf019"
+          ]
+        },
+        {
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Art. VI.3-4 § 1 (every employer's inventory of its buildings and equipment, yearly and event-driven update) and § 2 (the employer-client of removal, demolition or other works extends the inventory to hard-to-reach parts before the works start, sampling may then damage intact material) have different actors and triggers; § 2 is the construction-relevant duty and is filed only as a condition. The record itself names two actors.",
+          "evidenceIds": ["e1", "e6", "e11"],
+          "proposedCorrection": "Split into (a) § 1 inventory and update with the hard-to-reach exclusion and (b) § 2 pre-works extension by the employer-client, both carrying the VI.3-5 method.",
+          "rootCause": "COMPOUND",
+          "id": "f3",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified: § 1 (every employer, standing inventory and updates) and § 2 (employer-client, before removal, demolition or other exposing works) differ in actor and trigger. Split into lk-55be9bef-cc36-4f25-8808-ba7b6b51d4f6 (§ 1 with exclusion, sampling limit, updates and the art. VI.3-5 method) and lk-7838283e-aa9e-4db5-b7c2-4c68f6c9eb83 (§ 2 with the sampling allowance and the art. VI.3-5 method; DEPENDS_ON the § 1 successor).",
+          "resolutionEvidence": [
+            "p-a46095c2e8cf0a7d7c82e7fc",
+            "p-6597dcf2955fd98eab96b849",
+            "p-f94ee421cd150bcb92fdf019"
+          ]
+        },
+        {
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] Art. VI.3-6 (in force 22 December 2025) requires the employer, after prior advice of the Committee, to use an expert in asbestos inventory to draw up and extend the inventory, and an accredited laboratory where an inspector requires it or the Committee disputes it. It is covered by existing record lk-de593baa-3029-4938-a714-9e367d38a8b7 (which also cites VI.3-4) but not linked.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Link lk-de593baa-3029-4938-a714-9e367d38a8b7 and mention the expert requirement.",
+          "id": "f4",
+          "resolution": "RESOLVED",
+          "resolutionNote": "As for COVERAGE: art. VI.3-6 and lk-de593baa-3029-4938-a714-9e367d38a8b7 named in the successors' limitations; lk-de593baa still names the split original in its text (reported, not edited).",
+          "resolutionEvidence": [
+            "p-a46095c2e8cf0a7d7c82e7fc",
+            "p-6597dcf2955fd98eab96b849",
+            "p-f94ee421cd150bcb92fdf019"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a46095c2e8cf0a7d7c82e7fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6597dcf2955fd98eab96b849",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f94ee421cd150bcb92fdf019",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aef756fd49661ab3563aaa0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amending royal decrees named in the Justel markers (not archived)",
+        "Book I title 4 and book IX title 2 technical annexes were not assessed in detail"
+      ],
+      "notes": "LR5 improvement 2026-12-12: findings of reviews f0e0-a and f0e0-b verified against the archived Codex text and resolved; see resolutionNote.",
+      "successorIds": [
+        "lk-55be9bef-cc36-4f25-8808-ba7b6b51d4f6",
+        "lk-7838283e-aa9e-4db5-b7c2-4c68f6c9eb83"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15,
+      "detail": "exit 0; 6538 propositions; 75 version-status warnings, none for the assigned propositions or the 14 new successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2,
+      "detail": "6538 records, 557 edges: 0 error(s), 7 warning(s), 0 dependency cycle(s), 7 unresolved dependenc(ies); register {'errors': 0, 'warnings': 0}"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w4/stage-imp/run-lr5-opus-w4-f0e0-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  }
+}

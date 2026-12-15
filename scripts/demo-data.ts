@@ -1982,8 +1982,9 @@ async function payrollMappings(): Promise<number> {
 
 /**
  * Declarations of works for the obligations card (BC1): covered cleaning at the school, which
- * CIaO requires; covered construction at one of the two flats sites, which stays unknown until
- * the installation sets its CIaO start date; and a small house renovation below the threshold.
+ * CIaO requires; covered construction at one of the two flats sites, which needs CIAW until
+ * 31 December 2026 and CIaO from 1 January 2027, the law's date whatever the installation set;
+ * and a small house renovation below the threshold.
  * The other flats site has none, so that project shows an unknown. Synthetic references only.
  */
 async function declarations(): Promise<Map<SiteKey, { id: string; version: number }>> {
@@ -2686,7 +2687,8 @@ async function invoices(): Promise<{ readonly issued: string[]; readonly drafts:
  * information before the first day and training within a month of it, advice and not a gap. The
  * exempt roofer's ground comes from the decree and needs proof. Dries and the exempt roofer are
  * marked as PC 124 blue-collar workers, so the dossier shows Dries's refresher-due date and, for
- * the roofer without a day of entry into the sector, that the first refresher is unknown.
+ * the roofer, that the refresher is unknown: her decree ground is not one of art. 6 of the PC 124
+ * agreement (Fable review, 7 December 2026).
  */
 async function safety(): Promise<{
   records: number;

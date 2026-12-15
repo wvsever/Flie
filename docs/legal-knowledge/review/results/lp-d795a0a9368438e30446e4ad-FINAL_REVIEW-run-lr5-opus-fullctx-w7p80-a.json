@@ -1,0 +1,566 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d795a0a9368438e30446e4ad",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w7p80-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ab70bb7bd3ef2cba9c137c07b66bef472591f205",
+  "startedAt": "2026-12-12T01:15:38Z",
+  "completedAt": "2026-12-12T01:18:13Z",
+  "assigned": [
+    "lk-7d87f71e-c260-4d16-9d37-aecc8cc9c4ba",
+    "lk-8827a7f8-3633-4d43-bf57-c4f7810137f6",
+    "lk-97ef1089-7ae4-4f10-90ef-001d107603b8",
+    "lk-b72da3c7-1787-403e-8da5-2afb7f553793",
+    "lk-c8b88cce-5ca0-47d3-af0c-f76aff41e51b",
+    "lk-db6ec4e3-fb83-46d8-86e8-7ed2a1f06ab1",
+    "lk-e22b8b97-01bc-4805-9ee9-706540ab60cd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7d87f71e-c260-4d16-9d37-aecc8cc9c4ba",
+      "inputSha256": "f2520aa0f1496e247f1424e3e2b4e29222ccce5d5c847956c103c9b7b48ae2be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The second alternative (transmitting the identification number of the art. 30quinquies, § 8 declaration) depends on art. 30quinquies of the Act of 27 June 1969, which the archived Justel consolidations (NL and FR) show in force only from 1 January 2027 (Act of 15 May 2024, art. 201; art. 204). From 1 July 2025 to 31 December 2026 no such declaration number can exist, so only the first alternative (start date plus list) is available in that period. The record presents both as available since 1 July 2025.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e10"],
+          "proposedCorrection": "Add a timing or limitation note: the declaration-number alternative is usable only once art. 30quinquies, § 8 applies (1 January 2027 unless a start decree sets an earlier date); before that the start date and identification list must be sent.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-159be62291c5d2c48b943b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92fc923b77cb9205ac6074e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e526e8d563d670738f83f3db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c302716a84d153a3d55b4b29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-429d90def1eff0312735332b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27e24f991207596e4456d2af",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 22 January 2010 establishing the joint subcommittees for transport and logistics (art. 4/2, defining removals activities): not archived",
+        "Royal decrees implementing the Wage Protection Act removals provisions (arts. 35/6/6 to 35/6/13, 35/14, 35/15): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "f2520aa0f1496e247f1424e3e2b4e29222ccce5d5c847956c103c9b7b48ae2be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Removals (verhuissector) regime only; applies to a Belgian construction company only where it orders or performs removals activities within art. 4/2 of the royal decree of 22 January 2010, which the record states.",
+        "blind": true
+      },
+      "notes": "Verified art. 35/6/10 against the act (art. 154) and the Justel consolidation (in force 1 July 2025). Scope via art. 35/6/6, 1° (removals) and the section 1/2 heading. Retention, immediacy and list contents correct. Negative scenario: a removals contractor not listed in the art. 35/15 database has no duty; contracts concluded before listing are not covered."
+    },
+    {
+      "propositionId": "lk-8827a7f8-3633-4d43-bf57-c4f7810137f6",
+      "inputSha256": "8fba55efb8198f589df7f38506d9d49ed45d31a4c687f3c577cfeee948218349",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a45996409c242f3e3ff2b82b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ff764d49b8bd4664402c844",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ee3ee9cb436da1745fa55c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b529326b285dd021b230a4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-712d507d44e2c32ea78a1e09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9e00b7aa8a31f8129089fe7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 22 January 2010 establishing the joint subcommittees for transport and logistics (art. 4/2, defining removals activities): not archived",
+        "Royal decrees implementing the Wage Protection Act removals provisions (arts. 35/6/6 to 35/6/13, 35/14, 35/15): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "8fba55efb8198f589df7f38506d9d49ed45d31a4c687f3c577cfeee948218349",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Removals (verhuissector) regime only; applies to a Belgian construction company only where it orders or performs removals activities within art. 4/2 of the royal decree of 22 January 2010, which the record states.",
+        "blind": true
+      },
+      "notes": "Art. 35/14, 6° and 7° match the act (art. 160) and the Justel consolidation (in force 1 July 2025). Observation only: Justel places the new section 3 heading (art. 159) directly after art. 35/8, so on its layout arts. 35/9 to 35/13 fall under section 3 and its 'for this section' definitions; the act does not fix the position and the definitions are clearly aimed at the removals database. Not material for this record."
+    },
+    {
+      "propositionId": "lk-97ef1089-7ae4-4f10-90ef-001d107603b8",
+      "inputSha256": "fe2c46d5c5d4f16608275c0965b765811d4faf5bdc32cae61dd7b21b397e1ed2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84a7113fb4adee4aa17f1235",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3ddb0a734da9870ca4be8e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 22 January 2010 establishing the joint subcommittees for transport and logistics (art. 4/2, defining removals activities): not archived",
+        "Royal decrees implementing art. 30quinquies of the Act of 27 June 1969 (modalities of the § 8 declaration, list of debtors, withholding arrangements): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "fe2c46d5c5d4f16608275c0965b765811d4faf5bdc32cae61dd7b21b397e1ed2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Removals (verhuissector) regime only; applies to a Belgian construction company only where it orders or performs removals activities within art. 4/2 of the royal decree of 22 January 2010, which the record states.",
+        "blind": true
+      },
+      "notes": "Art. 30quinquies, § 8 checked against art. 201 of the Act of 15 May 2024 and the NL and FR Justel consolidations of the Act of 27 June 1969 (both 'TOEKOMSTIG RECHT'/'DROIT FUTUR', in force 1 January 2027, no later amendment of art. 30quinquies listed up to the 2026 acts). The § 10 private-principal exception removes the article for the natural-person principal but does not relieve the contractor of § 8, which itself lists data for a private principal; empty exceptions are acceptable. § 9 sanction belongs to other records. Negative scenario: removals carried out without a contractor engaged by a principal for a price are outside § 8."
+    },
+    {
+      "propositionId": "lk-b72da3c7-1787-403e-8da5-2afb7f553793",
+      "inputSha256": "5c0aa736339232d2a701dff8be3c971404d6e104df82ee2726386c4d2cd15781",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c5ea62a9a9e6f17dd3935988",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-451fd146a9729a9ca9b7dd23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-380a85876ce192ad42e6f666",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86e701ad5c57d198f3e831a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-941cdaff49f9648ee7c2d504",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c52db8eeea98f7f32638b2e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 22 January 2010 establishing the joint subcommittees for transport and logistics (art. 4/2, defining removals activities): not archived",
+        "Royal decrees implementing the Wage Protection Act removals provisions (arts. 35/6/6 to 35/6/13, 35/14, 35/15): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "5c0aa736339232d2a701dff8be3c971404d6e104df82ee2726386c4d2cd15781",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Removals (verhuissector) regime only; applies to a Belgian construction company only where it orders or performs removals activities within art. 4/2 of the royal decree of 22 January 2010, which the record states.",
+        "blind": true
+      },
+      "notes": "Art. 35/6/6, 2°, 4°, 6° and 7° quoted correctly from art. 150; Justel footnote in force 1 July 2025. The record names four of the seven definitions (removals work, contractor and subcontractor are not summarised) but does not misstate any; art. 35/6/7 confirms section 1/2 alone governs removals joint liability."
+    },
+    {
+      "propositionId": "lk-c8b88cce-5ca0-47d3-af0c-f76aff41e51b",
+      "inputSha256": "47da005ff5c9851923df4dde376048320283fc99576977c0cd10e521ac2cde9e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1ff764d49b8bd4664402c844",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee3ee9cb436da1745fa55c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a98a1dacbdc691482eaab98d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc9193a8cf6c5a3f37123e4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9e00b7aa8a31f8129089fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9c11f47c62cace6f69b970",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f60d41fe83b190fc6ddd74eb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 22 January 2010 establishing the joint subcommittees for transport and logistics (art. 4/2, defining removals activities): not archived",
+        "Royal decrees implementing the Wage Protection Act removals provisions (arts. 35/6/6 to 35/6/13, 35/14, 35/15): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "47da005ff5c9851923df4dde376048320283fc99576977c0cd10e521ac2cde9e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Removals (verhuissector) regime only; applies to a Belgian construction company only where it orders or performs removals activities within art. 4/2 of the royal decree of 22 January 2010, which the record states.",
+        "blind": true
+      },
+      "notes": "Art. 35/15, § 6 matches art. 161 and the Justel consolidation (in force 1 July 2025). Condition correctly ties the duty to entry in the database under §§ 2, 4 and 5 and keeps the royal decrees as unknown. Not stated but non-material: § 2 forbids a 'recent infringement' from concerning facts before the section entered into force, and § 7 allows deletion on proof of payment, ending the listing. Negative scenario: a removals company never entered in the database has no duty."
+    },
+    {
+      "propositionId": "lk-db6ec4e3-fb83-46d8-86e8-7ed2a1f06ab1",
+      "inputSha256": "7f0e0520db6d6f2aaea2e2dfbb6010cd08c9a2f82f707ba890e516828a10ebb6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-585b03addb79fc83d8697dbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-995d9c210ad6d865ec04df83",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3474fdf43876c74eaf8a053b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1740c7a92813cfe8a93dec38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84a7113fb4adee4aa17f1235",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3ddb0a734da9870ca4be8e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7677ad5d50d6f6ce928fb75b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed06699d7ae481a01cdfcdba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bfb1029941142701b8ffea48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 22 January 2010 establishing the joint subcommittees for transport and logistics (art. 4/2, defining removals activities): not archived",
+        "Royal decrees implementing art. 30quinquies of the Act of 27 June 1969 (modalities of the § 8 declaration, list of debtors, withholding arrangements): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "7f0e0520db6d6f2aaea2e2dfbb6010cd08c9a2f82f707ba890e516828a10ebb6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Removals (verhuissector) regime only; applies to a Belgian construction company only where it orders or performs removals activities within art. 4/2 of the royal decree of 22 January 2010, which the record states.",
+        "blind": true
+      },
+      "notes": "Checked §§ 1, 2, 4, 5, 6 and 10 of art. 30quinquies against art. 201 and the NL Justel consolidation (in force 1 January 2027). Cap, release by correct 35% withholding, deduction of amounts paid, § 6 cap and § 10 exception correct; the hedge on the scope of the § 2, seventh paragraph definition is accurate. § 3 cascade liability and the § 5 posted-worker withholding exception are outside the stated §§ and do not change the claims. Negative scenario: natural person ordering a removal for private purposes only."
+    },
+    {
+      "propositionId": "lk-e22b8b97-01bc-4805-9ee9-706540ab60cd",
+      "inputSha256": "eae875cdee1558e8b0f3f20ac9793a1b27c315961c8fc8d1a831dd1231a51146",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The archived Justel consolidation places the heading of the new section 3 ('Databank voor de controle op loonschulden', inserted by art. 159 of the Act of 15 May 2024 without a stated position) immediately after art. 35/8, and its table of contents lists section 2 as arts. 35/7 and 35/8 only and section 3 as arts. 35/9 to 35/15. Read literally on that layout, 'deze afdeling' in art. 35/8 would not contain arts. 35/9 to 35/12, which the limitation calls 'the rest of that section'. The intended reading (section 2 still covers arts. 35/7 to 35/13) is very likely, but the record should not state section membership without noting the Justel layout.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e8"],
+          "proposedCorrection": "Add to the limitation that Justel places the section 3 heading after art. 35/8 (so its table of contents puts arts. 35/9 to 35/13 under section 3), that art. 159 does not fix the position, and that the record reads arts. 35/9 to 35/13 as part of the third-country-nationals section.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-009024116de38904bb74d406",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2d2968d9c562b136a135df4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a45996409c242f3e3ff2b82b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab1e96fbc332781c662c3cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1915bca820ae2350d3c96c62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a25c46745d5a60d99ad4dde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-76657260942f455ee2aa99c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71ad8c03c400db214f5238df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e372d16a9321f75c2874ce2b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees implementing the Wage Protection Act removals provisions (arts. 35/6/6 to 35/6/13, 35/14, 35/15): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "eae875cdee1558e8b0f3f20ac9793a1b27c315961c8fc8d1a831dd1231a51146",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Wage Protection Act rule that applies to any Belgian employer or chain participant, including a construction company, where an illegally staying third-country national is employed.",
+        "blind": true
+      },
+      "notes": "Art. 35/8 quoted correctly from art. 158 and the Justel consolidation (in force 1 July 2025). Derogation from sections 1, 1/1 and 1/2, assimilation to the employer and the postal/bank charge ban are correct. Follow-up summary of arts. 35/9 to 35/12 matches the archived text."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.2,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at 9c92e36872c51e0f9df63d5e3fadc4b6586f2c8f for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

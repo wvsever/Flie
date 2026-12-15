@@ -1,0 +1,609 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b1a561a21954647b93d10588",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w2fin-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "62c0010a2251028c01a0cd8dc2c4db8c7d133b9a",
+  "startedAt": "2026-12-11T23:13:30Z",
+  "completedAt": "2026-12-11T23:16:39Z",
+  "assigned": [
+    "lk-4a87503f-a2c6-45c5-a806-049693287cd9",
+    "lk-5a9b2e15-d768-4124-95d3-d6ce682831ea",
+    "lk-743f70c5-4d32-4360-8d6f-678420f71758",
+    "lk-970173de-ea33-4718-b95c-5d23cc163107",
+    "lk-ab77fcd7-98a0-4660-902d-74fa3babb4a2",
+    "lk-c66770c6-cd4f-48cf-88e2-529996182bb1",
+    "lk-d669b23c-e04d-46f2-95a1-aca2c01fd825",
+    "lk-66bbbcdc-b294-48ec-ba83-12b5c7bcdb2f",
+    "lk-069f8763-be82-40b5-8204-c5abfae8db9d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4a87503f-a2c6-45c5-a806-049693287cd9",
+      "inputSha256": "e2c0ccbd33a558dbf260d473f193a690cde8a7b7dce3953c9c4f4abf9fbb969f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f77167a08001748b66b18ced",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b909ef42984111f801179c22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39e2e9df92a433190e7978c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1402f477e596ee006c5045d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 22 January 1985 (Herstelwet), art. 104, reserved by art. 11quater: not archived; not material to the claims as stated."
+      ],
+      "attestation": {
+        "propositionSha256": "e2c0ccbd33a558dbf260d473f193a690cde8a7b7dce3953c9c4f4abf9fbb969f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 11ter and 11quater of the Act of 3 July 1978 apply to any Belgian employer, including a construction company hiring a replacement for a suspended worker; a bad-weather suspension is excluded.",
+        "blind": true
+      },
+      "notes": "Correction checked: art. 11quater (in force 8 May 2023) chain cap with its one-time three-year carve-out, and the § 2 and § 3 cases, match the archived text; no-writing consequence correct. Non-triggering: replacement of a worker on bad-weather or economic unemployment."
+    },
+    {
+      "propositionId": "lk-5a9b2e15-d768-4124-95d3-d6ce682831ea",
+      "inputSha256": "9ddc865460b53a6d1b72d1c056a3964017a6763b1216b6ed39fbb8ad58d5cefb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "Art. 31, § 2/1, second paragraph lets undertakings with fewer than 50 workers derogate 'door middel van een collectieve arbeidsovereenkomst of het arbeidsreglement'. The record says 'by agreement or work rules', which could be read as an individual agreement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Write 'by collective labour agreement or work rules'.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2/text",
+          "explanation": "Art. 119.9, 2° lets a collective agreement or the work rules depart from the homeworker's two-working-day term; 'certificate always due within two working days' omits that.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e18"],
+          "proposedCorrection": "Add 'unless a collective agreement or the work rules set another term'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6e84e365305c5a137ed37b5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2400fd446a6de41f5c360b48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9f8478b4d71842e23bc0c19b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b94c2313351d6a3e81d08133",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9f49dd33ecdedb93741bc29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5aa786549355c6962400c34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91c08314f3d6bf195d33da22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8def1398d6ac545da0060126",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c58bedfbb236ee45cc052851",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9ddc865460b53a6d1b72d1c056a3964017a6763b1216b6ed39fbb8ad58d5cefb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 31 and 31/2 of the Act of 3 July 1978 apply to employees of Belgian construction employers; art. 119.9 (homeworkers) is correctly kept as a separate exception.",
+        "blind": true
+      },
+      "notes": "Correction checked: art. 31/2 overrides art. 31, § 2, second paragraph, and § 2/1 during annual holiday; homeworker rule and address notice correctly added. 'Twice' carries the 1 January 2026 footnote. Non-triggering: first-day incapacity outside holiday, used for the first or second time in the calendar year, needs no certificate unless a small undertaking's CAO or work rules derogate."
+    },
+    {
+      "propositionId": "lk-743f70c5-4d32-4360-8d6f-678420f71758",
+      "inputSha256": "2354923e207a70e6484c559624e01d463c87bb01e97b8c37026cf38675e1a316",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b94c2313351d6a3e81d08133",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9f49dd33ecdedb93741bc29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d5aa786549355c6962400c34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f0e0d908d8fa23046b9e859",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ab884bc9d2aba340bc2ff02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e6e9490249a872a6830db26",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2354923e207a70e6484c559624e01d463c87bb01e97b8c37026cf38675e1a316",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 31/2 of the Act of 3 July 1978 and art. 68 of the royal decree of 30 March 1967 apply to manual and white-collar employees of Belgian construction employers, including during collective holidays.",
+        "blind": true
+      },
+      "notes": "Correction checked: the request concerns only taking kept days from the end of the incapacity; keeping the coinciding days rests on RD 1967 art. 68, 2°, a) and does not depend on the request ('onverminderd'). Non-triggering: illness that starts before the holiday is outside art. 31/2 (ordinary art. 31 rules)."
+    },
+    {
+      "propositionId": "lk-970173de-ea33-4718-b95c-5d23cc163107",
+      "inputSha256": "fd805cbc985a6fdc5ee548ea4e8e3e158433cb8cdadb141397bac4f92e3e9414",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-718edcabec4814b69722f975",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db703b76cc69f2200175d284",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea7c083b2db29a66dfed7fe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20783b362f9a378287671cab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e067aba38e9b3847fa601a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26d8645c61a151589361c500",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe8540e0ece8047cbe237769",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b08c3b1dcc0fffa547e2832e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aaef2275c60296e22f49ac95",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65a429e50035bee20b69e3bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcd2d6fe8347000098f5db8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-49c0fc2ba7aa4c3e9d107e20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4635cb65472e233388b7025b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea64daa6cc8e1070b359d99f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa4475c9832f0fbd3fce6841",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Sector (PC 124) outplacement or dismissal arrangements, if any: not checked; the record states sector agreements are not covered."
+      ],
+      "attestation": {
+        "propositionSha256": "fd805cbc985a6fdc5ee548ea4e8e3e158433cb8cdadb141397bac4f92e3e9414",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 39 of the Act of 3 July 1978 and the outplacement rules of the Act of 5 September 2001 apply to open-ended contracts ended by Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "Correction checked: 'or' in the actor, art. 40 Labour Act full-notice rule and art. 39, § 3 add-on, flat-rate weekly pay, and the art. 11/5, 11/7, 11/11 outplacement set-off with the art. 11/5, § 4 medical-unfitness and generation-pact exclusions all match the archived texts. Non-triggering: a fixed-term contract ended early falls under art. 40, not art. 39."
+    },
+    {
+      "propositionId": "lk-ab77fcd7-98a0-4660-902d-74fa3babb4a2",
+      "inputSha256": "54f7c8ea55f1b91db73f8911d332600e1d35cc40a1a7786d00fb9a6a93e95370",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ea7c083b2db29a66dfed7fe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20783b362f9a378287671cab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4d34dbfd942098e8af3e421",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddc45b91d0859e2734a95fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07f0e0b3e3757836f9cc3007",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fbb45708a37779d4e2f3352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd059509e72943d64bc8bb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc6f20bdce0ba7469bbdaf17",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette notice of 13 November 2025 on the indexed amounts (cited by the FOD WASO page): not archived; the indexed amount stays unknown as the record says."
+      ],
+      "attestation": {
+        "propositionSha256": "54f7c8ea55f1b91db73f8911d332600e1d35cc40a1a7786d00fb9a6a93e95370",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 39ter of the Act of 3 July 1978 applies to any worker dismissed by a Belgian employer with a theoretical notice of at least 30 weeks, outside a generation-pact restructuring.",
+        "blind": true
+      },
+      "notes": "Correction checked: EUR 1,800 stated as base amount indexed under art. 131 (as amended 1 April 2025); FOD WASO EUR 1,840 kept as guidance; financing threshold 'beyond two thirds, at least 26 weeks' matches § 2; the Act of 18 May 2026, art. 10 changed only § 2, second paragraph and § 5 (confirmed in labour-act-2026-05-18 art. 10). Non-triggering: a dismissal with a theoretical notice of 29 weeks."
+    },
+    {
+      "propositionId": "lk-c66770c6-cd4f-48cf-88e2-529996182bb1",
+      "inputSha256": "6797cc61179f805111ac7526a875e2eb39b7074fd8180d21807296378fb2dce8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "Art. 30quater, § 1 names four appointing bodies (court, community-recognised foster-care service, l'Aide à la Jeunesse, Comité Bijzondere Jeugdbijstand); the actor names only two, although the limitation lists all four.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Name all four appointing bodies in the actor text.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c0fc8ccebccaa5327cf0782",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feb3ba863fa5dda3151d40d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a219d4181e6e7494907924a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Implementing royal decree on foster-care leave (number of days, notice to employer, definitions): not archived; the record keeps these UNKNOWN."
+      ],
+      "attestation": {
+        "propositionSha256": "6797cc61179f805111ac7526a875e2eb39b7074fd8180d21807296378fb2dce8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30quater of the Act of 3 July 1978 applies to employees of Belgian construction employers appointed as foster parents.",
+        "blind": true
+      },
+      "notes": "Correction checked: 'verhoogt' makes the rise from 1 January 2008 mandatory up to 10 days per calendar year and family; the current number depends on the unarchived implementing royal decree and is kept UNKNOWN. Non-triggering scenario recorded."
+    },
+    {
+      "propositionId": "lk-d669b23c-e04d-46f2-95a1-aca2c01fd825",
+      "inputSha256": "6bf3ad72fe878114ed1ad5a0b7d7562c45fdd5948426303f73cabd18f85503ff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f219dc6de6b8fd8e22efb4ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17175eab05756527b42e3ac6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7caadc6745767241fb03ec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de9dc74577365114457ab1a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c275dc6a28bdc368696469ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c86ff20ac22c38d41a6b4147",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07d92cd5d30ad2ceba99e8f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6bf3ad72fe878114ed1ad5a0b7d7562c45fdd5948426303f73cabd18f85503ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title VII (arts. 120-130) of the Act of 3 July 1978 applies to student contracts concluded by Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "Correction checked against arts. 37, 37/1, 37/4, 126, 127, 129 and 130 in the archived text: art. 37/1 starts notice on the Monday after the week of notification; art. 126 first paragraph carries an 'onbepaald' entry-into-force marker and is correctly kept UNKNOWN. Non-triggering scenarios recorded."
+    },
+    {
+      "propositionId": "lk-66bbbcdc-b294-48ec-ba83-12b5c7bcdb2f",
+      "inputSha256": "b933400bf093e3832500c17fd9b5913e6be2b8b396abbff3673bc0d3b5a76029",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e4f89c4cb0d06da5a79c5d96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aee04f01c77c03989f35e77e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd8cfa1b92d58275522806e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b10fc13a6f64d1d363ca44e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32c9c58e199dddc19d845599",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-941e1317cb04fe17782b2523",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d750e1693af8e43dbc16d05f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a6ad81edd3d872ebd96e54e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 2 August 1971 (index linking) and the indexation coefficient in force: not archived; the indexed ceiling stays unknown as the record says."
+      ],
+      "attestation": {
+        "propositionSha256": "b933400bf093e3832500c17fd9b5913e6be2b8b396abbff3673bc0d3b5a76029",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 223bis of the royal decree of 3 July 1996 applies to employees of Belgian construction employers taking birth leave under art. 30, § 2 of the Act of 3 July 1978; the benefit is paid by the health insurer.",
+        "blind": true
+      },
+      "notes": "Correction checked: art. 237 (as amended 1 September 2026) links the art. 223bis, § 1 amount to pivot index 103.14 and indexes it under the Act of 2 August 1971, so EUR 104.1568 is correctly stated as the unindexed base amount; 17 benefit days plus 3 employer days match the 20 days of art. 30, § 2. Non-triggering: a worker receiving a termination indemnity."
+    },
+    {
+      "propositionId": "lk-069f8763-be82-40b5-8204-c5abfae8db9d",
+      "inputSha256": "716b9c83d05b5fb5d71dc9b2ed3c655be72cbbe6d881a716008614dc86920e3d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-745e480109323b9b33e6180e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04da8b3d83423cf8d15a45d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47c957955013400e8f33dcfa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b16c88961bad4436d0d111c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd0be7256cbbc5a42d1534df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1a28a8a2ad714e296ad38d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dff8a330b9fe75ac23da43ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cbc2ebb03757a58b682b095e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87150b8ed5571b7e039a88b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a9019546cbeccacc75dc80f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fe60992d7820e45523daae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5ed7ba1b23ee2969a6c8b21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-129ba479b0bc458ff2ed14b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-16d4ad7389f19fed11c98005",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5091a6aa3e0cc6d2116837ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8db58eaaf91773b388b60d71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-714fdb1e8832d7c4d0ae4e2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3e6aa8505422bb9cbdec621",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-477c493de4364d36d50e2b60",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amending royal decrees of 15 October 1982, 1 October 1987, 16 March 1995, 13 February 2001, 7 May 2007 and 4 August 2014 as published: not archived separately; their content is visible in the consolidated text."
+      ],
+      "attestation": {
+        "propositionSha256": "716b9c83d05b5fb5d71dc9b2ed3c655be72cbbe6d881a716008614dc86920e3d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The royal decree of 4 March 1975, art. 1 sets the scope of joint committee 124, which decides the sector rules for manual workers of Belgian construction companies.",
+        "blind": true
+      },
+      "notes": "Correction checked against the full archived art. 1 (consolidated to the royal decree of 4 August 2014): points a) and b), the assimilated works list and carve-outs, occasional builders, the logistics exclusion (placed after sea and river investigation, worded generally) and the seagoing dredging exclusion are correctly stated; posting sheet kept as guidance. Non-triggering: white-collar staff of a construction company, or a horticulture enterprise laying out gardens as an accessory activity."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.5,
+      "detail": "run once by the orchestrator at 62c0010a2251028c01a0cd8dc2c4db8c7d133b9a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.8,
+      "detail": "run once by the orchestrator at 62c0010a2251028c01a0cd8dc2c4db8c7d133b9a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

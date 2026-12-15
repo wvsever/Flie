@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7d2df798817a4dfba0cf6592",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w5p51-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "748d4eacf01ba1e03ce2a0534e1e280d40914551",
+  "startedAt": "2026-12-12T00:21:26Z",
+  "completedAt": "2026-12-12T00:23:58Z",
+  "assigned": ["lk-62f2468a-2207-45d5-8e7b-074b3bae9759"],
+  "items": [
+    {
+      "propositionId": "lk-62f2468a-2207-45d5-8e7b-074b3bae9759",
+      "inputSha256": "223799f37b6f020f1e8eb8c2f3298caad30f1b5b02e535e9b4c2728412553d3f",
+      "outputSha256": "4a1984f45880cc1fab9196bb58c11b418a0f68ade0ffdb4ef716de3ac6b672b5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] The title and condition state without qualification that holiday work is allowed where Sunday work is allowed under the Labour Act. For the audience, the construction-works Act of 6 April 1960 (construction-works-act-1960, Justel updated to 1 June 2026) also applies. Art. 4, 4°, forbids carrying out the works listed in art. 1 on a public holiday or paid replacement day, and art. 4, 3°, forbids them on Sundays. Under art. 5 the working-time derogations (such as Sunday work allowed by the Labour Act) remain available. But when works are carried out outside the art. 4 limits, the Minister must be informed in the way and within the time the King sets, unless the work schedule is in the work rules. An employer without work rules available at the place where the works are carried out cannot invoke the derogations. A construction company relying on this record would treat holiday work as allowed without that notice and work-rules condition. The record's limitation names only sector rules under art. 12 or the Labour Act, not this Act.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition or exception: for works covered by the Act of 6 April 1960 (art. 1 list, art. 3 exclusions), art. 4, 4°, prohibits work on public holidays and paid replacement days. A derogation under the working-time laws can be relied on only as art. 5 allows: the Minister is informed as the King prescribes unless the schedule is in the work rules, and the work rules must be available at the site. Cite construction-works-act-1960 arts. 4 and 5. Qualify the title ('...where Sunday work is allowed, subject for construction works to the 1960 Act').",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived construction-works-act-1960 text (Justel, updated to 1 June 2026): art. 4, 4° (p-986609faabbe7913c762783c) forbids the covered works on a public holiday or paid replacement day; art. 5 (p-fe1d1ca5e81626ec3fc990c0) keeps working-time derogations but requires notice to the Minister unless the regime is in the work rules, and bars an employer without work rules on site from invoking them. Added evidence e12-e16 with verbatim quotes, a condition stating this for works under arts. 1 and 3, a qualified title, and DEPENDS_ON links to lk-1e0a77f8 (art. 4 ban) and lk-c03b8859 (art. 5 notice; RD 30 May 1960 art. 2 details), whose content was checked. Dated LR5 limitation added; review stays null.",
+          "resolutionEvidence": [
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "p-986609faabbe7913c762783c",
+            "p-fe1d1ca5e81626ec3fc990c0"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "[Opus a f2] The King used the art. 11, third paragraph, power. Royal decree of 18 April 1974 (royal-decree-1974-04-18), art. 1bis: a part-time worker employed on a public holiday is entitled to catch-up rest equal to the actual duration of the work done that day. The full-day / half-day quantities therefore do not apply to part-time workers. The record mentions the power only in the abstract.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e10"],
+          "proposedCorrection": "Add an exception: for part-time workers, catch-up rest equals the actual duration of the work on the holiday (RD 18 April 1974, art. 1bis).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in royal-decree-1974-04-18 art. 1bis (p-67ecaf19a1dc2da45b7c35b7, inserted by RD 12 August 1981): part-time workers get catch-up rest equal to the actual duration of the holiday work. Added evidence e17, an exception and a quantity note.",
+          "resolutionEvidence": ["e17", "p-67ecaf19a1dc2da45b7c35b7"]
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] Title and condition state that work on a public holiday is allowed where Sunday work is allowed under the Labour Act. For a construction company that is incomplete: the archived Act of 6 April 1960 on the execution of construction works (construction-works-act-1960, consolidated, amended to 1 June 2026) art. 4, 4°, prohibits executing the construction works listed in its art. 1 on a public holiday or paid replacement day. Its art. 5 keeps the derogations of the working-time and rest-day laws, but work done outside the art. 4 limits under such a derogation must be notified to the Minister in the manner and time set by the King unless the work regime is in the work rules, and an employer without work rules available at the place of the works cannot invoke the derogations. The limitation only says sector rules under art. 12 or the Labour Act were not checked; it does not point to this Act. A company relying on the title could have employees work on a holiday on a site without the notification or on-site work rules that the 1960 Act requires.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition (or a linked dependency on the existing 1960 Act records, for example lk-1e0a77f8-2b09-4a89-9c29-13ef04dbfcbd and lk-fa755712-94ea-4aa6-a70c-e3400a200bcf, after checking their content): for construction works listed in art. 1 of the Act of 6 April 1960, art. 4, 4°, prohibits those works on a public holiday or paid replacement day; under art. 5 a derogation of the working-time laws (such as allowed Sunday work) still applies, but work outside the art. 4 limits must be notified to the Minister as set by royal decree unless the regime is in the work rules, and cannot be invoked by an employer without work rules at the place of the works. Qualify the title to say holiday work is allowed under the Public Holidays Act where Sunday work is allowed, subject to the 1960 Act for construction works.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived construction-works-act-1960 text (Justel, updated to 1 June 2026): art. 4, 4° (p-986609faabbe7913c762783c) forbids the covered works on a public holiday or paid replacement day; art. 5 (p-fe1d1ca5e81626ec3fc990c0) keeps working-time derogations but requires notice to the Minister unless the regime is in the work rules, and bars an employer without work rules on site from invoking them. Added evidence e12-e16 with verbatim quotes, a condition stating this for works under arts. 1 and 3, a qualified title, and DEPENDS_ON links to lk-1e0a77f8 (art. 4 ban) and lk-c03b8859 (art. 5 notice; RD 30 May 1960 art. 2 details), whose content was checked. Dated LR5 limitation added; review stays null.",
+          "resolutionEvidence": [
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "p-986609faabbe7913c762783c",
+            "p-fe1d1ca5e81626ec3fc990c0"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] The exception says only that the King may set other catch-up rest arrangements. The archived royal decree of 18 April 1974 (royal-decree-1974-04-18), art. 1bis, already does so: a part-time worker employed on a public holiday is entitled to catch-up rest equal to the actual duration of the work done that day, not to the full or half day of art. 11, second paragraph.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Add as an exception: for part-time workers the catch-up rest equals the actual duration of the work done on the holiday (royal decree of 18 April 1974, art. 1bis, inserted by KB 1981-08-12), citing that source.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in royal-decree-1974-04-18 art. 1bis (p-67ecaf19a1dc2da45b7c35b7, inserted by RD 12 August 1981): part-time workers get catch-up rest equal to the actual duration of the holiday work. Added evidence e17, an exception and a quantity note.",
+          "resolutionEvidence": ["e17", "p-67ecaf19a1dc2da45b7c35b7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fa4504dd88c364e53a767f6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea43371c55879a264aada94d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4877576935ea42f3aa2402aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-986609faabbe7913c762783c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe1d1ca5e81626ec3fc990c0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67ecaf19a1dc2da45b7c35b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-429078831b051d27fa3e9ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c102377645fc933f9e8f671",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1e0a77f8-2b09-4a89-9c29-13ef04dbfcbd": "217c083b0ef12ff723af545adeeae0b4b741592f617bcee152b2297e40756f44",
+        "lk-c03b8859-b6b8-4bd6-ba52-5a53312477cb": "44fdc5d655353d8393252729d35c52aac1166cc975de0716f08c4ee3d70fcf11"
+      },
+      "unreadSources": [],
+      "notes": "Both MAJOR findings (same defect) verified and resolved with the 1960 Act arts. 4-5 condition and two DEPENDS_ON links; both MINOR findings resolved with RD 18 April 1974 art. 1bis. schemaVersion moved to 1.2.0 to allow relationships. Review null.",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ]
+}

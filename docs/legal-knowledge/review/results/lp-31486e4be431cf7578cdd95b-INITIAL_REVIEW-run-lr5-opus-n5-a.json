@@ -1,0 +1,516 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.0.0",
+  "packageId": "lp-31486e4be431cf7578cdd95b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-n5-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "62da8bdb613f6d1f0f5ec0660f8a9672b1983dd1",
+  "startedAt": "2026-12-11T00:43:26Z",
+  "completedAt": "2026-12-11T00:47:19Z",
+  "assigned": [
+    "lk-028a8ada-23fe-4866-8297-3fb23e6ae0f3",
+    "lk-1e4b853c-8a5a-4037-ba42-c2f9bb5d4c43",
+    "lk-3c4cda48-264d-4540-9200-07570b9f7052",
+    "lk-4c7fac24-d0f4-4401-a80c-9b328b423ee5",
+    "lk-7935ebef-444b-4410-8d6b-f4875e9213c6",
+    "lk-940eabd5-7ee8-43fb-96c4-59edc7d3d2f2",
+    "lk-94810186-055a-4d8a-a7c7-746f658d6a32",
+    "lk-cf94bf78-dc99-4186-9dc2-42884293a717",
+    "lk-d22a2c7f-a9e3-487a-9ff1-f7df2a03194c",
+    "lk-fa6818dd-73f2-4d08-8cb8-d459224bd6b1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-028a8ada-23fe-4866-8297-3fb23e6ae0f3",
+      "inputSha256": "e32c18db33923affe205f2d1115bff89f7c9d65acf0df8d77b07262165af553c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7ba48c78433638cc862e43df",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f0e0d908d8fa23046b9e859",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfcfd92d92c59867cd9450c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ab884bc9d2aba340bc2ff02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a6b6819cf7134e8e15dd991",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e32c18db33923affe205f2d1115bff89f7c9d65acf0df8d77b07262165af553c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title III governs white-collar workers (bedienden), whom Belgian construction companies employ as office and site-management staff.",
+        "blind": true
+      },
+      "notes": "Arts. 67 and 67bis RD 30 March 1967 checked; payment items, 92% / 24-20-16-12-8-4 divisors, 31 December deadline and art. 64, 1°/1 24-month carry-over (KB 2023-02-08, in force 1 January 2023) match the archived text. Post-October-2023 versions not archived, as the limitation says."
+    },
+    {
+      "propositionId": "lk-1e4b853c-8a5a-4037-ba42-c2f9bb5d4c43",
+      "inputSha256": "9b350e4fc18e24587098254a5e4a1c2b8629df8c84a277867f73214a4b435179",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0d221035e1c5fdc54647b372",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c283cdc0063b1fcf42f9577",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79149387101701d4544feb11",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9b350e4fc18e24587098254a5e4a1c2b8629df8c84a277867f73214a4b435179",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employees are subject to the employees' social security scheme and so within art. 1 of the coordinated laws.",
+        "blind": true
+      },
+      "notes": "Art. 2 wording entailed; art. 1 scope (workers' social security schemes, exclusions) read in context and consistent with the actor."
+    },
+    {
+      "propositionId": "lk-3c4cda48-264d-4540-9200-07570b9f7052",
+      "inputSha256": "42980f46c2c97217940418d83de8149f1a0d690cba6538e63a02423b2082370c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Evidence e3 quotes only 'Voor de hoofdarbeiders,'; the power to prescribe another basis or method of calculation, the seafaring officers and the carve-out for artists are in the same sentence but not in the quote, so the exception is not entailed by the cited words alone.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Extend e3 to the clause '... mag de Koning in de door Hem bepaalde gevallen en onder de door Hem vastgestelde voorwaarden een andere basis of wijze van berekening voorschrijven dan deze welke bepaald zijn bij het vorig lid' and name seafaring officers and the artists' exclusion in the exception text.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-567b0b5bb6ff7c0d176ee65a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-936e0c5bb5e3dd7f9fde7d2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0d6f6dd9798d7c19cdc3a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72b21b0eedad62f37b63d4b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "42980f46c2c97217940418d83de8149f1a0d690cba6538e63a02423b2082370c",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Holiday pay of construction manual workers and white-collar workers is fixed under this delegation.",
+        "blind": true
+      },
+      "notes": "Art. 9, § 1 entailed; limitation's 15.38% figure verified in art. 14 RD 30 March 1967 as archived."
+    },
+    {
+      "propositionId": "lk-4c7fac24-d0f4-4401-a80c-9b328b423ee5",
+      "inputSha256": "737fd7bc749d55d09c60b541d7281b5f5da0642e882c236cdd5f51790a81b63b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d156190044495989f6b7546f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f74582756d59661f5b26cf04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cdeada9c0b69d8bc7c95f07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d97215a073559b56563ca16",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "737fd7bc749d55d09c60b541d7281b5f5da0642e882c236cdd5f51790a81b63b",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to white-collar staff of construction companies; the limitation correctly excludes manual workers.",
+        "blind": true
+      },
+      "notes": "Art. 21 entailed; art. 18 § 1 confirms white-collar holiday pay is outside the contribution-financed fund."
+    },
+    {
+      "propositionId": "lk-7935ebef-444b-4410-8d6b-f4875e9213c6",
+      "inputSha256": "11bd0e8dafdf87de0420f4dc13d37ad39add873314222389ec2a29db477c0356",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cb49f6570902d07fba1f17bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bfdf5154124abaf07759d96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f1fa640e9528b2542b5f049e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62d71eed1e0a64c3d695d67e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd340a8e769e47b16d5a57e8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a22b2add1fc955db05fc77f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f19a68b6d080a1efd497222",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23da641cab9149f5d3e9fb50",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "11bd0e8dafdf87de0420f4dc13d37ad39add873314222389ec2a29db477c0356",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Determines the statutory holiday length of every construction employee.",
+        "blind": true
+      },
+      "notes": "Art. 3 entailed. Follow-up note verified against art. 35 RD: 20 days for 231+ days in the five-day standard, A x 5/R x Q/S, § 2 four-week cap except art. 64, 1°/1 carry-over (KB 2023-02-08). Guidance quantity is labelled as guidance and consistent with art. 35 § 2."
+    },
+    {
+      "propositionId": "lk-940eabd5-7ee8-43fb-96c4-59edc7d3d2f2",
+      "inputSha256": "44e45483d2a1820d7260f7c91db2d985796128956bf22b22a22660c2953c02f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e5ba60d7d03478dd87bfd251",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8ecbcefe86d33fed61fba10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5430d384cd60c8644bce1526",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d73ac4397e4e0c80ead390c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "44e45483d2a1820d7260f7c91db2d985796128956bf22b22a22660c2953c02f8",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction manual workers receive holiday pay from the sector holiday fund, so this limitation period governs their claims.",
+        "blind": true
+      },
+      "notes": "Art. 46bis para. 1 and last para. entailed; three years substituted by W 2008-12-22 in force 1 January 2010 per annotation. Art. 12 supports that manual-worker holiday pay is paid by the RJV or special holiday funds."
+    },
+    {
+      "propositionId": "lk-94810186-055a-4d8a-a7c7-746f658d6a32",
+      "inputSha256": "97922d05eccac0dddc60fa67b4f1383500ace90b6df29bc715037f7725e9428d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-236b7dc551bd03967a8ef356",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf85679bcf39073977dd561e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-854a518a695a7dc0d9d63e83",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-117e1743ebdb58517a591beb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12b2555e2867fd05ad9698a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ab24d4b209466e0e18d27b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree exercising art. 65, § 2, of the coordinated annual holidays laws for the construction subsistence security fund (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "97922d05eccac0dddc60fa67b4f1383500ace90b6df29bc715037f7725e9428d",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns employers liable to the construction workers' subsistence security fund, i.e. Belgian construction employers of manual workers.",
+        "blind": true
+      },
+      "notes": "Art. 65 § 2 entailed (enabling power, transfer of collected amounts). Decree-law art. 3 § 1 and § 2 c) (6% for the art. 65 § 2 case; replaced by L 2023-11-05 with effect 1 April 2015) verified; art. 65 still refers to the former art. 3 § 4, as the limitation records. Royal decree exercising the power not archived."
+    },
+    {
+      "propositionId": "lk-cf94bf78-dc99-4186-9dc2-42884293a717",
+      "inputSha256": "860166cd936122a4803342cff8f54cd5a0ade8c59f818fb5af7d6cd5a797281f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "Two guidance statements sit in the conditions array. They are labelled as guidance, but the FOD WASO condition adds '90 calendar days', which is not in art. 3bis, 1°-2°, RD 30 March 1967 ('ten minste drie maanden al dan niet doorlopend gedurende eenzelfde kalenderjaar'), and omits the decree's condition that the art. 3 holiday days are used up (3bis, 3°). Kept as conditions, they could be read as legal prerequisites.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e6", "e7"],
+          "proposedCorrection": "Move the two guidance items from conditions to limitations (or cite art. 3bis RD directly), noting that '90 calendar days' is guidance wording only and that art. 3bis also requires the ordinary holiday to be used up.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fbf832bc071a218a617506dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65da66fa58cbab6683f4e04a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86134ec69646b0ed06219fce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7bfdf5154124abaf07759d96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-579c11f2245f20510339a5fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d97215a073559b56563ca16",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a43dfaf5965ebda9f0d42810",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-0d3b82aeb947f93f35941e04",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-bd340a8e769e47b16d5a57e8",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a22b2add1fc955db05fc77f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf326c25c4ce9f8c0c8da0e1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "860166cd936122a4803342cff8f54cd5a0ade8c59f818fb5af7d6cd5a797281f",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to construction workers starting or resuming activity, manual and white-collar.",
+        "blind": true
+      },
+      "notes": "Art. 17bis entailed (one week per three months, normal wage, financed by deduction on the non-normal-wage part). Art. 3bis RD read for context."
+    },
+    {
+      "propositionId": "lk-d22a2c7f-a9e3-487a-9ff1-f7df2a03194c",
+      "inputSha256": "df586e6e1ed8362d73576ad5840cd65daa4247cb75d3a552c0d1f5c9771063ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The sector derogation of art. 10, second paragraph, is from 'de bepalingen van het eerste lid' of art. 10 only; the proposition merges art. 11 (white-collar workers) into the same claim, so the exception reads as if it also qualified art. 11.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "State in the exception that the derogation applies to art. 10, first paragraph, and not to the white-collar power of art. 11.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4600dedc07860508b9071ada",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7931a8303aa0c13ee5d5d658",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0d6f6dd9798d7c19cdc3a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d73ac4397e4e0c80ead390c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "df586e6e1ed8362d73576ad5840cd65daa4247cb75d3a552c0d1f5c9771063ac",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Assimilated days determine holiday length and pay of construction manual and white-collar workers.",
+        "blind": true
+      },
+      "notes": "Arts. 10 and 11 entailed as delegation provisions."
+    },
+    {
+      "propositionId": "lk-fa6818dd-73f2-4d08-8cb8-d459224bd6b1",
+      "inputSha256": "3ebc1a35762d97289648d8d62d7a6843df2197e47a570fabc76da0cf71c51786",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The last paragraph of art. 46bis (no waiver; interruption by registered letter, renewable, valid for all funds) applies to 'de in de vorige leden bedoelde verjaringen', including the recovery periods, but this deadline proposition does not mention it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add that the recovery limitation periods can be interrupted by registered letter (renewable) and cannot be waived, citing the last paragraph of art. 46bis.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5ba60d7d03478dd87bfd251",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8ecbcefe86d33fed61fba10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5430d384cd60c8644bce1526",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3ebc1a35762d97289648d8d62d7a6843df2197e47a570fabc76da0cf71c51786",
+        "policyVersion": "2.0.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns holiday pay of construction manual workers paid by the sector holiday fund.",
+        "blind": true
+      },
+      "notes": "Paras. 2 and 4 and para. 3 first sentence entailed; 2-, 3- and 5-year periods and three-month appeal deadline match the archived text and annotations."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}
