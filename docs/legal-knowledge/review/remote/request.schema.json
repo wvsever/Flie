@@ -41,7 +41,8 @@
         "claims.release",
         "claims.renew",
         "claims.status",
-        "improvement.plan",
+        "executor.report",
+      "improvement.plan",
         "metrics.report",
         "packages.define",
         "packages.find",
@@ -1504,6 +1505,36 @@
               }
             },
             "required": ["asOf"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "executor.report"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "hours": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 168
+              },
+              "sampleLimit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 200
+              }
+            },
+            "required": []
           }
         }
       }
