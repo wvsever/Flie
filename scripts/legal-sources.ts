@@ -10659,6 +10659,78 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: '655d0afa73622ce74cffe82d2a23648e25a03fc3fe95b2a1c5119609ef11c009',
   },
+  {
+    id: 'work-transparency-directive-transposition-act-2022-10-07',
+    title:
+      'Act of 7 October 2022 partly transposing Directive (EU) 2019/1152 on transparent and predictable working conditions, Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2022/10/07/2022206298/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '70eeb4d322b9251f22b4cfbfc5ee4664edd33475ab1392cd57ad1418ada4c588',
+  },
+  {
+    id: 'minors-savings-capacity-act-1958-04-30',
+    title:
+      'Act of 30 April 1958 on the legal capacity of minors for certain savings operations, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1958/04/30/1958043004/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4a74e1dbca714c7498993a37b0e6272505c1633c0aab3a08184e01cdf02a016e',
+  },
+  {
+    id: 'national-labour-council-act-1952-05-29',
+    title: 'Act of 29 May 1952 setting up the National Labour Council, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/1952/05/29/1952052902/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '3a953bc35e92273268f68a601041abd55eb69333a9a9b94893891bfd7baf1dc6',
+  },
+  {
+    id: 'various-provisions-act-2009-12-30',
+    title: 'Act of 30 December 2009 on various provisions, Justel consolidated text',
+    url: 'https://www.ejustice.just.fgov.be/eli/wet/2009/12/30/2009021138/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '7aa75672539502609eee8d1506ff98cbe587c3f3d621bc700f00221700014677',
+  },
+  {
+    id: 'vat-code-amendment-act-1992-12-28-arts-56-58-gazette',
+    title:
+      'Act of 28 December 1992 amending the VAT Code and the Registration Code, arts. 56 to 58 (VAT Code arts. 51bis, 52 and 53), as published in the Belgian Official Gazette of 31 December 1992 (excerpt: PDF pages 48 to 50)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/1992/12/31_1.pdf#Page48',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '6da8a2c227507512c801b116002b0ef6d7f343d1788ff0dc441677268fa37ee9',
+      pages: '48-50',
+    },
+    ext: 'pdf',
+    sha256: '4d3cea38eafb6cc7414062a6248f8f6c58f35ea07167e66ed1d2f531da462c94',
+  },
+  {
+    id: 'vat-code-amendment-act-1992-12-28-art-101-gazette',
+    title:
+      'Act of 28 December 1992 amending the VAT Code and the Registration Code, arts. 100 and 101 (entry into force on 1 January 1993), as published in the Belgian Official Gazette of 31 December 1992 (excerpt: PDF page 72)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/1992/12/31_1.pdf#Page72',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '6da8a2c227507512c801b116002b0ef6d7f343d1788ff0dc441677268fa37ee9',
+      pages: '72',
+    },
+    ext: 'pdf',
+    sha256: 'aa58e27650a77c53e6bd7cdd0158f89dd2b032912920bd99e561b06cb0991aea',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'temporary-unemployment-control-card-royal-decree-2024-07-09',
