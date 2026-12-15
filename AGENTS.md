@@ -20,6 +20,8 @@ Build a genuinely usable, free/open-source workforce management application for 
 
 Follow [ADR 0061](docs/adr/0061-belgian-legal-knowledge-quality.md) and its [implementation contract](docs/legal-knowledge/review/quality-dimensions.md). Quality before quantity: preserve the LR5 stabilization queue, original evidence and independent final-digest review gates. Distinguish legal correctness, context, evidence, legal force, applicability and industry/product relevance. A correct claim outside construction is not an incorrect claim. Until the new contract is implemented, preserve legacy REJECTED decisions and do not fabricate new status fields or bypass existing gates. Review agents may classify rejected records as a planned research task; no automatic approval or expansion into future sectors. Sessions without a checkout validate propositions, batches and branches with the read-only `validate.*` requests of the [remote factory interface](docs/legal-knowledge/review/remote-execution.md); their answers are bound to a commit and digests and complement required CI, never replace it.
 
+For remote Factory sessions, batch independent requests in one commit, use multi-record operations, preserve request IDs across workflow cancellations and poll existing responses with backoff. Synchronize request branches once after a Factory workflow upgrade; never use repeated pushes as a wake-up. See the [remote agent instructions](docs/legal-knowledge/review/remote/agent-instructions.md).
+
 ## Workflow
 
 For pull requests, follow the [merge queue instructions](#merge-queue).

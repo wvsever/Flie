@@ -1,0 +1,234 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-94a59856f96efa09cdb2fd86",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261214-nearready-1745"
+  },
+  "baseCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+  "startedAt": "2026-12-14T19:21:00Z",
+  "completedAt": "2026-12-14T19:25:30Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    }
+  ],
+  "assigned": [
+    "lk-2afc098e-a8d1-42b7-9c3e-ace8f13b0005",
+    "lk-3e2d71a9-a16b-46c8-8d3f-7c9e24b10005",
+    "lk-5bc8d274-a16b-46c8-8d3f-7c9e24b10004",
+    "lk-786b0e13-a8d1-42b7-9c3e-ace8f13b0006",
+    "lk-c4b8e3d1-e4b7-4a2d-9f31-c1b8d7a20007"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2afc098e-a8d1-42b7-9c3e-ace8f13b0005",
+      "inputSha256": "64f88ffd7b1266a96f9a5cc2aab60fde2c7749a116b75c168615264b142c42e3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "severity": "MAJOR",
+          "resolution": "OPEN",
+          "code": "CONDITIONS",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e3"],
+          "explanation": "Article 11(4) requires that the return arrangements be binding on distributors supplying end users, and requires the first placer to make the retained declaration available upon request to the competent authority or Commission. Neither operative qualification appears in the action or timing, although the latter is in e3.",
+          "proposedCorrection": "State the distributor-binding requirement with the adjacent sentence as evidence and explicitly add availability on request to the first placer's five-year retention obligation; preserve the distinction from the supplier's own evidence retention and Article 23(6).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Article 3(6) and 11(4): first placing and five years from placing are correctly distinguished from later supply; material context missing."
+    },
+    {
+      "propositionId": "lk-3e2d71a9-a16b-46c8-8d3f-7c9e24b10005",
+      "inputSha256": "46ccc995836eec1333d62112e865e34fb58c758b7d39372584257d75272f49cd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "severity": "MAJOR",
+          "resolution": "OPEN",
+          "code": "SCOPE",
+          "path": "/conditions/0",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The infeasibility documentation duty is specifically under Article 8(9), concerning renovation/refurbishment/demolition with removal of foams in laminated boards installed in cavities or built-up structures containing Annex I or Annex II section 1 gases. Article 3(46) defines laminated board. Referring to the article number alone omits these controlling facts.",
+          "proposedCorrection": "Add the first subparagraph of Article 8(9) and the Article 3(46) definition as evidence; explicitly limit the duty to that work, location and gas scope, with technical infeasibility in the particular case, not economic cost or Article 8(8) foam panels.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "severity": "MAJOR",
+          "resolution": "OPEN",
+          "code": "TIME",
+          "path": "/timing/0",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Five-year retention is correct, but the triggering Article 8(9) regime begins 1 January 2025, absent from the proposition.",
+          "proposedCorrection": "Add the 1 January 2025 commencement supported by the first subparagraph; retain five years and availability on request.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0510d2333c24008666f55ff0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68c90cf2a98151712327a058",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Article 8(9) documentation duty is real but lacks defined applicability and commencement."
+    },
+    {
+      "propositionId": "lk-5bc8d274-a16b-46c8-8d3f-7c9e24b10004",
+      "inputSha256": "73c3de6f677bdceb852a8eab550a99d71612afe46fa1df4df499372e6f387226",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0510d2333c24008666f55ff0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68c90cf2a98151712327a058",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Article 8(8) as corrected: owners and contractors, removal during renovation/refurbishment/demolition, Annex I/II section 1, destruction and appropriately qualified recovery, effective 1 January 2025. Foam panel is the Article 3(45) defined category; Article 8(9) laminated boards and Article 8(11) destruction methods are separate obligations. Existing limitation requires classification.",
+      "attestation": {
+        "propositionSha256": "73c3de6f677bdceb852a8eab550a99d71612afe46fa1df4df499372e6f387226",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 is directly applicable in Belgium; the identified undertaking, equipment, transaction and date conditions must be satisfied. Conditional construction/HVAC relevance, not a finding of compliance for an actual undertaking.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-786b0e13-a8d1-42b7-9c3e-ace8f13b0006",
+      "inputSha256": "da707fad57e2c0e7ed5b12ce81802bfcc905d02e28587174a69854ed5ead2d85",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2afc098e-a8d1-42b7-9c3e-ace8f13b0005": "64f88ffd7b1266a96f9a5cc2aab60fde2c7749a116b75c168615264b142c42e3"
+      },
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Article 11(4) supplier duty accurately states actor, evidence of compliance, five years from supply and competent authority/Commission on request. The supplier is not automatically the first placer. Dependency on first-placement arrangements read and bound; dependency itself has a correction finding.",
+      "attestation": {
+        "propositionSha256": "da707fad57e2c0e7ed5b12ce81802bfcc905d02e28587174a69854ed5ead2d85",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 is directly applicable in Belgium; the identified undertaking, equipment, transaction and date conditions must be satisfied. Conditional construction/HVAC relevance, not a finding of compliance for an actual undertaking.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-c4b8e3d1-e4b7-4a2d-9f31-c1b8d7a20007",
+      "inputSha256": "aeddbdbb0d8c4c63eb596265b70a90e0423b600697745deffb4c23fe85cfa655",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b108ad28af82be5833c0044f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0296d85f93483ea16f598fb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2afc098e-a8d1-42b7-9c3e-ace8f13b0005": "64f88ffd7b1266a96f9a5cc2aab60fde2c7749a116b75c168615264b142c42e3"
+      },
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Article 23(6) accurately specifies Annex I/II section 1 gases in refillable containers, importer, customs, declaration/evidence and submission of release-for-free-circulation declaration; Article 23(8) precharged equipment is separate. Article 38 deferred application of 23(5) does not defer 23(6). Article 11(4) dependency read and bound.",
+      "attestation": {
+        "propositionSha256": "aeddbdbb0d8c4c63eb596265b70a90e0423b600697745deffb4c23fe85cfa655",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 is directly applicable in Belgium; the identified undertaking, equipment, transaction and date conditions must be satisfied. Conditional construction/HVAC relevance, not a finding of compliance for an actual undertaking.",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.4
+    }
+  ],
+  "notes": "Independent review of current digest-bound existing propositions. Raw record read preceded blind bundle; no blind attestation claimed. Reviewed relevant archived articles, legal context and EUR-Lex consolidated text, including corrigenda. No claim that every possible individual implementing-act exemption applies or is absent; the review addresses the stated legal proposition. Source context has mechanical cross-reference noise; actual cited provisions govern. No proposition edits or automatic approvals."
+}
