@@ -4,6 +4,7 @@
 A bare repository stands for GitHub; clones of it stand for the Actions runners of concurrent workflow runs. The
 claim ledger, the response branch and publication branches are real git branches of that bare repository. Synthetic
 propositions only; no network, no model, no corpus reads."""
+import argparse
 import copy
 import datetime
 import importlib.util
@@ -183,6 +184,47 @@ class Fixture(unittest.TestCase):
 
     def digest(self, n):
         return DIGEST(prop(n))
+
+
+class RequestHealthTest(Fixture):
+    def test_batch_fetch_and_report_include_durable_backlog_and_response_status(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+        created = (now - datetime.timedelta(minutes=20)).isoformat()
+        self.clock.t = now - datetime.timedelta(seconds=10)
+        first = self.request("unknown.operation", {}, createdAt=created)
+        pending = self.request("claims.claim", {}, SESSION_B, createdAt=created)
+        for session, body in ((SESSION_A, first), (SESSION_B, pending)):
+            branch = remote.REQUEST_PREFIX + session
+            git(self.seed, "checkout", "-b", branch, "main")
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+            git(self.seed, "add", "-A")
+            git(self.seed, "commit", "-m", "request")
+            git(self.seed, "push", "origin", branch)
+        ex = self.runner()
+        args = argparse.Namespace(remote="origin", hours=1, sample_limit=10, branch=None)
+        with mock.patch.object(cli, "ROOT", ex.root):
+            heads = dict((branch, sha) for sha, branch in cli.request_heads(args))
+            self.assertEqual(len(heads), 2)
+            commit = heads[remote.REQUEST_PREFIX + SESSION_A]
+            raw = subprocess.check_output(["git", "show", f"{commit}:{remote.REQUEST_DIR}/{first['requestId']}.json"],
+                                          cwd=ex.root)
+            ex.answer(raw, first["requestId"] + ".json", SESSION_A, commit)
+            report = cli.health_report(args, now=now.timestamp() + 30)
+            self.assertEqual(report["currentRequestIds"], 2)
+            self.assertEqual(report["currentAnsweredIds"], 1)
+            self.assertEqual(report["currentUnansweredIds"], 1)
+            self.assertEqual(report["unansweredByLane"], {"read-only": 0, "serialized": 1})
+            self.assertEqual(report["unansweredOver15Minutes"], 1)
+            self.assertEqual(report["responseStatuses"]["INVALID"], 1)
+            self.assertEqual(report["executorErrorRate"], 0)
+            self.assertEqual(report["nonOkResponseRate"], 1)
+            self.assertEqual(report["responseSeconds"]["samples"], 1)
+            self.assertEqual(report["sampleBindingMismatches"], 0)
+            git(self.seed, "push", "origin", "--delete", remote.REQUEST_PREFIX + SESSION_B)
+            self.assertEqual(len(cli.request_heads(args)), 1)
 
 
 class PendingLaneRoutingTest(Fixture):
