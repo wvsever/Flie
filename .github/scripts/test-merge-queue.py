@@ -48,6 +48,24 @@ RUN_49164526632 = [
 EXIT_1 = [{"title": "", "message": "Process completed with exit code 1."}]
 
 
+class PolicyReload(unittest.TestCase):
+    def test_reloads_only_when_trusted_policy_changes(self):
+        root = pathlib.Path(q.__file__).resolve().parents[2]
+        def api(method, path):
+            name = path.removeprefix("/contents/").split("?")[0]
+            raw = (root / name).read_bytes()
+            return {"sha": q.hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()}
+        verified = {}
+        with patch.dict(os.environ, {"QUEUE_RELOAD": "true"}), \
+                patch.object(q, "main_sha", return_value="a"), patch.object(q, "api", side_effect=api) as read:
+            self.assertFalse(q.policy_changed(verified))
+            self.assertEqual(read.call_count, 4)
+            self.assertFalse(q.policy_changed(verified))
+            self.assertEqual(read.call_count, 4)
+            with patch.object(q, "main_sha", return_value="b"), patch.object(q, "api", return_value={"sha": "changed"}):
+                self.assertTrue(q.policy_changed(verified))
+
+
 class FailureClassification(unittest.TestCase):
     def test_run_49164526632_is_infrastructure(self):
         kind, why = q.classify_failure(RUN_49164526632, {4: EXIT_1, 6: EXIT_1})
@@ -259,6 +277,7 @@ class FakeGitHub:
         self.behind, self.jobs, self.annotations, self.refs, self.factory_runs = {}, {}, {}, set(), []
         self.next_run, self.fail_compare = 100, set()
         self.refuse_approve = False
+        self.required_checks = {}
         self.up_to_date, self.closed = set(), []
 
     def add(self, number, author=OWNER, branch=None, labels=(q.READY,), ci="success", behind=0,
@@ -330,6 +349,11 @@ class FakeGitHub:
                 return None
         if path.startswith("/check-runs/"):
             return self.annotations.get(int(path.split("/")[2]), [])
+        if path.startswith("/commits/") and path.endswith("/check-runs"):
+            sha = path.split("/")[2]
+            checks = self.required_checks.get(sha, [{"id": 1, "name": q.CHECK, "head_sha": sha,
+                      "app": {"id": q.CHECK_APP}, "status": "completed", "conclusion": "success"}])
+            return {"total_count": len(checks), "check_runs": checks}
         parts = path.strip("/").split("/")
         if parts[0] == "pulls":
             number = int(parts[1])
@@ -341,7 +365,8 @@ class FakeGitHub:
                 return self.reviews.get(number, [])
             if parts[2] == "merge":
                 if number in self.refuse_merge:
-                    raise q.urllib.error.HTTPError(path, 405, "refused", {}, __import__("io").BytesIO(b"rule"))
+                    detail = getattr(self, "refuse_merge_detail", b"rule")
+                    raise q.urllib.error.HTTPError(path, 405, "refused", {}, io.BytesIO(detail))
                 self.main = f"merge-{number}"
                 del self.pulls[number]
                 return {"merged": True}
@@ -426,6 +451,42 @@ class QueueSimulation(unittest.TestCase):
 
     def decisions(self, number):
         return [(state, reason) for n, state, reason in q.DECISIONS if n == number]
+
+    def test_workflow_success_without_required_check_never_merges(self):
+        self.gh.add(1)
+        self.gh.required_checks["h1"] = []
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [])
+        self.assertTrue(any("aggregate check" in reason for _, reason in self.decisions(1)))
+
+    def test_required_check_wrong_app_or_newer_failure_does_not_authorize_merge(self):
+        self.gh.add(1)
+        check = {"id": 1, "name": q.CHECK, "head_sha": "h1", "app": {"id": 999},
+                 "status": "completed", "conclusion": "success"}
+        self.gh.required_checks["h1"] = [check]
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [])
+        check["app"]["id"] = q.CHECK_APP
+        self.gh.required_checks["h1"].append(dict(check, id=2, conclusion="failure"))
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_transient_required_check_refusal_is_bounded_and_other_rules_are_not_retried(self):
+        self.gh.add(1)
+        run = self.gh.runs["h1"][-1]
+        run["updated_at"] = NOW.isoformat()
+        self.gh.refuse_merge.add(1)
+        detail = json.dumps({"message": f'Repository rule violations found\n\nRequired status check "{q.CHECK}" is expected.\n\n'})
+        self.gh.refuse_merge_detail = detail.encode()
+        with patch.object(q, "MERGE_REFUSALS", {}):
+            self.sweep()
+            self.assertTrue(any("bounded merge retry" in reason for _, reason in self.decisions(1)))
+            for _ in range(q.MERGE_REFUSAL_LIMIT + 1):
+                self.sweep()
+            self.assertEqual(len(self.gh.merges()), q.MERGE_REFUSAL_LIMIT)
+        self.assertFalse(q.required_check_refusal(405, json.dumps(
+            {"message": json.loads(detail)["message"] + "Review required."})))
+        self.assertFalse(q.required_check_refusal(403, detail))
 
     def test_owner_pr_merges_without_approval_with_app_token(self):
         self.gh.add(1)
