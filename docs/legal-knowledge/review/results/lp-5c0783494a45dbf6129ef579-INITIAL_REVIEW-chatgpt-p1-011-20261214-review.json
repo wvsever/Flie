@@ -1,0 +1,319 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5c0783494a45dbf6129ef579",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-011-20261214-review"
+  },
+  "baseCommit": "9e49014a40d043372274f9664f10897b1a4b6374",
+  "startedAt": "2026-12-14T17:35:10Z",
+  "completedAt": "2026-12-14T19:31:00Z",
+  "assigned": [
+    "lk-00e863d8-137c-470a-b65b-c4bbd76399ce",
+    "lk-05ff9af8-430a-44b5-b73d-7a13be86c8f3",
+    "lk-0b4e14e1-ef31-46cd-97ee-aae52ab7ae90",
+    "lk-0b7217f0-81d4-4656-8ca6-4361c905c44c",
+    "lk-11d1d0ba-5602-446b-80f3-815fce998bd2",
+    "lk-12f97244-74fa-4c0a-a608-2bd6d46ad15f",
+    "lk-17409cbc-bcd5-4593-9c52-12a12ea69016",
+    "lk-1c626cd1-b5af-4e84-9b5b-1c7927a6db01"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-00e863d8-137c-470a-b65b-c4bbd76399ce",
+      "inputSha256": "d6ae36d89e3c6b139e081888f4825fb8754c50f6ece388ba29c203a83f69f8af",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Buildings are not the obligated actor. Energiebesluit art. 9.2.10/2 (version 1483140) assigns display of the front page to the user of a public building; the owner or relevant right holder provides a copy when distinct.",
+          "proposedCorrection": "Add the operative actor and delivery obligation with primary evidence; distinguish the two scopes.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 9.2.10/2 uses at least 250 m² for public buildings, not a strict greater-than test. The decree's historical threshold series and implementing public-building test must not be conflated.",
+          "proposedCorrection": "Explicitly preserve inclusive boundary and define public building; distinguish the separate >500 m² non-residential rule.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 9.2.10/2 permits using an already-valid EPC at construction for the whole building/unit.",
+          "proposedCorrection": "Add this alternative and the required visible front page with cited evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3de825b086e947dd67c7336a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read archived decree art. 11.2.1 §§1–4 and order art. 9.2.10/2, plus floor-area definition. Current official consolidation and 2021 amending text were located. A public building at exactly 250 m² must not be excluded by a strict threshold."
+    },
+    {
+      "propositionId": "lk-05ff9af8-430a-44b5-b73d-7a13be86c8f3",
+      "inputSha256": "9fbf84131cf567d8a8163c709f2e8f1c522c8646cb6bcf1f3fe9b2cd3e5cc8d2",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Substantial overlap with lk-dada9d71-3d6f-44c4-b0d1-019f076c135e for the BACS thresholds, timing and installation obligation. This record additionally carries the four minimum functions and inspection-exemption delegation.",
+          "proposedCorrection": "Reconcile the canonical BACS trigger with the existing corrected record, preserve four technical functions as a distinct supported claim where needed, and retain successor/history edges. Do not lose unique evidence.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The building is not the liable actor; art. 9.4.1 assigns the obligation to installation owner or real-right holder with rebuttable presumption for building owner/right holder.",
+          "proposedCorrection": "Use operative actor with exact implementing evidence.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 9.4.1 version 1546008 excludes buildings having only one of space heating, cooling or ventilation and specifies connected-generator aggregation.",
+          "proposedCorrection": "Add the operative exception and calculation basis, without retrospectively applying the July 2026 wording to December 2025.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-919799b66148ab8069308a60",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Reviewed both statutory and implementing texts. An installer is not automatically the liable party. Merge recommendation does not authorize deleting the record.",
+      "successorIds": ["lk-dada9d71-3d6f-44c4-b0d1-019f076c135e"]
+    },
+    {
+      "propositionId": "lk-0b4e14e1-ef31-46cd-97ee-aae52ab7ae90",
+      "inputSha256": "591a475ed60306a359490b3e2844de7da13843cd183a919556a8ff28238d5b7f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 11.2/2.1 §2 contains distinct obligations on the transaction advertiser, private-agreement drafter and instrumenting official, and a distinct government enabling power. The first two disclose that obligations apply; the official states which obligations apply.",
+          "proposedCorrection": "Split or link existing atomic records for each actor and distinct consequence, retain original evidence, and identify the enabling power separately.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Covered transaction list and paragraph 1 exclusions appear only in broad limitations. Corporate reorganizations can preserve a running obligation without creating a new one; qualifying expropriation is excluded.",
+          "proposedCorrection": "Include the precise covered transactions, relevant §1 scope and exceptions, and explicitly distinguish the information duties from the substantive renovation trigger.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f28ad64ee1298d5f55e8ca7d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1efe61c28f2d8c5a7b11cbe0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "A routine contractor advertisement unrelated to a qualifying property transaction is not captured by this provision."
+    },
+    {
+      "propositionId": "lk-0b7217f0-81d4-4656-8ca6-4361c905c44c",
+      "inputSha256": "e4907b43364e3bc27566cef88b924f4d25b70a1a1ab536cdf991945940bf5b25",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7e6d6aad92de359afb3a5cca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c97ca3c283912f4ee4719c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b55c1deeb32581611f572b4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-932ab4ccac4c19f33bee8a48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91a1be32dfa5f7f9a0dae225",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read complete arts. 13.4.4, 13.4.8, 13.4.11, 13.4.12 and 13.4.13. Their 60-day rules and specified authority deferrals are accurately distinguished. No claim that all notification events are identical, that all fines are imposed on contractors, or that a granted extension is automatic. This is a comparative research reference; a mere warning without a fine is not the payment trigger.",
+      "attestation": {
+        "propositionSha256": "e4907b43364e3bc27566cef88b924f4d25b70a1a1ab536cdf991945940bf5b25",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-11d1d0ba-5602-446b-80f3-815fce998bd2",
+      "inputSha256": "8c8619a1eecbd8f68e20861be4724bec5a39cd71ca2982cf7227d50ba44efce4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Energy loan default is too broad: art. 13.4.13 §1 covers noncompliance with the specific conditions by or under arts. 8.2.2 §1 third paragraph and 8.2.3 §2, not ordinary loan repayment delinquency.",
+          "proposedCorrection": "Name the specific conditions and borrower scope; distinguish public renovation loan/rentesubsidy conditions from generic credit default.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Full arts. 8.2.2 and 8.2.3 establish the referenced loan and interest-subsidy scope and conditions. The record leaves those prerequisites outside the structured claim.",
+          "proposedCorrection": "Add evidence and a bounded description of the relevant conditions, preserving unknown fractional-euro gaps; do not infer general contractor liability.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "Energiedecreet 8 May 2009, arts. 8.2.2 §1 third paragraph and 8.2.3 §2, plus operative loan conditions established under them."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f95961eaf57a25587615715b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read complete art. 13.4.13 and referenced arts. 8.2.2 and 8.2.3. The four fine brackets match the archive; no extrapolation across literal fractional-euro gaps."
+    },
+    {
+      "propositionId": "lk-12f97244-74fa-4c0a-a608-2bd6d46ad15f",
+      "inputSha256": "0e3d1be3fdc437989d632670586d286e1d7d1b85e61b0d79aee9e8c024111c5c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3084e3419ea2cb18623c37c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb590e63e26543e5a031a654",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read art. 13.3.1 §§1–8. Narrow claims accurately distinguish discretionary written default notice, special procedure exception and 60 days following receipt of reasoned fine notification. Hearing and other sanction prerequisites are separate and expressly reserved in limitations. A mere notice is not itself a fine.",
+      "attestation": {
+        "propositionSha256": "0e3d1be3fdc437989d632670586d286e1d7d1b85e61b0d79aee9e8c024111c5c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-17409cbc-bcd5-4593-9c52-12a12ea69016",
+      "inputSha256": "39449d6f6e942a06d9555450be13674a7bc4b463055ec1d72cf417acaf31729f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-447b7af81a86b2a8b60d5abe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read complete art. 11.2.1 and implementing art. 9.2.11. The decree's ten-year ceiling is not represented as a universal duration: construction EPC for EPN units has five years under the cited implementing version. This reference does not assert an operative duty for all buildings.",
+      "attestation": {
+        "propositionSha256": "39449d6f6e942a06d9555450be13674a7bc4b463055ec1d72cf417acaf31729f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-1c626cd1-b5af-4e84-9b5b-1c7927a6db01",
+      "inputSha256": "adfa2c92ee0cade5ddbd7e54af794792e42a767d92ac4a2436238978d4411e63",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-16da8dfe6a2187ba8f4ebe7b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read complete art. 12.2.1 and relevant implementing reporting provisions in order arts. 10.1.1–10.1.9. The 10 TJ threshold is inclusive and the record expressly limits it to enabling scope, not an actual reporting obligation or deadline. An energy consumer below 10 TJ is not within that consumer category merely because of consumption; other actor categories may apply.",
+      "attestation": {
+        "propositionSha256": "adfa2c92ee0cade5ddbd7e54af794792e42a767d92ac4a2436238978d4411e63",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 9e49014a40d043372274f9664f10897b1a4b6374",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 9e49014a40d043372274f9664f10897b1a4b6374",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.3
+    }
+  ],
+  "notes": "Independent reading of archived primary instruments; prior results are not impersonated. Non-blind attestations conservatively recorded. No blanket present-day compliance or product applicability conclusion."
+}
