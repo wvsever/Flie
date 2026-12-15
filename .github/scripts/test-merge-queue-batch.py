@@ -81,6 +81,22 @@ class BatchTests(unittest.TestCase):
         q.api.return_value["parents"].reverse()
         self.assertFalse(batch.commit_matches(q, A, data, OLD))
 
+    def test_missing_group_ci_dispatch_is_bounded(self):
+        q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}),
+                            ci_state=Mock(return_value="missing"), sleep=Mock())
+        self.assertEqual(batch.group_ci(q, source(), "ci.yml"), "failed")
+        writes = [call for call in q.api.call_args_list if call.args[0] == "POST"]
+        self.assertEqual(len(writes), 1)
+        self.assertEqual(q.sleep.call_count, 6)
+
+    def test_stale_group_is_closed_without_touching_source_prs(self):
+        data = batch.manifest(BASE, [[1, A], [2, B]])
+        pr = {"number": 99, "body": batch.body(data), "head": {"ref": batch.branch(data)},
+              "state": "open", "draft": False, "base": {"ref": "main"}}
+        q = SimpleNamespace(main_sha=Mock(return_value=OLD), notice=Mock(), api=Mock())
+        self.assertEqual(batch.reconcile_group(q, pr, "owner", "app"), "fallback")
+        q.api.assert_called_once_with("PATCH", "/pulls/99", {"state": "closed"})
+
     def test_disabled_or_missing_review_only_token(self):
         q = SimpleNamespace(pages=Mock())
         self.assertEqual(batch.step(q, "owner", "", 4), "fallback")

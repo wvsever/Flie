@@ -197,7 +197,8 @@ def choose(q, listed, owner, base, size):
             if (len(changes) + len(additions) > MAX_FILES
                     or any(paths_overlap(a["path"], b["path"]) for a in additions for b in changes)):
                 break
-        except Ineligible:
+        except (Ineligible, urllib.error.HTTPError) as error:
+            q.notice(f"#{pr['number']}: not batching ({error})")
             break
         members.append([pr["number"], pr["head"]["sha"]])
         changes.extend(additions)
@@ -244,7 +245,15 @@ def group_ci(q, pr, workflow):
         return "busy"
     if state == "missing":
         q.api("POST", f"/actions/workflows/{workflow}/dispatches", {"ref": ref})
-        return "busy"
+        # The Actions listing can lag a dispatch. Do not start another run in
+        # the next poll if this dispatch is not yet visible.
+        for _ in range(6):
+            observed = q.api("GET", f"/actions/workflows/{workflow}/runs?head_sha={head}&per_page=100")[
+                "workflow_runs"]
+            if q.ci_state(observed, head, ref) != "missing":
+                return "busy"
+            q.sleep(5)
+        return "failed"  # ordinary single-PR processing is the safe recovery
     if state == "pending":
         run = q.latest_run(runs, head, ref)
         if q.now() - q.parse_time(run["created_at"]) > q.datetime.timedelta(minutes=q.CI_STUCK_MINUTES):
@@ -333,6 +342,6 @@ def step(q, owner, owner_token, size):
         return "fallback"
     try:
         return start(q, data, owner)
-    except Ineligible as error:
+    except (Ineligible, urllib.error.HTTPError) as error:
         q.notice(f"Merge group not started: {error}")
         return "fallback"
