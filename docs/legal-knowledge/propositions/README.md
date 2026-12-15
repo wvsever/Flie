@@ -3321,7 +3321,7 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-70f10500-b052-48d8-abb9-aaa47da89cef](lk-70f10500-b052-48d8-abb9-aaa47da89cef.json) | RVA E21 guidance: days assimilated or not assimilated to resumption of work during the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-11ed7d68-ff3b-4b48-9219-54200676283f](lk-11ed7d68-ff3b-4b48-9219-54200676283f.json) | RVA E21 guidance: days that may not be declared as economic unemployment days | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d5bf8b16-64fd-4d91-8f72-00ac314d44d4](lk-d5bf8b16-64fd-4d91-8f72-00ac314d44d4.json) | RVA E21 guidance: economic-unemployment regimes and maximum durations in construction | PROPOSED | ACTIVE |
-| [lk-0039a617-357b-4042-8062-0cc9b51403fe](lk-0039a617-357b-4042-8062-0cc9b51403fe.json) | RVA E21 guidance: electronic declaration ASR scenario 2 at the start of temporary… | PROPOSED | ACTIVE |
+| [lk-0039a617-357b-4042-8062-0cc9b51403fe](lk-0039a617-357b-4042-8062-0cc9b51403fe.json) | RVA E21 guidance: employer ASR scenario 2 for economic temporary unemployment in… | PROPOSED | ACTIVE |
 | [lk-86a57bd3-b162-4802-890d-6788f9fc1cbd](lk-86a57bd3-b162-4802-890d-6788f9fc1cbd.json) | RVA E21 guidance: employer supplements on top of economic temporary unemployment benefits… | PROPOSED | ACTIVE |
 | [lk-cfa2967a-2bad-44e0-9f25-93198a7047d2](lk-cfa2967a-2bad-44e0-9f25-93198a7047d2.json) | RVA E21 guidance: exceptions to electronic prior communication (registered post or fax) | RESEARCH_REVIEWED | ACTIVE |
 | [lk-fcc6401b-f685-4b3b-88b0-a048ae4ec061](lk-fcc6401b-f685-4b3b-88b0-a048ae4ec061.json) | RVA E21 guidance: first effective unemployment day coinciding with another suspension | RESEARCH_REVIEWED | ACTIVE |
