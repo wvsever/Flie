@@ -1,0 +1,235 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3836eb2e2c942d32e88f33d0",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-20261214-nearready-1745"
+  },
+  "baseCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+  "startedAt": "2026-12-14T19:21:00Z",
+  "completedAt": "2026-12-14T19:25:30Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    }
+  ],
+  "assigned": [
+    "lk-71d2a9bf-73d2-48b6-9fa1-fc7ab2e10008",
+    "lk-74f1cdb6-a16b-46c8-8d3f-7c9e24b10007",
+    "lk-76d1a2c9-e16a-4db8-9ac3-d0a3b7c10003",
+    "lk-7d3a9c21-e4b7-4a2d-9f31-c1b8d7a20006",
+    "lk-81c9a2f7-a37b-4ce2-9d81-b6c21f3a0008"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-71d2a9bf-73d2-48b6-9fa1-fc7ab2e10008",
+      "inputSha256": "c68c06f9d421c161cc45b2fd590b0031e0202f755a56a4926c500159d0db5954",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef8ef78537b4c0dc2cbb41c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Article 13(18) permits installation of repair/service parts for existing switchgear subject to the stated gas-type/GWP/quantity restriction. This is not a blanket exemption from separate placing-on-market, servicing, certification or SF6-use requirements. Operator and installer applicability depends on the actual role and existing equipment.",
+      "attestation": {
+        "propositionSha256": "c68c06f9d421c161cc45b2fd590b0031e0202f755a56a4926c500159d0db5954",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 is directly applicable in Belgium; the identified undertaking, equipment, transaction and date conditions must be satisfied. Conditional construction/HVAC relevance, not a finding of compliance for an actual undertaking.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-74f1cdb6-a16b-46c8-8d3f-7c9e24b10007",
+      "inputSha256": "e035ca1c1ae120b90fd5282ce1598fb407a000e0a2a9feb3e6fc5f0e00b5ca48",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ef8ef78537b4c0dc2cbb41c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Article 13(14), (16), (17): evidenced order strictly before 11 March 2024, paragraph 9 derogation only, supporting documents kept at least five years, available upon request, Member State authority notification upon commissioning. Legacy second-opinion metadata was visible in the raw record; review is expressly non-blind.",
+      "attestation": {
+        "propositionSha256": "e035ca1c1ae120b90fd5282ce1598fb407a000e0a2a9feb3e6fc5f0e00b5ca48",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 is directly applicable in Belgium; the identified undertaking, equipment, transaction and date conditions must be satisfied. Conditional construction/HVAC relevance, not a finding of compliance for an actual undertaking.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-76d1a2c9-e16a-4db8-9ac3-d0a3b7c10003",
+      "inputSha256": "04913257e6cc3e18da26a1fb1b80a04857bc766bc7fa17b16faf2c0e5e400fc9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "severity": "MAJOR",
+          "resolution": "OPEN",
+          "code": "EXCEPTIONS",
+          "path": "/exceptions/0",
+          "evidenceIds": ["e3", "e4", "e5", "e6", "e7", "e8"],
+          "missingSource": "Regulation (EU) 2024/573 Article 12(14), read in current EUR-Lex text https://eur-lex.europa.eu/eli/reg/2024/573/2024-02-20/eng/",
+          "explanation": "The listed Article 16(2) exemptions are not unconditional: Article 12(14) subjects the relevant HFCs to quota where the mandatory exemption labelling requirements in Article 12(8)-(12) and (14) are absent. The proposition lists the exceptions without this overriding condition.",
+          "proposedCorrection": "Add primary evidence and explicitly condition applicable exemption claims on Article 12 labelling from 1 January 2025; keep the individual Article 16(2) factual predicates.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "severity": "MAJOR",
+          "resolution": "OPEN",
+          "code": "SCOPE",
+          "path": "/conditions/0",
+          "evidenceIds": ["e1", "e2", "e9", "e13"],
+          "explanation": "Article 16(5) treats HFC emissions during production as placed on the market in the year they occur, in addition to the Article 3(6) definition. This special deemed placement is not captured in the actor/condition.",
+          "proposedCorrection": "Include Article 16(5) as an evidenced special condition for producers (or cross-link an existing atomic proposition if present). Clarify the cumulative conditions and Member State substantiated request for Article 16(4) implementing-act derogations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-65037f2ee55d83843ee7a4fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65d6b850107ef57f44327a77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Article 16(1) core quota rule and most listed exemptions are accurate; missing Article 12(14) and 16(5) materially change the legal decision."
+    },
+    {
+      "propositionId": "lk-7d3a9c21-e4b7-4a2d-9f31-c1b8d7a20006",
+      "inputSha256": "930255d2079970d090f22c79c329038562a2e563679b133198cf0364eae00096",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0296d85f93483ea16f598fb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b108ad28af82be5833c0044f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Article 23(3): import/temporary-storage importer, fallback declarant, export exporter, declaration fields and where-relevant qualifier all accurate. Distinct from Article 23(2) portal role and Article 23(5) information sharing; Article 38 deferred application applies to 23(5), not this duty.",
+      "attestation": {
+        "propositionSha256": "930255d2079970d090f22c79c329038562a2e563679b133198cf0364eae00096",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulation (EU) 2024/573 is directly applicable in Belgium; the identified undertaking, equipment, transaction and date conditions must be satisfied. Conditional construction/HVAC relevance, not a finding of compliance for an actual undertaking.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-81c9a2f7-a37b-4ce2-9d81-b6c21f3a0008",
+      "inputSha256": "4bb506dac791b5716375e05a2cb254a1e04f524667c26c18dfc5acb35216de3b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "severity": "MAJOR",
+          "resolution": "OPEN",
+          "code": "MODALITY",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Annex IV point 9(e) gives the correct strictly-above-12-kW and inclusive GWP 750 thresholds and date, but the action says only that the equipment is listed for restriction. Binding prohibition is Article 11(1), with military-equipment exclusion, Article 11(2) ecodesign exception and potential Article 11(5) implementing-act derogation. A generic instruction to assess other derogations is not the operative prohibition.",
+          "proposedCorrection": "Cite Article 11(1),(2),(5) as appropriate, express the prohibition on placing covered split air-conditioning/heat-pump equipment on the Union market from 1 January 2029, with explicit exceptions and Article 3(42) safety requirement definition. Preserve separate Article 13(19)-(20) commissioning and evidence obligations; confirm Annex IV category 9 including fixed double-duct equipment.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-751c2ba6c5c0a785af812f11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72af2cdf20072e9576b288ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d86417ec4d5d718aa243d0c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-746bc4119f4312cbc71dfbb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84e47be6a96f0374bd860480",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "notes": "Future prohibition, not currently in effect. Thresholds, date and site-safety exception are correct; missing binding legal predicate and specific exceptions."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 7.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.4
+    }
+  ],
+  "notes": "Independent review of current digest-bound existing propositions. Raw record read preceded blind bundle; no blind attestation claimed. Reviewed relevant archived articles, legal context and EUR-Lex consolidated text, including corrigenda. No claim that every possible individual implementing-act exemption applies or is absent; the review addresses the stated legal proposition. Source context has mechanical cross-reference noise; actual cited provisions govern. No proposition edits or automatic approvals."
+}
