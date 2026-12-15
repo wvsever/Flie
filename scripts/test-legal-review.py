@@ -70,7 +70,7 @@ class ReviewTests(unittest.TestCase):
             root = pathlib.Path(tmp)
             folder = root / "docs/legal-knowledge/propositions"
             folder.mkdir(parents=True)
-            (root / "docs/regulations-details.md").write_text(reg, encoding="utf-8")
+            (root / "docs/regulations-details.md").write_text(f"## {reg}\n", encoding="utf-8")
             (root / "legal-sources").mkdir()
             archived = root / "legal-sources/synthetic.txt"
             archived.write_bytes(b"The worker must report.")
