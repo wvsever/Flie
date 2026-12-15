@@ -80,18 +80,35 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
         run: python3 scripts/legal-factory.py guard --base origin/main
       - name: Set up Node.js for reduced checks
-        if: steps.scope.outputs.mode != 'full'
+        if: steps.scope.outputs.mode == 'markdown'
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
       - name: Documentation, secret, licence and release-note checks
-        if: steps.scope.outputs.mode != 'full'
+        if: steps.scope.outputs.mode == 'markdown'
+        run: npm run check:repo
+
+  reduced_legal:
+    # Formatting and repository checks are independent of legal_index once the scope and history guard pass.
+    needs: scope
+    if: needs.scope.outputs.mode == 'legal'
+    name: Legal formatting and repository checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Set up Node.js for reduced checks
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Documentation, secret, licence and release-note checks
         run: npm run check:repo
       - name: Install locked dependencies for legal JSON formatting
-        if: steps.scope.outputs.mode == 'legal'
         run: python3 .github/scripts/ci-retry.py -- npm ci
       - name: Format legal JSON
-        if: steps.scope.outputs.mode == 'legal'
         run: npm run format:check
 
   static:
@@ -522,7 +539,7 @@ jobs:
   verify:
     # Preserve the exact check context in .github/rulesets/protect-main.json.
     name: Lint, test, build, smoke and browser tests
-    needs: [scope, static, backend, frontend, operations, browser, demo-guide, legal_index]
+    needs: [scope, reduced_legal, static, backend, frontend, operations, browser, demo-guide, legal_index]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -532,6 +549,7 @@ jobs:
         env:
           SCOPE_RESULT: ${{ needs.scope.result }}
           MODE: ${{ needs.scope.outputs.mode }}
+          REDUCED_LEGAL_RESULT: ${{ needs.reduced_legal.result }}
           STATIC_RESULT: ${{ needs.static.result }}
           BACKEND_RESULT: ${{ needs.backend.result }}
           FRONTEND_RESULT: ${{ needs.frontend.result }}
@@ -547,6 +565,10 @@ jobs:
             *) echo "Invalid CI scope: $MODE"; exit 1 ;;
           esac
           failed=0
+          expected_reduced=skipped
+          if [[ "$MODE" == legal ]]; then expected_reduced=success; fi
+          printf 'REDUCED_LEGAL: %s (expected %s)\n' "$REDUCED_LEGAL_RESULT" "$expected_reduced"
+          if [[ "$REDUCED_LEGAL_RESULT" != "$expected_reduced" ]]; then failed=1; fi
           for job in STATIC BACKEND FRONTEND OPERATIONS BROWSER DEMO LEGAL_INDEX; do
             result_var="${job}_RESULT"
             result="${!result_var}"
