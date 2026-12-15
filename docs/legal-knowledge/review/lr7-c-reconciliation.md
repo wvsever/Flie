@@ -232,3 +232,33 @@ All 14 read-only requests returned OK in [Factory run 49548749941](https://githu
 - [Linked review findings, part 1](lr7-c-historical-findings-2026-12-15-a.md) and [part 2](lr7-c-historical-findings-2026-12-15-b.md): inspected all 17 linked native result files, all 93 sidecar-linked items match the pinned original digest and reviewer role. For the latest available historical date per ID, 80 distinct items contain 122 MAJOR, 58 MINOR and 30 INFO findings; 117 MAJOR, 56 MINOR and 19 INFO remain OPEN, no CRITICAL. 56 of 80 records have open material findings; 78 of 80 declare unread sources. Across all 93 historical review items: 137 MAJOR, 65 MINOR, 43 INFO, preserving older findings rather than treating multiple reports as distinct semantic defects. One finding lacks an LR7-B subcode link; retain it from the native result. These are historical finding counts, not present-day validated LR7-D handoffs. Actual linked source gaps and material explanations are in the two tables. Review provenance is declared by the results, not independently authenticated by CI.
 
 PR [#403](https://github.com/wvsever/Flie/pull/403) merged at `4314560209225882470dda30b7422d4ffe8b1f5f`; [#404](https://github.com/wvsever/Flie/pull/404) merged at `79f3e181bd9aa7d0ec6aaecf41337a15da0f1ab9`. All original packages now have published sidecars, subject to fresh projection verification. Four P2 supplemental members of #404 remain outside the original cohort. Unified [LR7 run 49550543636](https://github.com/wvsever/Flie/actions/runs/49550543636) and [CI 49550543326](https://github.com/wvsever/Flie/actions/runs/49550543326) were in progress when checked. Do not equate merged publication with accepted fresh coverage. No new claim, no policy or proposition changes. Tracker #279 remains open.
+
+### Post-publication reconciliation — all ten packages merged
+
+Unified [LR7 run 49550543636](https://github.com/wvsever/Flie/actions/runs/49550543636) succeeded at main `79f3e181bd9aa7d0ec6aaecf41337a15da0f1ab9`. Reviewed actual [LR7-C artifact](https://github.com/wvsever/Flie/actions/runs/49550543636/artifacts/16885541059), [LR7-B projection](https://github.com/wvsever/Flie/actions/runs/49550543636/artifacts/16884362144) and [evidence-validated LR7-D artifact](https://github.com/wvsever/Flie/actions/runs/49550543636/artifacts/16884112362), not merely successful job status. Required main CI [49550543326](https://github.com/wvsever/Flie/actions/runs/49550543326) was still in progress at the check.
+
+| Acceptance measure | Latest verified result |
+|---|---:|
+| Original IDs, published distinct IDs | 96 / 96 |
+| Changed pinned digests / new rejected P0-P1 | 0 / 0 |
+| Published cohort sidecars | 109 (93 historical, 16 dated 15 Dec) |
+| Valid / invalid / digest-source-policy-stale assessment files, whole corpus | 138 / 0 / 0 |
+| Invalid result files | 0 |
+| Same-date independent assessment coverage | 16 / 96 |
+| ASSESSED / PARTIAL / PENDING (not readiness) | 6 / 10 / 80 |
+| Missing explicit dimension assessment | 90 |
+| Unresolved or unassessed dimensions | 96 |
+| Current projection conflicts | 0 (not clearance of cross-date/draft differences) |
+| Evidence and graph PASS | 96 / 96 |
+| Formal REJECTED, restricted | 96 |
+| Current linked findings | 30 MAJOR, 4 MINOR, 4 INFO |
+| Current records with declared unread/missing sources | 16 / 16 |
+| Current construction relevance | 9 contextual, 4 indirect, 3 conditional, 80 unknown |
+
+Evidence-validated LR7-D routes: 80 ASSESS_OR_RESOLVE_CONFLICT, 9 CONTEXTUAL_REVIEW_RESTRICTED, 7 ACQUIRE_OR_VERIFY_SOURCE; no executable improvement authorization for the original cohort. No source-registry error or unresolved graph dependency is reported in those 96 rows; this does not remove declared legal source gaps. Current projection remains date-specific and completion is NOT_ATTESTED. The historical findings are preserved in the linked annexes.
+
+The seven source-acquisition routes are `lk-6d378e8f-7fb8-4239-a9cd-3f4535d8adfa`, `lk-7ba3676a-9d2d-48b5-8a26-a6a8544eb2b4`, `lk-830a6449-8678-4c52-84fc-25b64953de63`, `lk-98f04a28-a263-43c6-9a57-8a463f6159c2`, `lk-9bddee59-bf0e-4ef2-aa51-220eb03b18f0`, `lk-f6ac47c3-f0e8-47d1-99aa-ce85ef635101`, `lk-fb78d612-27a7-4af7-adea-575cf340fdf1`. The authoritative JSON supplies current digests, individual unread sources and finding links. The other nine same-date records are restricted contextual work. The eight earlier packages retain their per-record historical handoffs and blockers, as independently documented in [01–04](https://github.com/wvsever/Flie/issues/279#issuecomment-7736323695) and [05–08](https://github.com/wvsever/Flie/issues/279#issuecomment-7736287109): 80 RECHECK, zero eligible IMPROVER packages in those Factory plans. Do not equate missing eligible-material mappings with absence of defects.
+
+The ledger revision 316 still retains the LR7C-10 claim row with expiry 13:21:43 UTC; an expired row is not a live lease. Do not complete or impersonate the other agent. No unassigned new P0/P1 records found. Existing agents remain responsible for their assignments.
+
+**Acceptance decision: NOT ACCEPTED.** The current-date gate and remaining source, dimension and disagreement blockers require explicit resolution. Preserve the existing strict temporal projection and rejection/readiness safeguards; a future contract may distinguish historical review completion from current-law projection using explicit date-validity evidence, but must be separately reviewed and tested. No backdating, copying attestations, or equating publication with acceptance. Tracker #279 stays open; LR7-D remains separate.
