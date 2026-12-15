@@ -4,6 +4,8 @@ Only trusted main code runs here. Source PRs keep their own identities and green
 exact-head CI; the integration tree gets fresh required CI against current main.
 No branch is force-pushed, and no source PR is closed by this script.
 """
+import base64
+import difflib
 import hashlib
 import importlib.util
 import json
@@ -24,6 +26,10 @@ PREPARE_MINUTES = 10
 LOOKAHEAD = 12
 MAX_DEFERRED = 3
 DEFER_MARKER = "<!-- flie-merge-queue:batch-deferral:v1 -->"
+# Only this human-readable acquisition backlog has an explicitly supported line merge.
+SHARED_TEXT = {"docs/texts-to-download.md"}
+TEXT_MAX_BYTES = 1024 * 1024
+TEXT_MAX_LINES = 4000
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 MARKER = "Flie merge group v1\n"
 
@@ -169,17 +175,90 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
     return result
 
 
+def blob_text(q, sha, cache):
+    require(isinstance(sha, str) and SHA.fullmatch(sha), "invalid blob identity")
+    key = ("blob-text", sha)
+    if key not in cache:
+        blob = q.api("GET", f"/git/blobs/{sha}")
+        require(blob.get("encoding") == "base64" and blob.get("size", TEXT_MAX_BYTES + 1) <= TEXT_MAX_BYTES,
+                "shared text is not bounded base64")
+        try:
+            raw = base64.b64decode("".join(blob["content"].split()), validate=True)
+            content = raw.decode("utf-8")
+        except (ValueError, KeyError, UnicodeError) as error:
+            raise Ineligible("shared text is not valid UTF-8") from error
+        digest = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+        require(len(raw) == blob["size"] and digest == sha and "\0" not in content,
+                "shared text blob failed identity verification")
+        require(len(content.splitlines()) <= TEXT_MAX_LINES, "shared text exceeds line bound")
+        cache[key] = content
+    return cache[key]
+
+
+def merge_text(base, versions):
+    """Combine exact nonoverlapping line edits against one common base; never guess conflict resolution."""
+    lines = base.splitlines(keepends=True)
+    edits = []
+    for version in versions:
+        other = version.splitlines(keepends=True)
+        for tag, start, end, first, last in difflib.SequenceMatcher(
+                None, lines, other, autojunk=False).get_opcodes():
+            if tag == "equal":
+                continue
+            edit = (start, end, tuple(other[first:last]))
+            if edit in edits:
+                continue
+            for old_start, old_end, _ in edits:
+                # A shared insertion boundary or insertion into a replaced span is ambiguous.
+                overlap = (max(start, old_start) < min(end, old_end)
+                           or (start == end and old_start <= start <= old_end)
+                           or (old_start == old_end and start <= old_start <= end))
+                require(not overlap, "shared text edits overlap")
+            edits.append(edit)
+    output, pos = [], 0
+    for start, end, replacement in sorted(edits):
+        output.extend(lines[pos:start])
+        output.extend(replacement)
+        pos = end
+    output.extend(lines[pos:])
+    result = "".join(output)
+    require(len(result.encode("utf-8")) <= TEXT_MAX_BYTES and len(result.splitlines()) <= TEXT_MAX_LINES,
+            "merged shared text exceeds bounds")
+    return result
+
+
+def coalesce_changes(q, base, changes, cache):
+    """Retain exact source blobs except for explicitly permitted deterministic shared-text edits."""
+    by_path = {}
+    for change in changes:
+        path = change["path"]
+        require(not any(path != other and paths_overlap(path, other) for other in by_path),
+                "source PR directory paths overlap")
+        by_path.setdefault(path, []).append(change)
+    result = []
+    for path, group in by_path.items():
+        if len(group) == 1:
+            result.append(group[0])
+            continue
+        require(path in SHARED_TEXT, "source PR paths overlap")
+        ancestor = entry(q, tree_of(q, base, cache), path, cache)
+        require(ancestor is not None and ancestor[:2] == ("100644", "blob"),
+                "shared text must exist as a regular file on current main")
+        content = merge_text(blob_text(q, ancestor[2], cache),
+                             [blob_text(q, change["sha"], cache) for change in group])
+        result.append({"path": path, "mode": "100644", "type": "blob", "content": content})
+    return result
+
+
 def combined_changes(q, data, owner):
     cache, changes = {}, []
     for number, head in data["members"]:
         pr = q.api("GET", f"/pulls/{number}")
         require(pr["head"]["sha"] == head, "source head changed")
         additions = member_changes(q, pr, owner, data["base"], cache)
-        require(not any(paths_overlap(a["path"], b["path"]) for a in additions for b in changes),
-                "source PR paths overlap")
         changes.extend(additions)
         require(len(changes) <= MAX_FILES, "group exceeds file bound")
-    return tree_of(q, data["base"], cache), changes
+    return tree_of(q, data["base"], cache), coalesce_changes(q, data["base"], changes, cache)
 
 
 def expected_tree(q, data, owner):
@@ -243,8 +322,7 @@ def scan(q, listed, owner, base, size, preparing=False):
             additions = member_changes(q, pr, owner, base, cache, preparing=preparing)
             require(within_file_budget(len(selected), len(changes), len(additions)),
                     "group exceeds adaptive file budget")
-            require(not any(paths_overlap(a["path"], b["path"]) for a in additions for b in changes),
-                    "source PR paths overlap")
+            coalesce_changes(q, base, changes + additions, cache)
         except (Ineligible, urllib.error.HTTPError) as error:
             q.notice(f"#{pr['number']}: not batching ({error})")
             if not may_defer(q, pr, skipped):

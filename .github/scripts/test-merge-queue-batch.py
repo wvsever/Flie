@@ -76,6 +76,30 @@ class BatchTests(unittest.TestCase):
             with self.assertRaises(batch.Ineligible):
                 batch.manifest(BASE, members)
 
+    def test_shared_backlog_line_merge_is_exact_and_conflict_closed(self):
+        original = "heading\nfirst\nsecond\nthird\n"
+        one = "heading\nFIRST\nsecond\nthird\n"
+        two = "heading\nfirst\nsecond\nTHIRD\n"
+        self.assertEqual(batch.merge_text(original, [one, two]), "heading\nFIRST\nsecond\nTHIRD\n")
+        self.assertEqual(batch.merge_text(original, [two, one]), "heading\nFIRST\nsecond\nTHIRD\n")
+        self.assertEqual(batch.merge_text(original, [one, one]), one)
+        with self.assertRaises(batch.Ineligible):
+            batch.merge_text(original, [one, "heading\nOTHER\nsecond\nthird\n"])
+        with self.assertRaises(batch.Ineligible):
+            batch.merge_text(original, [original + "a\n", original + "b\n"])
+
+    def test_shared_path_coalescing_is_narrow(self):
+        q = SimpleNamespace()
+        changes = [{"path": "docs/texts-to-download.md", "mode": "100644", "type": "blob", "sha": sha}
+                   for sha in (A, B)]
+        with patch.object(batch, "tree_of", return_value=BASE), \
+                patch.object(batch, "entry", return_value=("100644", "blob", OLD)), \
+                patch.object(batch, "blob_text", side_effect=["a\nb\nc\n", "A\nb\nc\n", "a\nb\nC\n"]):
+            self.assertEqual(batch.coalesce_changes(q, BASE, changes, {}), [
+                {"path": "docs/texts-to-download.md", "mode": "100644", "type": "blob", "content": "A\nb\nC\n"}])
+        with self.assertRaises(batch.Ineligible):
+            batch.coalesce_changes(q, BASE, [dict(c, path="docs/legal-sources.md") for c in changes], {})
+
     def test_path_collisions(self):
         self.assertTrue(batch.paths_overlap("docs/a.md", "docs/a.md"))
         self.assertTrue(batch.paths_overlap("docs/a.md", "docs/a.md/sub.md"))
