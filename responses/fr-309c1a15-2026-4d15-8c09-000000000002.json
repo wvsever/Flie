@@ -1,0 +1,89 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-15T14:22:30Z",
+  "executorCommit": "667f9aa235e4e9f6b9622ad6f0f6811181c5029f",
+  "requestCommit": "bb3307cc579fb259065528bf2c21f4ce995805d5",
+  "runAttempt": "1",
+  "runId": "49561834039",
+  "startedAt": "2026-12-15T14:22:30Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-309c1a15-2026-4d15-8c09-000000000002",
+ "requestSha256": "bfd1475710106e851ce847e205db364a177c99179f75ec7100cd7f7cc039b29a",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "ea190bbd5e65c1e68405872b3f29fc3f53559c32b164415dda9c654b25b50e84",
+   "digestVersion": "2",
+   "executorCommit": "667f9aa235e4e9f6b9622ad6f0f6811181c5029f",
+   "mainCommit": "667f9aa235e4e9f6b9622ad6f0f6811181c5029f",
+   "propositionDigests": {
+    "lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2": "c8ebfc935251140b061520b3bfdf4b5ba8473266cdbdb0c132bcb9cc327de1bb",
+    "lk-b978e51c-f23d-4199-bcf7-c4f867cdab92": "887cfbe0c6b9fd8626e3e9188b4f2c133e3696248b507d5b9940b6a8c8a87540"
+   },
+   "sourcesDigest": "c945836fdff37cdf310d4ce42295b3e8ae118939d798c99b726145d2f1fdcb08",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "kind": "main"
+   },
+   "validatorFingerprint": "2c82905fd1c535d41eba981c78ac9b7b82fb42e9bfd80938fb72c281eda63c5f"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "c8ebfc935251140b061520b3bfdf4b5ba8473266cdbdb0c132bcb9cc327de1bb",
+    "diagnostics": [],
+    "digest": "c8ebfc935251140b061520b3bfdf4b5ba8473266cdbdb0c132bcb9cc327de1bb",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-9e3dfd11e100fe82dab3ff41",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2",
+    "valid": true
+   },
+   {
+    "currentDigest": "887cfbe0c6b9fd8626e3e9188b4f2c133e3696248b507d5b9940b6a8c8a87540",
+    "diagnostics": [],
+    "digest": "887cfbe0c6b9fd8626e3e9188b4f2c133e3696248b507d5b9940b6a8c8a87540",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-56d8365323c9ccec7e27dc9e",
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-b978e51c-f23d-4199-bcf7-c4f867cdab92",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {},
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 0,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 2,
+   "valid": 2
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-issue309-clp-20261215",
+ "status": "OK"
+}
