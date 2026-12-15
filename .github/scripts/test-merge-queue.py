@@ -500,6 +500,9 @@ class QueueSimulation(unittest.TestCase):
         self.assertEqual(filed["parameters"], {"publicationRequestId": publication})
         self.assertTrue(q.REQUEST_ID.fullmatch(filed["requestId"]))
         self.assertEqual(self.gh.dispatches(q.FACTORY_WORKFLOW), ["main"])
+        self.assertIn(("POST", f"/actions/workflows/{q.FACTORY_WORKFLOW}/dispatches",
+                       {"ref": "main", "inputs": {"mode": "serialized"}}),
+                      [tuple(call[:3]) for call in self.gh.calls])
         # A second sweep files nothing new while the request is pending.
         self.sweep()
         self.assertEqual(len([c for c in self.gh.calls if c[0] == "PUT" and c[1].startswith("/contents/")]), 1)
