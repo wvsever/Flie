@@ -7,7 +7,7 @@ import json
 import os
 import pathlib
 import tempfile
-from unittest.mock import patch
+from unittest.mock import patch, Mock
 import unittest
 
 spec = importlib.util.spec_from_file_location("merge_queue", pathlib.Path(__file__).with_name("merge-queue.py"))
@@ -15,8 +15,13 @@ q = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(q)
 
 
+def created(number):
+    return (datetime.datetime(2026, 12, 14, 10, tzinfo=datetime.timezone.utc)
+            + datetime.timedelta(minutes=number)).isoformat()
+
+
 def pr(number, names, draft=False, base="main"):
-    return {"number": number, "created_at": f"2026-12-{number:02}T00:00:00Z",
+    return {"number": number, "created_at": created(number),
             "labels": [{"name": n} for n in names], "draft": draft,
             "state": "open", "base": {"ref": base}}
 
@@ -114,6 +119,58 @@ class QueuePolicy(unittest.TestCase):
                  pr(6, [q.READY])]
         self.assertEqual([p["number"] for p in q.candidates(items)], [3, 2, 6])
 
+    def test_ordinary_pr_ages_past_new_priority_work(self):
+        old = pr(1, [q.READY])
+        urgent = pr(2, [q.READY, q.PRIORITY])
+        urgent["created_at"] = (q.parse_time(old["created_at"]) + q.PRIORITY_ADVANCE
+                                + datetime.timedelta(seconds=1)).isoformat()
+        self.assertEqual([p["number"] for p in q.candidates([urgent, old])], [1, 2])
+        urgent["created_at"] = (q.parse_time(old["created_at"]) + datetime.timedelta(minutes=1)).isoformat()
+        self.assertEqual([p["number"] for p in q.candidates([urgent, old])], [2, 1])
+
+    def test_only_immutable_exact_sha_reads_are_cached(self):
+        a, b = "a" * 40, "b" * 40
+        compare = f"/compare/{a}...{b}?per_page=1"
+        q.reset_immutable_cache()
+        def response(*args, **kwargs):
+            return io.BytesIO(b'{"behind_by":1}')
+        try:
+            with patch.dict(os.environ, {"GH_TOKEN": "fixture"}), patch.object(
+                    q.urllib.request, "urlopen", side_effect=response) as http:
+                result = q.api("GET", compare)
+                result["behind_by"] = 99
+                self.assertEqual(q.api("GET", compare)["behind_by"], 1)
+                self.assertEqual(http.call_count, 1)
+                self.assertEqual(q.IMMUTABLE_CACHE_HITS, 1)
+                for path in ("/git/ref/heads/main", "/pulls/1", f"/commits/{a}/check-runs",
+                             "/compare/main...feature?per_page=1"):
+                    q.api("GET", path)
+                    q.api("GET", path)
+                self.assertEqual(http.call_count, 9)
+                q.api("GET", compare, token="other")
+                self.assertEqual(http.call_count, 10)
+                q.api("GET", f"/compare/{b}...{a}?per_page=1")
+                self.assertEqual(http.call_count, 11)
+        finally:
+            q.reset_immutable_cache()
+
+    def test_immutable_cache_has_memory_and_entry_bounds(self):
+        q.reset_immutable_cache()
+        try:
+            with patch.object(q, "IMMUTABLE_CACHE_MAX_ENTRIES", 2), patch.object(
+                    q, "IMMUTABLE_CACHE_MAX_BYTES", 10):
+                q.remember_immutable("a", b"1234")
+                q.remember_immutable("b", b"1234")
+                q.remember_immutable("c", b"1234")
+                self.assertEqual(list(q.IMMUTABLE_CACHE), ["b", "c"])
+                q.remember_immutable("d", b"12345678")
+                self.assertEqual(list(q.IMMUTABLE_CACHE), ["d"])
+                q.remember_immutable("e", b"12345678901")
+                self.assertEqual(list(q.IMMUTABLE_CACHE), ["d"])
+                self.assertEqual(q.IMMUTABLE_CACHE_BYTES, 8)
+        finally:
+            q.reset_immutable_cache()
+
     def test_protection(self):
         rules = [
             {"type": "required_status_checks", "parameters": {
@@ -202,6 +259,7 @@ class FakeGitHub:
         self.behind, self.jobs, self.annotations, self.refs, self.factory_runs = {}, {}, {}, set(), []
         self.next_run, self.fail_compare = 100, set()
         self.refuse_approve = False
+        self.required_checks = {}
         self.up_to_date, self.closed = set(), []
 
     def add(self, number, author=OWNER, branch=None, labels=(q.READY,), ci="success", behind=0,
@@ -209,7 +267,7 @@ class FakeGitHub:
         branch = branch or f"feature/{number}"
         head = f"h{number}"
         self.pulls[number] = {
-            "number": number, "created_at": f"2026-12-{number:02}T00:00:00Z", "draft": False, "state": "open",
+            "number": number, "created_at": created(number), "draft": False, "state": "open",
             "labels": [{"name": n} for n in labels], "base": {"ref": "main"}, "user": {"login": author},
             "head": {"sha": head, "ref": branch, "repo": {"full_name": "other/fork" if fork else q.REPO}},
             "mergeable": mergeable, "mergeable_state": state, "changed_files": len(files)}
@@ -273,6 +331,11 @@ class FakeGitHub:
                 return None
         if path.startswith("/check-runs/"):
             return self.annotations.get(int(path.split("/")[2]), [])
+        if path.startswith("/commits/") and path.endswith("/check-runs"):
+            sha = path.split("/")[2]
+            checks = self.required_checks.get(sha, [{"id": 1, "name": q.CHECK, "head_sha": sha,
+                      "app": {"id": q.CHECK_APP}, "status": "completed", "conclusion": "success"}])
+            return {"total_count": len(checks), "check_runs": checks}
         parts = path.strip("/").split("/")
         if parts[0] == "pulls":
             number = int(parts[1])
@@ -284,7 +347,8 @@ class FakeGitHub:
                 return self.reviews.get(number, [])
             if parts[2] == "merge":
                 if number in self.refuse_merge:
-                    raise q.urllib.error.HTTPError(path, 405, "refused", {}, __import__("io").BytesIO(b"rule"))
+                    detail = getattr(self, "refuse_merge_detail", b"rule")
+                    raise q.urllib.error.HTTPError(path, 405, "refused", {}, io.BytesIO(detail))
                 self.main = f"merge-{number}"
                 del self.pulls[number]
                 return {"merged": True}
@@ -369,6 +433,42 @@ class QueueSimulation(unittest.TestCase):
 
     def decisions(self, number):
         return [(state, reason) for n, state, reason in q.DECISIONS if n == number]
+
+    def test_workflow_success_without_required_check_never_merges(self):
+        self.gh.add(1)
+        self.gh.required_checks["h1"] = []
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [])
+        self.assertTrue(any("aggregate check" in reason for _, reason in self.decisions(1)))
+
+    def test_required_check_wrong_app_or_newer_failure_does_not_authorize_merge(self):
+        self.gh.add(1)
+        check = {"id": 1, "name": q.CHECK, "head_sha": "h1", "app": {"id": 999},
+                 "status": "completed", "conclusion": "success"}
+        self.gh.required_checks["h1"] = [check]
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [])
+        check["app"]["id"] = q.CHECK_APP
+        self.gh.required_checks["h1"].append(dict(check, id=2, conclusion="failure"))
+        self.sweep()
+        self.assertEqual(self.gh.merges(), [])
+
+    def test_transient_required_check_refusal_is_bounded_and_other_rules_are_not_retried(self):
+        self.gh.add(1)
+        run = self.gh.runs["h1"][-1]
+        run["updated_at"] = NOW.isoformat()
+        self.gh.refuse_merge.add(1)
+        detail = json.dumps({"message": f'Repository rule violations found\n\nRequired status check "{q.CHECK}" is expected.\n\n'})
+        self.gh.refuse_merge_detail = detail.encode()
+        with patch.object(q, "MERGE_REFUSALS", {}):
+            self.sweep()
+            self.assertTrue(any("bounded merge retry" in reason for _, reason in self.decisions(1)))
+            for _ in range(q.MERGE_REFUSAL_LIMIT + 1):
+                self.sweep()
+            self.assertEqual(len(self.gh.merges()), q.MERGE_REFUSAL_LIMIT)
+        self.assertFalse(q.required_check_refusal(405, json.dumps(
+            {"message": json.loads(detail)["message"] + "Review required."})))
+        self.assertFalse(q.required_check_refusal(403, detail))
 
     def test_owner_pr_merges_without_approval_with_app_token(self):
         self.gh.add(1)

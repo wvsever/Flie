@@ -74,7 +74,7 @@ def parse(pr):
 
 def eligible(q, pr, owner):
     return (bool(q.candidates([pr])) and q.same_repo(pr) and q.owner_authored(pr, owner)
-            and not ({q.PRIORITY, "queue:blocked"} & q.labels(pr))
+            and "queue:blocked" not in q.labels(pr)
             and not pr["head"]["ref"].startswith(PREFIX)
             and pr.get("mergeable") is True)
 
@@ -197,10 +197,8 @@ def prior_groups(q, name):
 
 
 def choose(q, listed, owner, base, size):
-    """Take a bounded eligible prefix; never overtake a priority or in-flight candidate."""
+    """Take a bounded compatible prefix in the same priority/in-flight order as the single queue."""
     queued = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
-    if any(q.PRIORITY in q.labels(p) for p in queued):
-        return None
     cache, members, changes = {}, [], []
     for item in q.in_flight_first(queued):
         pr = q.api("GET", f"/pulls/{item['number']}")
@@ -377,8 +375,22 @@ def reconcile_group(q, pr, owner, owner_token):
         require(q.main_sha() == data["base"], "main changed before merge")
         # Same review-only App used for owner-authored PRs; every constituent is independently owner-authored.
         # GitHub's strict required CI and other core rules still enforce the merge of the group head.
-        result = q.api("PUT", f"/pulls/{fresh['number']}/merge", {"sha": head, "merge_method": "merge"},
-                       token=owner_token)
+        run = q.latest_run(q.ci_runs(head), head, fresh["head"]["ref"])
+        require(run is not None, "combined CI disappeared")
+        if not q.required_check_ready(fresh, data["base"]):
+            if q.check_propagating(run):
+                q.notice(f"Merge group #{fresh['number']}: waiting for required check propagation")
+                return "busy"
+            raise Ineligible("combined required check is not green")
+        try:
+            result = q.api("PUT", f"/pulls/{fresh['number']}/merge", {"sha": head, "merge_method": "merge"},
+                           token=owner_token)
+        except urllib.error.HTTPError as error:
+            detail = error.read().decode(errors="replace") if error.fp else ""
+            if q.merge_refusal_retry(fresh, data["base"], run, error.code, detail):
+                q.notice(f"Merge group #{fresh['number']}: bounded required-check retry")
+                return "busy"
+            raise Ineligible(f"GitHub refused group merge ({error.code}): {detail[:200]}") from error
         require(result.get("merged") is True, "GitHub refused combined merge")
         q.notice(f"Merged group #{fresh['number']}: " + ", ".join(f"#{n}" for n, _ in data["members"]))
         return "merged"
@@ -394,8 +406,6 @@ def reconcile_group(q, pr, owner, owner_token):
 def prepare_candidates(q, listed, owner, base, size):
     """Select a disjoint Factory-only prefix without requiring post-sync CI yet."""
     queued = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
-    if any(q.PRIORITY in q.labels(p) for p in queued):
-        return []
     cache, selected, changes = {}, [], []
     for item in q.in_flight_first(queued):
         pr = q.api("GET", f"/pulls/{item['number']}")
