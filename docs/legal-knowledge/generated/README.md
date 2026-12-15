@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1348. Passage ranges: 165304.
+Sources: 1371. Passage ranges: 170830.
 
 ## Extraction status
 
-- EXTRACTED: 1318
+- EXTRACTED: 1341
 - EXTRACTED_WITH_GAPS: 16
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -607,6 +607,24 @@ Sources: 1348. Passage ranges: 165304.
 | [Act of 5 September 2001 improving the employment rate of workers (outplacement), consolidated](sources/employment-rate-outplacement-act-2001-09-05.md) | VERIFIED | EXTRACTED | 95 |
 | [Royal decree of 24 June 2003 on the composition, assignment and transfer of enterprise and establishment-unit numbers, consolidated](sources/enterprise-number-royal-decree-2003-06-24.md) | VERIFIED | EXTRACTED | 20 |
 | [Act of 14 August 2021 on administrative police measures during an epidemic emergency (Pandemic Act), Justel consolidated text](sources/epidemic-emergency-police-measures-act-2021-08-14.md) | VERIFIED | EXTRACTED | 33 |
+| [Directive 2006/112/EC, Dutch Official Journal original (not consolidated)](sources/eu-32006l0112-nl-original.md) | VERIFIED | EXTRACTED | 1734 |
+| [Directive 2008/98/EC, Dutch Official Journal original (not consolidated)](sources/eu-32008l0098-nl-original.md) | VERIFIED | EXTRACTED | 220 |
+| [Directive 2009/104/EC, Dutch Official Journal original (not consolidated)](sources/eu-32009l0104-nl-original.md) | VERIFIED | EXTRACTED | 76 |
+| [Directive 2009/148/EC, Dutch Official Journal original (not consolidated)](sources/eu-32009l0148-nl-original.md) | VERIFIED | EXTRACTED | 139 |
+| [Directive 2014/24/EU, Dutch Official Journal original (not consolidated)](sources/eu-32014l0024-nl-original.md) | VERIFIED | EXTRACTED | 945 |
+| [Directive 2014/25/EU, Dutch Official Journal original (not consolidated)](sources/eu-32014l0025-nl-original.md) | VERIFIED | EXTRACTED | 882 |
+| [Directive 2014/68/EU, Dutch Official Journal original (not consolidated)](sources/eu-32014l0068-nl-original.md) | VERIFIED | EXTRACTED | 271 |
+| [Regulation (EU) 2016/425, Dutch Official Journal original (not consolidated)](sources/eu-32016r0425-nl-original.md) | VERIFIED | EXTRACTED | 131 |
+| [Commission Implementing Decision (EU) 2019/451, Dutch Official Journal original (not consolidated)](sources/eu-32019d0451-nl-original.md) | VERIFIED | EXTRACTED | 8 |
+| [Directive (EU) 2023/1791, Dutch Official Journal original (not consolidated)](sources/eu-32023l1791-nl-original.md) | VERIFIED | EXTRACTED | 540 |
+| [Directive (EU) 2023/2413, Dutch Official Journal original (not consolidated)](sources/eu-32023l2413-nl-original.md) | VERIFIED | EXTRACTED | 102 |
+| [Directive (EU) 2024/2881, Dutch Official Journal original (not consolidated)](sources/eu-32024l2881-nl-original.md) | VERIFIED | EXTRACTED | 208 |
+| [Commission Delegated Regulation (EU) 2025/2150, Dutch Official Journal original (not consolidated)](sources/eu-32025r2150-nl-original.md) | VERIFIED | EXTRACTED | 5 |
+| [Commission Delegated Regulation (EU) 2025/2152, Dutch Official Journal original (not consolidated)](sources/eu-32025r2152-nl-original.md) | VERIFIED | EXTRACTED | 5 |
+| [Commission Implementing Decision (EU) 2026/284, Dutch Official Journal original (not consolidated)](sources/eu-32026d0284-nl-original.md) | VERIFIED | EXTRACTED | 7 |
+| [Commission Delegated Regulation (EU) 2026/331, Dutch Official Journal original (not consolidated)](sources/eu-32026r0331-nl-original.md) | VERIFIED | EXTRACTED | 27 |
+| [Commission Delegated Regulation (EU) 2026/557, Dutch Official Journal original (not consolidated)](sources/eu-32026r0557-nl-original.md) | VERIFIED | EXTRACTED | 59 |
+| [Commission Delegated Regulation (EU) 2026/1310, Dutch Official Journal original (not consolidated)](sources/eu-32026r1310-nl-original.md) | VERIFIED | EXTRACTED | 91 |
 | [Directive (EU) 2019/882 on the accessibility requirements for products and services (European Accessibility Act), Dutch text as published; annex I holds the requirements](sources/eu-accessibility-act-directive-2019-882.md) | VERIFIED | EXTRACTED | 86 |
 | [Regulation (EU) 2024/1689 (AI Act), Dutch consolidated text of 27 July 2026](sources/eu-ai-act-regulation-2024-1689.md) | VERIFIED | EXTRACTED | 227 |
 | [Directive (EU) 2023/2668 amending Directive 2009/148/EC on the protection of workers from asbestos at work, Dutch Official Journal original](sources/eu-asbestos-directive-2023-2668.md) | VERIFIED | EXTRACTED | 26 |
@@ -624,6 +642,11 @@ Sources: 1348. Passage ranges: 165304.
 | [Regulation (EU) 2024/573, fluorinated greenhouse gases, Dutch consolidated text of 20 February 2024](sources/eu-f-gas-regulation-2024-573.md) | VERIFIED | EXTRACTED | 354 |
 | [Commission Implementing Regulation (EU) 2015/2067 establishing minimum requirements and the conditions for mutual recognition for the certification of natural persons and companies working on stationary refrigeration, air conditioning and heat pump equipment and refrigeration units of refrigerated trucks and trailers containing fluorinated greenhouse gases, as published in the Official Journal (Dutch)](sources/eu-fgas-certification-implementing-regulation-2015-2067.md) | SUPERSEDED | EXTRACTED | 36 |
 | [Commission Implementing Regulation (EU) 2024/2215 establishing, pursuant to Regulation (EU) 2024/573, minimum requirements for certification of natural persons and undertakings for stationary refrigeration, air conditioning and heat pump equipment and other equipment containing fluorinated greenhouse gases or their alternatives, and repealing Implementing Regulation (EU) 2015/2067, as published in the Official Journal (Dutch)](sources/eu-fgas-certification-implementing-regulation-2024-2215.md) | VERIFIED | EXTRACTED | 25 |
+| [Commission Implementing Regulation (EU) 2024/2174, Dutch Official Journal original (not consolidated)](sources/eu-fgas-implementing-regulation-2024-2174.md) | VERIFIED | EXTRACTED | 31 |
+| [Commission Implementing Regulation (EU) 2024/2473, Dutch Official Journal original (not consolidated)](sources/eu-fgas-implementing-regulation-2024-2473.md) | VERIFIED | EXTRACTED | 33 |
+| [Commission Implementing Regulation (EU) 2026/1975, Dutch Official Journal original (not consolidated)](sources/eu-fgas-implementing-regulation-2026-1975.md) | VERIFIED | EXTRACTED | 4 |
+| [Commission Implementing Regulation (EU) 2026/2486, Dutch Official Journal original (not consolidated)](sources/eu-fgas-implementing-regulation-2026-2486.md) | VERIFIED | EXTRACTED | 4 |
+| [Commission Implementing Regulation (EU) 2026/286, Dutch Official Journal original (not consolidated)](sources/eu-fgas-implementing-regulation-2026-286.md) | VERIFIED | EXTRACTED | 4 |
 | [Regulation (EU) 2024/1309 of the European Parliament and of the Council of 29 April 2024 on measures to reduce the cost of deploying gigabit electronic communications networks (Gigabit Infrastructure Act), as published in the Official Journal (Dutch)](sources/eu-gigabit-infrastructure-act-2024-1309.md) | VERIFIED | EXTRACTED | 84 |
 | [Regulation (EU) 2023/988 on general product safety (GPSR), Dutch text as published; applies from 13 December 2024 and repeals Directive 2001/95/EC](sources/eu-gpsr-regulation-2023-988.md) | VERIFIED | EXTRACTED | 176 |
 | [Directive 2006/42/EC, machinery, Dutch consolidated text of 30 May 2026](sources/eu-machinery-directive-2006-42.md) | VERIFIED | EXTRACTED | 223 |
