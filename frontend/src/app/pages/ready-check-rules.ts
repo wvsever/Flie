@@ -47,10 +47,12 @@ export type ReadyCode =
   | 'permit-ended'
   // An own worker planned on a site outside Belgium with no Belgian A1 that day (BC28, ADR 0048).
   | 'a1-abroad'
-  // A new engagement with no welcome recorded (BC44, ADR 0065); for an agency engagement, its
-  // workstation sheet not recorded, and health surveillance recorded as unknown.
+  // A new engagement with no welcome recorded (BC44, ADR 0065); for an agency engagement, no
+  // workstation sheet and no answer on health surveillance (a question, since the sheet is due
+  // only for a post with compulsory health surveillance), and health surveillance recorded as
+  // unknown (ADR 0065 amendment of 15 December 2026).
   | 'welcome-missing'
-  | 'sheet-missing'
+  | 'sheet-unknown'
   | 'health-surveillance-unknown';
 
 export interface ReadyItem {
@@ -385,8 +387,12 @@ function safetyItems(
 
 /**
  * A newcomer without a welcome recorded (BC44, ADR 0065): one gap, advice only. For an agency
- * engagement read by an administrator, the workstation sheet not recorded is a gap too, and
- * health surveillance recorded as unknown stays an open question. Nothing is held.
+ * engagement read by an administrator, the workstation sheet is drawn up "voor elke uitzendkracht
+ * die tewerkgesteld wordt op een werkpost of functie waarvoor gezondheidstoezicht verplicht is"
+ * (Codex art. X.2-3, § 2; amendment of 15 December 2026), so its absence is a question, not a
+ * gap: with no sheet recorded, whether health surveillance applies is not known either, and a
+ * sheet recorded with health surveillance unknown keeps that question open. A sheet recorded
+ * with yes or no raises nothing. Nothing is held.
  */
 function welcomeItems(workerId: string, name: string, inputs: ReadyInputs): ReadyItem[] {
   const entry = inputs.welcome?.find((each) => each.workerId === workerId);
@@ -395,7 +401,7 @@ function welcomeItems(workerId: string, name: string, inputs: ReadyInputs): Read
   const items: ReadyItem[] = [];
   if (entry.record === null) items.push({ ...base, kind: 'gap', code: 'welcome-missing' });
   if (entry.agency && entry.sheet === null)
-    items.push({ ...base, kind: 'gap', code: 'sheet-missing' });
+    items.push({ ...base, kind: 'unknown', code: 'sheet-unknown' });
   if (entry.agency && entry.sheet?.healthSurveillance === 'unknown')
     items.push({ ...base, kind: 'unknown', code: 'health-surveillance-unknown' });
   return items;

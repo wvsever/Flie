@@ -24,9 +24,11 @@ import {
 /**
  * Notes on the Plan page from the hours the company's work rules state (BC41, ADR 0063). Worked
  * out in the browser: a shift on a day the work rules leave out, starting before or ending after
- * the daily window, a day above the daily maximum and a week above the weekly maximum. Advice
- * only: the plan still publishes, and Flie judges no work rules and decides no derogation. With
- * no hours entered for the week, nothing is shown.
+ * the daily window, a day above the daily maximum and a week above the weekly maximum, with the
+ * next step (arts. 11 and 12, or the art. 14 notice for a temporary change under a derogation, an
+ * unreviewed reading) and, beside a Saturday note, BC22's 1960 Act Saturday note. Advice only:
+ * the plan still publishes, and Flie judges no work rules and decides no derogation. With no
+ * hours entered for the week, nothing is shown.
  */
 @Component({
   selector: 'flie-plan-work-rules',
@@ -47,6 +49,10 @@ import {
             }
           </ul>
           <p class="small">{{ i18n.t('planWorkRules.next') }}</p>
+          <p class="muted small">{{ i18n.t('planWorkRules.temporary') }}</p>
+          @if (saturday()) {
+            <p class="small" data-saturday-note>{{ i18n.t('workingTime.next.saturday') }}</p>
+          }
         }
         <p class="muted small">{{ i18n.t('planWorkRules.reminder') }}</p>
         <p class="muted small">
@@ -67,8 +73,19 @@ export class PlanWorkRules implements OnInit {
 
   protected readonly shown = computed(() => hoursInWeek(this.values(), this.week()));
 
+  private readonly notes = computed(() => planWeekNotes(this.values(), this.week(), this.shifts()));
+
+  /**
+   * A shift on a Saturday the work rules leave out: BC22's Saturday note beside it, with what the
+   * Act of 6 April 1960 says on the notice and the work rules (owner decision of 8 December 2026,
+   * D-470ba215, checklist item 188; ADR 0063 amendment of 15 December 2026).
+   */
+  protected readonly saturday = computed(() =>
+    this.notes().some((note) => note.kind === 'day' && isoWeekday(note.date) === 6),
+  );
+
   protected readonly lines = computed(() =>
-    planWeekNotes(this.values(), this.week(), this.shifts()).map((note, index) => ({
+    this.notes().map((note, index) => ({
       key: `${note.kind}-${String(index)}`,
       kind: note.kind,
       text: this.text(note),

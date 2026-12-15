@@ -43,6 +43,14 @@ test('an administrator records the work rules’ hours and the plan checks again
   await expect(section).toBeVisible();
   await expect(section).toContainText('Act of 6 April 1960 (art. 5, third paragraph)');
   await expect(section.getByRole('button')).toHaveCount(0);
+  // Notes, when the week has any, name the art. 14 route as a reading not yet reviewed; a
+  // Saturday outside the work rules adds BC22's Saturday note with the 1960 Act.
+  if ((await section.locator('[data-note]').count()) > 0)
+    await expect(section).toContainText('A reading not yet reviewed (Work Rules Act art. 14)');
+  if ((await section.locator('[data-note="day"]').filter({ hasText: 'Saturday' }).count()) > 0)
+    await expect(section.locator('[data-saturday-note]')).toContainText(
+      'royal decree of 30 May 1960, art. 2',
+    );
 
   // Removing the hours takes every note off the plan.
   await page.goto('/settings/work-rules');

@@ -76,7 +76,22 @@ describe('PlanWorkRules (BC41)', () => {
     expect(text).toContain('this week: 53:30 h planned, above 45 h');
     expect(text).toContain('needs a work-rules change (Work Rules Act arts. 11 and 12)');
     expect(text).toContain('Act of 6 April 1960 (art. 5, third paragraph)');
+    // The art. 14 route for a temporary change under a derogation, as an unreviewed reading.
+    expect(text).toContain('A reading not yet reviewed (Work Rules Act art. 14)');
+    expect(text).toContain('at least 24 hours ahead by a dated and signed notice');
+    // Beside the Saturday note, BC22's Saturday note with the 1960 Act (owner decision, item 188).
+    const saturday = root.querySelector('[data-saturday-note]');
+    expect(saturday?.textContent).toContain('royal decree of 30 May 1960, art. 2');
+    expect(saturday?.textContent).toContain(
+      'An employer without work rules available at the place of the works cannot rely on these derogations',
+    );
     expect(root.querySelector('button')).toBeNull();
+  });
+
+  it('shows the Saturday note only beside a Saturday outside the work rules', async () => {
+    const root = await open([stated], [shift('2026-12-08', '05:30', '14:00')]);
+    expect(root.querySelector('[data-note="early"]')).not.toBeNull();
+    expect(root.querySelector('[data-saturday-note]')).toBeNull();
   });
 
   it('says the week fits, and shows nothing when no hours are entered or they are cleared', async () => {

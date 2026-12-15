@@ -548,9 +548,11 @@ describe('the welcome of a new worker (BC44, ADR 0065)', () => {
   });
 
   it('asks an administrator for an agency worker’s sheet and keeps health surveillance unknown', () => {
+    // No sheet and no answer on health surveillance: a question, not a gap (Codex art. X.2-3,
+    // § 2: a sheet for a post with compulsory health surveillance).
     expect(codes([entry({ agency: true, sheet: null })])).toEqual([
       ['gap', 'welcome-missing'],
-      ['gap', 'sheet-missing'],
+      ['unknown', 'sheet-unknown'],
     ]);
     const sheet = {
       sheetNumber: 'SYNTH-WS-1',
@@ -565,6 +567,16 @@ describe('the welcome of a new worker (BC44, ADR 0065)', () => {
     expect(codes([entry({ agency: true, sheet: { ...sheet, healthSurveillance: 'no' } })])).toEqual(
       [['gap', 'welcome-missing']],
     );
+    expect(
+      codes([entry({ agency: true, sheet: { ...sheet, healthSurveillance: 'yes' } })]),
+    ).toEqual([['gap', 'welcome-missing']]);
+    // Never a gap about the sheet, whatever is recorded.
+    for (const health of ['yes', 'no', 'unknown'] as const)
+      expect(
+        codes([entry({ agency: true, sheet: { ...sheet, healthSurveillance: health } })]).some(
+          ([kind, code]) => kind === 'gap' && code !== 'welcome-missing',
+        ),
+      ).toBe(false);
     // A supervisor's answer has no sheet: nothing about it is shown.
     expect(codes([entry({ agency: true })])).toEqual([['gap', 'welcome-missing']]);
   });
