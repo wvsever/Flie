@@ -45,6 +45,26 @@ def mode_of(r, as_of=AS_OF, domain="construction"):
 
 
 class Modes(unittest.TestCase):
+    def test_temporally_stale_adverse_assessment_does_not_disappear(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = pathlib.Path(temp) / quality.ASSESSMENTS
+            path.mkdir(parents=True)
+            a = {"asOf":"2026-12-13","dimensions":{"correctness":{"value":"INCORRECT"}}}
+            (path / "qa-example.json").write_text(json.dumps(a))
+            entry = {"id":"qa-example","asOf":"2026-12-13",
+                     "staleReasons":["TEMPORAL_COVERAGE_UNKNOWN"],
+                     "temporalValidity":{"reasons":["TEMPORAL_COVERAGE_UNKNOWN"],
+                                         "reviewCompletedOn":"2026-12-13"}}
+            negatives = retrieval._negatives(temp, {"assessments":[entry]}, AS_OF)
+            self.assertEqual(len(negatives),1)
+            self.assertEqual(mode_of(row(negativeAssessments=negatives)), "RESTRICTED")
+            entry["staleReasons"].append("PROPOSITION_DIGEST_CHANGED")
+            self.assertEqual(retrieval._negatives(temp, {"assessments":[entry]}, AS_OF), [])
+            entry["staleReasons"] = ["REVIEW_AFTER_PROJECTION_DATE"]
+            entry["temporalValidity"] = {"reasons":["REVIEW_AFTER_PROJECTION_DATE"],
+                                         "reviewCompletedOn":"2026-12-15"}
+            self.assertEqual(retrieval._negatives(temp, {"assessments":[entry]}, AS_OF), [])
+
     def test_verified_in_force_record_is_actionable_but_applicability_stays_open(self):
         m, reasons, force, basis = retrieval.mode(row(), AS_OF, "construction")
         self.assertEqual((m, force, basis), ("ACTIONABLE", "IN_FORCE", "legalValidity"))
