@@ -216,7 +216,7 @@ class RequestHealthTest(Fixture):
             self.assertEqual(report["currentRequestIds"], 2)
             self.assertEqual(report["currentAnsweredIds"], 1)
             self.assertEqual(report["currentUnansweredIds"], 1)
-            self.assertEqual(report["unansweredByLane"], {"read-only": 0, "serialized": 1})
+            self.assertEqual(report["unansweredByLane"], {"read-only": 0, "serialized": 1, "publication": 0})
             self.assertEqual(report["unansweredOver15Minutes"], 1)
             self.assertEqual(report["responseStatuses"]["INVALID"], 1)
             self.assertEqual(report["executorErrorRate"], 0)
@@ -317,11 +317,11 @@ class PendingLaneRoutingTest(Fixture):
         with mock.patch.object(cli, "ROOT", self.seed), mock.patch.object(cli, "executor", return_value=ex), \
                 mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
             self.assertEqual(cli.main(["pending", "--branch", branch]), 0)
-            self.assertEqual(output.read_text(), "pending=3\nread_only=2\nserialized=1\n")
+            self.assertEqual(output.read_text(), "pending=3\nread_only=2\nserialized=1\npublication=0\n")
             self.assertEqual(cli.main(["--lane", "read-only", "process", "--branch", branch]), 0)
             output.write_text("")
             self.assertEqual(cli.main(["pending", "--branch", branch]), 0)
-            self.assertEqual(output.read_text(), "pending=1\nread_only=0\nserialized=1\n")
+            self.assertEqual(output.read_text(), "pending=1\nread_only=0\nserialized=1\npublication=0\n")
         for body in (first, second):
             response = json.loads(ex.store.read(remote.response_path(body["requestId"])))
             self.assertEqual(response["requestId"], body["requestId"])
@@ -345,12 +345,12 @@ class PendingLaneRoutingTest(Fixture):
             for lane, expected in (("all", 2), ("read-only", 1), ("serialized", 1)):
                 output.write_text("")
                 self.assertEqual(cli.main(["--lane", lane, "pending", "--branch", branch]), 0)
-                self.assertEqual(output.read_text(), f"pending={expected}\nread_only=1\nserialized=1\n")
+                self.assertEqual(output.read_text(), f"pending={expected}\nread_only=1\nserialized=1\npublication=0\n")
 
             # A read-only-only push should not queue a serialized job; an empty branch queues neither.
             for session, bodies, expected in ((SESSION_B, [self.request("metrics.report", {}, SESSION_B)],
-                                                "pending=1\nread_only=1\nserialized=0\n"),
-                                               ("empty-session", [], "pending=0\nread_only=0\nserialized=0\n")):
+                                                "pending=1\nread_only=1\nserialized=0\npublication=0\n"),
+                                               ("empty-session", [], "pending=0\nread_only=0\nserialized=0\npublication=0\n")):
                 other = remote.REQUEST_PREFIX + session
                 git(self.seed, "checkout", "-b", other, "main")
                 for body in bodies:
@@ -361,6 +361,52 @@ class PendingLaneRoutingTest(Fixture):
                 output.write_text("")
                 self.assertEqual(cli.main(["pending", "--branch", other]), 0)
                 self.assertEqual(output.read_text(), expected)
+
+
+class PublicationLaneTest(Fixture):
+    def test_publications_are_not_executed_by_claim_writer(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch)
+        publish = self.request("publish.prepare", {})
+        claim = self.request("claims.claim", {})
+        for body in (publish, claim):
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "mixed publication and claim")
+        git(self.seed, "push", "origin", branch)
+        ex = self.runner()
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex):
+            self.assertEqual(cli.main(["--lane", "serialized", "sweep"]), 0)
+            self.assertTrue(ex.store.exists(remote.response_path(claim["requestId"])))
+            self.assertFalse(ex.store.exists(remote.response_path(publish["requestId"])))
+            self.assertEqual(cli.main(["--lane", "publication", "sweep"]), 0)
+            self.assertTrue(ex.store.exists(remote.response_path(publish["requestId"])))
+
+    def test_publication_waits_for_durable_submission_response(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch)
+        submit = self.request("submit.result", {})
+        publish = self.request("publish.prepare", {"submissionRequestIds": [submit["requestId"]]})
+        for body in (publish, submit):
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "dependent publication")
+        git(self.seed, "push", "origin", branch)
+        ex = self.runner()
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex):
+            self.assertEqual(cli.main(["--lane", "publication", "sweep"]), 0)
+            self.assertFalse(ex.store.exists(remote.response_path(publish["requestId"])))
+            self.assertEqual(cli.main(["--lane", "serialized", "sweep"]), 0)
+            self.assertTrue(ex.store.exists(remote.response_path(submit["requestId"])))
+            self.assertEqual(cli.main(["--lane", "publication", "sweep"]), 0)
+            response = json.loads(ex.store.read(remote.response_path(publish["requestId"])))
+            self.assertEqual(response["status"], "NOT_FOUND")
 
 
 class RequestValidationTest(Fixture):

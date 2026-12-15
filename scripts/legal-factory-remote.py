@@ -114,6 +114,38 @@ def answered_ids(ex):
     return {name[:-5] for name in ex.store.names("responses") if name.endswith(".json")}
 
 
+def request_dependencies(raw):
+    """Only explicit protocol request references, not arbitrary IDs embedded in legal results."""
+    try:
+        p = json.loads(raw).get("parameters", {})
+        if not isinstance(p, dict):
+            return set()
+        values = [p.get("queueRequestId"), p.get("publicationRequestId")]
+        if isinstance(p.get("submissionRequestIds"), list):
+            values.extend(p["submissionRequestIds"])
+        return {v for v in values if isinstance(v, str) and remote.REQUEST_ID.fullmatch(v)}
+    except (ValueError, AttributeError):
+        return set()
+
+
+def dependency_order(rows):
+    """Stable topological ordering for dependencies submitted together. Cycles retain the normal refusal
+    behaviour rather than creating a permanently deferred request."""
+    ids = {path.rsplit("/", 1)[1][:-5] for _, path, _ in rows}
+    remaining = list(rows)
+    completed = set()
+    ordered = []
+    while remaining:
+        for i, row in enumerate(remaining):
+            if (request_dependencies(row[2]) & ids) <= completed:
+                ordered.append(remaining.pop(i))
+                completed.add(row[1].rsplit("/", 1)[1][:-5])
+                break
+        else:
+            return ordered + remaining, {row[1].rsplit("/", 1)[1][:-5] for row in remaining}
+    return ordered, set()
+
+
 def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, statuses=None):
     if not branch.startswith(remote.REQUEST_PREFIX):
         raise SystemExit(f"{branch} is not a request branch ({remote.REQUEST_PREFIX}<session>)")
@@ -122,16 +154,29 @@ def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, stat
         raise SystemExit(f"bad session in branch name {branch}")
     pending = requests_at(commit, answered_ids(ex) if answered is None else answered)
     if lane == "serialized" and any(remote.lane_of(raw) == "serialized" for _, _, raw in pending):
-        # A state-changing request may name an earlier read-only request of the same branch (queueRequestId of a
-        # queue.build, packages.define or improvement.plan). Answer the branch's requests in createdAt order in one
-        # pass, as before the lanes existed, so it never runs before the response it reads; a read-only request the
-        # read-only job answers first is skipped here (write-once).
-        lane = "all"
+        # Retain the old fallback for dependent reads, but never execute publications under this writer group.
+        lane = "core"
+    pending, cycles = dependency_order(pending)
+    pending_ids = {path.rsplit("/", 1)[1][:-5] for _, path, _ in pending}
     problem = branch_problem(commit, main_ref) if pending else None
     count = 0
     for _, path, raw in pending:
         name = path.rsplit("/", 1)[1]
-        response = ex.answer(raw, name, session, commit, problem, lane=lane)
+        kind = remote.lane_of(raw)
+        if lane == "core" and kind == "publication":
+            continue
+        if lane not in ("all", "core") and lane != kind:
+            continue
+        if kind == "publication":
+            # Other lanes may have staged an immutable submission since this sweep's initial snapshot.
+            ex.store.refresh()
+        dependencies = request_dependencies(raw) & pending_ids
+        if name[:-5] not in cycles and not problem and dependencies:
+            ex.store.refresh()
+            if any(not ex.store.exists(remote.response_path(rid)) for rid in dependencies):
+                print(f"{name[:-5]}: deferred until its pending request dependencies are answered")
+                continue
+        response = ex.answer(raw, name, session, commit, problem, lane="all")
         if response is None:
             continue
         count += 1
@@ -236,8 +281,8 @@ def cmd_sweep(args):
         if failed or skipped or sum(statuses.values()) == before:
             break
     expired = 0
-    if args.lane == "read-only":
-        print(f"{len(heads)} request branch(es) swept in the read-only lane")
+    if args.lane in ("read-only", "publication"):
+        print(f"{len(heads)} request branch(es) swept in the {args.lane} lane")
         step_summary("Factory sweep", {"lane": args.lane, "branches": len(seen), "passes": passes, "skippedBranches": skipped,
                                       "failedBranches": failed, "responsesWritten": sum(statuses.values()),
                                       "responseStatuses": dict(statuses), "seconds": round(time.monotonic() - started, 2)})
@@ -265,15 +310,17 @@ def cmd_pending(args):
     store = Store(ROOT, args.remote, remote.RESPONSE_BRANCH)
     answered = {name[:-5] for name in store.names("responses") if name.endswith(".json")}
     heads = selected_heads(args)
-    counts = {"read-only": 0, "serialized": 0}
+    counts = {"read-only": 0, "serialized": 0, "publication": 0}
     for sha, _ in heads:
         for _, _, raw in requests_at(sha, answered):
             counts[remote.lane_of(raw)] += 1
-    pending = sum(counts.values()) if args.lane == "all" else counts[args.lane]
+    pending = (sum(counts.values()) if args.lane == "all" else
+               counts["read-only"] + counts["serialized"] if args.lane == "core" else counts[args.lane])
     print(f"{pending} unanswered {args.lane} request(s) on {len(heads)} branch(es)")
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-            out.write(f"pending={pending}\nread_only={counts['read-only']}\nserialized={counts['serialized']}\n")
+            out.write(f"pending={pending}\nread_only={counts['read-only']}\nserialized={counts['serialized']}\n"
+                      f"publication={counts['publication']}\n")
     return 0
 
 
@@ -341,6 +388,7 @@ def health_report(args, now=None):
                 responses.setdefault(words[1], (int(published), words[2]))
     outcomes = collections.Counter(status for _, status in responses.values())
     durations, delays, queue_delays = [], [], []
+    by_operation = collections.defaultdict(list)
     unavailable = 0
     mismatches = 0
     sample = sorted(responses.items(), key=lambda row: (-row[1][0], row[0]))[:args.sample_limit]
@@ -354,6 +402,7 @@ def health_report(args, now=None):
             started, completed = timestamp(execution["startedAt"]), timestamp(execution["completedAt"])
             if started is not None and completed is not None and started <= completed:
                 durations.append(completed - started)
+                by_operation[response.get("operation") or "invalid"].append(completed - started)
             commit = execution.get("requestCommit")
             if not isinstance(commit, str) or not re.fullmatch(r"[a-f0-9]{40}", commit):
                 unavailable += 1
@@ -382,12 +431,14 @@ def health_report(args, now=None):
             "windowHours": args.hours, "requestBranches": len(heads), "currentRequestIds": len(occurrences),
             "currentAnsweredIds": len(set(occurrences) & answered), "currentUnansweredIds": len(unanswered),
             "duplicateRequestIds": sorted(key for key, count in occurrences.items() if count > 1),
-            "unansweredByLane": {lane: counts[lane] for lane in ("read-only", "serialized")},
+            "unansweredByLane": {lane: counts[lane] for lane in ("read-only", "serialized", "publication")},
             "unansweredAgeSeconds": percentiles([row["ageSeconds"] for row in aged]),
             "unansweredUnknownAge": unknown_age,
             "unansweredOver15Minutes": sum(row["ageSeconds"] >= 900 for row in aged),
             "oldestUnanswered": aged[:20], "recentResponses": len(responses),
             "responsesPerHour": round(len(responses) / args.hours, 2),
+            "responsesPerMinute": round(len(responses) / (args.hours * 60), 3),
+            "executionSecondsByOperation": {op: percentiles(times) for op, times in sorted(by_operation.items())},
             "responseStatuses": {status: outcomes[status] for status in sorted(statuses)},
             "executorErrorRate": round(outcomes["ERROR"] / len(responses), 6) if responses else None,
             "nonOkResponseRate": round((len(responses) - outcomes["OK"]) / len(responses), 6) if responses else None,

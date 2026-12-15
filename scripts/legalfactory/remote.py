@@ -1354,6 +1354,8 @@ def op_submit_result(ex, request, given):
                 raise Refusal("FAILED", "PROPOSITION_INVALID", f"{pid}: " + "; ".join(problems)[:1500],
                               {"id": pid, "problems": problems})
             files[f"/submissions/{request['requestId']}/propositions/{pid}.json"] = pretty(prop)
+    # Long evidence validation must not turn a once-live fence into a valid late submission.
+    ex.require_live_claim(request, result["packageId"], p["fence"], role)
     files[f"/submissions/{request['requestId']}/result.json"] = data  # staged in the response's write-once commit
     files[f"/staged-names/{name}"] = request["requestId"].encode()  # a concurrent duplicate collides here
     return {"resultFile": name, "phase": phase, "packageId": result["packageId"],
@@ -1605,6 +1607,10 @@ def op_publish_prepare(ex, request, given):
         title = p.get("title") or f"Legal factory: publish {len(staged)} remote result(s)"
         message = (f"{title}\n\nPublished by the remote factory executor for request {request['requestId']}.\n"
                    f"Submissions: {', '.join(p['submissionRequestIds'])}\nSessions: {', '.join(sessions)}\n")
+        # Validation is bound to the exact main tree. Retry the original request rather than
+        # publishing a branch validated against a superseded tree.
+        if remote_branch_tip(ex, ex.main_ref) != main_commit:
+            raise claims.LedgerError("main advanced during publication checks; retry the same request")
         commit = commit_and_push(ex, wt, branch, message, changed)
     body = (f"Remote factory publication {request['requestId']} on main {main_commit[:12]}.\n\n"
             + "\n".join(f"- `{name}` (submission {rid})" for rid, name, _, _ in staged)
@@ -1674,6 +1680,8 @@ def op_publish_sync(ex, request, given):
             ex.git("commit", "--quiet", "--no-verify", "-m", "Regenerate the proposition navigation index", cwd=wt)
         after = ex.git("rev-parse", "HEAD", cwd=wt)
         if after != before:
+            if remote_branch_tip(ex, ex.main_ref) != ex.git("rev-parse", base_ref, cwd=wt):
+                raise claims.LedgerError("main advanced during publication sync; retry the same request")
             pushed = subprocess.run(["git", "push", "--quiet", ex.remote, f"HEAD:refs/heads/{branch}"], cwd=wt,
                                     capture_output=True, env=git_env())
             if pushed.returncode:
@@ -1776,6 +1784,14 @@ def op_retrieval_query(ex, request, given):
 
 # ---- allowlist ----------------------------------------------------------------------------------------------------
 
+def op_executor_report(ex, request, given):
+    p = params(given, optional={"hours": integer(1, 168), "sampleLimit": integer(1, 200)})
+    run = ex.tools.run("legal-factory-remote.py", "--remote", ex.remote, "--main", ex.main_ref, "report",
+                       "--hours", str(p.get("hours", 6)), "--sample-limit", str(p.get("sampleLimit", 100)))
+    report = json.loads(tool_output(run, "executor report"))
+    return report, {"executor-report.json": pretty(report)}
+
+
 OPERATIONS = {
     "queue.build": (op_queue_build, "build the deterministic review queue"),
     "packages.find": (op_packages_find, "find packages by proposition, register, priority, batch or open finding"),
@@ -1805,6 +1821,7 @@ OPERATIONS = {
     "publish.prepare": (op_publish_prepare, "build, check and push a pull-request branch from staged submissions"),
     "publish.sync": (op_publish_sync, "merge the latest main into a publication branch and re-run the checks"),
     "metrics.report": (op_metrics, "readiness, coverage, findings and progress metrics"),
+    "executor.report": (op_executor_report, "durable executor backlog, latency and operation throughput"),
     "validate.schema": (op_validate_schema, "proposition contract check with structured diagnostics"),
     "validate.evidence": (op_validate_evidence, "per-evidence source, passage, quotation and date diagnostics"),
     "validate.proposition": (op_validate_proposition, "schema, evidence and graph diagnostics for 1 to 200 records"),
@@ -1814,12 +1831,14 @@ OPERATIONS = {
     "retrieval.query": (op_retrieval_query, "LR7 retrieval: propositions by domain, mode, date, actor and quality"),
 }
 
-# Operations that change shared state run one at a time in the serialized lane; every other operation only reads
-# main, the ledger snapshot or stored responses, and may run concurrently in the read-only lane.
+# Claim/submission transitions share a single writer. Publications read immutable accepted submissions and
+# write distinct publication branches; a separate single-writer group protects publication markers/replay.
+# Never run an all-lane worker concurrently with these two writer groups.
+PUBLICATION = frozenset({"publish.prepare", "publish.sync"})
 SERIALIZED = frozenset({"claims.claim", "claims.renew", "claims.release", "claims.complete", "claims.expire",
-                        "submit.result", "publish.prepare", "publish.sync"})
-READ_ONLY = frozenset(OPERATIONS) - SERIALIZED
-LANES = ("all", "read-only", "serialized")
+                        "submit.result"})
+READ_ONLY = frozenset(OPERATIONS) - SERIALIZED - PUBLICATION
+LANES = ("all", "read-only", "serialized", "publication", "core")
 
 
 def lane_of(raw):
@@ -1829,4 +1848,9 @@ def lane_of(raw):
         operation = json.loads(raw).get("operation") if len(raw) <= MAX_REQUEST_BYTES else None
     except (ValueError, AttributeError, UnicodeDecodeError):
         operation = None
-    return "serialized" if isinstance(operation, str) and operation in SERIALIZED else "read-only"
+    if isinstance(operation, str):
+        if operation in PUBLICATION:
+            return "publication"
+        if operation in SERIALIZED:
+            return "serialized"
+    return "read-only"
