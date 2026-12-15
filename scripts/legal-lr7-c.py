@@ -61,7 +61,7 @@ def reconcile(inventory, projection, cohort, read_record=None, priorities=PRIORI
         values = {**q["dimensions"], **{"productRelevance/" + d: q["productRelevance"][d] for d in domains}}
         refs = q["assessmentReferences"]
         current_assessments = [a for a in q["assessments"]
-                               if not a["staleReasons"] and a["asOf"] == projection["asOf"]]
+                               if quality.assessment_current(a, projection["asOf"])]
         missing = [k for k in required if not refs.get(k)]
         unknown = [k for k in required if values[k] in ("UNKNOWN", "UNVERIFIED")]
         findings, details, dispositions, unread = [], [], [], set()
