@@ -53,6 +53,7 @@ INFRA_STEPS = {
     "Restore the formatter and type-checker caches", "Find the Playwright version", "Restore the Playwright browsers",
     "Install Chromium for browser tests", "Run npx playwright install --with-deps chromium",
     "Ensure PDF text extractor is available", "Restore the pdftotext extraction cache",
+    "Restore content-addressed formatting cache",
 }
 INFRA_STEP_PREFIXES = ("Run actions/checkout@", "Run actions/setup-node@", "Run actions/cache@",
                        "Run actions/cache/restore@", "Post ")
@@ -64,6 +65,9 @@ DECISIONS = []  # (number, state, reason) of this sweep, for the job summary
 sleep = time.sleep
 monotonic = time.monotonic
 POLL_SECONDS = 20
+# Prefiling can overlap a slow Factory executor, but a fast executor completes against the old main and
+# causes another sync plus stale CI. Default to one current-base sync per selected publication.
+SPECULATIVE_SYNC = os.environ.get("SPECULATIVE_SYNC", "").lower() == "true"
 RECONCILE_SECONDS = 24 * 60  # leave time for checkout, token creation, summary and follow-up
 
 
@@ -442,7 +446,8 @@ def factory_sync(pr, publication, base, enabled):
         api("PUT", f"/contents/{path}", {"message": f"Merge queue: publish.sync for {publication}",
                                          "content": base64.b64encode(body).decode(), "branch": FACTORY_BRANCH})
         # Pushes made with the workflow token start no workflow; dispatch the Factory sweep.
-        api("POST", f"/actions/workflows/{FACTORY_WORKFLOW}/dispatches", {"ref": "main"})
+        api("POST", f"/actions/workflows/{FACTORY_WORKFLOW}/dispatches",
+            {"ref": "main", "inputs": {"mode": "serialized"}})
         return True
     age = now() - parse_time(json.loads(filed)["createdAt"])
     minutes = int(age.total_seconds() // 60)
@@ -456,7 +461,8 @@ def factory_sync(pr, publication, base, enabled):
             and not factory_recently_started()):
         # Recover a lost or failed Factory run, at most once per FACTORY_RETRY_MINUTES; the request is answered once.
         notice(f"#{pr['number']}: re-dispatching the Factory request workflow for {rid}")
-        api("POST", f"/actions/workflows/{FACTORY_WORKFLOW}/dispatches", {"ref": "main"})
+        api("POST", f"/actions/workflows/{FACTORY_WORKFLOW}/dispatches",
+            {"ref": "main", "inputs": {"mode": "serialized"}})
     return True
 
 
@@ -824,8 +830,8 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
                 pr = api("GET", f"/pulls/{number}")
                 if not candidates([pr]):
                     break
-                key = (pr["head"]["sha"], main_sha())
-                if key not in attempted:
+                key = (pr["head"]["sha"], main_sha()) if SPECULATIVE_SYNC else None
+                if SPECULATIVE_SYNC and key not in attempted:
                     try:
                         prefile_next(pr, progress["ordered"], prefiles)
                     except Exception as error:  # noqa: BLE001 - speculation cannot block the head
