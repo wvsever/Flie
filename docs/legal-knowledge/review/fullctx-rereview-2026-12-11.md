@@ -127,6 +127,7 @@ From 12 December 2026 the same method covers the 503 other factory-ready P0 reco
 | Wave | Packages | Records | Records with a MAJOR | Raised by both reviewers | After correction |
 |---|---:|---:|---:|---:|---|
 | 8 | 10 (accidents at work, PC 124 deposit notices, RSVZ withholding, presence-registration bill and decrees, recovery circulars, cleaning presence registration, temporary unemployment, Check in and out at work) | 100 | 5 (5.0%) | 0 | all 5 pass two blind re-reviews; 100 of 100 factory-ready |
+| 9 | 10 (posting of workers, PC 124 travel, stamps and worker-category agreements, Labour Act working time and maternity, flexi-jobs, construction self-employment criteria, camera surveillance and internet monitoring agreements, PC 124 working-time agreement of 2005) | 100 | 7 (7.0%) | 2 (lk-dd168b5d, lk-47edbfc0) | all 7, and one CORRECT-only minor record, pass two blind re-reviews; 100 of 100 factory-ready |
 
 ### Wave 8 defects
 
@@ -139,4 +140,18 @@ From 12 December 2026 the same method covers the 503 other factory-ready P0 reco
 | lk-c158fddb (bad-weather suspension) | CONDITIONS | Missed art. 51bis: no suspension before all compensatory rest days are granted | Condition and links added |
 
 All five miss another provision of the same or a linked instrument. The rate is lower than for PC 124 and withholding, as expected for records many of which already state their limits.
+
+### Wave 9 defects
+
+| Record | Code | Defect | Fix |
+|---|---|---|---|
+| lk-506b6c2c (posted workers' travel and lodging allowances) | EXCEPTIONS | Applied the travel-cost limit of art. 5 § 1 of the Act of 5 March 2002 for the whole posting; § 2 governs long-term postings after 12 (or 18) months | Limited to the first 12 or 18 months, long-term effect *unknown* |
+| lk-d3319921 (PC 124 fidelity-stamp base) | EXCEPTIONS | Missed art. 6 of the PC 124 flexi-jobs agreement of 15 October 2026: no stamp contributions for flexi-job workers | Exception added, binding effect *unknown* (open question Q-e694eb3e row 9) |
+| lk-dd168b5d (PC 124 travel scales A and B) | EXCEPTIONS | Applied scale B to everyone not travelling by rail; it covers only travel by own means, a company vehicle limits it to the pick-up point, and cyclists get the bicycle allowance | Condition and exception added |
+| lk-47edbfc0 (Labour Act art. 38bis, no work outside scheduled hours) | SCOPE, EXCEPTIONS | No scope: arts. 3 to 3quater exclude several groups from the section, and art. 11 of the flexi-job Act excludes variable-schedule flexi-jobs | Actor narrowed, two exceptions added |
+| lk-af0174e9 (Labour Act art. 42, pregnancy measures) | ACTOR | Named only the employer; for agency workers Codex art. X.2-9 puts the 1° and 3° measures on the user company | Actor and exception added |
+| lk-109ac083 (construction self-employment criteria) | EXCEPTIONS | Missed art. 337/1 § 3 of the Programme Act of 2006: family labour relations are outside the whole chapter | Exception added |
+| lk-06028ed3 (camera surveillance agreement no. 68) | SCOPE | Said the camera act does not apply to workplace cameras; its art. 3/1 applies both laws when one purpose is theft prevention | Limitation corrected |
+
+All seven miss another provision of the same or a linked instrument. A CORRECT disposition with only a minor finding (lk-946a6365, the stamp exemption is for EU-established employers only) was also corrected and re-reviewed.
 

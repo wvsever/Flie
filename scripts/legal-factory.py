@@ -410,6 +410,23 @@ def main(argv=None):
     s.add_argument("--ledger-at", help="explicit ledger observation timestamp")
     s.add_argument("--validate-evidence", action="store_true", help="run full evidence validation with external cache")
 
+    def cmd_source_coverage(args):
+        from legalfactory import sourcecoverage, quality
+        output = pathlib.Path(args.output).resolve()
+        quality.require(not output.is_relative_to(ROOT), "output must be outside repository")
+        output.mkdir(parents=True, exist_ok=True)
+        report = json.loads(pathlib.Path(args.projection).read_bytes())
+        quality.require(report["baseCommit"] == queue.base_commit(ROOT), "projection must bind to current checkout")
+        result = sourcecoverage.build(ROOT, report, cache_dir=output / "passage-cache")
+        for name, data in sourcecoverage.files(result).items():
+            (output / name).write_bytes(data)
+        print(sourcecoverage.markdown(result))
+        return 0
+
+    s = add("source-coverage", cmd_source_coverage, help="Known legal source and dependency coverage")
+    s.add_argument("--projection", required=True, help="LR7 quality-projection.json from current checkout")
+    s.add_argument("--output", required=True, help="directory outside repository")
+
     def cmd_retrieve(args):
         from legalfactory import retrieval
         meta, rows = retrieval.build(ROOT, args.as_of, not args.skip_evidence_validation)
