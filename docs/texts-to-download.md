@@ -557,3 +557,58 @@ Search the [FOD WASO agreement register](https://public-search.werk.belgie.be/) 
 ### Reconciliation exclusions and follow-up
 
 No new download entry for the already registered CLP Regulations 2024/2865 and 2025/2439, Flemish air-quality decree NUMAC 2026008291, PC 124 basic-safety binding decree NUMAC 2024200697, labour Act NUMAC 2026201467 or light-work decree of 19 April 2026. Rebind the relevant propositions to existing source passages where necessary. The RSVZ operational-date question is already on this checklist. Existing source context, unread passages, semantic duplicates, local scenario facts and generic requests for full amendment history are review tasks rather than automatically missing downloadable texts. Where a specific implementing or commencement instrument is not identified, establish its legal identity and existence first; preserve UNKNOWN if no instrument is verified. This is a targeted reconciliation of published findings, not a complete review of all research packages, pending PRs, or unmerged Factory responses.
+
+
+## Additional construction legislation coverage audit (15 December 2026, second pass)
+
+Compared the archive tree, source register and existing download checklist with [P1-004](legal-knowledge/research-results/p1-004.md), [P1-019](legal-knowledge/research-results/p1-019-vlarem-ii.md), [P1-061–065](legal-knowledge/research-results/p1-061-065-review.md) and [P1-066–070](legal-knowledge/research-results/p1-066-070-review.md), and identified additional EU parent/implementing instruments for the existing Belgian construction compliance domains. These are acquisition targets, not claims that Belgian law is missing or that directives independently impose duties on contractors. Original Official Journal acts and dated consolidated versions must be distinguished. Recheck source identity and existing alternative copies immediately before acquisition, register via the normal workflow, and preserve exact passage IDs and legal force. For missing image annexes, retrieve the authentic individual annex or compliant excerpt rather than reimporting the complete Code. No acquisition or legal review is represented as completed.
+
+### Construction products — operative and transitional EU acts
+
+- [ ] **Commission Delegated Regulation (EU) 2026/331** ([official source or navigation](https://eur-lex.europa.eu/eli/reg_del/2026/331/oj)). Reaction-to-fire classes; P1-004. Do not equate classification with a national minimum class.
+- [ ] **Commission Delegated Regulation (EU) 2026/557** ([official source or navigation](https://eur-lex.europa.eu/eli/reg_del/2026/557/oj)). Resistance-to-fire classes; P1-004. Keep distinct from reaction to fire.
+- [ ] **Commission Delegated Regulation (EU) 2026/1310** ([official source or navigation](https://eur-lex.europa.eu/eli/reg_del/2026/1310/oj)). Assessment and verification systems by product family/category, including annexes; P1-004. Not itself a universal CPR Article 95(9) activation.
+- [ ] **Commission Implementing Decision (EU) 2019/451** ([official source or navigation](https://eur-lex.europa.eu/eli/dec_impl/2019/451/oj)). Legacy CPR harmonised-standard references, including amendments and dated consolidated annexes; relevant to the transition under CPR 2024/3110. The references are not the copyrighted standards themselves.
+- [ ] **Commission Implementing Decision (EU) 2026/284** ([official source or navigation](https://eur-lex.europa.eu/eli/dec_impl/2026/284/oj)). Amends Decision 2019/451; verify product-specific references, dates and applicability under the legacy regime.
+
+### Occupational health and safety — EU parent instruments
+
+- [ ] **Directive 92/57/EEC** ([official source or navigation](https://eur-lex.europa.eu/eli/dir/1992/57/oj)). Temporary or mobile construction sites, safety coordination and minimum site requirements; compare Belgian implementing rules.
+- [ ] **Directive 89/391/EEC** ([official source or navigation](https://eur-lex.europa.eu/eli/dir/1989/391/oj)). Occupational safety and health framework; prevention, employer duties and worker participation.
+- [ ] **Directive 2009/104/EC** ([official source or navigation](https://eur-lex.europa.eu/eli/dir/2009/104/oj)). Work equipment, including temporary work at height; compare Belgian Codex Book IV.
+- [ ] **Directive 98/24/EC** ([official source or navigation](https://eur-lex.europa.eu/eli/dir/1998/24/oj)). Chemical agents at work; include current annexes and amendment chain, notably 2024/869 already on the checklist.
+- [ ] **Directive 2004/37/EC** ([official source or navigation](https://eur-lex.europa.eu/eli/dir/2004/37/oj)). Carcinogens, mutagens and reprotoxic substances at work; include current annexes and amendment chain, including occupational exposure values.
+- [ ] **Directive 2009/148/EC** ([official source or navigation](https://eur-lex.europa.eu/eli/dir/2009/148/oj)). Asbestos exposure; acquire effective consolidation with Directive 2023/2668 (already listed), and preserve historical versions.
+- [ ] **Directive 2003/10/EC** ([official source or navigation](https://eur-lex.europa.eu/eli/dir/2003/10/oj)). Occupational noise exposure, distinct from environmental noise and regional measurement rules.
+- [ ] **Directive 2002/44/EC** ([official source or navigation](https://eur-lex.europa.eu/eli/dir/2002/44/oj)). Occupational hand-arm and whole-body vibration exposure.
+- [ ] **Regulation (EU) 2016/425** ([official source or navigation](https://eur-lex.europa.eu/eli/reg/2016/425/oj)). PPE product conformity, including relevant annexes; distinguish market-operator obligations from employer duties to select and use PPE.
+- [ ] **Directive 2014/68/EU** ([official source or navigation](https://eur-lex.europa.eu/eli/dir/2014/68/oj)). Pressure equipment design and conformity; relevant only for covered equipment and economic-operator roles, not a generic site duty.
+
+### Public procurement — EU framework and threshold amendments
+
+- [ ] **Directive 2014/24/EU** ([official source or navigation](https://eur-lex.europa.eu/eli/dir/2014/24/oj)). Public procurement, including works, selection, award and contract modification; compare Belgian public procurement acts.
+- [ ] **Directive 2014/25/EU** ([official source or navigation](https://eur-lex.europa.eu/eli/dir/2014/25/oj)). Procurement by water, energy, transport and postal-sector entities; relevant for infrastructure works in the applicable regime.
+- [ ] **Commission Delegated Regulation (EU) 2025/2152** ([official source or navigation](https://eur-lex.europa.eu/eli/reg_del/2025/2152/oj)). 2026–2027 thresholds under Directive 2014/24/EU; check Belgian implementing provisions and applicable date.
+- [ ] **Commission Delegated Regulation (EU) 2025/2150** ([official source or navigation](https://eur-lex.europa.eu/eli/reg_del/2025/2150/oj)). 2026–2027 thresholds under Directive 2014/25/EU; distinguish utilities from classical procurement.
+
+### Environment and energy — EU transposition context
+
+- [ ] **Directive (EU) 2024/2881** ([official source or navigation](https://eur-lex.europa.eu/eli/dir/2024/2881/oj)). Ambient air quality recast; the Flemish transposing decree is already archived, but the EU directive itself is not separately registered. P1-019. Distinguish ambient limits from worker exposure.
+- [ ] **Directive 2008/98/EC** ([official source or navigation](https://eur-lex.europa.eu/eli/dir/2008/98/oj)). Waste framework, including construction and demolition waste, recovery and waste hierarchy; compare regional law.
+- [ ] **Directive (EU) 2023/1791** ([official source or navigation](https://eur-lex.europa.eu/eli/dir/2023/1791/oj)). Energy efficiency recast, including public buildings and energy-efficiency measures; distinguish Member State duties from contractor obligations.
+- [ ] **Directive (EU) 2023/2413** ([official source or navigation](https://eur-lex.europa.eu/eli/dir/2023/2413/oj)). Renewable energy amendment (RED III), including renewable-energy permitting; verify Belgian/regional transposition and relevant commencement.
+
+### Belgian VAT — missing primary instruments
+
+- [ ] **Royal decree of 18 December 2025, NUMAC 2025009889** ([official source or navigation](https://www.ejustice.just.fgov.be/eli/besluit/2025/12/18/2025009889/justel)). Amends VAT Royal Decree no. 20 concerning heat pumps; verify Article 1quater/1, exclusions and commencement. P1-061–065, lk-40a87494. Do not confuse it with the Act of the same date.
+- [ ] **Act of 23 November 2023, NUMAC 2023047474** ([official source or navigation](https://www.ejustice.just.fgov.be/eli/wet/2023/11/23/2023047474/justel)). Acquire the authentic VAT amending provisions affecting Table A rubric XXXIII §1 (housing complexes for disabled persons), and commencement. P1-061–065, lk-8769c1df.
+- [ ] **Act of 27 December 2021, NUMAC 2021034489** ([official source or navigation](https://www.ejustice.just.fgov.be/eli/wet/2021/12/27/2021034489/justel)). Various VAT provisions, including invoice statement replacing attestation under rubric XXXI; reconcile conflicting dates noted in FisconetPlus. P1-066–070, lk-3c08b2c6 and lk-a3ace574. The Programme Act of the same date is already archived and is distinct.
+- [ ] **Directive 2006/112/EC** ([official source or navigation](https://eur-lex.europa.eu/eli/dir/2006/112/oj)). Common VAT system; acquire current dated consolidation and original relevant amendments for reduced construction rates, deduction, invoicing and reverse charge. Do not infer Belgian rates directly from the directive.
+- [ ] **Belgian VAT Code — missing primary consolidated provisions** ([official source or navigation](https://www.ejustice.just.fgov.be/)). Acquire the official consolidated Code or missing article versions, prioritising arts. 1 §9, 21, 44–47, 50–52, 51bis, 56 and 56bis–56undecies, 59, 76; reuse archived arts. 19, 48, 49, 53 and 60. P1-066–070. Resolve exact official record and version before registering; do not duplicate separately archived articles.
+
+### Belgian workplace safety — residual legislation and annexes
+
+- [ ] **General Regulations for Labour Protection (ARAB/RGPT), arts. 452–453** ([official source or navigation](https://werk.belgie.be/nl/overzicht-van-de-verschillende-bepalingen-van-het-algemeen-reglement-voor-de-arbeidsbescherming)). Official remaining provisions for crane-suspended work baskets, as referenced by Codex art. IV.4-21; P1-062, lk-41a89bfb. Use FPS Employment navigation to the individual legal provisions and verify surviving legal force and Codex exceptions.
+- [ ] **ARAB/RGPT, arts. 466–468** ([official source or navigation](https://werk.belgie.be/nl/algemeen-reglement-voor-de-arbeidsbescherming)). Remaining construction-work precautions, including relevant tower-crane and drowning-risk provisions. Verify individually against repeal and replacement history; archive only operative or clearly labelled historical texts.
+- [ ] **Belgian Codex on well-being at work, annexes V.7-2 and V.7-3** ([official source or navigation](https://werk.belgie.be/nl/themas/welzijn-op-het-werk)). Electromagnetic-field exposure annex tables: the archived Justel text omits image-based annexes per P1-062 (lk-13632503). Obtain authentic current annexes and visually verify values, units and amendments.
+- [ ] **Belgian Codex on well-being at work, annex VII.1-6** ([official source or navigation](https://werk.belgie.be/nl/themas/welzijn-op-het-werk)). Tuberculosis vaccination/health-surveillance scope: missing image annex per P1-062 (lk-0048ee3a). Obtain complete official annex and check effective version. Do not infer scope from sector labels.
