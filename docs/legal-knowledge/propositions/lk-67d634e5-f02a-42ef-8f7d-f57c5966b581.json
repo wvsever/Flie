@@ -1,8 +1,8 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-67d634e5-f02a-42ef-8f7d-f57c5966b581",
   "kind": "threshold",
-  "title": "Employer assesses indoor air quality in work rooms and keeps CO2 usually below 900 ppm or ventilation at least 40 m³/h per person (1200 ppm or 25 m³/h if pollution sources are removed and advice was sought); rooms in buildings built, converted or renovated with a building application after 1 January 2020 must comply, others need an action plan (Code art. III.1-34)",
+  "title": "Employer assesses indoor air quality in work rooms in its buildings and on its grounds (not on temporary or mobile construction sites, art. III.1-1) and keeps CO2 usually below 900 ppm or ventilation at least 40 m³/h per person (1200 ppm or 25 m³/h if pollution sources are removed and advice was sought); rooms in buildings built, converted or renovated with a building application after 1 January 2020 must comply, others need an action plan (Code arts. III.1-1, III.1-34)",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
   "evidence": [
@@ -125,11 +125,51 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "en het actieplan worden opgenomen in het globaal preventieplan."
+    },
+    {
+      "id": "e13",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-aa0e03bae59da47b0a11d80b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze titel is van toepassing op elke plaats die bestemd is als locatie voor werkplekken in gebouwen van de onderneming of inrichting, met inbegrip van elke andere plaats op het terrein van de onderneming of inrichting waartoe de werknemer in het kader van de uitvoering van zijn werk toegang heeft."
+    },
+    {
+      "id": "e14",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-aa0e03bae59da47b0a11d80b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze titel is niet van toepassing op:"
+    },
+    {
+      "id": "e15",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-aa0e03bae59da47b0a11d80b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "tijdelijke of mobiele bouwplaatsen;"
+    },
+    {
+      "id": "e16",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-be909e52383b16784785c640",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Als metingen aantonen dat de buitenconcentratie 400 ppm overstijgt, kan rekening worden gehouden met het verschil tussen 400 ppm en de werkelijke buitenconcentratie."
     }
   ],
   "actor": {
-    "text": "Employer, for work rooms in its own premises.",
-    "evidenceIds": ["e1"]
+    "text": "Employer, for work rooms in places intended for workstations in the buildings of its undertaking or establishment, including any other place on its grounds to which workers have access for their work (book III title 1 scope, art. III.1-1). Temporary or mobile construction sites are outside this title.",
+    "evidenceIds": ["e1", "e13", "e15"]
   },
   "action": {
     "text": "Ensures good indoor air quality, assesses it in a risk analysis, and takes measures so that CO2 is usually below 900 ppm or ventilation is at least 40 m³/h per person present.",
@@ -140,25 +180,30 @@
     {
       "text": "1200 ppm or 25 m³/h per person suffice if the risk analysis shows equivalent protection because pollution sources were removed or strongly reduced and the prevention adviser and Committee were consulted beforehand.",
       "evidenceIds": ["e3", "e8", "e9", "e10"]
+    },
+    {
+      "text": "Book III title 1, and so art. III.1-34, does not apply to temporary or mobile construction sites, to means of transport used outside the undertaking or workplaces inside them, to extractive industries, to fishing vessels, or to fields, woods and other land of an agricultural or forestry undertaking outside its built-up area (art. III.1-1, second paragraph, 1° to 5°; only the construction-site exclusion is quoted).",
+      "evidenceIds": ["e14", "e15"]
     }
   ],
   "timing": [
     {
-      "text": "Rooms in buildings built, converted or renovated under a building application after 1 January 2020 must meet the values; other rooms that cannot need an action plan with short-, medium- and long-term measures and a timetable, included in the global prevention plan.",
+      "text": "Rooms in buildings built, converted or renovated under a building application after 1 January 2020 must meet the values; for other rooms that cannot, the employer draws up an action plan, in consultation with the competent prevention adviser and the Committee, with short-, medium- and long-term measures and a timetable; the risk-analysis results and the action plan are included in the global prevention plan.",
       "evidenceIds": ["e5", "e6", "e11", "e12"]
     }
   ],
   "quantities": [
     {
-      "text": "'Usually below' means below the value 95% of the time of use, calculated over at most 8 hours, assuming an outdoor concentration of 400 ppm.",
-      "evidenceIds": ["e4"]
+      "text": "'Usually below' means below the value 95% of the time of use, calculated over at most 8 hours, assuming an outdoor concentration of 400 ppm; where measurements show an outdoor concentration above 400 ppm, the difference between 400 ppm and the actual outdoor concentration may be taken into account.",
+      "evidenceIds": ["e4", "e16"]
     }
   ],
   "limitations": [
-    "Research package rq-76658e51e7f9207c7ee2d927ad21d1ce (wellbeing-at-work-code-2017). Passages: p-be909e52383b16784785c640 (Art. III.1-34).",
+    "Research package rq-76658e51e7f9207c7ee2d927ad21d1ce (wellbeing-at-work-code-2017). Passages: p-be909e52383b16784785c640 (Art. III.1-34); scope p-aa0e03bae59da47b0a11d80b (Art. III.1-1) added in LR5 improvement.",
     "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 8 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-word.",
-    "Replaced by the royal decree of 2 May 2019 (in force 31 May 2019). Art. III.1-36 (ventilation installations, humidity 40-60%) was read with this article and is not separately proposed. Relevance to Flie: none for sites.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+    "Replaced by the royal decree of 2 May 2019 (in force 31 May 2019). Art. III.1-36 (ventilation installations, humidity 40-60%) was read with this article and is not separately proposed. Relevance to Flie: none for temporary or mobile construction sites, which art. III.1-1 excludes; relevant only to the company's own offices, depots and workshops.",
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule.",
+    "LR5 improvement 2026-12-12 (run-lr5-opus-w4-13f4-imp): two LR5 reviews found the title-1 scope article missing. Art. III.1-1 added as evidence: title 1 covers workplaces in the buildings and on the grounds of the undertaking or establishment and excludes temporary or mobile construction sites; title, actor and exceptions now state this. Also added the art. III.1-34 § 3 outdoor-concentration correction and the consultation of the prevention adviser and the Committee on the action plan (§ 4). The 'Fable' review no longer binds this digest and was cleared."
   ],
   "secondOpinions": [
     {
@@ -168,14 +213,5 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "83d1ac8a54b6cedc29c691b27ad42bd0f120a1c9f93caaca1a746bbc5eb95ef5",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. III.1-34 was read in full and matches: 900 ppm or 40 m³/h, 1200 ppm or 25 m³/h under two conditions, the 95 % rule and the 1 January 2020 building-application date. It applies to work rooms in a company's own premises. Not legal advice."
-  }
+  "review": null
 }

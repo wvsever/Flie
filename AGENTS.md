@@ -1,7 +1,7 @@
 # Flie — agent development instructions
 
 ## Mission
-Build a genuinely usable, free/open-source workforce management application for small field-service and construction companies. Belgian construction companies are the first audience, and Flie aims to cover as much of their work as software can. Each company deploys Flie into its own cloud account with an AI agent and operates it there. The project runs no hosted service for companies and provides no support, so installation, upgrade and recovery must work from the release and its documentation alone. Optimise for usability, security, maintainability, low operating cost and reliable offline operation, in that order when they conflict.
+Build a genuinely usable, free/open-source workforce management application for small field-service and construction companies. Belgium is the permanent geographic scope. Belgian construction companies are the first product domain, and Flie aims to cover as much of their work as software can. Design reusable legal knowledge and shared capabilities for potential later Belgian industries with substantial administrative burdens; do not start their product implementation or broad legal extraction without an approved plan. Each company deploys Flie into its own cloud account with an AI agent and operates it there. The project runs no hosted service for companies and provides no support, so installation, upgrade and recovery must work from the release and its documentation alone. Optimise for usability, security, maintainability, low operating cost and reliable offline operation, in that order when they conflict.
 
 ## Non-negotiable constraints
 - Keep the public project company-neutral. Never include real deployment names, customer data, employee identities, production URLs, secrets, certificates or credentials. Use invented fixtures and example.invalid domains.
@@ -16,7 +16,15 @@ Build a genuinely usable, free/open-source workforce management application for 
 - No continuous employee location tracking; request only proportionate data for a defined purpose.
 - Frontend first. Put new logic in the frontend unless it must run on the server. The server keeps only what a phone cannot be trusted with: sign-in and sessions, authorisation, the rules that keep records valid (one timeline, idempotency, versions, approvals), storage, audit, retention and erasure, scheduled work, and anything that holds a secret such as provider or government credentials. Everything else belongs in the frontend: screens, wording, calculations for display, filtering, sorting, summaries, file formatting, suggestions and warnings. A check the frontend makes for the user's convenience never replaces the server's check.
 
+## Legal knowledge scope and quality
+
+Follow [ADR 0061](docs/adr/0061-belgian-legal-knowledge-quality.md) and its [implementation contract](docs/legal-knowledge/review/quality-dimensions.md). Quality before quantity: preserve the LR5 stabilization queue, original evidence and independent final-digest review gates. Distinguish legal correctness, context, evidence, legal force, applicability and industry/product relevance. A correct claim outside construction is not an incorrect claim. Until the new contract is implemented, preserve legacy REJECTED decisions and do not fabricate new status fields or bypass existing gates. Review agents may classify rejected records as a planned research task; no automatic approval or expansion into future sectors. Sessions without a checkout validate propositions, batches and branches with the read-only `validate.*` requests of the [remote factory interface](docs/legal-knowledge/review/remote-execution.md); their answers are bound to a commit and digests and complement required CI, never replace it.
+
+For remote Factory sessions, batch independent requests in one commit, use multi-record operations, preserve request IDs across workflow cancellations and poll existing responses with backoff. Synchronize request branches once after a Factory workflow upgrade; never use repeated pushes as a wake-up. See the [remote agent instructions](docs/legal-knowledge/review/remote/agent-instructions.md).
+
 ## Workflow
+
+For pull requests, follow the [merge queue instructions](#merge-queue).
 1. Read README, STATUS, ARCHITECTURE, ROADMAP, SECURITY and relevant docs. Inspect existing files before changing them.
 2. Pick one small roadmap slice, state assumptions and acceptance criteria. Record significant architecture changes in an ADR under docs/adr/. Accept your own ADR or amendment (status line "accepted by the agent on <date>"), build it and name it in your report. Leave it *proposed* and ask the owner before building only if it deploys to production, creates a paid service or spends money, sends a real government filing or payment, uses real credentials, changes sign-in, sessions, security or personal-data handling, turns a legal rule into a block, or reverses an owner's decision ([D-5976a360-08f0-45f3-8a76-b0a6ea58eac6](docs/decisions-details.md#d-5976a360-08f0-45f3-8a76-b0a6ea58eac6)).
 3. Implement end-to-end with synthetic data and tests; keep vendor adapters separate from domain logic.
@@ -25,6 +33,18 @@ Build a genuinely usable, free/open-source workforce management application for 
    - **Demo data:** extend `scripts/demo-data.ts` (with names and text in `scripts/demo-fixtures.ts`) so the demo company shows the feature in use, then regenerate the public demo's snapshot with `npm run demo:snapshot` and add the steps to try it to [the demo guide](docs/demo-guide.md). Only synthetic data; nothing that reaches a live government or provider service.
 4. Run formatters, lint, type checks, tests and applicable build commands. Report actual results and failures. Never invent test results.
 5. Update docs and roadmap only for genuinely completed work. Keep diffs reviewable. Do not commit generated build outputs or secrets.
+
+## Merge queue
+
+Agents never merge PRs themselves or use administrator bypass. The active [merge queue](docs/merge-queue.md) synchronizes branches, reruns CI and merges under the rulesets.
+
+- `queue:ready`: add as soon as the PR is complete and ready for integration, without waiting for CI; remove to withdraw. Not review approval. The queue handles pending or missing CI and requires successful CI on the exact head before merging.
+- `queue:priority`: add only for intentional priority work; cannot overtake the reserved head.
+- `queue:waiting`: worker-managed; wait for CI, approval or the reserved head.
+- `queue:stale`: worker-managed; behind main, synchronizing or waiting its turn. Do not synchronize manually.
+- `queue:blocked`: worker-managed; inspect the queue reason and fix the actual blocker.
+
+Do not set or clear worker-managed labels, repeatedly dispatch CI or poll the queue unnecessarily. Other authors' PRs still need owner approval; failed CI, conflicts, unresolved conversations and stale legal propositions prevent merging. The queue handles research branches and Factory `publish.sync`; if the Factory refuses a stale publication, use a new Factory improvement and independent review, never edit propositions to pass the history guard.
 
 ## Test expectations
 Unit tests for domain rules and state transitions; API integration tests for user status, RBAC, assigned-site and own-record boundaries, idempotency and errors; browser tests for mobile layout, offline reconnection, upload permissions and accessibility. Test other workers' and unassigned sites' resource identifiers and replayed mutations explicitly. Government adapters require mock tests plus separate simulation acceptance evidence.
@@ -39,7 +59,7 @@ In the same change as the code, update every page whose statements the change af
 
 Start at the tier-one [documentation index](docs/README.md). Open the implementation plan and only the tier-two topic pages relevant to the ticket. When adding a detail page, link it directly from the documentation index and keep detailed requirements in one owning page.
 
-The root README is for construction and field-service companies deciding whether to run Flie: what it does for them, why it is worth it, the official-attendance notice and how to get started. Keep it short and honest, and keep engineering progress, ticket IDs and evidence out of it; those belong in [STATUS.md](STATUS.md) and the pages it links. Change the README only when a capability a company would notice is done, or when the pre-release notice changes.
+The root README is for construction and field-service companies deciding whether to run Flie: what it does for them, why it is worth it, the official-attendance notice and how to get started. Keep it short and honest, and keep engineering progress, ticket IDs and evidence out of it; those belong in [STATUS.md](STATUS.md) and the pages it links. Change the README only when a capability a company would notice is done, when the pre-release notice changes, or to communicate an owner-approved product scope decision without implying new capabilities.
 
 Use the registers linked from the documentation index when a ticket changes an agreed decision, resolves an open question, declines a proposal or changes a material risk. Record the reason and evidence once in the owning register. Routine implementation PRs can simply link an existing entry when applicable.
 

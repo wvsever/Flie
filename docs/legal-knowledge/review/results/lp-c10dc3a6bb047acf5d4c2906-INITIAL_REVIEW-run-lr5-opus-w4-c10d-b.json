@@ -1,0 +1,689 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-c10dc3a6bb047acf5d4c2906",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w4-c10d-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "50b3c3080d01dbefc08b21270785773dfc6a181e",
+  "startedAt": "2026-12-12T01:26:14Z",
+  "completedAt": "2026-12-12T01:30:13Z",
+  "assigned": [
+    "lk-9f8746e8-4789-4ec9-bbe0-9f4e1cc83da7",
+    "lk-a379293f-ffd8-4649-b5c4-3ed21dca312f",
+    "lk-a582d665-b5b3-4976-a42b-904aeed1969d",
+    "lk-a68dcbb8-3d01-401d-8cdb-e9088297ea4f",
+    "lk-a87bf594-dc55-44ee-8876-055a5c47f4cc",
+    "lk-a9c68ca8-c641-49b3-bb71-e86c80a19e24",
+    "lk-a9d699c7-5309-4d6e-baf7-6425cb7fee68",
+    "lk-ad345cba-c673-4882-a729-e21f08709886",
+    "lk-ad87d47b-3da1-4b1e-8984-fe636914d65f",
+    "lk-ade359ed-65c9-4da8-87b9-eb2e347b81bc"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9f8746e8-4789-4ec9-bbe0-9f4e1cc83da7",
+      "inputSha256": "fd57ce5f37bc22ff7bf5b30e8747b7710518dffeb874c13328df015d5b938d3f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Three articles with independent triggers and consequences are combined: planning and supervision of all lifts (IV.4-15 first paragraph), a coordination procedure for joint lifts (IV.4-15 second paragraph), measures against loss of power (IV.4-16 first paragraph), no unattended suspended loads (IV.4-16 second paragraph, with its own exception) and stopping outdoor lifting equipment in bad weather plus anti-overturning measures (IV.4-17). Each is triggered by a different fact and can be amended separately.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into at least: (a) IV.4-15 planning, supervision and joint-lift coordination procedure; (b) IV.4-16 first paragraph power-failure measures; (c) IV.4-16 second paragraph prohibition on unattended suspended loads with its exception; (d) IV.4-17 weather stop and anti-overturning measures for outdoor equipment. Link successors to this record.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The joint-lift coordination procedure is stored as a record-level condition, which would make all listed duties conditional on two machines lifting one load. In IV.4-15 it is a separate duty that applies only to joint lifts; the other duties apply unconditionally.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Model the coordination procedure as the action of its own record (or a separate action limb) with the joint lift as its trigger; leave no record-level condition on the other duties.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71078968a03208b400eb6967",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cbe8128e39abd875aa01cbd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6e1c2e57468605c8183e0379",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f010ee0b383dce136786b7e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f53c5e648e403ad239fe2bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fd57ce5f37bc22ff7bf5b30e8747b7710518dffeb874c13328df015d5b938d3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book IV title 4 chapter III binds every employer whose workers lift non-guided loads (IV.4-5), including cranes on construction sites.",
+        "blind": true
+      },
+      "notes": "Text of IV.4-15 to IV.4-17 is quoted and read correctly; the problem is bundling and the record-level condition. Weather stop has no numeric threshold, as the record says."
+    },
+    {
+      "propositionId": "lk-a379293f-ffd8-4649-b5c4-3ed21dca312f",
+      "inputSha256": "71202189beb4557b48aeb4d6479140d94d878f10026e84c4b3aac4a92d7630e0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Item 7 of IX.2-25 first requires that belts, harnesses, ropes and straps are made of synthetic fibres, then bans their use above 70 degrees C. The record keeps only the temperature ban and treats 'synthetic fibre' as a qualifier, not as a requirement. The 70 degrees C ban also appears only under quantities and not in the action.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add to the action: belts, harnesses, ropes and straps are made of synthetic fibres, and this equipment must not be used in atmospheres above 70 degrees C (exclusive boundary 'overschrijdt'). Both are subject to the exception for PPE specifically intended for higher temperatures. Quote the 'zijn vervaardigd uit synthetische vezels' sentence.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The article sets conditions that the PPE against falls must meet. The duty-bearer is the employer, under the general PPE provisions of Book IX title 2 (IX.2-2 and the following articles). Naming workers as co-actors has no support in the cited text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: the employer that provides PPE against falls (Book IX title 2). Worker duties come from Welfare Act art. 6 and belong in a separate record if needed.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-144a236f295e33301f87ab61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ba9bd9a845325f62f9e11db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-734670898330594a72b68665",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "71202189beb4557b48aeb4d6479140d94d878f10026e84c4b3aac4a92d7630e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book IX title 2 applies to PPE against falls used by any employer's workers (IX.2-1), including construction workers at height.",
+        "blind": true
+      },
+      "notes": "Items 1 to 6 are read correctly and are acceptable as one record, since one article sets conditions on one type of PPE. The corrections concern item 7."
+    },
+    {
+      "propositionId": "lk-a582d665-b5b3-4976-a42b-904aeed1969d",
+      "inputSha256": "2baf922df6f355570933a5031532f9bf30f4c87cec9675a9311f6af5f7fe5d36",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The accident record sheet in II.1-6 par. 1, 2 c) is drawn up 'in accordance with art. I.6-12'. Art. I.6-12 limits the sheet to accidents that caused four or more days of incapacity for work. It also allows the declaration form to replace the sheet only if that form contains the data the sheet needs, and the service then fills in only the data it is competent for. The record calls I.6-12 'not read' and states the duty without this trigger, so it overstates the duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add a condition: the record sheet is drawn up for each accident that caused at least four days of incapacity for work (I.6-12 first paragraph). The declaration form may replace it only if it contains the record-sheet data. Cite I.6-12 and link the existing I.6-12 proposition, if any, as a dependency.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record presents monthly reports (groups A, B, C) and quarterly reports (fewer than 50 workers, not group B) as exclusive alternatives. The two limbs overlap. Under II.1-2, a construction employer with fewer than 50 workers is in group C, so the literal text puts it under both limbs. The record neither resolves nor flags this, and it is the typical small Belgian construction company.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State both limbs as written. Record that a group C employer with fewer than 50 workers falls under both, and that which report period applies is not settled by the text (open point for the company and its prevention service). Cite II.1-2 for the construction thresholds (A 200 or more, B 50 to 200, C under 50).",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Periodic monthly or quarterly reports, the annual report (which has its own models and exemption regime), the event-triggered accident record sheet and the separate 4° duty to keep track of notifications to the authorities are combined. They have different triggers and frequencies.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "proposedCorrection": "Split into: (a) periodic monthly or quarterly reports (2° a); (b) annual report (2° b); (c) accident record sheet or declaration form, per accident with 4 or more days of incapacity (2° c with I.6-12); (d) tracking notifications owed to the authorities (4°).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Par. 2 reserves first aid and the declaration of occupational diseases to the medical-surveillance department. It is not an exception to drawing up reports, and par. 2 a) has its own carve-out for medical services set up under the Accidents at Work Act.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Remove it from exceptions. If kept, record it as context or as a separate allocation record, including the par. 2 a) carve-out.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-324be30163c7ac364833d18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e565e9368486a9b48ada731b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef07d0061e847ee8f5f23057",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db27031cb63eb49a938f7380",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Codex annex II.1-1 and the FPS Employment models for the monthly, quarterly and annual reports and the accident record sheet (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2baf922df6f355570933a5031532f9bf30f4c87cec9675a9311f6af5f7fe5d36",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. II.1-6 binds the prevention advisers of the internal service of every employer, and construction ('bouwnijverheid') has reduced group thresholds in art. II.1-2.",
+        "blind": true
+      },
+      "notes": "Art. X.6-5 exempts only employers of domestic staff from the annual report, so it does not apply to construction. Construction thresholds in II.1-2: group A from 200 workers, group B 50 to 200, group C under 50 (group D under 20 where the employer is its own prevention adviser)."
+    },
+    {
+      "propositionId": "lk-a68dcbb8-3d01-401d-8cdb-e9088297ea4f",
+      "inputSha256": "11cb7eb697f67bc7fbb1e99c88b3453313d1b3d7e6f50d1ee4349784166226de",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The title and timing make submission to the Committee unconditional. Many small construction employers have no Committee. In that case Welfare Act art. 52 gives its tasks to the union delegation, and where neither exists, art. 53 and Code arts. II.8-1 and II.8-2 provide for direct participation of the workers. The record only notes this as 'not read', so the deadline is misrepresented for the typical company.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Condition the Committee step: the draft goes to the Committee or, where there is none, to the union delegation (Welfare Act art. 52), or follows the direct-participation procedure (art. 53; Code II.8-1). Cite the archived welfare-act-1996 text.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. I.2-9 bases the plan on the global prevention plan and, where applicable, on the updated policy advice of the external service (II.3-56). Under II.3-56 that applies to group C or D employers without a level I or II prevention adviser, which covers most small construction firms. The action omits this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add to the action: the plan is based on the global prevention plan and, for group C or D employers without a level I or II adviser, on the external service's updated policy advice (II.3-56).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3ed318a9d5176aa2b5bbddcc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54442d87d40fd2e12b8d83cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f35528d4fc493630fc20167",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fc67eed0a3aa60eeebd906a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "11cb7eb697f67bc7fbb1e99c88b3453313d1b3d7e6f50d1ee4349784166226de",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. I.2-9 and I.2-10 bind every employer within the Code, including construction companies.",
+        "blind": true
+      },
+      "notes": "The 1 November reading for a calendar financial year is a reasonable reading and is labelled as the reviewer's own. The X.6-5 exemption applies only to employers of domestic staff, so it does not apply to construction."
+    },
+    {
+      "propositionId": "lk-a87bf594-dc55-44ee-8876-055a5c47f4cc",
+      "inputSha256": "83667caf387fba04282d19cf1f607d5427e203d03edfec514f526bee3d0ce555",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "III.3-1 applies the title to the workplaces of III.1-1, and III.1-1 2° expressly excludes temporary or mobile construction sites. Neither the title nor the actor states this exclusion. 'Relevance: none for sites' is a product note, not the legal scope. For a construction company this record does not apply on site, where the royal decree of 25 January 2001 (annex III, evacuation routes, emergency exits and emergency-exit doors) governs instead.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "State in the title and actor: applies to the employer's own premises; does not apply to temporary or mobile construction sites (III.1-1, 2°). Add a reference to royal-decree-2001-01-25 annex III (part A item 3 vluchtroutes en nooduitgangen; part B deuren van nooduitgangen) as the site rule.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The derogation covers the whole second paragraph of III.3-12, including the duty that emergency doors open easily and immediately for anyone. The record reduces it to permission to lock, and the action also leaves out the 'easily and immediately openable' duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Add to the action: emergency doors can be opened easily and immediately by anyone in an emergency. State that the derogation covers the whole second paragraph (easy opening and no locking), subject to its conditions.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-49a3599cfb56c7682e1eee54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f717472115580fc5b6c30b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f5cf68bf7878bb368a43a2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51f7e0b5df0931c8164f3d7e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e7158b3db93214d4b87f9c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-136bf54f67c1ab78226412ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-214a13026c53a8a95139cbd0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "83667caf387fba04282d19cf1f607d5427e203d03edfec514f526bee3d0ce555",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book III title 3 applies to the employer's own premises (III.3-1 with III.1-1), such as offices and depots; III.1-1 2° excludes temporary or mobile construction sites.",
+        "blind": true
+      },
+      "notes": "Quotes and the derogation's conditions match III.3-11 and III.3-12. The site rules are in royal-decree-2001-01-25 annex III part A item 3 (vluchtroutes en nooduitgangen) and part B (deuren van nooduitgangen), read in the archived PDF."
+    },
+    {
+      "propositionId": "lk-a9c68ca8-c641-49b3-bb71-e86c80a19e24",
+      "inputSha256": "71ed17f248ebe7b67d5a62e2c8a0cba9e6561a626e701a9748c6d3420425ab1f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception applies 'without prejudice to art. VI.2-4', which carries the substitution and closed-system duty for carcinogens. An existing record, lk-bf3fd75c-3772-4f8b-af68-53882a81127f, covers VI.2-4 but is not linked. The definition of desanding (VI.1-35 par. 1, 2°) is also missing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Link lk-bf3fd75c-3772-4f8b-af68-53882a81127f as the related VI.2-4 record. Add the definition: desanding means removing adhering sand by blasting objects.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-79646b20a768223b3f102023",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f1b5c443e8eea0f3617b32a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3daaf80c2ad935e4bc24e58",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "71ed17f248ebe7b67d5a62e2c8a0cba9e6561a626e701a9748c6d3420425ab1f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Abrasive blasting of facades and structures is construction work, and Book VI title 1 applies to all employers.",
+        "blind": true
+      },
+      "notes": "The prohibition, the 1 % boundary (more than, exclusive), the outdoor wet-process exception and the 2019 amendment match the text. Only minor edits suggested."
+    },
+    {
+      "propositionId": "lk-a9d699c7-5309-4d6e-baf7-6425cb7fee68",
+      "inputSha256": "913c898f635f80e151da30347e7e178f405b70696d5bb36c60c5a0944d5a0577",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record merges annex IV.2-1 (use, installation, assembly and lightning; imposed by IV.2-3) with points 3.12 and 3.13 of annex IV.2-2 (general minimum requirements; imposed by IV.2-2 and IV.2-12). These are different annexes with different legal bases, preliminary remarks and transitional effect. The 3.13 maintenance and lubrication prohibitions and the logbook duty are also distinct from the general use duties.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e5", "e8"],
+          "proposedCorrection": "Split into: (a) annex IV.2-1 points 1 to 3 (installation, use, assembly and dismantling, lightning) under IV.2-3; (b) annex IV.2-2 point 3.12 (no unsuitable use); (c) annex IV.2-2 point 3.13 (maintenance while shut down, prohibitions on moving parts with the lubrication exception, logbooks). Give each successor the preconditions of its own annex.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The only condition given is annex IV.2-1's preliminary remark, but it is applied to annex IV.2-2 items as well. Annex IV.2-2 applies subject to IV.2-12 and where the corresponding hazard exists. Under IV.2-12 its minimum requirements apply only where the product rules implementing EU directives do not apply or apply only in part, and for equipment in use they need not equal the essential requirements for new equipment. This precondition is missing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "For the annex IV.2-2 items, add the condition: subject to IV.2-12 (apply where the product directives' rules do not apply or apply only in part) and where the corresponding hazard exists for the equipment. Quote the annex IV.2-2 preliminary remark.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title says 'maintenance logs of equipment must be kept up to date'. The text requires logbooks belonging to the equipment ('bij arbeidsmiddelen horende onderhoudsboekjes') to be kept consistently. It does not create a general duty to keep a log for every machine. The actor also adds workers, whom IV.2-3 does not name.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e1"],
+          "proposedCorrection": "Reword: maintenance logbooks that belong to the equipment are kept consistently. Actor: the employer (IV.2-3).",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0b1261b214419d9899a1cad3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15db2b915912afec182e4de0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0dbedf713bfc60f880283a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85e8b506bc912ad98520a083",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4159bcd85783cf64eb1cbfc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce88b6173587764d8cba9e3f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "913c898f635f80e151da30347e7e178f405b70696d5bb36c60c5a0944d5a0577",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book IV title 2 and its annexes apply to all work equipment that employers make available, including construction machinery.",
+        "blind": true
+      },
+      "notes": "Quotes are accurate. Annex IV.2-1 is the use rule (IV.2-3); annex IV.2-2 is the minimum equipment requirement (IV.2-2, IV.2-12). They have different legal bases and preconditions."
+    },
+    {
+      "propositionId": "lk-ad345cba-c673-4882-a729-e21f08709886",
+      "inputSha256": "76b3bebe1fdf607b8233ce97698b46da4dcba3d1b5f1bdfb538abe5def0aac23",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The title and action appear to list all of IV.5-5, but they leave out the hanging-ladder paragraph: hanging ladders are firmly fixed so that they cannot shift (rope ladders excepted) and swinging is avoided. They also leave out the first paragraph's duty that ladders are installed and equipped so that falls from height are prevented. Hanging ladders are used in construction, for example in shafts and on scaffolds.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the action: ladders are installed and equipped so that falls from height are prevented; hanging ladders are firmly fixed so that, except for rope ladders, they cannot shift and swinging is avoided. Quote both sentences of p-e2e41f9792316c2b440e1f57.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5fe2fbd521e5b9227e0cb677",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2e41f9792316c2b440e1f57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-047f743844c2e089e88d2393",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "76b3bebe1fdf607b8233ce97698b46da4dcba3d1b5f1bdfb538abe5def0aac23",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book IV title 5 governs ladders used for temporary work at height, including on construction sites.",
+        "blind": true
+      },
+      "notes": "The quotes and the access-ladder exception are correct. Arts. IV.5-4 and IV.5-6 are rightly left to other records."
+    },
+    {
+      "propositionId": "lk-ad87d47b-3da1-4b1e-8984-fe636914d65f",
+      "inputSha256": "08e30502ee66ba4fe89dea1f162334a3b95e67090fd03cb4d6a6313321a87d6e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition mixes II.3-54 par. 2 (content of the exploratory visit for dispersed or temporary workplaces) with II.3-55 par. 2 (a schedule for periodic visits, agreed after the Committee's advice). The latter is a separate duty about periodic visits, not a condition of the exploratory visit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e12"],
+          "proposedCorrection": "Remove the II.3-55 par. 2 visit schedule from this record (keep it in the periodic-visit record). Keep only the head office plus typical workplaces proposed by the employer and an internal prevention adviser.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action gives only the par. 3 content (group C or D without a level I or II adviser). Par. 4, which sets the content for group A, B or C employers with such an adviser, is mentioned only in limitations. The action therefore reads as if it applied to all employers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Mark the par. 3 content as conditional on group C or D without a level I or II adviser. Add the par. 4 content (taking note of the risks, health-surveillance advice, extra tasks for the external service) as the alternative branch, or move it to its own record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b7dd02cb728d53727844e2db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02bdc22e7dc856e024ebe063",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d239be2f3c1332b6d0f713e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a92ed72b28cba4b0ef73b709",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Codex annex II.3-1 (tariff groups; image not included in the archived Justel text)"
+      ],
+      "attestation": {
+        "propositionSha256": "08e30502ee66ba4fe89dea1f162334a3b95e67090fd03cb4d6a6313321a87d6e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers affiliated to an external prevention service receive the exploratory visit, and par. 2 names construction sites ('werven').",
+        "blind": true
+      },
+      "notes": "The deadlines and the dispersed-site rule match II.3-54. Construction's tariff group, and so whether 6 or 12 months applies, cannot be determined from the archive."
+    },
+    {
+      "propositionId": "lk-ade359ed-65c9-4da8-87b9-eb2e347b81bc",
+      "inputSha256": "587cb0cfb1d35b9bd365102eed5df36515eab8c72bd9ee3ee45c9729e8363b0e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the royal decree of 25 January 2001 is the sector rule for sites, 'which this title does not replace'. That suggests the title and its exceptions, such as the five-worker home-facility substitution, could apply on sites through III.1-40 1°. In fact III.1-1 2° excludes temporary or mobile construction sites from Book III title 1 altogether. The title does not state this exclusion, although construction is the target audience.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e9"],
+          "proposedCorrection": "State in the title and actor: applies to the employer's own premises; does not apply to temporary or mobile construction sites (III.1-1, 2°), where the royal decree of 25 January 2001 governs welfare facilities. Correct the limitation.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action leaves out the room for pregnant and breastfeeding workers (III.1-39 4°). It also leaves out that the employer sets the location, layout and equipment after advice from the occupational physician and the Committee.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add the room for pregnant and breastfeeding workers to the list of facilities. Note that the location, layout and equipment are set after advice from the occupational prevention adviser-physician and the Committee.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35d7c8bc2703d7cb0b12bcc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef86947d74fde23782eb21a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9a3594c23470b3bc60f4d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c9ed949bab88deffd214006",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75a904cafe8e8d0d928d838d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7a1b3ab0f14bc80c377c9fcc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3067a632b80098a1ba8021d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "587cb0cfb1d35b9bd365102eed5df36515eab8c72bd9ee3ee45c9729e8363b0e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book III title 1 applies to a construction employer's own premises; III.1-1 2° excludes temporary or mobile construction sites.",
+        "blind": true
+      },
+      "notes": "The OR logic of III.1-40 and the six cumulative conditions of III.1-46 par. 1 are read correctly. Site welfare facilities fall under royal-decree-2001-01-25 annex III (part A item 14, sanitaire voorzieningen), as the record's limitation correctly names."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 27.9,
+      "detail": "run once by the orchestrator at 50b3c3080d01dbefc08b21270785773dfc6a181e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.6,
+      "detail": "run once by the orchestrator at 50b3c3080d01dbefc08b21270785773dfc6a181e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  }
+}

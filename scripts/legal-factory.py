@@ -393,6 +393,85 @@ def main(argv=None):
             s.add_argument("--session", required=True)
             s.add_argument("--fence", type=int, default=None, help="token printed by claim; refuses a holder whose claim was replaced")
 
+    def cmd_rejection_inventory(args):
+        from legalfactory import rejection_inventory
+        return rejection_inventory.run(ROOT, args.output)
+
+    s = add("rejection-inventory", cmd_rejection_inventory, help="LR7-A read-only rejection inventory")
+    s.add_argument("--output", required=True, help="directory outside the repository")
+    def cmd_quality_assessment(args):
+        from legalfactory import quality
+        return quality.run(ROOT, args.output, args.as_of, args.ledger, args.ledger_at, args.validate_evidence)
+
+    s = add("quality-assessment", cmd_quality_assessment, help="LR7-B read-only assessment quality projection")
+    s.add_argument("--output", required=True, help="directory outside the repository")
+    s.add_argument("--as-of", required=True, help="explicit ISO date")
+    s.add_argument("--ledger", help="optional read-only claims ledger snapshot")
+    s.add_argument("--ledger-at", help="explicit ledger observation timestamp")
+    s.add_argument("--validate-evidence", action="store_true", help="run full evidence validation with external cache")
+
+    def cmd_source_coverage(args):
+        from legalfactory import sourcecoverage, quality
+        output = pathlib.Path(args.output).resolve()
+        quality.require(not output.is_relative_to(ROOT), "output must be outside repository")
+        output.mkdir(parents=True, exist_ok=True)
+        report = json.loads(pathlib.Path(args.projection).read_bytes())
+        quality.require(report["baseCommit"] == queue.base_commit(ROOT), "projection must bind to current checkout")
+        result = sourcecoverage.build(ROOT, report, cache_dir=output / "passage-cache")
+        for name, data in sourcecoverage.files(result).items():
+            (output / name).write_bytes(data)
+        print(sourcecoverage.markdown(result))
+        return 0
+
+    s = add("source-coverage", cmd_source_coverage, help="Known legal source and dependency coverage")
+    s.add_argument("--projection", required=True, help="LR7 quality-projection.json from current checkout")
+    s.add_argument("--output", required=True, help="directory outside repository")
+
+    def cmd_retrieve(args):
+        from legalfactory import retrieval
+        meta, rows = retrieval.build(ROOT, args.as_of, not args.skip_evidence_validation)
+        if args.domain not in meta["domains"]:
+            sys.exit(f"unknown domain {args.domain}; registered: {', '.join(sorted(meta['domains']))}")
+        committed = tuple(meta["committedDomains"])
+        if args.counts:
+            print(retrieval.dumps(dict(meta, **retrieval.counts(rows, args.as_of, args.domain, committed))).decode(), end="")
+            return 0
+        if args.navigate:
+            found = retrieval.neighbours(rows, args.navigate)
+            if found is None:
+                sys.exit(f"unknown proposition {args.navigate}")
+            print(retrieval.dumps(found).decode(), end="")
+            return 0
+        where = dict(w.split("=", 1) for w in args.where or [])
+        found = retrieval.query(rows, args.as_of, args.domain, tuple(args.mode or retrieval.DEFAULT_MODES), args.text,
+                                args.actor, args.authority, args.jurisdiction, args.priority, args.register,
+                                args.source, where, args.id, args.limit, committed)
+        for r in found:
+            print(json.dumps(r if args.full else retrieval.compact(r), ensure_ascii=False, sort_keys=True))
+        print(f"{len(found)} result(s) at {args.as_of} for {args.domain}; modes {args.mode or list(retrieval.DEFAULT_MODES)}. "
+              + retrieval.NOTICE, file=sys.stderr)
+        return 0
+
+    s = add("retrieve", cmd_retrieve, help="LR7-E query propositions by domain, mode, date, actor, authority and quality")
+    s.add_argument("--as-of", required=True, help="explicit ISO query date")
+    s.add_argument("--domain", default="construction")
+    s.add_argument("--mode", nargs="+", choices=("ACTIONABLE", "CONTEXTUAL", "HISTORICAL", "RESTRICTED", "EXCLUDED"),
+                   help="default ACTIONABLE CONTEXTUAL HISTORICAL; RESTRICTED and EXCLUDED only when asked")
+    s.add_argument("--text", help="every word must occur in the title, actor or action")
+    s.add_argument("--actor")
+    s.add_argument("--authority", help="authority type of the record or of a cited source (LEGISLATION, GUIDANCE, ...)")
+    s.add_argument("--jurisdiction")
+    s.add_argument("--priority", nargs="+")
+    s.add_argument("--register", nargs="+")
+    s.add_argument("--source", help="a source ID cited as evidence")
+    s.add_argument("--where", nargs="+", metavar="KEY=VALUE", help="dimension or domain, e.g. correctness=CORRECT construction=DIRECT")
+    s.add_argument("--id", nargs="+")
+    s.add_argument("--limit", type=int, default=50)
+    s.add_argument("--navigate", metavar="ID", help="relationships, successors and evidence pointers of one record")
+    s.add_argument("--counts", action="store_true", help="mode counts with denominator and restriction reasons")
+    s.add_argument("--full", action="store_true", help="print full rows")
+    s.add_argument("--skip-evidence-validation", action="store_true",
+                   help="faster, but then no record is factory-ready, so nothing is ACTIONABLE or HISTORICAL")
     s = add("queue", cmd_queue, help="build deterministic review packages")
     s.add_argument("--scope", default="all")
     s.add_argument("--size", type=int, default=20)

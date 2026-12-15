@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-c1c082dd-057d-4e74-8c2b-4fd6668a8290",
   "kind": "obligation",
   "title": "Entering an underground tank or a tank requires the employer's written authorisation, removal of vapours and residues, oxygen measurements repeated during the stay, a breathing apparatus where vapours remain, a harness with lifeline held by a rescue watcher with equipment; repairs need cleaning, a procedure endorsed by the head prevention adviser and permanent ventilation (Code arts. III.5-58, III.5-59)",
@@ -174,7 +174,8 @@
     "Exposure limits (book VI title 1 chapter X) and ARAB art. 53 are referred to and were not read. Art. III.5-59 was amended by the royal decree of 12 May 2024 (in force 20 June 2024). Arts. III.5-60 and III.5-61 (repair workshop for portable containers, cleaning before repair) were read and are not separately proposed.",
     "Relevance to Flie: if a construction company does tank works, a work order could hold the written entry permit as an attachment; Flie must not present it as a safety check.",
     "Book III title 5 applies only to stores of flammable and combustible liquids above the quantities of art. III.5-1 (50 litres very highly or highly flammable, 500 litres flammable, 3,000 litres combustible), with further exclusions there; that article is not quoted here.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule.",
+    "LR5 improvement 2026-12-12: split into lk-3a507a09-88d8-4fcf-ab33-8278b57ccd28 (entry, art. III.5-58) and lk-7b2c3cb4-30ad-4f2c-9d54-57fcef7131a1 (works or repairs, art. III.5-59), each carrying the art. III.5-1 scope and the art. III.5-2 definition of tanks as conditions; this record is kept unchanged as history. Read the successors for the current rule."
   ],
   "secondOpinions": [
     {
@@ -184,14 +185,13 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "7d32d16e7bf3a45a88c7480ab3cad981b43ef0fb5ce9b5772b81bf2175fc1872",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. III.5-58 and III.5-59 read with art. III.5-1; the written authorisation, the entry measures and the repair measures match, and they apply to an employer whose workers enter or repair such tanks. Not legal advice."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record treating the art. III.5-59 works-and-repairs regime (cleaning, endorsed procedure, permanent ventilation), a separate trigger that can arise without entry, as a condition of the art. III.5-58 entry authorisation; two blind Opus initial reviews (run-lr5-opus-w4-57b4-a and -b, 12 December 2026). Original meaning and history are kept unchanged.",
+    "successorIds": [
+      "lk-3a507a09-88d8-4fcf-ab33-8278b57ccd28",
+      "lk-7b2c3cb4-30ad-4f2c-9d54-57fcef7131a1"
+    ]
   }
 }

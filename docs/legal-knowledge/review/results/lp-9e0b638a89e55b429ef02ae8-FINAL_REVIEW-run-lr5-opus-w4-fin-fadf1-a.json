@@ -1,0 +1,444 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9e0b638a89e55b429ef02ae8",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w4-fin-fadf1-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f110d345cdf269c82df8abd5877867a8d3710ba3",
+  "startedAt": "2026-12-12T01:58:14Z",
+  "completedAt": "2026-12-12T01:59:54Z",
+  "assigned": [
+    "lk-1bb2fa5c-2f94-410c-a9ce-1fffc7fb7953",
+    "lk-2f603b9a-a1c0-4433-a6b2-1cb84584b0f1",
+    "lk-3decd883-ec04-42b5-b8a8-be9977ab92aa",
+    "lk-3faf089c-bc16-4817-aef3-66dd36251cd5",
+    "lk-40ef80d0-ae92-4709-bfe9-c18e7812c895",
+    "lk-42cfd7de-d425-4e62-b624-c0819d10e835",
+    "lk-4dc2b44c-5a0f-4068-8b86-c3ec41ca2407",
+    "lk-5280906f-3a9b-4df6-a9f2-8d2c3ce911f2",
+    "lk-5cbe0d28-a075-47a9-986c-3bdcf10d06a9",
+    "lk-77e68c32-b617-4229-94a0-cadf003779e9",
+    "lk-844b35cb-62e2-4b0a-b4d7-c299ffac10b8"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1bb2fa5c-2f94-410c-a9ce-1fffc7fb7953",
+      "inputSha256": "0a2a82b4faa5dab020bc7ad268740f5d22c142a7c1b45aec46545580a45a90a1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. IV.5-8 holds, for the same actor, the duty to have the manufacturer's instructions with calculation note plus two further duties with their own triggers: a calculation by a knowledgeable person when the note is missing or does not cover the configuration (third paragraph) and delivery of the note to a different user employer (fourth paragraph). They are stated accurately as conditions, so nothing misleads, but the record does not explain why they were not split as the protocol asks.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add a limitation explaining the non-split (same actor, same article, fallback and delivery attached to the same calculation note), or split the delivery duty into its own record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-87eb08544fd6f4cef8ca932c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140c45c132eaf9bd965d16f9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0a2a82b4faa5dab020bc7ad268740f5d22c142a7c1b45aec46545580a45a90a1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. IV.5-8/IV.5-10 of the Code apply to any Belgian employer erecting, altering or using scaffolds, including on construction sites; Book IV title 5 has no construction-site exclusion.",
+        "blind": true
+      },
+      "notes": "Checked against art. IV.5-7 to IV.5-13 in the archived Code. Actor, the IV.5-13 third-paragraph extension to a user employer that alters the scaffold, the calculation fallback and the delivery duty match the text; Book IV title 5 has no scope exclusion for sites. Minor non-split noted."
+    },
+    {
+      "propositionId": "lk-2f603b9a-a1c0-4433-a6b2-1cb84584b0f1",
+      "inputSha256": "97e21602e10c431f1a4093c0cbe53fba866505c1959f719e2dfd8eb6f983dedb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-504b8df9f35876ab7eac7f76",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5fa6e7ffbe2af97975b15b63",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-140c45c132eaf9bd965d16f9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "97e21602e10c431f1a4093c0cbe53fba866505c1959f719e2dfd8eb6f983dedb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. IV.5-8/IV.5-10 of the Code apply to any Belgian employer erecting, altering or using scaffolds, including on construction sites; Book IV title 5 has no construction-site exclusion.",
+        "blind": true
+      },
+      "notes": "Matches art. IV.5-10 and the IV.5-7 second-paragraph competent person; IV.5-13 third paragraph extension correct. The delivery duty to a different user employer is kept as a condition of the same actor; acceptable."
+    },
+    {
+      "propositionId": "lk-3decd883-ec04-42b5-b8a8-be9977ab92aa",
+      "inputSha256": "27e78ea639cb1973845c15d95d7e052f396d239a53ae03570fc12db1f4087733",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ffe7d147ee3d03bdcc690d55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e4c19e5733ef047dccdbf49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0dbedf713bfc60f880283a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-685153e1a2e4d346c18054c9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-51872c98-8b8b-46a9-9c52-7069f811f4d7": "ca8a1f44101c6db409c1646c95ae83529824d1e76b51bd8dc45374f55c29bdd6"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "27e78ea639cb1973845c15d95d7e052f396d239a53ae03570fc12db1f4087733",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book IV titles 2-3 apply to work equipment, including mobile plant, that a Belgian construction employer makes available, subject to art. IV.2-12 and annex IV.2-2 point 1.",
+        "blind": true
+      },
+      "notes": "Matches art. IV.3-1. IV.2-12 second paragraph and the annex IV.2-2 preliminary note, which expressly covers book IV title 3 chapter I, are correctly stated as limits."
+    },
+    {
+      "propositionId": "lk-3faf089c-bc16-4817-aef3-66dd36251cd5",
+      "inputSha256": "c5a29b41020c0668448a8e5358918735590b7add0c133bace74980e00d422985",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-124d70b933267cd6bef50073",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75a904cafe8e8d0d928d838d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b2553af0-3f68-4794-866f-93dfe1c73d4d": "15fc35d7c9357be0ced3e87e6976403826e7dc6c7105adb4c79a4fb7a4f49629"
+      },
+      "unreadSources": [
+        "royal-decree-2001-01-25 (site welfare and first-aid annex only checked for existence, not compared)"
+      ],
+      "attestation": {
+        "propositionSha256": "c5a29b41020c0668448a8e5358918735590b7add0c133bace74980e00d422985",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book III title 1 applies to a construction company's own buildings and grounds (depot, workshop, office) but excludes temporary or mobile construction sites (art. III.1-1, second paragraph, 2°).",
+        "blind": true
+      },
+      "notes": "Matches art. III.1-51; III.1-1 scope and the construction-site exclusion stated; III.1-46 derogations accurate (all six conditions). RD 2001 annex IV does govern site welfare facilities (point 14)."
+    },
+    {
+      "propositionId": "lk-40ef80d0-ae92-4709-bfe9-c18e7812c895",
+      "inputSha256": "bf06b27feb217c6150aaa5e56fab24f97f3edaf4cced90caaaf3b9c8e3a81fe3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ddb6969417bd8f0cd764342b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "royal-decree-2001-01-25 (site welfare and first-aid annex only checked for existence, not compared)"
+      ],
+      "attestation": {
+        "propositionSha256": "bf06b27feb217c6150aaa5e56fab24f97f3edaf4cced90caaaf3b9c8e3a81fe3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. I.5-2 applies to every employer under the Code, including construction companies; site-specific first-aid rules of the RD of 25 January 2001 are noted as not compared.",
+        "blind": true
+      },
+      "notes": "Matches art. I.5-2 § 1 (three measures, contra-indication condition) and § 2 extension to contractors and others; no exception found in title I.5."
+    },
+    {
+      "propositionId": "lk-42cfd7de-d425-4e62-b624-c0819d10e835",
+      "inputSha256": "8bb1bda9511b5eab8dae4edece8d67c3ceebd7284285513676af7192effa6c17",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d0d42ed35cb8e0ed414fa396",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75a904cafe8e8d0d928d838d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b2553af0-3f68-4794-866f-93dfe1c73d4d": "15fc35d7c9357be0ced3e87e6976403826e7dc6c7105adb4c79a4fb7a4f49629"
+      },
+      "unreadSources": [
+        "royal-decree-2001-01-25 (site welfare and first-aid annex only checked for existence, not compared)"
+      ],
+      "attestation": {
+        "propositionSha256": "8bb1bda9511b5eab8dae4edece8d67c3ceebd7284285513676af7192effa6c17",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book III title 1 applies to a construction company's own buildings and grounds (depot, workshop, office) but excludes temporary or mobile construction sites (art. III.1-1, second paragraph, 2°).",
+        "blind": true
+      },
+      "notes": "Matches art. III.1-52; III.1-1 scope/exclusion and III.1-46 derogations stated accurately."
+    },
+    {
+      "propositionId": "lk-4dc2b44c-5a0f-4068-8b86-c3ec41ca2407",
+      "inputSha256": "7242a089fc32e88caec250e716c1f242d70805ab5dda9307531e68be413dc16c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2bc10ead59aab953bb2db727",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47958023bd3d7e37e64a6fc3",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7242a089fc32e88caec250e716c1f242d70805ab5dda9307531e68be413dc16c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VI title 1 applies to any employer where chemical agents are or may be present; the prohibition is general and applies, if rarely relevant, to construction companies.",
+        "blind": true
+      },
+      "notes": "Matches art. VI.1-32; VI.1-30 ministerial derogations correctly limited to VI.1-29; scope VI.1-1 stated."
+    },
+    {
+      "propositionId": "lk-5280906f-3a9b-4df6-a9f2-8d2c3ce911f2",
+      "inputSha256": "2c9a35e4a73291dd3f08ab9ca6bb35f4163ce5134628bbc83ff84f76d4477dbd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-379ea871bfbbda742d30cc9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd589482bedeace155a5b3ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75a904cafe8e8d0d928d838d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b2553af0-3f68-4794-866f-93dfe1c73d4d": "15fc35d7c9357be0ced3e87e6976403826e7dc6c7105adb4c79a4fb7a4f49629"
+      },
+      "unreadSources": [
+        "royal-decree-2001-01-25 (site welfare and first-aid annex only checked for existence, not compared)"
+      ],
+      "attestation": {
+        "propositionSha256": "2c9a35e4a73291dd3f08ab9ca6bb35f4163ce5134628bbc83ff84f76d4477dbd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book III title 1 applies to a construction company's own buildings and grounds (depot, workshop, office) but excludes temporary or mobile construction sites (art. III.1-1, second paragraph, 2°).",
+        "blind": true
+      },
+      "notes": "Matches art. III.1-44; III.1-49 second paragraph (both conditions), III.1-1 exclusion and III.1-46 derogations accurate."
+    },
+    {
+      "propositionId": "lk-5cbe0d28-a075-47a9-986c-3bdcf10d06a9",
+      "inputSha256": "4e84b8855cf902d7e6710b5341d3b0ce2a3a9f4191c30b185009010d36ffa4a0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0cc428d46f5d5b6b68f55d2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b2553af0-3f68-4794-866f-93dfe1c73d4d": "15fc35d7c9357be0ced3e87e6976403826e7dc6c7105adb4c79a4fb7a4f49629"
+      },
+      "unreadSources": [
+        "royal-decree-2001-01-25 (site welfare and first-aid annex only checked for existence, not compared)"
+      ],
+      "attestation": {
+        "propositionSha256": "4e84b8855cf902d7e6710b5341d3b0ce2a3a9f4191c30b185009010d36ffa4a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book III title 1 applies to a construction company's own buildings and grounds (depot, workshop, office) but excludes temporary or mobile construction sites (art. III.1-1, second paragraph, 2°).",
+        "blind": true
+      },
+      "notes": "Matches art. III.1-55 (workers' duty, timing); III.1-1 exclusion stated; III.1-46 correctly not attached to a worker duty."
+    },
+    {
+      "propositionId": "lk-77e68c32-b617-4229-94a0-cadf003779e9",
+      "inputSha256": "8fc05c762d54f7446b2d8cf7cc0fbd660b6ba0f65487e67c691cc8851d560e9c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-29fca285325490240506693a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e4c19e5733ef047dccdbf49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0dbedf713bfc60f880283a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-685153e1a2e4d346c18054c9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-51872c98-8b8b-46a9-9c52-7069f811f4d7": "ca8a1f44101c6db409c1646c95ae83529824d1e76b51bd8dc45374f55c29bdd6"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8fc05c762d54f7446b2d8cf7cc0fbd660b6ba0f65487e67c691cc8851d560e9c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book IV titles 2-3 apply to work equipment, including mobile plant, that a Belgian construction employer makes available, subject to art. IV.2-12 and annex IV.2-2 point 1.",
+        "blind": true
+      },
+      "notes": "All eight items of art. IV.3-6 and their sub-conditions and the two 'tenzij' exceptions (f, h) match the text; the non-split is explained. IV.2-12 and annex IV.2-2 point 1 correctly stated."
+    },
+    {
+      "propositionId": "lk-844b35cb-62e2-4b0a-b4d7-c299ffac10b8",
+      "inputSha256": "f03c18b69e08b40e46bc18ab3c45788d3cf5d9e92cc37d87c3b595f76638832e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-76dc9af0430a2a16c1d32005",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-75a904cafe8e8d0d928d838d",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b2553af0-3f68-4794-866f-93dfe1c73d4d": "15fc35d7c9357be0ced3e87e6976403826e7dc6c7105adb4c79a4fb7a4f49629"
+      },
+      "unreadSources": [
+        "royal-decree-2001-01-25 (site welfare and first-aid annex only checked for existence, not compared)"
+      ],
+      "attestation": {
+        "propositionSha256": "f03c18b69e08b40e46bc18ab3c45788d3cf5d9e92cc37d87c3b595f76638832e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book III title 1 applies to a construction company's own buildings and grounds (depot, workshop, office) but excludes temporary or mobile construction sites (art. III.1-1, second paragraph, 2°).",
+        "blind": true
+      },
+      "notes": "Matches art. III.1-50: 1 tap per 3, reducible to 1 per 5 with both justification and Committee agreement; scope and III.1-46 derogations accurate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.4,
+      "detail": "run once by the orchestrator at f110d345cdf269c82df8abd5877867a8d3710ba3 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at f110d345cdf269c82df8abd5877867a8d3710ba3 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

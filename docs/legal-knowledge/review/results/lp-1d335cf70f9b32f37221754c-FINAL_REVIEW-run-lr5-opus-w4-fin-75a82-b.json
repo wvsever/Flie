@@ -1,0 +1,447 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-1d335cf70f9b32f37221754c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w4-fin-75a82-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f110d345cdf269c82df8abd5877867a8d3710ba3",
+  "startedAt": "2026-12-12T01:51:41Z",
+  "completedAt": "2026-12-12T01:53:13Z",
+  "assigned": [
+    "lk-8f90fa8b-745e-47a8-a8ee-78694e0360b7",
+    "lk-9b9bb22e-7ea9-4698-a4e6-203e63a77b93",
+    "lk-a8f22151-3ff3-4651-8fae-dde48bebb87f",
+    "lk-ae309fee-f635-44a0-b061-72ebe1b64454",
+    "lk-b6283a65-1440-4807-82db-09b37edc8e7f",
+    "lk-b9525f6d-0fc7-43ac-af6b-99df08c42f81",
+    "lk-e33a316d-51fc-481c-b73c-ff489872a91e",
+    "lk-f1d961aa-6011-4639-94f6-3e13f2edbbb0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-8f90fa8b-745e-47a8-a8ee-78694e0360b7",
+      "inputSha256": "d45056a43cb13153caf47e3c92b448567cf1b643cff96ce949afb5fa1c4a99b2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4895cfdfd4bddcf0c4ddbb37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cb23d4c0184f4d73c072cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8cb19f28e8b0de08efebca09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d45056a43cb13153caf47e3c92b448567cf1b643cff96ce949afb5fa1c4a99b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer whose workers meet asbestos during demolition, renovation or maintenance is directly bound by art. VI.3-39.",
+        "blind": true
+      },
+      "notes": "Art. VI.3-39 read in full; limit-value dates checked in art. VI.3-2, 4 and 4/1 b (0.01 f/cm3 TWA 8 h to 20.12.2029; 0.002 thereafter; repeal of 4/1 by KB 19.12.2025 art. 59 in force 21.12.2029). Chapter IX/X limitation matches arts. VI.3-41 to VI.3-43. One duty (exposure limit with its exceedance procedure), one actor. Scope art. VI.3-1 adds approved removal firms; not needed for this employer duty."
+    },
+    {
+      "propositionId": "lk-9b9bb22e-7ea9-4698-a4e6-203e63a77b93",
+      "inputSha256": "0b01bc047827cbe2d7ea70a7f23793a4a1c2bbaed60b9944acba8bedf28cc57e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The scope condition says Title IX.1 applies only to CPE not part of work equipment, but art. III.3-15 (p-696132928552964f3c1beb8c, listed in the full-context bundle) requires the employer to apply arts. IX.1-2 to IX.1-18, which include art. IX.1-9, when evaluating, choosing, buying, using and installing fire-protection means, even where these are not CPE. Omitted cross-referenced extension; not misleading for ordinary CPE.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: under art. III.3-15 the employer also applies arts. IX.1-2 to IX.1-18 (including this art. IX.1-9) to fire-protection means, without prejudice to the more specific rules of Title III.3, even where they do not meet the CPE definition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f17c448869427323985d7475",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4039a4927d22f4fc193f76a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b55bdb7e748d1ebb429bd2de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e8ce3b4d9e38173d9ee318d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-067210be088dba152e3f0ed1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5cd1d9b65aaf064bd42e028c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0b01bc047827cbe2d7ea70a7f23793a4a1c2bbaed60b9944acba8bedf28cc57e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers provide CPE such as free-standing edge protection and must set its conditions of use.",
+        "blind": true
+      },
+      "notes": "Art. IX.1-9 paras 1-3 and art. IX.1-1 scope correct; fourth paragraph rightly left to a successor. Scaffold guard-rail example is illustrative, not in the text, but consistent with art. IX.1-1 second paragraph. Minor: art. III.3-15 extension to fire-protection means."
+    },
+    {
+      "propositionId": "lk-a8f22151-3ff3-4651-8fae-dde48bebb87f",
+      "inputSha256": "54925e93a94e52f6bb953b1f81f017e7aa110603d00bf29c4c53ebd86dc1da3f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-19251975ec089da0411d6fa6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-074154ba2b0e41c58a02261e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d695206095e4b996595e80f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ff3104d6d2f6932944fab0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0701321eb9b851f63a8831d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51455303ad40b1e13002c864",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-52682db42f0d3c8b54006529",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d27a86a043db8ab1f34df0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f896527baf211fd80253e28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3744d36d-8034-47f3-b71a-3f8bcd95965e": "6b0199d768aa38b5122f7d8bdd4056fec75723310af02f7ec921c8e381646766"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "54925e93a94e52f6bb953b1f81f017e7aa110603d00bf29c4c53ebd86dc1da3f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty binds the EDTC; a construction company that engages an EDTC for equipment inspections is its addressee as employer.",
+        "blind": true
+      },
+      "notes": "Art. II.5-13 para 3 stated exactly; actor EDTC per arts. I.1-3, 12 and II.5-1; dependency on para 1 (lk-3744d36d) appropriate. Single duty."
+    },
+    {
+      "propositionId": "lk-ae309fee-f635-44a0-b061-72ebe1b64454",
+      "inputSha256": "06286c010b3acb13a77a3bcb9c13d3acfaaf429afe3ddc6bd9c4a08e4578a4a5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-324be30163c7ac364833d18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e565e9368486a9b48ada731b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef07d0061e847ee8f5f23057",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db27031cb63eb49a938f7380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7535a3328916ade87a34162",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db5cf05cee75a39215fbbfed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d63b63cf62881737c1d618f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a911fe88016124f5a7b193a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "06286c010b3acb13a77a3bcb9c13d3acfaaf429afe3ddc6bd9c4a08e4578a4a5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every Belgian construction employer has an internal service and usually an external service whose prevention advisers carry out this task.",
+        "blind": true
+      },
+      "notes": "Task d) and the allocation of arts. II.1-8 to II.1-10 verified: d) is not reserved to the internal service in II.1-8, 2 or II.1-9; II.1-10, para 2, 2 and para 3 reserve the investigation after an accident with four or more days of incapacity to the external service for group C without level I/II adviser and group D. Art. II.1-11, 3 (internal service assists the external adviser in investigating accident causes) is not mentioned but does not make the record wrong."
+    },
+    {
+      "propositionId": "lk-b6283a65-1440-4807-82db-09b37edc8e7f",
+      "inputSha256": "8986454bf737ef437e096212ffd9987a4cbac0ab9eb00f76558c38b47a16233d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-19251975ec089da0411d6fa6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-074154ba2b0e41c58a02261e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d695206095e4b996595e80f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ff3104d6d2f6932944fab0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0701321eb9b851f63a8831d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51455303ad40b1e13002c864",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5687512baa82e8e41236f398",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a532e54f307203f8c2ff7537",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52682db42f0d3c8b54006529",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8986454bf737ef437e096212ffd9987a4cbac0ab9eb00f76558c38b47a16233d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty binds the EDTC; a construction company receives such reports for its lifting gear, installations and equipment.",
+        "blind": true
+      },
+      "notes": "Art. II.5-11 stated exactly; II.5-10 (report per FPS model) neighbouring and not needed. Single duty, EDTC actor; company only recipient as stated."
+    },
+    {
+      "propositionId": "lk-b9525f6d-0fc7-43ac-af6b-99df08c42f81",
+      "inputSha256": "976d57e5aac9f5fb2fac58c68f51a27091331f28464949c6de77565680d397cb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-324be30163c7ac364833d18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e565e9368486a9b48ada731b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef07d0061e847ee8f5f23057",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db27031cb63eb49a938f7380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7535a3328916ade87a34162",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db5cf05cee75a39215fbbfed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d63b63cf62881737c1d618f2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "976d57e5aac9f5fb2fac58c68f51a27091331f28464949c6de77565680d397cb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every Belgian construction employer has prevention advisers to whom this task applies.",
+        "blind": true
+      },
+      "notes": "Task i) and conditions match art. II.1-6, para 1, 1, i); allocation to the internal service in groups A, B (II.1-8, 2) and C (II.1-9) verified; II.1-10 does not touch i). The 'other tasks' list in limitations omits b, c, d, which are separate successors; harmless."
+    },
+    {
+      "propositionId": "lk-e33a316d-51fc-481c-b73c-ff489872a91e",
+      "inputSha256": "51352694f2de6f9f0f3306ce99f12d4c5f7f1961c17c6f12fbac369ce024c456",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-324be30163c7ac364833d18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e565e9368486a9b48ada731b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef07d0061e847ee8f5f23057",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db27031cb63eb49a938f7380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7535a3328916ade87a34162",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db5cf05cee75a39215fbbfed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "51352694f2de6f9f0f3306ce99f12d4c5f7f1961c17c6f12fbac369ce024c456",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every Belgian construction employer has prevention advisers to whom this task applies.",
+        "blind": true
+      },
+      "notes": "Task b), its three initiators and trigger match art. II.1-6, para 1, 1, b); reserved to the internal service in groups A and B (II.1-8, 2), not in II.1-9 for group C; II.1-10 does not reserve it to the external service. Correct."
+    },
+    {
+      "propositionId": "lk-f1d961aa-6011-4639-94f6-3e13f2edbbb0",
+      "inputSha256": "dc5f267a373e0d862cc947357f68cd0eb73fc3140734e3a160f86be419556a93",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Title and scope condition say 'only CPE that is not part of work equipment', but art. III.3-15 (p-696132928552964f3c1beb8c, listed in the full-context bundle as limiting art. IX.1-2) requires the employer to apply arts. IX.1-2 to IX.1-18 to fire-protection means even where they do not meet the CPE definition, without prejudice to the more specific rules of Title III.3. The conformity and suitability requirements therefore also reach fire-protection means; the omission is a cross-referenced extension, not an error for ordinary CPE.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add a limitation: under art. III.3-15 the employer also applies arts. IX.1-2 and IX.1-3 (as part of IX.1-2 to IX.1-18) to fire-protection means, without prejudice to the more specific rules of Title III.3, even where they do not meet the CPE definition.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f17c448869427323985d7475",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4039a4927d22f4fc193f76a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b55bdb7e748d1ebb429bd2de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c64a1748e8a4a4bc976246e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f985fece975de7db3314d70",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dc5f267a373e0d862cc947357f68cd0eb73fc3140734e3a160f86be419556a93",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers make CPE available, so the conformity and suitability rules apply.",
+        "blind": true
+      },
+      "notes": "Arts. IX.1-2 and IX.1-3 quoted and rendered correctly; joining them is justified (same actor and trigger: CPE made available). Minor: art. III.3-15 extension to fire-protection means not stated."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.4,
+      "detail": "run once by the orchestrator at f110d345cdf269c82df8abd5877867a8d3710ba3 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at f110d345cdf269c82df8abd5877867a8d3710ba3 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

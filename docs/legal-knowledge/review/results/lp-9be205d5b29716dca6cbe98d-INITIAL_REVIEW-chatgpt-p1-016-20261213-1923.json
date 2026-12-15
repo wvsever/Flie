@@ -1,0 +1,658 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9be205d5b29716dca6cbe98d",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-016-20261213-1923"
+  },
+  "baseCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+  "startedAt": "2026-12-14T19:41:00Z",
+  "completedAt": "2026-12-14T19:46:29.805Z",
+  "assigned": [
+    "lk-02aac12d-12e9-43ee-8f26-25f9a8756907",
+    "lk-0b160003-a110-4e16-8016-00000000c8c9",
+    "lk-0b160003-a110-4e16-8016-00000000ccb1",
+    "lk-0b160003-a110-4e16-8016-00000000d22d",
+    "lk-0b160003-a110-4e16-8016-00000000d2f2",
+    "lk-0b160003-a110-4e16-8016-00000000d420",
+    "lk-0b160003-a110-4e16-8016-00000000d481",
+    "lk-0b160003-a110-4e16-8016-00000000d5ad",
+    "lk-0b160003-a110-4e16-8016-00000000d7a1",
+    "lk-0b160003-a110-4e16-8016-00000000d931"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-02aac12d-12e9-43ee-8f26-25f9a8756907",
+      "inputSha256": "11c806e61dc4ff036ea1ad5cc86351193ecf29db51fbbb1a3b5d15ad7053e01c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Article 10.1.50 is not a generally available contractor subsidy: article 10.1.44 limits the grant to qualifying foundations/associations with legal personality, at the minister's initiative and within appropriations, and excludes listed entities irrespective of form.",
+          "proposedCorrection": "Cite art. 10.1.44; make the beneficiary category and exclusions explicit or link their reviewed record. Preserve distinction between contextual relevance to construction and eligibility.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The beneficiary is the actor, but the action says reduce the subsidy without identifying the authority; the statutory reduction restores the aggregate to 100% of accepted costs and the agency notifies the applicant.",
+          "proposedCorrection": "Separate beneficiary funding restriction from authority reduction/notification, distinguish demonstrated costs from accepted costs, and retain the absolute prohibition on same-activity heritage benefits.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ea11c1604ad00e674658a09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3528b61912dac75c02e06467",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd86f48fd4eff25c7d309897",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e530d66130fbff37ba374e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24edd3d08255af35aa6b27c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Complete authentic Gazette publication histories, all linked implementing provisions and any further transitional measures not exhaustively checked; findings are bounded to the passages and amending texts identified. No final PASS attestation."
+      ],
+      "notes": "A commercial contractor is not eligible for this operating subsidy simply because it performs restoration work. The core cap and anti-cumulation are supported. Consolidated version from 3 Dec 2026 corroborated; independent amending-act commencement and any transition not fully verified. Existing proposed correction already prevalidated on an earlier main; revalidate before publishing.",
+      "attestation": {
+        "propositionSha256": "11c806e61dc4ff036ea1ad5cc86351193ecf29db51fbbb1a3b5d15ad7053e01c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000c8c9",
+      "inputSha256": "e432e74a13e1617c7167e80e79250a1ec31f44abcf2ef3c98e67e004c35c3df6",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The suspension and definitive forfeiture language accurately summarizes art. 11.11.9, but the establishing BVR of 2 September 2022 art. 88 limits eligibility for this premium to research whose fieldwork begins after 1 January 2023. The record lacks this temporal eligibility prerequisite or a dependency.",
+          "proposedCorrection": "Retain the core suspension/forfeiture rule. Acquire the original amending act in the archive and cite/link art. 88, distinguishing its strict after-date from the general entry into force in art. 94; distinguish a final judicial or administrative finding from an accusation. Reference arts. 11.11.1–2 and 11.2.2/11.2.4 §1 without overgeneralizing to other offences.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "BVR 2 September 2022, NUMAC 2022033522, arts. 78, 88 and 94; https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1037457 (official consolidated amending act; not found in current generated source registry)"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c0791efe746f563b79f3956",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7eceecaddcf1ae61c5292ef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d9a2cba640566331b10c008a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0b4caf58b19318f49cd0a8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fd25ec3267118b87469e61f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-860d0f44e4a7b755ef08a6ed",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Complete authentic Gazette publication histories, all linked implementing provisions and any further transitional measures not exhaustively checked; findings are bounded to the passages and amending texts identified. No final PASS attestation."
+      ],
+      "notes": "Verified art. 78 inserting art. 11.11.9 and art. 94 commencement on 1 January 2023, plus art. 88 fieldwork restriction in official Codex amending text. Negative example: an unrelated allegation does not trigger this provision; a mere accusation does not establish definitive forfeiture. Fieldwork already started before 1 January 2023 does not qualify for the scheme. Conditional relevance to developers/archaeology premium applicants, not every contractor.",
+      "attestation": {
+        "propositionSha256": "e432e74a13e1617c7167e80e79250a1ec31f44abcf2ef3c98e67e004c35c3df6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000ccb1",
+      "inputSha256": "03b6915a3f7bf22bc04ce14d0f3ea0f23aceaceb088a737d9cf83af0189f43a2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Article 11.3.8 explicitly requires a cost estimate, award proposal respecting section 5 quality measures, and a current municipal church policy plan for Roman Catholic worship buildings other than cathedrals. Merely saying other requirements apply does not supply or link these prerequisites.",
+          "proposedCorrection": "Represent items 4–6 with exact quotations and conditional item 6; state the minister's power to detail dossier content. Link/check the existing premium scope and quality measures.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c5fe1719a41a30b19368126",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-063dd092c4408f1cf6d334e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8860d0190905c1e2f89a303",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d546517aea8fa571e25eedca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96be122a3f1783eeaaccada9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16a66fbf8fb65b92670da869",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Complete authentic Gazette publication histories, all linked implementing provisions and any further transitional measures not exhaustively checked; findings are bounded to the passages and amending texts identified. No final PASS attestation."
+      ],
+      "notes": "Negative example: the church policy plan requirement does not apply to a cathedral under item 6. The current ministerial model and full section 5 quality rules have not been independently read. Existing proposed correction previously prevalidated; revalidate against current main.",
+      "attestation": {
+        "propositionSha256": "03b6915a3f7bf22bc04ce14d0f3ea0f23aceaceb088a737d9cf83af0189f43a2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000d22d",
+      "inputSha256": "31b6ede4afc838241e0037269885a4c74231e2f1fdc553e234cd21b57d2dfe30",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record title suggests general appointment of heritage supervisors; art. 12.3.1 §3 second paragraph instead confers the specific status under Kaderdecreet art. 22 §1 first paragraph (authority to request a judicial visitatie). Basic appointment is under §1; §2 limits certain municipal supervisors' territory; separate judicial police and art. 87 designations exist.",
+          "proposedCorrection": "Narrow title/action to the ministerial designation for art. 22 status, with prior competent supervisor appointment and nomination; link or explicitly distinguish training, territorial and judicial authorization prerequisites. Do not equate special status with a general search power.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "BVR 12 December 2025, NUMAC 2026000561, https://refli.be/nl/lex/2026000561; check implementing decree of 26 April 2024 and applicable commencement for the sector"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-67eb5edc2721608cb23815f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6990ad8c09d6ebb73e2b4ff1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25754708c1ca94c44241bdb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f5fd08263a1f812d70d86de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81342879e078b8137a15584a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4293a9e3aeb07f72be7cf8c0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Complete authentic Gazette publication histories, all linked implementing provisions and any further transitional measures not exhaustively checked; findings are bounded to the passages and amending texts identified. No final PASS attestation."
+      ],
+      "notes": "A supervisor without the special designation cannot rely on this designation as authority to request art. 22 visitatie. A designated supervisor still requires the separate judicial authorization and statutory conditions. Contextual for regulated construction sites; not an employer appointment duty. Complete training, enabling-decree commencement and historical applicability require additional verification.",
+      "attestation": {
+        "propositionSha256": "31b6ede4afc838241e0037269885a4c74231e2f1fdc553e234cd21b57d2dfe30",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000d2f2",
+      "inputSha256": "fa6663811681681f5f3610ec2bdb35feb88287547dd9f0d97a9fbdcc22908a45",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Ratification threshold is strictly greater than EUR 500,000, measured by estimated financial equivalent of public damage left factually unrestored, not total settlement value. Article 12.6.1 §1 applies Kaderdecreet art. 62 §1 correspondingly to mayoral settlements; that provision requires ratification and enforceable authentic act, except settlements with a Flemish Government member acting as competent restoration authority.",
+          "proposedCorrection": "Encode the strict threshold and relevant metric, identify the agency head/delegate at exactly EUR 500,000, distinguish who concludes versus ratifies and ratification versus legal effect. Link/check the applicable art. 62 prerequisite and its exception; avoid asserting that ratification alone makes every settlement enforceable.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "BVR 12 December 2025, NUMAC 2026000561, https://refli.be/nl/lex/2026000561; check implementing decree of 26 April 2024 and applicable commencement for the sector"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d98ebb007273675add6b76fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cba319dad494228b7a3cbef5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02aec9e7e2ea257c2fdd7422",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebb9373f791752ee191b1ecd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ce741cc68e0330fbc0e610b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19273ba75e908ab8f13d4061",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Complete authentic Gazette publication histories, all linked implementing provisions and any further transitional measures not exhaustively checked; findings are bounded to the passages and amending texts identified. No final PASS attestation."
+      ],
+      "notes": "Exactly EUR 500,000 does not trigger ministerial ratification under §2. Distinguish the threshold from a different EUR 500,000 subsidy control rule. The complete monetary valuation annex and historical sector commencement not exhaustively assessed.",
+      "attestation": {
+        "propositionSha256": "fa6663811681681f5f3610ec2bdb35feb88287547dd9f0d97a9fbdcc22908a45",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000d420",
+      "inputSha256": "a804e711e33ba64ecac9c314fde178361d6da57c0852c60efab4881a218780b5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The disposal rule only concerns property removed/stored pursuant to art. 71 §1 second paragraph during required ex officio execution. Article 12.6.4 §§1–2 require a custody report, a copy to the person who controlled the property and known different right holder, preservation/return and conditional retention for costs; §3's 14-day clock depends on this copy.",
+          "proposedCorrection": "Add §§1–2 and link Kaderdecreet art. 71. Explicitly identify copy recipients and distinguish timely claim/return from unclaimed disposal; retain the different cost condition for right holders not liable for restoration.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The early-disposal route requires disproportionate storage plus estimated disposal cost relative to value. The absolute 14-day protection runs from provision of the §1 copy; the narrow exception is dangerous substances or substances liable to deteriorate earlier, not every item normally regarded as perishable. Sale is preferred to gratuitous transfer/destruction when possible.",
+          "proposedCorrection": "Encode 90 days from actual removal and 14 days from copy provision separately; qualify earlier deterioration and reasonable identification/notice efforts. No blanket early disposal power.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-888c584b8aa8c1db66b30021",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2a8380afe148dd87f508d443",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69c9bbbed96f5ceb486df204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d24f9e089537595c288e650",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Complete authentic Gazette publication histories, all linked implementing provisions and any further transitional measures not exhaustively checked; findings are bounded to the passages and amending texts identified. No final PASS attestation."
+      ],
+      "notes": "Negative example: day 10 after custody-report copy for ordinary non-dangerous equipment cannot qualify for disposal simply because custody costs are high. Conditional construction relevance for property removed in authorized heritage enforcement. Historical commencement and complete annex context remain unverified.",
+      "attestation": {
+        "propositionSha256": "a804e711e33ba64ecac9c314fde178361d6da57c0852c60efab4881a218780b5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000d481",
+      "inputSha256": "e862cf4bd56da2fba8609f7dc4841da75e5d6dd7bc440ed6f585b989a74fedba",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The 60% calculation is accurate for annual amounts collected by the Flemish authority after forced recovery costs; the action omits the statutory list of qualifying administrative prosecutions (heritage decree arts. 11.2.2/11.2.4, maritime heritage decree arts. 13/1–13/2, framework arts. 103–104) and does not explicitly identify the underlying PV or report of establishment. Not a general share of enforcement proceeds.",
+          "proposedCorrection": "Keep the percentage and deduction; limit to listed offences/infringements, annual collections and the municipality of establishment with a qualifying report author. Classify as municipal/contextual knowledge, not contractor income or an extra fine.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-02c51cb94b8fc2381a0d77b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fd25ec3267118b87469e61f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-860d0f44e4a7b755ef08a6ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5091e9cca1aa871c535b076a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8b56b5d72edfc7ea73cd24df",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Complete authentic Gazette publication histories, all linked implementing provisions and any further transitional measures not exhaustively checked; findings are bounded to the passages and amending texts identified. No final PASS attestation."
+      ],
+      "notes": "Negative example: a report by a non-qualifying staff category does not meet the stated allocation condition. The underlying criminal/infringement classifications and maritime decree amendments have not all been exhaustively verified; do not extend the allocation beyond the express enumeration.",
+      "attestation": {
+        "propositionSha256": "e862cf4bd56da2fba8609f7dc4841da75e5d6dd7bc440ed6f585b989a74fedba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000d5ad",
+      "inputSha256": "1c2165dcf487db91990ceded395f47d948380128d778829cae586bc4931233ce",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The public-entity exclusion and budgetary discretion correctly reproduce art. 10.3.1, but the BVR of 3 April 2026 art. 30 preserves pre-amendment rules for calls launched before 15 April 2026 (art. 32). Current grant scheme must be distinguished from older calls.",
+          "proposedCorrection": "Acquire the amending act and link/cite its arts. 30/32. Keep the education exception exactly within the statutory exclusion and link art. 10.3.2's project type and Flemish Region/heritage policy scope; do not infer general construction subsidy eligibility.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "BVR 3 April 2026, NUMAC 2026003125, arts. 30 and 32; https://refli.be/nl/lex/2026003125 (published statutory text mirror; not found in current generated source registry)"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f711f36dd8a991feffb13f01",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6494cb0507b74b5a1c9b1320",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0868d8fbfc06217792d614d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Complete authentic Gazette publication histories, all linked implementing provisions and any further transitional measures not exhaustively checked; findings are bounded to the passages and amending texts identified. No final PASS attestation."
+      ],
+      "notes": "Negative example: a call launched on 14 April 2026 stays subject to prior rules, even if a later award occurs. A non-excluded applicant is not automatically entitled to funding. Earlier scheme not exhaustively compared; authentic Gazette page not separately inspected.",
+      "attestation": {
+        "propositionSha256": "1c2165dcf487db91990ceded395f47d948380128d778829cae586bc4931233ce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000d7a1",
+      "inputSha256": "3bd8bf8c121243dd906557b21b1fbda678be42b1135fc82c9b17639a338dcce0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The proposition represents only two of ten mandatory groups in art. 10.3.6. Missing maximum amount, cost eligibility, maximum duration/start date, total budget, participation conditions, criteria, complete application/selection procedure and possible execution/reporting/control/payment rules.",
+          "proposedCorrection": "Represent all mandatory groups and nested items a–e and a–b; preserve optional wording where present. Search existing records before expanding or splitting; retain link to art. 10.3.8 criteria and art. 10.3.13 reporting.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 10.3.10/1 requires prior advice of the Inspection of Finance for the decision launching the call; art. 30 of BVR 3 April 2026 retains older rules for pre-15 April calls.",
+          "proposedCorrection": "Link the existing prior-control proposition and verify its current digest; distinguish unconditional launch advice from the >EUR 500,000 award advice. Acquire and cite the transitional amending act.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "BVR 3 April 2026, NUMAC 2026003125, arts. 30 and 32; https://refli.be/nl/lex/2026003125 (published statutory text mirror; not found in current generated source registry)"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36d769862251ffbb050f7b50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6494cb0507b74b5a1c9b1320",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98c6f44056d44dea4cedb7bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07165031a254463291158cde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ea9f458f1f09c736dcf97b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca54d8aa75914a4a9fd26891",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b372020f58867e622e9a5aab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Complete authentic Gazette publication histories, all linked implementing provisions and any further transitional measures not exhaustively checked; findings are bounded to the passages and amending texts identified. No final PASS attestation."
+      ],
+      "notes": "Negative example: publishing only theme and percentage is insufficient for a new-scheme call. Launch advice is required regardless of amount; the amount threshold concerns award advice, not launch. No current specific call terms inferred.",
+      "attestation": {
+        "propositionSha256": "3bd8bf8c121243dd906557b21b1fbda678be42b1135fc82c9b17639a338dcce0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0b160003-a110-4e16-8016-00000000d931",
+      "inputSha256": "7c0532409c3c7565f43b657659e3b0e81796b4512ef95b203641b7a36fcfba35",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 10.3.10 specifies the call-defined selection deadline, notification and award correctly, but article 10.3.10/1 requires prior Inspection of Finance advice before ministerial award if the subsidy exceeds EUR 500,000. The grant decision must include five elements; the action is only a selection/award summary.",
+          "proposedCorrection": "Encode the strict >EUR 500,000 prior-advice prerequisite or link existing assessed record; retain the call-defined selection deadline, notification channel and distinct award-content requirements. Avoid implying selection alone completes every control step.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "BVR 3 April 2026 art. 30 keeps earlier rules for project calls launched before entry into force on 15 April 2026, so a later award date alone does not determine the new selection regime.",
+          "proposedCorrection": "Add the call-launch transition and acquire/archive the amending act; do not apply the new selection rule automatically to earlier calls.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "missingSource": "BVR 3 April 2026, NUMAC 2026003125, arts. 30 and 32; https://refli.be/nl/lex/2026003125 (published statutory text mirror; not found in current generated source registry)"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-07165031a254463291158cde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36d769862251ffbb050f7b50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ea9f458f1f09c736dcf97b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-977a893ea2c6f894fd5e0a6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13496f4057487c85ddaaaa27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca54d8aa75914a4a9fd26891",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Complete authentic Gazette publication histories, all linked implementing provisions and any further transitional measures not exhaustively checked; findings are bounded to the passages and amending texts identified. No final PASS attestation."
+      ],
+      "notes": "Negative example: exactly EUR 500,000 does not trigger the award-specific prior advice condition; launch advice remains distinct. The agency may grant a separate execution extension under art. 10.3.12; it is not an extension of the selection date. Prior-scheme rules not fully compared.",
+      "attestation": {
+        "propositionSha256": "7c0532409c3c7565f43b657659e3b0e81796b4512ef95b203641b7a36fcfba35",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at f19423d19468d1b5d9597fa7b3e38cb725795f25",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8.4
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at f19423d19468d1b5d9597fa7b3e38cb725795f25",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.5
+    },
+    {
+      "command": "remote validate.proposition fr-78ed3d02-ace1-4ad4-a904-c0081cfa9202",
+      "kind": "SCHEMA",
+      "result": "PASS",
+      "detail": "10/10 current main schema/evidence/graph checks passed; binding b2e970bcbc32f01828cb5cab3fe9a2932ec760cd653cc539fd6389fb0946608f"
+    }
+  ]
+}

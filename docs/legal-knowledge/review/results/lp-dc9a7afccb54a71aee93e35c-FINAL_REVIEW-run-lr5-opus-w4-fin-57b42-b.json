@@ -1,0 +1,465 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-dc9a7afccb54a71aee93e35c",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w4-fin-57b42-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f110d345cdf269c82df8abd5877867a8d3710ba3",
+  "startedAt": "2026-12-12T02:01:25Z",
+  "completedAt": "2026-12-12T02:03:32Z",
+  "assigned": [
+    "lk-c3765cb5-75c9-4112-ac13-1d5c81841a82",
+    "lk-c3a91862-41ec-4473-b2ea-d82d1fabbc31",
+    "lk-c540342e-c816-474f-8acf-6721fad9dec0",
+    "lk-c5c9cb77-6b37-473d-b6a5-efad3d3aefb1",
+    "lk-c693de58-596b-4922-aa40-268d7b0cbaf1",
+    "lk-ce0a23de-b1af-46c8-8f62-20813d8100ef",
+    "lk-edc6dad5-d502-4853-bf0a-db43c73e56c2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c3765cb5-75c9-4112-ac13-1d5c81841a82",
+      "inputSha256": "a693e4d979db3a6568d91a33d157a595354a6b09b4844b21362967f1e27690d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Title-wide exclusion of art. III.5-3 (short-term storage linked to road, rail, water or air transport, including loading, unloading and transfer in ports, quays and rail yards, unless the store is meant for regular short-term storage there) and the art. III.5-5 ministerial derogations from the technical prescriptions of title 5 are not stated; both are in the same title (read in the archived consolidation, p-8c80e0fb8c3669fbb3e15756 is in the bundle). Unlikely to change a construction company's position, so not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add to exceptions: the title does not apply to short-term storage linked to transport (art. III.5-3, with its port/quay/rail-yard counter-exception), and the Minister may grant reasoned derogations from the title's technical prescriptions after advice of the general directorate TWW (art. III.5-5).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca73d1ef725d60213e19dbe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40a1c51089fc3f3037d127e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9abb0769c0e9a9bf5c95fd11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd00da0417691aaa817b842a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74ec4a586110076767277c7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7438188123880ecdfee8a591",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14b90b72250d85a6888a348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c80e0fb8c3669fbb3e15756",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a693e4d979db3a6568d91a33d157a595354a6b09b4844b21362967f1e27690d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that keeps flammable or combustible liquids above the III.5-1 quantities in a depot or site store falls within book III title 5.",
+        "blind": true
+      },
+      "notes": "Signage duty of arts. III.5-47 paras 2-3 and III.5-62 correctly stated with the III.5-62 zone-entrance exception and the III.5-1/III.5-2 scope; one actor and one trigger (the ban to be marked). Annex pictograms unread, as the record says."
+    },
+    {
+      "propositionId": "lk-c3a91862-41ec-4473-b2ea-d82d1fabbc31",
+      "inputSha256": "1afe0c425824aba11390528372b0c46cd80a6b7f796e3874b19fc40178522039",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record bundles seven annex IV.2-2 points (3.1-3.4, 3.8, 3.14, 3.15) with their own internal conditions (3.4 'where needed', 3.8 'where moving parts create a risk of mechanical contact'). They share one actor (employer making equipment available), one trigger (art. IV.2-12 subsidiarity) and one kind of consequence (equipment conformity), so a non-split is defensible, but the record does not explain why it was not split as the ATOMICITY probe asks. Content checked against the annex text: values, the 3.2 restart/change exception (limited to restart and significant change, not first start) and the IV.2-12 subsidiarity are correct.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e14", "e16"],
+          "proposedCorrection": "Add a limitation stating the justified non-split: same actor, trigger and type of consequence; each point keeps its own condition (3.4 where needed given dangers and stopping time; 3.8 where moving parts create a risk of mechanical contact)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-15db2b915912afec182e4de0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0dbedf713bfc60f880283a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85e8b506bc912ad98520a083",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4159bcd85783cf64eb1cbfc6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce88b6173587764d8cba9e3f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e752788d2b1b42b4c9b44620",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e4c19e5733ef047dccdbf49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598c73bea55d29eda00e9247",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-51872c98-8b8b-46a9-9c52-7069f811f4d7": "ca8a1f44101c6db409c1646c95ae83529824d1e76b51bd8dc45374f55c29bdd6"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1afe0c425824aba11390528372b0c46cd80a6b7f796e3874b19fc40178522039",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies make work equipment (machines, tools) available to workers, so annex IV.2-2 applies via art. IV.2-12 where product-directive rules do not fully cover it.",
+        "blind": true
+      },
+      "notes": "Annex IV.2-2 points correctly stated, subsidiary scope of art. IV.2-12 and the existing-equipment proviso included; DEPENDS_ON edge to the IV.2-12 record bound."
+    },
+    {
+      "propositionId": "lk-c540342e-c816-474f-8acf-6721fad9dec0",
+      "inputSha256": "6bb0f468316b4e5f2fdd3cc3f97d73a1683c2f8470f2b769b4b22dde773ab0dd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "§ 2 applies to all works of § 1, including works for a self-employed person or private client, and requires notifying the 'opdrachtgever'. The resumption condition requires the inventory and management programme to be updated, but for a self-employed or private client the Code owes no inventory or management programme (as the record's own limitation notes for § 1). How the resumption condition then applies is not addressed and should be marked as unresolved rather than left implicit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e9"],
+          "proposedCorrection": "Add a limitation: where the client is self-employed or private there is no Code inventory or management programme to update; how the resumption condition applies in that case is not settled by the text and is left to the company and its prevention adviser."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee18b609d0dc6794fa4f4603",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d82f22ddfead13acfa39e12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c900bfec86466fd81b3f7f47",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6bb0f468316b4e5f2fdd3cc3f97d73a1683c2f8470f2b769b4b22dde773ab0dd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors carrying out maintenance, repair, removal or demolition works for others are the outside company employers addressed by art. VI.3-10.",
+        "blind": true
+      },
+      "notes": "VI.3-10 § 2 correctly stated: one actor (outside company's employer), one trigger (uninventoried suspect material found), notify, stop, delimit, restrict access, and the four cumulative resumption conditions including the 2025 additions."
+    },
+    {
+      "propositionId": "lk-c5c9cb77-6b37-473d-b6a5-efad3d3aefb1",
+      "inputSha256": "df3e9b24470c409ef4cdf5541560dbd90a37fba43e73505f7638f76aafa98bc5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The table sets frequencies for workers who are subject to periodic health surveillance because of the risks of their work (annex principles: 'voor de werknemers die hieraan onderworpen zijn'); whether a worker is subject follows from the risk analysis and the specific-risk provisions, not from the annex. The record does not state this prerequisite, so a row such as 'workers habitually employed outdoors: 24 months' could be read as an independent trigger. All values checked against the annex text and are correct.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a condition: the frequencies apply only to workers who are subject to periodic health surveillance under the Code (on the basis of the risk analysis and the specific provisions); the annex does not itself decide who is subject. Where several risks apply the highest frequency is followed (art. I.4-32 § 1, record lk-000ce0a7-da59-44f1-bef6-44afa214abb7)."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-152c44d500d1e55349e29c46",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d91a586090a13282ae8e79e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-172152fac90cce88f534aa68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e961403f7e787b53f217d27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-138f255c3229d9e166c74051",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "df3e9b24470c409ef4cdf5541560dbd90a37fba43e73505f7638f76aafa98bc5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers are commonly under surveillance for safety functions, noise, vibration, outdoor work, asbestos and manual handling, so these frequencies apply to them where they are subject to surveillance.",
+        "blind": true
+      },
+      "notes": "Selected annex I.4-5 rows verified value by value (functions, chemical and CMR including asbestos, noise thresholds and audiograms, vibration, thermal, outdoor work, optical radiation, micro-trauma, manual handling and ergonomic load with the age-45 split, psychosocial); the selection is declared."
+    },
+    {
+      "propositionId": "lk-c693de58-596b-4922-aa40-268d7b0cbaf1",
+      "inputSha256": "2789613db062fcdeb1e5434eb0c853119e7457f6d156d07a7acc95b56beb5d91",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-fe04fc1f0fa84e69984aecee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdbe2186828903c869c44d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bac494fe8d0e6b08f8928002",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-028db1ac14d96cf552e5a978",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f87d777e759b9c9103ea2ba8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cffb2c58a61e24ae232b6f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2561141adc597c026d5a5b21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bc56a4678c7a4ddad668b87",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2789613db062fcdeb1e5434eb0c853119e7457f6d156d07a7acc95b56beb5d91",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title 6 has no construction-site exclusion and applies to signage used on Belgian construction sites.",
+        "blind": true
+      },
+      "notes": "Restated forms-of-signage duty (III.6-6 § 1), effectiveness (III.6-7), free choice (III.6-8), the III.6-1 exclusions, § 3 traffic signs and the § 2 ministerial derogation all match the text; the unknown trigger is correctly recorded because the annexes are images."
+    },
+    {
+      "propositionId": "lk-ce0a23de-b1af-46c8-8f62-20813d8100ef",
+      "inputSha256": "564b73f4963045e5b0cce80209662405a9c905a5cbb2dd9b89173f4686482e1d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Title-wide exclusion of art. III.5-3 (short-term storage linked to road, rail, water or air transport, including loading, unloading and transfer in ports, quays and rail yards, unless the store is meant for regular short-term storage there) and the art. III.5-5 ministerial derogations from the technical prescriptions of title 5 are not stated; both are in the same title (read in the archived consolidation, p-8c80e0fb8c3669fbb3e15756 is in the bundle). Unlikely to change a construction company's position, so not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add to exceptions: the title does not apply to short-term storage linked to transport (art. III.5-3, with its port/quay/rail-yard counter-exception), and the Minister may grant reasoned derogations from the title's technical prescriptions after advice of the general directorate TWW (art. III.5-5).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9321faa13fd9792eee8da33a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-341d4ce397b6137aefbea001",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ac7d3ce789b3a752e2dfb00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14b90b72250d85a6888a348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c80e0fb8c3669fbb3e15756",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "564b73f4963045e5b0cce80209662405a9c905a5cbb2dd9b89173f4686482e1d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company handling flammable or combustible liquids in a store above the III.5-1 quantities is within book III title 5.",
+        "blind": true
+      },
+      "notes": "Art. III.5-57 spill-prevention and clean-up duty correctly stated as one duty with the title-5 scope; the employer as addressee is flagged as inference."
+    },
+    {
+      "propositionId": "lk-edc6dad5-d502-4853-bf0a-db43c73e56c2",
+      "inputSha256": "f7868a9346d807e71c9fc83512d496aec118ad8ad2dd996d26446e3ee156f0de",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Title-wide exclusion of art. III.5-3 (short-term storage linked to road, rail, water or air transport, including loading, unloading and transfer in ports, quays and rail yards, unless the store is meant for regular short-term storage there) and the art. III.5-5 ministerial derogations from the technical prescriptions of title 5 are not stated; both are in the same title (read in the archived consolidation, p-8c80e0fb8c3669fbb3e15756 is in the bundle). Unlikely to change a construction company's position, so not material. Reading art. III.5-48 as the exception that permits fire work despite the III.5-47 ban is a reasonable systematic reading, correctly limited to fire and open flame and not smoking.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add to exceptions: the title does not apply to short-term storage linked to transport (art. III.5-3, with its port/quay/rail-yard counter-exception), and the Minister may grant reasoned derogations from the title's technical prescriptions after advice of the general directorate TWW (art. III.5-5).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca73d1ef725d60213e19dbe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40a1c51089fc3f3037d127e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9abb0769c0e9a9bf5c95fd11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e6be3d22afe826806eadad5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e14b90b72250d85a6888a348",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c80e0fb8c3669fbb3e15756",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-06cd0e97cba19908e9070b89",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f7868a9346d807e71c9fc83512d496aec118ad8ad2dd996d26446e3ee156f0de",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Stores of flammable liquids above the III.5-1 quantities kept by construction companies (depots, site stores) fall within book III title 5.",
+        "blind": true
+      },
+      "notes": "Fire, flame and smoking ban of art. III.5-47 para 1 with the III.5-48 written authorisation and the III.5-46 'without prejudice to title 3' proviso correctly stated; one prohibition with its exception."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 15.4,
+      "detail": "run once by the orchestrator at f110d345cdf269c82df8abd5877867a8d3710ba3 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.0,
+      "detail": "run once by the orchestrator at f110d345cdf269c82df8abd5877867a8d3710ba3 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

@@ -1,0 +1,486 @@
+#!/usr/bin/env python3
+"""Remote execution interface of the legal review factory (ADR 0060): answer JSON requests committed to request
+branches, against the latest main, and store the responses on the response branch.
+
+  process --branch legal-factory/requests/<session> [--commit SHA]   answer the branch's unanswered requests
+  sweep                                                              process every request branch, expire leases
+  pending [--branch B]                                               count unanswered requests (of --lane)
+  report [--hours H] [--sample-limit N]                               read-only request backlog and response health
+  new-request --session S --operation OP [--parameters JSON]         print a request skeleton with a fresh ID
+  check-request FILE --session S                                     check a request file locally
+  operations                                                         list the operation allowlist
+
+No model calls and no secrets: the workflow's own token pushes only the claims, response and publication branches."""
+import argparse
+import collections
+import datetime
+import json
+import os
+import pathlib
+import re
+import shlex
+import subprocess
+import sys
+import time
+import uuid
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from legalfactory import claims, remote  # noqa: E402
+from legalfactory.remotestore import Store, git_env  # noqa: E402
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
+def git(*args, check=True):
+    done = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, env=git_env())
+    if check and done.returncode:
+        raise SystemExit(f"git {args[0]} failed: {done.stderr.decode(errors='replace').strip()[:300]}")
+    return done.stdout.decode(errors="replace")
+
+
+def formatter_from_env():
+    command = os.environ.get("LEGAL_FACTORY_FORMATTER")
+    if not command:
+        return None
+
+    def run(paths, cwd):
+        subprocess.run([*shlex.split(command), "--write", *paths], cwd=cwd, check=True, capture_output=True)
+    return run
+
+
+def executor(args):
+    remote_name = args.remote
+    return remote.Executor(
+        ROOT,
+        lambda: claims.Ledger(None, backend=claims.GitBackend(ROOT, remote_name, remote.CLAIMS_BRANCH)),
+        Store(ROOT, remote_name, remote.RESPONSE_BRANCH),
+        remote=remote_name, main_ref=args.main, formatter=formatter_from_env(),
+        repository=os.environ.get("GITHUB_REPOSITORY"),
+        run_info={"runId": os.environ.get("GITHUB_RUN_ID"), "runAttempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+                  "workflow": os.environ.get("GITHUB_WORKFLOW")})
+
+
+def branch_problem(commit, main_ref):
+    """None when the request commit differs from its merge base with main only under factory-requests/."""
+    base = git("merge-base", main_ref, commit, check=False).strip()
+    if not base:
+        return f"the request branch shares no history with {main_ref}; create it from main"
+    changed = [p for p in git("diff", "--name-only", "--no-renames", "-z", base, commit).split("\0") if p]
+    other = [p for p in changed if not p.startswith(remote.REQUEST_DIR + "/")]
+    if other:
+        return (f"the request branch changes {len(other)} file(s) outside {remote.REQUEST_DIR}/ (first: {other[0]}); "
+                "a request branch may only add request files")
+    return None
+
+
+def request_entries(commit):
+    """[(path, blob id)] of the request files at commit, from the tree alone: in a blob-less clone, anything that
+    needs a blob's content or size (`cat-file`, `ls-tree -l`) fetches it from the remote, one round trip each."""
+    out = git("ls-tree", "-r", "-z", commit, "--", remote.REQUEST_DIR)
+    rows = []
+    for entry in (e for e in out.split("\0") if e):
+        meta, path = entry.split("\t", 1)
+        _, kind, blob = meta.split()
+        if kind != "blob":
+            continue
+        if not remote.REQUEST_FILE.fullmatch(path):
+            print(f"skip {path}: not {remote.REQUEST_DIR}/<requestId>.json", file=sys.stderr)
+            continue
+        rows.append((path, blob))
+    return rows
+
+
+def requests_at(commit, answered=frozenset()):
+    """Unanswered requests at commit, oldest createdAt first: [(createdAt, path, raw)]. A request whose response
+    exists (answered: request IDs) is skipped before its blob is touched, so a sweep costs one tree read per branch
+    plus one blob per new request, however many requests the branch has accumulated."""
+    rows = []
+    for path, blob in request_entries(commit):
+        if path.rsplit("/", 1)[1][:-5] in answered:
+            continue
+        size = int(git("cat-file", "-s", blob).strip())
+        raw = (subprocess.run(["git", "cat-file", "blob", blob], cwd=ROOT, capture_output=True, env=git_env()).stdout
+               if size <= remote.MAX_REQUEST_BYTES else b"x" * (remote.MAX_REQUEST_BYTES + 1))
+        try:
+            created = str(json.loads(raw).get("createdAt", ""))
+        except (ValueError, AttributeError):
+            created = ""
+        rows.append((created, path, raw))
+    return sorted(rows)
+
+
+def answered_ids(ex):
+    """IDs of the requests that already have a response, from one tree read of the response branch."""
+    return {name[:-5] for name in ex.store.names("responses") if name.endswith(".json")}
+
+
+def process_branch(ex, branch, commit, main_ref, lane="all", answered=None, statuses=None):
+    if not branch.startswith(remote.REQUEST_PREFIX):
+        raise SystemExit(f"{branch} is not a request branch ({remote.REQUEST_PREFIX}<session>)")
+    session = branch[len(remote.REQUEST_PREFIX):]
+    if not remote.SESSION.fullmatch(session):
+        raise SystemExit(f"bad session in branch name {branch}")
+    pending = requests_at(commit, answered_ids(ex) if answered is None else answered)
+    if lane == "serialized" and any(remote.lane_of(raw) == "serialized" for _, _, raw in pending):
+        # A state-changing request may name an earlier read-only request of the same branch (queueRequestId of a
+        # queue.build, packages.define or improvement.plan). Answer the branch's requests in createdAt order in one
+        # pass, as before the lanes existed, so it never runs before the response it reads; a read-only request the
+        # read-only job answers first is skipped here (write-once).
+        lane = "all"
+    problem = branch_problem(commit, main_ref) if pending else None
+    count = 0
+    for _, path, raw in pending:
+        name = path.rsplit("/", 1)[1]
+        response = ex.answer(raw, name, session, commit, problem, lane=lane)
+        if response is None:
+            continue
+        count += 1
+        if statuses is not None:
+            statuses[response["status"]] += 1
+        print(f"{response['requestId']} {response['operation']} -> {response['status']}"
+              + (f" ({response['errors'][0]['code']})" if response["errors"] else ""))
+    print(f"{branch}: {count} request(s) answered" + (f" in the {lane} lane" if lane != "all" else ""))
+    return count
+
+
+def fetch_main(args):
+    git("fetch", "--quiet", "--no-tags", args.remote, f"+refs/heads/{args.main}:refs/remotes/{args.remote}/{args.main}")
+    return f"{args.remote}/{args.main}"
+
+
+def request_heads(args):
+    """Fetch all request refs in one transport call, pruning only this remote-tracking namespace.
+    Read the fetched tips rather than a separate ls-remote snapshot that can race with the fetch.
+    No local branch or remote branch is changed."""
+    prefix = f"refs/remotes/{args.remote}/{remote.REQUEST_PREFIX}"
+    git("fetch", "--quiet", "--no-tags", "--prune", args.remote,
+        f"+refs/heads/{remote.REQUEST_PREFIX}*:{prefix}*")
+    rows = git("for-each-ref", "--format=%(objectname) %(refname)", prefix).splitlines()
+    return [(sha, remote.REQUEST_PREFIX + ref[len(prefix):])
+            for sha, ref in (row.split(" ", 1) for row in rows) if ref.startswith(prefix)]
+
+
+def selected_heads(args):
+    if not args.branch:
+        return request_heads(args)
+    branch = args.branch
+    if not branch.startswith(remote.REQUEST_PREFIX) or not remote.SESSION.fullmatch(branch[len(remote.REQUEST_PREFIX):]):
+        raise SystemExit("bad request branch")
+    # Keep branch-local routing cheap and preserve the empty result if a branch has disappeared.
+    ref = f"refs/heads/{branch}"
+    heads = git("ls-remote", "--heads", args.remote, ref).splitlines()
+    if not heads:
+        return []
+    tracking = f"refs/remotes/{args.remote}/{branch}"
+    git("fetch", "--quiet", "--no-tags", args.remote, f"+{ref}:{tracking}")
+    return [(git("rev-parse", tracking).strip(), branch)]
+
+
+def step_summary(title, report):
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+            out.write(f"\n### {title}\n\n```json\n")
+            out.write(json.dumps(report, indent=2, sort_keys=True))
+            out.write("\n```\n")
+
+
+def cmd_process(args):
+    main_ref = fetch_main(args)
+    git("fetch", "--quiet", "--no-tags", args.remote, f"+refs/heads/{args.branch}:refs/remotes/{args.remote}/{args.branch}")
+    commit = args.commit or git("rev-parse", f"{args.remote}/{args.branch}").strip()
+    process_branch(executor(args), args.branch, commit, main_ref, args.lane)
+    return 0
+
+
+def cmd_sweep(args):
+    """Answer every request branch (the --first branch before the others) and requeue expired leases. Every run of
+    the workflow is a sweep in one concurrency group, so a run that GitHub cancels while pending is covered by the
+    run that replaced it. One failing branch does not stop the others; the exit status reports it."""
+    main_ref = fetch_main(args)
+    ex = executor(args)
+    started = time.monotonic()
+    heads = request_heads(args)
+    failed = 0
+    skipped = 0
+    statuses = collections.Counter()
+    seen = {}
+    passes = 0
+    for pass_number in range(args.drain_passes):
+        if pass_number:
+            # Never keep a warm executor working against a known superseded corpus. Check the current
+            # main before admitting another pass. A new workflow/recovery will pick up the remainder.
+            if time.monotonic() - started >= 120 or git("rev-parse", "HEAD").strip() != git(
+                    "rev-parse", fetch_main(args)).strip():
+                break
+            heads = request_heads(args)
+        changed = [(sha, branch) for sha, branch in heads if seen.get(branch) != sha]
+        if not changed:
+            break
+        changed.sort(key=lambda row: (row[1] != args.first, row[1]))
+        if pass_number:
+            ex.store.refresh()
+        answered = answered_ids(ex)
+        passes += 1
+        before = sum(statuses.values())
+        for sha, branch in changed:
+            seen[branch] = sha
+            try:
+                process_branch(ex, branch, sha, main_ref, args.lane, answered, statuses)
+            except SystemExit as error:
+                skipped += 1
+                print(f"{branch}: skipped: {error}", file=sys.stderr)
+            except Exception as error:  # infrastructure: leave its requests unanswered for the next run
+                failed += 1
+                print(f"{branch}: not finished, retried by the next run: {type(error).__name__}: {error}", file=sys.stderr)
+        # A no-work pass exits immediately; no idle polling, and no retry loop on a failing branch.
+        if failed or skipped or sum(statuses.values()) == before:
+            break
+    expired = 0
+    if args.lane == "read-only":
+        print(f"{len(heads)} request branch(es) swept in the read-only lane")
+        step_summary("Factory sweep", {"lane": args.lane, "branches": len(seen), "passes": passes, "skippedBranches": skipped,
+                                      "failedBranches": failed, "responsesWritten": sum(statuses.values()),
+                                      "responseStatuses": dict(statuses), "seconds": round(time.monotonic() - started, 2)})
+        return 1 if failed else 0
+    try:
+        led = ex.ledger_factory()
+        led.retrying(led.expire_stale)
+        expired = len(led.last_expired)
+    except Exception as error:
+        failed += 1
+        print(f"lease expiry not finished: {type(error).__name__}: {error}", file=sys.stderr)
+    print(f"{len(heads)} request branch(es) swept; {expired} expired lease(s) requeued")
+    step_summary("Factory sweep", {"lane": args.lane, "branches": len(seen), "passes": passes, "skippedBranches": skipped,
+                                  "failures": failed, "responsesWritten": sum(statuses.values()),
+                                  "responseStatuses": dict(statuses), "expiredLeases": expired,
+                                  "seconds": round(time.monotonic() - started, 2)})
+    return 1 if failed else 0
+
+
+def cmd_pending(args):
+    """Print the number of unanswered requests of a lane over every request branch (or one), from tree reads and
+    the new requests' blobs only; write pending=<n> and both lane counts to $GITHUB_OUTPUT when it is set.
+    A push router can classify its branch in one scan, before either execution lane is queued."""
+    fetch_main(args)
+    store = Store(ROOT, args.remote, remote.RESPONSE_BRANCH)
+    answered = {name[:-5] for name in store.names("responses") if name.endswith(".json")}
+    heads = selected_heads(args)
+    counts = {"read-only": 0, "serialized": 0}
+    for sha, _ in heads:
+        for _, _, raw in requests_at(sha, answered):
+            counts[remote.lane_of(raw)] += 1
+    pending = sum(counts.values()) if args.lane == "all" else counts[args.lane]
+    print(f"{pending} unanswered {args.lane} request(s) on {len(heads)} branch(es)")
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+            out.write(f"pending={pending}\nread_only={counts['read-only']}\nserialized={counts['serialized']}\n")
+    return 0
+
+
+def timestamp(value):
+    """Parse an agent/executor timestamp without assuming a timezone for malformed input."""
+    if not isinstance(value, str):
+        return None
+    try:
+        dt = datetime.datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return dt.timestamp() if dt.tzinfo is not None else None
+    except (ValueError, OverflowError, OSError):
+        return None
+
+
+def percentiles(values):
+    """Nearest-rank quantiles; None rather than a fictitious zero for an empty sample."""
+    if not values:
+        return {"samples": 0, "p50": None, "p95": None, "max": None}
+    values = sorted(values)
+    return {"samples": len(values), "p50": round(values[(len(values) * 50 + 99) // 100 - 1], 2),
+            "p95": round(values[(len(values) * 95 + 99) // 100 - 1], 2), "max": round(values[-1], 2)}
+
+
+def health_report(args, now=None):
+    """Non-atomic read-only snapshot of current durable IDs and recent response commits.
+    Do not execute requests, mutate the ledger, or read every historical response blob.
+    Request age uses agent-supplied createdAt; report invalid clocks and digest mismatches explicitly."""
+    if now is None:
+        now = time.time()
+    heads = request_heads(args)
+    store = Store(ROOT, args.remote, remote.RESPONSE_BRANCH)
+    answered = {name[:-5] for name in store.names("responses")
+                if remote.REQUEST_FILE.fullmatch(f"{remote.REQUEST_DIR}/{name}")}
+    occurrences = collections.Counter()
+    unanswered = {}
+    unknown_age = 0
+    for sha, branch in heads:
+        for path, _ in request_entries(sha):
+            occurrences[path.rsplit("/", 1)[1][:-5]] += 1
+        for created, path, raw in requests_at(sha, answered):
+            request_id = path.rsplit("/", 1)[1][:-5]
+            if request_id in unanswered:
+                continue
+            at = timestamp(created)
+            age = round(now - at, 2) if at is not None and at <= now else None
+            if age is None:
+                unknown_age += 1
+            unanswered[request_id] = {"requestId": request_id, "branch": branch,
+                                      "lane": remote.lane_of(raw), "ageSeconds": age}
+    counts = collections.Counter(row["lane"] for row in unanswered.values())
+    aged = sorted((row for row in unanswered.values() if row["ageSeconds"] is not None),
+                  key=lambda row: (-row["ageSeconds"], row["requestId"]))
+    # The response branch is append-only. Every executor response commit has the subject
+    # "respond <requestId> <status>". Count unique response IDs in the window from git metadata.
+    responses = {}
+    since = now - args.hours * 3600
+    statuses = {"OK", "INVALID", "NOT_FOUND", "CONFLICT", "STALE", "FAILED", "ERROR"}
+    if store.tip:
+        log = git("log", f"--since-as-filter=@{int(since)}", "--format=%ct%x09%s", store.tip)
+        for line in log.splitlines():
+            published, sep, subject = line.partition("\t")
+            words = subject.split()
+            if (sep and published.isdigit() and since <= int(published) <= now and len(words) == 3
+                    and words[0] == "respond" and words[1] in answered and words[2] in statuses):
+                responses.setdefault(words[1], (int(published), words[2]))
+    outcomes = collections.Counter(status for _, status in responses.values())
+    durations, delays, queue_delays = [], [], []
+    unavailable = 0
+    mismatches = 0
+    sample = sorted(responses.items(), key=lambda row: (-row[1][0], row[0]))[:args.sample_limit]
+    for request_id, (published, status) in sample:
+        try:
+            response = json.loads(store.read(remote.response_path(request_id)) or b"null")
+            if response["requestId"] != request_id or response["status"] != status:
+                mismatches += 1
+                continue
+            execution = response["execution"]
+            started, completed = timestamp(execution["startedAt"]), timestamp(execution["completedAt"])
+            if started is not None and completed is not None and started <= completed:
+                durations.append(completed - started)
+            commit = execution.get("requestCommit")
+            if not isinstance(commit, str) or not re.fullmatch(r"[a-f0-9]{40}", commit):
+                unavailable += 1
+                continue
+            obj = f"{commit}:{remote.REQUEST_DIR}/{request_id}.json"
+            size = git("cat-file", "-s", obj, check=False).strip()
+            if not size.isdigit() or int(size) > remote.MAX_REQUEST_BYTES:
+                unavailable += 1
+                continue
+            done = subprocess.run(["git", "cat-file", "blob", obj], cwd=ROOT, capture_output=True, env=git_env())
+            if done.returncode:
+                unavailable += 1
+                continue
+            if remote.sha256(done.stdout) != response["requestSha256"]:
+                mismatches += 1
+                continue
+            created = timestamp(json.loads(done.stdout).get("createdAt"))
+            if created is None or started is None or not created <= started <= published:
+                unavailable += 1
+                continue
+            delays.append(published - created)
+            queue_delays.append(started - created)
+        except (ValueError, TypeError, KeyError, AttributeError):
+            unavailable += 1
+    return {"snapshotAt": datetime.datetime.fromtimestamp(now, datetime.timezone.utc).isoformat(),
+            "windowHours": args.hours, "requestBranches": len(heads), "currentRequestIds": len(occurrences),
+            "currentAnsweredIds": len(set(occurrences) & answered), "currentUnansweredIds": len(unanswered),
+            "duplicateRequestIds": sorted(key for key, count in occurrences.items() if count > 1),
+            "unansweredByLane": {lane: counts[lane] for lane in ("read-only", "serialized")},
+            "unansweredAgeSeconds": percentiles([row["ageSeconds"] for row in aged]),
+            "unansweredUnknownAge": unknown_age,
+            "unansweredOver15Minutes": sum(row["ageSeconds"] >= 900 for row in aged),
+            "oldestUnanswered": aged[:20], "recentResponses": len(responses),
+            "responsesPerHour": round(len(responses) / args.hours, 2),
+            "responseStatuses": {status: outcomes[status] for status in sorted(statuses)},
+            "executorErrorRate": round(outcomes["ERROR"] / len(responses), 6) if responses else None,
+            "nonOkResponseRate": round((len(responses) - outcomes["OK"]) / len(responses), 6) if responses else None,
+            "latencySampleLimit": args.sample_limit, "latencySampleSize": len(sample),
+            "latencyUnavailable": unavailable, "sampleBindingMismatches": mismatches,
+            "executionSeconds": percentiles(durations), "responseSeconds": percentiles(delays),
+            "queueDelaySeconds": percentiles(queue_delays)}
+
+
+def cmd_report(args):
+    if not 1 <= args.hours <= 168 or not 1 <= args.sample_limit <= 200:
+        raise SystemExit("report --hours must be 1..168 and --sample-limit 1..200")
+    report = health_report(args)
+    print(json.dumps(report, indent=2, sort_keys=True))
+    step_summary("Factory request health (read-only)", report)
+    return 0
+
+
+def cmd_new_request(args):
+    try:
+        parameters = json.loads(args.parameters)
+    except ValueError as error:
+        raise SystemExit(f"--parameters must be JSON: {error}")
+    base = args.base_commit or git("rev-parse", "HEAD").strip()
+    request = {"schemaVersion": remote.SCHEMA_VERSION, "requestId": f"fr-{uuid.uuid4()}", "sessionId": args.session,
+               "operation": args.operation, "parameters": parameters, "baseCommit": base,
+               "createdAt": datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
+               .replace("+00:00", "Z")}
+    if args.family:
+        request["actor"] = {"family": args.family}
+    print(json.dumps(request, ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_check_request(args):
+    path = pathlib.Path(args.file)
+    try:
+        request = remote.validate_request(path.read_bytes(), path.name, args.session)
+    except remote.Refusal as refusal:
+        print(f"{refusal.status} {refusal.code}: {refusal.message}")
+        return 1
+    print(f"ok: {request['operation']} {request['requestId']}")
+    return 0
+
+
+def cmd_operations(args):
+    for name, (_, description) in remote.OPERATIONS.items():
+        print(f"{name:24} {description}")
+    return 0
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--remote", default="origin")
+    parser.add_argument("--main", default="main", help="branch the corpus and publications are based on")
+    parser.add_argument("--lane", default="all", choices=remote.LANES,
+                        help="answer only read-only or only serialized (state-changing) operations")
+    sub = parser.add_subparsers(dest="command", required=True)
+    s = sub.add_parser("process")
+    s.add_argument("--branch", required=True)
+    s.add_argument("--commit", help="request commit (default: the branch tip)")
+    s.set_defaults(fn=cmd_process)
+    s = sub.add_parser("sweep")
+    s.add_argument("--first", help="request branch to answer before the others (the branch that was pushed)")
+    s.add_argument("--drain-passes", type=int, choices=(1, 2, 3), default=1,
+                   help="maximum passes; later passes inspect changed tips only, while main is unchanged")
+    s.set_defaults(fn=cmd_sweep)
+    s = sub.add_parser("pending")
+    s.add_argument("--branch", help="one request branch (default: all)")
+    s.set_defaults(fn=cmd_pending)
+    s = sub.add_parser("report")
+    s.add_argument("--hours", type=int, default=6)
+    s.add_argument("--sample-limit", type=int, default=100)
+    s.set_defaults(fn=cmd_report)
+    s = sub.add_parser("new-request")
+    s.add_argument("--session", required=True)
+    s.add_argument("--operation", required=True, choices=sorted(remote.OPERATIONS))
+    s.add_argument("--parameters", default="{}")
+    s.add_argument("--base-commit")
+    s.add_argument("--family")
+    s.set_defaults(fn=cmd_new_request)
+    s = sub.add_parser("check-request")
+    s.add_argument("file")
+    s.add_argument("--session", required=True)
+    s.set_defaults(fn=cmd_check_request)
+    s = sub.add_parser("operations")
+    s.set_defaults(fn=cmd_operations)
+    args = parser.parse_args(argv)
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", args.remote) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_./-]*",
+                                                                                       args.main):
+        raise SystemExit("bad --remote or --main")
+    return args.fn(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

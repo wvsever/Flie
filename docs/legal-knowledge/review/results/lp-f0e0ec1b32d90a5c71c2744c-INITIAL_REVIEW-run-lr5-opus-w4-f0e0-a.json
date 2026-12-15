@@ -1,0 +1,621 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f0e0ec1b32d90a5c71c2744c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w4-f0e0-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "50b3c3080d01dbefc08b21270785773dfc6a181e",
+  "startedAt": "2026-12-12T01:26:14Z",
+  "completedAt": "2026-12-12T01:29:51Z",
+  "assigned": [
+    "lk-ae936683-78b8-4b5f-9a58-4729420024fc",
+    "lk-afcbd4dc-06b4-4cf3-a924-d6c32bd0f831",
+    "lk-b0a19a5b-6719-41b3-b75b-d5001c1e8b41",
+    "lk-b0ce9f4b-91f3-4475-ab4e-80e7995f0530",
+    "lk-b1e2f73c-bf40-49cb-9de7-2a245d3f32a8",
+    "lk-b2553af0-3f68-4794-866f-93dfe1c73d4d",
+    "lk-b65ea80e-614c-4c88-9859-ec873451ccfe",
+    "lk-b7246092-45ee-4c43-8cf9-a42ea1611f3e",
+    "lk-b7e3058b-3354-4adf-a4d1-989edc86ea58",
+    "lk-b82c4880-2a09-40c3-be85-8159ba4e0e85"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-ae936683-78b8-4b5f-9a58-4729420024fc",
+      "inputSha256": "6d3bafcdaf2557411240b82cc033c3b4cb0469d7bd787cc713d726726263ea5a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. IV.5-19 (same instrument, next article, explicitly referring to art. IV.5-18) lifts the second line with fall arrester (IV.5-18, 2 and 3) in three cases: reaching a person during a rescue when circumstances require it (a second line is fitted for evacuation unless that makes evacuation more dangerous), non-vertical faces where a safety line is impossible (the worker is then protected by another worker), and pruning work where the risk analysis of IV.5-17, 1 shows the line is more dangerous (equivalent protection and supervision by the competent person of IV.5-18, 10). The title and action state 'at least two separately anchored lines' unconditionally and exceptions[] is empty. An existing exception record (lk-67d20084-e77e-4590-9442-6ec67e07b591) covers IV.5-19 but is not linked.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add an exception entry citing p-4b108a010cc7267351f2e023 (art. IV.5-19 paras 1-3), qualify the title ('unless art. IV.5-19 applies'), and add an EXCEPTION_TO edge from lk-67d20084-e77e-4590-9442-6ec67e07b591 to this record.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Points 1 (all components conform to those required by book IX title 2) and 5 (anchor points at least as strong as those required by book IX title 2, without prejudice to art. IV.2-1) of art. IV.5-18 are omitted from title and action although the article makes all ten points cumulative.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add points 1 and 5 to the action, or state in limitations that they are covered elsewhere."
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The no-lone-worker rule (point 8) is a duty of the employer like the other nine points, not a precondition of the duty; the scope precondition is art. IV.5-17 (rope techniques allowed only where the risk analysis shows safer equipment impossible or more dangerous), which is mentioned only in the actor text.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move point 8 to the action and put the art. IV.5-17 permission (p-b34102c4198b109f4e7ec12f) as the condition."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b34102c4198b109f4e7ec12f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-720d37d457b8b0831c968c54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b108a010cc7267351f2e023",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6d3bafcdaf2557411240b82cc033c3b4cb0469d7bd787cc713d726726263ea5a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Rope access on facades, roofs and structures is construction work done by employees of Belgian construction employers, who are bound by the Codex (art. I.1-2).",
+        "blind": true
+      },
+      "notes": "Ten cumulative points of one article for one actor and trigger: non-split justified. Missed art. IV.5-19 derogations. Negative scenario: pruning where the risk analysis shows the second line is more dangerous is not bound by point 2."
+    },
+    {
+      "propositionId": "lk-afcbd4dc-06b4-4cf3-a924-d6c32bd0f831",
+      "inputSha256": "4ef860df46ef6e9b8299876274970d8ef15c8a9f1b94628fe620e885ed89e3e3",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles three independently amendable duties of art. VI.2-12 (para 1 training and individual note with yearly repetition; para 2 informing workers of installations and labelling containers, packaging and installations with warning signs; para 3 exposure list/register with access rights) and a fourth duty with a different actor: the forty-year retention is imposed on the department of the internal or external service in charge of medical surveillance, not on the employer (actor is 'the employer'). The 2023 amendment (marker 3) also changed only paras 1 and 3, showing they move independently.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into (a) training and individual note (para 1, incl. renewal triggers), (b) information and labelling (para 2), (c) exposure list kept by the employer with worker/Committee access and availability to the prevention adviser and inspectors (para 3), (d) forty-year retention by the medical surveillance department (para 3 last sentence, in force 14 December 2023). Keep the composite as SPLIT with SPLIT_FROM edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. VI.2-1 limits title 2: it does not apply where workers are exposed only to ionising radiation, and for annex VI.2-3 agents it applies only where the risk analysis shows a carcinogenic, mutagenic, reprotoxic or endocrine-disrupting effect for workers (as amended by RD 25 May 2026, in force 13 June 2026). Not stated.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. VI.2-1 scope limits as conditions or limitations.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Para 1 says training must also be adapted to the development of risks, in particular on exposure to new CMR/endocrine agents or several such agents in hazardous medicinal products, and for healthcare workers using new hazardous medicinal products; para 2 also requires informing workers which installations and containers contain the agents. Omitted. Access rights (worker own data, Committee anonymous data) are entitlements, not conditions of the employer's duty.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the renewal triggers and the information duty; reclassify access rights."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-143239423b577e5664b8b9ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c34548ab47fe3d41576e77f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37f508280e5a554c6920c773",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4ef860df46ef6e9b8299876274970d8ef15c8a9f1b94628fe620e885ed89e3e3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction work exposes workers to carcinogens such as crystalline silica dust and wood dust, so Belgian construction employers fall under Codex book VI title 2 subject to art. VI.2-1.",
+        "blind": true
+      },
+      "notes": "Quotes verified. Content correct but compound with two actors."
+    },
+    {
+      "propositionId": "lk-b0a19a5b-6719-41b3-b75b-d5001c1e8b41",
+      "inputSha256": "6fc6e9f079da6d1702142ae2968259f32092d2750bd97b8b93bab848906d3248",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The art. VI.1-31 content of a derogation request is a separate procedural duty of an employer who applies, not a condition of the art. VI.1-29 prohibition; acceptable in one record because it only applies to the exception, but it would read more clearly under exceptions.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move the request content into the exception entry or a limitations note."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bab7fd6afb7948387b197b1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13d6e78420fd594f5ab08b8f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-549a28a96db16f0ad9222642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c67734b92a2295b1995341e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bc10ead59aab953bb2db727",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Codex annex VI.1-3 (list of prohibited agents and activities): in the Justel copy only as an image ('Beeld niet opgenomen', BS 2 June 2017 p. 61546)"
+      ],
+      "attestation": {
+        "propositionSha256": "6fc6e9f079da6d1702142ae2968259f32092d2750bd97b8b93bab848906d3248",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The prohibition binds every employer under the Codex, including construction employers using chemical agents, though which agents are listed depends on annex VI.1-3, which is not archived as text.",
+        "blind": true
+      },
+      "notes": "Prohibition, ministerial derogation and request read correctly; 'kan' kept as a power. Annex VI.1-3 is an image not reproduced in the archive; the limitation already bounds the claim."
+    },
+    {
+      "propositionId": "lk-b0ce9f4b-91f3-4475-ab4e-80e7995f0530",
+      "inputSha256": "1faa671a065838942a129e66498cf1aedf044d842679339cb5fda830de58fa3d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-05ab469a818f0e652c36fd31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c505ba24316ffc70930eec4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7c4a6cb2c1bc9b0c082a598",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8383acb388c06a98cc3bf53d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1faa671a065838942a129e66498cf1aedf044d842679339cb5fda830de58fa3d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Outdoor and indoor construction work in hot weather exposes Belgian construction workers to climatic heat above the WBGT action values of art. V.1-3 para 2.",
+        "blind": true
+      },
+      "notes": "Checked art. V.1-3 para 2 values (WBGT 29/26/22/18), V.1-4 order for rest regime, V.1-10 cross-reference and the mixed-origin rule. Drinks due on exceedance, ventilation and rest regime only on persistence: correctly stated in limitations. Negative scenario: WBGT below the action value for the workload triggers none of the three measures."
+    },
+    {
+      "propositionId": "lk-b1e2f73c-bf40-49cb-9de7-2a245d3f32a8",
+      "inputSha256": "52915ba075f0d03d5fdaf916b6719a43518800c862d6d876c836bfed5c2e7c12",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Two articles with different triggers and several actors are combined: art. V.6-17 (standing duty: exposed workers under appropriate health surveillance unless the risk analysis shows no health risk) and art. V.6-21 (event-triggered: medical examination after exposure above limit values or a disease the occupational physician links to artificial optical radiation, followed by duties of the occupational physician towards the worker and of the employer to review the risk analysis and measures). The 'conditions' are in fact duties of the occupational physician, not conditions on the employer.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into (a) art. V.6-17 surveillance duty with art. V.6-18 criteria and V.6-19/V.6-20 references to book I title 4, and (b) art. V.6-21 post-incident examination and employer follow-up; state the occupational physician's information duty as its own claim or as a limitation with the correct actor.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. V.6-18 defines when surveillance is 'appropriate' (cumulative: link between exposure and an identifiable disease or harmful effect; disease likely in the worker's specific conditions; tested detection techniques exist), and art. V.6-19 sends its conduct to book I title 4. Omitted, so the scope of the surveillance duty is broader than the text. Also omitted: the worker gets information and advice on surveillance after exposure ends (V.6-21, 1).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. V.6-18 criteria and the post-exposure information.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c52a69a7ac2482b17e1c3fa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e6e00674f2d7339740ec2ed2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8d91811e4aa793c145b783d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5257d03c426f73e4c3504d9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5716b7d717fd9d1f3c2d4595",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eadc4a42e7624af920d94c08",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "52915ba075f0d03d5fdaf916b6719a43518800c862d6d876c836bfed5c2e7c12",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Welding and cutting, which construction workers do, expose them to artificial optical radiation (art. V.6-3); sunlight is outside the title, as the limitation correctly says.",
+        "blind": true
+      },
+      "notes": "Quotes verified; limitation on artificial radiation correct."
+    },
+    {
+      "propositionId": "lk-b2553af0-3f68-4794-866f-93dfe1c73d4d",
+      "inputSha256": "15fc35d7c9357be0ced3e87e6976403826e7dc6c7105adb4c79a4fb7a4f49629",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "'Flie should not show title 1 requirements as site obligations' overgeneralises: other provisions that do apply on sites incorporate title 1 provisions by reference, e.g. arts. V.1-4, V.1-10 and V.1-11 (rest periods in rest rooms meeting art. III.1-61 and annex III.1-1) and VI.2-9 (social facilities under book III title 1 chapter VI). The scope exclusion itself is correctly stated. The 'condition' about title 3 is a second scope rule (art. III.3-1), not a condition.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Qualify the Flie note ('except where another applicable provision refers to title 1') and move the art. III.3-1 statement to limitations or a separate reference record.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ff5861b406fdf77e4959d701",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a97cb8c4a9b7c252f002552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e7158b3db93214d4b87f9c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-136bf54f67c1ab78226412ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-214a13026c53a8a95139cbd0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "15fc35d7c9357be0ced3e87e6976403826e7dc6c7105adb4c79a4fb7a4f49629",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company has its own premises (office, depot, workshop) covered by title 1 and temporary or mobile sites excluded by art. III.1-1, 2.",
+        "blind": true
+      },
+      "notes": "Scope and five exclusions match art. III.1-1. Negative scenario: a temporary building site is not subject to title 1 workplace rules by virtue of art. III.1-1."
+    },
+    {
+      "propositionId": "lk-b65ea80e-614c-4c88-9859-ec873451ccfe",
+      "inputSha256": "6d772796d1627f0dfeb20c31f729b13030812f38760b45cb9e6e8ec8e835f9e7",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Four articles with independently amendable consequences are combined: IX.2-8 (only PPE complying with the manufacturing rules; accessories to good practice; pre-1 July 1995 PPE transitional rule), IX.2-9 (characteristics of every PPE), IX.2-10 (pre-choice assessment with contents, advice of the safety adviser and occupational physician, revision, availability to inspectors) and IX.2-12 (order form for every purchase with three mandatory statements, prepared with the prevention advisers and signed 'seen' by the prevention adviser heading the internal service, a different actor). IX.2-12 is further tied to the IX.2-13 supplier declaration and pre-commissioning report, not covered.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split into (a) conformity and characteristics (IX.2-8, IX.2-9), (b) pre-choice assessment (IX.2-10), (c) order form (IX.2-12, with its three mandatory statements and the signature by the head of the internal service), linking (c) to a record on IX.2-13. Retain the composite as SPLIT.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. IX.2-1 excludes from title 2 ordinary and uniform workwear not specifically meant to protect, PPE for military/police, PPE of road transport means, sports equipment, self-defence equipment and portable devices for detecting and signalling risks. Not stated. The limitation 'who pays for PPE ... was not checked' is answerable from art. IX.2-3 (PPE provided free of charge), same title.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the art. IX.2-1 exclusions and correct the limitation with art. IX.2-3.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9afd5046753ba15b713fd067",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24aa1117893cacca03ac5cfc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08435fca4ce01504b64dfcce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc0af8b3e6ca4a313999728e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11cfab4adb045140c61d8c1b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a665475faf211b83486f8a5a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23bf49b17851a49baad86ad4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Regulation (EU) 2016/425 and the Belgian decrees transposing the PPE manufacturing directives (referred to by art. IX.2-8, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "6d772796d1627f0dfeb20c31f729b13030812f38760b45cb9e6e8ec8e835f9e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers must provide PPE (helmets, safety footwear, harnesses), so book IX title 2 applies to them.",
+        "blind": true
+      },
+      "notes": "Quotes verified. Content correct, but compound."
+    },
+    {
+      "propositionId": "lk-b7246092-45ee-4c43-8cf9-a42ea1611f3e",
+      "inputSha256": "954051d43d6f851f5817187e8a719628546980a3c4e87d46687dd3177be66ac8",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The binding retention rule is art. VII.1-11 (same archived instrument; the limitation wrongly says book VII title 1 was not read): the list of art. VII.1-10 (kept by the employer, for workers exposed to group 3 or 4 agents) is kept at the head office of the department or section in charge of medical surveillance of the internal or external service, not by the employer. The record makes the employer keep the list.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that the list of art. VII.1-10 is drawn up by the employer for group 3 or 4 exposure and kept by the medical surveillance department of the internal or external service under art. VII.1-11; cite those passages.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "'Longer than ten years' is the annex's descriptive note; art. VII.1-11 sets the actual periods: at least ten years after the end of exposure in general, and thirty years after the last known exposure for agents causing persistent or latent infections, infections recognisable only years later, long incubation, recurrent despite treatment or with serious long-term effects (the cases marked D). The record gives no concrete period.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Replace with: at least 10 years after end of exposure; 30 years after the last known exposure for the art. VII.1-11 cases (marked D in annex VII.1-1).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "'Unlisted agents are not automatically group 1' is a classification rule, not an exception to the retention or risk-analysis duty; and the risk-analysis consideration of susceptible workers is a different duty from list retention.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move the group-1 note to limitations or a definition record; consider separate records for the susceptibility rule and the retention marker."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01311236219cf1a29236daf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9975648468976dfda83dc37e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-574ab198184a62b6cc9ca565",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86dcc734763e937c3bf00903",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "954051d43d6f851f5817187e8a719628546980a3c4e87d46687dd3177be66ac8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction work such as sewer work or demolition of contaminated buildings can expose Belgian construction workers to classified biological agents, though rarely to group 3 or 4.",
+        "blind": true
+      },
+      "notes": "Annex text quoted correctly but the binding rule in art. VII.1-11 was missed."
+    },
+    {
+      "propositionId": "lk-b7e3058b-3354-4adf-a4d1-989edc86ea58",
+      "inputSha256": "58cb36c2c3948ace827fb960d27c884af98eebc85fa026075d4979249e38684a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7262cde386f59474be758ba5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21502be364fd046c7b7c0a7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2872b8b8e135826b328ed08",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 22 June 1999 on equipment and protective systems for potentially explosive atmospheres (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "58cb36c2c3948ace827fb960d27c884af98eebc85fa026075d4979249e38684a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction sites and depots store and use flammable chemical agents (solvents, fuels, gas), so art. VI.1-20 applies to Belgian construction employers.",
+        "blind": true
+      },
+      "notes": "Priority order, the 2024 Regulation 2016/425 reference, the ATEX categories link and the control-or-suppression alternative (OR) read correctly. The ATEX royal decree is not archived; the limitation says so."
+    },
+    {
+      "propositionId": "lk-b82c4880-2a09-40c3-be85-8159ba4e0e85",
+      "inputSha256": "f2e358830ef7a26f6d949b80cdde3153e3c1252bfd04a9e64aed9679cab12e4f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Two actors and triggers in one record: para 1 (every employer, standing inventory of its workplace buildings and equipment, yearly and event-driven updates) and para 2 (the employer-client of removal, demolition or other works that may expose to asbestos, before the works start, extends the inventory to hard-to-reach parts, where sampling may then damage intact material). The actor field names both. For a construction company these are different roles (own premises vs commissioning works).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split para 1 (with art. VI.3-5 method) and para 2 into separate records; retain the composite as SPLIT with SPLIT_FROM edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. VI.3-6 (in force 22 December 2025, same RD that amended VI.3-4 and VI.3-5) requires the employer, after prior Committee advice, to have the inventory drawn up and extended by an asbestos-inventory expert applying art. VI.3-5, and to use an accredited laboratory when an inspector requires it or the Committee disputes the inventory. The title says inventories 'rest on visual inspection, sampling ... and the FPS model' without this. An existing record (lk-de593baa-3029-4938-a714-9e367d38a8b7) covers VI.3-4/VI.3-6 and is not linked. The limitation saying annex VI.3-5 was not read is outdated: the annex is in the archive (NVI.3-5).",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a DEPENDS_ON or related edge to lk-de593baa-3029-4938-a714-9e367d38a8b7 or mention art. VI.3-6 in limitations; fix the annex VI.3-5 note.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b06288c2c8d04321d5c69e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a46095c2e8cf0a7d7c82e7fc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6597dcf2955fd98eab96b849",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f94ee421cd150bcb92fdf019",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "FPS Employment inventory model on its website (referred to by art. VI.3-5, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f2e358830ef7a26f6d949b80cdde3153e3c1252bfd04a9e64aed9679cab12e4f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies have their own premises (para 1) and, as employer-client, order demolition or renovation works that may expose workers to asbestos (para 2).",
+        "blind": true
+      },
+      "notes": "Quotes and amendment dates (RD 12 Feb 2023, RD 19 Dec 2025, in force 22 Dec 2025, no transitional rule for these articles) checked."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 27.9,
+      "detail": "run once by the orchestrator at 50b3c3080d01dbefc08b21270785773dfc6a181e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.6,
+      "detail": "run once by the orchestrator at 50b3c3080d01dbefc08b21270785773dfc6a181e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

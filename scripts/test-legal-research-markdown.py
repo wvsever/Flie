@@ -158,6 +158,36 @@ class MarkdownTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "invalid frozen"):
                 md.build(root, out, batch_size=1, order_path=root / "order.json")
 
+
+    def test_all_drift_is_reported_without_mutating_order(self):
+        missing = ["rq-" + "a" * 32, "rq-" + "b" * 32]
+        returned = "rq-" + "c" * 32
+        current = "rq-" + "d" * 32
+        order = {"frozen": {"p1": [
+            {"batchIdentity": md.batch_identity(missing), "packageIds": missing},
+            {"batchIdentity": md.batch_identity([returned]), "packageIds": [],
+             "withdrawn": {"packageIds": [returned], "note": "Historical source."}}],
+            "p2": [{"batchIdentity": md.batch_identity([current]), "packageIds": [current]}]}}
+        grouped = {"p1": [{"packageId": returned}], "p2": [{"packageId": current}], "p3": []}
+        before = json.dumps(order, sort_keys=True)
+        with tempfile.TemporaryDirectory() as temp:
+            path = pathlib.Path(temp) / "drift.json"
+            with self.assertRaisesRegex(ValueError, "frozen batch drift") as failure:
+                md.require_current_order(grouped, order, path)
+            for pid in missing + [returned]:
+                self.assertIn(pid, str(failure.exception))
+            report = json.loads(path.read_text())
+            self.assertEqual(report["affectedBatchCount"], 2)
+            self.assertEqual(report["missingPackageCount"], 2)
+            self.assertEqual(report["returnedPackageCount"], 1)
+            self.assertEqual(report["batches"][0]["missingPackageIds"], missing)
+            self.assertEqual(report["batches"][1]["returnedPackageIds"], [returned])
+            self.assertEqual(before, json.dumps(order, sort_keys=True))
+            grouped["p1"] = [{"packageId": pid} for pid in missing]
+            md.require_current_order(grouped, order, path)
+            self.assertEqual(json.loads(path.read_text())["affectedBatchCount"], 0)
+
+
     def test_repository_research_order_is_valid(self):
         order = md.load_order(md.ORDER, 10)
         self.assertEqual([b.get("relevanceOrdered", False) for b in order["frozen"]["p1"][:21]], [False] * 20 + [True])

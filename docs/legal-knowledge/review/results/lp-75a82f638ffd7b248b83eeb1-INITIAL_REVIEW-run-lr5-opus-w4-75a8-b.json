@@ -1,0 +1,677 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-75a82f638ffd7b248b83eeb1",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w4-75a8-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "50b3c3080d01dbefc08b21270785773dfc6a181e",
+  "startedAt": "2026-12-12T01:20:48Z",
+  "completedAt": "2026-12-12T01:23:49Z",
+  "assigned": [
+    "lk-862b7494-d1c1-426b-b8e9-6d1e009601c4",
+    "lk-87cfa06f-4b83-4b23-93ee-2f7f4147b0a5",
+    "lk-8817f5f1-3bf9-4afc-a8e5-af47650dd90f",
+    "lk-8a537846-2de2-405e-b8fb-34dde67a5687",
+    "lk-8b7ab4e9-6026-4c3b-b00a-89cae43fe26b",
+    "lk-8b8bc9ce-b8a8-48f9-ae12-21b2b6e63efc",
+    "lk-8cc57292-fc76-4d9d-89c9-bf9725ac3c0d",
+    "lk-8d04a16f-8a5f-4763-b827-a74e3d375c0c",
+    "lk-8f90fa8b-745e-47a8-a8ee-78694e0360b7",
+    "lk-934b4772-f81f-496c-a2c5-25036f1733ab"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-862b7494-d1c1-426b-b8e9-6d1e009601c4",
+      "inputSha256": "71f456edbc7bf115d85172adf35671a50c4bb33f4c8f909396fb37a27b70aec8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action bundles tasks with different triggers from art. II.1-6 § 1, 1° (b: increased or new risk at a workstation; c: yearly; d: after an accident or incident; i: urgent necessity when management cannot be reached). Point i (taking measures themselves) is in the action but not in the title, so title and action disagree.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "proposedCorrection": "Either add point i to the title or move it to its own record; state that the selection from the 'at least' list (points a to k) is partial.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. II.1-6 § 1, 1° also lists frequent and systematic workplace examinations (a), keeping the documentation of annex II.1-1 (h) and tasks after serious accidents (j); art. II.1-8 reserves several of these tasks to the internal service for group A and B employers. Not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that the list is a selection of the minimum tasks and that art. II.1-8 assigns some of them to the internal service for groups A and B.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e565e9368486a9b48ada731b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-324be30163c7ac364833d18f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef07d0061e847ee8f5f23057",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "71f456edbc7bf115d85172adf35671a50c4bb33f4c8f909396fb37a27b70aec8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every Belgian employer, including a construction company, must have prevention advisers (internal and/or external service) who carry out these tasks.",
+        "blind": true
+      },
+      "notes": "Quotes and the yearly frequency match art. II.1-6 § 1, 1° b, c, d, i; the duty sits with prevention advisers, not the company directly."
+    },
+    {
+      "propositionId": "lk-87cfa06f-4b83-4b23-93ee-2f7f4147b0a5",
+      "inputSha256": "67c0c04d2cca8042a27964b8f40dd433ef7baed9b70b7951499705dba1f12134",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Two independent rules with different triggers and consequences are combined: art. VII.1-15 (where the risk analysis of arts. VII.1-3 and VII.1-4 shows a risk, prevent exposure by suitable physical control measures, without prejudice to substitution under VII.1-14) and art. VII.1-18 (where the risk analysis shows only unintended exposure, apply the listed group of articles unless the risk assessment shows it unnecessary). The VII.1-18 exception does not apply to VII.1-15, but the record's single exceptions array suggests it does.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Split into one record for art. VII.1-15 and one for art. VII.1-18; attach the 'unless the risk assessment shows this is unnecessary' exception only to the VII.1-18 record.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. VII.1-16 (where preventing exposure is technically impossible, reduce risk to an adequately low level with listed measures) and art. VII.1-17 (group 1 agents without identifiable risk: only good occupational safety and hygiene principles) qualify the VII.1-15 duty and are omitted; VII.1-15 also starts 'without prejudice to art. VII.1-14' (substitution).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "In the VII.1-15 record, link VII.1-14, VII.1-16 and VII.1-17 as related qualifications.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The trigger of art. VII.1-18 is that the results of the risk analysis show the activity does not involve deliberate work with a biological agent but may cause unintended exposure; the action text ('apply the listed measures for unintended exposure') drops the risk-analysis trigger, and 'physical containment' narrows 'passende fysieke beheersingsmaatregelen' (suitable physical control measures).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State the risk-analysis trigger as a condition and translate as 'suitable physical control measures'.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c0f71926c8244c0b6a4797e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edf28d32bf0df7f72e2dab72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a99bb415220e37cd4ae44c34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-011467923f2af6a51e246fa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee077b1b70ee34f7e9520e45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7005e9e7291c5af686c8f12",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "67c0c04d2cca8042a27964b8f40dd433ef7baed9b70b7951499705dba1f12134",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VII title 1 applies to all work where workers are or may be exposed to biological agents (art. VII.1-1), which can include construction work such as sewer or demolition work depending on the risk analysis.",
+        "blind": true
+      },
+      "notes": "Quotes correct and VII.1-18 wording as replaced by RD 6 October 2024 confirmed; split needed."
+    },
+    {
+      "propositionId": "lk-8817f5f1-3bf9-4afc-a8e5-af47650dd90f",
+      "inputSha256": "85a614349f69f57a4749517da935f9f7c7d5c26a21a9796b26f19c4c43ae5ddd",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record combines three articles with two actors and three triggers: report content (EDTC, art. II.5-11), inability to inspect on time (EDTC informs the employer, then the employer informs the Committee without delay, art. II.5-12) and subcontracting (art. II.5-13). The only duty on the employer, informing the Committee, is placed in a timing claim of an EDTC record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split: (a) EDTC report content (II.5-11); (b) EDTC late-inspection notice and the employer's duty to inform the Committee without delay (II.5-12), with the employer as actor of its own claim; (c) EDTC subcontracting (II.5-13).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The subcontracting rule is not a condition of the report duty; it is a separate duty, and art. II.5-13 § 1 (the EDTC must perform the inspections itself; subcontracting only in exceptional cases or for sub-tasks needing special skills) is omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move II.5-13 into its own record including § 1 and § 3.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "'Committee' should be read with art. II.7-1 (failing a Committee, the union delegation, failing that the workers themselves); not stated. Applicability is limited: only the employer's information duty in II.5-12 falls on a construction company.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the II.7-1 reading and state that the EDTC duties bind the inspection body, not the company.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a532e54f307203f8c2ff7537",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-52682db42f0d3c8b54006529",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d27a86a043db8ab1f34df0e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5687512baa82e8e41236f398",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f896527baf211fd80253e28",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "85a614349f69f57a4749517da935f9f7c7d5c26a21a9796b26f19c4c43ae5ddd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that engages an EDTC for legally required inspections (e.g. lifting equipment) must inform its Committee when the EDTC reports it cannot inspect on time; the other duties bind the EDTC.",
+        "blind": true
+      },
+      "notes": "Quotes match arts. II.5-11 to II.5-13; scope of Title 5 (art. II.5-1) confirmed."
+    },
+    {
+      "propositionId": "lk-8a537846-2de2-405e-b8fb-34dde67a5687",
+      "inputSha256": "51b34e8cd4b94bcab833bc0e4374a56352a8ed2e187e6f1b31a02d2d3837d0f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. VII.1-5 (risk analysis carried out with the competent prevention adviser and the occupational physician, using listed information) and art. VII.1-8 (elements and results kept in a document submitted to the Committee for advice) directly govern how this risk analysis is made and kept; neither is mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add a limitation or relation to records for arts. VII.1-5 and VII.1-8.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-882ee08eab81f9000f1a2ff1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bd4ce2573ded20f005b4392",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d74ee024bd93693ab839587",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7097a4eb5d0462992e59c320",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a797caacb954b10be0c53f18",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-aa411e02577d8004a8b3bdf7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "51b34e8cd4b94bcab833bc0e4374a56352a8ed2e187e6f1b31a02d2d3837d0f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VII title 1 applies to any work where workers may be exposed to biological agents (art. VII.1-1), which a construction company must assess in its risk analysis.",
+        "blind": true
+      },
+      "notes": "Risk-analysis content and repetition triggers are one duty of one actor; non-split is justified. Quotes and timing correct."
+    },
+    {
+      "propositionId": "lk-8b7ab4e9-6026-4c3b-b00a-89cae43fe26b",
+      "inputSha256": "65ac4609ea55b571cb60d665b6060c09d4928e721ba22449370413d89a400269",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. II.1-19 is in chapter IV of title 1 of book II (status of prevention advisers of an internal service); the title says 'prevention advisers' without that limit. § 1, paragraphs 2 to 4 (agreement of all Committees for the head of a multi-section internal service; the competent Committee for an adviser in a section) are omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say 'prevention advisers of the internal service' and add which Committee must agree.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "§ 3 exempts, for designation only, heads of safety services and occupational physicians designated before 10 April 1998 who keep the function in the same undertaking; it is in limitations as 'not modelled' instead of in exceptions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add § 3 as an exception (designation only).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e08ee96816cd9481dbf4eb6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dbfba223fe81506bfdd9897",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bbbab405b511f40ee7eacd80",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "65ac4609ea55b571cb60d665b6060c09d4928e721ba22449370413d89a400269",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every Belgian employer has an internal service with at least one prevention adviser, so a construction company designating or removing one must follow this procedure.",
+        "blind": true
+      },
+      "notes": "Quotes, the 30-day period after notification and registered-post notification confirmed (amended by RD 12 May 2024)."
+    },
+    {
+      "propositionId": "lk-8b8bc9ce-b8a8-48f9-ae12-21b2b6e63efc",
+      "inputSha256": "04cf80cc300bf73d65af461107dc28370c6625f4d3bb7f1ddb1fcce65d7831ce",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-140c45c132eaf9bd965d16f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72bcc49e845ab20b290e21b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-690dc0e78e656e6b099b5ee3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "04cf80cc300bf73d65af461107dc28370c6625f4d3bb7f1ddb1fcce65d7831ce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies using scaffolds erected by themselves or another employer are the user employers addressed by art. IV.5-13.",
+        "blind": true
+      },
+      "notes": "Matches art. IV.5-13 in full; competent person (IV.5-7, 4°) and calculation note (IV.5-8) checked. The three duties share one actor and trigger (use of the scaffold); non-split justified."
+    },
+    {
+      "propositionId": "lk-8cc57292-fc76-4d9d-89c9-bf9725ac3c0d",
+      "inputSha256": "388c3bf29adf3a8454d0a7741b11524d4597ed3921993872d46d7302ef17aaf3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions in the list are missing: 9° excludes the services in a formal psychosocial intervention that follow the communication of the requester's identity to the employer, and 3° g) covers the re-integration assessment only if it led to a re-integration plan under art. I.4-74 §§ 2 and 3. Title ('psychosocial requests') and action present these services as covered without limit, which misstates what the flat-rate contribution includes (the rest is charged separately).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e3"],
+          "proposedCorrection": "Add both as exceptions/conditions: psychosocial services after the identity of the requester is communicated to the employer are not included; the re-integration assessment is included only if it led to a re-integration plan.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "The five hours of assistance under 8° start 'as soon as the external service knows' of the serious accident; 'bewarende maatregelen' (art. 94septies § 2 of the Act) are conservatory measures rather than 'protective measures'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e13"],
+          "proposedCorrection": "Add the trigger and translate as 'conservatory (precautionary) measures'.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cc07b1aa3c3ff5bdbab54d35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec362a9d4585dd73c37f8ec3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39f217fa064c235d8866e495",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8906b79cd40dccb2f7fa1b2b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "welfare-act-1996 arts. 94bis and 94septies (cited, not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "388c3bf29adf3a8454d0a7741b11524d4597ed3921993872d46d7302ef17aaf3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Small construction companies (group C or D without a level I/II adviser) rely on the external service's flat-rate services listed in art. II.3-16 § 1.",
+        "blind": true
+      },
+      "notes": "Quotes, the five working days and five-hour cap match; amending footnotes (2019, 2021, 2022) confirmed."
+    },
+    {
+      "propositionId": "lk-8d04a16f-8a5f-4763-b827-a74e3d375c0c",
+      "inputSha256": "4b2a6d02913f96a13f24b86d9848bbc28cab98456eb49cc333854c2148debedd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the amending footnotes (4) to (6) fall outside the passage and their dates were not verified, but the adjacent passage p-509ec2a1f20e1d2a62e70b45 gives them: 26° work clothing inserted by RD 11 June 2023 (in force 1 August 2023), 30° to 33° by RD 19 March 2024 (25 May 2024), 'welzijn' wording by RD 12 May 2024 (20 June 2024); 29° by RD 2 May 2019 (31 May 2019).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Replace the stale note with these dates.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The workstation and work-equipment definitions are placed in 'conditions' though they are definitions, and the actor claim cites e1, a fragment of the PPE definition. Title range '20° to 29°' omits 21° to 23°, 28° and 29°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e7"],
+          "proposedCorrection": "Move workstation and work equipment into the definitional action text and cite art. I.1-4 opening words for the actor; adjust the title range.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-549acd2f2d4f6d79062a2d6a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4b5055f3f0634ee18bf697f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-509ec2a1f20e1d2a62e70b45",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4b2a6d02913f96a13f24b86d9848bbc28cab98456eb49cc333854c2148debedd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Code's definitions apply to all employers under the Welfare Act, including construction companies.",
+        "blind": true
+      },
+      "notes": "Definition wording matches art. I.1-4, 20°, 24° to 27°."
+    },
+    {
+      "propositionId": "lk-8f90fa8b-745e-47a8-a8ee-78694e0360b7",
+      "inputSha256": "0d6bee846dd4ea4ccd03e4253531658a4f539d6f3ed09f26d6a6e498b1bda862",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record states an unconditional stop on exceedance but omits the specific regimes of the same title: chapter IX (art. VI.3-41: repair or maintenance where the limit value is expected to be exceeded despite all possible technical measures; the employer sets and applies the protective measures of that chapter after the Committee's advice) and chapter X (demolition and removal of asbestos). For construction these are the main asbestos situations, and how art. VI.3-39 interacts with them is not settled in the text read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a limitation linking arts. VI.3-41 ff. and VI.3-50 ff., state that work planned under those chapters follows their protective-measure regime, and mark the interaction with the stop rule as unresolved rather than modelling the stop rule as universal.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The 0.01 f/cm3 value is correct for 21 December 2025 to 20 December 2029 (art. VI.3-2, 4/1° b, RD 19 December 2025); from 21 December 2029 the limit becomes 0.002 f/cm3 (4° and the future version). Only the current value is mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the end date of the transitional value and the 0.002 f/cm3 value from 21 December 2029.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9cb23d4c0184f4d73c072cf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4895cfdfd4bddcf0c4ddbb37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cb19f28e8b0de08efebca09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0d6bee846dd4ea4ccd03e4253531658a4f539d6f3ed09f26d6a6e498b1bda862",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers in renovation, repair and demolition may be exposed to asbestos, so Book VI title 3 applies to construction companies.",
+        "blind": true
+      },
+      "notes": "All six quotes match art. VI.3-39; limit value checked in art. VI.3-2."
+    },
+    {
+      "propositionId": "lk-934b4772-f81f-496c-a2c5-25036f1733ab",
+      "inputSha256": "6dbc39bcce72c8ff063de2e3bee6c4b19e9fa0b34ad5e0717ae134531f9c8262",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. IX.1-1 limits title 1 of book IX to CPE that is not part of work equipment; CPE that forms part of work equipment is treated as work equipment (book IV). The actor 'every employer providing collective protective equipment' and the title omit this scope exclusion (e.g. guardrails integrated in a scaffold or machine fall under book IV).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. IX.1-1 scope as a condition and exclusion.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Five articles with distinct, independently amendable duties are combined: design/construction compliance (IX.1-2), suitability (IX.1-3), risk analysis and characteristics (IX.1-6, IX.1-7), conditions of use with advice (IX.1-9) and mandatory provision of annex IX.1-2 CPE. The last is a separate unconditional duty triggered by listed activities.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e5", "e7", "e9"],
+          "proposedCorrection": "Split into at least: (a) CPE conformity and suitability (IX.1-2, IX.1-3); (b) risk analysis and characteristics (IX.1-4 to IX.1-8, incl. revision on significant change and advice under IX.1-8 § 2); (c) conditions of use and annex IX.1-2 provision (IX.1-9, with its criteria of severity, frequency, duration, workstation and effectiveness).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Annex IX.1-2 (activities and the CPE required) is not in the archived consolidation, so the record cannot say which construction activities trigger mandatory CPE.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Record annex IX.1-2 as unread and keep that claim limited.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b55bdb7e748d1ebb429bd2de",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c64a1748e8a4a4bc976246e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8128cc1429cbc0828ef6303f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59f7612f4a586cb149759b07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-067210be088dba152e3f0ed1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4039a4927d22f4fc193f76a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f985fece975de7db3314d70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff18f2940a18285ccbda77de",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e8ce3b4d9e38173d9ee318d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cd1d9b65aaf064bd42e028c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "wellbeing-at-work-code-2017 annexes IX.1-1 and IX.1-2 (not in the archived text)"
+      ],
+      "attestation": {
+        "propositionSha256": "6dbc39bcce72c8ff063de2e3bee6c4b19e9fa0b34ad5e0717ae134531f9c8262",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies use collective protective equipment (e.g. edge protection, safety nets) not forming part of work equipment.",
+        "blind": true
+      },
+      "notes": "Quotes match; scope exclusion and compound structure need correction."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 27.9,
+      "detail": "run once by the orchestrator at 50b3c3080d01dbefc08b21270785773dfc6a181e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.6,
+      "detail": "run once by the orchestrator at 50b3c3080d01dbefc08b21270785773dfc6a181e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}
