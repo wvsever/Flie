@@ -9,6 +9,11 @@ on:
       - .github/scripts/*acqui*.py
       - .github/workflows/legal-source-acquisition.yml
   workflow_dispatch:
+    inputs:
+      dependency_report:
+        description: Repository-relative dependency discovery JSON (optional)
+        required: false
+        type: string
   schedule:
     - cron: '17 6 * * 2'
 
@@ -47,9 +52,16 @@ jobs:
             gh run download "$previous" --name legal-acquisition-backlog --dir "$RUNNER_TEMP/acquisition-previous" || echo "Previous metadata unavailable"
           fi
       - name: Reconcile archive and plan
+        env:
+          DEPENDENCY_REPORT: ${{ inputs.dependency_report }}
         run: |
           node scripts/legal-sources.ts manifest > "$RUNNER_TEMP/registry.json"
-          python3 .github/scripts/legal-acquisition-backlog.py --registry "$RUNNER_TEMP/registry.json" --output "$RUNNER_TEMP/acquisition-plan" --previous "$RUNNER_TEMP/acquisition-previous/attempts.json" --limit 20
+          extra=()
+          if [[ -n "$DEPENDENCY_REPORT" ]]; then
+            [[ "$DEPENDENCY_REPORT" =~ ^docs/legal-knowledge/[a-zA-Z0-9_./-]+\.json$ && "$DEPENDENCY_REPORT" != *..* && -f "$DEPENDENCY_REPORT" && ! -L "$DEPENDENCY_REPORT" ]]
+            extra+=(--dependencies "$DEPENDENCY_REPORT")
+          fi
+          python3 .github/scripts/legal-acquisition-backlog.py --registry "$RUNNER_TEMP/registry.json" --output "$RUNNER_TEMP/acquisition-plan" --previous "$RUNNER_TEMP/acquisition-previous/attempts.json" --limit 20 "${extra[@]}"
       - name: Acquire candidate documents
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
