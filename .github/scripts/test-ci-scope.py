@@ -107,6 +107,28 @@ class ScopeTests(unittest.TestCase):
             self.assertEqual(scope.pr_mode(event), "full")
 
 
+
+    def test_pr_base_advanced_on_main(self):
+        # PR #428: the event was 18 main commits behind the checked-out synthetic merge.
+        base, actual, head = "a" * 40, "b" * 40, "c" * 40
+        event = {"pull_request": {"base": {"sha": base, "ref": "main"}, "head": {"sha": head}}}
+        parents = f"{actual} {head}\n".encode()
+        raw = b":100644 100644 abc def M\0docs/texts-to-download.md\0"
+        with patch.object(scope, "git", side_effect=[parents, b"", b"", raw]) as git:
+            self.assertEqual(scope.pr_mode(event), "markdown")
+        self.assertEqual(git.call_args_list[1].args, ("merge-base", "--is-ancestor", base, actual))
+        self.assertEqual(git.call_args_list[2].args, ("merge-base", "--is-ancestor", actual, "origin/main"))
+        self.assertEqual(git.call_args_list[3].args, ("diff", "--raw", "-z", "--no-renames", actual, "HEAD"))
+        for effects in ([parents, subprocess.CalledProcessError(1, "git")],
+                        [parents, b"", subprocess.CalledProcessError(1, "git")],
+                        [f"{actual} {'d' * 40}\n".encode()]):
+            with patch.object(scope, "git", side_effect=effects):
+                self.assertEqual(scope.pr_mode(event), "full")
+        with patch.object(scope, "git", side_effect=[parents]):
+            self.assertEqual(scope.pr_mode({"pull_request": {
+                "base": {"sha": base, "ref": "other"}, "head": {"sha": head}
+            }}), "full")
+
     def test_publication_268_is_legal(self):
         # Regression: PR 268 (legal-factory/publish/fr-8c4513bb-...) changed only these files, yet its dispatched
         # CI run 49164526632 ran the full application suite and failed installing Chromium.

@@ -42,9 +42,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # Every event runs the history guard, which needs the base commit and its merge base. On a pull request the
-          # base can be older than the first parent of the test merge (main moved before the run), so two commits are
-          # not enough there either.
+          # Full history is required by the guard and routing, including an older PR event base.
+          # Profiling #445 showed that a shallow checkout plus an unshallow fetch added about 19 s.
+          # Use the faster single checkout; retain the legal npm and formatting caches below.
           fetch-depth: 0
       - name: Test change routing
         run: python3 .github/scripts/test-ci-scope.py
@@ -53,7 +53,9 @@ jobs:
       - name: Test publication CI dispatch
         run: python3 .github/scripts/test-dispatch-publication-ci.py
       - name: Test merge queue policy
-        run: python3 .github/scripts/test-merge-queue.py
+        run: |
+          python3 .github/scripts/test-merge-queue.py
+          python3 .github/scripts/test-merge-queue-batch.py
       - name: Classify changes
         id: scope
         env:
@@ -80,19 +82,49 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
         run: python3 scripts/legal-factory.py guard --base origin/main
       - name: Set up Node.js for reduced checks
-        if: steps.scope.outputs.mode != 'full'
+        if: steps.scope.outputs.mode == 'markdown'
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
       - name: Documentation, secret, licence and release-note checks
-        if: steps.scope.outputs.mode != 'full'
+        if: steps.scope.outputs.mode == 'markdown'
+        run: npm run check:repo
+
+  format:
+    # Formatting and repository checks are independent of legal_index once the scope and history guard pass.
+    needs: scope
+    if: needs.scope.outputs.mode == 'legal'
+    name: Legal formatting and repository checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Set up Node.js for reduced checks
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Documentation, secret, licence and release-note checks
         run: npm run check:repo
       - name: Install locked dependencies for legal JSON formatting
-        if: steps.scope.outputs.mode == 'legal'
         run: python3 .github/scripts/ci-retry.py -- npm ci
+      - name: Restore content-addressed formatting cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/prettier
+          key: legal-format-${{ hashFiles('package-lock.json', '.prettierrc', '.prettierignore') }}-${{ github.run_id }}
+          restore-keys: legal-format-${{ hashFiles('package-lock.json', '.prettierrc', '.prettierignore') }}-
       - name: Format legal JSON
-        if: steps.scope.outputs.mode == 'legal'
         run: npm run format:check
+      - name: Save formatting cache on main
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/prettier
+          key: legal-format-${{ hashFiles('package-lock.json', '.prettierrc', '.prettierignore') }}-${{ github.run_id }}
 
   static:
     needs: scope
@@ -402,7 +434,8 @@ jobs:
           echo "version=$(pdftotext -v 2>&1 | head -n 1 | tr -cd '[:alnum:]._-')-py$(python3 -c 'import sys; print(sys.version.split()[0])')" >> "$GITHUB_OUTPUT"
 
       - name: Restore the pdftotext extraction cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: extraction-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           # pdftotext output and extracted sources, each keyed by the hash of its inputs (extraction code, pdftotext
           # version, content), so a restored entry can only replace an identical extraction. It spares the corpus
@@ -456,19 +489,8 @@ jobs:
       - name: Test legal review protocol
         run: python3 scripts/test-legal-factory-protocol.py
 
-      - name: Test legal review shared claim ledger
-        run: python3 scripts/test-legal-factory-ledger.py
-
-      - name: Test remote legal factory execution
-        run: python3 scripts/test-legal-factory-remote.py
-
       - name: Test LR7 retrieval modes and read-only quality operations
         run: python3 scripts/test-legal-retrieval.py
-
-      - name: Test remote structured validation, request lanes and LR7 routing
-        run: |
-          python3 scripts/test-legal-factory-validation.py
-          python3 .github/scripts/test-legal-change-scope.py
 
       - name: Test legal review change guard
         run: python3 scripts/test-legal-factory-guard.py
@@ -490,39 +512,34 @@ jobs:
       - name: Test the DOCX property cleaner
         run: python3 scripts/test-legal-docx-clean.py
 
-      - name: Evidence, navigation index and personal data checks of the whole archive
-        # Three independent read-only checks over the full archive, run side by side (about 71 s one after another
-        # on the runner). Each keeps its own command and output, and the step fails if any of them fails.
+      - name: Validate archive and isolated Factory fixtures in parallel
+        # The remote, ledger and validation fixtures use temporary Git repositories and do not write to the
+        # checked-out corpus. Overlap one fixture lane with the three existing archive checks.
+        # run-parallel preserves every command's exit status and prints each lane's elapsed time.
         run: |
-          set -u
-          log="$RUNNER_TEMP/legal-checks"
-          mkdir -p "$log"
-          python3 scripts/legal-review.py check > "$log/evidence.log" 2>&1 & evidence=$!
-          python3 scripts/legal-index.py --check > "$log/navigation.log" 2>&1 & navigation=$!
-          python3 scripts/legal-personal-data.py --check > "$log/personal-data.log" 2>&1 & personal=$!
-          failed=0
-          for check in "evidence:$evidence:Validate authored propositions against archived evidence" \
-                       "navigation:$navigation:Verify the generated navigation index" \
-                       "personal-data:$personal:Reject personal data in archived legal sources"; do
-            IFS=: read -r name pid title <<< "$check"
-            if wait "$pid"; then result=passed; else result=FAILED; failed=1; fi
-            echo "::group::$title ($result)"
-            cat "$log/$name.log"
-            echo "::endgroup::"
-            if [ "$result" = FAILED ]; then echo "::error::$title failed"; fi
-          done
-          exit "$failed"
+          bash .github/scripts/run-parallel.sh \
+            'Evidence::python3 scripts/legal-review.py check' \
+            'Navigation index::python3 scripts/legal-index.py --check' \
+            'Archived-source personal data::python3 scripts/legal-personal-data.py --check' \
+            'Factory fixtures::failed=0; for script in scripts/test-legal-factory-ledger.py scripts/test-legal-factory-remote.py scripts/test-legal-factory-validation.py .github/scripts/test-legal-change-scope.py; do echo "=== $script ==="; python3 "$script" || failed=1; done; exit "$failed"'
 
       # The checks above read every archived source and mark the extracted sources they used; drop the rest before
       # the cache is saved, so entries for replaced sources or older extraction code do not accumulate. pdftotext
       # entries are kept: they depend on content only and are read again only when the extraction code changes.
       - name: Drop extracted sources this run did not use
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: find .cache/legal-index -name 'extract-*' -mmin +30 -delete
+      - name: Save extraction cache on main
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.extraction-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/legal-index
+          key: ${{ steps.extraction-cache.outputs.cache-primary-key }}
 
   verify:
     # Preserve the exact check context in .github/rulesets/protect-main.json.
     name: Lint, test, build, smoke and browser tests
-    needs: [scope, static, backend, frontend, operations, browser, demo-guide, legal_index]
+    needs: [scope, format, static, backend, frontend, operations, browser, demo-guide, legal_index]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -532,6 +549,7 @@ jobs:
         env:
           SCOPE_RESULT: ${{ needs.scope.result }}
           MODE: ${{ needs.scope.outputs.mode }}
+          REDUCED_LEGAL_RESULT: ${{ needs.format.result }}
           STATIC_RESULT: ${{ needs.static.result }}
           BACKEND_RESULT: ${{ needs.backend.result }}
           FRONTEND_RESULT: ${{ needs.frontend.result }}
@@ -547,6 +565,10 @@ jobs:
             *) echo "Invalid CI scope: $MODE"; exit 1 ;;
           esac
           failed=0
+          expected_reduced=skipped
+          if [[ "$MODE" == legal ]]; then expected_reduced=success; fi
+          printf 'REDUCED_LEGAL: %s (expected %s)\n' "$REDUCED_LEGAL_RESULT" "$expected_reduced"
+          if [[ "$REDUCED_LEGAL_RESULT" != "$expected_reduced" ]]; then failed=1; fi
           for job in STATIC BACKEND FRONTEND OPERATIONS BROWSER DEMO LEGAL_INDEX; do
             result_var="${job}_RESULT"
             result="${!result_var}"
