@@ -17523,7 +17523,7 @@
    "baseCommit": "d9a77ca08c7b06d7f36dac2f3095ecb54c899163",
    "claimedAt": "2026-12-15T14:32:04Z",
    "completion": null,
-   "expiresAt": "2026-12-15T16:32:04Z",
+   "expiresAt": null,
    "fence": 265,
    "heartbeatAt": "2026-12-15T14:32:04Z",
    "history": [
@@ -17535,6 +17535,14 @@
      "reason": "claimed as REVIEWER",
      "requestId": "fr-23500019-9a61-4d0b-8a25-0e22c2026121",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "ledger",
+     "at": "2026-12-15T16:33:38Z",
+     "baseCommit": "d9a77ca08c7b06d7f36dac2f3095ecb54c899163",
+     "from": "CLAIMED",
+     "reason": "lease expired",
+     "to": "QUEUED"
     }
    ],
    "members": [
@@ -17582,7 +17590,7 @@
    "packageId": "lp-0229344c7e4500d7f335f1e8",
    "role": "REVIEWER",
    "session": "gpt62-pesticide-federal10-20261214",
-   "state": "CLAIMED",
+   "state": "QUEUED",
    "ttl": 7200
   },
   {
@@ -18074,5 +18082,5 @@
  ],
  "fence": 271,
  "ledgerVersion": "1.0.0",
- "revision": 360
+ "revision": 361
 }
