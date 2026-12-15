@@ -98,21 +98,33 @@ def project(pid, raw, catalog, entries, indexed):
         reg = catalog.registry.get(sid)
         fields = dict(sid=sid, reference=sid, provision=provision, evidence=evidence, dependency=dependency)
         if reg is None:
+            fields["evidence"] = [*evidence, {"kind": "SOURCE_REGISTRY_LOOKUP", "sourceId": sid,
+                                             "registered": False,
+                                             "registryPresent": catalog.registry_path.is_file()}]
             add("SOURCE_IDENTITY_UNVERIFIED", **fields)
             return
         present = catalog.archive_present(sid)
+        index = catalog.index(sid)
+        fields["evidence"] = [*evidence, {
+            "kind": "SOURCE_SNAPSHOT", "registryPath": "docs/legal-knowledge/generated/sources.jsonl",
+            "sourceId": sid, "registeredSha256": reg.get("sha256"), "archiveFile": reg.get("file"),
+            "archivePresent": present, "indexPath": "docs/legal-knowledge/generated/passages/" + sid + ".jsonl",
+            "indexedPassages": len(index), "requestedPassage": passage,
+            "requestedPassagePresent": passage in index if passage else None,
+            "requestedVersion": version, "requestedSha256": expected_hash,
+        }]
         if present is False:
             add("SOURCE_NOT_DOWNLOADED", **fields)
-        elif present is True and not catalog.index(sid):
+        elif present is True and not index:
             add("SOURCE_NOT_INDEXED", **fields)
         if expected_hash and reg.get("sha256") != expected_hash:
             # The required version is absent from this identity's registered snapshot,
             # not necessarily absent from every archive or public source.
             add("SOURCE_VERSION_MISSING", **fields)
-        index = catalog.index(sid)
         if version and index and not any(x.get("versionId") == version for x in index.values()):
             add("SOURCE_VERSION_MISSING", **fields)
-        if index and passage and passage not in index:
+        if index and passage and (passage not in index or
+                                 (version and index[passage].get("versionId") != version)):
             add("EVIDENCE_NOT_LINKED", **fields)
 
     def bindings(subject, dependency=None):
@@ -152,7 +164,8 @@ def project(pid, raw, catalog, entries, indexed):
                 sid = related[0]["sourceId"]
             provisions = sorted({v for e in related if e.get("sourceId") == sid
                                  if (v := catalog.provision(sid, e.get("passageId")))})
-            evidence = [{**provenance, **detail, "evidenceRefs": list(refs)}]
+            evidence = [{**provenance, **detail, "evidenceRefs": list(refs),
+                         "relatedSourceIds": sorted({e["sourceId"] for e in related})}]
             add(code, sid=sid, reference=reference, provision="; ".join(provisions) or None,
                 evidence=evidence, scope=scope, severity=severity, basis="REVIEW_REPORTED")
             if reference and not sid:
