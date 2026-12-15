@@ -1,0 +1,561 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-32755d34291c3b48ff293e15",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-3275-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "9a892b031b7ebd7a4a51311b949bdfd1e7fc328d",
+  "startedAt": "2026-12-15T22:53:04Z",
+  "completedAt": "2026-12-15T23:02:04Z",
+  "assigned": [
+    "lk-b6173ff4-186b-4592-96d9-35ee09030624",
+    "lk-e18bbe8f-3139-486c-87ef-d8a9a42c1ff2",
+    "lk-ee62cb3a-f326-47d0-8b3c-314e4649cc38",
+    "lk-f7addf79-5743-4b09-b250-dbf2cb71dd60"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w6/stage-imp/run-lr5-opus-w6-3275-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  },
+  "items": [
+    {
+      "propositionId": "lk-b6173ff4-186b-4592-96d9-35ee09030624",
+      "inputSha256": "5f9f949409ed716d090c2f504c26134ed33074c4414c019e3cd0978f1ba6573c",
+      "outputSha256": "f4ba129d4b7d3ee05a612647b808e1e411b0b8282011fcbf4c68962be68cd925",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 5.17.4.1.6 § 4 (p-648af40d7f95eb3afd58f2c3, in the bundle as context): unless the permit says otherwise, the separation distances do not apply to (1°) liquids and solids in laboratories, (2°) liquids and solids whose total capacity per store is below the class 3 lower limit of the matching rubric for the determining pictogram, and (3°) stores of rubric 17.4 (packaging of at most 30 l or 30 kg, 50 to 5,000 kg or l; class 3). The limitations cite §§ 1-3 only. Without § 4 the record applies the distances to exactly the small packaged depot stores typical of a construction company, which the article exempts.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e21", "e22"],
+          "proposedCorrection": "Add art. 5.17.4.1.6 § 4 as an exception with its three cases and its 'unless the permit says otherwise' condition, cite p-648af40d7f95eb3afd58f2c3, and reflect it in the title.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. 5.17.4.1.6 § 4 (version from 23 February 2017) excludes, unless the permit says otherwise, laboratory stores, stores below the class 3 lower limit of the matching rubric for the determining pictogram, and rubric 17.4 stores. Quoted as e26-e29, added as an exception and in the title.",
+          "resolutionEvidence": ["p-648af40d7f95eb3afd58f2c3"]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The rule 'gas cylinders are stored apart from hazardous solids and liquids' (e4) is stated as law, but the binding text of annex 5.17.1 part D in the archived Gazette (flemish-vlarem-ii-annex-5-17-1-clp-decree-2014-05-16-gazette, printed page 75328) has no such sentence: its bullets are only GHS01 separation and GHS03/GHS02 separation. In Codex the sentence follows the editorial remark 'Niet weerhouden was vroeger n=ook niet expliciet opgenomen!' ('not retained'), so it is a drafting remark copied into the consolidation. The Gazette scheme (page 75330) instead sends GHS04 products to the gas separation distances.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Remove the gas-cylinder separation from title, action and evidence; at most state, from the Gazette scheme, that gases (GHS04) follow the gas separation distances of tables A to C.",
+          "rootCause": "EXTRACTION",
+          "resolutionNote": "Confirmed by visual reading of the archived Gazette scan: part D, point 1 on printed page 75328 lists only the GHS01 and GHS03 bullets; the gas sentence exists only in Codex after the editorial 'Niet weerhouden' remark, and the Gazette scheme (page 75330) sends GHS04 gases to the gas separation distances. The gas-cylinder rule and old e4 were removed from title, action and evidence; the gases step of the scheme is stated instead; a limitation records the Codex sentence as non-binding.",
+          "resolutionEvidence": ["p-fe9b4e6ef3fb6e265cdaa891", "p-5d69ebd45935f092cf6ad895"]
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/3",
+          "explanation": "[Opus b f2] The scheme that Codex omits ('schema: niet opgenomen') is in the archived Gazette scan (printed page 75330). It sets the precedence GHS02 > GHS06 > GHS05 > GHS08 > GHS07 > GHS09, a minimum 5 m from other hazardous products for products liable to self-ignite or to give flammable gases with water, and a matrix of mutual distances (GHS02 to GHS06 and GHS08 3 m; GHS05 1 m to every other pictogram; GHS02 to GHS07 and GHS09 1 m; GHS06, GHS08, GHS07 and GHS09 among themselves 0 m). The record says these distances cannot be read from the archive, and its rule that products without a prescribed distance may be stacked together then suggests that, for example, GHS02 paints and GHS08 products may be stacked together, which the binding text forbids (3 m).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e10", "e19"],
+          "proposedCorrection": "Add the scheme from the Gazette scan (precedence, 5 m for self-igniting or water-reactive products, mutual distance matrix) with flemish-vlarem-ii-annex-5-17-1-clp-decree-2014-05-16-gazette as evidence, and delete the limitation that the scheme is not archived.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Confirmed on printed page 75330 of the archived Gazette scan: decision steps, 5 m for self-igniting or water-reactive products, precedence GHS02 > GHS06 > GHS05 > GHS08 > GHS07 > GHS09 and the mutual-distance table (GHS02-GHS06 and GHS02-GHS08 3 m; GHS05 to every other 1 m; GHS02-GHS07 and GHS02-GHS09 1 m; others 0 m). Added as a condition and a quantity with the Gazette page anchor (e25) and Codex's 'schema: niet opgenomen' (e19); the 'not archived' limitation was replaced. The scan has no text layer, so the values rest on a visual reading, which a limitation states.",
+          "resolutionEvidence": ["p-fe9b4e6ef3fb6e265cdaa891", "p-89118c2d3f09955af212ff02"]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f3] Footnote ** (several pictograms: largest distance) belongs to the table of 'other separation distances' only; the mutual distances follow the precedence of the scheme. The record merges both into one condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15"],
+          "proposedCorrection": "Limit the 'largest distance for several pictograms' condition to the other-distances table.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Footnote ** sits under the table of other separation distances; the several-pictograms rule is now a separate condition limited to that table.",
+          "resolutionEvidence": ["p-89118c2d3f09955af212ff02"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9117f6a10a717232d14646b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7bb7622496979dfc4c63119",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-691f6a9b1154ac250f77b9fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed5043d2ae17b4de0d109a53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d69ebd45935f092cf6ad895",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89118c2d3f09955af212ff02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f72d359089d3cf56e9ec0cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014c2f795b109e0e7507ffa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-197aefc9cb343bca65084472",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12f9ee81d16646acd937415a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-648af40d7f95eb3afd58f2c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Official Gazette text of the decree behind annex 5.17.1 (scheme of mutual distances, not reproduced in Codex)",
+        "flemish-vlarem-ii-annex-5-17-1-clp-decree-2014-05-16-gazette printed page 75331 (table 'Overige scheidingsafstanden' of part D; not contained in the archived excerpt, which holds pages 75321-75330)"
+      ],
+      "notes": "LR5 improvement 2026-12-15: art. 5.17.4.1.6 § 4 exception added; non-binding Codex gas sentence removed; Gazette scheme (precedence, 5 m rule, mutual-distance table) added from the archived scan; footnote ** limited to its table."
+    },
+    {
+      "propositionId": "lk-e18bbe8f-3139-486c-87ef-d8a9a42c1ff2",
+      "inputSha256": "b823529f7cc06464795971ad11a939ad5341b653583e96a45b75672575821962",
+      "outputSha256": "68cc57e514e62899f805af2bafee2ce218dc05440bfca36910254ca0d919d57f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 5.6.1.2.11 § 2 (p-27cbe38b26c94a6b48b436d4) and art. 5.17.4.2.11 § 3 (p-477abe92d5c5e8c01d510586), in the same subsections, state that the distance and ban rules and the rules on how tanks, pipes and filling point are built and installed do not apply to existing tanks (permitted on 1 January 1993, in use on 1 September 1991 without classification, or notified before 1 July 1993). The pit construction and placement rules of this record are such installation rules. The exceptions array is empty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Add the existing-tank exception of arts. 5.6.1.2.11 §§ 1-2 and 5.17.4.2.11 § 3 (with the definitions of existing tank) and limit the title to new tanks.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. 5.6.1.2.11 §§ 1-2 and art. 5.17.4.2.11 §§ 1-3 (versions from 1 January 2025) exclude existing tanks from the distance, ban and construction and installation rules. The record was split per article into lk-00644a0d-4d82-4941-a9f3-4796cd90a2e7 and lk-0b77502a-857e-4527-bca9-97f3298afdb3; each successor quotes its own existing-tank definition and exception, the replacement rule (§ 6 / § 7) and the exemption for tanks first classified on 1 June 2015 (arts. 5.6.1.2.12 / 5.17.4.2.12 §§ 1 and 4), and its title is limited accordingly.",
+          "resolutionEvidence": [
+            "p-2caa81e28b60f75ad2e528ad",
+            "p-27cbe38b26c94a6b48b436d4",
+            "p-1c168efe819523938ba2b3a0",
+            "p-477abe92d5c5e8c01d510586"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] Combines two articles of two regimes (rubric 6.4 flammable liquids and rubric 17 dangerous liquids) and several independent requirements (pit build, use, 50 cm space, group 1 filling, prefab restriction). The parallel wording keeps it readable, but the two regimes are independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Consider splitting per article, or explain the non-split and keep the regime-specific differences (filling only under 5.17; prefab for group 2) explicit.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split per article into lk-00644a0d-4d82-4941-a9f3-4796cd90a2e7 (art. 5.6.1.2.5, rubric 6.4) and lk-0b77502a-857e-4527-bca9-97f3298afdb3 (art. 5.17.4.2.5, rubric 17); pit filling and the group 2 prefab rule are only in the latter.",
+          "resolutionEvidence": ["p-db3c3675f6f960b55a3167a5", "p-a636efc2cbda2bce2197cbb0"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus a f3] Annex 5.17.6 is archived in the same source (BIJLAGE 5.17.6) and allows the pit to be built either per the annex or per another equivalent code of good practice accepted by an environmental expert or competent expert. The record says the annex was not read.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e7"],
+          "proposedCorrection": "Read annex 5.17.6 and add that an equivalent code of good practice accepted by an expert is allowed.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Annex 5.17.6 is archived (version from 23 February 2017); its point 7 allows an equivalent code of good practice accepted by an environmental expert or competent expert, now quoted as an exception in both successors; the rest of the annex is in lk-891a6e0f.",
+          "resolutionEvidence": ["p-da0278e595518f6e219a7467"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Exceptions are empty, but the same subsections exempt existing tanks: art. 5.6.1.2.11 § 2 and art. 5.17.4.2.11 § 3 (versions from 1 January 2025) state that the distance and prohibition rules and the provisions on the construction and installation of the tanks, their pipes and filling point do not apply to existing tanks (permitted on 1 January 1993, in use on 1 September 1991 without classification, or notified before 1 July 1993; for gas oil and heating oil under rubric 17.3.2.1.1, 1°, a), also first filled before 1 August 1995). The pit rules are construction and installation rules, so an older depot or heating-oil tank in a pit is outside them.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Add the existing-tank exception from art. 5.6.1.2.11 §§ 1-2 and art. 5.17.4.2.11 §§ 1-3 with quotes.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as reviewer a f1, including the gas-oil and heating-oil limb (first filled before 1 August 1995) of art. 5.17.4.2.11 § 1, quoted in the rubric 17 successor.",
+          "resolutionEvidence": [
+            "p-1c168efe819523938ba2b3a0",
+            "p-477abe92d5c5e8c01d510586",
+            "p-27cbe38b26c94a6b48b436d4"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus b f2] The record joins two regimes (rubric 6.4 flammable liquids, art. 5.6.1.2.5, and rubric 17 dangerous liquids, art. 5.17.4.2.5) with different filling and prefab wording, and several independent pit rules. Annex 5.17.6, which the limitations call unread, is in the archived VLAREM II text.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e11"],
+          "proposedCorrection": "Consider splitting per article, and read annex 5.17.6 in the archive or narrow the limitation.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split per article; annex 5.17.6 read in the archive and point 7 quoted in both successors.",
+          "resolutionEvidence": ["p-da0278e595518f6e219a7467"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f8e12cc0872ee0ce846c621",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db3c3675f6f960b55a3167a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11da2751c659d1575dd4e89d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8687630e38d85738c443e568",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4875976d2ba53a0357235c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8841802ee237c48a06bbc856",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b02e6b8ff43423a5e982793",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4574510b363dd9071d29964f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-04422146e65b6097f298c58c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6dcc8da2eb557b61ef05032b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c4111dd0b48a358102b8586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fd880d4397da222221ded9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a636efc2cbda2bce2197cbb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ce30c8210fef96fa74e0b67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50f8fa1db5cb2a9814d9ebf9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffcd7dc2ffd53049c7630b34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ed75e5ee943caa77491675e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b68ed1ec3ef91166413cf7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1b1b35c1aab2303c9696856",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3784556879cdd56a2093b1d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c832ac7891231cca154d487",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b89317f59c41315858f20f74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-714f2221e0e89fdcf5244271",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-15: split into lk-00644a0d-4d82-4941-a9f3-4796cd90a2e7 (art. 5.6.1.2.5) and lk-0b77502a-857e-4527-bca9-97f3298afdb3 (art. 5.17.4.2.5), each with the existing-tank and newly-classified exceptions, scope article and annex 5.17.6 point 7.",
+      "successorIds": [
+        "lk-00644a0d-4d82-4941-a9f3-4796cd90a2e7",
+        "lk-0b77502a-857e-4527-bca9-97f3298afdb3"
+      ]
+    },
+    {
+      "propositionId": "lk-ee62cb3a-f326-47d0-8b3c-314e4649cc38",
+      "inputSha256": "9f087d36d82bc1ab5eb4601b37aa9480b0a87c6e823bd057ff5bbef4a12a18c5",
+      "outputSha256": "68a35fe37400fe1a8dcb263f5ec973d8720b58e2b12810df5b4d71262dc4bf5c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. 5.17.4.3.19 § 3 (p-7e83b987aeafc0ebd7c0dbaf, version from 6 December 2026, same subsection) states that the distance and ban rules and the construction and installation rules of the section do not apply to existing tanks as defined in §§ 1-2 (group 1 and 2: permitted on 1 January 1993, in use on 1 September 1991 or notified before 1 July 1993; group 3: permitted when VLAREM II entered into force). The 0.5 m and half-height distances are such distance rules. The record does not mention this.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Add the existing-tank exception of art. 5.17.4.3.19 §§ 1-3 and limit the title to tanks that are not existing tanks.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: art. 5.17.4.3.19 §§ 1-3 (version from 6 December 2026) exclude existing tanks from the distance and ban rules. Quoted (e5-e11) as an exception; the title is limited to tanks that are not existing tanks. Art. 5.17.4.3.20 §§ 1 and 4 (tanks first classified on 1 June 2015; those outside a tank park comply with art. 5.17.4.3.8 by 1 June 2020) were also added.",
+          "resolutionEvidence": [
+            "p-baad0e64b29a1faf9b81c653",
+            "p-c9a210e837452422877c7c3c",
+            "p-7e83b987aeafc0ebd7c0dbaf",
+            "p-9f4f9d1c26069a75f657aa5c",
+            "p-93f969338ba0a6e5517597ce"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] The text is impersonal and VLAREM II conditions bind the operator; nothing supports making 'the installer who places the tanks' an addressee.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4"],
+          "proposedCorrection": "Name only the operator; mention the installer only as a practical note.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "The text is impersonal and binds the operator; the installer was removed from the actor.",
+          "resolutionEvidence": ["p-4ee8dada5cebd4daac655f77"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f3] The Codex copies of 10 and 13 December 2026 show art. 5.17.4.3.8 (23/02/2017 - ...) as current; the note that force was not verified is outdated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Update the force note.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "The Codex copy of 13 December 2026 lists art. 5.17.4.3.8 (23/02/2017 - ...) with no later version; the force note was updated.",
+          "resolutionEvidence": ["p-4ee8dada5cebd4daac655f77"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Art. 5.17.4.3.19 (version from 6 December 2026) § 3 says that the distance and prohibition rules and the construction and installation rules of the section do not apply to existing tanks of groups 1 and 2 (permitted on 1 January 1993 and similar, or, for gas oil and heating oil under rubric 17.3.2.1.1, 1°, a), first filled before 1 August 1995) or of group 3 (§ 2). § 6 adds that a replacement tank meets all rules except the separation distances. The 0.5 m and half-height spacing is such a distance rule, and the record leaves both exceptions out.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add art. 5.17.4.3.19 §§ 1-3 and 6 as exceptions with quotes, in the version from 6 December 2026.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as reviewer a f1; § 6 (a replacement tank meets all rules except the separation distances) was added as an exception, noting that the text does not say whether the spacing of art. 5.17.4.3.8 is a separation distance. The 'brandbare vloeistoffen' definition in the limitations now has both limbs.",
+          "resolutionEvidence": [
+            "p-baad0e64b29a1faf9b81c653",
+            "p-7e83b987aeafc0ebd7c0dbaf",
+            "p-7f7ede0f5794009c4d2c16de"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8e858d5b219a3617c4b51628",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee8dada5cebd4daac655f77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-149f67a94539ff1cf9090106",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-15: existing-tank exception (art. 5.17.4.3.19 §§ 1-3, 6) and art. 5.17.4.3.20 §§ 1, 4 added; actor limited to the operator; force and definition notes updated."
+    },
+    {
+      "propositionId": "lk-f7addf79-5743-4b09-b250-dbf2cb71dd60",
+      "inputSha256": "b0d1a24b654986df8599e89381f49dd9fc7adb11acad97c589db8bc44de0f6c4",
+      "outputSha256": "d31f601ff26c8a72c939602641ccb6bf3cf2773db35d1eef104e46ddf228d540",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] For underground tanks the existing-tank carve-out is art. 5.17.4.2.11 § 3 (p-477abe92d5c5e8c01d510586, version from 1 January 2025, same subsection 5.17.4.2): distance and ban rules and construction and installation rules do not apply to existing tanks as defined in § 1. The record cites art. 5.17.4.3.19 § 3 (subsection for above-ground tanks) only in its limitations and leaves the exceptions and title unconditional, so the 3 m/2 m/0.75 m/0.5 m distances and the group 1 ban under buildings read as applying to every tank.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6", "e5"],
+          "proposedCorrection": "Add the exception of art. 5.17.4.2.11 §§ 1 and 3 (definition of existing tanks and non-application of distance, ban and installation rules) to exceptions and the title, and correct the citation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed: for underground tanks art. 5.17.4.2.11 §§ 1-3 (version from 1 January 2025, same subsection) excludes existing tanks from the distance, ban and construction and installation rules. Quoted (e14-e21, with the § 7 replacement rule) as an exception, and art. 5.17.4.2.12 §§ 1 and 4 (tanks first classified on 1 June 2015) added (e22-e23); the title is limited and the citation of art. 5.17.4.3.19 is now only a cross-reference.",
+          "resolutionEvidence": [
+            "p-1c168efe819523938ba2b3a0",
+            "p-8de4c898266316b00a8a4a4b",
+            "p-477abe92d5c5e8c01d510586",
+            "p-99891934c77ec615385ddb73",
+            "p-80a4ef91bec1c10aedb66767",
+            "p-c4cb2363e2a5488d89690daa"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] 'In practice the contractor that places such a tank' is not an addressee of the text; the conditions bind the operator.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep the operator as actor and move the contractor remark to limitations.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "The contractor was removed from the actor and mentioned in a limitation as not addressed by the text.",
+          "resolutionEvidence": ["p-f16ca438af7bda20adcfe51a"]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The existing-tank exemption is mentioned only in the limitations and is attributed to art. 5.17.4.3.19 § 3 (above-ground subsection). For underground tanks the specific provision is art. 5.17.4.2.11 §§ 1-3 (version from 1 January 2025), which excludes the distance and prohibition rules and the installation rules for existing tanks.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Move the exemption into exceptions with a quote from art. 5.17.4.2.11 § 3.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Same as reviewer a f1: art. 5.17.4.2.11 § 3 quoted in the exceptions.",
+          "resolutionEvidence": ["p-477abe92d5c5e8c01d510586"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fee2f6996f72f27854259829",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f16ca438af7bda20adcfe51a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-188b0e9bbc75f28e172a96a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-081121418aa46f00af66e30a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0676973571faf7f030b0db12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4f1d3b51e3592d302c7c675f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4acc2d03097c79794222a8fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f4f13bac2b517e2a2012906",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7092cbc74343af72c257c494",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-57bd58de6c89a0dc0bd54b02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cbae62d7d4799dc5c4d23f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2feab78aec65e01d76dafc70",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-15: existing-tank exception (art. 5.17.4.2.11 §§ 1-3, 7) and art. 5.17.4.2.12 §§ 1, 4 added; actor limited to the operator."
+    }
+  ]
+}

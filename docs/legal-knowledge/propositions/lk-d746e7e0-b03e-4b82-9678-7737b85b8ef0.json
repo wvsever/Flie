@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-d746e7e0-b03e-4b82-9678-7737b85b8ef0",
   "kind": "obligation",
-  "title": "VLAREMA art. 4.3.2 §§ 1 and 5 (version from 1 August 2024 to 31 December 2026): the producer of business waste offers at least the listed streams separately and keeps them separate at collection, among them inert rubble (concrete, masonry or mixed rubble), hazardous waste, asbestos-cement and asbestos-suspect materials, wood, metal, glass, paper and cardboard, hard plastics, films, expanded polystyrene, non-tar asphalt rubble, foundation materials unfit for recycled aggregates, contaminated construction fractions, cellular concrete and plasterboard and gypsum blocks; construction and demolition waste is offered separately from other waste; different dry, non-hazardous construction and demolition fractions may share one container if they come directly from an active site and the free space for containers is at most 40 m2, or the site produces less than 40 m3 of mixed construction waste, or the safety coordinator states with reasons that the fractions cannot arise separately, and the waste is managed under subsection 5.2.16; asbestos, contaminated fractions and unfit foundation materials are excluded from mixing",
+  "title": "VLAREMA art. 4.3.2 §§ 1 and 5 (version from 1 August 2024 to 31 December 2026): the producer of business waste offers at least the listed streams separately and keeps them separate at collection, among them inert rubble (concrete, masonry or mixed rubble), hazardous waste, asbestos-cement and asbestos-suspect materials, wood, metal, glass, paper and cardboard, hard plastics, films, expanded polystyrene (as § 1 defines it, only clean packaging foam with a bead structure), non-tar asphalt rubble, foundation materials unfit for recycled aggregates, contaminated construction fractions, cellular concrete and plasterboard and gypsum blocks; construction and demolition waste is offered separately from other waste; different dry, non-hazardous construction and demolition fractions may share one container if they come directly from an active site and the free space for containers is at most 40 m2, or the site produces less than 40 m3 of mixed construction waste, or the safety coordinator states with reasons that the fractions cannot arise separately, and the waste is managed under subsection 5.2.16; asbestos, contaminated fractions and unfit foundation materials are excluded from mixing",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
@@ -188,6 +188,16 @@
       "versionStart": "2024-08-01",
       "versionEnd": "2026-12-31",
       "quote": "4° het bouw- en sloopafval wordt beheerd zoals bepaald in onderafdeling 5.2.16."
+    },
+    {
+      "id": "e19",
+      "sourceId": "flemish-vlarema-2012",
+      "sourceSha256": "b36642e6810243211ff264d78a931468e4a75ee2ccd1ad8ce353c42ecab20b5a",
+      "passageId": "p-9d71eaf0e6fc2536612fa8da",
+      "versionId": "1512905",
+      "versionStart": "2024-08-01",
+      "versionEnd": "2026-12-31",
+      "quote": "Onder het woord geëxpandeerd polystyreen, vermeld in het eerste lid, 21°, wordt verstaan: zuiver piepschuim van verpakkingen met bolletjesstructuur."
     }
   ],
   "actor": {
@@ -200,8 +210,8 @@
   },
   "conditions": [
     {
-      "text": "Streams that matter on construction sites include inert rubble (concrete, masonry or mixed rubble), hazardous waste, asbestos-cement and asbestos-suspect materials, wood, metal, glass, paper and cardboard, recyclable hard plastics, expanded polystyrene, films, non-tar asphalt rubble, foundation materials that cannot be processed as recycled aggregates, contaminated construction fractions that a processor cannot sort out afterwards, cellular concrete, and plasterboard and gypsum blocks.",
-      "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9"]
+      "text": "Streams of the § 1 list that matter on construction sites (a selection; the full list applies) include inert rubble (concrete, masonry or mixed rubble), hazardous waste, asbestos-cement and asbestos-suspect materials, wood, metal, glass, paper and cardboard, recyclable hard plastics, expanded polystyrene (defined in § 1 as clean packaging polystyrene foam with a bead structure only, so EPS insulation offcuts are not item 21°; whether another item covers them is not established), films, non-tar asphalt rubble, foundation materials that cannot be processed as recycled aggregates, contaminated construction fractions that a processor cannot sort out afterwards, cellular concrete, and plasterboard and gypsum blocks.",
+      "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e19"]
     }
   ],
   "exceptions": [
@@ -231,16 +241,8 @@
     "§§ 2 to 4 (contract for residual business waste, kitchen waste, joint collection of dry paper, wood, metal, hard plastics and films outside construction waste) and the other streams of § 1 are not repeated. The definition of construction and demolition waste (VLAREMA art. 1.2.1 § 2, 11°/1), subsection 5.2.16 (management of mixed construction waste, including the composition limits per 10 m3 batch) and the demolition follow-up plan of art. 4.3.3 were not read for this proposition.",
     "Related burning and landfill bans: VLAREMA art. 4.5.2 § 1, 6° (version from 23 July 2026) bans delivering mixed construction and demolition waste not managed under subsection 5.2.16 for incineration (R1, D10); see also lk-8b3482fe-06e4-4d6e-8c2c-b8e37fe5b4ad on open-air burning.",
     "For Flie: a site's waste section could list the containers per stream and record when the office or site lead relies on the 40 m2, 40 m3 or safety-coordinator exception, with the coordinator's statement as a document; this is an office reminder, never a block on workers, and Flie must not decide that the exception applies.",
+    "LR5 improvement 2026-12-15: an LR5 review (SCOPE, MAJOR) found that the record listed expanded polystyrene without its § 1 definition, which limits item 21° to clean packaging polystyrene foam with a bead structure ('zuiver piepschuim van verpakkingen met bolletjesstructuur', p-9d71eaf0e6fc2536612fa8da). Added the definition (evidence e19) to the title and the stream list, and marked the list as a selection of § 1. The 2027 version record lk-b3d03b98-3111-4f0a-8224-e8ae9573a91b was not changed here.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "047c3e52e2eeaffeaa2dcec185d28063743e2b80258bdf9c1f68ecdf26fa3053",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: VLAREMA art. 4.3.2 §§ 1 to 5 in the version from 1 August 2024 to 31 December 2026 was read and compared line by line with the saved version from 1 January 2027; the streams, the separate offering of construction and demolition waste, the calamity exception and the cumulative conditions of the § 5 mixed-container exception match. The title and limitations state that this version ends on 31 December 2026 and name the successor. It applies to a contractor producing construction and demolition waste in Flanders."
-  }
+  "review": null
 }
