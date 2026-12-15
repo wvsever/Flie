@@ -4,13 +4,13 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1187. Passage ranges: 159776.
+Sources: 1193. Passage ranges: 160167.
 
 ## Extraction status
 
-- EXTRACTED: 1159
+- EXTRACTED: 1163
 - EXTRACTED_WITH_GAPS: 16
-- MANUAL_REVIEW: 6
+- MANUAL_REVIEW: 8
 - NO_COPY: 6
 
 ## Regulatory topics
@@ -821,6 +821,7 @@ Sources: 1187. Passage ranges: 159776.
 | [Royal decree of 19 April 2026 defining light work under art. 7.15 of the Labour Act of 16 March 1971, Justel](sources/light-work-royal-decree-2026-04-19.md) | VERIFIED | EXTRACTED | 11 |
 | [Royal decree of 20 March 2007 executing chapter 8 of title IV of the Programme Act (I) of 27 December 2006 (Limosa): exempted categories of posted workers and self-employed, and the risk sectors for posted self-employed, consolidated](sources/limosa-royal-decree-2007-03-20.md) | VERIFIED | EXTRACTED | 47 |
 | [Act of 11 November 2013 amending chapter 8 of title IV of the Programme Act (I) of 27 December 2006 and the Social Penal Code (Limosa, trainees)](sources/limosa-trainees-act-2013-11-11.md) | VERIFIED | EXTRACTED | 25 |
+| [Act of 30 April 1958 on the legal capacity of minors for certain savings operations, Justel consolidated text](sources/minors-savings-capacity-act-1958-04-30.md) | VERIFIED | EXTRACTED | 11 |
 | [Royal decree of 26 March 2020 raising the mobility-allowance ceiling in art. 19 of the royal decree of 28 November 1969](sources/mobility-allowance-ceiling-royal-decree-2020-03-26.md) | VERIFIED | EXTRACTED | 12 |
 | [Royal decree of 18 May 2024 amending art. 19, paragraph 2, 4, c of the royal decree of 28 November 1969 (mobility allowance ceiling 0.1929 euro per km)](sources/mobility-allowance-ceiling-royal-decree-2024-05-18.md) | VERIFIED | EXTRACTED | 12 |
 | [Act of 25 November 2021 on the fiscal and social greening of mobility, Justel consolidated text](sources/mobility-greening-act-2021-11-25.md) | VERIFIED | EXTRACTED | 67 |
@@ -843,6 +844,7 @@ Sources: 1187. Passage ranges: 159776.
 | [Royal decree of 13 May 2016 making binding National Labour Council agreement no. 98quater of 26 January 2016 amending agreement no. 98 on eco-cheques (131252/CO/300), with the agreement annexed; Gazette 2016-06-02](sources/nar-cao-98quater-binding-royal-decree.md) | VERIFIED | EXTRACTED | 11 |
 | [Royal decree of 2 November 2017 making binding National Labour Council agreement no. 98quinquies of 23 May 2017 amending agreement no. 98 on eco-cheques (139889/CO/300), with the agreement annexed; Gazette 2017-11-21](sources/nar-cao-98quinquies-binding-royal-decree.md) | VERIFIED | EXTRACTED | 10 |
 | [Royal decree of 28 April 2015 making binding National Labour Council agreement no. 98ter of 24 March 2015 amending agreement no. 98 on eco-cheques (126264/CO/300), with the agreement annexed; Gazette 2015-05-12](sources/nar-cao-98ter-binding-royal-decree.md) | VERIFIED | EXTRACTED | 10 |
+| [Act of 29 May 1952 setting up the National Labour Council, Justel consolidated text](sources/national-labour-council-act-1952-05-29.md) | VERIFIED | EXTRACTED | 24 |
 | [Act of 8 August 1983 organising a National Register of natural persons, consolidated](sources/national-register-act-1983.md) | VERIFIED | EXTRACTED | 42 |
 | [Royal decree of 19 March 2008 on the procedure for reporting differences found between the data of the National Register and the registers of art. 2 of the Act of 8 August 1983, Justel text](sources/national-register-discrepancies-royal-decree-2008-03-19.md) | VERIFIED | EXTRACTED | 13 |
 | [Royal decree of 16 April 1998 executing the Night Work Act of 17 February 1997 (Labour Act art. 38, paragraphs 3 and 4)](sources/night-work-royal-decree-1998-04-16.md) | VERIFIED | EXTRACTED | 16 |
@@ -1080,12 +1082,15 @@ Sources: 1187. Passage ranges: 159776.
 | [Act of 10 February 2026 with various fiscal provisions (art. 35 amends art. 54 of the recovery code)](sources/various-fiscal-provisions-act-2026-02-10.md) | VERIFIED | EXTRACTED | 86 |
 | [Act of 15 January 2018 on various labour provisions, Justel](sources/various-labour-provisions-act-2018-01-15.md) | VERIFIED | EXTRACTED | 84 |
 | [Act of 21 December 2007 on various provisions (I), Justel text](sources/various-provisions-act-2007-12-21-i.md) | VERIFIED | EXTRACTED | 101 |
+| [Act of 30 December 2009 on various provisions, Justel consolidated text](sources/various-provisions-act-2009-12-30.md) | VERIFIED | EXTRACTED | 285 |
 | [Act of 22 December 2008 on various provisions (I), Justel consolidated text](sources/various-provisions-act-i-2008-12-22.md) | VERIFIED | EXTRACTED | 358 |
 | [Act of 28 April 2019 on various tax provisions and amending art. 1, § 1ter, of the Act of 5 April 1955, Justel text](sources/various-tax-provisions-act-2019-04-28.md) | VERIFIED | EXTRACTED | 94 |
 | [Act of 2 May 2019 on various tax provisions 2019-I, Justel text](sources/various-tax-provisions-act-2019-05-02.md) | VERIFIED | EXTRACTED | 77 |
 | [Act of 2 May 2019 on various tax provisions 2019-I as published in the Belgian Official Gazette of 15 May 2019 (numac 2019012436, p. 46579), Gazette text](sources/various-tax-provisions-act-2019-05-02-gazette.md) | VERIFIED | EXTRACTED | 57 |
 | [Act of 27 June 2021 on various tax provisions and amending the anti-money-laundering Act of 18 September 2017, Justel text](sources/various-tax-provisions-act-2021-06-27.md) | VERIFIED | EXTRACTED | 161 |
 | [Act of 10 February 2026 with various provisions on VAT (amends the e-invoicing act)](sources/vat-act-2026-02-10.md) | VERIFIED | EXTRACTED | 39 |
+| [Act of 28 December 1992 amending the VAT Code and the Registration Code, arts. 100 and 101 (entry into force on 1 January 1993), as published in the Belgian Official Gazette of 31 December 1992 (excerpt: PDF page 72)](sources/vat-code-amendment-act-1992-12-28-art-101-gazette.md) | VERIFIED | MANUAL_REVIEW | 0 |
+| [Act of 28 December 1992 amending the VAT Code and the Registration Code, arts. 56 to 58 (VAT Code arts. 51bis, 52 and 53), as published in the Belgian Official Gazette of 31 December 1992 (excerpt: PDF pages 48 to 50)](sources/vat-code-amendment-act-1992-12-28-arts-56-58-gazette.md) | VERIFIED | MANUAL_REVIEW | 0 |
 | [VAT Code art. 19 (use for own purposes and works in immovable property treated as services), FisconetPlus](sources/vat-code-art-19.md) | VERIFIED | EXTRACTED | 29 |
 | [VAT Code, art. 48 (revision of deductions), FisconetPlus](sources/vat-code-art-48.md) | VERIFIED | EXTRACTED | 28 |
 | [VAT Code, art. 49 (royal decrees on deduction and revision), FisconetPlus](sources/vat-code-art-49.md) | VERIFIED | EXTRACTED | 9 |
@@ -1163,6 +1168,7 @@ Sources: 1187. Passage ranges: 159776.
 | [Annex III to the royal decree implementing the Income Tax Code 1992 (withholding tax scales), income 2026, coordinated version, FisconetPlus](sources/withholding-scales-annex-iii-income-2026.md) | VERIFIED | EXTRACTED | 92 |
 | [Royal decree of 12 December 2024 amending the RD/CIT 92 on professional withholding tax](sources/withholding-tax-royal-decree-2024-12-12.md) | VERIFIED | EXTRACTED | 13 |
 | [Act of 8 April 1965 establishing work rules, Justel consolidated text](sources/work-rules-act-1965.md) | VERIFIED | EXTRACTED | 72 |
+| [Act of 7 October 2022 partly transposing Directive (EU) 2019/1152 on transparent and predictable working conditions, Justel text](sources/work-transparency-directive-transposition-act-2022-10-07.md) | VERIFIED | EXTRACTED | 71 |
 | [Royal decree of 10 June 2001 on uniform definitions of working-time data for social security](sources/working-time-definitions-royal-decree-2001.md) | VERIFIED | EXTRACTED | 108 |
 | [Royal decree of 25 June 1990 equating some work of part-time workers with overtime, Justel](sources/working-time-part-time-overtime-royal-decree-1990-06-25.md) | VERIFIED | EXTRACTED | 17 |
 
