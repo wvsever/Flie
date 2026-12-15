@@ -1434,6 +1434,126 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '0970987cab13f1ce80458bd9a7c14cccb8acfd8aec7d8d4cff553bb25727aadd',
   },
   {
+    id: 'pc124-cao-2001-07-05-fbz-contribution-binding-royal-decree-2005-12-12',
+    title:
+      'Royal decree of 12 December 2005 making binding the PC 124 agreement of 5 July 2001 setting the employer contribution to the subsistence security fund (58062/CO/124), Gazette of 17 January 2006 (numac 2005012596, excerpt: PDF pages 19 to 24)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2006/01/17_1.pdf#Page19',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: 'b52abb33d3a39e1d3ddbf24bf039925dd4bdc64c3b9bb87659ea1299aa2c3de6',
+      pages: '19-24',
+    },
+    ext: 'pdf',
+    sha256: 'f3acbeeed353e69727872d263e105d58884e4fa8d0b8a0378d034d0cbf08927e',
+  },
+  {
+    id: 'pc124-cao-2005-12-22-working-time-binding-royal-decree-2006-09-24',
+    title:
+      'Royal decree of 24 September 2006 making binding the PC 124 agreement of 22 December 2005 on the organisation of working time (78810/CO/124), Gazette of 15 December 2006 (numac 2006012428, excerpt: PDF pages 60 to 98)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2006/12/15_2.pdf#Page60',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '6f35e35737b95a75880553495f547dbcb5f349980d3dd55c2e385838a6fa939f',
+      pages: '60-98',
+    },
+    ext: 'pdf',
+    sha256: 'a69d3ed34c23816bf9cc9365b7ccc12db537d6e9a6cf50a128f922714a90c8e5',
+  },
+  {
+    id: 'pc124-cao-2008-11-27-availability-time-binding-royal-decree-2010-09-10',
+    title:
+      'Royal decree of 10 September 2010 making binding the PC 124 agreement of 27 November 2008 on the use of planned availability time (91407/CO/124), Gazette of 18 October 2010 (numac 2010204537, excerpt: PDF pages 17 to 18)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2010/10/18_1.pdf#Page17',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '2e478e15498b26315735edd637d2f56ef7ec7e7848b82a2635cbfb218a26fb35',
+      pages: '17-18',
+    },
+    ext: 'pdf',
+    sha256: 'af824e49b11d74a75c9edb128ac6b9a30775b8de65524b0c68f610f5b1777a51',
+  },
+  {
+    id: 'pc124-cao-2014-12-04-constructiv-information-binding-royal-decree-2015-07-02',
+    title:
+      'Royal decree of 2 July 2015 making binding the PC 124 agreement of 4 December 2014 on the duty to inform Constructiv (125599/CO/124), Gazette of 24 July 2015 (numac 2015202795, excerpt: PDF pages 8 to 9)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2015/07/24_1.pdf#Page8',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '0f09b8073ef39c14bb14a98ce9260e7a448300be2b3143d3f6b4d1f49b82b6d1',
+      pages: '8-9',
+    },
+    ext: 'pdf',
+    sha256: 'c0c2278aa09d98d042a4845af2b6258401cba21b0da748432341fb54a09f8faa',
+  },
+  {
+    id: 'pc124-cao-2016-02-11-travel-baremas-binding-royal-decree-2017-01-20',
+    title:
+      'Royal decree of 20 January 2017 making binding the PC 124 agreement of 11 February 2016 amending the 2014 travel agreement (132620/CO/124), Gazette of 27 February 2017 (numac 2016012292, excerpt: PDF pages 3 to 16)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2017/02/27_2.pdf#Page3',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '5a13f72c9286827af6ee2714e3938f8dd2d17173386f41ea2bd409d2e0cfa18f',
+      pages: '3-16',
+    },
+    ext: 'pdf',
+    sha256: '105ad517c9481a2e24adebc6e5b26f1f224207426d4f22f9a664447149b71fb2',
+  },
+  {
+    id: 'pc124-cao-2020-01-09-working-time-reduction-binding-royal-decree-2020-12-13',
+    title:
+      'Royal decree of 13 December 2020 making binding the PC 124 agreement of 9 January 2020 on working time reduction (157426/CO/124), Gazette of 2 February 2021 (numac 2020043966, excerpt: PDF pages 64 to 68)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2021/02/02_1.pdf#Page64',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '62c6814e5f6b4cdfdeae4925325a123f4a4635dee464481412dc518a43804738',
+      pages: '64-68',
+    },
+    ext: 'pdf',
+    sha256: '2425b32389371aef4d332d904d5447ee58fa1e254e69671929935a30cb61d98c',
+  },
+  {
+    id: 'pc124-cao-2023-06-26-training-employment-binding-royal-decree-2024-08-12',
+    title:
+      'Royal decree of 12 August 2024 making binding the PC 124 agreement of 26 June 2023 on the organisation of training and employment schemes (181689/CO/124), Gazette of 27 August 2024 (numac 2024202832, excerpt: PDF pages 6 to 20)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2024/08/27_1.pdf#Page6',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '035e9f1cf545619a51a79d04f1f3bf79055e00da645d7db571be89e592be5a5c',
+      pages: '6-20',
+    },
+    ext: 'pdf',
+    sha256: '16c114d016ba544fa39837ce770cc5626c79669fc34bb82c0084a9cc2c1ac483',
+  },
+  {
+    id: 'pc124-cao-2014-12-04-union-delegation-binding-royal-decree-2015-07-02',
+    title:
+      'Royal decree of 2 July 2015 making binding the PC 124 agreement of 4 December 2014 amending the 2004 agreement on the statute of the union delegations (125600/CO/124), Gazette of 24 July 2015 (numac 2015202787, excerpt: PDF pages 9 to 10)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2015/07/24_1.pdf#Page9',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '0f09b8073ef39c14bb14a98ce9260e7a448300be2b3143d3f6b4d1f49b82b6d1',
+      pages: '9-10',
+    },
+    ext: 'pdf',
+    sha256: 'cfc117f2882e1a9ba8b2d6f2e28e0e054b1e079c55a6d5aa66d6dcc2efc2783c',
+  },
+  {
     id: 'pc124-cao-2025-10-28-rest-days-2026',
     title:
       'PC 124 collective agreement of 28 October 2025 amending the agreement of 10 February 2022, rest days 2026 (196413/CO/124)',
