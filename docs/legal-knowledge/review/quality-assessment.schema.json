@@ -39,20 +39,14 @@
     "dependencyDigests": {
       "type": "object",
       "additionalProperties": {
-        "type": [
-          "string",
-          "null"
-        ],
+        "type": ["string", "null"],
         "pattern": "^[a-f0-9]{64}$"
       }
     },
     "sourceDigests": {
       "type": "object",
       "additionalProperties": {
-        "type": [
-          "string",
-          "null"
-        ],
+        "type": ["string", "null"],
         "pattern": "^[a-f0-9]{64}$"
       }
     },
@@ -88,22 +82,10 @@
         "correctness": {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "value",
-            "rationale",
-            "reviewedScope",
-            "evidenceRefs",
-            "missingSources"
-          ],
+          "required": ["value", "rationale", "reviewedScope", "evidenceRefs", "missingSources"],
           "properties": {
             "value": {
-              "enum": [
-                "CORRECT",
-                "INCORRECT",
-                "PARTIALLY_CORRECT",
-                "UNVERIFIED",
-                "DISPUTED"
-              ]
+              "enum": ["CORRECT", "INCORRECT", "PARTIALLY_CORRECT", "UNVERIFIED", "DISPUTED"]
             },
             "rationale": {
               "type": "string",
@@ -134,21 +116,10 @@
         "contextCompleteness": {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "value",
-            "rationale",
-            "reviewedScope",
-            "evidenceRefs",
-            "missingSources"
-          ],
+          "required": ["value", "rationale", "reviewedScope", "evidenceRefs", "missingSources"],
           "properties": {
             "value": {
-              "enum": [
-                "COMPLETE",
-                "PARTIAL",
-                "MISSING",
-                "UNKNOWN"
-              ]
+              "enum": ["COMPLETE", "PARTIAL", "MISSING", "UNKNOWN"]
             },
             "rationale": {
               "type": "string",
@@ -179,22 +150,10 @@
         "evidenceCompleteness": {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "value",
-            "rationale",
-            "reviewedScope",
-            "evidenceRefs",
-            "missingSources"
-          ],
+          "required": ["value", "rationale", "reviewedScope", "evidenceRefs", "missingSources"],
           "properties": {
             "value": {
-              "enum": [
-                "COMPLETE",
-                "PARTIAL",
-                "MISSING",
-                "CONTRADICTORY",
-                "UNKNOWN"
-              ]
+              "enum": ["COMPLETE", "PARTIAL", "MISSING", "CONTRADICTORY", "UNKNOWN"]
             },
             "rationale": {
               "type": "string",
@@ -225,23 +184,10 @@
         "legalForce": {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "value",
-            "rationale",
-            "reviewedScope",
-            "evidenceRefs",
-            "missingSources"
-          ],
+          "required": ["value", "rationale", "reviewedScope", "evidenceRefs", "missingSources"],
           "properties": {
             "value": {
-              "enum": [
-                "IN_FORCE",
-                "FUTURE",
-                "REPEALED",
-                "EXPIRED",
-                "ANNULLED",
-                "UNKNOWN"
-              ]
+              "enum": ["IN_FORCE", "FUTURE", "REPEALED", "EXPIRED", "ANNULLED", "UNKNOWN"]
             },
             "rationale": {
               "type": "string",
@@ -272,21 +218,10 @@
         "applicability": {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "value",
-            "rationale",
-            "reviewedScope",
-            "evidenceRefs",
-            "missingSources"
-          ],
+          "required": ["value", "rationale", "reviewedScope", "evidenceRefs", "missingSources"],
           "properties": {
             "value": {
-              "enum": [
-                "VERIFIED",
-                "PARTIAL",
-                "UNKNOWN",
-                "NOT_APPLICABLE"
-              ]
+              "enum": ["VERIFIED", "PARTIAL", "UNKNOWN", "NOT_APPLICABLE"]
             },
             "rationale": {
               "type": "string",
@@ -315,11 +250,7 @@
             "scenario": {
               "type": "object",
               "additionalProperties": false,
-              "required": [
-                "actor",
-                "jurisdiction",
-                "facts"
-              ],
+              "required": ["actor", "jurisdiction", "facts"],
               "properties": {
                 "actor": {
                   "type": "string",
@@ -349,16 +280,10 @@
                 "sectorContext": {
                   "type": "object",
                   "additionalProperties": false,
-                  "required": [
-                    "status"
-                  ],
+                  "required": ["status"],
                   "properties": {
                     "status": {
-                      "enum": [
-                        "VERIFIED",
-                        "PARTIAL",
-                        "UNKNOWN"
-                      ]
+                      "enum": ["VERIFIED", "PARTIAL", "UNKNOWN"]
                     },
                     "naceBel": {
                       "type": "array",
@@ -366,10 +291,7 @@
                       "items": {
                         "type": "object",
                         "additionalProperties": false,
-                        "required": [
-                          "version",
-                          "code"
-                        ],
+                        "required": ["version", "code"],
                         "properties": {
                           "version": {
                             "type": "string",
@@ -415,20 +337,10 @@
         "atomicity": {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "value",
-            "rationale",
-            "reviewedScope",
-            "evidenceRefs",
-            "missingSources"
-          ],
+          "required": ["value", "rationale", "reviewedScope", "evidenceRefs", "missingSources"],
           "properties": {
             "value": {
-              "enum": [
-                "ATOMIC",
-                "COMPOUND",
-                "UNKNOWN"
-              ]
+              "enum": ["ATOMIC", "COMPOUND", "UNKNOWN"]
             },
             "rationale": {
               "type": "string",
@@ -459,21 +371,10 @@
         "uniqueness": {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "value",
-            "rationale",
-            "reviewedScope",
-            "evidenceRefs",
-            "missingSources"
-          ],
+          "required": ["value", "rationale", "reviewedScope", "evidenceRefs", "missingSources"],
           "properties": {
             "value": {
-              "enum": [
-                "UNIQUE",
-                "DUPLICATE",
-                "OVERLAPPING",
-                "UNKNOWN"
-              ]
+              "enum": ["UNIQUE", "DUPLICATE", "OVERLAPPING", "UNKNOWN"]
             },
             "rationale": {
               "type": "string",
@@ -508,21 +409,10 @@
         "logicalCompleteness": {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "value",
-            "rationale",
-            "reviewedScope",
-            "evidenceRefs",
-            "missingSources"
-          ],
+          "required": ["value", "rationale", "reviewedScope", "evidenceRefs", "missingSources"],
           "properties": {
             "value": {
-              "enum": [
-                "COMPLETE",
-                "PARTIAL",
-                "AMBIGUOUS",
-                "UNKNOWN"
-              ]
+              "enum": ["COMPLETE", "PARTIAL", "AMBIGUOUS", "UNKNOWN"]
             },
             "rationale": {
               "type": "string",
@@ -557,23 +447,10 @@
       "additionalProperties": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "value",
-          "rationale",
-          "reviewedScope",
-          "evidenceRefs",
-          "missingSources"
-        ],
+        "required": ["value", "rationale", "reviewedScope", "evidenceRefs", "missingSources"],
         "properties": {
           "value": {
-            "enum": [
-              "DIRECT",
-              "CONDITIONAL",
-              "INDIRECT",
-              "CONTEXTUAL",
-              "IRRELEVANT",
-              "UNKNOWN"
-            ]
+            "enum": ["DIRECT", "CONDITIONAL", "INDIRECT", "CONTEXTUAL", "IRRELEVANT", "UNKNOWN"]
           },
           "rationale": {
             "type": "string",
@@ -608,10 +485,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "findingId",
-          "subcode"
-        ],
+        "required": ["findingId", "subcode"],
         "properties": {
           "findingId": {
             "type": "string",
@@ -676,12 +550,7 @@
               "minLength": 1
             },
             "outcome": {
-              "enum": [
-                "SURVIVED",
-                "DISPROVED",
-                "UNRESOLVED",
-                "NOT_APPLICABLE"
-              ]
+              "enum": ["SURVIVED", "DISPROVED", "UNRESOLVED", "NOT_APPLICABLE"]
             },
             "reasoning": {
               "type": "string",
@@ -730,12 +599,7 @@
               "minLength": 1
             },
             "outcome": {
-              "enum": [
-                "SURVIVED",
-                "DISPROVED",
-                "UNRESOLVED",
-                "NOT_APPLICABLE"
-              ]
+              "enum": ["SURVIVED", "DISPROVED", "UNRESOLVED", "NOT_APPLICABLE"]
             },
             "reasoning": {
               "type": "string",
@@ -784,12 +648,7 @@
               "minLength": 1
             },
             "outcome": {
-              "enum": [
-                "SURVIVED",
-                "DISPROVED",
-                "UNRESOLVED",
-                "NOT_APPLICABLE"
-              ]
+              "enum": ["SURVIVED", "DISPROVED", "UNRESOLVED", "NOT_APPLICABLE"]
             },
             "reasoning": {
               "type": "string",
@@ -838,12 +697,7 @@
               "minLength": 1
             },
             "outcome": {
-              "enum": [
-                "SURVIVED",
-                "DISPROVED",
-                "UNRESOLVED",
-                "NOT_APPLICABLE"
-              ]
+              "enum": ["SURVIVED", "DISPROVED", "UNRESOLVED", "NOT_APPLICABLE"]
             },
             "reasoning": {
               "type": "string",
@@ -892,12 +746,7 @@
               "minLength": 1
             },
             "outcome": {
-              "enum": [
-                "SURVIVED",
-                "DISPROVED",
-                "UNRESOLVED",
-                "NOT_APPLICABLE"
-              ]
+              "enum": ["SURVIVED", "DISPROVED", "UNRESOLVED", "NOT_APPLICABLE"]
             },
             "reasoning": {
               "type": "string",
@@ -946,12 +795,7 @@
               "minLength": 1
             },
             "outcome": {
-              "enum": [
-                "SURVIVED",
-                "DISPROVED",
-                "UNRESOLVED",
-                "NOT_APPLICABLE"
-              ]
+              "enum": ["SURVIVED", "DISPROVED", "UNRESOLVED", "NOT_APPLICABLE"]
             },
             "reasoning": {
               "type": "string",
@@ -1000,12 +844,7 @@
               "minLength": 1
             },
             "outcome": {
-              "enum": [
-                "SURVIVED",
-                "DISPROVED",
-                "UNRESOLVED",
-                "NOT_APPLICABLE"
-              ]
+              "enum": ["SURVIVED", "DISPROVED", "UNRESOLVED", "NOT_APPLICABLE"]
             },
             "reasoning": {
               "type": "string",
@@ -1054,12 +893,7 @@
               "minLength": 1
             },
             "outcome": {
-              "enum": [
-                "SURVIVED",
-                "DISPROVED",
-                "UNRESOLVED",
-                "NOT_APPLICABLE"
-              ]
+              "enum": ["SURVIVED", "DISPROVED", "UNRESOLVED", "NOT_APPLICABLE"]
             },
             "reasoning": {
               "type": "string",
