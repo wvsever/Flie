@@ -1,0 +1,526 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e8b15c60c368ffd302164134",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1020-20261214-2105"
+  },
+  "baseCommit": "2c938212a5f26a4d2d9985c541ec140893ed4326",
+  "startedAt": "2026-12-15T18:52:00Z",
+  "completedAt": "2026-12-15T18:55:12Z",
+  "assigned": [
+    "lk-1054aa7f-3fee-4a3a-9a35-68905d3d8f10",
+    "lk-666b5097-fc2d-4bff-a635-05ed3fb5aa20",
+    "lk-72421ae1-a63c-40fc-b209-556a8c40c597",
+    "lk-8a43afdf-d5d4-459a-b13d-1fb56916d123",
+    "lk-98170aa2-3ec1-4caa-988e-5c9479d78173",
+    "lk-9bbb5a8f-4814-4e66-9b44-b8d7db2f9cb6",
+    "lk-a1f28b26-9ed2-44e4-aa0c-e5e4a9fad2fd",
+    "lk-b8e9c03e-7752-4f5a-a9bd-d3735e93268e",
+    "lk-cdf3b74b-d27d-4ae5-aea7-2c8fb1bb8434",
+    "lk-f8974110-ec62-46e8-80b9-dbe599716ce6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1054aa7f-3fee-4a3a-9a35-68905d3d8f10",
+      "inputSha256": "c713f6da393056a700ecfe672334b1f491531dd9b3821482cad622991764939a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The first paragraph requires measurement of two water volumes per aquifer in addition to art. 5.53.3.1; the second defines a conditional derogation from tapping-point treatment for an above-ground pump venting system. The latter is not an exception to the additional measurement duty.",
+          "proposedCorrection": "Separate the additional measurement requirement (including art. 5.53.3.2 meter type and permit exception) from the conditional venting-system rule under art. 5.53.3.1. Preserve both leak-tight sealing and attached grid/equivalent conditions, and put maximum 50 x 50 mm in structured quantities.",
+          "evidenceIds": ["e3", "e4"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de0cff12491d34fb83946353",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e9109faa33135c3fdee6c26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6dd18f1e4314f0069a2b46b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-495de4779126d01408160a5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e37f9dc2f47b859f328695fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Verified both paragraphs and meter types in art. 5.53.3.2 §1. A venting system with an unsealed unused connection cannot rely on the derogation merely because a grid is installed. No meter compliance or technical equivalent certified.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-666b5097-fc2d-4bff-a635-05ed3fb5aa20",
+      "inputSha256": "418d5e313a48b4839640b43e0e7b7434e4dac9b4f70885e956c1cf533fc9d4e9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The more-than-four-week unforeseen standstill is a trigger only for the second paragraph, not a condition for the continuous phase-duration limit in the first paragraph. The action also omits keeping the approved plan available to the supervisor.",
+          "proposedCorrection": "Separate the unconditional phase-duration limit from the conditional adjustment and plan-availability obligation. Preserve strict more than four weeks and unforeseen circumstances.",
+          "evidenceIds": ["e3", "e4"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The limitation calls Environmental Permit Decree article 6 a general duty of care; its actual text prohibits permit-required or notification-required activity without the corresponding prior permit or acknowledgement.",
+          "proposedCorrection": "Correct the cross-reference, cite article 6 directly and retain the independent permit/notification obligation. Do not treat an expert-approved action plan as a permit or a substitute for one.",
+          "evidenceIds": ["e4"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79a42471fc7c487230ef0303",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d352e3741225042b87b71233",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a988ff2ba70d9badaf727b30",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e37f9dc2f47b859f328695fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Exactly four weeks does not trigger the special plan duty; the phase-duration restriction still applies. The expert qualification is not defined in the quoted provision and is not inferred. Source article 6 read in the archived permit decree context.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-72421ae1-a63c-40fc-b209-556a8c40c597",
+      "inputSha256": "db347b994a5e8f0f26ad315ce27aebad8de7458b4e22f4ad7239a787ac21340d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c173523186ba029dda012685",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdece7791f73cc3c95db1206",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0416e6e585eed5be65bf5f4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e37f9dc2f47b859f328695fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Article 5.53.6.1.2 §3 requires each meter reading on the first five working days and then weekly, checking operation on registration. The second subparagraph independently waives the final-day-of-year reading only if stopped AND reported under §2. The transition covers the first subparagraph only; exactly 1 July 2025 is not before that date. Scope verified against current rubric 53.2 and original 2024 amendment with commencement instrument. No claim that Flie's log satisfies an official register requirement. Prior limitation about missing later version is stale, but the narrowly stated substantive text and transition are correct.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "db347b994a5e8f0f26ad315ce27aebad8de7458b4e22f4ad7239a787ac21340d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Article 5.53.6.1.2 §3 requires each meter reading on the first five working days and then weekly, checking operation on registration. The second subparagraph independently waives the final-day-of-year reading only if stopped AND reported under §2. The transition covers the first subparagraph only; exactly 1 July 2025 is not before that date. Scope verified against current rubric 53.2 and original 2024 amendment with commencement instrument. No claim that Flie's log satisfies an official register requirement. Prior limitation about missing later version is stale, but the narrowly stated substantive text and transition are correct.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-8a43afdf-d5d4-459a-b13d-1fb56916d123",
+      "inputSha256": "a2477c5551341885ac3fdc8d66442097cc8dc9c7c4cf64fb9707bfb0a52962d5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The pump-placement restriction, placement reporting and dismantling reporting have separate triggers and responsible actions. The transition exempts only the first two subparagraphs, not the moved/added-meter rule. Combining them as one deadline risks treating the latter cross-reference as exempt.",
+          "proposedCorrection": "Separate the recognition/placement requirement and the two reporting deadlines, with the shared transition bound to each applicable obligation; treat movement/addition under 5.53.3.3 §6 separately. Cite current Annex 1 rubric 53.2 and VLAREL 6, 7°, a), 1) and 53/6, 12°.",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21a8abe9eb453e638317e326",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d40e970d104932976fd7d49b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d336f4105875cbc2263b4d87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb0de89d2eacef2604a79b80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e37f9dc2f47b859f328695fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Confirmed the third working day for both events, not calendar days, and the conjunctive transition (permitted/acknowledged before 1 July 2025 AND started by 31 December 2026). Actual commencement of amendment art. 24 established by ministerial decree of 30 September 2024 art. 1. Negative case: a pump installed after 31 December 2026 under an earlier permit is not grandfathered by this provision. Recognition categories are not interchangeable.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-98170aa2-3ec1-4caa-988e-5c9479d78173",
+      "inputSha256": "8a5c907f1e3fc03bef38139840f7fe0c507ad2ab30fa6bf3e2f1a5bcaea3e3bb",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The explicit drinking-water exception refers to the decree of 13 December 2002, repealed by art. 39 of the Flemish decree of 20 January 2023 (effective 18 March 2023). The 2024 water amendment nevertheless reproduces this old reference. Its legal effect is unresolved; satisfying an obsolete instrument cannot be represented as a verified exemption.",
+          "proposedCorrection": "Preserve the exact enacted reference, archive both instruments and repeal provision, and independently resolve the legal effect of the cross-reference. Do not automatically substitute the successor decree or permit human consumption. Restrict retrieval of the exception pending resolution.",
+          "evidenceIds": ["e5"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The permission to reuse, the separate soil-risk exclusion, the signage duty, nuisance prevention, safe tap location, opening-hours display and conditional motor-vehicle hours are distinct obligations or permissions. The permit exception for reuse and for motor-vehicle hours must not be extended to all duties.",
+          "proposedCorrection": "Split into atomic records and preserve precisely scoped permit exceptions. State strict less than 20 m, and check each of the four independent soil conditions; the title's within 20 m is ambiguous at exactly 20 m.",
+          "evidenceIds": ["e3", "e4", "e5", "e6"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Current Annex 1 rubric 53.2 includes useful reuse up to 5,000 m³/year within that rubric; the record does not delimit this classification scope.",
+          "proposedCorrection": "Cite current rubric 53.2 and distinguish the scope of the classification from a universal reuse volume prohibition; independently determine any additional classification above it.",
+          "evidenceIds": ["e1", "e3"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-086976b085a6314103af797c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ef432f0721bdec21c046588",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-883da8326431dfea955dddd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e37f9dc2f47b859f328695fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Repeal verified on official Codex Vlaanderen documents 1010462 and 1038091, https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=true&id=1038091 (art. 39); original amendment https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=true&id=1040221. Repealed and successor drinking-water instruments are not in the checked Factory source registry. Retain the risk-land exception only for the first soil condition; a completed investigation may separately trigger condition 2. Article 5.53.6.1.3 §3 is not a potable-water authorization.",
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Factory archive missing the Flemish drinking-water decrees of 13 December 2002 and 20 January 2023; public Codex repeal checked, current detailed exception interaction not established."
+      ]
+    },
+    {
+      "propositionId": "lk-9bbb5a8f-4814-4e66-9b44-b8d7db2f9cb6",
+      "inputSha256": "b28d4ed10c902ea2058c4661191a4e01261667c2dd4de5557305fd8016fb81ce",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4159ba1181a172f86de7bf39",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fafb7cc88e7cb4bb49033ec8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e37f9dc2f47b859f328695fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Automatic control and phase-based adjustment are verified; control can use pump/collection-well level OR separate observation wells. Return dewatering and frost provisions permit only the technical minimum flow for their stated purposes; they are not blanket exemptions from automatic control. The whole §5 applies from 1 July 2026 to activities permitted or acknowledged before 1 July 2025, not 31 December 2026. A prior permit does not waive current §5. Scope and original amendment/commencement independently checked. No engineering implementation certified.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b28d4ed10c902ea2058c4661191a4e01261667c2dd4de5557305fd8016fb81ce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Automatic control and phase-based adjustment are verified; control can use pump/collection-well level OR separate observation wells. Return dewatering and frost provisions permit only the technical minimum flow for their stated purposes; they are not blanket exemptions from automatic control. The whole §5 applies from 1 July 2026 to activities permitted or acknowledged before 1 July 2025, not 31 December 2026. A prior permit does not waive current §5. Scope and original amendment/commencement independently checked. No engineering implementation certified.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-a1f28b26-9ed2-44e4-aa0c-e5e4a9fad2fd",
+      "inputSha256": "fe024807e451dc194919051393b0a7a4e9e9481619b6908be5b9bd70ef2e0919",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The third cascade step (rainwater/surface water discharge), sewer last resort, separate 200 m prohibition, treatment plant consent above 10 m³/hour and no nuisance are distinct duties with different conditions and actors. The title combines them and the action omits the independent no-nuisance duty.",
+          "proposedCorrection": "Split §4 and §5 into independently scoped records; preserve the BAT prerequisites, public-domain pipeline from pump, maximum 200 m, express consent by the treatment plant operator and no water nuisance. Permit derogation in §5 qualifies the 200 m rule, not all requirements.",
+          "evidenceIds": ["e3", "e4", "e5"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d44f5903010f804aab1e814",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fafaac3c3276ca2d8722b8b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51e15e1bc7bad57c3a8bb6c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6eef1a1b9d1610f91bad3d5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-883da8326431dfea955dddd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e37f9dc2f47b859f328695fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Exactly 10 m³/hour does not trigger the additional express consent rule; exactly 200 m satisfies the distance limb. The discharge route does not establish permit, classification or effluent quality compliance. Check art. 4.2.9.1/6.2.2.1.2 and applicable transitional discharge rules separately; no inference of lawful discharge from cascade alone.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b8e9c03e-7752-4f5a-a9bd-d3735e93268e",
+      "inputSha256": "483bb49c2f41780355562942c0981e312f4e08b3268665d695c5d835de033486",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2e874fb866d40ee2110e24b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c7cf58800fc849275af3d6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fafb7cc88e7cb4bb49033ec8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e37f9dc2f47b859f328695fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Confirmed baseline one observation well per dewatering, aquifer filter and representative location; additional excavation wells only above 150 m, per additional started 150 m; line rule at least one per 400 m. Both special numerical provisions have permit exceptions; whole paragraph excludes gravity drainage into a collection sump subsequently pumped from that sump. For pre-1 July 2025 permit/acknowledgement first paragraph applies from 1 July 2026, distinct from the §2/§3 transition. Negative case: exactly 150 m does not trigger an additional excavation well. Scope rubric 53.2 and commencement confirmed. No engineering sufficiency or actual permit certified.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "483bb49c2f41780355562942c0981e312f4e08b3268665d695c5d835de033486",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Confirmed baseline one observation well per dewatering, aquifer filter and representative location; additional excavation wells only above 150 m, per additional started 150 m; line rule at least one per 400 m. Both special numerical provisions have permit exceptions; whole paragraph excludes gravity drainage into a collection sump subsequently pumped from that sump. For pre-1 July 2025 permit/acknowledgement first paragraph applies from 1 July 2026, distinct from the §2/§3 transition. Negative case: exactly 150 m does not trigger an additional excavation well. Scope rubric 53.2 and commencement confirmed. No engineering sufficiency or actual permit certified.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-cdf3b74b-d27d-4ae5-aea7-2c8fb1bb8434",
+      "inputSha256": "b1eff46bce4f384f74554ccbaa5041da1ad4753e5fe367833387edbf41c4f0c6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The text states partial return OR at least 75% for deep lowering, although the fifth and seventh subparagraphs are independently triggered obligations. The 200/500 m accessibility condition belongs to the fifth/sixth subparagraphs, not the seventh. An installation can satisfy both triggers.",
+          "proposedCorrection": "Separate the partial-return rule with the 200 m/500 m accessibility branch from the independent 75% rule for relevant installation parts; retain quality and permit conditions and shared transition in each. Explicitly apply both when both triggers hold.",
+          "evidenceIds": ["e3", "e4", "e5", "e6"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The classification list is Annex 1 to title II of VLAREM, not VLAREM I. Current archived rubric 53.2 makes class 1 depend on net pumped volume per IIOA above 180,000 m³; the distance increase additionally requires the excavation active more than six months.",
+          "proposedCorrection": "Correct the instrument reference and link a version-bound class determination; never infer class 1 from a six-month duration alone.",
+          "evidenceIds": ["e1", "e4"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9904cf6cac8210dfd71c00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a89e4be656c84cdff0289b4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-883da8326431dfea955dddd4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e37f9dc2f47b859f328695fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Negative cases: exactly 30 days or exactly six metres do not satisfy strict greater-than thresholds. The 75% rule is per relevant installation parts, not a blanket 75% of all site water. Return pathway quality prerequisites remain applicable. Amendment 24 and commencement verified.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-f8974110-ec62-46e8-80b9-dbe599716ce6",
+      "inputSha256": "514108e17d5d0c0df43201523d23276a6d1f096f3451634896b1396b5302156e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "The 18-month transition is limited to a new stricter value under the second subparagraph. The record omits the expressly defined existing-installation category, including notification made or permit application submitted before publication, not just already permitted operations.",
+          "proposedCorrection": "Include the defined existing category, restrict the transition to the second-subparagraph values, and cite the publication event rather than an assumed universal date.",
+          "evidenceIds": ["e6"],
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "Conductivity and chloride are independent restrictions: when both thresholds are exceeded, both receiving-water comparisons must be satisfied unless the permit specifies otherwise. The shorthand OR can hide the independent requirements.",
+          "proposedCorrection": "Express the two conditions independently, retain the temperature and units, strict greater-than thresholds and permit proviso; link the current groundwater quality hierarchy (art. 2.4.1.1 §2 and Annex 2.4.1, and VLAREBO Annex II fallback).",
+          "evidenceIds": ["e4", "e5", "e7"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-284b0a5087c1acc8ee9a0d63",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9904cf6cac8210dfd71c00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a89e4be656c84cdff0289b4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e9fca071c7be74f7b15b88c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e37f9dc2f47b859f328695fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Article 2.4.1.1 §2 version dated 6 December 2026 defines the environmental quality standards using the less stringent of the specified groundwater quality standards and natural background levels. Do not equate these with the separate threshold values in §3. Full pollutant-specific annex tables and reference methods were not evaluated; do not conclude numerical compliance. No flood nuisance from return and BAT remain separate obligations.",
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 2c938212a5f26a4d2d9985c541ec140893ed4326",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.3
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 2c938212a5f26a4d2d9985c541ec140893ed4326",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.9
+    }
+  ],
+  "notes": "Ten related construction dewatering records; preliminary review from previous turn reconciled to current main. All ten source record blobs and six principal legal source blobs unchanged, refreshed validation passed under request fr-9e45c12d-8fe1-4ad0-90ac-85c3d9b40a44. Current archived ministerial commencement instrument read (30 September 2024, art. 1: 8 April 2025), rubric 53.2 checked against current Annex 1. Non-blind because earlier Fable research conclusions were visible in limitations; no blind review claim. Findings are research, not executable compliance rules. No actual site classification, permit, engineering design, water quality or potable use approved."
+}
