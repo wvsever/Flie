@@ -1,0 +1,59 @@
+# Royal decree of 31 August 2026 making binding the PC 124 agreement of 5 February 2026 on a supplementary allowance for certain older workers (198498/CO/124), Gazette of 30 September 2026 (numac 2026005360, excerpt: PDF pages 22 to 26)
+
+[Back to generated index](../README.md)
+
+- Source ID: pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31
+- Authority: LEGISLATION
+- Registry status: VERIFIED
+- Extraction: EXTRACTED
+- SHA-256: 0970987cab13f1ce80458bd9a7c14cccb8acfd8aec7d8d4cff553bb25727aadd
+- Recorded effective from: unknown
+- Recorded effective to: unknown
+- Recheck after: not recorded
+
+[Original archived file](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf)
+
+Navigation only. Article and paragraph labels are mechanical candidates, not verified legal interpretation. Read the original, including surrounding provisions and applicable versions.
+
+- PDF line order is Poppler layout extraction, not printed line numbering; columns, footnotes and annexes require visual checking.
+
+| Passage | Article context | Paragraph context | Heading / kind | Original locator |
+|---|---|---|---|---|
+| <a id="p-b592fd180053c66eb8bdced4"></a>p-b592fd180053c66eb8bdced4 |  |  | text-range | [PDF page 1, extracted line 1](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=1) |
+| <a id="p-2a375267e6a53712c5e7c767"></a>p-2a375267e6a53712c5e7c767 | Art. 3 | § 1 | paragraph-candidate | [PDF page 1, extracted line 3 — PDF page 1, extracted line 10](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=1) |
+| <a id="p-3f2cf9a828eff2a6f241814c"></a>p-3f2cf9a828eff2a6f241814c | Art. 3 | § 2 | paragraph-candidate | [PDF page 1, extracted line 11 — PDF page 1, extracted line 16](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=1) |
+| <a id="p-2c47b5cf63fdba064c763375"></a>p-2c47b5cf63fdba064c763375 | Art. 4 |  | article-candidate | [PDF page 1, extracted line 17 — PDF page 1, extracted line 20](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=1) |
+| <a id="p-04069fafaf133b4bc5b7a449"></a>p-04069fafaf133b4bc5b7a449 | Art. 5 |  | article-candidate | [PDF page 1, extracted line 21 — PDF page 1, extracted line 44](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=1) |
+| <a id="p-0aeca7b6286b3f3fedc013b2"></a>p-0aeca7b6286b3f3fedc013b2 | Art. 5 |  | text-range | [PDF page 1, extracted line 45 — PDF page 1, extracted line 46](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=1) |
+| <a id="p-77a28e6803e41d505eb35467"></a>p-77a28e6803e41d505eb35467 | Art. 28 |  | article-candidate | [PDF page 1, extracted line 47 — PDF page 1, extracted line 51](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=1) |
+| <a id="p-8447890d3a54b722bf4b3f08"></a>p-8447890d3a54b722bf4b3f08 | Art. 1 |  | article-candidate | [PDF page 1, extracted line 53 — PDF page 1, extracted line 57](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=1) |
+| <a id="p-f03319460191a16c611d1dbd"></a>p-f03319460191a16c611d1dbd | Art. 2 |  | article-candidate | [PDF page 1, extracted line 59 — PDF page 2, extracted line 10](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=1) |
+| <a id="p-7d53d5621cc6cec07108ac15"></a>p-7d53d5621cc6cec07108ac15 | Art. 1 |  | article-candidate | [PDF page 2, extracted line 11 — PDF page 2, extracted line 18](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=2) |
+| <a id="p-2610b4c958fff46beb1e28cc"></a>p-2610b4c958fff46beb1e28cc | Art. 2 |  | article-candidate | [PDF page 2, extracted line 19 — PDF page 2, extracted line 26](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=2) |
+| <a id="p-6acac561499e138a2dbc6e65"></a>p-6acac561499e138a2dbc6e65 | Art. 3 |  | article-candidate | [PDF page 2, extracted line 27 — PDF page 2, extracted line 35](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=2) |
+| <a id="p-d8dd4d79d2d1a70df08b8cc7"></a>p-d8dd4d79d2d1a70df08b8cc7 | Art. 4 |  | article-candidate | [PDF page 2, extracted line 36 — PDF page 2, extracted line 44](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=2) |
+| <a id="p-5ecc301b0c8f6a233319ccea"></a>p-5ecc301b0c8f6a233319ccea | Art. 5 |  | article-candidate | [PDF page 2, extracted line 45 — PDF page 2, extracted line 63](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=2) |
+| <a id="p-232a0588b96d09927d9cbc57"></a>p-232a0588b96d09927d9cbc57 | Art. 8 |  | article-candidate | [PDF page 2, extracted line 64 — PDF page 3, extracted line 4](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=2) |
+| <a id="p-e2e04e1ec8645e3c3f36b6ea"></a>p-e2e04e1ec8645e3c3f36b6ea | Art. 6 |  | article-candidate | [PDF page 3, extracted line 5 — PDF page 3, extracted line 8](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=3) |
+| <a id="p-653be2c3b0f40a4ace2c8148"></a>p-653be2c3b0f40a4ace2c8148 | Art. 7 |  | article-candidate | [PDF page 3, extracted line 9 — PDF page 3, extracted line 11](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=3) |
+| <a id="p-c529727b5e32b36735ca3958"></a>p-c529727b5e32b36735ca3958 | Art. 8 |  | article-candidate | [PDF page 3, extracted line 12 — PDF page 3, extracted line 20](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=3) |
+| <a id="p-c9dd682fbd9b9ef660be5775"></a>p-c9dd682fbd9b9ef660be5775 | Art. 9 |  | article-candidate | [PDF page 3, extracted line 21 — PDF page 3, extracted line 27](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=3) |
+| <a id="p-e1233814a5c1bdfb36414bcd"></a>p-e1233814a5c1bdfb36414bcd | Art. 10 |  | article-candidate | [PDF page 3, extracted line 28 — PDF page 3, extracted line 50](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=3) |
+| <a id="p-d3138850c46f799ab4983737"></a>p-d3138850c46f799ab4983737 | Art. 10 |  | text-range | [PDF page 3, extracted line 51 — PDF page 3, extracted line 71](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=3) |
+| <a id="p-85bdc37291d51a197a5caccb"></a>p-85bdc37291d51a197a5caccb | Art. 10 |  | text-range | [PDF page 3, extracted line 72 — PDF page 4, extracted line 5](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=3) |
+| <a id="p-9ffe0ee7b286ef5b72ab0bd2"></a>p-9ffe0ee7b286ef5b72ab0bd2 | Art. 11 |  | article-candidate | [PDF page 4, extracted line 7 — PDF page 4, extracted line 13](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=4) |
+| <a id="p-5251abb9144167ae863d1744"></a>p-5251abb9144167ae863d1744 | Art. 12 |  | article-candidate | [PDF page 4, extracted line 15 — PDF page 4, extracted line 20](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=4) |
+| <a id="p-26f700d2b2a5fcac3e28763d"></a>p-26f700d2b2a5fcac3e28763d | Art. 13 |  | article-candidate | [PDF page 4, extracted line 22 — PDF page 4, extracted line 28](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=4) |
+| <a id="p-7ad790361f04ea12cbfb40c5"></a>p-7ad790361f04ea12cbfb40c5 | Art. 14 |  | article-candidate | [PDF page 4, extracted line 30 — PDF page 4, extracted line 33](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=4) |
+| <a id="p-b2b82c94c13b2bdfd6683ec3"></a>p-b2b82c94c13b2bdfd6683ec3 | Art. 15 |  | article-candidate | [PDF page 4, extracted line 35 — PDF page 4, extracted line 38](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=4) |
+| <a id="p-4c147a099303438f24d47d09"></a>p-4c147a099303438f24d47d09 | Art. 16 |  | article-candidate | [PDF page 4, extracted line 40 — PDF page 4, extracted line 42](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=4) |
+| <a id="p-f0e44790deebc1cc41123733"></a>p-f0e44790deebc1cc41123733 | Art. 17 |  | article-candidate | [PDF page 4, extracted line 44 — PDF page 4, extracted line 53](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=4) |
+| <a id="p-47e2372a79ece10832a9f5d5"></a>p-47e2372a79ece10832a9f5d5 | Art. 18 |  | article-candidate | [PDF page 4, extracted line 55 — PDF page 4, extracted line 59](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=4) |
+| <a id="p-d8313d9afab6208e5d0d62f3"></a>p-d8313d9afab6208e5d0d62f3 | Art. 19 |  | article-candidate | [PDF page 4, extracted line 61 — PDF page 4, extracted line 65](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=4) |
+| <a id="p-a5c6faf2dfcd739df196a7e3"></a>p-a5c6faf2dfcd739df196a7e3 | Art. 20 |  | article-candidate | [PDF page 4, extracted line 67 — PDF page 4, extracted line 69](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=4) |
+| <a id="p-0bee9db0c9179ff453384971"></a>p-0bee9db0c9179ff453384971 | Art. 21 |  | article-candidate | [PDF page 4, extracted line 71 — PDF page 5, extracted line 11](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=4) |
+| <a id="p-819b8f7feb23c8e6b7aff453"></a>p-819b8f7feb23c8e6b7aff453 | Art. 22 |  | article-candidate | [PDF page 5, extracted line 12 — PDF page 5, extracted line 37](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=5) |
+| <a id="p-65f959f8cfd008eba5999f84"></a>p-65f959f8cfd008eba5999f84 | Art. 22 |  | text-range | [PDF page 5, extracted line 38 — PDF page 5, extracted line 44](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=5) |
+| <a id="p-2522966acf4a082fa5c95cba"></a>p-2522966acf4a082fa5c95cba | Art. 28 |  | article-candidate | [PDF page 5, extracted line 45 — PDF page 5, extracted line 52](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=5) |
+| <a id="p-a496f0bfd6be75f2ba2c747e"></a>p-a496f0bfd6be75f2ba2c747e | Art. 1 |  | article-candidate | [PDF page 5, extracted line 54 — PDF page 5, extracted line 58](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=5) |
+| <a id="p-307c7ef6fba22695f7abda27"></a>p-307c7ef6fba22695f7abda27 | Art. 2 |  | article-candidate | [PDF page 5, extracted line 60 — PDF page 5, extracted line 73](../../../../legal-sources/pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31.pdf#page=5) |

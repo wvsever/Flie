@@ -1,0 +1,443 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-65da40f019b03f4cffed1424",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-011-20261214-review"
+  },
+  "baseCommit": "8aff18631bdd5ac9056da9f84bd47e9a165ba9f2",
+  "startedAt": "2026-12-15T09:37:00Z",
+  "completedAt": "2026-12-15T09:39:20Z",
+  "assigned": [
+    "lk-801c2377-6d63-4efb-9f8c-f2e54f28f2f7",
+    "lk-8748ce22-93c8-4aee-b9c3-362b725f28fc",
+    "lk-93e64d05-e69e-4eab-bc84-10c85051a9be",
+    "lk-b17a0795-2dba-4595-82a5-ab35f77c115c",
+    "lk-b4597a03-85f4-4a1f-99e5-d48725186264",
+    "lk-c2aa8b65-c10e-4897-920d-812c06035795",
+    "lk-c4884cdb-4c93-4a83-9165-2bcf92755208",
+    "lk-c8046554-23fa-46c5-aee9-0f20dd0c0a4a",
+    "lk-cec8c0bc-54ca-44aa-a7f3-066bf656f103",
+    "lk-d288a7b0-6cc0-49d4-a388-5593ea20b1d6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-801c2377-6d63-4efb-9f8c-f2e54f28f2f7",
+      "inputSha256": "8c32fb65434f9cba45903f88840a35be111f40a7a235d9af48e0bf66d35d86dd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 11.1.8 §§1 and 1/1 specifies the six-year period per expressly documented permit phase to which the EPB unit belongs and under which works on that unit first commenced. A generic 'per-phase computation' is insufficient to identify the operative phase and permit conditions; the historical 2006 cohort has its own occupation-based twelve-month trigger.",
+          "proposedCorrection": "Specify the qualifying indefinite-duration planning permit or environmental permit, express phasing, unit and first-started phase, and preserve the separate historical 2006 rule. Do not equate application date with grant date.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e8"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 11.1.5 empowers the Flemish Government to permit departures from the Art. 11.1.8 §1 filing period in the innovative building concepts/technologies context. The six-year outer deadline cannot be presented as unconditionally applicable.",
+          "proposedCorrection": "Add the enabling derogation and check the actual implementing provision and applicable version before operationalizing the deadline; retain distinct new-build and other-buildings triggers.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2ed84fcd3c122ab99417df9",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read archived art. 11.1.8 version 1540858, §§1–3, art. 11.1.1 and art. 11.1.5 version 1312297; the official consolidated Codex updated 11 December 2026 confirms the displayed commencement 1 March 2026 for art. 11.1.8. No general deadline inferred for every construction activity.",
+      "attestation": {
+        "propositionSha256": "8c32fb65434f9cba45903f88840a35be111f40a7a235d9af48e0bf66d35d86dd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "unreadSources": [
+        "Specific implementing derogations under art. 11.1.5, where applicable, and full transitional instrument chain."
+      ]
+    },
+    {
+      "propositionId": "lk-8748ce22-93c8-4aee-b9c3-362b725f28fc",
+      "inputSha256": "c3aa5c2c54b861db48e9a71f28062c682fd8fc98519800d300629f9efd2453ed",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 13.4.7/1 §1 references natural persons in art. 1.1.3, 127° where the reporter is a legal person. The archived later definition 1547365 only defines reporter as natural or legal person, and does not enumerate those individuals; it is unsafe to supply an assumed responsible director or employee.",
+          "proposedCorrection": "Check the exact contemporaneous definition and amendment/recognition regime, and preserve the unresolved cross-reference if the applicable text does not identify individuals. Add exact art. 11.1.6/1 §1 second paragraph independence/incompatibility conditions rather than generic prohibited activity.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 13.4.7/1 §2 provides an appeal within 30 days of service by registered letter with acknowledgement of receipt, optional hearing, ministerial decision within 30 days of receipt, and deemed success if not notified in time. This material procedural safeguard is absent from the broad recognition-sanctions reference.",
+          "proposedCorrection": "Link or separately model the appeal procedure with its distinct triggers and deemed-success rule; preserve discretion to order examination, suspension or withdrawal and mandatory suspension after failing the examination deadline.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e3a5f79baf5c9e7e478f5bfe",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read full art. 13.4.7/1 version 1540877, including §2; art. 11.1.6/1 version 1312298 and definition art. 1.1.3, 127° in archive version 1547365. Recognition and appeal are not ordinary contractor penalties.",
+      "attestation": {
+        "propositionSha256": "c3aa5c2c54b861db48e9a71f28062c682fd8fc98519800d300629f9efd2453ed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "unreadSources": [
+        "Applicable implementing recognition rules and amendment history of the legal-person natural-person cross-reference."
+      ]
+    },
+    {
+      "propositionId": "lk-93e64d05-e69e-4eab-bc84-10c85051a9be",
+      "inputSha256": "a95b80e3d7166ccdf006096ce4bf70e53fb1a0f1a982e95d405f0c55cd28a167",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-60fe4db55083fa2bcfd7bdaf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read art. 13.4.10 §2 with surrounding paragraphs and art. 11.2.1 §1 version 1540860. The initial EUR 500–5,000 sanction is mandatory after hearing/proper summons; first new deadline discretionary; subsequent sanction and new deadline mandatory if that deadline expires in default. The claim is narrowly limited to the required valid EPC under §1 first paragraph; it does not assert universal EPC possession or apply the separate minimum-label sanction. Actual implementing EPC obligation remains a prerequisite.",
+      "attestation": {
+        "propositionSha256": "a95b80e3d7166ccdf006096ce4bf70e53fb1a0f1a982e95d405f0c55cd28a167",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "unreadSources": [
+        "Specific building and certificate-type implementing requirements for any future case-specific application."
+      ]
+    },
+    {
+      "propositionId": "lk-b17a0795-2dba-4595-82a5-ab35f77c115c",
+      "inputSha256": "2a0b955631f0dee0bff1ba2763479c7ee1dc304450dffa10f986b4941afdda58",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9fb54e94cb792bff29921f22",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cf48cdf4d190e5c6b76ea97",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read art. 9.1.4 §§1–4 version 1540857 and art. 9.1.1 version 1450013. Five years for items 1, 2 and 5, fifteen for items 3 and 4; five-year monthly energy-use lookback is not the retention period. Retain the statutory anonymisation wording after fifteen years without implying that five-year categories can be retained for fifteen years. Scope is customers in energy house service area for art. 9.1.1 2°, 3°, 4°, not a general contractor data schedule.",
+      "attestation": {
+        "propositionSha256": "2a0b955631f0dee0bff1ba2763479c7ee1dc304450dffa10f986b4941afdda58",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-b4597a03-85f4-4a1f-99e5-d48725186264",
+      "inputSha256": "fc892abd03c88258952f908b56277f85a24ecfbe165ba765b78751a6999021b3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7aa588bc5ffbf8b49bffbcea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eb020533096177daaadc3140",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read art. 12.5.1 §§1–5 version 1540864. Fifty years for scientific/statistical processing followed by anonymisation of personal data, with national register/BIS identifiers limited to necessity for completing the collection/processing tasks. VEKA is statutory controller under §2. Narrow database-specific retention claim does not grant Flie or construction companies permission to retain personal data for fifty years.",
+      "attestation": {
+        "propositionSha256": "fc892abd03c88258952f908b56277f85a24ecfbe165ba765b78751a6999021b3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-c2aa8b65-c10e-4897-920d-812c06035795",
+      "inputSha256": "644c50fa9416913223657f19ea4d7528574640a57a7ecda03a20ec06e830ef31",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 13.4.18 refers to the legal person on whom the art. 11.2.1 notification duty rests. Art. 11.2.1 §4 specifically empowers government to impose annual energy-consumption and customer identification reports on listed electricity/gas/heat/cooling/hydrogen network and storage operators. The generic actor reference omits the decisive distinction from building owners and EPC experts.",
+          "proposedCorrection": "Identify §4, its exhaustive statutory operator categories and relevant energy flows; link exact source evidence and the implementing duty. Do not assume every EPC holder or enterprise is the reporting legal person.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The enabling provision is not itself proof that every listed entity has an operative notification duty. The EUR 100/day mandatory coercive fine follows expiry of a specific VEKA notice, derogating from art. 13.4.11 §1 3°; art. 13.4.8 procedure applies.",
+          "proposedCorrection": "Retain the notice and persistent default triggers, cross-reference the actual implementing reporting obligation, and keep construction relevance conditional/contextual.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8d7f090abb031386d317df53",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read art. 13.4.18 version 1540887, art. 11.2.1 §4 version 1540860, art. 13.4.11 §1 3° and art. 13.4.8. Official Codex current consolidation displays art. 13.4.18 effective 21 March 2026. Amount supported; underlying reporting obligation must be established separately.",
+      "attestation": {
+        "propositionSha256": "644c50fa9416913223657f19ea4d7528574640a57a7ecda03a20ec06e830ef31",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "unreadSources": [
+        "Applicable implementing notification duties, reporting frequencies and operator-specific scope."
+      ]
+    },
+    {
+      "propositionId": "lk-c4884cdb-4c93-4a83-9165-2bcf92755208",
+      "inputSha256": "09640b68a0a0c5bafbe637f31192d07d9c412f4d63bf1344effdc29aa140e321",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 13.4.14 §1 establishes discretionary substantive energy-obligation sanctions and mandatory new deadlines for enterprises/non-commercial institutions/public-law entities. §1/1 establishes a mandatory EUR 100/day coercive fine after notice for distinct reporting legal persons under art. 7.7.2 §10. Combining the two obscures legally different actors, predicates and modalities.",
+          "proposedCorrection": "Create or reconcile separate canonical claims for §1 substantive sanctions and §1/1 reporting defaults, each with its own actor, conditions, evidence, and §2 procedure. Keep the EUR 1,000–500,000 inclusive range distinct from daily penalty.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The §10 reporting addressees are specified network/storage operators, not every enterprise whose energy use is reported. The current actor covers only the substantive enterprise obligation and mis-scopes the reporting sanction.",
+          "proposedCorrection": "Map the reporting legal person to art. 7.7.2 §10 enumerated operator roles and the operative implementing duty. For §1 link the enabling conditions, government exemptions, energy-policy agreement limits and noncompliance exception in art. 7.7.2 §§2, 7–8.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9a082e4e22c8a6cf80bc3cc0",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read art. 13.4.14 version 1540884 §§1, 1/1, 2, art. 7.7.2 version 1542368 §§1–10, art. 13.4.11 §1 3° and art. 13.4.8. Neither amount automatically applies to every construction enterprise.",
+      "attestation": {
+        "propositionSha256": "09640b68a0a0c5bafbe637f31192d07d9c412f4d63bf1344effdc29aa140e321",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "unreadSources": [
+        "Specific implementing duties and exemptions by enterprise category, energy-policy agreement and reporting operator."
+      ]
+    },
+    {
+      "propositionId": "lk-c8046554-23fa-46c5-aee9-0f20dd0c0a4a",
+      "inputSha256": "2bc2ad3d1a5eb738cfdfd34200868a9936568451a8ae2c1096a603b75b384649",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 13.3.2 is a residual sanction provision within the Vlaamse Nutsregulator's competence under art. 13.3.1 §1: specified titles IV, IV/1, V, VI, chapters I–IV of VII, art. 13.1.2 and implementing instruments including tariff methodology and technical regulations. The record's generic 'in scope' and specific-sanction exception are inadequate to identify that statutory boundary.",
+          "proposedCorrection": "Add exact art. 13.3.1 scope and cross-reference evidence. Preserve the absence of a specific administrative sanction as a condition for both fine and coercive payment; do not extend to VEKA construction sanctions.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 13.3.1 §§1–3 requires written default notice, hearing or proper summons and no manifest disproportion for the administrative fine in the applicable procedure. The coercive payment separately requires persistent default after the regulator-set period; the monetary bounds are not themselves a sanction entitlement.",
+          "proposedCorrection": "Link the procedural prerequisites, distinguish fine from coercive payment and mandatory vs discretionary elements. Preserve EUR 250–250,000 per day and lower-of EUR 5m or 3% of Flemish energy-market turnover in last completed financial year.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-151e38afd70b887a2ec0ad18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff0f15a36ec0b5a096c3dfcb",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read art. 13.3.2 version 1540868 and art. 13.3.1 version 1540867; checked art. 13.3.3 as a separate specific sanction. Numeric bounds accurately transcribed but contextual prerequisites materially absent.",
+      "attestation": {
+        "propositionSha256": "2bc2ad3d1a5eb738cfdfd34200868a9936568451a8ae2c1096a603b75b384649",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-cec8c0bc-54ca-44aa-a7f3-066bf656f103",
+      "inputSha256": "3f9a41dc44187f670b347b3d299069fd7ecb88488f3f924120e862c166f8e11f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 9.1.4 §2 requires defined data communication to VEKA for designated loans and its loan-management purpose. §3 permits communication to Wonen in Vlaanderen for the stated lending task or subsidy-condition checking; it provides a distinct delegated loan-type rule and specific recipient controller purpose. These are independently applicable disclosure bases.",
+          "proposedCorrection": "Split by recipient and processing purpose, preserving mandatory vs permitted modalities, distinct data categories, loan-type implementation, and exact statutory controller purposes. Do not infer a general contractor or Flie data entitlement.",
+          "rootCause": "COMPOUND",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e7", "e8", "e10", "e13", "e14"]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The §3 controller clause is specifically further processing in the context of checking loan conditions set pursuant to the Flemish Housing Codex 2021; it should not be generalized to all processing or all subsidy administration. §2 is tied to loan management and the art. 9.1.1 1° lending task.",
+          "proposedCorrection": "Record purpose boundaries and exact art. 5.52/1 subsidy cross-reference and government implementing loan-type conditions. Preserve separate §1 collection/retention and §4 service data regimes.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e10", "e13", "e14", "e15"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f33e9edb49017a8d2c32ce2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9cf48cdf4d190e5c6b76ea97",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read art. 9.1.4 §§1–4 version 1540857 and art. 9.1.1 version 1450013. Distinct recipients and categories are correct; atomicity and precise purposes require correction.",
+      "attestation": {
+        "propositionSha256": "3f9a41dc44187f670b347b3d299069fd7ecb88488f3f924120e862c166f8e11f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "unreadSources": [
+        "Full current art. 5.52/1 Flemish Housing Codex 2021 and applicable government loan-type and data exchange rules."
+      ]
+    },
+    {
+      "propositionId": "lk-d288a7b0-6cc0-49d4-a388-5593ea20b1d6",
+      "inputSha256": "93b50f7f1dc9fd2285b89a7a8c2008195d50dbcb9044f0a04ef8bb692379965b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-794cdb4818d644fb950addef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d068f2266a4f7e42d388716",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Read art. 13.4.7 version 1540876 §§3–5: notice for specific §3 first paragraph or §4 first/second paragraph correction obligation, mandatory EUR 500 per missing/late new declaration on continued default, further deadline, EUR 10/day for default past further deadline (first paragraph in fine). No immediate fine for any EPB error and no transfer to the declarant. Narrow enforcement claim supported.",
+      "attestation": {
+        "propositionSha256": "93b50f7f1dc9fd2285b89a7a8c2008195d50dbcb9044f0a04ef8bb692379965b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 8aff18631bdd5ac9056da9f84bd47e9a165ba9f2",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 8aff18631bdd5ac9056da9f84bd47e9a165ba9f2",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.1
+    }
+  ],
+  "notes": "Independent substantive review of the ten unchanged records and full archived statutory articles; prior session findings reused from the same review session, not represented as a new independent reviewer. Official consolidated Energiedecreet (https://codex.vlaanderen.be/PrintDocument.ashx?id=1018092) additionally checked for arts. 11.1.5, 11.1.8 and 13.4.18. Non-blind attestations conservatively recorded; no blanket current applicability or executable compliance conclusion. Missing implementing instruments identified where necessary."
+}
