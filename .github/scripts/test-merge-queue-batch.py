@@ -145,7 +145,8 @@ class BatchTests(unittest.TestCase):
         q.api.reset_mock()
         self.assertEqual(batch.prepare_syncs(q, prs, BASE), "busy")
         q.api.assert_not_called()
-        stored[("responses/batch-fr-aaaaa.json", q.FACTORY_RESPONSES)] = b'{"status":"STALE"}'
+        first_id = q.sync_request_id("batch:" + q.publication_id(prs[0]["head"]["ref"]), A, BASE)
+        stored[(f"responses/{first_id}.json", q.FACTORY_RESPONSES)] = b'{"status":"STALE"}'
         self.assertEqual(batch.prepare_syncs(q, prs, BASE), "fallback")
         q.api.assert_not_called()
 
