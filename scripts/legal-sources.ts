@@ -10438,6 +10438,27 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: 'ab0c22854676fe59366fdecad91615bfe946cbdb4bbec078483a5f44f122ca5c',
   },
+  {
+    id: 'eu-clp-amending-regulation-2024-2865',
+    title: 'Regulation (EU) 2024/2865 amending CLP, Dutch Official Journal original',
+    url: 'https://publications.europa.eu/resource/cellar/3de01583-a6e2-11ef-85f0-01aa75ed71a1.0017.03/DOC_1',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20',
+  },
+  {
+    id: 'eu-clp-application-dates-regulation-2025-2439',
+    title:
+      'Regulation (EU) 2025/2439 amending CLP application dates, Dutch Official Journal original',
+    url: 'https://publications.europa.eu/resource/cellar/1fba871a-cfea-11f0-8da2-01aa75ed71a1.0017.03/DOC_1',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'temporary-unemployment-control-card-royal-decree-2024-07-09',
@@ -11953,6 +11974,22 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '5db9360c11d644262b06b57728fbd785ee2fcaec290197633b5977a8fcfadf6c',
   },
   {
+    id: 'road-discs-ministerial-decree-2002-05-14-parking-disc-gazette',
+    title:
+      'Ministerial decree of 14 May 2002 amending the ministerial decree of 1 December 1975 (parking disc, new annex 1), as published in the Belgian Official Gazette of 31 May 2002, first edition (excerpt: PDF pages 24 and 25)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2002/05/31_1.pdf#Page24',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    effectiveFrom: '2003-01-01',
+    excerptOf: {
+      originalSha256: '5fe285f2bf320da4f52b7ec5236b5c411b2ff1bbd2dfe08c01f49be3237f7d30',
+      pages: '24-25',
+    },
+    ext: 'pdf',
+    sha256: 'e9e1f6ca18d6269468bcdc66fbb32481d5b2b654e7f0d60af76e447cbc9f5814',
+  },
+  {
     id: 'fluvius-gas-connection-regulation-2020',
     title:
       'Fluvius connection regulation for the low-pressure or medium-pressure natural gas distribution network, version 2020 (network operator rule, not law)',
@@ -12764,6 +12801,43 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '3a26cbb67a603734c12a75a034b4f2f49f4e09a5bf658936e91b84dca777bde5',
   },
   {
+    id: 'flemish-vlarem-ii-water-amendment-commencement-ministerial-decree-2024-09-30',
+    title:
+      'Flemish ministerial decree of 30 September 2024 setting the start of the articles named in art. 65 of the Flemish government decree of 21 June 2024 on water rules (among them arts. 24 and 47) on 8 April 2025, Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/09/30/2024009566/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '74b178232b90b0c1c03ab8fef2dd96b3105cf7677ab20380e5fbd5ba9480e34f',
+  },
+  {
+    id: 'flemish-dewatering-areas-ministerial-decree-2025-05-19',
+    title:
+      'Flemish ministerial decree of 19 May 2025 designating the areas named in art. 5.53.6.1/2.2 of VLAREM II, under art. 63 of the Flemish government decree of 21 June 2024, Justel text (map annex not reproduced)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/05/19/2025004194/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'fffce2f03e4b2eb54b49a4d9dd73b5454127f50467e986f7415ea3c03289f503',
+  },
+  {
+    id: 'flemish-dewatering-areas-ministerial-decree-2025-05-19-map-gazette',
+    title:
+      'Flemish ministerial decree of 19 May 2025 designating the areas of VLAREM II art. 5.53.6.1/2.2, end of the decree and its map annex, as published in the Belgian Official Gazette of 3 June 2025, first edition (excerpt: PDF pages 46 and 47)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2025/06/03_1.pdf#Page46',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '0b5b4d1ef5fa6d8386033b5f32dc140364591b25b530faf42c2639f8dee3c36f',
+      pages: '46-47',
+    },
+    ext: 'pdf',
+    sha256: 'b043eab89958791de0fbccc55c6673a095d1e00bf1a1543d8237c4f78a8b9bee',
+  },
+  {
     id: 'flemish-vlarem-dust-amendment-decree-2013-01-18',
     title:
       'Flemish government decree of 18 January 2013 amending art. 1 and annex 4 of VLAREM I and provisions of VLAREM II (Gazette 9 April 2013, numac 2013035274, Codex start date 19 April 2013), Codex text; art. 6 inserts VLAREM II section 4.4.7 (arts. 4.4.7.1.1 to 4.4.7.2.10) and art. 21 annex 4.4.7.1 on dust',
@@ -12795,6 +12869,38 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'codex-text',
     sha256: '10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1',
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-5-6-1-clp-decree-2014-05-16-gazette',
+    title:
+      'Flemish government decree of 16 May 2014 (CLP adaptation), annex 4: VLAREM II annex 5.6.1, separation distances for the above-ground storage of flammable liquids, as published in the Belgian Official Gazette of 24 September 2014, first edition, part 6 (excerpt: PDF pages 47 and 48, printed pages 75302 and 75303, scanned without a text layer)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2014/09/24_1_6.pdf#Page47',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    effectiveFrom: '2015-06-01',
+    excerptOf: {
+      originalSha256: '9dcb070ff2c87046dbaf3ff394d9851208b2441ea25a9b17e174a0199bc2e8ad',
+      pages: '47-48',
+    },
+    ext: 'pdf',
+    sha256: '74cdacf177dcadd838f2d563dffe60308d60dfab719f8970ad5a2bb3bdad535e',
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-5-17-1-clp-decree-2014-05-16-gazette',
+    title:
+      'Flemish government decree of 16 May 2014 (CLP adaptation), annex 8: VLAREM II annex 5.17.1, separation distances for the storage of dangerous products, as published in the Belgian Official Gazette of 24 September 2014, first edition, part 6 (excerpt: PDF pages 67 to 76, printed pages 75322 to 75331, scanned without a text layer)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2014/09/24_1_6.pdf#Page67',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    effectiveFrom: '2015-06-01',
+    excerptOf: {
+      originalSha256: '9dcb070ff2c87046dbaf3ff394d9851208b2441ea25a9b17e174a0199bc2e8ad',
+      pages: '67-76',
+    },
+    ext: 'pdf',
+    sha256: '3f08b13e178b6fdf06fdd93edee7514969430a7771b609f3ae175a64eba8143f',
   },
   {
     id: 'flemish-environment-amendment-decree-2016-03-18',
