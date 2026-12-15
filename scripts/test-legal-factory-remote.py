@@ -753,6 +753,38 @@ class SubmissionTest(Fixture):
         self.assertIn("unrelated.md", files)
         self.assertIn(f"{queue.RESULTS}/{review['result']['resultFile']}", files)
 
+    def test_batch_sync_binds_exact_main_and_publication_head(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [2])
+        review = self.send(ex, self.request("submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(2, self.digest(2))])}))
+        published = self.ok(ex, "publish.prepare", {"submissionRequestIds": [review["requestId"]]})["result"]
+        head = git(self.origin, "rev-parse", published["branch"])
+        old_base = git(self.origin, "rev-parse", "main")
+        (self.seed / "unrelated.md").write_text("new main\n")
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "--quiet", "-m", "new main")
+        git(self.seed, "push", "--quiet", "origin", "main")
+        base = git(self.origin, "rev-parse", "main")
+
+        def sync(expected_base, expected_head):
+            request = self.request("publish.sync", {"publicationRequestId": published["branch"].rsplit("/", 1)[1],
+                                                    "expectedBase": expected_base, "expectedHead": expected_head})
+            request["baseCommit"] = expected_base
+            return self.send(self.runner(), request)
+
+        stale = sync(old_base, head)
+        self.assertEqual((stale["status"], stale["errors"][0]["code"]), ("STALE", "SYNC_BASE_CHANGED"))
+        stale = sync(base, "a" * 40)
+        self.assertEqual((stale["status"], stale["errors"][0]["code"]), ("STALE", "SYNC_HEAD_CHANGED"))
+        self.assertEqual(git(self.origin, "rev-parse", published["branch"]), head)
+        synced = sync(base, head)
+        self.assertEqual(synced["status"], "OK", synced["errors"])
+        self.assertEqual(synced["result"]["baseCommit"], base)
+        self.assertEqual(synced["result"]["before"], head)
+        self.assertTrue(synced["result"]["merged"])
+        self.assertEqual(git(self.origin, "rev-parse", published["branch"]), synced["result"]["after"])
+
     def test_sync_refuses_a_publication_branch_that_brings_code(self):
         ex = self.runner()
         package, fence = self.claim(ex, [2])
