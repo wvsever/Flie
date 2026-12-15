@@ -240,7 +240,7 @@ jobs:
 
   start-publication-ci:
     # Pull-request runs triggered by this workflow's pushes wait for approval, so the required check never reaches a
-    # publication branch. Start CI on each such branch head through workflow_dispatch, which the token may trigger.
+    # publication branch. Start CI on unqueued publications; an enabled queue owns CI for eligible ready PRs.
     name: Start CI on publication branches
     needs: execute
     # A skipped/cancelled pending executor cannot have published anything. Recover partial failures and manual sweeps.
@@ -263,4 +263,5 @@ jobs:
       - name: Dispatch CI where the head has no usable run
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          QUEUE_ENABLED: ${{ vars.FLIE_MERGE_QUEUE_ENABLED }}
         run: python3 .github/scripts/dispatch-publication-ci.py

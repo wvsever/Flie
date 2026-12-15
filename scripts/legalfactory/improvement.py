@@ -119,7 +119,7 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
                 reasons.append("ASSESSMENT_CONFLICT")
             if q["productRelevance"]["construction"] not in ("DIRECT", "CONDITIONAL", "INDIRECT"):
                 reasons.append("CONSTRUCTION_RELEVANCE_NOT_ESTABLISHED")
-            current = [a for a in q["assessments"] if not a["staleReasons"] and a["asOf"] == projection["asOf"]]
+            current = [a for a in q["assessments"] if quality.assessment_current(a, projection["asOf"])]
             if not current:
                 reasons.append("NO_CURRENT_ASSESSMENT")
             for a in current:

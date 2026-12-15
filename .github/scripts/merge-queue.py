@@ -2,8 +2,10 @@
 import base64
 import datetime
 import hashlib
+import importlib.util
 import json
 import os
+from pathlib import Path
 import re
 import sys
 import time
@@ -21,6 +23,7 @@ QUEUE_LABELS = {READY, PRIORITY} | STATES
 REPO = os.environ.get("GITHUB_REPOSITORY", "")
 ROOT = f"/repos/{REPO}"
 PUBLISH_PREFIX = "legal-factory/publish/"
+BATCH_PREFIX = "merge-queue/group/"
 FACTORY_SESSION = "flie-merge-queue"
 FACTORY_BRANCH = "legal-factory/requests/" + FACTORY_SESSION
 FACTORY_RESPONSES = "legal-factory/responses"
@@ -53,6 +56,7 @@ INFRA_STEPS = {
     "Restore the formatter and type-checker caches", "Find the Playwright version", "Restore the Playwright browsers",
     "Install Chromium for browser tests", "Run npx playwright install --with-deps chromium",
     "Ensure PDF text extractor is available", "Restore the pdftotext extraction cache",
+    "Restore content-addressed formatting cache",
 }
 INFRA_STEP_PREFIXES = ("Run actions/checkout@", "Run actions/setup-node@", "Run actions/cache@",
                        "Run actions/cache/restore@", "Post ")
@@ -64,6 +68,13 @@ DECISIONS = []  # (number, state, reason) of this sweep, for the job summary
 sleep = time.sleep
 monotonic = time.monotonic
 POLL_SECONDS = 20
+# Never repeatedly invalidate a recent CI run merely to update its base.
+# Bound the grace so stale work cannot starve the queue.
+SYNC_CI_GRACE_SECONDS = 180
+# Prefiling can overlap a slow Factory executor, but a fast executor completes against the old main and
+# causes another sync plus stale CI. Default to one current-base sync per selected publication.
+SPECULATIVE_SYNC = os.environ.get("SPECULATIVE_SYNC", "").lower() == "true"
+BATCH_SIZE = setting("BATCH_SIZE", 1, 1, 8)
 RECONCILE_SECONDS = 24 * 60  # leave time for checkout, token creation, summary and follow-up
 
 
@@ -138,7 +149,8 @@ def labels(pr):
 def candidates(pulls):
     return sorted(
         (p for p in pulls if READY in labels(p) and not p["draft"]
-         and p["state"] == "open" and p["base"]["ref"] == "main"),
+         and p["state"] == "open" and p["base"]["ref"] == "main"
+         and not p.get("head", {}).get("ref", "").startswith(BATCH_PREFIX)),
         key=lambda p: (PRIORITY not in labels(p), p["created_at"], p["number"]))
 
 
@@ -478,6 +490,15 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
         if busy:
             mark(pr, "queue:stale", "Behind main; synchronized when it reaches the head of the queue", enabled)
             return "skip"
+        # Let recent exact-head CI finish before a queue-driven branch update. Held
+        # runs have not started and must not delay synchronization. A bounded grace
+        # allows progress even if the previous validation is stuck.
+        running = ci_runs(head)
+        if ci_state(running, head, branch) == "pending":
+            active = latest_run(running, head, branch)
+            if (now() - parse_time(active["created_at"])).total_seconds() < SYNC_CI_GRACE_SECONDS:
+                mark(pr, "queue:waiting", "Recent exact-head CI running; defer synchronization", enabled)
+                return "retry"
         if publication and len(files) == pr["changed_files"]:
             # An earlier speculative request fetches main when it executes. If main moved
             # while that request is pending, let it finish before filing a replacement.
@@ -570,6 +591,10 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
             mark(pr, "queue:waiting", f"Infrastructure failure in {run['html_url']} ({why}); re-running the failed "
                  f"jobs on the same head (retry {attempt} of {INFRA_RETRIES})", enabled)
             if enabled:
+                fresh = api("GET", f"/pulls/{number}")
+                if not candidates([fresh]) or fresh["head"]["sha"] != head or main_sha() != base:
+                    notice(f"#{number}: not retrying obsolete CI head {head[:12]}")
+                    return "retry"
                 api("POST", f"/actions/runs/{run['id']}/rerun-failed-jobs")
             return "busy"
         if kind == "infrastructure":
@@ -807,7 +832,25 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
     deadline = monotonic() + budget_seconds
     prefiles = {}
     failures = 0
+    batch = None
+    if BATCH_SIZE >= 2 and owner_token:
+        spec = importlib.util.spec_from_file_location(
+            "merge_queue_batch", Path(__file__).with_name("merge-queue-batch.py"))
+        batch = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(batch)
     while monotonic() < deadline:
+        if batch is not None:
+            try:
+                result = batch.step(sys.modules[__name__], owner, owner_token, BATCH_SIZE)
+            except Exception as error:  # noqa: BLE001 - never merge past an uncertain active group
+                notice(f"Merge group reconciliation failed: {type(error).__name__}: {error}")
+                request_followup(True)
+                return 1
+            if result == "merged":
+                continue
+            if result == "busy":
+                sleep(min(POLL_SECONDS, max(0, deadline - monotonic())))
+                continue
         progress = {}
         failures |= sweep(owner, owner_token, True, progress, prefiles)
         if progress.get("merged"):
@@ -826,8 +869,8 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
                 pr = api("GET", f"/pulls/{number}")
                 if not candidates([pr]):
                     break
-                key = (pr["head"]["sha"], main_sha())
-                if key not in attempted:
+                key = (pr["head"]["sha"], main_sha()) if SPECULATIVE_SYNC else None
+                if SPECULATIVE_SYNC and key not in attempted:
                     try:
                         prefile_next(pr, progress["ordered"], prefiles)
                     except Exception as error:  # noqa: BLE001 - speculation cannot block the head
