@@ -21,6 +21,18 @@ class DispatchTest(unittest.TestCase):
         self.assertFalse(dispatch.needs_ci([{"conclusion": "failure"}]))
         self.assertFalse(dispatch.needs_ci([{"conclusion": "action_required"}, {"conclusion": "success"}]))
 
+    def test_queue_owns_ci_only_when_eligible_and_enabled(self):
+        ready = dict(pull("legal-factory/publish/fr-1"), state="open", draft=False,
+                     base={"ref": "main"}, labels=[{"name": "queue:ready"}])
+        self.assertTrue(dispatch.queue_owns_ci(ready, True))
+        self.assertFalse(dispatch.queue_owns_ci(ready, False))
+        for changed in (
+            {"draft": True}, {"state": "closed"}, {"base": {"ref": "other"}},
+            {"labels": []},
+            {"labels": [{"name": "queue:ready"}, {"name": "queue:blocked"}]},
+        ):
+            self.assertFalse(dispatch.queue_owns_ci(dict(ready, **changed), True))
+
     def test_only_publication_branches_of_this_repository(self):
         pulls = [pull("legal-factory/publish/fr-1"), pull("research/p1-001"),
                  pull("legal-factory/publish/fr-2", repo="someone/fork"), {"head": {"ref": "x", "sha": "b", "repo": None}}]
