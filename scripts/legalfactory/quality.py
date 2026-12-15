@@ -154,6 +154,78 @@ def check_validity(value, p, as_of):
         require(as_of >= end, "EXPIRED contradicts applicationUntil")
 
 
+TEMPORAL_KEYS = ("entryIntoForce", "applicationFrom", "applicationUntil", "repeal")
+
+
+def temporal_validity(assessment, result, raw, as_of):
+    """Project immutable attestations against the checked-out legal timeline.
+
+    Legacy assessments have no independent prospective validity attestation.
+    Reuse across dates only when every bound record has an explicit supported
+    interval, no ambiguous transition, and no crossed legal boundary.
+    Unknown dates are not interpreted as an indefinite validity period.
+    """
+    evaluated = day(as_of)
+    applicable = day(assessment["asOf"])
+    completed = protocol._instant(result["completedAt"]).date()
+    reasons, boundaries, verified = set(), [], {}
+    if evaluated < applicable:
+        reasons.add("AFTER_PROJECTION_DATE")
+    if evaluated < completed:
+        reasons.add("REVIEW_AFTER_PROJECTION_DATE")
+    for pid in sorted({assessment["propositionId"], *assessment["dependencyDigests"]}):
+        record = raw.get(pid, {})
+        lv = record.get("legalValidity") or {}
+        verification = lv.get("verifiedOn")
+        verified[pid] = verification
+        evidence = {e["id"] for e in record.get("evidence", [])}
+        known = {}
+        for key in TEMPORAL_KEYS:
+            field = lv.get(key) or {}
+            refs = set(field.get("evidenceIds", []))
+            if field.get("status") == "KNOWN" and refs and refs <= evidence:
+                when = day(field["value"])
+                known[key] = when
+                boundaries.append({"propositionId": pid, "kind": key, "date": when.isoformat()})
+                if applicable < when <= evaluated:
+                    reasons.add("LEGAL_TRANSITION_CROSSED")
+        if evaluated <= applicable:
+            continue
+        if not verification or day(verification) > completed:
+            reasons.add("TEMPORAL_VERIFICATION_UNKNOWN")
+        # A known application start and explicit end/repeal coverage are
+        # required; an omitted date is not equivalent to OPEN_ENDED.
+        if not ("applicationFrom" in known or "entryIntoForce" in known):
+            reasons.add("TEMPORAL_COVERAGE_UNKNOWN")
+        for key in ("applicationUntil", "repeal"):
+            if key not in known and (lv.get(key) or {}).get("status") != "OPEN_ENDED":
+                reasons.add("TEMPORAL_COVERAGE_UNKNOWN")
+        if any((lv.get(key) or {}).get("status") == "UNKNOWN" for key in TEMPORAL_KEYS):
+            reasons.add("TEMPORAL_COVERAGE_UNKNOWN")
+        # Transitional clauses are structured text, not machine-verified dates.
+        if lv.get("transitional"):
+            reasons.add("TRANSITIONAL_PROVISIONS_REQUIRE_REASSESSMENT")
+    return {"legalApplicabilityDate": assessment["asOf"],
+            "reviewCompletedOn": completed.isoformat(),
+            "sourceVerificationDate": None,
+            "legalValidityVerifiedOnByProposition": verified,
+            "evaluatedAsOf": as_of,
+            "status": "REASSESS" if reasons else "VALID",
+            "reasons": sorted(reasons),
+            "boundaries": sorted(boundaries, key=lambda b: (b["date"], b["propositionId"], b["kind"]))}
+
+
+def assessment_current(entry, as_of):
+    """Shared consumer contract; legacy reports cannot authorize cross-date reuse."""
+    a = entry.get("assessment", entry)
+    temporal = entry.get("temporalValidity")
+    if entry["staleReasons"]:
+        return False
+    if temporal is not None:
+        return temporal["status"] == "VALID" and temporal["evaluatedAsOf"] == as_of
+    return a["asOf"] == as_of
+
+
 def validate_assessment(a, schema, domains, raw, digests, registry, indexed_results, policies, passages, writers=None):
     """Return freshness reasons. Invalid records raise; stale history remains readable.
     A linked result establishes provenance, not truth. Positive dimensions need their own evidence and scope.
@@ -237,6 +309,35 @@ def validate_assessment(a, schema, domains, raw, digests, registry, indexed_resu
                     "uniqueness conflicts with unresolved duplicate")
         if name == "uniqueness" and v not in ("DUPLICATE", "OVERLAPPING"):
             require("canonicalId" not in d, "canonical ID only for duplicate/overlap")
+    # Optional extension for targeted adversarial reviews. Legacy attestations
+    # remain unchanged; this extension alone never grants acceptance.
+    for name, check in a.get("adversarialReview", {}).items():
+        outcome = check["outcome"]
+        refs = set(check["evidenceRefs"])
+        missing = check["missingSources"]
+        linked = set(check["findingIds"])
+        require(refs or missing, f"{name}: challenge must name evidence or missing sources")
+        require(linked <= findings.keys(), f"{name}: unknown linked finding")
+        require(outcome not in ("SURVIVED", "NOT_APPLICABLE") or (refs and not missing),
+                f"{name}: resolved challenge requires evidence without missing sources")
+        if outcome == "DISPROVED":
+            require(any(findings[f]["resolution"] in ("OPEN", "BOUNDED") for f in linked),
+                    f"{name}: disproved interpretation requires an unresolved linked finding")
+        if outcome == "UNRESOLVED":
+            require(missing or any(findings[f]["resolution"] in ("OPEN", "BOUNDED") for f in linked),
+                    f"{name}: unresolved challenge needs a missing source or unresolved finding")
+        if outcome in ("DISPROVED", "UNRESOLVED"):
+            require(item["disposition"] != "PASS", f"{name}: unresolved challenge cannot support PASS")
+            require(a["dimensions"].get("correctness", {}).get("value") != "CORRECT",
+                    f"{name}: unresolved challenge cannot establish unqualified correctness")
+            require(set(missing) <= set(item.get("unreadSources", [])),
+                    f"{name}: challenge source gaps must be present in linked review unreadSources")
+        for e in refs:
+            if e.startswith("p-"):
+                require(e in passage_ids, f"{name}: challenge passage not read by linked reviewer")
+                referenced_passages.add(e)
+            elif fresh_prop:
+                require(e in evidence_ids, f"{name}: unknown challenge evidence ID")
     # Missing/changed dependency evidence is not a successful freshness check.
     stale = []
     if not fresh_prop:
@@ -300,7 +401,7 @@ def project(pid, entries, domains, as_of):
             a = entry["assessment"]
             d = (a["productRelevance"].get(key.split("/", 1)[1]) if key.startswith("productRelevance/")
                  else a["dimensions"].get(key))
-            if d and not entry["staleReasons"] and a["asOf"] == as_of:
+            if d and assessment_current(entry, as_of):
                 candidates.append((entry["id"], d))
         known = [(i,d) for i,d in candidates if d["value"] != unknown]
         values = {d["value"] for _,d in known}
@@ -369,9 +470,10 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
             a = json.loads(path.read_bytes())
             require(path.stem == assessment_id(a), "filename must be content-addressed assessment ID")
             reasons = validate_assessment(a, schema, domains, raw, digests, source_registry, indexed, policies, passages)
-            if day(a["asOf"]) > day(as_of):
-                reasons.append("AFTER_PROJECTION_DATE")
-            by_pid[a["propositionId"]].append({"id":path.stem, "assessment":a, "staleReasons":sorted(reasons)})
+            temporal = temporal_validity(a, indexed[a["resultReference"]], raw, as_of)
+            reasons = sorted(set(reasons) | set(temporal["reasons"]))
+            by_pid[a["propositionId"]].append({"id":path.stem, "assessment":a, "staleReasons":reasons,
+                                              "temporalValidity":temporal})
         except (ValueError, KeyError, TypeError, protocol.ProtocolError) as e:
             invalid.append({"file":path.name, "error":str(e)})
     history = rejection_inventory._index_results(results_entries)
@@ -387,11 +489,14 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
                     "existingGateReasons":record["reasons"], "evidenceValidation":record["structural"],
                     "graphValidation":record["graph"],
                     "assessments":[{"id":e["id"], "asOf":e["assessment"]["asOf"], "staleReasons":e["staleReasons"],
+                                    "temporalValidity":e["temporalValidity"],
                                     "resultReference":e["assessment"]["resultReference"],
+                                    "adversarialReview":{k:v["outcome"] for k,v in
+                                                         e["assessment"].get("adversarialReview", {}).items()},
                                     "findingSubcodes":e["assessment"]["findingSubcodes"]} for e in by_pid[pid]]})
         rows.append(row)
     finding_links = {(e["assessment"]["resultReference"], f["findingId"], f["subcode"], e["assessment"]["propositionId"])
-                     for entries in by_pid.values() for e in entries if not e["staleReasons"] and e["assessment"]["asOf"] == as_of
+                     for entries in by_pid.values() for e in entries if assessment_current(e, as_of)
                      for f in e["assessment"]["findingSubcodes"]}
     open_material = set()
     for ref, fid, subcode, pid in finding_links:
@@ -402,6 +507,18 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
     summary = {"propositions":len(rows), "assessmentFiles":len(paths),
                "validAssessments":sum(len(v) for v in by_pid.values()), "invalidAssessments":len(invalid),
                "staleAssessments":sum(bool(e["staleReasons"]) for v in by_pid.values() for e in v),
+               "currentlyValidAssessments":sum(assessment_current(e, as_of) for v in by_pid.values() for e in v),
+               "crossDateValidAssessments":sum(assessment_current(e, as_of) and e["assessment"]["asOf"] != as_of
+                                               for v in by_pid.values() for e in v),
+               "assessmentInvalidationReasons":dict(collections.Counter(
+                   reason for v in by_pid.values() for e in v for reason in e["staleReasons"])),
+               "publishedAdversarialAssessments":sum("adversarialReview" in e["assessment"]
+                                                     for v in by_pid.values() for e in v),
+               "currentAdversarialAssessments":sum("adversarialReview" in e["assessment"] and
+                                                   assessment_current(e, as_of) for v in by_pid.values() for e in v),
+               "currentAdversarialChallengeOutcomes":dict(collections.Counter(
+                   check["outcome"] for v in by_pid.values() for e in v if assessment_current(e, as_of)
+                   for check in e["assessment"].get("adversarialReview", {}).values())),
                "conflictingPropositions":sum(bool(r["conflicts"]) for r in rows),
                "rejected":sum(r["formalStatus"] == "REJECTED" for r in rows),
                "resultFiles":len(results_entries), "invalidResultFiles":len(errors),
@@ -429,6 +546,12 @@ def markdown(report):
     for k,v in s.items():
         if isinstance(v,int):
             lines.append(f"- {k}: {v}")
+    lines += ["", "| Assessment invalidation reason | Count |", "|---|---:|"]
+    for reason, count in sorted(s["assessmentInvalidationReasons"].items()):
+        lines.append(f"| {reason} | {count} |")
+    lines += ["", "| Current adversarial challenge outcome | Count |", "|---|---:|"]
+    for outcome, count in sorted(s.get("currentAdversarialChallengeOutcomes", {}).items()):
+        lines.append(f"| {outcome} | {count} |")
     if not report["evidenceValidationPerformed"]:
         lines += ["", "Full quotation/evidence validation was not run; readiness without that check is not a measured corpus readiness rate."]
     if not report["ledgerProvided"]:

@@ -386,7 +386,7 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-44888d9b-3f70-4bc1-8e53-dfbdb0a2e770](lk-44888d9b-3f70-4bc1-8e53-dfbdb0a2e770.json) | Labour Act art. 35 (from 1 June 2026): night work is work between 20:00 and 06:00; for… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-aca334ac-29b9-4559-a386-dd809d26d3bd](lk-aca334ac-29b9-4559-a386-dd809d26d3bd.json) | Labour Act art. 36 (from 1 June 2026): a schedule with work between 20:00 and 06:00 that… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ed91f1e9-eb94-4abc-b344-6aa30b390664](lk-ed91f1e9-eb94-4abc-b344-6aa30b390664.json) | Labour Act art. 38: a night-work regime is introduced by collective agreement with all… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-47edbfc0-1d51-4b51-b3fe-927e7eb56f46](lk-47edbfc0-1d51-4b51-b3fe-927e7eb56f46.json) | Labour Act art. 38bis: no work outside the working hours in the work rules (or notice… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-47edbfc0-1d51-4b51-b3fe-927e7eb56f46](lk-47edbfc0-1d51-4b51-b3fe-927e7eb56f46.json) | Labour Act art. 38bis: no work outside the working hours in the work rules (or notice… | PROPOSED | ACTIVE |
 | [lk-cc1b5fb5-fa42-4def-bc2a-f3f842cc351c](lk-cc1b5fb5-fa42-4def-bc2a-f3f842cc351c.json) | Labour Act art. 38quater: no more than six hours of work without a break; at least a… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-af825911-9d79-4342-8805-891ef5b0d19a](lk-af825911-9d79-4342-8805-891ef5b0d19a.json) | Labour Act art. 38ter: employees within its scope have at least 11 consecutive hours of… | PROPOSED | ACTIVE |
 | [lk-b7d6c858-c482-4a4a-8b1d-fd9f24c42a8d](lk-b7d6c858-c482-4a4a-8b1d-fd9f24c42a8d.json) | Labour Act art. 39: converted maternity leave for the father or co-parent, with dismissal… | RESEARCH_REVIEWED | ACTIVE |
@@ -631,7 +631,7 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-8a076b7d-fc35-44fe-b4c8-4b2a8387ecc9](lk-8a076b7d-fc35-44fe-b4c8-4b2a8387ecc9.json) | PC 124 travel costs 2014-2019: employer reimbursement based on rail tariffs plus mobility… | PROPOSED | ACTIVE |
 | [lk-4cdca7b6-f3cc-464e-8882-cf817b56965f](lk-4cdca7b6-f3cc-464e-8882-cf817b56965f.json) | PC 124 travel costs 2014-2019: mobility allowance on the pay slip and a monthly written… | PROPOSED | ACTIVE |
 | [lk-70ad6a97-ecfc-4846-b228-2d2211d54eed](lk-70ad6a97-ecfc-4846-b228-2d2211d54eed.json) | PC 124 travel reimbursement 2014-2019: from the first km, weekly scales A (train) and B… | PROPOSED | ACTIVE |
-| [lk-dd168b5d-ae23-4c2c-b3d2-c18ce4f4c75c](lk-dd168b5d-ae23-4c2c-b3d2-c18ce4f4c75c.json) | PC 124 travel reimbursement: due from the first kilometre; train users per scale A, other… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-dd168b5d-ae23-4c2c-b3d2-c18ce4f4c75c](lk-dd168b5d-ae23-4c2c-b3d2-c18ce4f4c75c.json) | PC 124 travel reimbursement for workers travelling by their own means: due from the first… | PROPOSED | ACTIVE |
 | [lk-15934573-18dc-469b-a8f9-f0729e81531d](lk-15934573-18dc-469b-a8f9-f0729e81531d.json) | PC 124 travel-cost agreements: companies draw up a mobility plan with the union… | PROPOSED | ACTIVE |
 | [lk-eb70b8c0-8ef3-4953-86a7-10193728baf3](lk-eb70b8c0-8ef3-4953-86a7-10193728baf3.json) | PC 124 travel-cost CAO of 12 June 2014 replaced chapter 15 of the 2011 conditions… | PROPOSED | ACTIVE |
 | [lk-8b66ad3e-e77a-4eea-9afc-831601c0d947](lk-8b66ad3e-e77a-4eea-9afc-831601c0d947.json) | PC 124 travel-cost reimbursement scales A and B (historical: 2011 text and 2014… | PROPOSED | ACTIVE |
@@ -1182,8 +1182,8 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-5d027672-41b9-46a9-bd9a-e68d07721508](lk-5d027672-41b9-46a9-bd9a-e68d07721508.json) | PC 124 stamps amending CAO of 14 February 2019 (151099/CO/124): registry erratum corrects… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-df7970ae-cc93-4ff3-b7e8-aa0c6708e87c](lk-df7970ae-cc93-4ff3-b7e8-aa0c6708e87c.json) | PC 124 stamps for posted workers: part of the Belgian conditions a foreign construction… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f1cb7ff9-b8a3-45f4-877c-6b89bdd68c39](lk-f1cb7ff9-b8a3-45f4-877c-6b89bdd68c39.json) | PC 124 stamps: for workers posted to Belgium the stamp document goes to the foreign… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-946a6365-1058-49c3-a086-cb79f17fd260](lk-946a6365-1058-49c3-a086-cb79f17fd260.json) | PC 124 stamps: the collection body assesses whether a foreign scheme is comparable… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-506b6c2c-6180-44c1-8489-fe60bf28ba48](lk-506b6c2c-6180-44c1-8489-fe60bf28ba48.json) | Posted workers in PC 124: travel, board and lodging allowances due only for travel to or… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-946a6365-1058-49c3-a086-cb79f17fd260](lk-946a6365-1058-49c3-a086-cb79f17fd260.json) | PC 124 stamps: the collection body assesses whether a foreign scheme is comparable… | PROPOSED | ACTIVE |
+| [lk-506b6c2c-6180-44c1-8489-fe60bf28ba48](lk-506b6c2c-6180-44c1-8489-fe60bf28ba48.json) | Posted workers in PC 124, for work in the first 12 months of the actual posting (18 after… | PROPOSED | ACTIVE |
 | [lk-735d44a9-0610-4ffe-ae6e-695ce1aef55a](lk-735d44a9-0610-4ffe-ae6e-695ce1aef55a.json) | Posting Act 2002 art. 5 § 2: after 12 months of actual posting (18 months with a… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-4aae1a0a-cf78-49f8-ada4-a8828b0e8906](lk-4aae1a0a-cf78-49f8-ada4-a8828b0e8906.json) | Posting Act 2002 art. 5 §§ 1 and 3: employer of a worker posted to Belgium must respect… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-7b2e814c-591b-4a46-bced-9e38f8baa645](lk-7b2e814c-591b-4a46-bced-9e38f8baa645.json) | Posting Act 2002 art. 7/1: posting employers provide on request a copy of the employment… | RESEARCH_REVIEWED | ACTIVE |
@@ -1199,7 +1199,7 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-ebb90f10-f233-4f93-9f1b-eebd9bf42b5a](lk-ebb90f10-f233-4f93-9f1b-eebd9bf42b5a.json) | Royal decree of 14 January 2013, art. 12/3: a subcontractor may not subcontract the whole… | PROPOSED | ACTIVE |
 | [lk-e071eb6f-aa48-4112-bd4a-ea72324bf43f](lk-e071eb6f-aa48-4112-bd4a-ea72324bf43f.json) | Royal decree of 14 January 2013, art. 13: the contractor may not entrust all or part of… | PROPOSED | ACTIVE |
 | [lk-17dafe54-91e7-4bfd-a923-c98085dd6e06](lk-17dafe54-91e7-4bfd-a923-c98085dd6e06.json) | Royal decree of 27 December 2007 (as first published): application for registration via… | PROPOSED | ACTIVE |
-| [lk-109ac083-a305-425a-a366-743a8d0f4081](lk-109ac083-a305-425a-a366-743a8d0f4081.json) | Royal decree of 7 June 2013 arts. 1-2 (under art. 337/2 § 3 Labour Relations Act): for… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-109ac083-a305-425a-a366-743a8d0f4081](lk-109ac083-a305-425a-a366-743a8d0f4081.json) | Royal decree of 7 June 2013 arts. 1-2 (under art. 337/2 § 3 Labour Relations Act): for… | PROPOSED | ACTIVE |
 | [lk-27387fb2-9c3e-4f88-895a-21e917e3ceeb](lk-27387fb2-9c3e-4f88-895a-21e917e3ceeb.json) | SIOD checklist 2026: questions an inspector may put to persons found on a construction… | RESEARCH_REVIEWED | ACTIVE |
 
 ### REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd · Privacy and retention (22)
@@ -1210,7 +1210,7 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-a39648c0-465e-4c5e-971e-76cae9a08cbf](lk-a39648c0-465e-4c5e-971e-76cae9a08cbf.json) | A debtor must file for bankruptcy within one month of ceasing payments, inform the works… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-65c5f8f4-794e-4220-9107-dac8a2359c7a](lk-65c5f8f4-794e-4220-9107-dac8a2359c7a.json) | Bill text requires employers of flexi-job workers to declare flexi-wage and performance… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-267a5c24-9493-4a8f-b361-279d042ca199](lk-267a5c24-9493-4a8f-b361-279d042ca199.json) | Circular: debtors, co-debtors and third parties must produce books (including… | PROPOSED | ACTIVE |
-| [lk-06028ed3-7348-42f0-bd77-b0923562beae](lk-06028ed3-7348-42f0-bd77-b0923562beae.json) | NLC collective agreement no. 68 (camera surveillance at work), arts. 2-3: camera… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-06028ed3-7348-42f0-bd77-b0923562beae](lk-06028ed3-7348-42f0-bd77-b0923562beae.json) | NLC collective agreement no. 68 (camera surveillance at work), arts. 2-3: camera… | PROPOSED | ACTIVE |
 | [lk-6c71177c-8925-4af7-bda0-6519cc0db700](lk-6c71177c-8925-4af7-bda0-6519cc0db700.json) | NLC collective agreement no. 68, art. 4: workplace camera surveillance is allowed only… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-05ced5ff-a279-4e80-94a2-ef5cfd722cf1](lk-05ced5ff-a279-4e80-94a2-ef5cfd722cf1.json) | NLC collective agreement no. 68, art. 9: before and when starting camera surveillance the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d1e312c2-a41e-4a8a-b6a4-b10c5fbf7e11](lk-d1e312c2-a41e-4a8a-b6a4-b10c5fbf7e11.json) | NLC collective agreement no. 68, arts. 10-11: where the information shows possible… | RESEARCH_REVIEWED | ACTIVE |
@@ -3321,7 +3321,7 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-70f10500-b052-48d8-abb9-aaa47da89cef](lk-70f10500-b052-48d8-abb9-aaa47da89cef.json) | RVA E21 guidance: days assimilated or not assimilated to resumption of work during the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-11ed7d68-ff3b-4b48-9219-54200676283f](lk-11ed7d68-ff3b-4b48-9219-54200676283f.json) | RVA E21 guidance: days that may not be declared as economic unemployment days | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d5bf8b16-64fd-4d91-8f72-00ac314d44d4](lk-d5bf8b16-64fd-4d91-8f72-00ac314d44d4.json) | RVA E21 guidance: economic-unemployment regimes and maximum durations in construction | PROPOSED | ACTIVE |
-| [lk-0039a617-357b-4042-8062-0cc9b51403fe](lk-0039a617-357b-4042-8062-0cc9b51403fe.json) | RVA E21 guidance: electronic declaration ASR scenario 2 at the start of temporary… | PROPOSED | ACTIVE |
+| [lk-0039a617-357b-4042-8062-0cc9b51403fe](lk-0039a617-357b-4042-8062-0cc9b51403fe.json) | RVA E21 guidance: employer ASR scenario 2 for economic temporary unemployment in… | PROPOSED | ACTIVE |
 | [lk-86a57bd3-b162-4802-890d-6788f9fc1cbd](lk-86a57bd3-b162-4802-890d-6788f9fc1cbd.json) | RVA E21 guidance: employer supplements on top of economic temporary unemployment benefits… | PROPOSED | ACTIVE |
 | [lk-cfa2967a-2bad-44e0-9f25-93198a7047d2](lk-cfa2967a-2bad-44e0-9f25-93198a7047d2.json) | RVA E21 guidance: exceptions to electronic prior communication (registered post or fax) | RESEARCH_REVIEWED | ACTIVE |
 | [lk-fcc6401b-f685-4b3b-88b0-a048ae4ec061](lk-fcc6401b-f685-4b3b-88b0-a048ae4ec061.json) | RVA E21 guidance: first effective unemployment day coinciding with another suspension | RESEARCH_REVIEWED | ACTIVE |

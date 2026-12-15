@@ -1,0 +1,236 @@
+"""Read-only acquisition planner; existing reviewed import remains the acceptance gate."""
+import argparse
+import collections
+import datetime as dt
+import hashlib
+import json
+import pathlib
+import re
+import urllib.parse
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+MANIFESTS = ("docs/legal-acquisition-2026-12-07.json", "docs/legal-acquisition-retry-2026-12-07.json")
+LANG = {"eng": "en", "nld": "nl", "fra": "fr", "deu": "de"}
+MATERIAL = {"AMENDMENT", "AMENDS", "REPEAL", "REPEALS", "COMMENCEMENT", "IMPLEMENTS",
+            "IMPLEMENTING_INSTRUMENT", "TRANSITIONAL_PROVISION", "REPLACEMENT"}
+ID = re.compile(r"[a-z0-9-]+$")
+HEX = re.compile(r"[a-f0-9]{64}$")
+
+
+def identity(row):
+    """Only collapse demonstrably equivalent manifestations. Unknown versions stay separate."""
+    url = urllib.parse.urlsplit(row.get("url") or "")
+    host, path = url.hostname, url.path
+    q = urllib.parse.parse_qs(url.query)
+    celex = None
+    language = None
+    if host == "eur-lex.europa.eu":
+        if len(q.get("uri", [])) == 1:
+            m = re.fullmatch(r"CELEX:([0-9][0-9]{4}[A-Z][0-9]{4}(?:-[0-9]{8})?)", q["uri"][0], re.I)
+            celex = m[1].upper() if m else None
+            m = re.match(r"/legal-content/([a-z]{2})/", path, re.I)
+            language = m[1].lower() if m else None
+        else:
+            m = re.fullmatch(r"/eli/(reg|dir|dec)/(\d{4})/(\d{1,4})/oj/([a-z]{3})/?", path)
+            if m:
+                celex = "3" + m[2] + {"reg":"R", "dir":"L", "dec":"D"}[m[1]] + m[3].zfill(4)
+                language = LANG.get(m[4])
+    elif host == "publications.europa.eu":
+        m = re.fullmatch(r"/resource/celex/([0-9][0-9]{4}[A-Z][0-9]{4}(?:-[0-9]{8})?)", path)
+        if m and len(q.get("language", ["eng"])) == 1:
+            celex = m[1]
+            language = LANG.get(q.get("language", ["eng"])[0])
+    if celex and language and not url.fragment:
+        version = "original" if celex.startswith("3") else celex.partition("-")[2]
+        if version:
+            return ("EU", "CELEX", celex, row.get("instrumentDate") or "", language, version)
+    # Belgian NUMAC identifies the instrument, not language or consolidation.
+    # Preserve publisher, path, query and fragment unless all manifestation fields are explicit.
+    m = re.search(r"/eli/[^/]+/(\d{4})/(\d{2})/(\d{2})/(\d{10})(?:/|$)", path)
+    if m and host in {"www.ejustice.just.fgov.be", "ejustice.just.fgov.be", "wallex.wallonie.be"}:
+        return ("BE", "NUMAC", m[4], "-".join(m.groups()[:3]),
+                row.get("language") or "UNKNOWN", row.get("version") or "UNKNOWN",
+                row.get("url"))
+    return ("UNRESOLVED", row["id"], row.get("url") or "")
+
+
+def file_digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def archive_state(root, row, indexed, reviewed):
+    name, digest = row.get("file"), row.get("sha256")
+    if not name or not digest:
+        return "ARCHIVE_MISSING"
+    if pathlib.Path(name).name != name or not HEX.fullmatch(digest):
+        return "ARCHIVE_INVALID"
+    path = root / "legal-sources" / name
+    if not path.is_file() or path.is_symlink() or file_digest(path) != digest:
+        return "ARCHIVE_INVALID"
+    idx = indexed.get(row["id"], {})
+    if idx.get("sha256") != digest or idx.get("extraction") != "EXTRACTED" or not idx.get("passages"):
+        return "SOURCE_NOT_INDEXED"
+    if (row["id"], digest) not in reviewed:
+        return "SOURCE_NOT_REVIEWED"
+    return "ARCHIVED_INDEXED_REVIEW_REFERENCED"
+
+
+def load_assessments(root):
+    # Historical reviews are leads, not proof of present applicability or review validity.
+    reviewed, findings, unresolved = set(), collections.defaultdict(set), []
+    for path in sorted((root / "docs/legal-knowledge/review/assessments").glob("*.json")):
+        a = json.loads(path.read_text())
+        pid = a["propositionId"]
+        for sid, digest in a.get("sourceDigests", {}).items():
+            if digest:
+                reviewed.add((sid, digest))
+            elif a.get("productRelevance", {}).get("construction", {}).get("value") in {"DIRECT", "CONDITIONAL"}:
+                findings[sid].add(pid)
+        for dimension, item in a.get("dimensions", {}).items():
+            for lead in item.get("missingSources", []):
+                unresolved.append({"propositionId": pid, "dimension": dimension, "lead": lead,
+                                   "assessment": path.name})
+    return reviewed, findings, unresolved
+
+
+def load_dependencies(path, findings):
+    """Explicit v1 adapter; unresolved and inferred edges cannot authorize fetch."""
+    if not path:
+        return [], set()
+    data = json.loads(path.read_text())
+    if data.get("schemaVersion") != "1.0.0" or not isinstance(data.get("edges"), list):
+        raise ValueError("unsupported dependency acquisition input")
+    unresolved, critical = [], set()
+    for edge in data["edges"]:
+        sid = edge.get("targetSourceId")
+        if not sid or not ID.fullmatch(sid) or edge.get("material") is not True or edge.get("confidence") != "EXPLICIT":
+            unresolved.append(edge)
+            continue
+        if edge.get("constructionRelevance") in {"DIRECT", "CONDITIONAL"} and edge.get("propositionId"):
+            findings[sid].add(edge["propositionId"])
+        if edge.get("relationshipType") in MATERIAL:
+            critical.add(sid)
+    return unresolved, critical
+
+
+def failure_state(previous, key, day):
+    old = previous.get(key, {})
+    if old.get("nextAttempt") and old["nextAttempt"] > day:
+        return "RETRY_DEFERRED"
+    if old.get("permanent"):
+        return "MANUAL_FAILURE_REVIEW"
+    return None
+
+
+def build(root, registry, candidates, indexed, reviewed, findings, critical, previous, day, limit):
+    groups = collections.defaultdict(list)
+    by_id = collections.defaultdict(list)
+    for row in registry:
+        by_id[row["id"]].append(row)
+    registry_keys = collections.defaultdict(list)
+    for row in registry:
+        registry_keys[identity(row)].append(row)
+    for row in candidates:
+        if not ID.fullmatch(row["id"]):
+            raise ValueError("invalid candidate identifier")
+        groups[identity(row)].append(row)
+    report = []
+    for key, rows in groups.items():
+        ids = sorted({r["id"] for r in rows})
+        # Same ID does not imply the same version/language.
+        matches = registry_keys.get(key, [])
+        states = [(r["id"], archive_state(root, r, indexed, reviewed), r) for r in matches]
+        valid = [s for s in states if s[1] not in {"ARCHIVE_MISSING", "ARCHIVE_INVALID"}
+                 and s[2].get("status") != "RELATED_DOCUMENT_FOUND" and not s[2].get("excerptOf")]
+        # Unknown version/language is not evidence that a different manifestation is satisfied.
+        key_hash = hashlib.sha256(json.dumps(key).encode()).hexdigest()
+        locations = sorted({r["url"] for r in rows if r.get("url")})
+        matched_ids = set(ids) | {r["id"] for r in matches}
+        blocked = set().union(*(findings.get(i, set()) for i in matched_ids))
+        fetches = [r for r in rows if r.get("mode") == "fetch" and r.get("authority") == "LEGISLATION"
+                   and r.get("url", "").startswith("https://") and
+                   "/mopdf/" not in r["url"].lower()]
+        waiting = [r for i in ids for r in by_id[i] if
+                   r.get("status") == "NOT_PUBLICLY_AVAILABLE" or r.get("recheckAfter", "") > day]
+        old = previous.get(key_hash, {})
+        failed_locations = set(old.get("failedLocations", []))
+        alternatives = [r for r in fetches if r["url"] not in failed_locations]
+        if valid:
+            status = valid[0][1]
+        elif any(s[1] == "ARCHIVE_INVALID" for s in states):
+            status = "ARCHIVE_INVALID"
+        elif waiting:
+            status = "REGISTRY_WAIT_OR_RESTRICTED"
+        elif any(r.get("mode") == "manual" for r in rows):
+            status = "MANUAL_REVIEW"
+        elif not fetches:
+            status = "MANUAL_REVIEW"
+        else:
+            status = ("READY_FOR_CANDIDATE_FETCH" if old.get("permanent") and alternatives
+                      else failure_state(previous, key_hash, day) or "READY_FOR_CANDIDATE_FETCH")
+        report.append({"key": key_hash, "identity": list(key), "sourceIds": ids, "locations": locations,
+                       "archiveMatches": [{"id": s[0], "state": s[1]} for s in states],
+                       "constructionFindingCount": len(blocked), "propositionIds": sorted(blocked),
+                       "criticalDependency": bool(set(ids) & critical), "status": status,
+                       "candidates": alternatives or fetches})
+    report.sort(key=lambda r: (-r["constructionFindingCount"], -r["criticalDependency"], r["key"]))
+    selected, used = [], set()
+    for row in report:
+        if row["status"] != "READY_FOR_CANDIDATE_FETCH" or len(selected) >= limit:
+            continue
+        available = [r for r in row["candidates"] if r["id"] not in used]
+        if not available:
+            continue
+        # One request per ID per batch; alternate manifestations stay visible.
+        candidate = sorted(available, key=lambda r: ("publications.europa.eu" not in r["url"], r["url"]))[0]
+        used.add(candidate["id"])
+        selected.append(dict(candidate, backlogKey=row["key"]))
+    return report, selected
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--registry", type=pathlib.Path, required=True)
+    parser.add_argument("--output", type=pathlib.Path, required=True)
+    parser.add_argument("--dependencies", type=pathlib.Path)
+    parser.add_argument("--previous", type=pathlib.Path)
+    parser.add_argument("--limit", type=int, default=20)
+    parser.add_argument("--day", default=dt.date.today().isoformat())
+    args = parser.parse_args()
+    dt.date.fromisoformat(args.day)
+    if not 0 <= args.limit <= 100:
+        parser.error("limit must be 0..100")
+    registry = json.loads(args.registry.read_text())
+    candidates = [s for path in MANIFESTS for s in json.loads((ROOT / path).read_text())["sources"]]
+    # Include registered missing texts as leads, without granting automated permission.
+    candidates += [dict(r, mode="manual") for r in registry if not r.get("sha256")]
+    indexed = {r["id"]: r for line in (ROOT / "docs/legal-knowledge/generated/sources.jsonl").read_text().splitlines()
+               if line.strip() for r in [json.loads(line)]}
+    reviewed, findings, assessment_leads = load_assessments(ROOT)
+    unresolved, critical = load_dependencies(args.dependencies, findings)
+    # Explicit, structured manifest references are ranking hints, never legal conclusions.
+    critical |= {s["id"] for s in candidates if re.search(r"\bamend(?:ment|ing|s)?\b|\brepeal\b|\bcommencement\b|\bimplementing\b|\btransitional\b", s.get("title", ""), re.I)}
+    previous = json.loads(args.previous.read_text()) if args.previous and args.previous.exists() else {}
+    rows, selected = build(ROOT, registry, candidates, indexed, reviewed, findings, critical, previous, args.day, args.limit)
+    # Markdown is authoritative for its owner checklist; preserve unresolved prose without guessing identities.
+    checklist = [{"line": n, "text": line[6:]} for n, line in enumerate(
+        (ROOT / "docs/texts-to-download.md").read_text().splitlines(), 1) if line.startswith("- [ ] ")]
+    args.output.mkdir(parents=True, exist_ok=True)
+    def write(name, value):
+        (args.output / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n")
+    known_ids = {sid for row in rows for sid in row["sourceIds"]}
+    for lead in checklist:
+        lead["matchedSourceIds"] = sorted(set(re.findall(r"`([a-z0-9-]+)`", lead["text"])) & known_ids)
+    for row in rows:
+        row["checklistLines"] = [lead["line"] for lead in checklist if set(row["sourceIds"]) & set(lead["matchedSourceIds"])]
+    write("backlog.json", {"schemaVersion":"1.0.0", "asOf":args.day, "rows":rows,
+                          "counts":dict(collections.Counter(r["status"] for r in rows)),
+                          "unresolvedChecklist":checklist, "assessmentLeads":assessment_leads,
+                          "unresolvedDependencies":unresolved,
+                          "priorityBasis":"historical assessment leads; not current readiness"})
+    write("batch.json", {"status":"ACQUISITION_CANDIDATES_ONLY", "sources":selected})
+
+
+if __name__ == "__main__":
+    main()

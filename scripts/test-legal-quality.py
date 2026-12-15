@@ -53,6 +53,54 @@ class QualityTests(unittest.TestCase):
         return q.project(PID,[{"id":str(i),"assessment":a,"staleReasons":[]} for i,a in enumerate(assessments)],
                          self.domains,DATE)
 
+    def adversarial_fixture(self):
+        check = {"challenge":"Test a synthetic counterexample", "outcome":"SURVIVED",
+                 "reasoning":"Synthetic evidence-based explanation", "evidenceRefs":["e1"],
+                 "missingSources":[], "findingIds":[]}
+        return {k:copy.deepcopy(check) for k in ["statutoryContext","definitionsActorsResponsibilities","conditionsExceptionsExclusions","thresholdsQuantitiesUnitsDeadlines","crossReferencesDependencies","jurisdictionSectorApplicability","hierarchyForceAmendmentsTransitions","logicalCompletenessAtomicityContradictions"]}
+
+    def test_adversarial_checklist_is_complete_and_evidence_bound(self):
+        self.a["adversarialReview"] = self.adversarial_fixture()
+        self.assertEqual(self.validate(), [])
+        del self.a["adversarialReview"]["conditionsExceptionsExclusions"]
+        with self.assertRaises(ValueError):
+            self.validate()
+        self.a["adversarialReview"] = self.adversarial_fixture()
+        self.a["adversarialReview"]["statutoryContext"]["evidenceRefs"] = ["e99"]
+        with self.assertRaisesRegex(ValueError, "unknown challenge evidence"):
+            self.validate()
+
+    def test_adversarial_disproof_requires_finding_and_nonpass(self):
+        self.a["adversarialReview"] = self.adversarial_fixture()
+        c = self.a["adversarialReview"]["jurisdictionSectorApplicability"]
+        c["outcome"] = "DISPROVED"
+        with self.assertRaisesRegex(ValueError, "unresolved linked finding"):
+            self.validate()
+        c["findingIds"] = ["f1"]
+        with self.assertRaisesRegex(ValueError, "unqualified correctness"):
+            self.validate()
+        self.a["dimensions"]["correctness"] = dim("PARTIALLY_CORRECT")
+        self.assertEqual(self.validate(), [])
+        self.result["items"][0]["disposition"] = "PASS"
+        with self.assertRaisesRegex(ValueError, "cannot support PASS"):
+            self.validate()
+
+    def test_adversarial_missing_evidence_is_not_a_pass(self):
+        self.a["adversarialReview"] = self.adversarial_fixture()
+        c = self.a["adversarialReview"]["statutoryContext"]
+        c["missingSources"] = ["unread primary source"]
+        with self.assertRaisesRegex(ValueError, "without missing sources"):
+            self.validate()
+        c["outcome"] = "UNRESOLVED"
+        self.a["dimensions"]["correctness"] = dim("PARTIALLY_CORRECT")
+        with self.assertRaisesRegex(ValueError, "linked review unreadSources"):
+            self.validate()
+        self.result["items"][0]["unreadSources"] = ["unread primary source"]
+        self.assertEqual(self.validate(), [])
+        self.result["items"][0]["disposition"] = "PASS"
+        with self.assertRaisesRegex(ValueError, "cannot support PASS"):
+            self.validate()
+
     def test_scope_independent_of_correctness(self):
         self.assertEqual(self.validate(),[])
         p=self.project(self.a)
@@ -136,9 +184,59 @@ class QualityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.validate()
 
-    def test_old_as_of_not_reused(self):
+    def temporal_entry(self, as_of):
+        temporal = q.temporal_validity(self.a, self.result, self.raw, as_of)
+        return {"id":"1","assessment":self.a,"staleReasons":temporal["reasons"],
+                "temporalValidity":temporal}
+
+    def set_known_interval(self):
+        for p in self.raw.values():
+            p["evidence"] = [{"id":"e1","sourceId":"s","sourceSha256":SHA}]
+            p["legalValidity"] = {
+                "verifiedOn":DATE,
+                "entryIntoForce":{"status":"KNOWN","value":"2020-01-01","evidenceIds":["e1"]},
+                "applicationUntil":{"status":"OPEN_ENDED"},
+                "repeal":{"status":"OPEN_ENDED"}}
+
+    def test_old_legacy_report_without_temporal_projection_not_reused(self):
         self.a["asOf"]="2026-12-12"
         self.assertEqual(self.project(self.a)["dimensions"]["correctness"],"UNVERIFIED")
+
+    def test_cross_date_stable_explicit_interval(self):
+        self.set_known_interval()
+        before = copy.deepcopy(self.a)
+        entry = self.temporal_entry("2026-12-14")
+        self.assertEqual(entry["staleReasons"], [])
+        self.assertEqual(q.project(PID,[entry],self.domains,"2026-12-14")["dimensions"]["correctness"],"CORRECT")
+        self.assertEqual(entry["temporalValidity"]["reviewCompletedOn"], DATE)
+        self.assertIsNone(entry["temporalValidity"]["sourceVerificationDate"])
+        self.assertEqual(self.a,before)
+
+    def test_cross_date_unknown_remains_restricted(self):
+        entry = self.temporal_entry("2026-12-14")
+        self.assertIn("TEMPORAL_COVERAGE_UNKNOWN",entry["staleReasons"])
+        self.assertFalse(q.assessment_current(entry,"2026-12-14"))
+
+    def test_known_boundary_at_projection_date_invalidates(self):
+        for key in q.TEMPORAL_KEYS:
+            with self.subTest(key=key):
+                self.set_known_interval()
+                self.raw[DEP]["legalValidity"][key] = {
+                    "status":"KNOWN","value":"2026-12-15","evidenceIds":["e1"]}
+                self.assertTrue(q.assessment_current(self.temporal_entry("2026-12-14"),"2026-12-14"))
+                self.assertIn("LEGAL_TRANSITION_CROSSED",self.temporal_entry("2026-12-15")["staleReasons"])
+
+    def test_transitional_clause_and_unknown_verification(self):
+        self.set_known_interval()
+        self.raw[PID]["legalValidity"]["transitional"] = [{"text":"Synthetic transition","evidenceIds":["e1"]}]
+        self.raw[DEP]["legalValidity"]["verifiedOn"] = "2026-12-14"
+        reasons = self.temporal_entry("2026-12-15")["staleReasons"]
+        self.assertIn("TRANSITIONAL_PROVISIONS_REQUIRE_REASSESSMENT", reasons)
+        self.assertIn("TEMPORAL_VERIFICATION_UNKNOWN", reasons)
+
+    def test_historical_projection_cannot_use_future_review(self):
+        self.a["asOf"] = "2026-12-12"
+        self.assertIn("REVIEW_AFTER_PROJECTION_DATE",self.temporal_entry("2026-12-12")["staleReasons"])
 
     def test_legacy_digest_unchanged(self):
         p={"id":"test","schemaVersion":"1.1.0","title":"test","evidence":[]}
