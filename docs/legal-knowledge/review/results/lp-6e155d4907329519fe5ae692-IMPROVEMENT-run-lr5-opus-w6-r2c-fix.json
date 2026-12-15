@@ -1,0 +1,248 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6e155d4907329519fe5ae692",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-r2c-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "202e07ed767f507e99facb080184dd41a78cf03f",
+  "startedAt": "2026-12-15T23:48:52Z",
+  "completedAt": "2026-12-15T23:57:25Z",
+  "assigned": [
+    "lk-5922e3ca-ad90-4aac-85d6-ea461c85e977",
+    "lk-2c7c762d-bb23-4f66-bad4-284f64ad022f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5922e3ca-ad90-4aac-85d6-ea461c85e977",
+      "inputSha256": "1e89fa5104627d3796efb43bddc9369c881dacef6d391b5cc315e85adda10f37",
+      "outputSha256": "19c7fd22ba0fe98b9be93fe5f35816c9ff019b0473704ec4ebd77e6c675a5e75",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w6-r2c-fin-a f1] The record joins two rules with distinct actors in two separately amendable articles: art. 5.4.10, first paragraph, 4° (a condition for a natural person to obtain the personal certificate: a declaration on honour to work independently and not to use the certificate where independence cannot be guaranteed) and art. 5.4.12, first paragraph, 2° (a condition for a company's process certificate, with a direct prohibition on the process-certified company using its certificate). The actors (natural person expert vs certified company), the legal form (honour-declaration certification condition vs direct prohibition) and the certification-regulation powers (art. 5.4.10, sixth paragraph, vs art. 5.4.12, third paragraph) differ. Under the ATOMICITY probe a distinct actor gets its own record, and no justification for the non-split is given.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) art. 5.4.10, first paragraph, 4° and its sixth-paragraph method (personal certificate holders, including internal advisers under art. 5.4.11) and (b) art. 5.4.12, first paragraph, 2° and its third-paragraph method (process-certified companies), with SPLIT_FROM edges to this record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed in VLAREMA arts. 5.4.10 and 5.4.12 (versions from 8 April 2024, p-a1b6f514bf2fce0615750911, p-ab23f3720ed7fbccbb7b3ed6): art. 5.4.10, first paragraph, 4° is a natural person's declaration on honour as a condition of the personal certificate, with the assessment method in the sixth paragraph; art. 5.4.12, first paragraph, 2° states a direct prohibition on process-certified companies, with the method in the third paragraph. Split into lk-a02f225d-1fff-4c09-ba3b-1ad1028ac924 (obligation, personal certificate holders including the art. 5.4.11 internal adviser) and lk-4c11368c-1c25-4d31-9155-c8707f63c52a (prohibition, process-certified companies), each with its own certification-regulation method quote, the existing limitations and SPLIT_FROM to this record; the original is marked SPLIT and keeps its text.",
+          "resolutionEvidence": [
+            "p-a1b6f514bf2fce0615750911",
+            "p-ab23f3720ed7fbccbb7b3ed6",
+            "p-b6afa4bd3bca577e25da6973"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w6-r2c-fin-b f1] The record joins two rules with distinct actors in two independently amendable articles: art. 5.4.10, first paragraph, 4° (a natural person's declaration on honour as a condition for the personal certificate) and art. 5.4.12, first paragraph, 2° (a direct ban on a process-certified company using its certificate). Under the LR5 ATOMICITY probe a distinct actor gets its own record, and the record gives no reason for not splitting; the legal mechanism also differs (certification condition versus direct prohibition).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into two successors: one for art. 5.4.10, first paragraph, 4° (personally certified expert, including the art. 5.4.11 internal adviser) and one for art. 5.4.12, first paragraph, 2° (process-certified company), each keeping the certification-regulation method condition (e5 or e6) and the existing limitations, with SPLIT_FROM edges to this record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed in VLAREMA arts. 5.4.10 and 5.4.12 (versions from 8 April 2024, p-a1b6f514bf2fce0615750911, p-ab23f3720ed7fbccbb7b3ed6): art. 5.4.10, first paragraph, 4° is a natural person's declaration on honour as a condition of the personal certificate, with the assessment method in the sixth paragraph; art. 5.4.12, first paragraph, 2° states a direct prohibition on process-certified companies, with the method in the third paragraph. Split into lk-a02f225d-1fff-4c09-ba3b-1ad1028ac924 (obligation, personal certificate holders including the art. 5.4.11 internal adviser) and lk-4c11368c-1c25-4d31-9155-c8707f63c52a (prohibition, process-certified companies), each with its own certification-regulation method quote, the existing limitations and SPLIT_FROM to this record; the original is marked SPLIT and keeps its text.",
+          "resolutionEvidence": [
+            "p-a1b6f514bf2fce0615750911",
+            "p-ab23f3720ed7fbccbb7b3ed6",
+            "p-b6afa4bd3bca577e25da6973"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a1b6f514bf2fce0615750911",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab23f3720ed7fbccbb7b3ed6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6afa4bd3bca577e25da6973",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef92222e81c66dde8a3cb40c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbce54e3799565cab9483f55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-a02f225d-1fff-4c09-ba3b-1ad1028ac924",
+        "lk-4c11368c-1c25-4d31-9155-c8707f63c52a"
+      ],
+      "unreadSources": [
+        "Ministerial asbestos certification regulation (certificatiereglement), not archived"
+      ],
+      "notes": "Split by actor and article as both final reviews proposed. Unassigned records citing this one in text only: lk-cbc28159-8717-4265-b489-8955ec17220d (limitation names it as the independence prohibition) and lk-6ff7b6b8-2504-448e-ace4-a48263d69851 (successorIds); no typed relationship targets it."
+    },
+    {
+      "propositionId": "lk-2c7c762d-bb23-4f66-bad4-284f64ad022f",
+      "inputSha256": "7cc880ad3ca9919b75a1fcacc5fd6e33a6fc10ce138ac7d4b1dc72c81b8f9363",
+      "outputSha256": "3834cdaf808e2b6bef2af4b7a55e7e3775be355d96ed6cb55bf8483178fc8235",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "[Opus run-lr5-opus-w6-r2c-fin-a f1] VLAREMA art. 5.2.8.5 § 2 sets 31 December 2025 as the latest removal date for uncleaned transformers with 0.05 to 0.005 per cent PCBs; at the review date that date has passed, so the exception now concerns at most transformers cleaned or being cleaned under art. 5.2.8.7 § 2. The record leaves the post-2025 position unknown, which is acceptable, but could say plainly that the removal deadline has passed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Add that the 31 December 2025 removal date has passed and that remaining use depends on cleaning under VLAREMA art. 5.2.8.7 § 2, not read here.",
+          "resolutionNote": "The ban successor lk-635c6e28-07d0-43d3-9f7b-3dfae4cc4712 now states in timing that the 31 December 2025 removal date of VLAREMA art. 5.2.8.5 § 2 has passed, that the removal alternative has lapsed, and quotes VLAREMA art. 5.2.8.7, second paragraph (version from 1 June 2012, archived); whether an uncleaned transformer may still be used after that date stays unknown because the text sets no date for cleaning.",
+          "resolutionEvidence": ["p-3ceb006e840b8c29a7e7fe96", "p-e1df8943e73b0b02e10bede9"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w6-r2b-fin-a (raised for lk-61918ca0-8c5b-40d3-840a-f1462164a8a3, applied to this record by the orchestrator) f1] Besides the § 1, 1° ban and its § 2 exception, the record states as its own content the five separate obligations of art. 6.13.2.2 § 2, 1° to 5° (siting and signage of the room, leak checks and reporting to the supervising officer, disposal of contaminated material, draining by a licensed firm and no refilling with combustible oil, no topping up and limited maintenance). These are independently amendable requirements with their own trigger (a PCB/PCT transformer that may continue to be used under VLAREMA art. 5.2.8.5 § 2) and partly another actor (licensed firm, supervising officer); the action and title merge them with the ban. The same reasoning that split the predecessor lk-222bbab8 applies, and no justified non-split is explained.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8", "e9", "e10", "e11", "e12", "e13", "e14", "e15"],
+          "proposedCorrection": "Keep in this record the § 1, first paragraph, 1° ban and the § 2, first sentence exception only (with the VLAREMA art. 5.2.8.5 § 2 scope). Move the § 2, second sentence obligations 1° to 5° into a separate successor record (or one per point), linked to this one, and shorten the title and action accordingly.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Art. 5.12.0.2 § 2 (version from 12 December 2022, p-45df23815e2ad8b4fc5a0050) has the same structure as art. 6.13.2.2: the first sentence is the exception to the § 1, 1° ban, the second sentence adds conditions 1° to 5° for the transformers the exception keeps in use. Split into lk-635c6e28-07d0-43d3-9f7b-3dfae4cc4712 (ban of § 1, 1° with the § 2 first-sentence exception) and one successor per point: lk-84261dc1-fba2-4eb2-9771-cb275b282465 (§ 2, 1° siting, separation, signs, ventilation), lk-5b00df0b-e1df-42b4-9533-bcb303b5afa2 (§ 2, 2° leak checks, sealing, notification), lk-7aa9e8b9-1865-464c-87ee-848dfd6ca4e2 (§ 2, 3° disposal of contaminated materials), lk-3acf3b40-cf2b-47a8-a409-188a2384b984 (§ 2, 4° licensed draining or untanking and refilling restriction), lk-a5f51886-3a23-4f97-8aa5-82601328c5f8 (§ 2, 5° topping-up ban and maintenance limit for existing PCB transformers). Points are grouped only where actor and trigger are the same, with the reason in each record. Each successor states the chapter scope (art. 5.12.0.1), rubric 12.2 with its threshold and site exclusion, the transitional position and the royal decree of 9 July 1986 as unread; obligation successors DEPENDS_ON the ban record.",
+          "resolutionEvidence": [
+            "p-45df23815e2ad8b4fc5a0050",
+            "p-3321800c21df08a9860a0152",
+            "p-dc719c6bfb40c75903eb283e",
+            "p-329b06dbff83aec5966ce0bf"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w6-r2b-fin-a (raised for lk-61918ca0, applied here) f2] The record says VLAREMA art. 5.2.8.7 § 2 was not read, but VLAREMA art. 5.2.8.7 is archived in flemish-vlarema-2012.json (version from 1 June 2012, no later version): its second paragraph lets transformers with fluids between 0.05 and 0.005 per cent PCBs be cleaned under conditions 2° and 3° with the final aim of at most 0.005 per cent. The 31 December 2025 removal date of art. 5.2.8.5 § 2 has passed, so the continued-use group is now limited to cleaned transformers; the record leaves this unknown although the text is archived.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Quote VLAREMA art. 5.2.8.7, second paragraph, and state that after 31 December 2025 only transformers cleaned under it can rely on art. 5.2.8.5 § 2; whether a given transformer was so cleaned stays unknown.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "VLAREMA art. 5.2.8.7 is archived and was read (p-e1df8943e73b0b02e10bede9): it has no numbered paragraphs; its second paragraph allows transformers with 0.05 to 0.005 per cent PCBs to be cleaned under first-paragraph conditions 2° and 3° with the final aim of at most 0.005 per cent. Quoted in the ban successor (e9) with a DEPENDS_ON to lk-9a2100d0-48b7-4ce9-87de-5aac3dab29b4; arts. 5.2.8.5 and 5.2.8.6 were also read.",
+          "resolutionEvidence": [
+            "p-e1df8943e73b0b02e10bede9",
+            "p-95f3e2616b1a54dab182fd4f",
+            "p-3ceb006e840b8c29a7e7fe96"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus run-lr5-opus-w6-r2b-fin-a (raised for lk-61918ca0, applied here) f3] The record says the VLAREM I classification list (rubric 12.2) was not read. The classification list is not VLAREM I: it is annex 1 of VLAREM II and is archived (flemish-vlarem-ii-annex-1-rubrics-*-2026-11-03.json). Rubric 12.2 classifies transformers above 1000 kVA in class 2 and excludes mobile transformers on construction sites, which confirms the art. 6.13.1.1, 1°-2° split.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Cite the archived rubric 12.2 of VLAREM II annex 1 and its thresholds, or say that it is archived but was not applied to a given installation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Rubric 12.2 of VLAREM II annex 1 (classification list, version from 3 November 2026) was read in the VLAREM II consolidation (p-329b06dbff83aec5966ce0bf) and in flemish-vlarem-ii-annex-1-rubrics-10-15-2026-11-03: use of transformers above 1000 kVA individual nominal power, class 2; 12.2, 1° shown as \"...\"; mobile site transformers excluded. Each successor quotes it and names art. 6.13.1.1, 1° and 2° (100 to 1000 kVA, and mobile site transformers of 100 kVA or more) as the Part 6 scope.",
+          "resolutionEvidence": ["p-329b06dbff83aec5966ce0bf"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9736552cc34ff0af1e12946b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3321800c21df08a9860a0152",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45df23815e2ad8b4fc5a0050",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc719c6bfb40c75903eb283e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-329b06dbff83aec5966ce0bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ceb006e840b8c29a7e7fe96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1df8943e73b0b02e10bede9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95f3e2616b1a54dab182fd4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c9c0ada545d8e0344a64f72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c0339db5043f14de81a1a4f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "successorIds": [
+        "lk-635c6e28-07d0-43d3-9f7b-3dfae4cc4712",
+        "lk-84261dc1-fba2-4eb2-9771-cb275b282465",
+        "lk-5b00df0b-e1df-42b4-9533-bcb303b5afa2",
+        "lk-7aa9e8b9-1865-464c-87ee-848dfd6ca4e2",
+        "lk-3acf3b40-cf2b-47a8-a409-188a2384b984",
+        "lk-a5f51886-3a23-4f97-8aa5-82601328c5f8"
+      ],
+      "dependencyDigests": {
+        "lk-831591eb-6f3d-4ff7-a21b-da9c95de48c7": "6bc568f09f6132ca304fc2625dbfb35ff917df729a186e8e2114948dd3283f58",
+        "lk-a12c5c98-b242-47b9-a639-ba164c465ab6": "aa6289d42a6b5e402e5353167cc66d0ed636c6ccc1ad04aaa4f4264de8ac3730"
+      },
+      "unreadSources": [
+        "Royal decree of 9 July 1986 on PCBs and PCTs (not archived)",
+        "Belgian Official Gazette amending decrees"
+      ],
+      "notes": "Both r2c final reviews passed this record; split on orchestrator assignment applying the r2b-fin-a ATOMICITY finding for lk-61918ca0 (same structure), so both records follow one pattern. Unassigned records citing this one in text only: lk-7b1e83f6-aa78-43ab-a70b-b8c88a3b69e9 (limitation points to it for the § 2, 1° room rules, now in lk-84261dc1-fba2-4eb2-9771-cb275b282465) and lk-ddb77f9f-4190-49b3-be58-f30eb8e41d9b (successorIds); no typed relationship targets it."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 7504 propositions; no warning for the changed records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "7504 records, 1056 edges, 0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w6/stage-fix/run-lr5-opus-w6-r2c-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

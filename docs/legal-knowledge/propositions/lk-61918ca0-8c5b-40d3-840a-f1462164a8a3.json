@@ -217,12 +217,13 @@
   ],
   "limitations": [
     "Source: archived Codex Vlaanderen consolidation of VLAREM II (flemish-vlarem-ii-1995, SHA-256 1acee144…), art. 6.13.2.2 in its version from 12 December 2022, the only version of the article in the archive; the Codex copy of 13 December 2026 (flemish-vlarem-ii-1995-codex-2026-12-13) shows the same version with no later or future version. The amending decrees in the Belgian Official Gazette were not read.",
-    "Transformers classified in rubric 12 of VLAREM I are covered instead by art. 5.12.0.2 (lk-ddb77f9f-4190-49b3-be58-f30eb8e41d9b), with almost the same wording; whether a given transformer is classified, or falls under art. 6.13.1.1, was not checked. The VLAREM I classification list was not read.",
+    "Transformers classified in rubric 12 of the classification list (VLAREM II annex 1; in the archived Codex version from 3 November 2026, rubric 12.2 excludes mobile site transformers and classifies transformers above 1000 kVA) are covered instead by art. 5.12.0.2 (lk-ddb77f9f-4190-49b3-be58-f30eb8e41d9b, split; see lk-2c7c762d-bb23-4f66-bad4-284f64ad022f), with almost the same wording; whether a given transformer is classified, or falls under art. 6.13.1.1, was not checked. Correction LR5 2026-12-15: this line earlier called the list the 'VLAREM I classification list' and said it was not read.",
     "Not read: the royal decree of 9 July 1986 on PCBs and PCTs, which applies alongside, and VLAREMA arts. 5.2.8.1 and 5.2.8.7 § 2. VLAREMA art. 5.2.8.5 is stated in lk-a12c5c98-b242-47b9-a639-ba164c465ab6.",
     "The article does not define an 'existing' PCB transformer (§ 2, 5°) or give a reference date for it; that stays unknown.",
     "The other requirements of art. 6.13.2.2 are stated in separate records: § 1, first paragraph, 2° (rain and groundwater) in lk-1f7c115e-0aa6-4f3d-8d5b-2e383318ff0a; § 1, first paragraph, 3° and second paragraph (fire resistance of the room) in lk-fe5a8477-c0f9-457c-982e-07297d947d85; § 1, first paragraph, 4° (liquid-tight bund) in lk-f95631e8-ba65-4817-8479-089fe8b7ff1d.",
     "For Flie: a contractor that sets up a mobile site transformer of 100 kVA or more could carry this condition as advice on the site or equipment record; Flie does not judge compliance or block a worker.",
     "LR5 improvement 2026-12-15 (Opus, session run-lr5-opus-w6-92481-fix, after blind final reviews run-lr5-opus-w6-92481-fin-a and -b): the final reviews found the predecessor lk-222bbab8-d91c-4b3c-afc5-14136ee818d9 compound (four independently amendable requirements of art. 6.13.2.2 § 1 with their own exceptions and triggers). This successor states one requirement with the Part 6 and art. 6.13.1.1, 1°-2° scope; the predecessor keeps its text and history.",
+    "LR5 improvement 2026-12-15 (Opus, session run-lr5-opus-w6-r2b-fix, after blind final reviews run-lr5-opus-w6-r2b-fin-a and -b): final review -fin-a (f1, MAJOR ATOMICITY) found that this record bundles the § 1, first paragraph, 1° ban and its § 2 exception with the five separate § 2, 1° to 5° conditions for PCB transformers still in use. It is split into lk-9dc48910-e224-4416-8c06-1d58c9b54653 (ban with the § 2 exception, now with the archived VLAREMA art. 5.2.8.7, second paragraph, and the passed 31 December 2025 removal date) and one successor per § 2 point: lk-ae6f76b9-e4b1-48b0-9637-e527ac82dab2 (1°), lk-f7701c42-bcaf-4039-b65b-545f0ac328f5 (2°), lk-c9545be5-16fd-41cb-8854-a6a734abfa32 (3°), lk-d6a33767-172a-41d9-bf3f-c7dec8e88649 (4°), lk-c1795a55-fed3-4649-94fe-d4c52480a4e4 (5°). This record keeps its text and history; its statements that VLAREMA art. 5.2.8.7 was not read are superseded by the successors.",
     "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions, and applicability to a given company, site or installation (classification in the VLAREM I list, permit conditions) was not checked. Not legal advice and no executable rule."
   ],
   "relationships": [
@@ -233,5 +234,17 @@
       "note": "Successor of the compound predecessor for one requirement of art. 6.13.2.2, from the same archived text."
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the art. 6.13.2.2 § 1, first paragraph, 1° ban and its § 2 exception with the five separate § 2, 1° to 5° conditions for PCB or PCT transformers that may continue to be used; blind Opus final review run-lr5-opus-w6-r2b-fin-a (15 December 2026, f1) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-9dc48910-e224-4416-8c06-1d58c9b54653",
+      "lk-ae6f76b9-e4b1-48b0-9637-e527ac82dab2",
+      "lk-f7701c42-bcaf-4039-b65b-545f0ac328f5",
+      "lk-c9545be5-16fd-41cb-8854-a6a734abfa32",
+      "lk-d6a33767-172a-41d9-bf3f-c7dec8e88649",
+      "lk-c1795a55-fed3-4649-94fe-d4c52480a4e4"
+    ]
+  }
 }
