@@ -455,6 +455,8 @@ export const pagesEn = {
   'committees.todayValue': '{group}: joint committee {committee}, since {from}',
   'committees.notConstruction':
     "Flie's construction notes are written for joint committee 124 (construction) and may not apply to these workers.",
+  'committees.otherUsually':
+    'For white-collar staff of a construction company this is normally joint committee 200; your social secretariat confirms it.',
   'committees.group.manual': 'Manual workers',
   'committees.group.other': 'Other staff',
   'committees.listTitle': 'Recorded values',
@@ -496,12 +498,12 @@ export const pagesEn = {
     'Cleaning (royal decree of 9 February 1971, art. 1): the cleaning committee is not competent for construction work.',
   'committees.help.otherTitle': 'Other staff',
   'committees.help.other':
-    'Flie names no committee for other staff. The royal decree of 4 November 1974 describes an auxiliary committee for white-collar workers who fall under no committee of their own, and does not name construction. Your social secretariat confirms which committee applies.',
+    'For white-collar staff of a construction company this is normally joint committee 200, the auxiliary joint committee for white-collar workers: the sector agreements for white-collar staff in construction are made there, since 1 January 2026 the pension agreement 192922/CO/200 for “PC 200 white-collar staff working in the construction business activity”. The royal decree of 4 November 1974 (art. 1, as replaced from 17 April 2014) covers employees who mainly do intellectual work and fall under no committee of their own, and does not name construction. FOD WASO (not law) says the employer’s main activity decides the committee. Your social secretariat confirms which committee applies.',
   'committees.help.weatherTitle': 'Bad-weather wages',
   'committees.help.weather':
     'The royal decree of 16 December 1981, art. 1, covers manual workers of construction employers whose normal activity is on its list, among them ground works, foundations, roads and paving, masonry, concrete and sewers, demolition, asphalt, scaffolding, underground pipes, fences, pointing and roofing. Painting, tiling, joinery and sanitary or heating work are not listed. Flie does not compare this list with your activity.',
   'committees.source':
-    'Royal decrees of 4 March 1975, 18 May 1973, 5 July 1978, 13 March 1985, 9 February 1971, 4 November 1974 and 16 December 1981, as read by the project; not checked by a specialist.',
+    'Royal decrees of 4 March 1975, 18 May 1973, 5 July 1978, 13 March 1985, 9 February 1971, 4 November 1974 and 16 December 1981, and agreement 192922/CO/200, as read by the project; not checked by a specialist.',
   'corrections.open': 'Correct',
   'corrections.entries': 'Entries this week',
   'corrections.added': 'added by a reviewer',

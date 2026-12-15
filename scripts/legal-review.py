@@ -458,7 +458,7 @@ def optional_fields(proposal, evidence, used):
             text(item["limits"])
     if "legalValidity" in proposal:
         item = proposal["legalValidity"]
-        keys_within(item, ["verifiedOn"], LEGAL_DATES + ["transitional"])
+        keys_within(item, ["verifiedOn"], LEGAL_DATES + ["transitional", "intervals"])
         date(item["verifiedOn"])
         for key in LEGAL_DATES:
             if key in item:
@@ -468,6 +468,25 @@ def optional_fields(proposal, evidence, used):
                 raise ValueError("transitional must be an array")
             for c in item["transitional"]:
                 claim(c)
+        if "intervals" in item:
+            if not isinstance(item["intervals"], list) or not item["intervals"]:
+                raise ValueError("legal validity intervals must be a non-empty array")
+            for interval in item["intervals"]:
+                keys_within(interval, ["from", "until", "legalForce", "application", "boundaryKind", "evidenceIds"],
+                            ["condition"])
+                start = date(interval["from"])
+                if interval["until"] is not None and date(interval["until"]) <= start:
+                    raise ValueError("legal validity interval must have a positive duration")
+                choice(interval["legalForce"], ["IN_FORCE","FUTURE","REPEALED","EXPIRED","ANNULLED","SUSPENDED","UNKNOWN"])
+                choice(interval["application"], ["APPLICABLE","NOT_APPLICABLE","UNKNOWN"])
+                choice(interval["boundaryKind"], ["PUBLICATION","COMMENCEMENT","APPLICATION","PARTIAL_COMMENCEMENT","AMENDMENT","REPEAL","EXPIRATION","TRANSITION_START","TRANSITION_END","SUSPENSION","RESUMPTION","CONDITIONAL_COMMENCEMENT","HISTORICAL_VERSION"])
+                refs(interval["evidenceIds"], 1)
+                if "condition" in interval:
+                    text(interval["condition"])
+                    if interval["application"] != "UNKNOWN":
+                        raise ValueError("unresolved commencement/transition condition requires UNKNOWN application")
+                if interval["legalForce"] != "IN_FORCE" and interval["application"] == "APPLICABLE":
+                    raise ValueError("legal force does not support unconditional application")
     if "relationships" in proposal:
         if not isinstance(proposal["relationships"], list):
             raise ValueError("relationships must be an array")

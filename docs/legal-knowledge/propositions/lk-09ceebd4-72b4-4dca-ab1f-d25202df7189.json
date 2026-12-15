@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-09ceebd4-72b4-4dca-ab1f-d25202df7189",
+  "kind": "deadline",
+  "title": "Employer: keeps the statements on facts recorded in the register of facts by third parties for five years from the day the worker had them recorded (Code art. I.3-3, § 1, last paragraph)",
+  "jurisdiction": "BE",
+  "regulatoryIds": [
+    "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
+    "REG-5a30188b-8bc3-42d2-917c-918d4c67b5fd"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-c3c119bf2613f85f5adfefef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever wiens werknemers bij de uitvoering van hun werk in contact komen met andere personen op de arbeidsplaats, houdt bij de risicoanalyse bedoeld in artikel I.3-1 en het bepalen van de preventiemaatregelen rekening met dit specifieke element."
+    },
+    {
+      "id": "e2",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-c3c119bf2613f85f5adfefef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever bewaart de verklaringen inzake de feiten die in het register zijn opgenomen gedurende vijf jaren te rekenen vanaf de dag dat de werknemer deze verklaringen heeft laten optekenen."
+    },
+    {
+      "id": "e3",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-c3c119bf2613f85f5adfefef",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "gedurende vijf jaren"
+    }
+  ],
+  "actor": {
+    "text": "The employer whose workers come into contact with other persons at the workplace and whose workers' statements are recorded in the register of facts by third parties.",
+    "evidenceIds": ["e1", "e2"]
+  },
+  "action": {
+    "text": "Keeps the statements on the facts recorded in the register.",
+    "evidenceIds": ["e2"]
+  },
+  "conditions": [],
+  "exceptions": [],
+  "timing": [
+    {
+      "text": "Five years, counted from the day the worker had the statements recorded.",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "quantities": [
+    {
+      "text": "Retention: five years.",
+      "evidenceIds": ["e3"]
+    }
+  ],
+  "limitations": [
+    "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 15 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-word.",
+    "Split in LR5 from lk-d44e6428-d6b7-4fca-acab-6d77cfe46e03; passage: p-c3c119bf2613f85f5adfefef (art. I.3-3, § 1).",
+    "The Code sets a minimum keeping period but no destruction duty after five years; whether the statements must then be erased follows from data-protection law, not researched here.",
+    "Not triggered: no statements were recorded.",
+    "For Flie: the register is kept by the confidential person or adviser, not by the employer's ordinary systems; if a company ever chose to keep it in Flie, access, anonymity and retention would need dedicated controls. This record does not recommend that.",
+    "LR5 improvement 2026-12-15 (run-lr5-opus-w5-6966-imp): split from the compound record lk-d44e6428-d6b7-4fca-acab-6d77cfe46e03; one of two blind Opus initial reviews (run-lr5-opus-w5-6966-a and -b, package lp-69667dde4af361e4767cb279) found that it joined duties of different actors (the employer's account in the risk analysis, the keeping of the register by the confidential person or psychosocial adviser, and the employer's five-year retention) (ATOMICITY, MAJOR); the other asked for quotes of the fallback keeper and of the statement content (EVIDENCE, MINOR). Quotations re-checked against the archived text. The original keeps its text and history.",
+    "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "authorityType": "LEGISLATION",
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-d44e6428-d6b7-4fca-acab-6d77cfe46e03",
+      "evidenceIds": ["e2"],
+      "note": "Atomic successor: the employer's five-year retention of the recorded statements."
+    }
+  ],
+  "review": null
+}
