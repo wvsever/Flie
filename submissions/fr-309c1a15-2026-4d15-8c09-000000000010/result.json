@@ -1,0 +1,233 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8acb7ca8dd965353c9e12a57",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-issue309-clp-20261215"
+  },
+  "baseCommit": "667f9aa235e4e9f6b9622ad6f0f6811181c5029f",
+  "startedAt": "2026-12-15T14:20:00Z",
+  "completedAt": "2026-12-15T14:25:00Z",
+  "assigned": [
+    "lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2",
+    "lk-b978e51c-f23d-4199-bcf7-c4f867cdab92"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-ae236b05-4d5a-4a56-b8d4-f2af1d3641c2",
+      "inputSha256": "c8ebfc935251140b061520b3bfdf4b5ba8473266cdbdb0c132bcb9cc327de1bb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex VIII A 2.1, 2.2, 2.2bis and 3.1 restrict UFI presentation to notification scope; ordinary professional end-use is not placing on the market as a notification submitter. The original unconditional conditions omit exemptions and the separate bespoke-paint alternative under Article 25(8).",
+          "proposedCorrection": "Bind scope, excluded mixtures, ordinary end-user boundary and bespoke-paint option to the reviewed original passages; preserve the distinction between professional and industrial uses.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "A 5.2 accurately specifies format, but the actionable placement must preserve A 5.3 alternatives: inner packaging, outer packaging where inner shape/size prevents marking, SDS or applicable Article 29(3) copy for unpackaged mixtures, and SDS option for packaged mixtures supplied for industrial sites. Article 25(7), 29(4bis) confirm this relationship.",
+          "proposedCorrection": "Keep the exact A 5.2 wording and add bounded A 5.3 alternatives with Article 25(7) and Article 29(3)/(4bis) context.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Both amendment originals are now archived and read. Regulation 2024/2865 Art. 1(24)(b),(d) and Annex IV apply from 1 January 2027 per 2025/2439 Art. 1(b); Art. 45(1ter) covers importers/downstream users and 1quater adds conditional onward cross-border distribution, rebranding or relabelling, except demonstrated prior receipt of the same information. Art. 1(e) permits specified early classification/labelling/packaging through 31 December 2026; it is not a blanket early notification duty. Annex IV adds emergency-response-relevant submission updates, not a universal new UFI trigger.",
+          "proposedCorrection": "Bind exact archive passages and distinguish the operative current actor scope from the future conditional distributor scope and bounded early option. Do not treat 2028 cohort or publication date as the application date.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-99796f89d9645b00f7d54345",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb3ba1487dcce670beb8c29f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56d8365323c9ccec7e27dc9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e3dfd11e100fe82dab3ff41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a02a2746f02d8be13946bee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f11788dd8c44567c7244e4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f62411c3a343332d03ac7104",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-347b5334483bb7e669e87931",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-279884ece5e3436328e9c37d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44aac83212310cbe76722f93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Non-blind supplemental source-bound reassessment of the unchanged original digest after #348. Prior rejection and findings preserved; original was not authored by this session. Reviewed the exact scoped UFI clauses, cross-references and new amending acts; mechanical context's inherited Article 62 label is not operative. Uniqueness across corpus remains UNKNOWN; no exhaustive wider CLP legal review, no new PASS or readiness release."
+    },
+    {
+      "propositionId": "lk-b978e51c-f23d-4199-bcf7-c4f867cdab92",
+      "inputSha256": "887cfbe0c6b9fd8626e3e9188b4f2c133e3696248b507d5b9940b6a8c8a87540",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex VIII A 2.1, 2.2, 2.2bis and 3.1 limit creation to qualifying market actors and health/physical hazardous mixtures, excluding specified research and sole hazard categories. Bespoke paint may opt out under A 2.2bis subject to Article 25(8); that article requires component UFIs above 0.1% and concentrations above 5% for the specified mixtures. No general end-user duty.",
+          "proposedCorrection": "Bind scope, excluded mixtures, ordinary end-user boundary and bespoke-paint option to the reviewed original passages; preserve the distinction between professional and industrial uses.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The initial creation claim is accurate but cannot stand as the complete lifecycle: A 5.1 refers to qualifying composition changes in B 4.1 fourth indent and its second paragraph (standard formula/SDS alternatives); grouped fragrance changes and already-notified interchangeable component exceptions apply. Other B 4.1 updates do not automatically require a new UFI.",
+          "proposedCorrection": "Keep initial creation atomic; cross-reference verified new-UFI triggers and exceptions after checking existing coverage, without merging every notification-update trigger into the creation duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Both amendment originals are now archived and read. Regulation 2024/2865 Art. 1(24)(b),(d) and Annex IV apply from 1 January 2027 per 2025/2439 Art. 1(b); Art. 45(1ter) covers importers/downstream users and 1quater adds conditional onward cross-border distribution, rebranding or relabelling, except demonstrated prior receipt of the same information. Art. 1(e) permits specified early classification/labelling/packaging through 31 December 2026; it is not a blanket early notification duty. Annex IV adds emergency-response-relevant submission updates, not a universal new UFI trigger.",
+          "proposedCorrection": "Bind exact archive passages and distinguish the operative current actor scope from the future conditional distributor scope and bounded early option. Do not treat 2028 cohort or publication date as the application date.",
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-99796f89d9645b00f7d54345",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb3ba1487dcce670beb8c29f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56d8365323c9ccec7e27dc9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e3dfd11e100fe82dab3ff41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a02a2746f02d8be13946bee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f11788dd8c44567c7244e4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c820443c607e016e306e9c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f62411c3a343332d03ac7104",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-347b5334483bb7e669e87931",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-279884ece5e3436328e9c37d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44aac83212310cbe76722f93",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa2edba3454e27b076a45e53",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "notes": "Non-blind supplemental source-bound reassessment of the unchanged original digest after #348. Prior rejection and findings preserved; original was not authored by this session. Reviewed the exact scoped UFI clauses, cross-references and new amending acts; mechanical context's inherited Article 62 label is not operative. Uniqueness across corpus remains UNKNOWN; no exhaustive wider CLP legal review, no new PASS or readiness release."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 667f9aa235e4e9f6b9622ad6f0f6811181c5029f",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 667f9aa235e4e9f6b9622ad6f0f6811181c5029f",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.4
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-clp-regulation-1272-2008",
+      "sourceSha256": "7cfd944454ce40753febb7f30a870d0fb631b134a28f390ae042d099d996800d"
+    },
+    {
+      "sourceId": "eu-clp-amending-regulation-2024-2865",
+      "sourceSha256": "513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20"
+    },
+    {
+      "sourceId": "eu-clp-application-dates-regulation-2025-2439",
+      "sourceSha256": "20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b"
+    }
+  ],
+  "notes": "Non-blind supplemental LR7-C/D reassessment scoped to two original rejected UFI records, after archived primary-source acquisition #348. Prior assessment history preserved. This review supplies six material findings; no proposition correction or approval."
+}
