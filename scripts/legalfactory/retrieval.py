@@ -92,7 +92,14 @@ def _negatives(root, record, as_of):
     """Negative dimension values stated by any current assessment dated on or before the as-of date."""
     out = []
     for entry in record["assessments"]:
-        if entry["staleReasons"]:
+        # Temporal uncertainty is not evidence that an adverse conclusion
+        # on the unchanged revision has been resolved. Preserve these
+        # restrictions until a separate, evidence-backed resolution exists.
+        temporal = entry.get("temporalValidity", {})
+        reasons = set(entry["staleReasons"])
+        if reasons - set(temporal.get("reasons", [])):
+            continue
+        if temporal.get("reviewCompletedOn", entry["asOf"]) > as_of:
             continue
         a = json.loads((pathlib.Path(root) / quality.ASSESSMENTS / f"{entry['id']}.json").read_bytes())
         if a["asOf"] > as_of:
