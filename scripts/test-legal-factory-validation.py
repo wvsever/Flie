@@ -543,19 +543,34 @@ class WorkflowTest(unittest.TestCase):
     def test_request_workflow_lanes_and_concurrency(self):
         wf = self.load("legal-factory-requests.yml")
         jobs = wf["jobs"]
-        serialized, read_only = jobs["execute"], jobs["read-only"]
+        serialized, read_only = jobs["execute"], jobs["route"]
+        self.assertNotIn("read-only", jobs)
         self.assertEqual(serialized["concurrency"], {"group": "legal-factory-requests", "cancel-in-progress": False})
         self.assertIn("${{ github.ref }}", read_only["concurrency"]["group"])
         self.assertFalse(read_only["concurrency"]["cancel-in-progress"])
         self.assertNotIn("concurrency", wf)
+        self.assertEqual(serialized["needs"], "route")
+        self.assertIn("needs.route.result != 'success'", serialized["if"])
+        self.assertIn("needs.route.outputs.serialized != '0'", serialized["if"])
+        self.assertIn("github.event_name != 'push'", serialized["if"])
+        self.assertIn("!cancelled()", serialized["if"])
         for job in (serialized, read_only):
             checkout = job["steps"][0]
             self.assertEqual(checkout["with"]["ref"], "${{ github.event.repository.default_branch }}")
             self.assertEqual(checkout["with"]["filter"], "blob:none")
-        text = json.dumps(read_only)
-        self.assertIn("--lane read-only", text)
-        self.assertNotIn("sweep", text)
+            self.assertEqual(sum("actions/checkout@" in step.get("uses", "") for step in job["steps"]), 1)
+        pending = next(step for step in read_only["steps"] if step.get("id") == "pending")
+        self.assertTrue(pending["continue-on-error"])
+        self.assertIn('pending --branch "$REQUEST_BRANCH"', pending["run"])
+        self.assertIn("steps.pending.outcome == 'success'", read_only["outputs"]["serialized"])
+        self.assertIn("'unknown'", read_only["outputs"]["serialized"])
+        process = next(step for step in read_only["steps"] if "--lane read-only" in step.get("run", ""))
+        self.assertIn("steps.pending.outcome != 'success'", process["if"])
+        self.assertIn("steps.pending.outputs.read_only != '0'", process["if"])
+        self.assertIn('process --branch "$REQUEST_BRANCH"', process["run"])
+        self.assertNotIn("sweep", json.dumps(read_only))
         self.assertIn("--lane serialized", json.dumps(serialized))
+        self.assertIn("sweep --first", json.dumps(serialized))
 
     def test_lr7_pipeline_is_one_workflow(self):
         names = {p.name for p in (HERE.parent / ".github/workflows").glob("*.yml")}
