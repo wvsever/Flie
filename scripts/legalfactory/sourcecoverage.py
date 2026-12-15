@@ -35,7 +35,7 @@ def instrument(row):
         return None
     u = urlsplit(row.get("url") or "")
     host, path = u.hostname or "", u.path
-    if host in {"www.ejustice.just.fgov.be", "ejustice.just.fgov.be", "www.ejustice.just.fgov.be"}:
+    if host in {"www.ejustice.just.fgov.be", "ejustice.just.fgov.be"}:
         m = re.search(r"/eli/[^/]+/\d{4}/\d{2}/\d{2}/(\d{4}[A-Za-z0-9]\d{5})(?:/|$)", path)
         if m:
             return "BE:NUMAC:" + m[1].upper()
@@ -90,7 +90,8 @@ def build(root, projection, *, source_manifest=None, raw=None, entries=None, cac
     digests = {pid: r["propositionDigest"] for pid, r in rows.items()}
     if set(raw) != set(rows):
         raise ValueError("coverage input must match the LR7 proposition cohort")
-    if projection.get("corpusDigest") and projection["corpusDigest"] != queue.sha(sorted(digests.items())):
+    if projection.get("corpusDigest") and (projection["corpusDigest"] != queue.sha(sorted(digests.items())) or
+            any(queue.review_module().proposition_digest(raw[pid]) != digest for pid, digest in digests.items())):
         raise ValueError("projection corpus binding mismatch")
     if entries is None:
         entries, errors = rejection_inventory._load_results(root)
@@ -113,11 +114,10 @@ def build(root, projection, *, source_manifest=None, raw=None, entries=None, cac
                     for sid, digest in snapshot.items():
                         if digest and digest == register.get(sid, {}).get("sha256"):
                             observed[sid].add(p["passageId"])
-            if item.get("disposition") == "CONFLICT":
-                conflicts.add(pid)
             for label in item.get("unreadSources", []):
                 blocked.add(pid)
-                unresolved[("unresolvedName", label)]["propositions"].add(pid)
+                key = ("sourceId", label) if label in listed else ("unresolvedName", label)
+                unresolved[key]["propositions"].add(pid)
             for f in item["findings"]:
                 if f["resolution"] != "OPEN" or f["severity"] not in protocol.BLOCKING:
                     continue
@@ -154,9 +154,16 @@ def build(root, projection, *, source_manifest=None, raw=None, entries=None, cac
                 if typ in {"EXCEPTION_TO", "DEFINES", "AMENDS", "IMPLEMENTS"}:
                     reverse[pid].add(target)
     missing_links = set()
+    unresolved_refs = collections.defaultdict(set)
     evidence_refs = set()
     primary = {}
     for pid, p in raw.items():
+        for ref in p.get("unresolvedReferences", []):
+            typ, label = ref["type"], ref["citation"]
+            if typ in graph.DEPENDENCY:
+                unresolved_refs[typ].add((pid, ref.get("sourceId", ""), label))
+                key = ("sourceId", ref["sourceId"]) if ref.get("sourceId") else ("unresolvedName", label)
+                unresolved[key]["propositions"].add(pid)
         ev = p.get("evidence", [])
         valid_primary = False
         for e in ev:
@@ -176,13 +183,15 @@ def build(root, projection, *, source_manifest=None, raw=None, entries=None, cac
                         r["dimensions"]["evidenceCompleteness"] in {"MISSING", "PARTIAL", "CONTRADICTORY"}
                         else None)
         if r["dimensions"]["evidenceCompleteness"] == "CONTRADICTORY" or any(
-                c["dimension"] in {"evidenceCompleteness", "legalForce"} for c in r["conflicts"]):
+                c["dimension"] in {"evidenceCompleteness", "legalForce"} and c.get("reason") == "DISAGREEMENT" for c in r["conflicts"]):
             conflicts.add(pid)
     all_edges = set().union(*edges.values()) if edges else set()
     relevant = {pid for pid, r in rows.items() if r["productRelevance"].get("construction") in RELEVANT}
-    def edge_coverage(pairs):
-        return states((False if b not in raw else True if rows[b]["graphValidation"] == "PASS" else None
-                       for a, b in pairs), "Recorded proposition relationship pairs of the specified type; not undiscovered instruments")
+    def edge_coverage(pairs, gaps):
+        outcomes = [False if b not in raw else True if rows[b]["graphValidation"] == "PASS" else None
+                    for a, b in pairs]
+        return states(outcomes + [False] * len(gaps),
+                      "Recorded proposition relationship pairs plus explicit unresolved references; not undiscovered instruments")
     def force(pid):
         return True if rows[pid]["dimensions"]["legalForce"] != "UNKNOWN" else None
     def temporal(pid):
@@ -214,7 +223,6 @@ def build(root, projection, *, source_manifest=None, raw=None, entries=None, cac
                for (k, s), v in unresolved.items()]
     ranking.sort(key=lambda r: (-r["constructionPropositions"], -r["materialFindings"],
                                 -len(r["potentiallyAffectedPropositionIds"]), r["identityKind"], r["source"]))
-    n = len(sources)
     legislation = [s for s in sources.values() if s["authority"] in {"LEGISLATION", "CAO"}]
     reviewed_count = sum(s["reviewedPassages"] for s in sources.values())
     passages = sum(s["passages"] for s in sources.values())
@@ -235,9 +243,11 @@ def build(root, projection, *, source_manifest=None, raw=None, entries=None, cac
                                                 for s in sources.values()), "Registered source rows"),
                 "passageReview": metric(reviewed_count, passages - reviewed_count, 0, "Indexed passages with matching source digest"),
                 "primaryEvidence": cohort(rows)["primaryEvidence"],
-                "propositionDependencies": edge_coverage(all_edges),
-                "knownAmendmentLinks": edge_coverage(edges["AMENDS"]),
-                "knownImplementingLinks": edge_coverage(edges["IMPLEMENTS"]),
+                "propositionDependencies": edge_coverage(all_edges, set().union(*unresolved_refs.values()) if unresolved_refs else set()),
+                "sourceDependencyBindings": metric(len(evidence_refs)-len(missing_links), len(missing_links), 0,
+                                                   "Distinct proposition/source/version evidence bindings"),
+                "knownAmendmentLinks": edge_coverage(edges["AMENDS"], unresolved_refs["AMENDS"]),
+                "knownImplementingLinks": edge_coverage(edges["IMPLEMENTS"], unresolved_refs["IMPLEMENTS"]),
                 "verifiedLegalForce": cohort(rows)["verifiedLegalForce"],
                 "crossDateTemporalValidity": cohort(rows)["crossDateTemporalValidity"],
                 "missingSourceBindings": metric(len(missing_links), len(evidence_refs)-len(missing_links), 0,
@@ -247,9 +257,11 @@ def build(root, projection, *, source_manifest=None, raw=None, entries=None, cac
             },
             "amendmentChainCompleteness": "UNKNOWN", "implementingLegislationCompleteness": "UNKNOWN",
             "missingPropositionTargets": sorted({b for a,b in all_edges if b not in raw}),
+            "unresolvedReferences": {k: [list(v) for v in sorted(values)] for k, values in sorted(unresolved_refs.items())},
             "missingSourceBindings": [list(x) for x in sorted(missing_links)],
             "sourceBlockedPropositionIds": sorted(blocked), "conflictPropositionIds": sorted(conflicts),
             "construction": cohort(relevant),
+            "constructionRelevanceCoverage": states((None if r["productRelevance"].get("construction", "UNKNOWN") == "UNKNOWN" else True for r in rows.values()), "All recorded propositions"),
             "constructionRelevanceUnknown": sum(r["productRelevance"].get("construction", "UNKNOWN") == "UNKNOWN" for r in rows.values()),
             "historical": cohort({p for p,r in rows.items() if r["lifecycle"] == "HISTORICAL" or
                                     r["dimensions"]["legalForce"] in {"REPEALED", "EXPIRED", "ANNULLED"}}),
