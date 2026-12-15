@@ -1134,6 +1134,306 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '2ebfa353b8194c7a03149feb19e482822ed508c3a3f0349ae41e22cfffa81591',
   },
   {
+    id: 'pc124-cao-2015-11-19-union-delegation-binding-royal-decree-2016-11-06',
+    title:
+      'Royal decree of 6 November 2016 making binding the PC 124 agreement of 19 November 2015 on the statute of the union delegation (131215/CO/124), Gazette of 12 December 2016 (numac 2016204087, excerpt: PDF pages 37 to 49)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2016/12/12_2.pdf#Page37',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '4c7131a012c8b81951a152271c7202a3f872b3ed03a832ec1eec7a55f3038eb5',
+      pages: '37-49',
+    },
+    ext: 'pdf',
+    sha256: 'a5528f1a4f6270a7499d7c1af1b5f01d2fcd9098ebf2a8e8dde962ca6ca415be',
+  },
+  {
+    id: 'pc124-cao-2016-03-10-humanisation-of-work-binding-royal-decree-2017-05-02',
+    title:
+      'Royal decree of 2 May 2017 making binding the PC 124 agreement of 10 March 2016 on humanisation of work (133006/CO/124), Gazette of 18 May 2017 (numac 2017200093, excerpt: PDF pages 57 to 63)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2017/05/18_1.pdf#Page57',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '0c2c588729befced7367f9b8cf481279e16b1ad90fc6e918bd97d462e4af9d92',
+      pages: '57-63',
+    },
+    ext: 'pdf',
+    sha256: 'ff7509e4ca95ad3337c388208682f4d7c20d38057cfce7f606756dca4e7102f6',
+  },
+  {
+    id: 'pc124-cao-2017-11-09-humanisation-of-work-amendment-binding-royal-decree-2018-06-13',
+    title:
+      'Royal decree of 13 June 2018 making binding the PC 124 agreement of 9 November 2017 amending the agreement of 10 March 2016 on humanisation of work (142851/CO/124), Gazette of 5 July 2018 (numac 2018202360, excerpt: PDF pages 30 to 31)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2018/07/05_1.pdf#Page30',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: 'af75435c72ce4b8a5711d24e17e301b78b72a15c6c8fc9c7af77be6a9d103ff7',
+      pages: '30-31',
+    },
+    ext: 'pdf',
+    sha256: 'ce348b700d73cc2a88656fe290f5f24e0afe01d253d5bbe7231feb75fc1c4fa2',
+  },
+  {
+    id: 'pc124-cao-2019-09-30-site-communication-binding-royal-decree-2020-02-04',
+    title:
+      'Royal decree of 4 February 2020 making binding the PC 124 agreement of 30 September 2019 on communication on the construction site (155208/CO/124), Gazette of 19 February 2020 (numac 2020200341, excerpt: PDF pages 15 to 16)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2020/02/19_1.pdf#Page15',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '608c7259ae09475fc0d8360b77e54dff68d7ee4ef5bb658cb2ca9357b41328f9',
+      pages: '15-16',
+    },
+    ext: 'pdf',
+    sha256: '32281d36c34d252de11f05126381c08c1a4c15e657886c70c0a429a4f0a55914',
+  },
+  {
+    id: 'pc124-cao-2022-11-17-training-plans-binding-royal-decree-2023-04-18',
+    title:
+      'Royal decree of 18 April 2023 making binding the PC 124 agreement of 17 November 2022 on training plans under the Act of 3 October 2022 on various labour provisions (176761/CO/124), Gazette of 30 May 2023 (numac 2023201617, excerpt: PDF pages 45 to 47)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2023/05/30_1.pdf#Page45',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: 'bb3129bde1c4ab7951daf622bb29c508bff44cea6a6a162b89f400c9e98780d6',
+      pages: '45-47',
+    },
+    ext: 'pdf',
+    sha256: '417621e24e6e0b4ceb86ef81022e970c1243386905012dc961bc1b3ae34e4ae3',
+  },
+  {
+    id: 'pc124-cao-2023-01-12-pension-organiser-statutes-binding-royal-decree-2023-07-21',
+    title:
+      'Royal decree of 21 July 2023 making binding the PC 124 agreement of 12 January 2023 on the statutes of the multi-sector organiser of the sector supplementary pension schemes (178049/CO/124), Gazette of 10 August 2023 (numac 2023203694, excerpt: PDF pages 16 to 26)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2023/08/10_1.pdf#Page16',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '2864222e933770f79e1091eded688d866b4b5b3d0ba4e1d25fb93f122eb9c040',
+      pages: '16-26',
+    },
+    ext: 'pdf',
+    sha256: '71ad1939fd50f14116ff1ac24085baef489e48f2d1f20d5f63afa69283c7b00b',
+  },
+  {
+    id: 'pc124-cao-2023-01-12-pension-solidarity-regulations-binding-royal-decree-2023-06-15',
+    title:
+      'Royal decree of 15 June 2023 making binding the PC 124 agreement of 12 January 2023 on the pension regulation and the solidarity regulation (178050/CO/124), Gazette of 8 September 2023 (numac 2023020076, excerpt: PDF pages 46 to 68)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2023/09/08_1.pdf#Page46',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '6a182843be5019018081b745c4b57ca49c83fe8b89f374400f4e4f8c9881f479',
+      pages: '46-68',
+    },
+    ext: 'pdf',
+    sha256: '25c024744dc5ec454a094f769668bba39848927cde598c352de3f62691eb9bf8',
+  },
+  {
+    id: 'pc124-cao-2023-04-20-incapacity-wage-equalisation-binding-royal-decree-2023-07-21',
+    title:
+      'Royal decree of 21 July 2023 making binding the PC 124 agreement of 20 April 2023 on equalisation for some employers of the amounts owed to workers in incapacity from illness or an ordinary accident (179607/CO/124), Gazette of 10 August 2023 (numac 2023203702, excerpt: PDF pages 56 to 59)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2023/08/10_1.pdf#Page56',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '2864222e933770f79e1091eded688d866b4b5b3d0ba4e1d25fb93f122eb9c040',
+      pages: '56-59',
+    },
+    ext: 'pdf',
+    sha256: '3f94e6b36d86ce872f38bcac7562fbe7c19603cb29181d06ba16da0cd715e302',
+  },
+  {
+    id: 'pc124-cao-2023-04-20-pension-regulation-amendment-binding-royal-decree-2023-07-31',
+    title:
+      'Royal decree of 31 July 2023 making binding the PC 124 agreement of 20 April 2023 amending the pension regulation (179608/CO/124), Gazette of 25 August 2023 (numac 2023203704, excerpt: PDF pages 285 to 286)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2023/08/25_1.pdf#Page285',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '3a27d242eb9a9b93767eb4733d5548d7bda6f2f5c39bf3e21e20ae45ce338b68',
+      pages: '285-286',
+    },
+    ext: 'pdf',
+    sha256: '92a9764dcb44c8d7898c485fcdbd7d980282844465186224080528f19ce170f5',
+  },
+  {
+    id: 'pc124-cao-2023-06-26-time-credit-motive-binding-royal-decree-2023-12-25',
+    title:
+      'Royal decree of 25 December 2023 making binding the PC 124 agreement of 26 June 2023 on time credit with a reason (181695/CO/124), Gazette of 23 January 2024 (numac 2023206543, excerpt: PDF pages 100 to 102)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2024/01/23_1.pdf#Page100',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '2b570ab50a476c91e32910dd9a023838bcdd8cdf6f12eb645ebb43929c1112f3',
+      pages: '100-102',
+    },
+    ext: 'pdf',
+    sha256: 'e4b5088f752656c9c64de478953136be161d8b454867ada433eeced70c36fa46',
+  },
+  {
+    id: 'pc124-cao-2023-06-26-seniority-leave-binding-royal-decree-2024-05-16',
+    title:
+      'Royal decree of 16 May 2024 making binding the PC 124 agreement of 26 June 2023 on seniority leave (181714/CO/124), Gazette of 6 June 2024 (numac 2024202500, excerpt: PDF pages 103 to 104)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2024/06/06_1.pdf#Page103',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '78e91fcfda1f6806befb3fbc9838028e130e183a8d68e21d0f9c2141318c126b',
+      pages: '103-104',
+    },
+    ext: 'pdf',
+    sha256: 'b19e8530b368979086355217d33c1107e5c9fb33e0f8172e3a1b3c5fda974519',
+  },
+  {
+    id: 'pc124-cao-2023-10-12-adapted-availability-exemption-binding-royal-decree-2024-03-24',
+    title:
+      'Royal decree of 24 March 2024 making binding the PC 124 agreement of 12 October 2023 on exemption from the duty of adapted availability 2025-2026 (183494/CO/124), Gazette of 19 April 2024 (numac 2024201179, excerpt: PDF pages 55 to 56)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2024/04/19_1.pdf#Page55',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '39b5d91db8dbc191d988956a90c799a2b88beac425594cd3ad9d76a43d6f5ce2',
+      pages: '55-56',
+    },
+    ext: 'pdf',
+    sha256: '03df1b188155242f365aad09ec314a38bf576c5eb7d9ef94f003eb5156f2225b',
+  },
+  {
+    id: 'pc124-cao-2023-09-14-promotion-allowance-binding-royal-decree-2024-03-26',
+    title:
+      'Royal decree of 26 March 2024 making binding the PC 124 agreement of 14 September 2023 on a promotion allowance for the construction industry (183495/CO/124), Gazette of 2 May 2024 (numac 2024201441, excerpt: PDF pages 32 to 36)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2024/05/02_1.pdf#Page32',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '4a89f7b21c5769ade43d62ec2704f09a271a08b08c02dd4d20507b814fe3ca94',
+      pages: '32-36',
+    },
+    ext: 'pdf',
+    sha256: 'c7a015fb78e76bb0bedd0166771450e0ed6adf4b938be0336e624e36b46ab20b',
+  },
+  {
+    id: 'pc124-cao-2023-09-14-sector-outplacement-binding-royal-decree-2024-09-01',
+    title:
+      'Royal decree of 1 September 2024 making binding the PC 124 agreement of 14 September 2023 on sector outplacement (183902/CO/124), Gazette of 9 October 2024 (numac 2024204013, excerpt: PDF pages 29 to 35)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2024/10/09_1.pdf#Page29',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '880e9f0b763c27ca7ce218063363724e59531d63d60581747d7afc9ff1345976',
+      pages: '29-35',
+    },
+    ext: 'pdf',
+    sha256: '4fef504ba1eabb8f1e273ccd7c7c95fccc73149eecf038f12d32ed7845cf368d',
+  },
+  {
+    id: 'pc124-cao-2024-11-14-pension-transition-amendment-binding-royal-decree-2025-04-27',
+    title:
+      'Royal decree of 27 April 2025 making binding the PC 124 agreement of 14 November 2024 amending the agreement of 16 November 2006 on a transitional pension scheme for construction workers (190882/CO/124), Gazette of 15 May 2025 (numac 2025200286, excerpt: PDF pages 11 to 12)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2025/05/15_2.pdf#Page11',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '41e4255d598827d798df41d49619cd6589da9861f817c64b40ccbd07567f31ff',
+      pages: '11-12',
+    },
+    ext: 'pdf',
+    sha256: 'bd91a775aec2227bf97e7d2481083e0e4a3bac632ffb340fe446dd74b692aec2',
+  },
+  {
+    id: 'pc124-cao-2025-04-24-programme-act-2021-art-147-binding-royal-decree-2025-08-29',
+    title:
+      'Royal decree of 29 August 2025 making binding the PC 124 agreement of 24 April 2025 implementing art. 147 of the Programme Act of 27 December 2021 (193282/CO/124), Gazette of 17 September 2025 (numac 2025202175, excerpt: PDF pages 46 to 48)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2025/09/17_1.pdf#Page46',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: 'b090a88652aa99f4bcbddfdb391456c5f5efc16f9c4ff3651568119b99779c31',
+      pages: '46-48',
+    },
+    ext: 'pdf',
+    sha256: '2826137bc41b74845e8e36f77d1a3c68f5a9d51bccf20bed12f32b54ef69f102',
+  },
+  {
+    id: 'pc124-cao-2025-11-13-constructiv-quarterly-contribution-binding-royal-decree-2026-03-05',
+    title:
+      'Royal decree of 5 March 2026 making binding the PC 124 agreement of 13 November 2025 on the quarterly lump-sum contribution to the Constructiv subsistence fund (196608/CO/124), Gazette of 20 March 2026 (numac 2026000721, excerpt: PDF pages 11 to 13)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2026/03/20_1.pdf#Page11',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: 'b73ac055e457c6761ed4d27acd2a588bc443cbaf731b195ab61d63b29bcd32e6',
+      pages: '11-13',
+    },
+    ext: 'pdf',
+    sha256: 'c44775818ab9e98f52d54d035e73d675b8c043c335052f8e82ab7aedd4094b4b',
+  },
+  {
+    id: 'pc124-cao-2025-12-18-landing-jobs-binding-royal-decree-2026-05-25',
+    title:
+      'Royal decree of 25 May 2026 making binding the PC 124 agreement of 18 December 2025 on landing jobs (197116/CO/124), Gazette of 9 June 2026 (numac 2026200769, excerpt: PDF pages 35 to 36)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2026/06/09_1.pdf#Page35',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: 'be0d5eed738cf7c5094aacfbd408db7658247ef83cb77ed06b6ebbfb608e7158',
+      pages: '35-36',
+    },
+    ext: 'pdf',
+    sha256: '90c64d3ee8da52f48255f262113346f02f1fe37cf73b0ea0d44df16814d0a3b3',
+  },
+  {
+    id: 'pc124-cao-2025-12-11-older-workers-constructiv-allowance-binding-royal-decree-2026-07-12',
+    title:
+      'Royal decree of 12 July 2026 making binding the PC 124 agreement of 11 December 2025 on a supplementary allowance for certain older workers paid by Constructiv (197250/CO/124), Gazette of 24 July 2026 (numac 2026003886, excerpt: PDF pages 76 to 79)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2026/07/24_1.pdf#Page76',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '44bd2b88bcb814aedfd7f4f93c21ecff8741a616604fe6af2d26d01b092ed1fa',
+      pages: '76-79',
+    },
+    ext: 'pdf',
+    sha256: '982cd68146efe4676b6b1b512420d8c4bf1fa3d19edc17a1d72138b8508813f0',
+  },
+  {
+    id: 'pc124-cao-2026-02-05-older-workers-allowance-binding-royal-decree-2026-08-31',
+    title:
+      'Royal decree of 31 August 2026 making binding the PC 124 agreement of 5 February 2026 on a supplementary allowance for certain older workers (198498/CO/124), Gazette of 30 September 2026 (numac 2026005360, excerpt: PDF pages 22 to 26)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2026/09/30_1.pdf#Page22',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '69630f0e050affc2679ca9f3271c1bd1763ec861cdf19cb68d76aa4c6b0b0882',
+      pages: '22-26',
+    },
+    ext: 'pdf',
+    sha256: '0970987cab13f1ce80458bd9a7c14cccb8acfd8aec7d8d4cff553bb25727aadd',
+  },
+  {
     id: 'pc124-cao-2025-10-28-rest-days-2026',
     title:
       'PC 124 collective agreement of 28 October 2025 amending the agreement of 10 February 2022, rest days 2026 (196413/CO/124)',
