@@ -1,0 +1,153 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-4242765753aabbcf41c73dda",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w9p96-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "150d943b568e66327745d4fe4c67fa2c8877d8db",
+  "startedAt": "2026-12-12T02:10:59Z",
+  "completedAt": "2026-12-12T02:13:46Z",
+  "assigned": [
+    "lk-109ac083-a305-425a-a366-743a8d0f4081",
+    "lk-af0174e9-e412-49cc-bb8d-41705be70fb7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-109ac083-a305-425a-a366-743a8d0f4081",
+      "inputSha256": "488043a60bc3e59d4c25c935098e2ece1d82f7a724e2360885057100e65567bc",
+      "outputSha256": "196dcf0a447856d2278a4989d1cc5922e834eae3674d7c0dd4aeaba64e5cb40a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The exceptions array is empty. Art. 337/1, para. 3 of the Programme Act (I) (p-36b798a508a2a69aa05bf051) takes family labour relations (relatives up to the third degree, legal cohabitants, and companies over 50% held by such relatives) out of the chapter, so the decree's criteria do not apply to them; art. 337/2, para. 2 adds the reverse presumption of self-employment when more than half the criteria are not met. Both are in the presumption record lk-6bb085be but a self-assessment aid built from this record alone would wrongly apply the criteria to family relationships.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e22", "e23"],
+          "proposedCorrection": "Add an exception citing art. 337/1, para. 3 (family labour relations outside the chapter) and a note on the reverse presumption of art. 337/2, para. 2, or a link to the proposition that records them.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: Programme Act art. 337/1 § 3 (p-36b798a508a2a69aa05bf051) excludes family labour relations from the whole chapter, and art. 337/2 § 2 sets the reverse presumption. Added the exclusion as an exception (e43-e45), in the actor and the Flie limitation, and the reverse presumption in the condition (e47).",
+          "resolutionEvidence": ["e43", "e44", "e45", "e47", "p-36b798a508a2a69aa05bf051"]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The decree only replaces the criteria of art. 337/2 § 1, which applies to 'de in artikel 337/1 bedoelde arbeidsrelaties'. Art. 337/1 § 3 of the Programme Act (I) of 27 December 2006 (passage p-36b798a508a2a69aa05bf051, in force 21 September 2012) excludes family labour relations from the whole chapter: relations between blood relatives and relatives by marriage up to the third degree and legal cohabitants, and relations between a company and a natural person who is such a relative of, or legally cohabits with, the person or persons holding more than 50 % of its shares. The record's actor ('parties to a labour relationship concerning one of the activities ...') and empty exceptions imply the nine construction criteria and the presumption apply to such family relationships too; a company (and Flie's proposed self-assessment aid) would wrongly apply them to, for example, a subcontracting brother or a firm owned by a parent.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e22", "e23", "e26"],
+          "proposedCorrection": "Add an exception: the decree's criteria and the art. 337/2 presumption do not apply to family labour relations as defined in art. 337/1 § 3 (relatives up to the third degree, legal cohabitants, and companies more than 50 % owned by such relatives), citing p-36b798a508a2a69aa05bf051; reflect this in the actor and the Flie limitation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against the archived art. 337/1 § 3 (in force 21 September 2012): family labour relations (relatives by blood or marriage up to the third degree, legal cohabitants, and a company whose more-than-50% shareholder(s) are so related) are outside the chapter. Added as an exception citing p-36b798a508a2a69aa05bf051 (e43-e45), reflected in the actor and the Flie limitation; formal review reset to null.",
+          "resolutionEvidence": ["e43", "e44", "e45", "p-36b798a508a2a69aa05bf051"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36b798a508a2a69aa05bf051",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5ea0ab9f4a550c0ddaf3a60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fda8de635dd50658c7f425a3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46bc135223c6fec54420a15c",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Joint-committee scope decrees of 18 May 1973, 4 March 1975, 5 July 1978 and 13 March 1985 (not archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-12: art. 337/1 § 3 family-relationship exclusion added as exception and in actor; art. 337/2 § 2 reverse presumption added to condition; formal review reset to null.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-af0174e9-e412-49cc-bb8d-41705be70fb7",
+      "inputSha256": "93ebc78f4967bc6ce88ad66de0e32e2fe780cbce6914af9651e5e562d172bf6c",
+      "outputSha256": "253958f02d22fa4dd2795fe5372337bfd30c8df9a0430724829d026517525adc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] For agency workers, the Codex on well-being at work, art. X.2-9, makes the user (not the agency, the legal employer) responsible for the measures of art. 42, para. 1, first subparagraph, 1° and 3°, and para. 2. A construction company using a pregnant or breastfeeding agency worker must itself adapt conditions or suspend the work. The record names only the employer. An existing proposition (lk-e7ed4772-a29d-407a-ae39-c8f847ed3db5) covers art. X.2-9, so this is a missing link rather than a wrong rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation and a relationship to lk-e7ed4772-a29d-407a-ae39-c8f847ed3db5: for agency workers the user takes the measures of art. 42, para. 1, first subparagraph, 1° and 3°, and para. 2 (Codex art. X.2-9); the agency remains responsible for the rest.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: Code on well-being at work art. X.2-9 (p-2b8997898c0febc1627f19c4) leaves maternity protection with the agency except the measures the user takes under art. 42 § 1 first paragraph 1° and 3° and § 2. Added to the actor and as an exception (e13) naming lk-e7ed4772-a29d-407a-ae39-c8f847ed3db5; no typed relationship because none of the allowed types fits.",
+          "resolutionEvidence": ["e13", "p-2b8997898c0febc1627f19c4"]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The record names only 'the employer'. For agency workers the Code on well-being at work, art. X.2-9, second paragraph (wellbeing-at-work-code-2017, passage p-2b8997898c0febc1627f19c4, binding royal-decree text) makes the agency responsible for maternity protection except for the measures that the USER must take under art. 42, § 1, first paragraph, 1° and 3°, and § 2 of the Labour Act. So a construction company using an agency worker must itself adapt working conditions or hours, or stop the assignment (suspension), and bear the § 2 measures, although it is not the legal employer. A user relying on this record would leave these measures to the agency.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e8"],
+          "proposedCorrection": "Add to actor or exceptions: for agency workers, the user takes the measures of art. 42, § 1, first paragraph, 1° and 3°, and § 2 (Code on well-being at work art. X.2-9, second paragraph); the agency remains responsible for the rest of maternity protection, including transfer to other work (2°). Cite p-2b8997898c0febc1627f19c4.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against the archived art. X.2-9 text: the user takes the art. 42 § 1 first paragraph 1° (adaptation) and 3° (suspension) and § 2 measures; the agency keeps the rest including transfer (2°). Added to the actor and as an exception citing p-2b8997898c0febc1627f19c4 (e13).",
+          "resolutionEvidence": ["e13", "p-2b8997898c0febc1627f19c4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-18982cf9c145b3edc33bfa04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-556855eba5bccfe33a59db75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b8997898c0febc1627f19c4",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Code on well-being at work Book X Title 5 implementing rules (not read for this record)"
+      ],
+      "notes": "LR5 improvement 2026-12-12: agency-worker allocation of Codex art. X.2-9 added to actor and as exception (user takes art. 42 § 1 first paragraph 1° and 3° and § 2 measures).",
+      "changeKind": "SUBSTANTIVE"
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

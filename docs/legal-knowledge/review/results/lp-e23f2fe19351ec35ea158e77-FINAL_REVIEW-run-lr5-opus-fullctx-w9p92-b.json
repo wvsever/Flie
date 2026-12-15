@@ -1,0 +1,750 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e23f2fe19351ec35ea158e77",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w9p92-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "41668253acfd7eeab8506ef65b47b2b8c917bc34",
+  "startedAt": "2026-12-12T02:02:53Z",
+  "completedAt": "2026-12-12T02:06:13Z",
+  "assigned": [
+    "lk-506b6c2c-6180-44c1-8489-fe60bf28ba48",
+    "lk-9dfdd19f-4997-4ef3-bb3c-a36c482b7cda",
+    "lk-a7b1bf29-4ff3-4703-aa93-8973c3d4f741",
+    "lk-b6b5e930-5159-4f3b-b24f-323ef0a41a30",
+    "lk-bac26262-b3dd-434a-90a2-6e4653da3fd2",
+    "lk-bbdec8aa-fa38-4271-9582-bb7bdac79f16",
+    "lk-cd3f6f9a-0386-47de-affa-2a8cda391dfc",
+    "lk-d1b06c8e-85b5-4cce-a905-db26938379bd",
+    "lk-d3319921-0c1f-48c2-86fe-a0f882072aff",
+    "lk-d942da52-c3f2-494c-b5a4-cb5241019c29"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-506b6c2c-6180-44c1-8489-fe60bf28ba48",
+      "inputSha256": "ebf8e2334d23da436a9f68883b8395e2d28b6020414fe9dbabcf479090378c6f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-978a8636a5bbd65fa3ba785a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4d553fb5bbca9df40fa5cb1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-251ed14753465ac73626eff0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a51072880fcf1d19696f7960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac99cfdccdfe9ea8d0499e3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b34c658e79da1f0b87cb66b1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ebf8e2334d23da436a9f68883b8395e2d28b6020414fe9dbabcf479090378c6f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies that host or are posted PC 124 workers; read against art. 5 § 1 second subparagraph of the posting Act of 5 March 2002 (in force 30 July 2020 via Act of 12 June 2020) in the archived Justel text, which matches the sheet's summary.",
+        "blind": true
+      },
+      "notes": "Matches posting Act art. 5 § 1 al. 2 (W 2020-06-12, in force 30-07-2020). Long-term postings (§ 2) not addressed by the record; not treated as material."
+    },
+    {
+      "propositionId": "lk-9dfdd19f-4997-4ef3-bb3c-a36c482b7cda",
+      "inputSha256": "3efa20ce4346250e357c36a88bae0b0e167ae4419174d084de588111eebd4a04",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The second exception says only that the foreign employer 'remains bound by further obligations in a sentence that continues beyond the passage'. The continuation is in the bundle (FR p-8ae13b3f96f9d3f73b50f4b6) and in the binding text, art. 1 § 2 as replaced by art. 2 of CAO 151099/CO/124 (pc124-cao-2019-02-14-stamps, with its erratum): the foreign employer must still respect the general Belgian statutory rules guaranteeing a full guaranteed day wage when a working day is interrupted by bad weather. A company reading the record cannot see what the residual obligation is.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e10"],
+          "proposedCorrection": "Replace the vague clause with: 'The foreign employer remains bound by the general Belgian statutory provisions guaranteeing a full guaranteed day wage when a working day is interrupted by bad weather (CAO 151099 art. 2; FR sheet p-8ae13b3f96f9d3f73b50f4b6).'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-28515294c67895ae608f94b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da8e1e632877f43541dca2b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b641a094bbf258fd4fb1f27c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4881192e1ddfe08b6ea02b3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc807e46c9af2adbd467f22a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e72561bcb6bb98560d00da61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae13b3f96f9d3f73b50f4b6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3efa20ce4346250e357c36a88bae0b0e167ae4419174d084de588111eebd4a04",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to foreign employers posting PC 124 workers to Belgian construction sites; checked against CAO 117345 art. 1 § 2 as replaced by CAO 151099 (archived).",
+        "blind": true
+      },
+      "notes": "Matches CAO 151099 art. 2 (replacing art. 1 § 2 of CAO 117345, from 1 January 2019). Minor: state the residual guaranteed-day-wage obligation."
+    },
+    {
+      "propositionId": "lk-a7b1bf29-4ff3-4703-aa93-8973c3d4f741",
+      "inputSha256": "a0f10483866f01bcc5ff7c627eb4a25758bc2894596168e256e4576c94db434c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b641a094bbf258fd4fb1f27c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4881192e1ddfe08b6ea02b3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b226cfbdc65b440951ee4527",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f1a3b53cef952a953d6d721",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e66c9dddfbcc0d09d85398a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7392e5363e176679151c7bd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae13b3f96f9d3f73b50f4b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85356479ee31cc32260bbe37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56247a2ebd751fdcb452070c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a0f10483866f01bcc5ff7c627eb4a25758bc2894596168e256e4576c94db434c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to foreign PC 124 employers invoking a comparable bonus; checked against art. 1 § 3 added by CAO 151099 art. 3 (archived).",
+        "blind": true
+      },
+      "notes": "Matches CAO 151099 art. 3 (art. 1 § 3 of CAO 117345)."
+    },
+    {
+      "propositionId": "lk-b6b5e930-5159-4f3b-b24f-323ef0a41a30",
+      "inputSha256": "cbb1a5edb811876d30878462efd17eb2631faac1c095c350167a7ec7ce742021",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 11bis of the worker categories agreement 123570/CO/124, added by art. 4 of CAO 172483/CO/124 of 20 January 2022 (pc124-cao-2022-01-20-worker-categories-amendment; in force 1 December 2021; the sheet itself lists art. 11bis as added), applies the category rules for asbestos demolition/removal workers also to workers processing and removing weakly bound asbestos waste. The exception naming only 'asbestos demolition and removal workers' for the reduced three-year period therefore omits that group.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e7"],
+          "proposedCorrection": "Add to the exception: 'By art. 11bis (added by CAO of 20 January 2022, 172483/CO/124, from 1 December 2021) the same applies to workers processing and removing weakly bound asbestos waste.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e2e1a4df97b6e1e79fd13dcd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37a6eca33d8a2caebf6c1505",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f73262305b26d2200fdbdbfb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb52ed739533b96a3b4e5b74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d97cf598863e8beab37bc425",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-854acaa8eb7e66ad09e29083",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7afe4c5e8938c34a84e75191",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2fe3b97ca0dd7a2b28417be9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cbb1a5edb811876d30878462efd17eb2631faac1c095c350167a7ec7ce742021",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Classification of PC 124 blue-collar workers by Belgian construction employers; checked against arts. 7 and 8 of the archived CAO 123570 and its 2019, 2020 and 2022 amendments.",
+        "blind": true
+      },
+      "notes": "Arts. 7-8 match CAO 123570; amendments 155214, 157427 and 172483 do not change them, but art. 11bis (172483) extends the asbestos rule."
+    },
+    {
+      "propositionId": "lk-bac26262-b3dd-434a-90a2-6e4653da3fd2",
+      "inputSha256": "cf1aabde284961851443a5370737883bb8213d79765a3a6c5d54908fde058bbe",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-13aec82843a65aa2736c1e24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a8c3d24f71275b4942f1c09",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c4483c7d8d619052c6b29d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0e8a44a011b49a422cf011f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 18 April 1974 (public holidays) and the coordinated annual holidays laws: not reread for this review"
+      ],
+      "attestation": {
+        "propositionSha256": "cf1aabde284961851443a5370737883bb8213d79765a3a6c5d54908fde058bbe",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Public and annual holidays apply to PC 124 employers including posting employers; art. 6 § 2 of the posting Act excludes construction from the eight-day assembly derogation.",
+        "blind": true
+      },
+      "notes": "Reference record; replacement days are limited to 2023-2026 as titled. Holiday laws and the RD of 18 April 1974 were not reread."
+    },
+    {
+      "propositionId": "lk-bbdec8aa-fa38-4271-9582-bb7bdac79f16",
+      "inputSha256": "025022ee39658240fe63eee8db99c961364a69f3ec705f19b7d32b7affc45ed6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e2eec1abb943ba98d0b5dc51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-978a8636a5bbd65fa3ba785a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4d553fb5bbca9df40fa5cb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-251ed14753465ac73626eff0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa9b2c03d4f202f9baf36b5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35fa68168764e509ddb298c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46edb5fdbc618119ecec5899",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-060602cb8fcad148b6500333",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a51072880fcf1d19696f7960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac99cfdccdfe9ea8d0499e3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b34c658e79da1f0b87cb66b1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "PC 124 CAO of 10 May 1990 (25432/CO/124) and CAO of 25 October 2001 (59961/CO/124) on the petrochemical supplement: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "025022ee39658240fe63eee8db99c961364a69f3ec705f19b7d32b7affc45ed6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 employers whose blue-collar workers work inside operating petrochemical sites; underlying CAO 25432/59961 not archived, so read from the guidance sheet as the record states.",
+        "blind": true
+      },
+      "notes": "Consistent with the sheet in EN and FR; CAO 25432 and 59961 not archived."
+    },
+    {
+      "propositionId": "lk-cd3f6f9a-0386-47de-affa-2a8cda391dfc",
+      "inputSha256": "0f64f8996c6fe1ee05de08dd204131d8bd76ba012360265ed8d40df585be7c26",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d57489d508777f0bd7cf10da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1f19cd2e0497565a492c4a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99aa273b1a89e44f0c314ec5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a22e291fe102061e9a39a9ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b7a79fb6ceded0e8c9fe24b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94d2bec4d8514b1d49e75857",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00a52256106da38214c276ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3385c1e6d37875ec69a7f3c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd8cee00b6c142f32a77c5c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f4b942733390d437ec934c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0acba0b2675f2f3d92ec3fa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08b772c65195b9ece2fdfcf2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13aec82843a65aa2736c1e24",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0f64f8996c6fe1ee05de08dd204131d8bd76ba012360265ed8d40df585be7c26",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 employers' home-work travel contribution; checked against art. 2 of the archived CAO 156421 and its 2023 and 2026 amendments (only arts. 1, 5 § 4 and 6 changed).",
+        "blind": true
+      },
+      "notes": "Matches CAO 156421 art. 2; the 2026 amendment (198496) changes art. 6 (bicycle) and art. 1 (winter training trips) only."
+    },
+    {
+      "propositionId": "lk-d1b06c8e-85b5-4cce-a905-db26938379bd",
+      "inputSha256": "dfe33bc1bd72959832d94a0830311476a7766d97603d91f1e01862db45bea874",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4a80187879340e4f37f259bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cab724112ff4b9f6383dffd9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83469488be2b25600f816b6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b134840a047fbe35e48ac8ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e51a45a0940e34c0a9c2c08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b798d609ef5ad0706c7a016a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-766ebb8aa0e562f021158495",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e0c15cf66661c4311f5db9b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dfe33bc1bd72959832d94a0830311476a7766d97603d91f1e01862db45bea874",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Foreign employers that posted PC 124 workers; checked against arts. 11, 13 and 14 of the archived CAO 117345 (31 October for fidelity stamps).",
+        "blind": true
+      },
+      "notes": "Matches CAO 117345 arts. 11, 13 and 14 (fidelity stamps: 31 October; the bad-weather date of 29 April is irrelevant because foreign employers are outside the bad-weather contribution)."
+    },
+    {
+      "propositionId": "lk-d3319921-0c1f-48c2-86fe-a0f882072aff",
+      "inputSha256": "6891da12c3a8e4fd5b324627f852f393d046dc13e7b67f47d2dd862c81fddcf9",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record presents the 9.12% as due on the gross pay of all manual and temporary agency workers in the DmfA, with the student-contract exclusion as the only carve-out, and its limitation says later amendments were not searched. Art. 6 of the archived PC 124 flexi-jobs agreement of 15 October 2026 (pc124-cao-2026-10-15-flexi-jobs, 202768/CO/124, deposited 15/10/2026, registered 05/11/2026; in force 1 July 2026 to 30 June 2027 under art. 8; replacing the agreement of 16 July 2026, pc124-cao-2026-07-16-flexi-jobs, which had the same art. 6) states that for blue-collar workers employed under a flexi-job contract by a PC 124 undertaking the sectoral subsistence-security contributions, 'inclusief de bijdragen voor getrouwheidszegels en weerverletzegels' / 'y compris les cotisations pour les timbres fidélité', are not due. No royal decree making it generally binding is archived. Its binding effect on non-member employers is the open question Q-e694eb3e row 9 (company value, default unknown), and the sibling records lk-5a1c27b8-3bfc-4500-8b91-8058ca83e1bf and lk-5c310816-4b14-4b71-a387-b8a6f34ce1ab already carry this exception. A PC 124 company employing flexi-job workers from 1 July 2026 would wrongly count their pay in the 9.12% base if it relied on this record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e8"],
+          "proposedCorrection": "Add an exception: 'Flexi-job workers (from 1 July 2026 to 30 June 2027): art. 6 of the PC 124 flexi-jobs agreement of 15 October 2026 (202768/CO/124, replacing that of 16 July 2026) states that the fidelity-stamp and bad-weather-stamp contributions are not due for workers employed under a flexi-job contract, and that these workers are excluded from sectoral subsistence-security benefits. No generally-binding royal decree is archived; whether it binds employers that are not members of a signatory organisation is open (Q-e694eb3e row 9; show both readings, default unknown).' Cite pc124-cao-2026-10-15-flexi-jobs arts. 1, 6, 8, 9. Add a relation to lk-5a1c27b8-3bfc-4500-8b91-8058ca83e1bf and correct the 'later amendments not searched' limitation.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b641a094bbf258fd4fb1f27c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4881192e1ddfe08b6ea02b3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b226cfbdc65b440951ee4527",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85356479ee31cc32260bbe37",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56247a2ebd751fdcb452070c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c35d50a498a60e1e7bbb00c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4947b76065dcd2c8b7536c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e51a45a0940e34c0a9c2c08",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b134840a047fbe35e48ac8ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5de34b6f9f8ab9ab550d87ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28515294c67895ae608f94b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da8e1e632877f43541dca2b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d49c0ced609616351d8ab96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc807e46c9af2adbd467f22a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e72561bcb6bb98560d00da61",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87219bd53a58b6fc85c2ecfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4559eda960173cb7f0cdb102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-206e94735a37712e7e019199",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8853fa094cd01972aa43f72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e55bd029939f86d6572bca2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-09ce2ace8ac3091c69eb5092",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc1d96d38dc79a178d98b200",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fb56fdf832ee502b54b5b18",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29a693436467980c32bf0ae8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6891da12c3a8e4fd5b324627f852f393d046dc13e7b67f47d2dd862c81fddcf9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 employers and agencies pay the stamp contribution; checked against arts. 1, 2 and 4 of the archived CAO 117345 and the 2026 flexi-jobs agreements.",
+        "blind": true
+      },
+      "notes": "Rate and base match CAO 117345 arts. 2 and 4, but the flexi-job exclusion (2026 flexi-jobs agreement art. 6) is missing; sibling records already carry it."
+    },
+    {
+      "propositionId": "lk-d942da52-c3f2-494c-b5a4-cb5241019c29",
+      "inputSha256": "e7c0dd59f6737da2e682ffa82b2982d90c2b69a6693d3d26017af3bf073fa990",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c4d553fb5bbca9df40fa5cb1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-251ed14753465ac73626eff0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-39503ec3858501d21cafc093",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c159ab0b42f9f54164fee580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-978a8636a5bbd65fa3ba785a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac99cfdccdfe9ea8d0499e3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b34c658e79da1f0b87cb66b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1eff2d88249700b155883a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a51072880fcf1d19696f7960",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2c0ae38e398888d86f59aae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0da968be700c53621d3c56b2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2885f53596d5e439543c582",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98757d8e8c1759f5d686f794",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-690f3e0d762ca1fef3c8bb73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3874b65e820b4486bed8247a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b2d817a0ef729f2b1a03ed0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7cb1aed208936c2a13a36d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-13894706699c67e8ae12d0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24a1683fb97071a42659221f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-62a424969c50b5880c737b80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a91be3ac39eb5894fabed00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-274536de03295477ba07d998",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e7c0dd59f6737da2e682ffa82b2982d90c2b69a6693d3d26017af3bf073fa990",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 employers of workers who cannot return home daily; checked against arts. 4, 5 and 8 of CAO 123026 annexed to the royal decree of 10 April 2015 and art. 32 of the Act of 5 December 1968.",
+        "blind": true
+      },
+      "notes": "Matches arts. 4, 5 and 8 of CAO 123026 as made binding by the royal decree of 10 April 2015."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.0,
+      "detail": "run once by the orchestrator at d92914a828182fd2bfb01abb92365007cdb39ed2 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.9,
+      "detail": "run once by the orchestrator at d92914a828182fd2bfb01abb92365007cdb39ed2 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  }
+}

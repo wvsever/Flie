@@ -39,6 +39,14 @@ jobs:
     outputs:
       mode: ${{ steps.scope.outputs.mode }}
     steps:
+      # Rapid editing of an unready same-repository PR should be superseded before expensive jobs start.
+      # Ready PRs, forks, main and merge groups have no added delay. Cancellation still invalidates the run.
+      - name: Settle rapid unready PR updates
+        if: >-
+          github.event_name == 'pull_request' && github.event.action == 'synchronize' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          !contains(github.event.pull_request.labels.*.name, 'queue:ready')
+        run: sleep 30
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -56,6 +64,7 @@ jobs:
         run: |
           python3 .github/scripts/test-merge-queue.py
           python3 .github/scripts/test-merge-queue-batch.py
+          python3 .github/scripts/test-queue-cancellation-report.py
       - name: Classify changes
         id: scope
         env:
@@ -445,6 +454,14 @@ jobs:
           key: legal-index-${{ steps.pdftotext.outputs.version }}-${{ hashFiles('scripts/legal-index.py', 'docs/legal-knowledge/generated/sources.jsonl') }}
           restore-keys: legal-index-${{ steps.pdftotext.outputs.version }}-
 
+      - name: Restore successful evidence validation from main
+        id: evidence-passes
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/legal-review/passes.json
+          key: legal-evidence-v2-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legalfactory/graph.py') }}-${{ github.run_id }}
+          restore-keys: legal-evidence-v2-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legalfactory/graph.py') }}-
+
       - name: Validate relationship graph, review results and run records
         run: |
           set -uo pipefail
@@ -520,7 +537,7 @@ jobs:
         # run-parallel preserves every command's exit status and prints each lane's elapsed time.
         run: |
           bash .github/scripts/run-parallel.sh \
-            'Evidence::python3 scripts/legal-review.py check' \
+            'Evidence::python3 scripts/legal-review.py check --validation-cache .cache/legal-review/passes.json' \
             'Navigation index::python3 scripts/legal-index.py --check' \
             'Archived-source personal data::python3 scripts/legal-personal-data.py --check' \
             'Factory fixtures::failed=0; for script in scripts/test-legal-factory-ledger.py scripts/test-legal-factory-remote.py scripts/test-legal-factory-validation.py .github/scripts/test-legal-change-scope.py; do echo "=== $script ==="; python3 "$script" || failed=1; done; exit "$failed"'
@@ -528,6 +545,13 @@ jobs:
       # The checks above read every archived source and mark the extracted sources they used; drop the rest before
       # the cache is saved, so entries for replaced sources or older extraction code do not accumulate. pdftotext
       # entries are kept: they depend on content only and are read again only when the extraction code changes.
+      - name: Save successful evidence validations on main
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/legal-review/passes.json
+          key: ${{ steps.evidence-passes.outputs.cache-primary-key }}
+
       - name: Drop extracted sources this run did not use
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: find .cache/legal-index -name 'extract-*' -mmin +30 -delete

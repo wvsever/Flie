@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8363fd4001f7e9dab8568aff",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w9p93-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "150d943b568e66327745d4fe4c67fa2c8877d8db",
+  "startedAt": "2026-12-12T02:10:58Z",
+  "completedAt": "2026-12-12T02:13:38Z",
+  "assigned": ["lk-dd168b5d-ae23-4c2c-b3d2-c18ce4f4c75c"],
+  "items": [
+    {
+      "propositionId": "lk-dd168b5d-ae23-4c2c-b3d2-c18ce4f4c75c",
+      "inputSha256": "5afcb623f61934583080d1201856d7effafb824de5c5ea1d678650984c78a48a",
+      "outputSha256": "693f63af805539a2e816a18e4c5090e7fec47247ec08428ea83ed210343a0c04",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The record states without exception that workers using 'other means' than rail are reimbursed per scale B for the total daily distance, and leaves exceptions empty. The agreement it summarises (156421, archived as pc124-cao-2019-09-30-travel) limits this: (a) art. 6 (as replaced by 181686 and 198496, also in the same sheet, FR p-5051811705a77249da581e06 / EN p-a6f4b942733390d437ec934c) gives a worker who cycles a bicycle allowance INSTEAD OF the art. 4 travel refund and the art. 5 mobility allowance; (b) art. 2 § 2 and the Dutch text of art. 4 itself ('die zich op eigen kracht met een ander vervoermiddel dan de trein verplaatsen') apply scale B only to workers travelling by their own means; where the employer provides a vehicle, the worker gets the travel refund only for the leg from home to the agreed pick-up point (plus the mobility allowance for the whole journey). A company applying the record would pay scale B for the whole distance to workers carried in a company van, and scale B to cyclists, which is wrong in both directions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add exceptions: (1) a worker travelling by bicycle receives the bicycle allowance of art. 6 instead of the art. 4 refund (link lk-2da07e43-376d-4864-9952-ed9a291ede43 as EXCEPTION_TO); (2) scale B covers travel by the worker's own means ('op eigen kracht', CAO 156421 art. 4 and art. 2 § 2); where the employer provides a vehicle, the refund covers only the journey between home and the agreed pick-up point. Cite pc124-cao-2019-09-30-travel arts. 2 and 4 (p-8262e0ee12922336ba6a91dc, p-222b8229f807b0af64a20df2) and restrict the title ('other means by own means, except bicycle').",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against the archived CLA 156421 (art. 2 § 2, art. 4 Dutch 'op eigen kracht', art. 6) and the sheet's art. 2 § 2 and art. 6 (EN and FR). Action limited to travel by own means; condition added that with an employer vehicle only home to the agreed collection point is reimbursed; exception added that a cyclist receives the bicycle allowance instead (amount in lk-2da07e43). No EXCEPTION_TO edge added from this record: that edge belongs on the exception record (lk-2da07e43), which is not assigned to this session.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "p-1da68a93dc586a20c53ab09c",
+            "p-222b8229f807b0af64a20df2",
+            "p-50b5ec290cac86673e76c17a",
+            "p-99aa273b1a89e44f0c314ec5",
+            "p-a6f4b942733390d437ec934c"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] The record states an unconditional duty to reimburse from the first km (train users scale A, all other means scale B for the total distance actually travelled) with empty exceptions. The travel CLA it summarises (156421, archived as pc124-cao-2019-09-30-travel) limits this: art. 2 § 2 says the reimbursement on railway tariffs is due 'lorsque l'ouvrier se déplace par ses propres moyens', and where the employer puts a vehicle at the worker's disposal the worker only gets the travel reimbursement for the leg between home and the agreed pick-up point (plus the mobility allowance for the whole trip); art. 6 (as replaced by 181686 and 198496, and as reproduced on the same sheet) gives a cyclist a bicycle allowance instead of the art. 4 reimbursement. A company using crew vans, which is common in construction, would compute scale B on the whole home-to-site distance and overpay, or a cyclist would be paid twice.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add a condition: due when the worker travels by own means (CLA 156421 art. 2 § 2, first sentence); where the employer provides transport, only the home to pick-up point leg is reimbursed under scale A/B (art. 2 § 2, last paragraph). Add an exception: a worker travelling by bicycle receives the bicycle allowance instead (art. 6 as amended; link lk-2da07e43-376d-4864-9952-ed9a291ede43). Cite pc124-cao-2019-09-30-travel art. 2 and art. 4 directly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against the archived CLA 156421 (art. 2 § 2, art. 4 Dutch 'op eigen kracht', art. 6) and the sheet's art. 2 § 2 and art. 6 (EN and FR). Action limited to travel by own means; condition added that with an employer vehicle only home to the agreed collection point is reimbursed; exception added that a cyclist receives the bicycle allowance instead (amount in lk-2da07e43). No EXCEPTION_TO edge added from this record: that edge belongs on the exception record (lk-2da07e43), which is not assigned to this session.",
+          "resolutionEvidence": [
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15",
+            "e16",
+            "e17",
+            "p-1da68a93dc586a20c53ab09c",
+            "p-222b8229f807b0af64a20df2",
+            "p-50b5ec290cac86673e76c17a",
+            "p-99aa273b1a89e44f0c314ec5",
+            "p-a6f4b942733390d437ec934c"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "[Opus b f2] The limitation says the deposited scales A and B are still to be obtained, but copies of barema A and B from 1 February 2026 are archived (pc124-barema-a-2026-02-01, pc124-barema-b-2026-02-01; secondary copies published by a signatory union, registry deposit not online).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Point to the archived secondary copies of barema A and B (1 February 2026) and state that they are secondary, not the registry deposit.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Limitation rewritten: secondary copies of scales A and B from 1 February 2026 are archived (union publication, not the registry deposit), not read for this record.",
+          "resolutionEvidence": ["e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-73b71d22e5786f312ac47f5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1717f8aa7ed5e577ebda13dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99aa273b1a89e44f0c314ec5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94d2bec4d8514b1d49e75857",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6f4b942733390d437ec934c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1da68a93dc586a20c53ab09c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2ba45ddbf2eeb0f0158a3b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-222b8229f807b0af64a20df2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50b5ec290cac86673e76c17a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5051811705a77249da581e06",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "pc124-barema-a-2026-02-01",
+        "pc124-barema-b-2026-02-01",
+        "pc124-travel-cao-2019-binding-2020-09-06"
+      ],
+      "notes": "LR5 improvement 2026-12-12: limited to travel by own means, added the employer-vehicle condition and the bicycle exception from CLA 156421 arts. 2 § 2, 4 and 6; updated the stale scale note; review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

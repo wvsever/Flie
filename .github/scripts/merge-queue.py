@@ -1,5 +1,6 @@
 """Reconcile Flie's durable, opt-in PR queue using only trusted main code."""
 import base64
+from collections import OrderedDict
 import datetime
 import hashlib
 import importlib.util
@@ -16,6 +17,11 @@ import urllib.request
 READY = "queue:ready"
 PRIORITY = "queue:priority"
 CHECK = "Lint, test, build, smoke and browser tests"
+CHECK_APP = 15368
+CHECK_PROPAGATION_SECONDS = 300
+MERGE_REFUSAL_LIMIT = 3
+# In-memory bound per worker, exact head/base and CI run. A new run or base gets its own budget.
+MERGE_REFUSALS = {}
 STATES = {"queue:waiting", "queue:stale", "queue:blocked"}
 # Every label the queue owns. A pull request outside the queue (closed, draft, or without queue:ready) carries no
 # state label, and a closed one no queue label at all, so the labels never contradict the PR's real state.
@@ -29,6 +35,15 @@ FACTORY_BRANCH = "legal-factory/requests/" + FACTORY_SESSION
 FACTORY_RESPONSES = "legal-factory/responses"
 FACTORY_WORKFLOW = "legal-factory-requests.yml"
 FACTORY_RETRY_MINUTES = 15
+# A priority label advances the effective creation time by two hours. An older
+# ordinary PR eventually outranks newly arriving priority work.
+PRIORITY_ADVANCE = datetime.timedelta(hours=2)
+IMMUTABLE_CACHE_MAX_ENTRIES = 128
+IMMUTABLE_CACHE_MAX_BYTES = 16 * 1024 * 1024
+IMMUTABLE_CACHE = OrderedDict()
+IMMUTABLE_CACHE_BYTES = 0
+IMMUTABLE_CACHE_HITS = 0
+IMMUTABLE_CACHE_MISSES = 0
 
 
 def setting(name, default, low, high):
@@ -68,6 +83,9 @@ DECISIONS = []  # (number, state, reason) of this sweep, for the job summary
 sleep = time.sleep
 monotonic = time.monotonic
 POLL_SECONDS = 20
+# Never repeatedly invalidate a recent CI run merely to update its base.
+# Bound the grace so stale work cannot starve the queue.
+SYNC_CI_GRACE_SECONDS = 180
 # Prefiling can overlap a slow Factory executor, but a fast executor completes against the old main and
 # causes another sync plus stale CI. Default to one current-base sync per selected publication.
 SPECULATIVE_SYNC = os.environ.get("SPECULATIVE_SYNC", "").lower() == "true"
@@ -84,7 +102,46 @@ def parse_time(value):
 REQUEST_ID = re.compile(r"fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\Z")
 
 
+def immutable_read_path(path):
+    """Only address immutable objects by complete object ID, never a branch, PR or check."""
+    return bool(re.fullmatch(
+        r"/git/(?:commits|trees)/[0-9a-f]{40}|"
+        r"/compare/[0-9a-f]{40}\.\.\.[0-9a-f]{40}\?per_page=1", path))
+
+
+def remember_immutable(key, raw):
+    global IMMUTABLE_CACHE_BYTES
+    if len(raw) > IMMUTABLE_CACHE_MAX_BYTES:
+        return
+    old = IMMUTABLE_CACHE.pop(key, None)
+    if old is not None:
+        IMMUTABLE_CACHE_BYTES -= len(old)
+    IMMUTABLE_CACHE[key] = raw
+    IMMUTABLE_CACHE_BYTES += len(raw)
+    while (len(IMMUTABLE_CACHE) > IMMUTABLE_CACHE_MAX_ENTRIES
+           or IMMUTABLE_CACHE_BYTES > IMMUTABLE_CACHE_MAX_BYTES):
+        _, old = IMMUTABLE_CACHE.popitem(last=False)
+        IMMUTABLE_CACHE_BYTES -= len(old)
+
+
+def reset_immutable_cache():
+    global IMMUTABLE_CACHE_BYTES, IMMUTABLE_CACHE_HITS, IMMUTABLE_CACHE_MISSES
+    IMMUTABLE_CACHE.clear()
+    IMMUTABLE_CACHE_BYTES = IMMUTABLE_CACHE_HITS = IMMUTABLE_CACHE_MISSES = 0
+
+
 def api(method, path, body=None, token=None):
+    global IMMUTABLE_CACHE_HITS, IMMUTABLE_CACHE_MISSES
+    # The worker's ordinary token is fixed. Never share a read made with an
+    # explicit token or memoize any write, check run, ref, review or PR state.
+    key = None
+    if method == "GET" and body is None and token is None and immutable_read_path(path):
+        key = (os.environ.get("GITHUB_API_URL", "https://api.github.com"), ROOT, path)
+        if key in IMMUTABLE_CACHE:
+            IMMUTABLE_CACHE.move_to_end(key)
+            IMMUTABLE_CACHE_HITS += 1
+            return json.loads(IMMUTABLE_CACHE[key])  # caller gets an independent object
+        IMMUTABLE_CACHE_MISSES += 1
     data = None if body is None else json.dumps(body).encode()
     request = urllib.request.Request(
         os.environ.get("GITHUB_API_URL", "https://api.github.com") + ROOT + path,
@@ -95,7 +152,10 @@ def api(method, path, body=None, token=None):
         })
     with urllib.request.urlopen(request, timeout=30) as response:
         raw = response.read()
-        return json.loads(raw) if raw else None
+        result = json.loads(raw) if raw else None
+        if key is not None and isinstance(result, dict) and not result.get("truncated"):
+            remember_immutable(key, raw)
+        return result
 
 
 def graphql(query, variables):
@@ -143,12 +203,18 @@ def labels(pr):
     return {item["name"] for item in pr["labels"]}
 
 
+def priority_key(pr):
+    created = parse_time(pr["created_at"])
+    urgent = PRIORITY in labels(pr)
+    return (created - PRIORITY_ADVANCE if urgent else created, not urgent, created, pr["number"])
+
+
 def candidates(pulls):
     return sorted(
         (p for p in pulls if READY in labels(p) and not p["draft"]
          and p["state"] == "open" and p["base"]["ref"] == "main"
          and not p.get("head", {}).get("ref", "").startswith(BATCH_PREFIX)),
-        key=lambda p: (PRIORITY not in labels(p), p["created_at"], p["number"]))
+        key=priority_key)
 
 
 def protection_ok(rules):
@@ -304,6 +370,71 @@ def run_failure(run):
 
 def ci_runs(head):
     return api("GET", f"/actions/workflows/ci.yml/runs?head_sha={head}&per_page=100")["workflow_runs"]
+
+
+def required_check_on(sha):
+    """Read the actual required aggregate check, not just the enclosing workflow's conclusion."""
+    query = urllib.parse.urlencode({"check_name": CHECK, "filter": "latest", "per_page": 100})
+    response = api("GET", f"/commits/{sha}/check-runs?{query}")
+    if response["total_count"] > len(response["check_runs"]):
+        raise RuntimeError("Incomplete required-check listing")
+    matches = [c for c in response["check_runs"] if c.get("name") == CHECK
+               and (c.get("app") or {}).get("id") == CHECK_APP and c.get("head_sha") == sha]
+    if not matches:
+        return None
+    latest = max(matches, key=lambda c: c["id"])
+    return latest.get("status") == "completed" and latest.get("conclusion") == "success"
+
+
+def required_check_ready(pr, base):
+    """If GitHub has a check on the current synthetic merge, it must also be green.
+
+    Otherwise require the exact head check. GitHub still decides whether all
+    applicable checks satisfy branch protection at the actual merge endpoint.
+    """
+    head = pr["head"]["sha"]
+    synthetic = pr.get("merge_commit_sha")
+    if synthetic and synthetic != head:
+        # A stale synthetic commit must not satisfy the gate.
+        commit = api("GET", f"/git/commits/{synthetic}")
+        if [p["sha"] for p in commit["parents"]] != [base, head]:
+            return False
+        state = required_check_on(synthetic)
+        if state is not None:
+            return state is True
+    return required_check_on(head) is True
+
+
+def check_propagating(run):
+    if not run:
+        return False
+    completed = run.get("updated_at") or run.get("created_at")
+    if not completed:
+        return False
+    return 0 <= (now() - parse_time(completed)).total_seconds() <= CHECK_PROPAGATION_SECONDS
+
+
+def refusal_key(pr, base, run):
+    return (pr["number"], pr["head"]["sha"], base, run["id"], run.get("run_attempt", 1))
+
+
+def required_check_refusal(code, detail):
+    """Only the specific observed 405 is eligible; do not retry other ruleset failures."""
+    try:
+        message = json.loads(detail).get("message", "")
+    except (ValueError, AttributeError):
+        return False
+    lines = [line.strip() for line in message.splitlines() if line.strip()]
+    return (code == 405 and len(lines) == 2 and lines[0] == "Repository rule violations found"
+            and lines[1] == f'Required status check "{CHECK}" is expected.')
+
+
+def merge_refusal_retry(pr, base, run, code, detail):
+    if not required_check_refusal(code, detail) or not check_propagating(run):
+        return False
+    key = refusal_key(pr, base, run)
+    MERGE_REFUSALS[key] = MERGE_REFUSALS.get(key, 0) + 1
+    return MERGE_REFUSALS[key] < MERGE_REFUSAL_LIMIT
 
 
 def dispatch_branch_ci(branch, head):
@@ -487,6 +618,15 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
         if busy:
             mark(pr, "queue:stale", "Behind main; synchronized when it reaches the head of the queue", enabled)
             return "skip"
+        # Let recent exact-head CI finish before a queue-driven branch update. Held
+        # runs have not started and must not delay synchronization. A bounded grace
+        # allows progress even if the previous validation is stuck.
+        running = ci_runs(head)
+        if ci_state(running, head, branch) == "pending":
+            active = latest_run(running, head, branch)
+            if (now() - parse_time(active["created_at"])).total_seconds() < SYNC_CI_GRACE_SECONDS:
+                mark(pr, "queue:waiting", "Recent exact-head CI running; defer synchronization", enabled)
+                return "retry"
         if publication and len(files) == pr["changed_files"]:
             # An earlier speculative request fetches main when it executes. If main moved
             # while that request is pending, let it finish before filing a replacement.
@@ -579,6 +719,10 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
             mark(pr, "queue:waiting", f"Infrastructure failure in {run['html_url']} ({why}); re-running the failed "
                  f"jobs on the same head (retry {attempt} of {INFRA_RETRIES})", enabled)
             if enabled:
+                fresh = api("GET", f"/pulls/{number}")
+                if not candidates([fresh]) or fresh["head"]["sha"] != head or main_sha() != base:
+                    notice(f"#{number}: not retrying obsolete CI head {head[:12]}")
+                    return "retry"
                 api("POST", f"/actions/runs/{run['id']}/rerun-failed-jobs")
             return "busy"
         if kind == "infrastructure":
@@ -623,6 +767,12 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
         # main it merged; this PR merges when the head has merged or stopped holding the queue.
         mark(pr, "queue:waiting", f"Ready to merge; waits for #{busy}, in flight at the head of the queue", enabled)
         return "skip"
+    if not required_check_ready(fresh, base):
+        mark(pr, "queue:waiting", "GitHub required aggregate check is not yet green on the tested commit", enabled)
+        return "busy" if check_propagating(run) else "skip"
+    if MERGE_REFUSALS.get(refusal_key(fresh, base, run), 0) >= MERGE_REFUSAL_LIMIT:
+        mark(pr, "queue:waiting", "Required-check merge refusal retry budget exhausted; new CI or base required", enabled)
+        return "skip"
     DECISIONS.append((number, "merge" if enabled else "would merge", f"{head[:12]} on {base[:12]}"))
     notice(f"#{number}: {'merging' if enabled else 'would merge'} {head[:12]} on {base[:12]}")
     if not enabled:
@@ -633,8 +783,11 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
     except urllib.error.HTTPError as error:
         # GitHub's rules are the final gate (CI, conversations, reviews). A refusal blocks
         # this PR only, never the rest of the queue.
-        detail = error.read().decode(errors="replace")[:300]
-        mark(pr, "queue:blocked", f"GitHub refused the merge ({error.code}): {detail}", enabled)
+        detail = error.read().decode(errors="replace")
+        if merge_refusal_retry(fresh, base, run, error.code, detail):
+            mark(pr, "queue:waiting", "GitHub is still propagating the required check; bounded merge retry", enabled)
+            return "busy"
+        mark(pr, "queue:blocked", f"GitHub refused the merge ({error.code}): {detail[:300]}", enabled)
         return "skip"
     if not result.get("merged"):
         mark(pr, "queue:blocked", "GitHub did not merge", enabled)
@@ -648,6 +801,7 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
 
 def main(continuous=False):
     DECISIONS.clear()
+    reset_immutable_cache()
     enabled = os.environ.get("QUEUE_ENABLED", "").lower() == "true"
     print("Queue writes enabled" if enabled else "Read-only dry run")
     rules = api("GET", "/rules/branches/main")
@@ -678,7 +832,9 @@ def summary(enabled):
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if not path:
         return
-    lines = ["## Flie merge queue", "", "Writes enabled." if enabled else "Read-only dry run.", ""]
+    lines = ["## Flie merge queue", "", "Writes enabled." if enabled else "Read-only dry run.", "",
+             f"Immutable API reads: {IMMUTABLE_CACHE_HITS} cache hit(s), {IMMUTABLE_CACHE_MISSES} miss(es).",
+             "Live head, checks, rules and reviews are never cached.", ""]
     if DECISIONS:
         lines += ["| PR | State | Reason |", "| --- | --- | --- |"]
         lines += [f"| #{n} | `{s}` | {r.replace('|', '/')} |" for n, s, r in DECISIONS]
@@ -701,7 +857,7 @@ def pending_sync(pr, base):
 def in_flight_first(pulls):
     """Order the queue so that work already invested in the current main goes first: a PR that is up to date with
     main (synchronized, CI running or done) or a publication whose publish.sync onto this main is pending. Within
-    each group the queue's own order (queue:priority, then age) holds. Without this, a PR labelled later but older,
+    each group the queue's effective priority/age order holds. Without this, a PR labelled later but older,
     or a priority PR, would be synchronized and merged past the head and invalidate its CI or Factory sync."""
     base = main_sha()
     ranked = []
@@ -806,6 +962,25 @@ def prefile_next(head, ordered, prefiles):
         return
 
 
+def policy_changed(verified):
+    """Yield to a fresh checkout after trusted queue implementation changes."""
+    if os.environ.get("QUEUE_RELOAD") != "true":
+        return False
+    base = main_sha()
+    if base == verified.get("base"):
+        return False
+    root = Path(__file__).resolve().parents[2]
+    for name in (".github/scripts/merge-queue.py", ".github/scripts/merge-queue-batch.py",
+                 ".github/scripts/ci-scope.py", ".github/workflows/merge-queue.yml"):
+        content = (root / name).read_bytes()
+        local = hashlib.sha1(f"blob {len(content)}\0".encode() + content).hexdigest()
+        if api("GET", f"/contents/{name}?ref={base}")["sha"] != local:
+            notice("Trusted queue policy changed on main; yielding to a fresh worker")
+            return True
+    verified["base"] = base
+    return False
+
+
 def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
     """Drain successive heads in one serialized job, bounded by the job and CI age limits.
 
@@ -816,6 +991,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
     deadline = monotonic() + budget_seconds
     prefiles = {}
     failures = 0
+    verified_policy = {}
     batch = None
     if BATCH_SIZE >= 2 and owner_token:
         spec = importlib.util.spec_from_file_location(
@@ -823,6 +999,9 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
         batch = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(batch)
     while monotonic() < deadline:
+        if policy_changed(verified_policy):
+            request_followup(True)
+            return failures
         if batch is not None:
             try:
                 result = batch.step(sys.modules[__name__], owner, owner_token, BATCH_SIZE)
@@ -850,6 +1029,9 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
         attempted = set()
         while monotonic() < deadline:
             try:
+                if policy_changed(verified_policy):
+                    request_followup(True)
+                    return failures
                 pr = api("GET", f"/pulls/{number}")
                 if not candidates([pr]):
                     break
