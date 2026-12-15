@@ -72,6 +72,12 @@ class StubContext(validation.Context):
                                    "versionStart": "2020-01-01", "versionEnd": ""}}
         self._topics = {REG0}
         self._fingerprint = "f" * 64
+        # Synthetic archive has no real file. Inject its identity only in this test
+        # context; production always hashes the actual source bytes.
+        self._validation_inputs = self.review.ArchiveValidationInputs(
+            root, self._archive.registry, self._indexed, self._topics)
+        self._validation_inputs.source_key = lambda sid: validation.sha256(
+            [self._archive.registry[sid], TEXT])
 
     def validate(self, proposition):
         if self._validator is not None:

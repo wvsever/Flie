@@ -11,8 +11,22 @@ The queue may combine up to four existing ready, owner-authored source PRs (conf
 - Priority PRs stay on the ordinary path. The current in-flight ordering is retained.
 - Only normal added/modified Markdown or authored legal-record files recognized by CI routing, up to 100 total.
 - No overlapping paths, deletions, renames, executable files, symlinks, generated JSON or application/workflow code.
-- A source path must be unchanged in main since its merge base. A Factory publication must already include current
-  main; stale Factory publications continue through the existing fenced publish.sync flow, not a substitute merge.
+- A source path must be unchanged in main since its merge base. Factory publications must include current main
+  before final admission. The preparation phase below may synchronize several stale Factory publications together.
+
+## Factory batch preparation
+
+If fewer than two compatible green PRs are ready for a combined merge, the queue can prepare a prefix of two to
+eight compatible Factory publication PRs without moving main. It files individual durable `publish.sync` requests
+with `expectedHead` and `expectedBase`, and dispatches one serialized sweep for all new requests. The Factory refuses
+a mismatched base or head before running publication checks and verifies both again before pushing. The legacy
+unbound request contract remains unchanged for individual processing. Requests are separately idempotent and fenced
+by the exact head/base; no agent or queue process bypasses publication validation.
+
+The queue starts or approves CI on all prepared current heads, so their runs can overlap. Final admission repeats
+the normal exact-head-green and disjoint-path checks; stale source heads never enter a group. A refusal, timeout
+(10 minutes per pending preparation request), red CI or priority PR returns control to the ordinary queue. This is
+not an atomic multi-branch push: partially prepared source branches remain independently valid and queued.
 
 ## Execution
 
