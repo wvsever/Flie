@@ -1781,11 +1781,11 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-98bdb417-219e-4e16-a98c-53cfbd270005](lk-98bdb417-219e-4e16-a98c-53cfbd270005.json) | Direct wall-hung toilet connection type solution | PROPOSED | ACTIVE |
 | [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80006](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80006.json) | EPS and XPS restriction in medium-rise continuous cavity type solution | RESEARCH_REVIEWED | ACTIVE |
 | [lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0017](lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0017.json) | Evacuation door swing and clear-width calculation | RESEARCH_REVIEWED | ACTIVE |
-| [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80002](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80002.json) | Exposed surfaces above suspended ceilings in escape routes | RESEARCH_REVIEWED | ACTIVE |
+| [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80002](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80002.json) | Exposed surfaces above suspended ceilings in escape routes | PROPOSED | ACTIVE |
 | [lk-f9011f22-d116-4de8-b33a-c13dc73441ba](lk-f9011f22-d116-4de8-b33a-c13dc73441ba.json) | Facade fire barrier purpose | RESEARCH_REVIEWED | ACTIVE |
-| [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003.json) | Facade product reaction-to-fire requirements | RESEARCH_REVIEWED | ACTIVE |
+| [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003.json) | Facade product reaction-to-fire requirements | PROPOSED | ACTIVE |
 | [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80005](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80005.json) | Facade small equipment and decoration exception | RESEARCH_REVIEWED | ACTIVE |
-| [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80004](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80004.json) | Facade window and door profiles and glazing | RESEARCH_REVIEWED | ACTIVE |
+| [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80004](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80004.json) | Facade window and door profiles and glazing | PROPOSED | ACTIVE |
 | [lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0015](lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0015.json) | Fire brigade staging positions for industrial buildings | RESEARCH_REVIEWED | ACTIVE |
 | [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80008](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80008.json) | Fire classification of balcony gallery and terrace coverings | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f9011f22-d116-4de8-b33a-c13dc73441be](lk-f9011f22-d116-4de8-b33a-c13dc73441be.json) | Fire resistance at service penetrations | RESEARCH_REVIEWED | ACTIVE |
@@ -1848,7 +1848,7 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-c5ab9bf2-05cc-42a4-83d9-42f603672546](lk-c5ab9bf2-05cc-42a4-83d9-42f603672546.json) | Pneumatic pellet silo loading and bonding | RESEARCH_REVIEWED | ACTIVE |
 | [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80007](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80007.json) | Raised floor exposed surface classification | RESEARCH_REVIEWED | ACTIVE |
 | [lk-62ba47a9-e4ba-4c9c-bbe3-b7d06f89000e](lk-62ba47a9-e4ba-4c9c-bbe3-b7d06f89000e.json) | Reaction to fire for evacuation route finishes | RESEARCH_REVIEWED | ACTIVE |
-| [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80001](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80001.json) | Reaction-to-fire small surface exception | RESEARCH_REVIEWED | ACTIVE |
+| [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80001](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80001.json) | Reaction-to-fire small surface exception | PROPOSED | ACTIVE |
 | [lk-b92c750e-51e4-4a87-b6ca-0e319a72000e](lk-b92c750e-51e4-4a87-b6ca-0e319a72000e.json) | Room lining reaction-to-fire requirements table | PROPOSED | ACTIVE |
 | [lk-98bdb417-219e-4e16-a98c-53cfbd270008](lk-98bdb417-219e-4e16-a98c-53cfbd270008.json) | Smoke damper classification for multiple parking subcompartments | PROPOSED | ACTIVE |
 | [lk-b0e631a5-f81c-44b0-b46b-a66395a71d09](lk-b0e631a5-f81c-44b0-b46b-a66395a71d09.json) | Solid fuel transport protection against flame flashback | RESEARCH_REVIEWED | ACTIVE |
@@ -6312,7 +6312,7 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-47134f61-ecf3-4f82-97c0-7e12309605a3](lk-47134f61-ecf3-4f82-97c0-7e12309605a3.json) | REACH Annex XVII entry 63: recovered PVC traceability evidence | RESEARCH_REVIEWED | ACTIVE |
 | [lk-93cd9fdc-3c88-4194-94a9-49968c8e5098](lk-93cd9fdc-3c88-4194-94a9-49968c8e5098.json) | REACH Annex XVII entry 63: recovered rigid PVC construction derogation | RESEARCH_REVIEWED | ACTIVE |
 | [lk-39007810-0ec8-49e0-8d74-79bdc1754754](lk-39007810-0ec8-49e0-8d74-79bdc1754754.json) | REACH Annex XVII entry 63: recovered rigid PVC lead marking | RESEARCH_REVIEWED | ACTIVE |
-| [lk-d2809d90-b58f-4ba2-93de-0c2875f7a850](lk-d2809d90-b58f-4ba2-93de-0c2875f7a850.json) | REACH Annex XVII entry 65: cellulose insulation ammonia emission | RESEARCH_REVIEWED | ACTIVE |
+| [lk-d2809d90-b58f-4ba2-93de-0c2875f7a850](lk-d2809d90-b58f-4ba2-93de-0c2875f7a850.json) | REACH Annex XVII entry 65: cellulose insulation ammonia emission | PROPOSED | ACTIVE |
 | [lk-02184638-04e6-420b-9169-c16ce20bef39](lk-02184638-04e6-420b-9169-c16ce20bef39.json) | REACH Annex XVII entry 65: cellulose insulation supplier loading information | RESEARCH_REVIEWED | ACTIVE |
 | [lk-89409f44-e6ed-4f7f-b503-8043ca60f2ad](lk-89409f44-e6ed-4f7f-b503-8043ca60f2ad.json) | REACH Annex XVII entry 65: downstream cellulose insulation loading | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d76f328b-1238-47d1-891f-89ff598e38f2](lk-d76f328b-1238-47d1-891f-89ff598e38f2.json) | REACH Annex XVII entry 68: C9–C14 PFCA manufacturing and supply | REJECTED | ACTIVE |
@@ -6331,7 +6331,7 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-5bd0a0a9-6d3e-454c-8556-c68c2d9962e1](lk-5bd0a0a9-6d3e-454c-8556-c68c2d9962e1.json) | REACH Annex XVII entry 78: industrial microplastic reporting phase-in | REJECTED | ACTIVE |
 | [lk-5d35064e-2b47-4a05-acf5-fdb41a622858](lk-5d35064e-2b47-4a05-acf5-fdb41a622858.json) | REACH Annex XVII entry 78: permanent solid matrix microplastic derogation | REJECTED | ACTIVE |
 | [lk-5eceb366-1c86-4584-b193-6185e497f7e6](lk-5eceb366-1c86-4584-b193-6185e497f7e6.json) | REACH Annex XVII entry 78: synthetic sports surfaces granular infill transition | RESEARCH_REVIEWED | ACTIVE |
-| [lk-8c5759b1-38da-4ea6-81af-7102d452b20e](lk-8c5759b1-38da-4ea6-81af-7102d452b20e.json) | REACH Annex XVII entry 79: PFHxA construction-textile exclusion | RESEARCH_REVIEWED | ACTIVE |
+| [lk-8c5759b1-38da-4ea6-81af-7102d452b20e](lk-8c5759b1-38da-4ea6-81af-7102d452b20e.json) | REACH Annex XVII entry 79: PFHxA construction-textile exclusion | PROPOSED | ACTIVE |
 | [lk-aa8a2f5c-b852-4d29-a8bc-09118ab047e9](lk-aa8a2f5c-b852-4d29-a8bc-09118ab047e9.json) | REACH Annex XVII entry 80: DMAC exposure management after 23 December 2026 | PROPOSED | ACTIVE |
 | [lk-5686ab17-d190-4e42-a335-0be939870caf](lk-5686ab17-d190-4e42-a335-0be939870caf.json) | REACH Annex XVII entry 82: PFAS foam general restriction and portable equipment… | PROPOSED | ACTIVE |
 | [lk-16a4d361-ddb7-4736-bfb4-aa73c691b89d](lk-16a4d361-ddb7-4736-bfb4-aa73c691b89d.json) | REACH Annex XVII entry 82: PFAS foam waste and unused stock labelling | PROPOSED | ACTIVE |
