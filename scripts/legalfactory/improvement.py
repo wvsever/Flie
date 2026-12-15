@@ -201,6 +201,11 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
                       "sourceBlockers": sorted(blockers, key=lambda b: (b["assessmentId"], b["source"],
                                                                         b["category"], b["scope"]))})
     edits = [{"id": i["id"], "digest": i["currentDigest"]} for i in items if i["route"] == "IMPROVE"]
+    for i in items:
+        q = projected.get(i["id"], {})
+        # Do not publish diagnostics for a different revision than the pinned item.
+        i["sourceBlockerDiagnostics"] = (q.get("sourceBlockerDiagnostics", [])
+                                         if i["currentDigest"] == i["pinnedDigest"] == q.get("propositionDigest") else [])
     scope = "remediation:" + package["packageId"] + ":" + projection["asOf"]
     version = protocol.CURRENT_PROTOCOL_VERSION
     packages = [{"packageId": pilot.package_id(scope, [(m["id"], m["digest"]) for m in edits], version),

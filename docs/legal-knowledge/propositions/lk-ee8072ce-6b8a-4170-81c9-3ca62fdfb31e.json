@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-ee8072ce-6b8a-4170-81c9-3ca62fdfb31e",
   "kind": "obligation",
-  "title": "Flemish ministerial decree of 28 December 2018, art. 50, third to fifth paragraphs (version from 1 January 2019): for the certificate of competence or aspirant certificate, a candidate for category 3° (combined solar thermal) must already hold the exam certificate for category 2°; category 6° (heat pumps) is open to the basic professions of electrotechnical activities, central heating/air-conditioning/gas/sanitary installation and refrigeration installer; and the relevant professional experience required by art. 8.5.1, § 3, 3° of the Energy Order is defined per category (1°, 2°, 3°, 5°, 6°, 7° and 8°; no entry for categories 1°/1 and 4°)",
+  "title": "Flemish ministerial decree of 28 December 2018, art. 50, third to fifth paragraphs (version from 1 January 2019): for the certificate of competence (the article still also names the aspirant certificate, which the archived current Energy Order art. 8.5.1 no longer provides for), a candidate for category 3° (combined solar thermal) must already hold the exam certificate for category 2°; category 6° (heat pumps) is open to the basic professions of electrotechnical activities, central heating/air-conditioning/gas/sanitary installation and refrigeration installer; and the relevant professional experience required by art. 8.5.1, § 3, 3° of the Energy Order is defined per category (1°, 2°, 3°, 5°, 6°, 7° and 8°; no entry for categories 1°/1 and 4°)",
   "jurisdiction": "BE-VLG",
   "regulatoryIds": [
     "REG-4a1509f9-2516-49f2-b35a-2d54b5d1a01b",
@@ -168,11 +168,21 @@
       "versionStart": "2026-01-08",
       "versionEnd": "",
       "quote": "3° voor de categorie waarvoor de aanvraag tot het verkrijgen van het certificaat van bekwaamheid wordt gedaan, beschikken over minstens één maand relevante beroepservaring;"
+    },
+    {
+      "id": "e17",
+      "sourceId": "flemish-energy-decree-2010",
+      "sourceSha256": "64caefb8c3fd872cb4cfa51c15a68515ef858f67e892fd3aa0c7f5dc0257fe5a",
+      "passageId": "p-85daf17d88995287cf939e5b",
+      "versionId": "1536406",
+      "versionStart": "2026-01-08",
+      "versionEnd": "",
+      "quote": "§ 4. ..."
     }
   ],
   "actor": {
-    "text": "A natural person applying for the certificate of competence or the aspirant certificate for an installer category.",
-    "evidenceIds": ["e2", "e3", "e13"]
+    "text": "A natural person applying for the certificate of competence for an installer category. Art. 50 still names the 'certificaat van bekwaamheid als aspirant' as well, but the archived current Energy Order art. 8.5.1 (version from 8 January 2026) only provides for the certificate of competence and shows § 4 as repealed ('§ 4. ...'); the aspirant certificate is treated as an obsolete category, not a live application route.",
+    "evidenceIds": ["e2", "e3", "e13", "e17"]
   },
   "action": {
     "text": "Meet the category-specific prerequisite (category 3°: prior exam certificate for category 2°), basic-profession condition (category 6°) and the kind of professional experience listed for the category.",
@@ -204,7 +214,8 @@
     "Energy Order of 19 November 2010 (source flemish-energy-decree-2010, Codex consolidation, art. 8.5.1 version from 8 January 2026) read for §§ 1 to 3: § 1 lists categories 1°, 1°/1 (photovoltaic systems with energy storage and demand-responsive charge points), 2° to 8°; § 3 requires a natural person, the training, an exam certificate not older than twelve months, at least one month of relevant professional experience and the minister's basic-profession conditions. Art. 50 (version from 2019) names no experience for category 1°/1 (added to § 1 later) or 4° (biomass stove). What experience counts for those categories is unknown: the archived text does not say, and this must not be read as 'no experience required'.",
     "Flie could store a worker's certificate category and basic profession as company data and warn, for display only, when a premium-related job is planned without a recorded holder; it cannot verify the certificate.",
     "Research proposition only, not validated, not legal advice and not an executable rule; it does not establish that a company or worker is covered or holds a valid certificate. Empty arrays do not establish that no other conditions, exceptions, deadlines or quantities exist.",
-    "LR5 improvement 2026-12-11: created as an atomic successor of lk-884cd71a-91c8-4413-bd5b-62d845624f71, split after two blind Opus initial reviews (run-lr5-opus-w1-54f7-a and -b) found that record bundled art. 49 and the separate rules of art. 50."
+    "LR5 improvement 2026-12-11: created as an atomic successor of lk-884cd71a-91c8-4413-bd5b-62d845624f71, split after two blind Opus initial reviews (run-lr5-opus-w1-54f7-a and -b) found that record bundled art. 49 and the separate rules of art. 50.",
+    "LR5 improvement 2026-12-15: following the GPT-6.2 final review of 13 December (CURRENCY), the title and actor no longer treat an applicant for an aspirant certificate as a live category. The archived current Energy Order art. 8.5.1 (version 1536406 from 8 January 2026) speaks only of the certificate of competence and shows § 4 as '...' (repealed), and no passage of the archived Energy Order mentions an aspirant certificate; the ministerial wording of art. 50 is quoted unchanged as historical provenance. The reviewer names the Flemish Government decree of 30 November 2018 (NUMAC 2018015561, arts. 39 and 72, from 1 January 2019) and a transitional conversion of existing aspirants as the repealing instrument; that decree is not archived here, so the exact repeal date and the transitional rule remain unknown and are not stated as fact. Categories 1°/1 and 4° stay unknown."
   ],
   "relationships": [
     {

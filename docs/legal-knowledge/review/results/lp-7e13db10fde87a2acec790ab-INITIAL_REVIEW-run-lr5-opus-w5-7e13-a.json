@@ -1,0 +1,814 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7e13db10fde87a2acec790ab",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-7e13-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "406361ec2ca900b30289fa3c43c186668127a4a4",
+  "startedAt": "2026-12-15T21:12:53Z",
+  "completedAt": "2026-12-15T21:17:22Z",
+  "assigned": [
+    "lk-01288f19-9684-4e17-9b7a-121f235192ac",
+    "lk-07f39584-1aa3-4a6a-bc8c-d08fb0703fd5",
+    "lk-09ecf265-ff63-4319-a40d-d952b59e93e8",
+    "lk-0a2b09e7-1e5b-406e-b7f4-0a657df8da10",
+    "lk-0c91575b-58c8-483a-95cd-1c84782bdeee",
+    "lk-6df7f579-18ba-47c7-9bf9-fb9a8175938c",
+    "lk-8652cf55-7bc9-4fd3-a7af-2e8f43ed8be8",
+    "lk-e2c025ea-0afa-4b08-9f0f-b532009be713",
+    "lk-e71445b9-af84-4c09-9ae4-c15bd8e10b55",
+    "lk-f609458e-9777-4328-9e48-8ac0de0e48f4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-01288f19-9684-4e17-9b7a-121f235192ac",
+      "inputSha256": "23bffe512de7bbc5a5ed61a44f9c81f2fc40899ae3472a97cae009d4516895ba",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 5.17.3.1.2 § 3, 3° (chimneys and exhaust ducts of extracted vapours of non-combustible materials) and §§ 1-2 (prevent dangerous electrostatic charges; heating only by safe appliances placed so they do not overheat gas receptacles) are not stated here and no other existing record covers art. 5.17.3.1.2. The record's own wording matches §§ 3-4 otherwise, including the maintenance/construction exceptions, the 1/5 LEL control, the sewer carve-out and the 40 °C ban.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add a limitation naming § 3, 3° and §§ 1-2 as not covered (or create a companion record for them); keep this record unchanged otherwise.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "VLAREM II conditions bind the operator (exploitant) of the classified installation; the record also names 'persons working or driving' in the rooms as actors. Contractors doing maintenance or construction there are relevant because the exceptions depend on precautions set by the operator, but the duty-holder is the operator.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5"],
+          "proposedCorrection": "State the operator (or appointee) as duty-holder; describe workers and contractors only as persons to whom the operator's precautions and bans apply."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-45e2fe72ece4511d2dad4896",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b460ef8515fb95841eac9c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24498dd82d79576fcd226467",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a9a175ff1f42b562d0801121",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54ab530d62c66670cbc78c31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff407198d1e846efc2de940c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be47f80269f773bfc4a1e855",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de5480707bfc272bbee08610",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-482fd8346676f6d5a0d5de2d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "23bffe512de7bbc5a5ed61a44f9c81f2fc40899ae3472a97cae009d4516895ba",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it operates a gas store classified in rubric 17.1.2, or performs maintenance/construction works in such places under the operator's precautions; the record states this conditionally.",
+        "blind": true
+      },
+      "notes": "Text of art. 5.17.3.1.1-5.17.3.1.2 identical in the 2026-12-10 and 2026-12-13 codex copies; art. 5.17.3.2.9 applies cumulatively for group 1 open/closed stores."
+    },
+    {
+      "propositionId": "lk-07f39584-1aa3-4a6a-bc8c-d08fb0703fd5",
+      "inputSha256": "62fb2d3eccb73b01efc1bc3637fc6c993b17a1b2357e9631e338a6c6b74734c7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The permit carve-out of art. 5.16.8.1, second paragraph, is stated twice (as condition and as exception). Only non-public installations can be released by the permit; public installations of 16.9.d/e always fall under the section.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Keep the carve-out once (exception) and state that it concerns only installations not accessible to the public."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c328e6a1f206d6273ca93e3a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-6d66d3ed0eafc753af596811",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6873e88d0acf7e100b44219f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d9ca4d9dfdc7bdd575149e35",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-18c96ad3ed01c7a7c7d2d13e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5288fc32d6655ed378e24459",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "62fb2d3eccb73b01efc1bc3637fc6c993b17a1b2357e9631e338a6c6b74734c7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to a construction company only if it operates a CNG/biomethane dispenser classified in subrubric 16.9.d or 16.9.e (e.g. a depot fuelling point); the record is conditional on that classification.",
+        "blind": true
+      },
+      "notes": "Art. 5.16.8.1 and 5.16.8.7 identical in all three archived codex copies."
+    },
+    {
+      "propositionId": "lk-09ecf265-ff63-4319-a40d-d952b59e93e8",
+      "inputSha256": "8e449f316ecf6de48b1fec809bb41a10431abf72137a4ac37be4fe6f493d5311",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Transitional regimes of the same section that disapply or limit the bund rule are missing. Art. 5.6.1.3.18 § 1 (vanaf 2017-02-23): for above-ground tanks not classified before 1 June 2015 and classified in rubric 6.4 from that date, the provisions of the section on 'de inkuiping' do not apply; § 4 brings only such tanks not part of a tank park under art. 5.6.1.3.1 (by 1 June 2020, unless the permit says otherwise), so tanks in a tank park stay exempt; § 2 new tanks replacing them must comply; § 7 extends the regime to tanks formerly permitted under rubric 17.2/17.3. Art. 5.6.1.3.17 § 4, 2° excludes for existing tanks (permitted by 1 January 1993 etc.) the construction and liquid-tightness of tank-park bunds. A construction company's long-standing depot tank may fall under these regimes.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "missingSource": "flemish-vlarem-ii-1995 art. 5.6.1.3.18 and art. 5.6.1.3.17 (archived, not cited)",
+          "proposedCorrection": "Add exceptions citing art. 5.6.1.3.18 §§ 1, 2, 4 and 7 (newly classified tanks from 1 June 2015 in a tank park: bund provisions do not apply; outside a tank park: compliance due by 1 June 2020 unless the permit says otherwise; replacement tanks must comply) and art. 5.6.1.3.17 § 4, 2° (existing tanks: tank-park bund construction and liquid-tightness excluded).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor/text",
+          "explanation": "The section's scope article 5.6.1.1.1 (rubric 6.4 stores; § 2 excludes short-term storage linked to transport, loading and unloading) is not cited; the actor relies on a limitation only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Cite art. 5.6.1.1.1 § 1 for scope and add its § 2 transport exclusion."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3d65297ed886fe814c21c2b9",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-1e7231f6be7d459387cb735e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3354a2dfe06f314e9676a50d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8e449f316ecf6de48b1fec809bb41a10431abf72137a4ac37be4fe6f493d5311",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies often keep above-ground diesel or fuel tanks at a depot classified in rubric 6.4; applicability depends on classification, which the record keeps conditional.",
+        "blind": true
+      },
+      "notes": "Art. 5.6.1.3.1 identical in all three codex copies."
+    },
+    {
+      "propositionId": "lk-0a2b09e7-1e5b-406e-b7f4-0a657df8da10",
+      "inputSha256": "fd4f4586aab4bda494f0683dc6a0e4677d523b35d6864c74ebb3294b60bc5d9f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title opens with 'Fixed battery-charging installations, including vehicle charging points above 10 kW', which suggests all fixed charging installations are covered. Section 6.13.2 applies only to the installations of art. 6.13.1.1, 1° to 4° (art. 6.13.2.1), so for charging only to fixed installations with more than 10 kW total installed power (6.13.1.1, 4°); the ventilation rule of art. 6.13.2.4 also covers rooms with fixed batteries above 10,000 Ah×V (3°). Chapter 6.13 is in Part 6, conditions for non-classified installations ('niet-ingedeelde'), which neither the title nor the actor says. A depot with 7 kW wallboxes is outside the 2.5 m rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5"],
+          "missingSource": "flemish-vlarem-ii-1995 art. 6.13.2.1 and chapter 6.13 heading (archived, not cited)",
+          "proposedCorrection": "Retitle to 'Non-classified fixed charging installations with more than 10 kW total installed power (and rooms with fixed batteries of art. 6.13.1.1, 3°)'; cite art. 6.13.2.1 as scope and state that chapter 6.13 covers non-classified installations.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 6.13.2.5 sets further duties for rooms with fixed charging installations (safe heating, extinguishers 1 unit per 150 m² with at least 2 per level, hot-work permit, smoking ban, A1 chimneys); it is not mentioned or linked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name art. 6.13.2.5 in limitations and link the record that covers it, if any."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-84a03672c99efb4141d08120",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e2c2e692efa65a0db5cc381",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f0768264cf97e3ae5065c08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e1c7f43835c4003fa42e83b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd76128f3e8b032d22383fab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe38a89c61bd96dcf5a9d92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6cfe6869f60d72bfb88586fa",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaa2ce0c302c741a4ec390a1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fd4f4586aab4bda494f0683dc6a0e4677d523b35d6864c74ebb3294b60bc5d9f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies install >10 kW charging points for vans at depots; the rules apply to such non-classified installations.",
+        "blind": true
+      },
+      "notes": "Art. 6.13.1.1, 6.13.2.4 and 6.13.2.6 identical in all codex copies."
+    },
+    {
+      "propositionId": "lk-0c91575b-58c8-483a-95cd-1c84782bdeee",
+      "inputSha256": "f42b63242c69e11f1ff8b8dc01b6a6f235f8d88fb2909fe92d3e59fd442bd595",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6f72d359089d3cf56e9ec0cc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-014c2f795b109e0e7507ffa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-197aefc9cb343bca65084472",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12f9ee81d16646acd937415a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-648af40d7f95eb3afd58f2c3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5b7b6cf6e9d373ed70a5f8e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf07eeeec4bfe8f8acb5bee5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4dbfe22fa7a2198b2b48bf1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37bd316972335af936c808b0",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f42b63242c69e11f1ff8b8dc01b6a6f235f8d88fb2909fe92d3e59fd442bd595",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant where a construction company operates a store of dangerous liquids or solids classified in rubric 17 (e.g. paints, solvents); the record states the exemptions conditionally.",
+        "blind": true
+      },
+      "notes": "Wording of § 4 and rubric 17.4 checked; GHS01 and rubric 48 read as exclusions from rubric 17.4, which is the natural reading."
+    },
+    {
+      "propositionId": "lk-6df7f579-18ba-47c7-9bf9-fb9a8175938c",
+      "inputSha256": "f797e25499178c4e02a1197ad9549e9527f563ea110bd0f98bf1714d57447a25",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The repeal of art. 5 of the notification decree from 1 March 2026 is not an exception to the conditions but ends the notification route; it belongs in timing (end of applicability, with the transitional rule for acts notified before 1 March 2026). The title and limitations state the repeal correctly, and the form version from 3 November 2026 still printing the extract does not revive a repealed article.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9", "e10"],
+          "proposedCorrection": "Move the repeal to timing ('notification route applies only to acts notified before 1 March 2026') and keep the record as historical."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Of art. 5 § 4 as printed by the form only the seaport boundary (1°) is stated; 2° not in front of the building line, 3° no deforestation and 4° no conflict with urban planning rules are cumulative conditions in the same cited passage.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add § 4, 2° to 4° as conditions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c0dc845b480bb675770c833f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-e85be1157b0ea4657f16c6c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-835d28c738e15d3690a9b325",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-387ffbe2e5bac6820dc98615",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c20d1af119d7e54a2d30c57",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-5f68d6e509e12ec7bbdb15f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-afd5d0d1695cfe9152320d03",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da3d76fae107b527d3539c12",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d01c53412c531904c2cdf5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdaea196e15016d3124e004a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f797e25499178c4e02a1197ad9549e9527f563ea110bd0f98bf1714d57447a25",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A design-and-build contractor may prepare such files; the record is historical and clearly marks the route as repealed from 1 March 2026.",
+        "blind": true
+      },
+      "notes": "Repealing decree checked: art. 2 repeals art. 5, transitional rule and entry into force 1 March 2026. Permit-free acts decree arts. 4.1-4.4 seen only for the limitation (seaport thresholds), not fully verified."
+    },
+    {
+      "propositionId": "lk-8652cf55-7bc9-4fd3-a7af-2e8f43ed8be8",
+      "inputSha256": "cdad3a23e6fed5154b08d13cce34dd36b37bfb6a9acd3bfba165e0b7801dee60",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 25 sets cumulative recognition conditions: besides 1° (favourable assessment of the reference laboratory) it requires ISO/IEC 17025 accreditation for at least one parameter per discipline (2°) and accreditation or a favourable ISO 17025 assessment for the other parameters (3°); a laboratory applying only for L.11.1, L.11.2, L.11.3 or L.18 is exempt from 2° and 3° a) if it has a favourable ISO 17025 assessment. The record lists only 1°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "State that the conditions are not exhaustive or add art. 25, 2°-3° and the L.11 exemption of the second subparagraph."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The cited passage states that package L.11.2 is an extension of a package under L.4-L.10, L.15 or L.17; this dependency is omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add that L.11.2 is an extension of a package under L.4, L.5, L.6, L.7, L.8, L.9, L.10, L.15 or L.17."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0a232e8b40c2c14e9d3dc819",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-4928544dceeba0615a6167bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-966d1b0d196c38925b00da98",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ac456eca7367476d307cf8f1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-b873c7662f21c10567fb68d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-de86651375e820edf1d94250",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd68e43b952eb6b4cee3eeeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fabd1eb3866f26def234c802",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fca6dd88105cf6f1f8ac18e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6159a8db934c602ae74a3b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a1fcd7cff1e1beabaf537ac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93f744db59ba5bfe30380e89",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cff77ad372bbf0b887db626",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7afd02cc5767da062bf55672",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f92605f6a45319d2a2a29260",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a2159a9688e74fe7b131d156",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b836f64f4ab9dda3c95104f4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cdad3a23e6fed5154b08d13cce34dd36b37bfb6a9acd3bfba165e0b7801dee60",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company hires recognised air laboratories (e.g. ambient asbestos fibre measurements); the duty rests on the laboratory, as the record says.",
+        "blind": true
+      },
+      "notes": "Package wording checked against annex 3 version from 7 February 2026."
+    },
+    {
+      "propositionId": "lk-e2c025ea-0afa-4b08-9f0f-b532009be713",
+      "inputSha256": "114cd961882a8ba2249fa062786ce0d3aaf2ddd1911cb959e1a4a28dc00c54c7",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "A linked instrument exempts temporary function changes: art. 7.3 of the permit-free acts decree of 16 July 2010 (Codex version from 23 February 2017) says no environmental permit for urban planning acts is needed for a temporary change of the main function of an existing, mainly permitted or deemed-permitted building that does not exceed four periods of thirty consecutive days per calendar year, and for a temporary change of youth-work buildings to youth overnight accommodation under listed conditions. The record lists only the exceptions of art. 2 itself, so it overstates when a permit is needed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "flemish-permit-free-acts-decree-2010-07-16-codex art. 7.3 (archived, not cited)",
+          "proposedCorrection": "Add art. 7.3 of the permit-free acts decree as an exception (temporary function change, at most four periods of thirty consecutive days per calendar year; youth-work overnight stays under its three conditions) and note that other exemptions of that decree and the VCRO were not checked.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The architect-exemption rule (decree of 23 May 2003, art. 4, 5°) is a different legal consequence for a different question (architect involvement) and is not a condition of the permit duty; it is filed under conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Move the architect rule to a separate record (or a graph link to lk-c1df48ca-80fa-46c9-be58-5094d1a54bfd) and remove it from conditions."
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Arts. 1, 3 and 4 of the decree are not archived ('...'); art. 1 may hold definitions of the main functions. The limitation records this, but the record should say the definitions are unread.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State that any definitions of the listed functions (art. 1) were not read."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-95a161bf10fea659a2ec65e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60c6805fc434bec818b3f052",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b72e2a9abdcbc950c4ac101",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edab6e8420b95da4730947d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eddf9d6f2ce57bf83b2c3ef1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ce78a5c1a1b0ae2edb69986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95e3bd8ef4dfb2aa1c35b644",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8dde0d7dcf9d689ff15a5b86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9187d9a8f45d342ee9151c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f048d38230661e950fb4317b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "flemish-permit-function-changes-decree-2000-04-14 arts. 1, 3 and 4 (not in archive text)"
+      ],
+      "attestation": {
+        "propositionSha256": "114cd961882a8ba2249fa062786ce0d3aaf2ddd1911cb959e1a4a28dc00c54c7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies carry out conversions that change a building's main function; whether a permit is needed depends on art. 2 and the exemptions of linked decrees.",
+        "blind": true
+      },
+      "notes": "Art. 2 §§ 1-3 read in the version from 28 July 2025; permit-free acts decree searched for function-change exemptions."
+    },
+    {
+      "propositionId": "lk-e71445b9-af84-4c09-9ae4-c15bd8e10b55",
+      "inputSha256": "86f88ad05fb1628e18477388296c7d6f4213f9a3e2306e9af7bb155500e96d9f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e9d4aeeb7ed97f6b3cb0abf3",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f557f7927952477a820f99d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81c2018e44b3984f06aef2b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3040c02631e916e074d3926",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-4e0dd9aecb5b28667edcfedc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab40dc4ddc8542fac3ccfc71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8c25c42ecce0d3880804f7f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-dbe8113a54c3387f35d8d2f1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "86f88ad05fb1628e18477388296c7d6f4213f9a3e2306e9af7bb155500e96d9f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A design-and-build contractor applying for a permit for a building over 15 m reference height or an industrial building of class B/C must add the pre-advice; the record is limited to the form requirement.",
+        "blind": true
+      },
+      "notes": "Annex 2 parts from 3 November 2026 checked: B2 and B12 occur only in the part dated 1 December 2025 (no later version found); B34 in the 2026 part asks for the pre-advice with, where applicable, a description of how remarks were handled, consistent with the record."
+    },
+    {
+      "propositionId": "lk-f609458e-9777-4328-9e48-8ac0de0e48f4",
+      "inputSha256": "cf597a89fa7a844ddad8674ddfedc50d7bffd8e565a2b9dbced4d548789b3295",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "VLAREMA art. 5.4.2 (version from 8 April 2024), adopted under the delegation in Materials Decree arts. 33/9 and 33/14 § 5, says the owner of an accessible construction with a risk building year need not hold a valid asbestos inventory certificate if its ground area (or the sum for several such constructions) is below 20 m², unless it is part of a larger accessible construction of 20 m² or more. The transferor is the owner, so this derogation plausibly limits the transfer duty; it is not mentioned. Art. 33/14 § 5 itself, which empowers the government to derogate for categories, is also not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "missingSource": "flemish-vlarema-2012 art. 5.4.2 (archived, not cited)",
+          "proposedCorrection": "Add VLAREMA art. 5.4.2 as an exception (ground area below 20 m², not part of a larger construction of 20 m² or more), noting as a reading that it is phrased for the owner and applies to the transferor-owner, and cite art. 33/14 § 5 as its basis.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The separate common-parts certificate is required 'vanaf het verstrijken van de datum' of art. 33/9 § 1, second subparagraph (31 December 2026), i.e. after that date has passed, for agreements concluded from 1 January 2027; the title says 'from 31 December 2026'. Until then § 1, third subparagraph, requires the transferor to communicate the content of an existing common-parts certificate; that interim duty (and the second subparagraph's duty before 1 May 2025) is omitted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Say 'after 31 December 2026 (agreements concluded from 1 January 2027)' and add the interim duty to communicate the content of an existing common-parts certificate before that date."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-47e49daa55772bee8a32afbf",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-28a3aa149894312ea8626b71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9b902f3cda81debd4bd5600",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53edace37665231e73ef188a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-f2742eb930416eb13e0b2686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77080107dadecb8e56d55df3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db7a66cccb115aec2bc30ff3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1fbeaa2e5d078467a56a9830",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d419326cb3cb5e91b8642758",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cf597a89fa7a844ddad8674ddfedc50d7bffd8e565a2b9dbced4d548789b3295",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that sells built property (project developer) is a transferor; otherwise the certificate is an information source before works, as the record says.",
+        "blind": true
+      },
+      "notes": "Art. 33/14 §§ 1-6 read in the full-context bundle; no government postponement of the 31 December 2026 date found in archived VLAREMA."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.6,
+      "detail": "run once by the orchestrator at 406361ec2ca900b30289fa3c43c186668127a4a4 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.9,
+      "detail": "run once by the orchestrator at 406361ec2ca900b30289fa3c43c186668127a4a4 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

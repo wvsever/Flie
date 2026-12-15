@@ -1,0 +1,776 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-20320a4cbda64a66b1eb3ec0",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-2032-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "adb144f248da13cf8b5970de0aa17e5bb67ddb57",
+  "startedAt": "2026-12-15T21:22:35Z",
+  "completedAt": "2026-12-15T21:32:17Z",
+  "assigned": [
+    "lk-d947128d-aa98-48b0-a707-7a8e5093c464",
+    "lk-d98c21bf-4dad-4f4e-a0df-5a19e9e68f49",
+    "lk-d9b41498-aa06-4f37-8ef4-eab575e7c804",
+    "lk-de868649-83c3-4e2d-a304-72bbb714022f",
+    "lk-def01fda-50d5-4f5b-a464-679b5a9b819b",
+    "lk-e27e32ef-d8a4-48d7-ad97-669173a34162",
+    "lk-e91e482f-325a-43d5-91c4-1da287dbf718",
+    "lk-e93bac25-ee41-4fca-823f-d263d14c4fde"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d947128d-aa98-48b0-a707-7a8e5093c464",
+      "inputSha256": "e23418a5d7b4f04c4ad040cad238730e8dcf2bf861bd4a0e9a9f620cd2252b04",
+      "outputSha256": "27ec7ace816ff7713da70daecf0419fd6e383ae55f9a9c1828a6748892d9b812",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w5-2032-a f1] The record bundles the employer's duties (§§ 1, 5 and 6: take special measures after the prevention adviser's advice, inform workers and third parties, train and instruct) with the separate duty in § 7, whose actors are the employer, the workers and other persons present, who must apply the measures in force. These are different actors with an independently amendable consequence. The title's 'everyone present must apply them, including on sites with several employers' also merges the § 7 duty with the § 2, 4° measure category (contacts with third parties and several employers at one workplace), which § 7 does not say.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e6"],
+          "proposedCorrection": "Split into (a) the employer's duty under §§ 1, 5 and 6 (measures, presumption by the Generic Guide with sector additions, equivalence proof, information, training) and (b) the § 7 duty of employer, workers and other persons present to apply the measures in force. Keep the § 2, 4° multi-employer and off-site worksite items as content of the employer's measures, not of the § 7 duty.",
+          "resolutionNote": "Confirmed: art. I.2-27 § 7 binds the employer, the workers and other persons present to apply the measures in force, a different actor set from the employer duties of §§ 1, 5 and 6. Split into lk-012da4b2-79cf-4f32-9da0-86aa256e502c (employer: measures after advice, social consultation, presumption and equivalence, information and training, with the § 2, 4° multi-employer and off-site items as content of the employer's measures) and lk-fc02233a-5d60-4288-b62a-f9fefa943008 (§ 7). Original kept as history with lifecycle SPLIT.",
+          "resolutionEvidence": ["p-eeba4bf7d2a750aef1e48dd2", "p-a2ffa2118c7b2dfe71e0d9e0"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w5-2032-a f2] § 3 lets the employer itself activate phase 2 or 3 in the undertaking after advice of the prevention adviser-occupational physician, and lets a joint-committee protocol or the competent authority activate them for a sector or all undertakings; phases return by the same procedure. The record mentions only phase 1 for the two months after the emergency.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add a condition or a linked record stating that measures vary by phase and that phases 2 and 3 are activated by the employer after the occupational physician's advice, by a sector protocol or by the authority (§ 3).",
+          "resolutionNote": "Confirmed in § 3: phases 2 and 3 are activated by the employer after the occupational physician's advice, by a joint-committee protocol or by the authority, with return by the same procedure. Added as a condition with quotes in lk-012da4b2-79cf-4f32-9da0-86aa256e502c; the Generic Guide rule is now worded as a presumption of compliance, not a prerequisite.",
+          "resolutionEvidence": ["p-a2ffa2118c7b2dfe71e0d9e0"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w5-2032-b f1] Art. I.2-27 § 7 places a separate duty on employer, workers and other persons present to apply the measures in force; the record mixes it with the employer's duties (§§ 1, 5, 6: take measures after advice, inform workers and third parties, train). Distinct actors (workers and third parties) and an independently amendable consequence belong in their own record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e10"],
+          "proposedCorrection": "Keep this record for the employer's duties (§§ 1, 5, 6) and create a successor for § 7 (employer, workers and other persons at the workplace must apply the measures in force), with successor edges.",
+          "resolutionNote": "Confirmed: art. I.2-27 § 7 binds the employer, the workers and other persons present to apply the measures in force, a different actor set from the employer duties of §§ 1, 5 and 6. Split into lk-012da4b2-79cf-4f32-9da0-86aa256e502c (employer: measures after advice, social consultation, presumption and equivalence, information and training, with the § 2, 4° multi-employer and off-site items as content of the employer's measures) and lk-fc02233a-5d60-4288-b62a-f9fefa943008 (§ 7). Original kept as history with lifecycle SPLIT.",
+          "resolutionEvidence": ["p-eeba4bf7d2a750aef1e48dd2", "p-a2ffa2118c7b2dfe71e0d9e0"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w5-2032-b f2] § 3 phases 2 and 3 (activation by the employer after advice of the occupational physician, by a sector protocol of the joint committee, or by the competent authority) are not mentioned; only phase 1 for the two-month tail is covered. The presumption in § 5 is a rebuttable presumption, not a condition of the duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Add a limitation or condition stating that stricter phase 2 or 3 measures may be activated per § 3 and that the record does not model phases; describe the Generic Guide presumption as a presumption of compliance.",
+          "resolutionNote": "Confirmed in § 3: phases 2 and 3 are activated by the employer after the occupational physician's advice, by a joint-committee protocol or by the authority, with return by the same procedure. Added as a condition with quotes in lk-012da4b2-79cf-4f32-9da0-86aa256e502c; the Generic Guide rule is now worded as a presumption of compliance, not a prerequisite.",
+          "resolutionEvidence": ["p-a2ffa2118c7b2dfe71e0d9e0", "p-eeba4bf7d2a750aef1e48dd2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a2ffa2118c7b2dfe71e0d9e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eeba4bf7d2a750aef1e48dd2",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-012da4b2-79cf-4f32-9da0-86aa256e502c",
+        "lk-fc02233a-5d60-4288-b62a-f9fefa943008"
+      ],
+      "notes": "Split into lk-012da4b2-79cf-4f32-9da0-86aa256e502c, lk-fc02233a-5d60-4288-b62a-f9fefa943008; original kept as history with lifecycle SPLIT, a dated limitation line and review set to null."
+    },
+    {
+      "propositionId": "lk-d98c21bf-4dad-4f4e-a0df-5a19e9e68f49",
+      "inputSha256": "f9ab2424351a776468b84516c3fe38f484e0bc1076ce186f9dcf064462305a93",
+      "outputSha256": "f8e1a3767dd2270df8f681320d8bea098a8e5c66276fae837924cabe3ff8474c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus run-lr5-opus-w5-2032-a f1] The exception for lifting persons with equipment not designed for it is restricted by art. IV.4-18, which refers to art. IV.4-7: it is allowed only in exceptional situations where the risk analysis shows that safety is ensured (in particular against falling and crushing), only cranes, forklifts, telehandlers, mobile cranes with telescopic boom and truck-mounted cranes qualify, and using other equipment, in particular construction site machines, to lift persons is prohibited. The record leaves chapters IV and V unread and states the exception without these limits, which overstates it for construction sites.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the art. IV.4-18 limits to the exception (risk analysis showing safety, closed list of eligible equipment, explicit ban on construction site machines and other equipment) with a quote, or link the existing record on art. IV.4-18 and say the exception is limited by it.",
+          "resolutionNote": "Confirmed: art. IV.4-18 (chapter IV, passage p-3f53c5e648e403ad239fe2bd) limits the exceptional use to situations where the risk analysis shows safety ensured, in particular against falling and crushing, lists the only eligible equipment and forbids other equipment, in particular construction site machines. Quoted in the exception and action of lk-cfcf26f5-8bae-431c-93e7-c73a3a2969fd.",
+          "resolutionEvidence": ["p-3f53c5e648e403ad239fe2bd", "p-544f13940d6ad4faf09f3aee"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w5-2032-a f2] Four articles with independent consequences are bundled under kind 'prohibition': art. IV.4-6 (stability of demountable or mobile lifting equipment), IV.4-7 (lifting persons), IV.4-8 (suspended loads) and IV.4-9 (choice and marking of lifting accessories). IV.4-6 and IV.4-9 are recorded as 'conditions', but they are separate duties, not prerequisites of the lifting-persons or suspended-load rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into separate records: lifting persons (IV.4-7 with IV.4-18), suspended loads (IV.4-8), stability of mobile and demountable lifting equipment (IV.4-6) and lifting accessories (IV.4-9, possibly with storage under IV.4-10). Record each duty as action, not as a condition.",
+          "resolutionNote": "Confirmed: arts. IV.4-6, IV.4-7, IV.4-8 and IV.4-9 have separate triggers and consequences. Split into lk-cfcf26f5-8bae-431c-93e7-c73a3a2969fd (IV.4-7 with IV.4-18), lk-5ee55a8a-cd28-4733-9486-f259105555f8 (IV.4-8), lk-6dcfc045-5d2a-418e-ab7d-1879aba5eea9 (IV.4-6) and lk-2fd4b223-f3ab-4587-a164-505c23a8f4bb (IV.4-9), each with the art. IV.4-5 employer basis and its duty stated as action, not condition. Original kept as history.",
+          "resolutionEvidence": [
+            "p-0ac318a8e7fdc091d7a1eb94",
+            "p-544f13940d6ad4faf09f3aee",
+            "p-3ea990d5614e5d8d2b625b7f",
+            "p-623d0f17a6e1b823f9d7a048",
+            "p-4050d668394067574cf5365e"
+          ],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w5-2032-b f1] The record bundles four independently amendable duties from four articles: lifting persons only with dedicated equipment (IV.4-7), suspended loads (IV.4-8), stability of demountable or mobile lifting equipment (IV.4-6) and choice and marking of lifting accessories (IV.4-9). Each has its own trigger and consequence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into at least: (a) IV.4-7 lifting persons with its exception; (b) IV.4-8 suspended loads with its procedures fallback; (c) IV.4-6 stability; (d) IV.4-9 accessories. Keep IV.4-5 as the employer-actor basis in each.",
+          "resolutionNote": "Confirmed: arts. IV.4-6, IV.4-7, IV.4-8 and IV.4-9 have separate triggers and consequences. Split into lk-cfcf26f5-8bae-431c-93e7-c73a3a2969fd (IV.4-7 with IV.4-18), lk-5ee55a8a-cd28-4733-9486-f259105555f8 (IV.4-8), lk-6dcfc045-5d2a-418e-ab7d-1879aba5eea9 (IV.4-6) and lk-2fd4b223-f3ab-4587-a164-505c23a8f4bb (IV.4-9), each with the art. IV.4-5 employer basis and its duty stated as action, not condition. Original kept as history.",
+          "resolutionEvidence": [
+            "p-0ac318a8e7fdc091d7a1eb94",
+            "p-544f13940d6ad4faf09f3aee",
+            "p-3ea990d5614e5d8d2b625b7f",
+            "p-623d0f17a6e1b823f9d7a048"
+          ],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w5-2032-b f2] The two 'conditions' (stability, accessory selection and marking) are not prerequisites of the prohibition but separate positive duties; classing them as conditions misstates the Boolean structure.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "Move them to the action of their own successor records.",
+          "resolutionNote": "Confirmed: arts. IV.4-6, IV.4-7, IV.4-8 and IV.4-9 have separate triggers and consequences. Split into lk-cfcf26f5-8bae-431c-93e7-c73a3a2969fd (IV.4-7 with IV.4-18), lk-5ee55a8a-cd28-4733-9486-f259105555f8 (IV.4-8), lk-6dcfc045-5d2a-418e-ab7d-1879aba5eea9 (IV.4-6) and lk-2fd4b223-f3ab-4587-a164-505c23a8f4bb (IV.4-9), each with the art. IV.4-5 employer basis and its duty stated as action, not condition. Original kept as history.",
+          "resolutionEvidence": [
+            "p-0ac318a8e7fdc091d7a1eb94",
+            "p-544f13940d6ad4faf09f3aee",
+            "p-3ea990d5614e5d8d2b625b7f",
+            "p-623d0f17a6e1b823f9d7a048",
+            "p-4050d668394067574cf5365e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ac318a8e7fdc091d7a1eb94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea990d5614e5d8d2b625b7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f53c5e648e403ad239fe2bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4050d668394067574cf5365e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-544f13940d6ad4faf09f3aee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-623d0f17a6e1b823f9d7a048",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-cfcf26f5-8bae-431c-93e7-c73a3a2969fd",
+        "lk-5ee55a8a-cd28-4733-9486-f259105555f8",
+        "lk-6dcfc045-5d2a-418e-ab7d-1879aba5eea9",
+        "lk-2fd4b223-f3ab-4587-a164-505c23a8f4bb"
+      ],
+      "notes": "Split into lk-cfcf26f5-8bae-431c-93e7-c73a3a2969fd, lk-5ee55a8a-cd28-4733-9486-f259105555f8, lk-6dcfc045-5d2a-418e-ab7d-1879aba5eea9, lk-2fd4b223-f3ab-4587-a164-505c23a8f4bb; original kept as history with lifecycle SPLIT, a dated limitation line and review set to null."
+    },
+    {
+      "propositionId": "lk-d9b41498-aa06-4f37-8ef4-eab575e7c804",
+      "inputSha256": "cb3ed177ee3802dad4af5a237dc81eec0174234fb54f13273dee31d536ca1547",
+      "outputSha256": "aec0abf20f8c91d93e52039cd9ebd27c1439d821805d076aeee19463c8b35910",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w5-2032-a f1] Art. VI.3-42 (prior examination of whether asbestos must first be treated, with priority to removal) applies only to work on installations, machines, boilers and similar and only as far as technically possible, and was amended separately by the royal decree of 19 December 2025. Art. VI.3-43 (work plan) applies to all chapter IX work. Bundling the two makes the actor text limit the work-plan duty to installations, machines and boilers, which art. VI.3-43 does not do.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e17", "e4", "e18"],
+          "proposedCorrection": "Split into a record for art. VI.3-42 (scope: installations, machines, boilers etc., as far as technically possible) and a record for art. VI.3-43 (work plan for every chapter IX repair or maintenance work). In the work-plan record the actor is the employer carrying out chapter IX work under art. VI.3-41.",
+          "resolutionNote": "Confirmed: art. VI.3-42 is limited to work on installations, machines, boilers and the like and to what is technically possible (amended 19 December 2025), while art. VI.3-43 requires a work plan for all chapter IX work. Split into lk-68763847-532a-4e83-ac63-59a30e762b50 (VI.3-42) and lk-f5ee77d5-f45a-4e2d-a790-d1b688e67fdc (VI.3-43, actor not limited to installations), both with the art. VI.3-41 scope. Original kept as history.",
+          "resolutionEvidence": [
+            "p-3d318244f777fa2aef748ae0",
+            "p-8dd9b31d16f11672b1396068",
+            "p-313c70db84f1b5c0babc80f6"
+          ],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus run-lr5-opus-w5-2032-a f2] 'Inspectors receive a copy on request before the works start' is a duty of the employer, not a condition of the work plan.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Move it to the action (or timing) of the work-plan record.",
+          "resolutionNote": "Agreed: in lk-f5ee77d5-f45a-4e2d-a790-d1b688e67fdc the inspectors' copy on request is part of the action and the 'before the start' rule is timing (quoted 'de aanvang van de werkzaamheden stelt de werkgever een werkplan op.').",
+          "resolutionEvidence": ["p-8dd9b31d16f11672b1396068"],
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w5-2032-b f1] Art. VI.3-42 (prior examination whether asbestos must first be treated, priority to removal, removal under chapter X; amended by royal decree 19 December 2025) and art. VI.3-43 (work plan with contents, copy to inspectors, kept on site, followed, addendum; amended 2023 and 2024) are separate, independently amendable duties with distinct consequences.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e9", "e10"],
+          "proposedCorrection": "Split into a VI.3-42 examination record and a VI.3-43 work-plan record, both conditioned on the chapter IX scope of VI.3-41.",
+          "resolutionNote": "Confirmed: art. VI.3-42 is limited to work on installations, machines, boilers and the like and to what is technically possible (amended 19 December 2025), while art. VI.3-43 requires a work plan for all chapter IX work. Split into lk-68763847-532a-4e83-ac63-59a30e762b50 (VI.3-42) and lk-f5ee77d5-f45a-4e2d-a790-d1b688e67fdc (VI.3-43, actor not limited to installations), both with the art. VI.3-41 scope. Original kept as history.",
+          "resolutionEvidence": [
+            "p-3d318244f777fa2aef748ae0",
+            "p-8dd9b31d16f11672b1396068",
+            "p-313c70db84f1b5c0babc80f6"
+          ],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus run-lr5-opus-w5-2032-b f2] 'Inspectors receive a copy on request before the works start' is a duty of the employer, not a condition; 'before the start of the work' belongs in timing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Move the inspector copy to the action and add a timing entry: examination and plan before the works start.",
+          "resolutionNote": "Agreed: in lk-f5ee77d5-f45a-4e2d-a790-d1b688e67fdc the inspectors' copy on request is part of the action and the 'before the start' rule is timing (quoted 'de aanvang van de werkzaamheden stelt de werkgever een werkplan op.').",
+          "resolutionEvidence": ["p-8dd9b31d16f11672b1396068"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-313c70db84f1b5c0babc80f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d318244f777fa2aef748ae0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dd9b31d16f11672b1396068",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-68763847-532a-4e83-ac63-59a30e762b50",
+        "lk-f5ee77d5-f45a-4e2d-a790-d1b688e67fdc"
+      ],
+      "notes": "Split into lk-68763847-532a-4e83-ac63-59a30e762b50, lk-f5ee77d5-f45a-4e2d-a790-d1b688e67fdc; original kept as history with lifecycle SPLIT, a dated limitation line and review set to null."
+    },
+    {
+      "propositionId": "lk-de868649-83c3-4e2d-a304-72bbb714022f",
+      "inputSha256": "3ebb872b6b2cccf787a3752abf89b83b00bfd8e0d031c0e3726d57961d197057",
+      "outputSha256": "acf486fb5c456fd326ded6fa01663bd94bd4cb6c1186dcb71def2a340042a83f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w5-2032-a f1] Under art. VI.4-4, 3° the referential is a condition for recognition: the applicant must show that it has the technical and organisational capacity to comply with annex VI.4-2 for the removal techniques it applies for. The actor 'undertaking that demolishes or removes asbestos' and the obligation framing do not show that it is a recognition condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "State in the actor or a condition that the referential applies to undertakings applying for or holding recognition under art. VI.4-4 for the chosen techniques.",
+          "resolutionNote": "Confirmed: art. VI.4-4, 3° makes the referential a recognition condition for the techniques in the application, and art. VI.4-21, 2° makes it a condition for simple handling (also for own-undertaking work under art. VI.4-20, second paragraph). Actor rewritten with quotes and a condition added.",
+          "resolutionEvidence": [
+            "p-255f3e3cc540e047213b6c92",
+            "p-26b62002128c9ed1198f9185",
+            "p-72e97cdb7fbaa679f6b0c058"
+          ],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "[Opus run-lr5-opus-w5-2032-a f2] The timing claim (validation of general work methods for simple handling within two years after the notification, point 2.1.3) is a separate requirement of the annex, not a deadline of the point 1.6.1 notification procedure.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Remove the point 2.1.3 timing from this record or move it to a record for point 2.1.",
+          "resolutionNote": "Confirmed: 'Deze validaties moeten uiterlijk 2 jaar na de melding gebeuren' stands in point 2.1.3 (simple-handling work method), not point 1.6.1. Timing entry and quote e8 removed; timing now gives the annex version and says point 1.6.1 sets no deadline.",
+          "resolutionEvidence": ["p-1c67d6e7c728f1ce7b3ae9ce"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "[Opus run-lr5-opus-w5-2032-b f1] The only timing claim (validation of general work methods by representative measurements at the latest 2 years after the notification) comes from point 2.1.3 (simple handling technique), not from point 1.6.1. It is a different duty with a different scope and does not govern the notification procedure, so it misattributes a deadline to this record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Remove the timing entry and evidence e8 from this record (cover 2.1.3 in its own record if needed); state that point 1.6.1 sets no deadline.",
+          "resolutionNote": "Confirmed: 'Deze validaties moeten uiterlijk 2 jaar na de melding gebeuren' stands in point 2.1.3 (simple-handling work method), not point 1.6.1. Timing entry and quote e8 removed; timing now gives the annex version and says point 1.6.1 sets no deadline.",
+          "resolutionEvidence": ["p-1c67d6e7c728f1ce7b3ae9ce"],
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f4",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w5-2032-b f2] The referential is a recognition or listing condition: the applicant must show it can comply with annex VI.4-2 (VI.4-4, 3°, for chosen techniques), and undertakings doing simple handling must too (VI.4-21, 2°; VI.4-20 second paragraph for own-undertaking work). The actor citing only VI.4-4, 3° and 'undertaking that demolishes or removes asbestos' is imprecise.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "State the actor as an undertaking applying for or holding recognition under VI.4-4, or doing simple-handling work under VI.4-20/VI.4-21, and add VI.4-21, 2° as a source.",
+          "resolutionNote": "Confirmed: art. VI.4-4, 3° makes the referential a recognition condition for the techniques in the application, and art. VI.4-21, 2° makes it a condition for simple handling (also for own-undertaking work under art. VI.4-20, second paragraph). Actor rewritten with quotes and a condition added.",
+          "resolutionEvidence": [
+            "p-255f3e3cc540e047213b6c92",
+            "p-26b62002128c9ed1198f9185",
+            "p-72e97cdb7fbaa679f6b0c058"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "[Opus run-lr5-opus-w5-2032-b f3] Annex VI.4-2 in its current form was replaced by the royal decree of 19 December 2025 (art. 57), in force 22 December 2025 with no transitional provision for the annex; the record gives no version date.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Add timing: annex text as replaced by royal decree 19 December 2025, in force 22 December 2025.",
+          "resolutionNote": "Confirmed: the annex closes with '(1)<KB 2025-12-19/29, art. 57, 033; Inwerkingtreding : 22-12-2025>' (passage p-c96636cc1bcda838b55e95e5). Added as timing with that quote.",
+          "resolutionEvidence": ["p-c96636cc1bcda838b55e95e5", "p-a2a55746f9a8cda20111157c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c67d6e7c728f1ce7b3ae9ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-255f3e3cc540e047213b6c92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26b62002128c9ed1198f9185",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-72e97cdb7fbaa679f6b0c058",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2a55746f9a8cda20111157c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c96636cc1bcda838b55e95e5",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Removed the misattributed point 2.1.3 timing; actor now states the recognition and simple-handling conditions (VI.4-4, 3°; VI.4-20; VI.4-21, 2°); annex version added; review set to null."
+    },
+    {
+      "propositionId": "lk-def01fda-50d5-4f5b-a464-679b5a9b819b",
+      "inputSha256": "a113d539b2cbdd68976288ff0d2c2b80382ec9a6898c208441d3f9dfb1ef26e7",
+      "outputSha256": "ab638876448ace323be12477117111c06a97dac4440de4355b193b923bca3548",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w5-2032-a f1] Art. II.7-3, 2° excludes from prior advice on new technologies the consequences covered by a collective agreement with equivalent guarantees. This textual exception is noted only in limitations as 'not modelled'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add the exception to exceptions with a quote from art. II.7-3, 2°.",
+          "resolutionNote": "Confirmed: art. II.7-3, 2° excludes 'die gevolgen waarop een collectieve arbeidsovereenkomst van toepassing is, die in gelijkwaardige waarborgen voorziet'. Added as an exception with that quote (e14) and qualified in the title; the 'not modelled' limitation was replaced.",
+          "resolutionEvidence": ["p-6fbb3207f1a5a28c65a58fae"],
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w5-2032-a f2] Art. II.7-1 gives the extended meaning of Committee (union delegation, then workers) only for chapters II and III of title 7; art. II.7-27 is in chapter IV, where Committee means the Committee for prevention and protection at work only. The timing claims from II.7-27 should not be read as applying to the fallback bodies.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Limit the actor fallback to the prior-advice duty of art. II.7-3 and state that the art. II.7-27 timing rules apply to a Committee.",
+          "resolutionNote": "Confirmed: art. II.7-1, first paragraph, gives the fallback (union delegation, then workers) only for chapters II and III; its second paragraph limits 'Committee' to the Committee for prevention and protection at work in chapters IV and V, where art. II.7-27 stands (heading 'HOOFDSTUK IV. - De werking van het Comité' read in the archived text). Actor and timing now say so with quotes e15 to e17.",
+          "resolutionEvidence": ["p-2b9d7dc4fecae0bc5a4a3273", "p-7d62f0d9cd6867c1f5e39516"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w5-2032-b f1] Art. II.7-3, 2° excludes from prior advice on new technologies those consequences to which a collective labour agreement with equivalent guarantees applies. This express exclusion in the cited passage is left out of the exceptions array (noted only as 'not modelled' in limitations), while the title states prior advice on new technologies without qualification.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add exception: for new technologies, no prior advice on consequences covered by a collective labour agreement providing equivalent guarantees (art. II.7-3, 2°); qualify the title accordingly.",
+          "resolutionNote": "Confirmed: art. II.7-3, 2° excludes 'die gevolgen waarop een collectieve arbeidsovereenkomst van toepassing is, die in gelijkwaardige waarborgen voorziet'. Added as an exception with that quote (e14) and qualified in the title; the 'not modelled' limitation was replaced.",
+          "resolutionEvidence": ["p-6fbb3207f1a5a28c65a58fae"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w5-2032-b f2] 'Advice not given unanimously records dissenting views' is a content rule for the advice (II.7-27), not a condition of the duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Move it to the action or a limitation.",
+          "resolutionNote": "Moved the dissenting-views rule from conditions to the action, citing art. II.7-27.",
+          "resolutionEvidence": ["p-7d62f0d9cd6867c1f5e39516"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b9d7dc4fecae0bc5a4a3273",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6fbb3207f1a5a28c65a58fae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d62f0d9cd6867c1f5e39516",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "notes": "Added the art. II.7-3, 2° collective-agreement exception; actor fallback limited to chapters II and III per art. II.7-1; dissent rule moved to the action; review set to null."
+    },
+    {
+      "propositionId": "lk-e27e32ef-d8a4-48d7-ad97-669173a34162",
+      "inputSha256": "9a2da27b4269f2da3230807bff884c90ddb539c9ce1d392d127f2b44a68d6399",
+      "outputSha256": "918524a3b1effc53d47fb6993bb5016f6572ecf62d5d80ca9b4bbc2f6f9d3f8d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w5-2032-a f1] The record bundles the employer's requirements on the work clothing (§ 1, first paragraph, and § 2) with the separate prohibition on a worker wearing loose work clothing near moving dangerous work equipment (§ 1, second paragraph), which has a different actor and trigger.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "proposedCorrection": "Split the loose-clothing prohibition (actor: worker near moving dangerous equipment, with the employer's general duty to ensure it) into its own record; keep the clothing requirements and the inscription limit in another.",
+          "resolutionNote": "Confirmed: art. IX.3-2 § 1, last paragraph is addressed to the worker ('mag geen loshangende werkkledij dragen'). Split into lk-dff0b74a-1108-4865-8401-e5edad941436 (requirements and inscriptions, employer per art. IX.3-3) and lk-ad00aa71-f9f1-4ee2-a0fd-32f20be43b3d (worker prohibition). Original kept as history.",
+          "resolutionEvidence": ["p-d00fbcc373fc1768252c4a41", "p-d2a0708a07465d43696a1539"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w5-2032-a f2] Art. IX.3-1 defines the scope: work clothing worn in soiling activities without risks requiring protective clothing; protective clothing is PPE under title 2, and a prescribed uniform is not work clothing unless it also protects against soiling. The record has no scope condition, and the title reads as applying to all work clothing. Items 3° (activity requirements and working conditions) and 4° (ergonomics) of § 1 are also missing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. IX.3-1 scope and the omitted § 1, 3° and 4° requirements.",
+          "resolutionNote": "Confirmed: art. IX.3-1 § 1 limits work clothing to soiling activities without risks requiring protective clothing, makes protective clothing PPE under title 2, and § 2 excludes prescribed uniforms unless also meant against soiling. Added as a quoted scope condition in both successors, with a negative scenario for protective clothing in lk-dff0b74a-1108-4865-8401-e5edad941436. Items 3° and 4° of § 1 were added to the requirements.",
+          "resolutionEvidence": ["p-420c1171c6e51b8783b725d8", "p-d00fbcc373fc1768252c4a41"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w5-2032-b f1] Art. IX.3-1 limits 'work clothing' to clothing worn for soiling activities that carry no risks requiring protective clothing; clothing meant to protect against risks is PPE under title 2, and uniforms or standardised clothing prescribed by royal decree or a generally binding agreement are not work clothing unless also meant against soiling (§ 2). With empty conditions the record reads as applying to all clothing, including PPE such as high-visibility or protective garments common on sites.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions citing art. IX.3-1 § 1 and § 2 (soiling activities, not PPE, uniform exclusion), with a negative scenario: protective clothing on a site is governed by Book IX title 2, not this record.",
+          "resolutionNote": "Confirmed: art. IX.3-1 § 1 limits work clothing to soiling activities without risks requiring protective clothing, makes protective clothing PPE under title 2, and § 2 excludes prescribed uniforms unless also meant against soiling. Added as a quoted scope condition in both successors, with a negative scenario for protective clothing in lk-dff0b74a-1108-4865-8401-e5edad941436.",
+          "resolutionEvidence": ["p-420c1171c6e51b8783b725d8"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w5-2032-b f2] The ban on wearing loose work clothing near moving dangerous work equipment is addressed to the worker ('mag geen loshangende werkkledij dragen'), while the clothing requirements and inscription rule concern the clothing the employer provides (IX.3-3). Distinct actors; the action also recasts the worker prohibition as an employer duty without textual support.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Split the worker prohibition (IX.3-2 § 1, last paragraph) into its own record with the worker as actor; keep the requirements and the inscription rule (§ 2) here.",
+          "resolutionNote": "Confirmed: art. IX.3-2 § 1, last paragraph is addressed to the worker ('mag geen loshangende werkkledij dragen'). Split into lk-dff0b74a-1108-4865-8401-e5edad941436 (requirements and inscriptions, employer per art. IX.3-3) and lk-ad00aa71-f9f1-4ee2-a0fd-32f20be43b3d (worker prohibition). Original kept as history.",
+          "resolutionEvidence": ["p-d00fbcc373fc1768252c4a41", "p-d2a0708a07465d43696a1539"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f5",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w5-2032-b f3] Requirements 3° (adapted to the activity and working conditions) and 4° (ergonomic requirements) of § 1 are omitted from title and action.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add items 3° and 4°.",
+          "resolutionNote": "Items 3° (activity and working conditions) and 4° (ergonomic requirements) added with quotes to lk-dff0b74a-1108-4865-8401-e5edad941436.",
+          "resolutionEvidence": ["p-d00fbcc373fc1768252c4a41"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-420c1171c6e51b8783b725d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d00fbcc373fc1768252c4a41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2a0708a07465d43696a1539",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-dff0b74a-1108-4865-8401-e5edad941436",
+        "lk-ad00aa71-f9f1-4ee2-a0fd-32f20be43b3d"
+      ],
+      "notes": "Split into lk-dff0b74a-1108-4865-8401-e5edad941436, lk-ad00aa71-f9f1-4ee2-a0fd-32f20be43b3d; original kept as history with lifecycle SPLIT, a dated limitation line and review set to null."
+    },
+    {
+      "propositionId": "lk-e91e482f-325a-43d5-91c4-1da287dbf718",
+      "inputSha256": "ff56f8828c7a0b4a9da18d5979322a6f751a0e1459024323dd47e275d3b16a11",
+      "outputSha256": "940fddaca8b476acc1b7737663362bda59525d7cbb599151893a4e4deb04e1b6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w5-2032-a f1] Art. III.1-1 states that title 1 of book III does not apply to temporary or mobile construction sites (2°) and applies to places in the buildings of the undertaking and its grounds. The record gives only 'for its own premises' and 'none for sites' in limitations, without the exclusion or a quote. The title reads as a general refectory rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. III.1-1 scope and the exclusion of temporary or mobile construction sites as a scope condition with a quote, and say in the title that it applies to the undertaking's own premises.",
+          "resolutionNote": "Confirmed: art. III.1-1 limits Book III title 1 to the undertaking's buildings and grounds and excludes temporary or mobile construction sites (2°) and other places. Added as a quoted scope condition in both successors lk-0856a4cc-72e3-4f80-9184-2f0696259190 and lk-3c2f84a8-ec75-40b4-9314-99e4837a8ac0, with the construction-site negative scenario and titles naming own premises.",
+          "resolutionEvidence": ["p-aa0e03bae59da47b0a11d80b"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w5-2032-a f2] Art. III.1-59 is a duty of workers (wash hands and change or cover clothes before entering the refectory). It is recorded as a condition of the employer's refectory duty, but it has a different actor and is not a prerequisite of it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Split art. III.1-59 into its own record with the worker as actor; keep art. III.1-58 (employer's refectory, Committee-agreed waiver, office eating with prior agreement of the occupational physician and Committee) in this one.",
+          "resolutionNote": "Confirmed: art. III.1-59 is a duty of the workers. Split into lk-0856a4cc-72e3-4f80-9184-2f0696259190 (art. III.1-58, employer) and lk-3c2f84a8-ec75-40b4-9314-99e4837a8ac0 (art. III.1-59, workers). Original kept as history.",
+          "resolutionEvidence": ["p-73bd2121d39f9470dea8614f", "p-2baf0f771f56030dcdc825f1"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus run-lr5-opus-w5-2032-b f1] Art. III.1-1 limits Book III title 1 to workplaces in buildings of the undertaking and its grounds and excludes, among others, temporary or mobile construction sites (2°) and transport means. The record does not state this title-wide scope; the actor says only 'for its own premises' and the limitation 'none for sites' without citing the exclusion. For a construction company this exclusion is the decisive negative scenario.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing art. III.1-1: applies to workplaces in the undertaking's buildings and grounds; not to temporary or mobile construction sites, transport means outside the undertaking, extractive industries, fishing vessels or outlying farm and forest land.",
+          "resolutionNote": "Confirmed: art. III.1-1 limits Book III title 1 to the undertaking's buildings and grounds and excludes temporary or mobile construction sites (2°) and other places. Added as a quoted scope condition in both successors lk-0856a4cc-72e3-4f80-9184-2f0696259190 and lk-3c2f84a8-ec75-40b4-9314-99e4837a8ac0, with the construction-site negative scenario and titles naming own premises.",
+          "resolutionEvidence": ["p-aa0e03bae59da47b0a11d80b"],
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f4",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus run-lr5-opus-w5-2032-b f2] Art. III.1-59 imposes a duty on workers (wash hands and change or cover clothing before entering the refectory when in contact with dirt or at risk of intoxication or contamination); it is filed as a condition of the employer's refectory duty but is a separate duty of a different actor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Split III.1-59 into its own record with workers as actor; keep III.1-58 here.",
+          "resolutionNote": "Confirmed: art. III.1-59 is a duty of the workers. Split into lk-0856a4cc-72e3-4f80-9184-2f0696259190 (art. III.1-58, employer) and lk-3c2f84a8-ec75-40b4-9314-99e4837a8ac0 (art. III.1-59, workers). Original kept as history.",
+          "resolutionEvidence": ["p-73bd2121d39f9470dea8614f", "p-2baf0f771f56030dcdc825f1"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f5",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus run-lr5-opus-w5-2032-b f3] 'Committee' here means, by art. I.1-3, 14°, the Committee or failing it the union delegation or the workers themselves; worth stating for small firms.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the I.1-3, 14° fallback to the exceptions' wording.",
+          "resolutionNote": "Art. I.1-3, 14° quoted in lk-0856a4cc-72e3-4f80-9184-2f0696259190: the Committee, failing one the union delegation, failing that the workers themselves.",
+          "resolutionEvidence": ["p-0701321eb9b851f63a8831d9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0701321eb9b851f63a8831d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2baf0f771f56030dcdc825f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73bd2121d39f9470dea8614f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-0856a4cc-72e3-4f80-9184-2f0696259190",
+        "lk-3c2f84a8-ec75-40b4-9314-99e4837a8ac0"
+      ],
+      "notes": "Split into lk-0856a4cc-72e3-4f80-9184-2f0696259190, lk-3c2f84a8-ec75-40b4-9314-99e4837a8ac0; original kept as history with lifecycle SPLIT, a dated limitation line and review set to null."
+    },
+    {
+      "propositionId": "lk-e93bac25-ee41-4fca-823f-d263d14c4fde",
+      "inputSha256": "e87d79438782b3c2e52ae5a111c60c524c98c4c90d2f6b416282e5fce01af1db",
+      "outputSha256": "a527ab5d8f2b7b73dc95d167e2a4e3423e79fea686862d1a92289d1e6e72f742",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "NON_MATERIAL",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus run-lr5-opus-w5-2032-a f1] The art. VI.2-7 regime for unforeseen incidents or accidents that may cause abnormal exposure is recorded as a condition of the art. VI.2-6 planned high-exposure work. It is a separate trigger that applies to any incident, not only during maintenance-type work, and it also requires protective clothing and respiratory equipment to be provided and worn (VI.2-7, 2°), which the record omits. Art. VI.2-8 (access to risk zones identified by the VI.2-3 analysis) is a third, general duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into three records: VI.2-6 (planned work with foreseeable large increase in exposure, after Committee consultation; include that exposure is limited to the strict minimum and never permanent), VI.2-7 (incidents: inform workers and Committee as soon as possible; only indispensable workers, with protective clothing and respiratory equipment, no unprotected workers until normal conditions return) and VI.2-8 (access to risk zones).",
+          "resolutionNote": "Confirmed: arts. VI.2-6, VI.2-7 and VI.2-8 have distinct triggers. Split into lk-44518a42-1cf4-41ef-b19f-926b2c967d00 (planned high-exposure work after Committee consultation, with exposure limited to the strict minimum and never permanent, and denial of access to unauthorised persons), lk-baedbcdf-0279-49c6-bb0e-f9454363d45c (incidents: information as soon as possible, indispensable workers only, protective clothing and respiratory equipment provided and worn, no unprotected workers) and lk-36fd5317-5208-4faa-809e-fcd7b34a0b83 (access to risk zones), each with the art. VI.2-1 scope. Original kept as history.",
+          "resolutionEvidence": [
+            "p-66fdefc9ac47f78bd0e83b8d",
+            "p-10095ac89e63e527cbf87cc9",
+            "p-887df3f08e1bd749be9530ba",
+            "p-30a8fb87e84f43be3ba121eb"
+          ],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w5-2032-b f1] Three articles with distinct triggers and consequences are bundled: VI.2-6 (planned work with foreseeable large exposure increase, after Committee consultation), VI.2-7 (unforeseen incident or accident causing abnormal exposure: inform as soon as possible, restricted access until normal conditions), VI.2-8 (permanent access restriction to risk zones identified by the VI.2-3 analysis). The incident measures are filed partly as a condition and partly as timing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5", "e6", "e8"],
+          "proposedCorrection": "Split into VI.2-6, VI.2-7 and VI.2-8 records with their own triggers.",
+          "resolutionNote": "Confirmed: arts. VI.2-6, VI.2-7 and VI.2-8 have distinct triggers. Split into lk-44518a42-1cf4-41ef-b19f-926b2c967d00 (planned high-exposure work after Committee consultation, with exposure limited to the strict minimum and never permanent, and denial of access to unauthorised persons), lk-baedbcdf-0279-49c6-bb0e-f9454363d45c (incidents: information as soon as possible, indispensable workers only, protective clothing and respiratory equipment provided and worn, no unprotected workers) and lk-36fd5317-5208-4faa-809e-fcd7b34a0b83 (access to risk zones), each with the art. VI.2-1 scope. Original kept as history.",
+          "resolutionEvidence": [
+            "p-66fdefc9ac47f78bd0e83b8d",
+            "p-10095ac89e63e527cbf87cc9",
+            "p-887df3f08e1bd749be9530ba"
+          ],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w5-2032-b f2] Omitted measures: VI.2-6 1° exposure limited to the strictly necessary and never permanent, 3° measures to deny access to unauthorised persons; VI.2-7 2° protective clothing and respiratory equipment that the workers must wear during the incident.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4", "e7"],
+          "proposedCorrection": "Add these measures to the successor records.",
+          "resolutionNote": "The omitted measures (VI.2-6, 1° strict minimum and never permanent; 3° denial of access to unauthorised persons; VI.2-7, 2° protective clothing and respiratory equipment that workers must wear) are quoted in the successors.",
+          "resolutionEvidence": ["p-66fdefc9ac47f78bd0e83b8d", "p-10095ac89e63e527cbf87cc9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-10095ac89e63e527cbf87cc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30a8fb87e84f43be3ba121eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66fdefc9ac47f78bd0e83b8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-887df3f08e1bd749be9530ba",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "successorIds": [
+        "lk-44518a42-1cf4-41ef-b19f-926b2c967d00",
+        "lk-baedbcdf-0279-49c6-bb0e-f9454363d45c",
+        "lk-36fd5317-5208-4faa-809e-fcd7b34a0b83"
+      ],
+      "notes": "Split into lk-44518a42-1cf4-41ef-b19f-926b2c967d00, lk-baedbcdf-0279-49c6-bb0e-f9454363d45c, lk-36fd5317-5208-4faa-809e-fcd7b34a0b83; original kept as history with lifecycle SPLIT, a dated limitation line and review set to null."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 7257 propositions; version-status warnings only, none on assigned or new propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "7257 records, 736 edges: 0 errors, 13 warnings (none on assigned or new propositions), 0 cycles; register 0 errors"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}
