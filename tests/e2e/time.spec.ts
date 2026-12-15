@@ -1,15 +1,21 @@
 import { expect, test, type Page } from './fixtures';
 import { expectNoAxeViolations, signInAs } from './support';
 
-test.describe.configure({ mode: 'serial' });
+// Each scenario changes or inspects Robin's server-side time state independently.
+test.use({ freshDataPerTest: true });
 
 const card = (page: Page) => page.getByRole('region', { name: 'Working time' });
+
+async function signInAsIdleWorker(page: Page): Promise<void> {
+  await signInAs(page, /Robin Worker/);
+  await expect(card(page)).toContainText('You are not working.');
+}
 
 test('a worker starts at the planned site with one tap, takes a break and stops', async ({
   page,
 }) => {
-  await signInAs(page, /Robin Worker/);
-  // Earlier tests may plan a second site for Robin today; choose explicitly so the test is order-independent.
+  await signInAsIdleWorker(page);
+  // Choose explicitly so the scenario does not depend on the seed's planned site.
   await card(page).getByRole('button', { name: 'Change site' }).click();
   await card(page).getByLabel('Harbour Lane 12 (demo)').check();
   await card(page).getByRole('button', { name: 'Use this site' }).click();
@@ -35,7 +41,7 @@ test('a worker starts at the planned site with one tap, takes a break and stops'
 test('a worker starts with the site pending and sets it afterwards, keeping the start time', async ({
   page,
 }) => {
-  await signInAs(page, /Robin Worker/);
+  await signInAsIdleWorker(page);
   await card(page).getByRole('button', { name: 'Change site' }).click();
   await card(page).getByLabel('Not known yet, choose later').check();
   await card(page).getByRole('button', { name: 'Use this site' }).click();
@@ -77,7 +83,7 @@ test('Use my location ranks open sites on the device and only preselects the nea
   page.on('request', (request) => {
     if (request.url().includes('/api/')) sent.push(`${request.url()} ${request.postData() ?? ''}`);
   });
-  await signInAs(page, /Robin Worker/);
+  await signInAsIdleWorker(page);
   await card(page).getByRole('button', { name: 'Change site' }).click();
   await card(page).getByRole('button', { name: 'Use my location' }).click();
   await expect(card(page)).toContainText('Nearest site: Harbour Lane 12 (demo)');
@@ -91,7 +97,7 @@ test('Use my location ranks open sites on the device and only preselects the nea
 test('a scanned site code preselects the site, and an unknown code leaves Start work available', async ({
   page,
 }) => {
-  await signInAs(page, /Robin Worker/);
+  await signInAsIdleWorker(page);
   await page.goto('/?site=8c5f4a7e-1b6d-4e3f-9a4c-5d6e7f8a9b02');
   await expect(card(page)).toContainText('at Harbour Lane yard (demo)');
   await expect(card(page)).toContainText('Tap Start work to confirm');
