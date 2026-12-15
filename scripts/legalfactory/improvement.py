@@ -124,8 +124,15 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
             if not current:
                 reasons.append("NO_CURRENT_ASSESSMENT")
             sidecars = {a["id"]: read_record(quality.ASSESSMENTS + "/" + a["id"] + ".json") for a in current}
-            rechecked = {link["resultReference"] for sidecar in sidecars.values()
-                         for link in sidecar.get("sourceRechecks", [])}
+            verified_links = [link for sidecar in sidecars.values() for link in sidecar.get("sourceRechecks", [])]
+            rechecked = set()
+            for link in verified_links:
+                # A result-level recheck must not hide a distinct sidecar-only blocker.
+                old_sidecars = [read_record(quality.ASSESSMENTS + "/" + a["id"] + ".json")
+                                for a in q["assessments"] if a["resultReference"] == link["resultReference"]]
+                if all(source_recheck.missing_labels({}, old) <= set(link["reviewedBlockers"])
+                       for old in old_sidecars):
+                    rechecked.add(link["resultReference"])
             for a in current:
                 sidecar = sidecars[a["id"]]
                 result = read_record(a["resultReference"])
@@ -200,8 +207,10 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
     recheck_items = [i for i in items if i["route"] == "RECHECK" and i["recheckTargets"]
                      and not set(i["reasons"]) & {"LIVE_OR_BLOCKED_CLAIM", "ASSESSMENT_CONFLICT",
                                                 "STALE_OR_MISSING_REVISION", "NOT_ACTIVE_REJECTED", "STALE_INVENTORY"}]
-    rechecks = source_recheck.packages(recheck_items, "source-recheck", projection["asOf"])
-    completed = {c.get("packageId") for c in ledger["claims"] if c["state"] == "READY"}
+    # A stable per-proposition recheck key prevents regrouping the same work
+    # into another package after completion or across simultaneous discoveries.
+    rechecks = [p for i in recheck_items for p in source_recheck.packages([i], "source-recheck", projection["asOf"])]
+    completed = {c.get("packageId") for c in ledger["claims"] if c["state"] == "COMPLETE"}
     rechecks = [p for p in rechecks if p["packageId"] not in completed]
     return {"schemaVersion": "1.0.0", "parentPackageId": package["packageId"],
             "baseCommit": snap["baseCommit"], "asOf": projection["asOf"], "items": items, "packages": packages,
@@ -213,6 +222,16 @@ def plan_rejected(root, snap, package, selected, as_of, ledger, now):
     """Build authoritative, fresh inputs; do not accept caller-supplied assessments."""
     projection = quality.build(root, as_of)
     inventory = rejection_inventory.build(root, snap["baseCommit"])
+    if package is None:
+        selected = sorted(r["propositionId"] for r in inventory["records"]
+                          if snap["records"][r["propositionId"]]["lifecycle"] == "ACTIVE")
+        if not selected:
+            return {"items": [], "packages": [], "recheckPackages": [], "counts": {"IMPROVE": 0, "RECHECK": 0}}
+        members = [{"id": pid, "digest": snap["records"][pid]["digest"]} for pid in selected]
+        version = protocol.CURRENT_PROTOCOL_VERSION
+        scope = "source-recheck-discovery"
+        package = {"packageId": pilot.package_id(scope, [(m["id"], m["digest"]) for m in members], version),
+                   "members": members, "scope": scope, "protocolVersion": version}
 
     def read_record(ref):
         import json

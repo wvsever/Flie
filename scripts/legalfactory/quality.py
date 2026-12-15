@@ -368,6 +368,7 @@ def review_status(record, observations, live=False, blocked=False):
 def project(pid, entries, domains, as_of):
     """No latest-writer wins. Different scopes are not conflated into a global conclusion."""
     out, conflicts, references, scope_by_dimension = {}, [], {}, {}
+    current_entries = [e for e in entries if assessment_current(e, as_of)]
     for key, unknown in {**UNKNOWN, **{f"productRelevance/{d}": "UNKNOWN" for d in domains}}.items():
         candidates = []
         for entry in entries:
@@ -375,7 +376,20 @@ def project(pid, entries, domains, as_of):
             d = (a["productRelevance"].get(key.split("/", 1)[1]) if key.startswith("productRelevance/")
                  else a["dimensions"].get(key))
             if d and assessment_current(entry, as_of):
-                candidates.append((entry["id"], d))
+                # Supersede only the source-blocked dimension with an explicitly
+                # rechecked dimension of identical scope. All other attestations remain.
+                def replaced_by(other):
+                    newer = other["assessment"]
+                    replacement = (newer["productRelevance"].get(key.split("/", 1)[1])
+                                   if key.startswith("productRelevance/") else newer["dimensions"].get(key))
+                    return (newer.get("sourceRechecks") and replacement and replacement["value"] != unknown and replacement["evidenceRefs"]
+                            and not replacement["missingSources"] and d["missingSources"]
+                            and all(d.get(k) == replacement.get(k) for k in ("reviewedScope", "scenario", "canonicalId"))
+                            and any(link["resultReference"] == a["resultReference"]
+                                    and set(d["missingSources"]) <= set(link["reviewedBlockers"])
+                                    for link in newer.get("sourceRechecks", [])))
+                if not any(replaced_by(other) for other in current_entries):
+                    candidates.append((entry["id"], d))
         known = [(i,d) for i,d in candidates if d["value"] != unknown]
         values = {d["value"] for _,d in known}
         scopes = {rejection_inventory.stable({k:d[k] for k in ("reviewedScope","scenario","canonicalId") if k in d}) for _,d in known}

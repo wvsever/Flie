@@ -50,6 +50,7 @@
         "quality.report",
         "queue.build",
         "remediation.plan",
+        "remediation.discover",
         "retrieval.query",
         "source.context",
         "source.passages",
@@ -100,6 +101,44 @@
     }
   },
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "remediation.discover"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "asOf": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "sourceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]{0,159}$"
+                },
+                "minItems": 1,
+                "maxItems": 50,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "asOf",
+              "sourceIds"
+            ]
+          }
+        }
+      }
+    },
     {
       "if": {
         "properties": {

@@ -64,6 +64,8 @@ def validate_links(a, result, item, indexed, passages, raw):
                     or g["severity"] not in protocol.BLOCKING
                     or f["severity"] == "CRITICAL" and g["severity"] != "CRITICAL"):
                 raise ValueError("source recheck material finding identity/severity mismatch")
+            if g["resolution"] == "OPEN" and not any(s["findingId"] == new_id for s in a["findingSubcodes"]):
+                raise ValueError("carried open finding must retain a structured finding link")
             if g["resolution"] != "OPEN":
                 refs = set(g.get("resolutionEvidence", []))
                 if not g.get("resolutionNote", "").strip() or not refs:
@@ -76,7 +78,8 @@ def validate_links(a, result, item, indexed, passages, raw):
 def candidate_sources(labels, bindings, sources, indexed):
     """Exact identifiers only; availability never establishes legal correctness."""
     candidates = {}
-    for sid, source in sources.items():
+    for sid in indexed:
+        source = sources.get(sid, {})
         digest = source.get("sha256")
         if sid not in indexed or not isinstance(digest, str) or not protocol.SHA.fullmatch(digest):
             continue

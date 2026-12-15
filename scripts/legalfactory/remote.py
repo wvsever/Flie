@@ -859,6 +859,25 @@ def op_remediation_plan(ex, request, given):
             "recheckPackages": plan["recheckPackages"]}, {"plan.json": dumps(plan)}
 
 
+def op_remediation_discover(ex, request, given):
+    """Find source-bound rechecks after acquisition/indexing, without making claims."""
+    p = params(given, required={"asOf": date, "sourceIds": id_list(SOURCE_ID, "source IDs", high=50)})
+    if p["asOf"] > ex.now().date().isoformat():
+        raise invalid("asOf cannot lie in the future")
+    snap = ex.snapshot(True)
+    try:
+        plan = improvement.plan_rejected(ex.root, snap, None, None, p["asOf"], ex.ledger(request).load(), ex.now())
+    except ValueError as error:
+        raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
+    ids = set(p["sourceIds"])
+    items = [i for i in plan["items"] if any(s["sourceId"] in ids for t in i["recheckTargets"] for s in t["sources"])]
+    affected = {i["id"] for i in items}
+    packages = [k for k in plan["recheckPackages"] if any(m["id"] in affected for m in k["members"])]
+    data = {"baseCommit": snap["baseCommit"], "asOf": p["asOf"], "sourceIds": sorted(ids),
+            "items": items, "packages": [], "recheckPackages": packages}
+    return {"affectedPropositions": len(items), "recheckPackages": packages, "sourceIds": sorted(ids)}, {"plan.json": dumps(data)}
+
+
 # ---- operations: validation and checks ----------------------------------------------------------------------------
 
 def precheck(ex):
@@ -1806,6 +1825,7 @@ OPERATIONS = {
     "source.search": (op_source_search, "search the archived legal sources"),
     "improvement.plan": (op_improvement_plan, "findings-only improvement routing for a package"),
     "remediation.plan": (op_remediation_plan, "explicit LR7-D rejected-record remediation routing"),
+    "remediation.discover": (op_remediation_discover, "source-specific LR7-D reassessment discovery"),
     "submit.result": (op_submit_result, "validate and stage a review result or an improvement with corrections"),
     "validate.propositions": (op_validate_propositions, "schema, exact quotation, evidence and graph checks"),
     "validate.digests": (op_validate_digests, "current proposition digests"),
