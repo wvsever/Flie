@@ -52,6 +52,25 @@ class BacklogTests(unittest.TestCase):
         self.assertEqual(rows[0]["status"], "MANUAL_REVIEW")
         self.assertFalse(batch)
 
+    def test_alternate_location_after_failure(self):
+        a = self.row("https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024L0869")
+        c = self.row("https://publications.europa.eu/resource/celex/32024L0869?language=eng")
+        rows, _ = b.build(pathlib.Path("."), [], [a,c], {}, set(), {}, set(), {}, "2026-12-15", 10)
+        state = {rows[0]["key"]: {"permanent":True, "failedLocations":[c["url"]]}}
+        _, batch = b.build(pathlib.Path("."), [], [a,c], {}, set(), {}, set(), state, "2026-12-15", 10)
+        self.assertEqual(batch[0]["url"], a["url"])
+
+    def test_review_is_separate_from_index(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            (root / "legal-sources").mkdir()
+            (root / "legal-sources/test.html").write_bytes(b"sample")
+            digest = hashlib.sha256(b"sample").hexdigest()
+            row = self.row("https://example.org/a", file="test.html", sha256=digest)
+            index = {"test":{"sha256":digest,"extraction":"EXTRACTED","passages":1}}
+            self.assertEqual(b.archive_state(root,row,index,set()), "SOURCE_NOT_REVIEWED")
+            self.assertEqual(b.archive_state(root,row,index,{("test",digest)}), "ARCHIVED_INDEXED_REVIEW_REFERENCED")
+
 
 if __name__ == "__main__":
     unittest.main()
