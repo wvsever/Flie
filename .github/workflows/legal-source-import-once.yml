@@ -1,0 +1,58 @@
+name: Stage reviewed EU source import
+on:
+  push:
+    branches:
+      - acquisition/import-reviewed-eu-20261215
+    paths:
+      - .github/workflows/legal-source-import-once.yml
+      - docs/legal-source-import/reviewed-eu-2026-12-15.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: reviewed-eu-import-20261215
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .nvmrc
+      - name: Fetch exact existing candidate artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for run in 49625925254 49627084415; do
+            mkdir -p "$RUNNER_TEMP/reviewed-import/$run"
+            gh run download "$run" --name legal-source-retry --dir "$RUNNER_TEMP/reviewed-import/$run"
+          done
+      - name: Stage only digest-bound reviewed originals
+        run: python3 .github/scripts/legal-source-import.py --approval docs/legal-source-import/reviewed-eu-2026-12-15.json --artifacts "$RUNNER_TEMP/reviewed-import"
+      - name: Install archive check dependencies
+        run: |
+          bash .github/scripts/apt-install.sh pdftotext poppler-utils
+          python3 .github/scripts/ci-retry.py -- npm ci
+      - name: Validate archive and regenerate navigation
+        run: |
+          set -euo pipefail
+          npx prettier --write scripts/legal-sources.ts docs/legal-source-import/reviewed-eu-2026-12-15.json
+          node scripts/legal-sources.ts verify
+          python3 scripts/legal-index.py --build
+          python3 scripts/legal-personal-data.py --check
+          python3 scripts/legal-index.py --check
+          python3 scripts/legal-review.py check
+      - name: Publish only validated staging changes to dedicated branch
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/acquisition/import-reviewed-eu-20261215
+          git add -- legal-sources scripts/legal-sources.ts docs/legal-sources.md docs/texts-to-download.md docs/legal-knowledge/generated docs/legal-source-import/reviewed-eu-2026-12-15.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Archive and index digest-bound reviewed Dutch EU originals'
+          git push origin HEAD:refs/heads/acquisition/import-reviewed-eu-20261215
