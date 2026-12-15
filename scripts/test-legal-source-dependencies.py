@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Synthetic regression fixtures; no network or archive required."""
 import unittest
+import pathlib
+import tempfile
 from legalfactory import source_dependencies as d
 
 ROW = {"source": "a", "sourceSha256": "a"*64, "id": "p-"+"a"*24,
@@ -42,6 +44,42 @@ class Discovery(unittest.TestCase):
     def test_external_unknown(self):
         e = d.scan_passage(ROW, "Article 4 du code inconnu.")[0]
         self.assertIsNone(e["targetKey"])
+
+    def test_digest_cache_and_change(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            archive = root / "legal-sources"
+            archive.mkdir()
+            path = archive / "a.txt"
+            path.write_text("Art. 7.\nOvereenkomstig artikel 4.\n", encoding="utf-8")
+            source = {"id": "a", "file": "a.txt", "authority": "LEGISLATION",
+                      "status": "VERIFIED", "sha256": d.digest(path.read_bytes())}
+            cache = root / "cache"
+            first, state, hit = d.scan_source(root, source, cache)
+            self.assertEqual(state, "EXTRACTED")
+            self.assertFalse(hit)
+            self.assertTrue(first)
+            second, _, hit = d.scan_source(root, source, cache)
+            self.assertTrue(hit)
+            self.assertEqual(first, second)
+            path.write_text("Art. 7.\nOvereenkomstig artikel 8.\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                d.scan_source(root, source, cache)
+            source["sha256"] = d.digest(path.read_bytes())
+            third, _, hit = d.scan_source(root, source, cache)
+            self.assertFalse(hit)
+            self.assertNotEqual(first, third)
+
+    def test_provision_and_jurisdiction(self):
+        sources = {
+            "a": {"title": "Flemish government decree of 1 January 2020", "file": "a"},
+            "b": {"title": "Royal decree of 1 January 2010", "file": "b"},
+        }
+        edge = d.scan_passage(ROW, "Overeenkomstig artikel 4 van het koninklijk besluit van 1 januari 2010.")[0]
+        out = d.resolve(edge, {"royal-decree:2010-01-01": {"b"}}, sources,
+                        lambda sid: {("article", "4"): ["p-example"]})
+        self.assertEqual(out["target"]["candidatePassageIds"], ["p-example"])
+        self.assertEqual(out["jurisdictionInteraction"]["type"], "REGIONAL_FEDERAL")
 
 if __name__ == "__main__":
     unittest.main()
