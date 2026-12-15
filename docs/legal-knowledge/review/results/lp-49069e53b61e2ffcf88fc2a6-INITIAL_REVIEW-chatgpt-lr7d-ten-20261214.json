@@ -1,0 +1,489 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-49069e53b61e2ffcf88fc2a6",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7d-ten-20261214"
+  },
+  "baseCommit": "8aff18631bdd5ac9056da9f84bd47e9a165ba9f2",
+  "startedAt": "2026-12-15T09:36:16Z",
+  "completedAt": "2026-12-15T09:37:30.221Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+    }
+  ],
+  "assigned": [
+    "lk-16eeb4c2-5960-4b2e-8e38-369fc52947a4",
+    "lk-23993d3b-1706-4f3e-b71f-c80738c5cc9c",
+    "lk-3c5a893f-265b-48c6-823d-5583be6d2077",
+    "lk-4ce4b13b-258d-473d-897c-538d9ee7bb28",
+    "lk-5a223d86-cac7-40f0-9140-6c8c90be7ecb",
+    "lk-5fb7a8aa-55b4-4e8d-a73c-6e504c528de9",
+    "lk-a268f6a4-6dd8-40e6-a327-b5ced2e4a95c",
+    "lk-ad7d8f78-c121-4e61-adb4-1cb5051a1f95",
+    "lk-b665b45a-a5e1-4db4-b725-83cc051b99d1",
+    "lk-bee6e3bc-d45d-48e8-a497-8e0cb0a5cb66"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-16eeb4c2-5960-4b2e-8e38-369fc52947a4",
+      "inputSha256": "3ac0ecafb1490dc146f556222b38a1383daff4a80fab21a71d02991a5450751c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e2", "e3"],
+          "explanation": "Article 4.6.1 §4, 5° and 6°, permits the Vlaamse Nutsregulator to exempt notified or authorised closed electricity distribution network operators from the EV charging and storage restrictions in art. 4.6.4. The record only captures the private own-use charging exception.",
+          "proposedCorrection": "Bind art. 4.6.1 §4 with its prerequisites, discretionary regulator decision and both exemption limbs; do not extend the exemptions to all site users.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "explanation": "Production/supply permission below 100,000 downstream customers, storage prohibition and charging prohibition are separate norms with different exceptions.",
+          "proposedCorrection": "Split into three norms and preserve the original rejection and source history.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-83e0d08655584ec53710c2f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44849e3efcb7c61a2f614a21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulator decisions and applicability to a particular network, operator classification, implementing technical requirements and complete amendment history remain unverified."
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded independent reassessment of the archived evidence and selected contextual passages. Compared relevant current official Codex provisions. No PASS or reversal of rejection."
+    },
+    {
+      "propositionId": "lk-b665b45a-a5e1-4db4-b725-83cc051b99d1",
+      "inputSha256": "db2862f72b83251de594c90b259708a58f9b4f9a310efabc901b30ba5a59bea0",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Art. 10.1.1 correctly describes an enabling power of the Flemish Government, not a generic construction worker diploma or independence obligation.",
+          "proposedCorrection": "Retain as restricted legal context; actual recognition requirements must be bound to the relevant energy expert category.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "explanation": "The decision to establish conditions is discretionary, but the stated categories of conditions must be covered if that power is exercised. The wording compresses these two modalities.",
+          "proposedCorrection": "Distinguish optional exercise of power from mandatory scope of conditions where exercised.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91cbd65472e6cb22cbe7bbc8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Complete category-specific implementing recognition criteria and authentic amendment chain not exhaustively examined."
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded independent reassessment of the archived evidence and selected contextual passages. Compared relevant current official Codex provisions. No PASS or reversal of rejection."
+    },
+    {
+      "propositionId": "lk-bee6e3bc-d45d-48e8-a497-8e0cb0a5cb66",
+      "inputSha256": "c721e117438a0d31aa176f999082f7881566548b0ac5183fdfa016ccb486eb17",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The certification/qualification requirement applies where the equipment/material performance criterion is used; the structured action lists that criterion but leaves its accompanying condition only in limitations.",
+          "proposedCorrection": "Express the installation qualification condition in the structured rule, not merely a caveat; do not make it universal across other criteria.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "explanation": "Public authority duty to link support to savings and a conditional installer qualification requirement involve different actors.",
+          "proposedCorrection": "Separate or explicitly link the conditional installer rule while retaining all alternative savings criteria.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e65f209c2a3d0345de9a3cd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Actual grant scheme, eligible installer certifications, date-specific implementing conditions and primary amendment chain not completely verified."
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded independent reassessment of the archived evidence and selected contextual passages. Compared relevant current official Codex provisions. No PASS or reversal of rejection."
+    },
+    {
+      "propositionId": "lk-23993d3b-1706-4f3e-b71f-c80738c5cc9c",
+      "inputSha256": "8f70fb3541b977e1146704f442ffea988ce849646a76fd8fac96992955793283",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "The statute permits a programme but does not confer current entitlement. Official Vlaanderen guidance states the specific renovation credit with interest subsidy ceased for purchases by authentic deed from 1 January 2025; continuing older contracts are a separate question.",
+          "proposedCorrection": "Retain statutory delegation; distinguish new applications from legacy contracts. Bind applicable implementing rules and dates before stating eligibility.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The enabling power belongs to government; it is not an entitlement for a contractor.",
+          "proposedCorrection": "Keep contextual, not actionable.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f0e8b18df85f5b378bf72b36",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb4a823dbdc8570525ded8d1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Primary Energiebesluit cessation and transitional provisions, remaining obligations on pre-2025 borrowers and alternative loan eligibility not fully bound."
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded independent reassessment of the archived evidence and selected contextual passages. Compared relevant current official Codex provisions. No PASS or reversal of rejection."
+    },
+    {
+      "propositionId": "lk-4ce4b13b-258d-473d-897c-538d9ee7bb28",
+      "inputSha256": "fb4b1130c0e856fe4e49db43bad75939c08255fdc396175e30a8d123a6dad27e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Setting minimum conditions, conclusion of cooperation agreements, and optional operating/personnel cost support have distinct actors and modalities.",
+          "proposedCorrection": "Separate mandatory government/region responsibilities from optional support and keep original ID/history.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The reference to §1 first paragraph 1° limits the energy-house channel to the specified owners/end users and private principal-residence or associated common-part investments. It does not cover every loan or lender.",
+          "proposedCorrection": "Bind §1 loan-channel scope and delegated conditions; avoid broad contractor entitlement.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0646adc542ed9ee05ad71865",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a24546719eb4616f617c6803",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current implementing cooperation agreement and funding/eligibility provisions not exhaustively verified."
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded independent reassessment of the archived evidence and selected contextual passages. Compared relevant current official Codex provisions. No PASS or reversal of rejection."
+    },
+    {
+      "propositionId": "lk-a268f6a4-6dd8-40e6-a327-b5ced2e4a95c",
+      "inputSha256": "526aaf601f428133e1efd046d257af6f309858748853f17c66000b4f78a1b040",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e7", "e8", "e9", "e10", "e11", "e12"],
+          "explanation": "Part 2 §2.4.2 limits supply determination in residential rooms with mandatory direct outdoor exhaust to transfer openings including interior door gaps, unless vertical boundaries adjoin only the listed spaces; the structured proposition refers to the exception but does not express it. Adjustable transfer openings are excluded.",
+          "proposedCorrection": "Encode the residential trigger, complete adjacency list and exception, transfer-opening exclusion, and alternative door-gap pressure coefficients exactly; test branching.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6"],
+          "explanation": "This is the observed supply input for reporting-deviation calculation when declared total supply exceeds reality, not the general ventilation design obligation or exhaust-flow rule.",
+          "proposedCorrection": "Bind preceding §2.4.2 trigger, direction, unit and parent penalty context; do not mix with §2.4.3.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "evidenceIds": ["e4", "e5", "e6", "e12"],
+          "explanation": "Input selection and individual opening calculation are separable technical branches.",
+          "proposedCorrection": "Represent explicit branches or dependencies rather than unstructured summary.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ec2e7e92ddaafb741e8fe41c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d084547c0ac56381162fe3ad",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic annex layout, technical definitions, penalty parent provision and transition scope not comprehensively verified."
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded independent reassessment of the archived evidence and selected contextual passages. Compared relevant current official Codex provisions. No PASS or reversal of rejection."
+    },
+    {
+      "propositionId": "lk-5a223d86-cac7-40f0-9140-6c8c90be7ecb",
+      "inputSha256": "dfc020ec14ba5d72f6d3cb8e4a96d957481f093f34e06c4395f52d897e3076c3",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Database recordkeeping, reporter submission of designated supporting documents, VEKA personal-data controller role and ten-year supporting-document retention are distinct actor-specific norms.",
+          "proposedCorrection": "Split into actor-specific rules with links; restrict ten-year term to supporting documents, not all data or contractor records.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "evidenceIds": ["e1"],
+          "explanation": "The same paragraph limits access by user role and makes specific supporting documents subject to a different access scope. The proposition cannot establish reporter/contractor retention or general data access duties.",
+          "proposedCorrection": "Bind art. 11.1.13, complete §2 access provisions and implementing submission rules; distinguish separate reporter file duties.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4841577d094613b2564379a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-214b4d1298619976687b3c3d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Full access-rights wording, implementing supporting-document categories, retention commencement and separate reporter retention provisions not fully reviewed."
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded independent reassessment of the archived evidence and selected contextual passages. Compared relevant current official Codex provisions. No PASS or reversal of rejection."
+    },
+    {
+      "propositionId": "lk-ad7d8f78-c121-4e61-adb4-1cb5051a1f95",
+      "inputSha256": "38f05be45a8cbec06269bcb3883179d9573d49921ea91d2b14d59f38d764f931",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "Section 1 discretionary recognition exceptions for qualifying pre-2015 reporters and section 2 historical incompatibility transition have different conditions and temporal scope.",
+          "proposedCorrection": "Separate §1's still-textually-present authorization from §2's expired deadline and preserve history.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "evidenceIds": ["e1", "e2"],
+          "explanation": "30 June 2017 is an expired deadline for the incompatibility transition, not an expiry date for all grandfathered recognition exceptions. Current consolidated art. 15.3.5/6 still contains both paragraphs.",
+          "proposedCorrection": "Classify the two paragraphs independently; confirm implementing recognition exceptions rather than inferring a current automatic waiver.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd8a28f7da5626fe4dac17c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f59e1d969695e84931599d6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Actual implemented grandfathering criteria and individual recognition status, amendments and transition effects not fully verified."
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded independent reassessment of the archived evidence and selected contextual passages. Compared relevant current official Codex provisions. No PASS or reversal of rejection."
+    },
+    {
+      "propositionId": "lk-5fb7a8aa-55b4-4e8d-a73c-6e504c528de9",
+      "inputSha256": "c3943a6824c2ed907062e44fb623f36732a5ce4c7011f49bd3efbbe0fa238b67",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Art. 11.1.14 §2 also requires a municipality adopting stricter requirements under art. 11.1.1 §1/1 to specify affected planning permits on that list. Current record's limitation mentions additional requirements but omits the conditional reporting content.",
+          "proposedCorrection": "Add this conditional reporting branch, bind the referenced provision and clarify that the actor is the permitting/notification authority, not a contractor.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "Monthly electronic transmission is an authority duty; it is not a contractor's monthly filing obligation.",
+          "proposedCorrection": "Retain restricted contextual use only for the public reporting workflow.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-214b4d1298619976687b3c3d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4841577d094613b2564379a4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Applicable municipal stricter rules, implementing exchange format and complete amendment history not verified."
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded independent reassessment of the archived evidence and selected contextual passages. Compared relevant current official Codex provisions. No PASS or reversal of rejection."
+    },
+    {
+      "propositionId": "lk-3c5a893f-265b-48c6-823d-5583be6d2077",
+      "inputSha256": "9eacb51707b6b7b2090b4f3b6c8f13281bc975a9e3274c9179c04c70c5dc5836",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "evidenceIds": ["e1"],
+          "explanation": "Art. 11.3.1 §1 concerns a fee the Flemish Government may make a condition for participation in examinations or training; §2 delegates tariff/collection. Current reference to an applicable fee lacks this trigger.",
+          "proposedCorrection": "Bind §§1–2 and identify the actually prescribed fee, tariff, deadline and recipient before claiming a payment duty. Preserve the wording on joint liability without inferring multiple liable persons.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "RELEVANCE",
+          "severity": "INFO",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "This fee is attached to the reporter or energy expert role, not every construction worker or contractor.",
+          "proposedCorrection": "Retain contextual applicability to the specific professional qualification scenario.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-83fd66b81172fddba6f832a4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71790c4164a455d6318b777b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d75801e13e1667bd954725a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Current implementing fee schedule, collection modalities, timing and full legal-force chain not verified."
+      ],
+      "dependencyDigests": {},
+      "notes": "Bounded independent reassessment of the archived evidence and selected contextual passages. Compared relevant current official Codex provisions. No PASS or reversal of rejection."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 92f6a0a54d18627ed884295cdf017bb5c30d7047",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11.7
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 92f6a0a54d18627ed884295cdf017bb5c30d7047",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.6
+    }
+  ],
+  "notes": "Second ten P2 EPB reassessments. Original blind bundle and context inspected; current digest validation fr-3b4e89c1-24cf-4cb0-9da2-7438ea621015 passed 10/10 at claim base. Consolidated primary source https://codex.vlaanderen.be/portals/codex/documenten/1018092.html ; official programme guidance https://www.vlaanderen.be/bouwen-wonen-en-energie/lenen-voor-een-woning/renovatiekrediet-met-rentesubsidie-bij-energierenovatie-na-aankoop-uitdovend . Guidance is not binding legislative evidence. Preserve original rejections, no proposition changes. Full independent final review and remaining source verification required."
+}
