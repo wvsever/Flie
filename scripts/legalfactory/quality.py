@@ -328,6 +328,10 @@ def validate_assessment(a, schema, domains, raw, digests, registry, indexed_resu
                     f"{name}: unresolved challenge needs a missing source or unresolved finding")
         if outcome in ("DISPROVED", "UNRESOLVED"):
             require(item["disposition"] != "PASS", f"{name}: unresolved challenge cannot support PASS")
+            require(a["dimensions"].get("correctness", {}).get("value") != "CORRECT",
+                    f"{name}: unresolved challenge cannot establish unqualified correctness")
+            require(set(missing) <= set(item.get("unreadSources", [])),
+                    f"{name}: challenge source gaps must be present in linked review unreadSources")
         for e in refs:
             if e.startswith("p-"):
                 require(e in passage_ids, f"{name}: challenge passage not read by linked reviewer")

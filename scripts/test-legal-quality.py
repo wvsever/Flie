@@ -77,6 +77,9 @@ class QualityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unresolved linked finding"):
             self.validate()
         c["findingIds"] = ["f1"]
+        with self.assertRaisesRegex(ValueError, "unqualified correctness"):
+            self.validate()
+        self.a["dimensions"]["correctness"] = dim("PARTIALLY_CORRECT")
         self.assertEqual(self.validate(), [])
         self.result["items"][0]["disposition"] = "PASS"
         with self.assertRaisesRegex(ValueError, "cannot support PASS"):
@@ -89,6 +92,10 @@ class QualityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "without missing sources"):
             self.validate()
         c["outcome"] = "UNRESOLVED"
+        self.a["dimensions"]["correctness"] = dim("PARTIALLY_CORRECT")
+        with self.assertRaisesRegex(ValueError, "linked review unreadSources"):
+            self.validate()
+        self.result["items"][0]["unreadSources"] = ["unread primary source"]
         self.assertEqual(self.validate(), [])
         self.result["items"][0]["disposition"] = "PASS"
         with self.assertRaisesRegex(ValueError, "cannot support PASS"):
