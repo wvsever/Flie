@@ -49,6 +49,7 @@ So the agent accepts it.
 
 - **The note "ground works planned, no plans recorded as received"** on the ready-to-start check ([BC11](../belgian-construction-plan.md#ticket-bc11)). D-9adaa761 accepts it once its legal text and effective date are recorded and under its own ADR; the date 3°/1 was inserted into KLIP decree art. 17 is not in the saved copies. It needs that ADR, accepted by the owner, before it is built.
 - The warning for a request more than 40 working days early and the Walloon 24-hour countdown (decree of 30 April 2009, art. 34): not part of D-9adaa761; a pilot company and a specialist first.
+- *15 December 2026:* [ADR 0069](0069-ground-works-gap-and-walloon-notice.md) proposes the ready-to-start note, a Walloon 24-hour note on a finding and the early-request note to the owner (owner item 192); nothing built.
 - The help-text line of [D-3387ca1a-0698-488e-9ad2-d585cd0c9594](../decisions-details.md#d-3387ca1a-0698-488e-9ad2-d585cd0c9594) about suspending a plan requester's KLIP registration, whose wording the fourth reading corrected and which a specialist should read first.
 - The transport-pipeline records of the royal decree of 21 September 1988 (notice day, operators' answers, phone confirmation, signed findings document) and the gas-distribution checklist of the fifth reading: each needs its own ADR.
 - A company choice that hides the link from workers (see *Assumptions*).

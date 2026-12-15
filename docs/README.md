@@ -90,6 +90,8 @@ Start here. Choose a topic for the task at hand. Each governance register opens 
 | Company choices decision | [docs/adr/0045-company-choices.md](adr/0045-company-choices.md) |
 | Joint committee per staff group decision | [docs/adr/0050-joint-committee-per-staff-group.md](adr/0050-joint-committee-per-staff-group.md) |
 | Economic unemployment in PC 124 decision (proposed) | [docs/adr/0064-economic-unemployment-pc124.md](adr/0064-economic-unemployment-pc124.md) |
+| Ground works and utility plans decision | [docs/adr/0066-ground-works-and-utility-plans.md](adr/0066-ground-works-and-utility-plans.md) |
+| Ground works plans note and Walloon notice decision (proposed) | [docs/adr/0069-ground-works-gap-and-walloon-notice.md](adr/0069-ground-works-gap-and-walloon-notice.md) |
 | Site diary decision | [docs/adr/0051-site-diary.md](adr/0051-site-diary.md) |
 | Permit reminders by e-mail decision | [docs/adr/0052-permit-reminders-by-email.md](adr/0052-permit-reminders-by-email.md) |
 | Another company's crew decision | [docs/adr/0047-another-companys-crew.md](adr/0047-another-companys-crew.md) |

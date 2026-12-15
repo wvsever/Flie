@@ -1462,6 +1462,8 @@ The saved texts fix the legal start of the new presence registration for constru
 
 **Owning detail** — [construction plan](belgian-construction-plan.md#ticket-bc27), [reading of 6 December 2026](open-questions-analysis-2026-12-06.md#regional-scope-permits-and-inspection-evidence)
 
+**Correction note, 15 December 2026** (the decision text above is unchanged) — Two facts behind *Held back for now* were not as stated. The saved copy of the Walloon decree of 30 April 2009 (`walloon-road-works-decree-2009`) is the French text from Wallex, not a Dutch translation: the file has kept the same hash and `lang="fr"` since it was saved on 5 December 2026, and [legal sources](legal-sources.md#sources) lists it as French. Art. 34, § 1 reads "au plus tard dans les 24 heures". On KLIP, the saved amending decree of 17 January 2014 (`klip-amendment-decree-2014-01-17`) amends an existing art. 17, 3°/1 and replaces only § 1 of art. 11, so 3°/1 and art. 11, § 2 existed before 17 January 2014. The day they were inserted, by the unsaved decree of 10 December 2010 by inference, is still unknown. [ADR 0069](adr/0069-ground-works-gap-and-walloon-notice.md) proposes the KLIP note and a Walloon notice note to the owner ([owner item 192](owner-decisions.md#4-older-designs-still-marked-proposed)). Nothing changes until the owner decides.
+
 ## D-6e2af670-66bc-4d72-9359-e5607cbd63d0
 
 **Foreman crew entry first, then the shared clock with printed QR badges, NFC after that; no official registration through a company badge until RSZ confirms in writing**
