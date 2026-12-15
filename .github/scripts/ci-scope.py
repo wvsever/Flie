@@ -1,6 +1,6 @@
 """Conservative change routing for CI. Unknown inputs require full CI.
 
-- pull_request: the synthetic merge commit's tree against the PR base.
+- pull_request: the synthetic merge commit's tree against its verified PR base parent.
 - push to main: the pushed range, unless it was forced or cannot be verified.
 - workflow_dispatch on a branch other than main (the Legal Factory and the merge queue start CI this way on
   publication and queued branches, ADR 0060): the branch head against its merge base with current main, the same
@@ -60,9 +60,28 @@ def pr_mode(event):
     # Checkout uses the synthetic PR merge commit. Verify both parents before
     # comparing the actual tree that CI tests, not a truncated API file list.
     parents = git("show", "-s", "--format=%P", "HEAD").decode().split()
-    if parents != [base, head]:
+    if len(parents) != 2 or parents[1] != head:
+        print("PR merge head or parent count does not match the event; full CI required", file=sys.stderr)
         return "full"
-    return diff_mode(base)
+    actual_base = parents[0]
+    if actual_base != base:
+        # GitHub can regenerate the synthetic merge after the event was queued (PR #428).
+        # Only accept a forward move on main, verified against the fetched main ref.
+        # Never route a different PR head, divergent base or unverifiable history as reduced CI.
+        if pr["base"].get("ref") != "main" or not all(
+            re.fullmatch(r"[0-9a-f]{40}", sha) for sha in (base, head, actual_base)
+        ):
+            print("PR base mismatch cannot be verified; full CI required", file=sys.stderr)
+            return "full"
+        try:
+            git("merge-base", "--is-ancestor", base, actual_base)
+            git("merge-base", "--is-ancestor", actual_base, "origin/main")
+        except subprocess.SubprocessError:
+            print("PR merge base is not a verified forward move on main; full CI required", file=sys.stderr)
+            return "full"
+        print(f"PR merge base advanced from {base[:12]} to {actual_base[:12]}; classifying tested tree",
+              file=sys.stderr)
+    return diff_mode(actual_base)
 
 
 def push_mode(event):
