@@ -1,0 +1,102 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-15T09:27:02Z",
+  "executorCommit": "fd8a46e1a6791ef7e2f00dc4037d9fb1a73ee5a8",
+  "requestCommit": "bcd2a27fcd93aab3f6204e4bf843861c915e9e74",
+  "runAttempt": "1",
+  "runId": "49507529341",
+  "startedAt": "2026-12-15T09:26:46Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "packages.find",
+ "requestId": "fr-9e45c12d-8fe1-4ad0-90ac-85c3d9b40a27",
+ "requestSha256": "78570e82093e350e307147e6244e702919248bc2ad441aa1f1a245a872af459e",
+ "result": {
+  "hint": "a record that is not queued (for example factory-ready) can be re-examined in a package made with packages.define",
+  "matchedPropositions": 9,
+  "notQueued": [
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-5123126d-fcac-4e8b-bc2e-dffc8ee28213",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-fc9653b9d2431a82efd0c670-INITIAL_REVIEW-chatgpt-p1020-20261214-review.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   },
+   {
+    "factoryReady": false,
+    "formalStatus": "PROPOSED",
+    "id": "lk-91c3a7d2-8b64-4e51-9a72-3f6b2d8c105e",
+    "lifecycle": "HISTORICAL",
+    "openFindings": [],
+    "reasons": [
+     "lifecycle HISTORICAL",
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ]
+   },
+   {
+    "factoryReady": true,
+    "formalStatus": "RESEARCH_REVIEWED",
+    "id": "lk-a3edc23f-a238-48a3-b443-c1401d6b50d0",
+    "lifecycle": "ACTIVE",
+    "openFindings": [
+     {
+      "code": "EVIDENCE",
+      "finding": "f1",
+      "result": "lp-fc9653b9d2431a82efd0c670-INITIAL_REVIEW-chatgpt-p1020-20261214-review.json",
+      "severity": "MINOR"
+     }
+    ],
+    "reasons": []
+   }
+  ],
+  "notQueuedTotal": 3,
+  "packages": [
+   {
+    "matchingMembers": [
+     "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a004"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-68ab7a82e4c2b4f520fa869b",
+    "priority": "P1",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a001",
+     "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a002",
+     "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a003",
+     "lk-9f2bf62c-de9b-4ac3-9cab-ac167b283eb8"
+    ],
+    "openFindings": 2,
+    "packageId": "lp-f62c3ea2758feb3aa00e3d43",
+    "priority": "P2",
+    "size": 20
+   },
+   {
+    "matchingMembers": [
+     "lk-9d5a10b1-96d2-4c12-8f02-3a1c88d8a005"
+    ],
+    "openFindings": 0,
+    "packageId": "lp-70ae70d7c1bc28ba34a460ec",
+    "priority": "P2",
+    "size": 20
+   }
+  ],
+  "packagesTruncated": false
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1020-20261214-2105",
+ "status": "OK"
+}
