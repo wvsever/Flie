@@ -1,0 +1,496 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-403084f94f7aa89666f85dc2",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-005-readiness-20261214"
+  },
+  "baseCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+  "startedAt": "2026-12-14T19:42:00Z",
+  "completedAt": "2026-12-14T19:46:58Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-machinery-directive-2006-42",
+      "sourceSha256": "45e812774879de2a23aaf3948981b737c0910e7fbe3a7ab1acef92872a782690"
+    },
+    {
+      "sourceId": "eu-construction-products-regulation-305-2011",
+      "sourceSha256": "631c7d034dc9a7a9682d151818f1a502a451dbde5329e8efbc352a71095a1e97"
+    },
+    {
+      "sourceId": "eu-construction-products-regulation-2024-3110",
+      "sourceSha256": "293a0dfd649433ab819e35e27845d3ea7da7b8b880428bb2520b00ec69292d17"
+    }
+  ],
+  "assigned": [
+    "lk-7a2c9e1d-e5a1-4bd7-9c32-a9c7d1b20008",
+    "lk-7b9d1e4c-e8d2-4c71-9a3b-f1e7a9c20006",
+    "lk-8e2c7a9b-e8d2-4c71-9a3b-f1e7a9c20007",
+    "lk-9a3d8f1c-e8d2-4c71-9a3b-f1e7a9c20008",
+    "lk-a1c9b7e4-e8d2-4c71-9a3b-f1e7a9c20009",
+    "lk-a7c3d9b2-e5a1-4bd7-9c32-a9c7d1b20002",
+    "lk-a7e3c9b2-e4b7-4a2d-9f31-c1b8d7a20003",
+    "lk-b7f2e8a1-e8d2-4c71-9a3b-f1e7a9c2000a",
+    "lk-d1b3c7e9-e5a1-4bd7-9c32-a9c7d1b20007",
+    "lk-ea91b3c7-e5a1-4bd7-9c32-a9c7d1b20006"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7a2c9e1d-e5a1-4bd7-9c32-a9c7d1b20008",
+      "inputSha256": "802baa6226df3b015cabd5fc0642b97757f57f60052cc8142e214944215bad9c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Article 23 accurately describes Member State sanction rules, not an operator fine. Missing notification date and temporal transition.",
+          "proposedCorrection": "Add 29 June 2008 notification context and later changes. Bound old regime to repeal 20 January 2027; distinguish 2023/1230 Article 50(1) applies from 20 October 2026 and Article 50(2) notification by that date. Verify Belgian enforcement legislation; no fine inferred.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fdab5a15d9427fe6aed3af34",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived primary text examined for the stated finding; see individual explanation."
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2024/2749 and actual emergency activation/implementing acts, product-specific authorization/standards and full successor regime not exhaustively verified. No product-level applicability conclusion."
+      ],
+      "notes": "Institutional, contextual.",
+      "attestation": {
+        "propositionSha256": "802baa6226df3b015cabd5fc0642b97757f57f60052cc8142e214944215bad9c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-7b9d1e4c-e8d2-4c71-9a3b-f1e7a9c20006",
+      "inputSha256": "4570e6ccfa8ded97c78ae1c93fcb6841fbb2c5ba0bce002459ad40abc94d17a3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Article 21a(6) three-month objection, two-month extension and earlier assent accurately summarized. Missing correct article locator and temporal scope of old regime.",
+          "proposedCorrection": "Record Article 21a(6), delegation duration/revocation context and repeal on 20 January 2027; distinguish successor delegated-act regime and separately verify operative act. No machinery-user deadline.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-61f2a2abc637af9fc2439721",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived primary text examined for the stated finding; see individual explanation."
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2024/2749 and actual emergency activation/implementing acts, product-specific authorization/standards and full successor regime not exhaustively verified. No product-level applicability conclusion."
+      ],
+      "notes": "Institutional, contextual.",
+      "attestation": {
+        "propositionSha256": "4570e6ccfa8ded97c78ae1c93fcb6841fbb2c5ba0bce002459ad40abc94d17a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-8e2c7a9b-e8d2-4c71-9a3b-f1e7a9c20007",
+      "inputSha256": "469c6eb0587b598955c82f6ce3dbcc1199add2856e3dc19f79e8ca01fedd869c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 21e(1) authorization requires all three Article 21b triggers: Commission Art 28 implementing act, Council crisis-relevant designation under 2024/2747 Art 18(4), active emergency mode. Generic limitation insufficient. Authorization end date and territorial limits matter.",
+          "proposedCorrection": "Explicitly bind to all triggers, actual national authorization, permit requirements, end date no later than end of emergency, national recognition and Union extension. Art 12 route remains available. Verify Belgian transposition and actual emergency/implementing acts.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5285050b25db7f94cdeaee0d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived primary text examined for the stated finding; see individual explanation."
+        },
+        {
+          "passageId": "p-81ea19ccfca3ef74e62f5196",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived primary text examined for the stated finding; see individual explanation."
+        },
+        {
+          "passageId": "p-e4a803bdc0a3ba67567fef3e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived primary text examined for the stated finding; see individual explanation."
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2024/2749 and actual emergency activation/implementing acts, product-specific authorization/standards and full successor regime not exhaustively verified. No product-level applicability conclusion."
+      ],
+      "notes": "Conditional manufacturer/economic operator relevance.",
+      "attestation": {
+        "propositionSha256": "469c6eb0587b598955c82f6ce3dbcc1199add2856e3dc19f79e8ca01fedd869c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-9a3d8f1c-e8d2-4c71-9a3b-f1e7a9c20008",
+      "inputSha256": "d40a196ab52d961b5a544c74048b33878767aa9d25ea6b0ea1b9f2156cf41011",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 21e(5) responsibility is correct only when paragraph 1 procedure applies. All Article 21b triggers and actual procedure omitted. No declaration-only route.",
+          "proposedCorrection": "Link Article 21b triggers, machine, authorization procedure and assessment requirements; all applicable Annex I requirements remain. Distinguish manufacturer from contractor using machinery. Permit validity and post-emergency measures per paragraph 6; verify national implementation.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5285050b25db7f94cdeaee0d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived primary text examined for the stated finding; see individual explanation."
+        },
+        {
+          "passageId": "p-81ea19ccfca3ef74e62f5196",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived primary text examined for the stated finding; see individual explanation."
+        },
+        {
+          "passageId": "p-e4a803bdc0a3ba67567fef3e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived primary text examined for the stated finding; see individual explanation."
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2024/2749 and actual emergency activation/implementing acts, product-specific authorization/standards and full successor regime not exhaustively verified. No product-level applicability conclusion."
+      ],
+      "notes": "Conditional manufacturer relevance.",
+      "attestation": {
+        "propositionSha256": "d40a196ab52d961b5a544c74048b33878767aa9d25ea6b0ea1b9f2156cf41011",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-a1c9b7e4-e8d2-4c71-9a3b-f1e7a9c20009",
+      "inputSha256": "36c6c6edccda4121939af2d915a6ca453c0d33e12c274371df590e22c1864aee",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 21e(7) restriction concerns machinery authorized under paragraph 1, not blanket CE exemption or permission to operate unassessed machinery. Conditions are not structured.",
+          "proposedCorrection": "Bind to actual paragraph 1 authorization and Article 21b three triggers, territory, validity, separate product regimes; paragraph 8 surveillance persists, paragraph 9 ordinary Art 12 route remains. Do not infer other CE marking obligations displaced.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5285050b25db7f94cdeaee0d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived primary text examined for the stated finding; see individual explanation."
+        },
+        {
+          "passageId": "p-81ea19ccfca3ef74e62f5196",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived primary text examined for the stated finding; see individual explanation."
+        },
+        {
+          "passageId": "p-e4a803bdc0a3ba67567fef3e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived primary text examined for the stated finding; see individual explanation."
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2024/2749 and actual emergency activation/implementing acts, product-specific authorization/standards and full successor regime not exhaustively verified. No product-level applicability conclusion."
+      ],
+      "notes": "Conditional manufacturer relevance.",
+      "attestation": {
+        "propositionSha256": "36c6c6edccda4121939af2d915a6ca453c0d33e12c274371df590e22c1864aee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-a7c3d9b2-e5a1-4bd7-9c32-a9c7d1b20002",
+      "inputSha256": "6620bc051639b06661b1cae5d87f881296df49fba7b1bacb096a9e5fd3815757",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 1(2)(h) requires machinery specifically designed AND constructed for research for temporary laboratory use. Exclusion is from the Machinery Directive, not occupational safety law or permanent industrial use.",
+          "proposedCorrection": "Preserve cumulative design/construction, research and temporary lab use criteria; explicitly exclude inference about employer safety duties. Bound transition to 20 January 2027 and check successor 2023/1230 Article 2(2)(m) and Belgian employer obligations.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03a902515415f41c171e2c06",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived primary text examined for the stated finding; see individual explanation."
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2024/2749 and actual emergency activation/implementing acts, product-specific authorization/standards and full successor regime not exhaustively verified. No product-level applicability conclusion."
+      ],
+      "notes": "Conditional or contextual for actual research machinery, not generic construction.",
+      "attestation": {
+        "propositionSha256": "6620bc051639b06661b1cae5d87f881296df49fba7b1bacb096a9e5fd3815757",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-a7e3c9b2-e4b7-4a2d-9f31-c1b8d7a20003",
+      "inputSha256": "35e02bc93524d2a01f3e638a59e8a2ed72032519e00e1b8848655df57c9e59ff",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "Article 40 of 305/2011 survives the general 8 January 2026 repeal only for legacy products under Article 95(3),(4),(8) of 2024/3110 and is repealed 8 January 2040. New Article 43 notifying authority and Article 95(2) transitional recognition/reassessment require distinction.",
+          "proposedCorrection": "Add evidence-backed legacy scope, Article 40(2)-(4) delegation and full responsibility, and successor Article 43 / Article 95(2) transition with reassessment by 8 January 2030. Contextual Member State duty, not contractor duty.",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d6779462b0102003a88c3b45",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived primary text examined for the stated finding; see individual explanation."
+        },
+        {
+          "passageId": "p-b00b697c73e5c88ab1c28501",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived primary text examined for the stated finding; see individual explanation."
+        },
+        {
+          "passageId": "p-a0e7fd422e46bd34110ee851",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived primary text examined for the stated finding; see individual explanation."
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2024/2749 and actual emergency activation/implementing acts, product-specific authorization/standards and full successor regime not exhaustively verified. No product-level applicability conclusion."
+      ],
+      "notes": "Contextual construction-product relevance.",
+      "attestation": {
+        "propositionSha256": "35e02bc93524d2a01f3e638a59e8a2ed72032519e00e1b8848655df57c9e59ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-b7f2e8a1-e8d2-4c71-9a3b-f1e7a9c2000a",
+      "inputSha256": "18c1d29339f1c011ec3227afb4f67ddaab155b6abd8e2f65e445e0b50e3a4336",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Article 21f(5) presumption limited to covered requirements; paragraph 6 continuing presumption for already placed/put into service machinery has express health/safety-risk exception omitted. Article 21b activation and Article 21f(1)-(3) implementing act conditions absent.",
+          "proposedCorrection": "Add actual implementing act, missing/significantly inaccessible harmonised standards, emergency/act validity, covered requirements and explicit paragraph 6 exception where sufficient reasons indicate health/safety risk. Do not equate any alternative standard with compliance.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5285050b25db7f94cdeaee0d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived primary text examined for the stated finding; see individual explanation."
+        },
+        {
+          "passageId": "p-ee33387469d7f72d6af84ebe",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived primary text examined for the stated finding; see individual explanation."
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2024/2749 and actual emergency activation/implementing acts, product-specific authorization/standards and full successor regime not exhaustively verified. No product-level applicability conclusion."
+      ],
+      "notes": "Conditional manufacturer relevance.",
+      "attestation": {
+        "propositionSha256": "18c1d29339f1c011ec3227afb4f67ddaab155b6abd8e2f65e445e0b50e3a4336",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-d1b3c7e9-e5a1-4bd7-9c32-a9c7d1b20007",
+      "inputSha256": "dc9fa15056ada9c3867c8c4c9acf4e0251409e2d69866c7364e0e7ec0de52147",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Article 18(1)-(2) confidentiality and health/safety exception accurately captured, but existing national secrecy provisions/practices and paragraph 3 publication of Articles 9 and 11 decisions not stated.",
+          "proposedCorrection": "Add national secrecy qualification and separate mandatory publication rule. Scope to parties applying directive; verify national law and transition, not universal business confidentiality duty.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7fe620f9391f7db728309a22",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived primary text examined for the stated finding; see individual explanation."
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2024/2749 and actual emergency activation/implementing acts, product-specific authorization/standards and full successor regime not exhaustively verified. No product-level applicability conclusion."
+      ],
+      "notes": "Contextual institutional relevance.",
+      "attestation": {
+        "propositionSha256": "dc9fa15056ada9c3867c8c4c9acf4e0251409e2d69866c7364e0e7ec0de52147",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-ea91b3c7-e5a1-4bd7-9c32-a9c7d1b20006",
+      "inputSha256": "511b08cd9667cbd9244747f8766613d0d4f7aeacc2190561fb695dd8869f955c",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Article 14(6) refers to EC type-examination certificates or quality assurance system approvals, not arbitrary machinery certificates. Omits competent authority notification and appeal context.",
+          "proposedCorrection": "Specify certificate/approval type, proportionality, reasons and appropriate corrective-measures exception; add notification on suspension/withdrawal/restriction or necessary intervention, further immediate notification and appeal procedure. Verify continued validity under 2023/1230 Article 52; not employer inspection duty.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b74e077bb31d691715595e41",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Archived primary text examined for the stated finding; see individual explanation."
+        }
+      ],
+      "unreadSources": [
+        "Belgian transposition of Directive 2024/2749 and actual emergency activation/implementing acts, product-specific authorization/standards and full successor regime not exhaustively verified. No product-level applicability conclusion."
+      ],
+      "notes": "Indirect product conformity relevance.",
+      "attestation": {
+        "propositionSha256": "511b08cd9667cbd9244747f8766613d0d4f7aeacc2190561fb695dd8869f955c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "dependencyDigests": {}
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 7.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.3
+    }
+  ],
+  "notes": "Ten targeted non-passing machinery/CPR reviews: 7 major, 3 minor. Earlier provisional findings issue #29 comment 7711741303; correction to its successor lab reference: 2023/1230 Article 2(2)(m), not (l). Primary archived provisions reviewed. Official cross-check https://eur-lex.europa.eu/eli/dir/2006/42/2026-05-30/eng ; https://eur-lex.europa.eu/eli/dir/2024/2749 ; https://eur-lex.europa.eu/eli/reg/2024/2747 ; https://eur-lex.europa.eu/eli/reg/2023/1230/2026-07-27/eng ; https://eur-lex.europa.eu/eli/reg/2024/3110/oj. Directive 2024/2749 transposition deadline 29 May 2026, measures apply from 30 May 2026, not proof of actual activation or Belgian transposition. No PASS or blind claim."
+}
