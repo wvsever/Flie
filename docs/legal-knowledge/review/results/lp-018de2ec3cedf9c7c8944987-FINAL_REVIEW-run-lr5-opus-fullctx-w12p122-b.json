@@ -1,0 +1,493 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-018de2ec3cedf9c7c8944987",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w12p122-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5329d379e7247fb7439a774606a6305881d5741a",
+  "startedAt": "2026-12-15T21:39:34Z",
+  "completedAt": "2026-12-15T21:42:06Z",
+  "assigned": [
+    "lk-d044b157-f963-4566-9f66-8510587dee8e",
+    "lk-d269899e-74b1-4f0d-a9c8-97d7f7be6f94",
+    "lk-d51aaf86-8ee3-4e4d-b162-8b300497703b",
+    "lk-d759add6-e4a3-47ae-84c4-dc734262c09b",
+    "lk-d87ed2f0-2e5b-4efd-bb66-1956748e7a98",
+    "lk-da21432f-bb3d-45d2-b8de-f4257d203351",
+    "lk-e95ab155-b5e1-4728-994b-9bc65f1a8c12",
+    "lk-f33dfd11-6b4d-457b-886c-d28f27dd2a04",
+    "lk-f94c098d-3b39-4c9e-93ba-138f5b78125b",
+    "lk-bda29778-fa3e-451d-9818-d1842019ef25"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d044b157-f963-4566-9f66-8510587dee8e",
+      "inputSha256": "c57e66cd00334a0fdbad39ba2f13247f088a87fbb6610f0bb352545008d13077",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The entry-into-force claim gives 1 January 2027 from art. 204 of the Act of 15 May 2024 but does not mention that the corpus holds RSZ's notice of 23 October 2026 (rsz-withholding-overview, rsz-ciao-employer-page) announcing a temporary suspension of the removal-sector invoice withholding and joint liability for social debts. Open-question register Q-e694eb3e conflict 69 records exactly this law-versus-guidance conflict, with 1 January 2027 as default, but does not list this proposition. The record's legal default is correct (no postponing instrument is archived), so this is not a material error, but under D-047877e9 both readings should be shown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e18"],
+          "proposedCorrection": "Add to the timing claim or limitations: 'RSZ guidance of 23 October 2026 (not law) announces a temporary suspension of the removal-sector withholding and joint liability; no instrument postponing chapter 12 is archived, so the default stays 1 January 2027; see Q-e694eb3e conflict 69.' and add this record to conflict 69's list.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a941928d88c9945597e0278a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e04a28d4744696db1918b25f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36d2ffb1818387d6e6aa7cac",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68efc980ccdd8f47e947b07b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-839872c9a78640c0106eee38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c5f937d295b9ef02b8dfd34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d116f1cb6561a70e0193a9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b21b47cc5244507bb995d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fb78a9c7236cf39b788a9b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd4095fd792ea9057a7199fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c57e66cd00334a0fdbad39ba2f13247f088a87fbb6610f0bb352545008d13077",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 30quinquies covers removal (verhuis) activities of art. 4/2 of the royal decree of 22 January 2010, not construction works, which fall under art. 30bis.",
+        "blind": true
+      },
+      "notes": "Verified 35% withholding, debt cap, EUR 7,143 certificate, posting and private-principal exceptions, surcharge, 30-day/3-month terms and art. 204 entry into force against the archived text. Only open point: RSZ suspension notice (conflict 69) not shown as second reading."
+    },
+    {
+      "propositionId": "lk-d269899e-74b1-4f0d-a9c8-97d7f7be6f94",
+      "inputSha256": "ecd39f9ca7026373ee8deddd86657ddc3b5142660ac1716177c42b24b095956f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2e81f493b150b2b7a3791242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8899f3390ee9a107ba7d658a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607c26f11d8a3271ab153e8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ecd39f9ca7026373ee8deddd86657ddc3b5142660ac1716177c42b24b095956f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 30bis, § 4 applies to principals and contractors of construction works (works in immovable property).",
+        "blind": true
+      },
+      "notes": "Threshold, invitation, one-month term and 35% of the invoice match the current and future-law text of art. 30bis, § 4; posting exception and § 10 sit upstream of the trigger."
+    },
+    {
+      "propositionId": "lk-d51aaf86-8ee3-4e4d-b162-8b300497703b",
+      "inputSha256": "6120ecbae9af8ccb8123170d8035e292b0853438e48a6d13ae3e344c9a59a89b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-81c700faff01c9b309822f48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b93fb53b5a53c168e799bf4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c9f78a1be2ed37592eeb856",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6120ecbae9af8ccb8123170d8035e292b0853438e48a6d13ae3e344c9a59a89b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 30ter applies only to sectors designated by royal decree (security services and meat sector under the decree of 27 December 2007); construction falls under art. 30bis.",
+        "blind": true
+      },
+      "notes": "§§ 7-11 claims, both 5% sums, § 9 delegation and appeal term, § 10 exception and § 11 match the archived text."
+    },
+    {
+      "propositionId": "lk-d759add6-e4a3-47ae-84c4-dc734262c09b",
+      "inputSha256": "7398dd89f81974c1bfd67652da2ca4b1807403757ea39ac1dd0b49002a8aed27",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cb965b4c927929995ec5798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-932230bae82cddc3a1f7442d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af1069c8c6ad47cdba6ebd46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2cb6eaeb3ed75a7ea7fd01ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7398dd89f81974c1bfd67652da2ca4b1807403757ea39ac1dd0b49002a8aed27",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company deals with private natural-person clients and needs to know art. 30bis does not apply to them as principals.",
+        "blind": true
+      },
+      "notes": "§ 10 and § 11 (current text without judicial reorganisation) verified; future version repeats § 10; limitation on the contractor's own duties is properly bounded."
+    },
+    {
+      "propositionId": "lk-d87ed2f0-2e5b-4efd-bb66-1956748e7a98",
+      "inputSha256": "47ed7e801e5c3ff270d6424288c73512641a577c77262cf11ea2261b247e3478",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f4131786eca0c3495969a230",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62f5b1b07e136da829f175aa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c17d9b1881032ca4403351b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "47ed7e801e5c3ff270d6424288c73512641a577c77262cf11ea2261b247e3478",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company checking a co-contractor's social debts can use the art. 12, § 1 request to RSZ.",
+        "blind": true
+      },
+      "notes": "Art. 12, § 1 unchanged in the future-law version (the 2024 amendment adds § 4 on databases)."
+    },
+    {
+      "propositionId": "lk-da21432f-bb3d-45d2-b8de-f4257d203351",
+      "inputSha256": "7fb843fb4f68b6ae2ce321dd99728e25d120cb9c1188cb96a7995fce83c408b9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-810194da1ba63880aac46468",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8376d1754d4c32ad1275def3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9f25d3289a96e8c88a923d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2cfedfe4385b85aac5c462e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd5f5165c1b500f2e87a06f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4a20e703a42984a6a269f31",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72683a7678a26b353292b6ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55fc8a3e786fbe58d706d3a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ff1001e8a92d80c756ea288",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7fb843fb4f68b6ae2ce321dd99728e25d120cb9c1188cb96a7995fce83c408b9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every construction employer calculates RSZ contributions on wages under art. 14.",
+        "blind": true
+      },
+      "notes": "§§ 1-3quater verified; art. 38, § 3novies amount, indexation and 33%/13.07% contributions verified; Programme Act 2026 arts. 66-67 concern wage moderation, not art. 14 or § 3novies. Repeal annotation 18 left as stated uncertainty."
+    },
+    {
+      "propositionId": "lk-e95ab155-b5e1-4728-994b-9bc65f1a8c12",
+      "inputSha256": "e66a96112eb1af07953516ef52227ff8dd67b843369ac3b342685d4c0125a236",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e66a96112eb1af07953516ef52227ff8dd67b843369ac3b342685d4c0125a236",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Concerns the declaration of works made by construction contractors under art. 30bis, § 7, though the duty rests on RSZ.",
+        "blind": true
+      },
+      "notes": "Quotes verified in § 7; authority duty correctly separated from company duties."
+    },
+    {
+      "propositionId": "lk-f33dfd11-6b4d-457b-886c-d28f27dd2a04",
+      "inputSha256": "f80d6df0caa54bf60d6dda99b5948fb22b68aa58763f468d8a7f9caaf10037bf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-07a31f6a647d23be01194a45",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d256381376ae461ceb970f84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-424476065e5497d5fae724d0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f80d6df0caa54bf60d6dda99b5948fb22b68aa58763f468d8a7f9caaf10037bf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction subcontractors engaging further subcontractors are bound by art. 30bis, § 7, second paragraph.",
+        "blind": true
+      },
+      "notes": "Verified; § 9 amount limits cannot apply where two or more subcontractors are involved, so no missing exception."
+    },
+    {
+      "propositionId": "lk-f94c098d-3b39-4c9e-93ba-138f5b78125b",
+      "inputSha256": "03345c8beaecba0644dbe6c187b62544b3eabe41df166395d289d1dc7b2550dd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-31a0e28fbd07833821a9bfa4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e5ec0f9518e38143ae735d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cef6b972d7891dd06e51c068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50a41960f35e6899e3c677ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-671e9215b59ab1a41035326c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-9d5518bd-6606-4cc6-afa6-7e339410cca4": "eb8f2f241535aff7ad16e807714fbef4e5c07dcc962b476fd55557db077d06ca"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "03345c8beaecba0644dbe6c187b62544b3eabe41df166395d289d1dc7b2550dd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every construction employer must register with RSZ and file the DmfA.",
+        "blind": true
+      },
+      "notes": "Art. 21 unchanged by the Act of 30 May 2026 (which inserts arts. 21/2 and 21/3 and amends 29 and 30); art. 21/2 dates verified."
+    },
+    {
+      "propositionId": "lk-bda29778-fa3e-451d-9818-d1842019ef25",
+      "inputSha256": "fa50d561e098f34304b510444d8eb3b472b224517d2b54a59fda3a465db66eef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ce48f8bf9c2ce0e0b4b8a437",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35f772e8f248f90b23f82edb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b237185ca00571803517f4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-424d09a327f43f5b968f6e03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f958dd1f1786a35799f0cf2f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2cfedfe4385b85aac5c462e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd5f5165c1b500f2e87a06f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4a20e703a42984a6a269f31",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-09cb3e22-78db-480e-9f33-f036186dc344": "c1c49113487037aa00829fb110fdcbf28d117a69f17e3e2b29a58f34b9954329",
+        "lk-125e7a3c-5b54-40f5-9177-6df828745f37": "f37bd55d2969029d4baeb7165b24ba12c31c14ad9cb7a01ec0c0a123baab89d1"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fa50d561e098f34304b510444d8eb3b472b224517d2b54a59fda3a465db66eef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every construction employer filing the DmfA is exposed to the art. 29 fee.",
+        "blind": true
+      },
+      "notes": "Art. 29 current and future-law text and the eight § 3octies situations verified against social-security-principles-act-1981."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 8.3,
+      "detail": "run once by the orchestrator at 5329d379e7247fb7439a774606a6305881d5741a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.4,
+      "detail": "run once by the orchestrator at 5329d379e7247fb7439a774606a6305881d5741a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}
