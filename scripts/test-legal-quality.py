@@ -136,9 +136,59 @@ class QualityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.validate()
 
-    def test_old_as_of_not_reused(self):
+    def temporal_entry(self, as_of):
+        temporal = q.temporal_validity(self.a, self.result, self.raw, as_of)
+        return {"id":"1","assessment":self.a,"staleReasons":temporal["reasons"],
+                "temporalValidity":temporal}
+
+    def set_known_interval(self):
+        for p in self.raw.values():
+            p["evidence"] = [{"id":"e1","sourceId":"s","sourceSha256":SHA}]
+            p["legalValidity"] = {
+                "verifiedOn":DATE,
+                "entryIntoForce":{"status":"KNOWN","value":"2020-01-01","evidenceIds":["e1"]},
+                "applicationUntil":{"status":"OPEN_ENDED"},
+                "repeal":{"status":"OPEN_ENDED"}}
+
+    def test_old_legacy_report_without_temporal_projection_not_reused(self):
         self.a["asOf"]="2026-12-12"
         self.assertEqual(self.project(self.a)["dimensions"]["correctness"],"UNVERIFIED")
+
+    def test_cross_date_stable_explicit_interval(self):
+        self.set_known_interval()
+        before = copy.deepcopy(self.a)
+        entry = self.temporal_entry("2026-12-14")
+        self.assertEqual(entry["staleReasons"], [])
+        self.assertEqual(q.project(PID,[entry],self.domains,"2026-12-14")["dimensions"]["correctness"],"CORRECT")
+        self.assertEqual(entry["temporalValidity"]["reviewCompletedOn"], DATE)
+        self.assertIsNone(entry["temporalValidity"]["sourceVerificationDate"])
+        self.assertEqual(self.a,before)
+
+    def test_cross_date_unknown_remains_restricted(self):
+        entry = self.temporal_entry("2026-12-14")
+        self.assertIn("TEMPORAL_COVERAGE_UNKNOWN",entry["staleReasons"])
+        self.assertFalse(q.assessment_current(entry,"2026-12-14"))
+
+    def test_known_boundary_at_projection_date_invalidates(self):
+        for key in q.TEMPORAL_KEYS:
+            with self.subTest(key=key):
+                self.set_known_interval()
+                self.raw[DEP]["legalValidity"][key] = {
+                    "status":"KNOWN","value":"2026-12-15","evidenceIds":["e1"]}
+                self.assertTrue(q.assessment_current(self.temporal_entry("2026-12-14"),"2026-12-14"))
+                self.assertIn("LEGAL_TRANSITION_CROSSED",self.temporal_entry("2026-12-15")["staleReasons"])
+
+    def test_transitional_clause_and_unknown_verification(self):
+        self.set_known_interval()
+        self.raw[PID]["legalValidity"]["transitional"] = [{"text":"Synthetic transition","evidenceIds":["e1"]}]
+        self.raw[DEP]["legalValidity"]["verifiedOn"] = "2026-12-14"
+        reasons = self.temporal_entry("2026-12-15")["staleReasons"]
+        self.assertIn("TRANSITIONAL_PROVISIONS_REQUIRE_REASSESSMENT", reasons)
+        self.assertIn("TEMPORAL_VERIFICATION_UNKNOWN", reasons)
+
+    def test_historical_projection_cannot_use_future_review(self):
+        self.a["asOf"] = "2026-12-12"
+        self.assertIn("REVIEW_AFTER_PROJECTION_DATE",self.temporal_entry("2026-12-12")["staleReasons"])
 
     def test_legacy_digest_unchanged(self):
         p={"id":"test","schemaVersion":"1.1.0","title":"test","evidence":[]}

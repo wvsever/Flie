@@ -1635,7 +1635,13 @@ def publishable(path):
 def op_publish_sync(ex, request, given):
     """Merge the latest main into a publication branch (never a force push), regenerate the navigation index if
     both sides changed it, and re-run the checks."""
-    p = params(given, required={"publicationRequestId": REQUEST_REF})
+    commit_id = pattern(protocol.COMMIT, "a full 40-character commit ID")
+    p = params(given, required={"publicationRequestId": REQUEST_REF},
+               optional={"expectedHead": commit_id, "expectedBase": commit_id})
+    bound = "expectedHead" in p or "expectedBase" in p
+    if bound and ("expectedHead" not in p or "expectedBase" not in p
+                  or request["baseCommit"] != p["expectedBase"]):
+        raise invalid("expectedHead and expectedBase must be supplied together and match the request base")
     branch = PUBLISH_PREFIX + p["publicationRequestId"]
     if not remote_branch_tip(ex, branch):
         raise Refusal("NOT_FOUND", "BRANCH_NOT_FOUND", f"{branch} does not exist")
@@ -1643,8 +1649,13 @@ def op_publish_sync(ex, request, given):
                                                        f"{ex.main_ref}", f"+refs/heads/{branch}:refs/remotes/{ex.remote}/"
                                                                          f"{branch}")
     base_ref = f"{ex.remote}/{ex.main_ref}"
+    actual_base = ex.git("rev-parse", base_ref)
+    if bound and actual_base != p["expectedBase"]:
+        raise Refusal("STALE", "SYNC_BASE_CHANGED", "main no longer matches the batch base; nothing was pushed")
     with Worktree(ex, f"{ex.remote}/{branch}") as wt:
         before = ex.git("rev-parse", "HEAD", cwd=wt)
+        if bound and before != p["expectedHead"]:
+            raise Refusal("STALE", "SYNC_HEAD_CHANGED", "publication head no longer matches; nothing was pushed")
         done = subprocess.run(["git", "merge", "--no-edit", "-m", f"Merge {ex.main_ref} into {branch}", base_ref],
                               cwd=wt, capture_output=True, env=git_env())
         if done.returncode:
@@ -1675,11 +1686,16 @@ def op_publish_sync(ex, request, given):
             ex.git("commit", "--quiet", "--no-verify", "-m", "Regenerate the proposition navigation index", cwd=wt)
         after = ex.git("rev-parse", "HEAD", cwd=wt)
         if after != before:
+            if bound and remote_branch_tip(ex, ex.main_ref) != p["expectedBase"]:
+                raise Refusal("STALE", "SYNC_BASE_CHANGED", "main advanced during batch sync; nothing was pushed")
+            if bound and remote_branch_tip(ex, branch) != p["expectedHead"]:
+                raise Refusal("STALE", "SYNC_HEAD_CHANGED", "publication advanced during batch sync; nothing was pushed")
             pushed = subprocess.run(["git", "push", "--quiet", ex.remote, f"HEAD:refs/heads/{branch}"], cwd=wt,
                                     capture_output=True, env=git_env())
             if pushed.returncode:
                 raise Refusal("CONFLICT", "BRANCH_CHANGED", f"{branch} changed during the sync; request it again")
-    return {"branch": branch, "before": before, "after": after, "merged": after != before, "checks": checks}, {}
+    return {"branch": branch, "before": before, "after": after, "baseCommit": actual_base,
+            "merged": after != before, "checks": checks}, {}
 
 
 # ---- operations: metrics ------------------------------------------------------------------------------------------
@@ -1742,6 +1758,16 @@ def op_quality_report(ex, request, given):
     return {"summary": {k: v for k, v in report["summary"].items() if isinstance(v, int)},
             "invalidAssessments": len(report["invalidAssessments"]), "baseCommit": report["baseCommit"],
             "evidenceValidationPerformed": report["evidenceValidationPerformed"]}, files
+
+
+def op_source_coverage(ex, request, given):
+    p = params(given, required={"asOf": date}, optional={"validateEvidence": boolean})
+    from . import quality, sourcecoverage
+    cache = _quality_cache(ex)
+    projection = quality.build(ex.root, p["asOf"], evidence_cache=cache if p.get("validateEvidence", True) else None)
+    report = sourcecoverage.build(ex.root, projection, cache_dir=cache.parent / "source-coverage")
+    return {"baseCommit": report["baseCommit"], "metrics": report["metrics"],
+            "confirmedCompleteness": report["confirmedCompleteness"]}, sourcecoverage.files(report)
 
 
 def op_retrieval_query(ex, request, given):
@@ -1811,6 +1837,7 @@ OPERATIONS = {
     "validate.proposition": (op_validate_proposition, "schema, evidence and graph diagnostics for 1 to 200 records"),
     "validate.branch": (op_validate_branch, "validate a branch or pull request's legal changes with main's code"),
     "validate.history": (op_validate_history, "review-history guard on a branch, or for inline corrections"),
+    "source.coverage": (op_source_coverage, "Known legal source coverage and dependency blockers"),
     "quality.report": (op_quality_report, "LR7 quality projection: dimensions, relevance, conflicts and review status"),
     "retrieval.query": (op_retrieval_query, "LR7 retrieval: propositions by domain, mode, date, actor and quality"),
 }
