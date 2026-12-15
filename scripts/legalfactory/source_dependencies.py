@@ -1,6 +1,7 @@
 """Conservative, offline source dependency discovery; never a legal-force or readiness verdict."""
 import argparse
 import collections
+import datetime
 import hashlib
 import importlib.util
 import json
@@ -27,7 +28,7 @@ DATE = r"(\d{1,2})(?:er|e|st|nd|rd|th|\.)?\s+(" + "|".join(MONTHS) + r")\s+([12]
 KINDS = {
     "royal-decree": r"koninklijk besluit|arrêté royal|royal decree|königlicher erlass",
     "ministerial": r"ministerieel besluit|arrêté ministériel|ministerial (?:decree|order)",
-    "regional-decree": r"besluit van de (?:vlaamse|waalse|brusselse) regering|arrêté du gouvernement|(?:flemish|walloon|brussels) government decree",
+    "regional-decree": r"besluit van de (?:vlaamse|waalse|brusselse) regering|arrêté du gouvernement(?: wallon| flamand| bruxellois)?|(?:flemish|walloon|brussels) government decree",
     "act": r"programmawet|wet|loi|act|law|gesetz",
     "decree": r"decreet|décret|dekret|decree",
     "ordinance": r"ordonnantie|ordonnance|ordinance",
@@ -35,7 +36,7 @@ KINDS = {
 }
 DATED = re.compile(r"\b(" + "|".join("(?:" + x + ")" for x in KINDS.values()) +
                    r")\s+(?:van|du|de|of|vom)\s+" + DATE, re.I)
-EU = re.compile(r"\b(regulation|règlement|verordening|verordnung|directive|richtlijn|richtlinie|decision|décision|besluit)"
+EU = re.compile(r"\b(?:gedelegeerde\s+|uitvoerings)?(regulation|règlement|verordening|verordnung|directive|richtlijn|richtlinie|decision|décision|besluit)"
                 r"(?:\s+(?:delegated|implementing|délégué|d'exécution|gedelegeerde|uitvoerings))?"
                 r"\s*(?:\((?:EU|UE|EG|EC|CE|EEC|CEE)\)\s*)?(?:n[°o.]?\s*)?"
                 r"(\d{2,4})/(\d{1,4})(?:/(EU|UE|EG|EC|CE|EEC|CEE))?", re.I)
@@ -103,11 +104,38 @@ def alias_index(sources):
     return aliases
 
 
+def dates_in(text):
+    dates = set()
+    for m in re.finditer(DATE, text, re.I):
+        try:
+            dates.add(datetime.date(int(m[3]), MONTHS[m[2].lower()], int(m[1])).isoformat())
+        except ValueError:
+            continue
+    for m in re.finditer(r"\b[12]\d{3}-\d{2}-\d{2}\b", text):
+        try:
+            dates.add(datetime.date.fromisoformat(m[0]).isoformat())
+        except ValueError:
+            continue
+    return sorted(dates)
+
+
+def jurisdiction(source):
+    # This is an identity hint, not a legal applicability determination.
+    title = source.get("title", "").casefold()
+    if re.match(r"(?:the )?(?:flemish|walloon|brussels|german-speaking)\b", title):
+        return "REGIONAL_OR_COMMUNITY"
+    if re.match(r"(?:the )?(?:royal decree|federal|belgian act)\b", title):
+        return "FEDERAL"
+    if re.match(r"(?:regulation|directive|decision)\b", title) and EU.match(title):
+        return "EU"
+    return "UNKNOWN"
+
+
 def scan_passage(row, text):
     # A passage can span multiple clauses; semicolons/newlines limit cue association.
     # Do not cut at article abbreviations or decimal numbers.
     edges = []
-    for clause in re.split(r"[;\n]|(?<=[.!?])\s+(?=[A-ZÀ-Ü])", text):
+    for clause in re.split(r"[;\n]|(?<!Art\.)(?<!art\.)(?<=[.!?])\s+(?=[A-ZÀ-Ü])", text):
         refs = identities(clause)
         provisions = list(PROVISION.finditer(clause))
         cues = [k for k, regex in CUES.items() if regex.search(clause)]
@@ -150,6 +178,7 @@ def scan_passage(row, text):
                               "basis": "EXPLICIT" if explicit else "INFERRED_OR_UNCERTAIN",
                               "confidence": "HIGH" if explicit and not cues else "MEDIUM" if explicit else "LOW",
                               "materiality": "POTENTIALLY_MATERIAL" if operative else "UNKNOWN",
+                              "mentionedDates": dates_in(clause) if kind in {"COMMENCEMENT", "APPLICATION", "TRANSITIONAL"} else [],
                               "evidence": {"quote": clause, "citation": clause[start:end]}})
     return edges
 
@@ -184,7 +213,23 @@ def scan_source(root, source, cache):
     return edges, state, False
 
 
-def resolve(edge, aliases, sources):
+def provision_catalog(root, sid):
+    path = root / "docs/legal-knowledge/generated/passages" / (sid + ".jsonl")
+    if not path.is_file():
+        return None
+    catalog = collections.defaultdict(list)
+    with path.open(encoding="utf-8") as f:
+        for line in f:
+            row = json.loads(line)
+            for label in (row.get("article", ""), row.get("heading", "")):
+                match = PROVISION.match(label or "")
+                if match:
+                    kind = "annex" if re.match(r"annex|bijlage|anhang", match[1], re.I) else "article"
+                    catalog[(kind, match[2].casefold())].append(row["id"])
+    return catalog
+
+
+def resolve(edge, aliases, sources, catalog_for=None):
     key = edge["targetKey"]
     ids = ([edge["from"]["sourceId"]] if key == "self" else sorted(aliases.get(key, ())))
     # Multiple copies may represent different versions; do not pick one.
@@ -194,6 +239,27 @@ def resolve(edge, aliases, sources):
     out = dict(edge, target={"sourceId": ids[0] if len(ids) == 1 else None,
                             "candidateSourceIds": ids, "provision": edge["targetProvision"],
                             "resolution": status})
+    target = out["target"]
+    target["sourceSha256"] = sources[ids[0]].get("sha256") if len(ids) == 1 else None
+    origin_jurisdiction = jurisdiction(sources.get(edge["from"]["sourceId"], {}))
+    target_jurisdiction = jurisdiction(sources[ids[0]]) if len(ids) == 1 else "UNKNOWN"
+    out["jurisdictionInteraction"] = {
+        "from": origin_jurisdiction, "to": target_jurisdiction,
+        "type": "REGIONAL_FEDERAL" if {origin_jurisdiction, target_jurisdiction} ==
+        {"REGIONAL_OR_COMMUNITY", "FEDERAL"} else "UNKNOWN_OR_OTHER",
+    }
+    target["provisionResolution"] = "NOT_SPECIFIED"
+    target["candidatePassageIds"] = []
+    if edge["targetProvision"]:
+        target["provisionResolution"] = "UNVERIFIED"
+        if status == "RESOLVED_SOURCE" and catalog_for:
+            match = PROVISION.match(edge["targetProvision"])
+            catalog = catalog_for(ids[0])
+            if match and catalog is not None:
+                kind = "annex" if re.match(r"annex|bijlage|anhang", match[1], re.I) else "article"
+                target["candidatePassageIds"] = sorted(set(catalog.get((kind, match[2].casefold()), [])))
+                target["provisionResolution"] = ("CANDIDATE_LOCATORS" if target["candidatePassageIds"]
+                                                 else "TARGET_PROVISION_NOT_INDEXED")
     out["id"] = "sd-" + digest(encode(edge).encode())[:24]
     return out
 
@@ -232,6 +298,13 @@ def discover(root=ROOT, source_ids=None, proposition_ids=None):
     sources = {s["id"]: s for s in map(json.loads, registry.read_text(encoding="utf-8").splitlines())}
     aliases = alias_index(sources.values())
     diagnostics, edges, counts = [], {}, collections.Counter()
+    catalogs = {}
+
+    def catalog_for(sid):
+        if sid not in catalogs:
+            catalogs[sid] = provision_catalog(root, sid)
+        return catalogs[sid]
+
     for sid, s in sorted(sources.items()):
         if s["authority"] not in AUTHORITIES or (source_ids is not None and sid not in source_ids):
             continue
@@ -247,13 +320,16 @@ def discover(root=ROOT, source_ids=None, proposition_ids=None):
         if state != "EXTRACTED":
             diagnostics.append({"sourceId": sid, "code": state})
         for candidate in candidates:
-            edge = resolve(candidate, aliases, sources)
+            edge = resolve(candidate, aliases, sources, catalog_for)
             edges[edge["id"]] = edge
     ordered = [edges[k] for k in sorted(edges)]
     for e in ordered:
         if e["target"]["resolution"] != "RESOLVED_SOURCE":
             diagnostics.append({"edgeId": e["id"], "sourceId": e["from"]["sourceId"],
                                 "code": e["target"]["resolution"]})
+        if e["target"]["provisionResolution"] == "TARGET_PROVISION_NOT_INDEXED":
+            diagnostics.append({"edgeId": e["id"], "sourceId": e["from"]["sourceId"],
+                                "code": "TARGET_PROVISION_NOT_INDEXED"})
     props = []
     if proposition_ids is not None:
         for pid in proposition_ids:
