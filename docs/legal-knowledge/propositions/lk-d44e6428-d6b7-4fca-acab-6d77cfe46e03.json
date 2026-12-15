@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-d44e6428-d6b7-4fca-acab-6d77cfe46e03",
   "kind": "obligation",
   "title": "Where workers meet other persons at work, the employer's psychosocial risk analysis takes account of the register of facts caused by third parties, kept by the confidential person or psychosocial adviser, anonymous unless the worker agrees, accessible only to listed persons and kept five years (Code art. I.3-3)",
@@ -120,7 +120,8 @@
   "limitations": [
     "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 8 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-phrase.",
     "The register is kept by the confidential person or adviser, not by the employer's ordinary systems; if a company ever chose to keep it in Flie, access, anonymity and five-year retention would need dedicated controls. This batch does not recommend that.",
-    "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+    "Research proposition reviewed by Fable against the saved texts, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule.",
+    "LR5 improvement 2026-12-15 (run-lr5-opus-w5-6966-imp): split into three atomic successors after two blind Opus initial reviews (run-lr5-opus-w5-6966-a and -b, package lp-69667dde4af361e4767cb279) (one SPLIT, one PASS with a MINOR evidence finding) showed that the record made the register keeping, anonymity, access and retention 'conditions' of the employer's account-taking duty, although the keeper is a different actor: lk-8e1e6a8b-eef7-4354-8694-aa3d6d250d0f (employer: risk analysis and prevention measures), lk-f0bf1998-99a6-43b5-9497-8880373802fa (register: keeper, fallback keeper, content, anonymity, access, inspector) and lk-09ceebd4-72b4-4dca-ab1f-d25202df7189 (employer: five-year retention). This record keeps its text, evidence and history; read the successors for the current rule. The Fable review no longer binds this digest and was cleared."
   ],
   "secondOpinions": [
     {
@@ -130,14 +131,14 @@
       "report": "docs/legal-knowledge/research-results/p1-056-060-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-1f24a830-60a9-4314-9290-4bfaa728e3d2",
-    "propositionSha256": "6d6f7831ef9f1b1caccaabfe9718468306af3565ad70373325c3ae79c8175369",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: Code art. I.3-3 read in full; the keeper of the register, anonymity, the closed list of persons with access, the inspector and the five years match. It applies to employers whose workers meet other persons at work, such as clients on a site."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the employer's risk-analysis duty, the keeping of the register of facts by third parties by the confidential person or psychosocial adviser, and the employer's five-year retention; blind Opus initial review (ATOMICITY, MAJOR). Original text and evidence kept.",
+    "successorIds": [
+      "lk-8e1e6a8b-eef7-4354-8694-aa3d6d250d0f",
+      "lk-f0bf1998-99a6-43b5-9497-8880373802fa",
+      "lk-09ceebd4-72b4-4dca-ab1f-d25202df7189"
+    ]
   }
 }

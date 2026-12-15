@@ -1,0 +1,459 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9ce79074794b7f90bf5e5716",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-9ce7-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "adb144f248da13cf8b5970de0aa17e5bb67ddb57",
+  "startedAt": "2026-12-15T21:22:35Z",
+  "completedAt": "2026-12-15T21:31:30Z",
+  "assigned": [
+    "lk-2e5e6485-b5a7-4df9-b55b-1865f640cce7",
+    "lk-9fd3a4b1-5167-4688-8543-c442a54f1a42",
+    "lk-a2a114e3-a0bc-4a78-bc64-ae9740ef35fc",
+    "lk-a67a7e79-18ab-4b84-90b7-ff16961afdae"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2e5e6485-b5a7-4df9-b55b-1865f640cce7",
+      "inputSha256": "ee4e4f8fc32f881661994bd5c4f927bd28a773a986b437be24a668f502df292c",
+      "outputSha256": "2ea8321deef11634e6db84b584d97b7360a8271d8805d8c4a47eb16b4a8c193a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Art. 3 § 1, 5°/1 of the Materials Decree (version from 20 August 2026, applying to the whole decree) defines asbestos-containing materials to include suspected asbestos materials (5°/2) unless valid sampling and analysis show with certainty that there is no asbestos. Art. 33/1 § 2 uses 'asbesthoudende materialen' and 'asbesthoudende dak- en gevelbekleding', so both the three cumulative conditions and the outright ban on enclosing or covering cladding also apply to suspected materials that have not been cleared by sampling. The record omits this, although the sibling record on art. 33/1 § 1 (lk-783f2b62) includes it; a contractor reading this record could cover suspected cladding without sampling.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Add a condition with evidence from art. 3 § 1, 5°/1, b) and 5°/2 (passages p-ad1f9981b8ee2565b67030a9 and p-38fbca2c18b9de426f196c14): suspected asbestos materials count as asbestos-containing unless valid sampling and analysis show their absence with certainty, so the ban on covering cladding applies to suspected cladding too.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added a condition with evidence from art. 3 § 1, 5°/1, a) and b) and 5°/2 (new e10, e6, e7): asbestos-containing materials include suspected materials unless valid sampling and analysis show with certainty there is no asbestos, so the three conditions and the cladding ban also apply to uncleared suspected materials. Verified that art. 3 § 1 applies to the whole decree (version from 20 August 2026).",
+          "resolutionEvidence": ["p-ad1f9981b8ee2565b67030a9", "p-38fbca2c18b9de426f196c14"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The permitted purposes are defined terms in art. 3 § 2 (applying to section 6 of chapter 3): 8°/1 risicobeheersmaatregel is a temporary measure aimed at obtaining a low risk pending removal of the material, and 10°/1 veilig beheer means, for low-risk materials, measures to keep that status. Without them the record can be read as allowing permanent encapsulation as an alternative to removal.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the definitions of art. 3 § 2, 8°/1 and 10°/1 as conditions: enclosure as a risk-control measure is temporary pending removal; as safe management it serves to keep low-risk materials low-risk.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added the definitions of risk-control measure (art. 3 § 2, 8°/1: temporary, pending removal) and safe management (10°/1: keeping low-risk status) as a condition (new e8, e9); art. 3 § 2 applies to section 6 of chapter 3, which holds art. 33/1.",
+          "resolutionEvidence": ["p-20488a47ae988cacdc628ca9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0a10013468a3d2270fcb8979",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53edace37665231e73ef188a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2742eb930416eb13e0b2686",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad1f9981b8ee2565b67030a9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 3 § 1, 5°/1 (asbestos-containing materials)."
+        },
+        {
+          "passageId": "p-38fbca2c18b9de426f196c14",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 3 § 1, 5°/2 (suspected materials)."
+        },
+        {
+          "passageId": "p-20488a47ae988cacdc628ca9",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 3 § 2, 8°/1 and 10°/1."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-15: added the suspected-material definition (art. 3 § 1, 5°/1 and 5°/2) and the definitions of risk-control measure and safe management (art. 3 § 2, 8°/1 and 10°/1) as conditions; review set to null.",
+      "changeKind": "SUBSTANTIVE"
+    },
+    {
+      "propositionId": "lk-9fd3a4b1-5167-4688-8543-c442a54f1a42",
+      "inputSha256": "2eb2fde6a3f885b664221957d07dfbaa9526866a12ccf9f8adc08c0540b20373",
+      "outputSha256": "6c52b839117ce0f1ebd7d9d7436cde32616847dd0f2a7a7157875b3ac060dc9f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] The Flemish government has used its power to exclude categories: VLAREMA art. 5.4.2 (archived flemish-vlarema-2012, version from 8 April 2024 with no end date, passage p-a7e51d92849ecc4672494e6d) says the owner of an accessible construction with a risk building year need not hold a valid asbestos inventory certificate if its ground area is under 20 m² (the sum of the ground areas where there are several such constructions; ground area is the vertical projection of the roof measured at the outside), except where it forms part of a larger accessible construction of 20 m² or more. The record lists only art. 33/13 as an exclusion and says the exclusion power was not checked, so it overstates the 2031 duty for small constructions such as sheds and garages.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add an exception with evidence from VLAREMA art. 5.4.2 (p-a7e51d92849ecc4672494e6d): no certificate is needed for accessible constructions with a risk building year whose total ground area is under 20 m², unless part of a larger accessible construction of 20 m² or more; update the limitation accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against archived VLAREMA art. 5.4.2 (version from 8 April 2024, no end date; not amended by the archived VLAREMA amendment of 5 June 2026). Successor lk-3f212252-e6f8-4cba-94e4-1db50e842dd8 (owner, 2031) now carries the under-20 m² exemption (summed ground areas, roof projection measured at the outside) and its counter-exception for parts of a larger accessible construction of 20 m² or more, with a quantity; successor lk-59c3d389-1941-4047-8668-b984eca4a7f1 records that whether art. 5.4.2 covers the association's common-parts certificate was not determined.",
+          "resolutionEvidence": ["p-a7e51d92849ecc4672494e6d", "p-54d249780b0e6e6cbeb8284c"]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f2] The art. 33/13 exclusion uses the defined term of art. 3 § 2, 7° (an accessible construction of public utility with a mainly technical function among civil engineering works and line infrastructure), which is not given, so the exclusion's reach is unclear.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the art. 3 § 2, 7° definition to the exception.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The art. 3 § 2, 7° definition (public utility, mainly technical function, civil engineering works and line infrastructure) is added to the art. 33/13 exception in both successors lk-3f212252-e6f8-4cba-94e4-1db50e842dd8 and lk-59c3d389-1941-4047-8668-b984eca4a7f1.",
+          "resolutionEvidence": ["p-20488a47ae988cacdc628ca9", "p-db7a66cccb115aec2bc30ff3"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The record bundles two duties with different actors, objects and deadlines: the owner's certificate (and commonly-used-parts certificate) by 31 December 2031 (art. 33/9 § 1, first paragraph) and the association of co-owners' separate certificate for the common parts by 31 December 2026 (second paragraph, 'in afwijking van het eerste lid'). Each has its own postponement power (four years for post-1980 categories versus two years for fewer than fifteen dwelling units), so they can be amended and applied independently; the 2026 duty falls due in a few days and should stand alone.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e6"],
+          "proposedCorrection": "Split into (a) owner duty by 31 December 2031 with the four-year postponement power and (b) association of co-owners duty by 31 December 2026 with the two-year postponement power for fewer than fifteen dwelling units; keep the shared definitions, the art. 33/13 exclusion and the government's power to exclude categories (art. 33/9 § 1, third paragraph) in both; link both successors.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-3f212252-e6f8-4cba-94e4-1db50e842dd8 (owner, 31 December 2031, four-year postponement power for post-1980 categories) and lk-59c3d389-1941-4047-8668-b984eca4a7f1 (association of co-owners, common parts, 31 December 2026, two-year postponement power for fewer than fifteen dwelling units); both keep the shared definitions, the art. 33/13 exclusion and the exclusion power; both carry SPLIT_FROM edges; the original has lifecycle SPLIT and its review is set to null.",
+          "resolutionEvidence": [
+            "p-f2742eb930416eb13e0b2686",
+            "p-3a06740228cef90a730b76c8",
+            "p-20488a47ae988cacdc628ca9"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] The government's power to exclude categories or parts of accessible constructions from both duties on building-technical grounds (art. 33/9 § 1, third paragraph) is only mentioned in limitations; the 'Met behoud van de toepassing van artikel 33/14' reservation (certificate needed earlier at transfer) is quoted but not explained.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the exclusion power as an exception and note that art. 33/14 can require a valid certificate earlier, at the conclusion of a transfer agreement.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "The exclusion power of art. 33/9 § 1, third paragraph, is now an exception in both successors; the art. 33/14 reservation is stated as a condition (owner: valid certificate at conclusion of a transfer agreement, art. 33/14 § 1 first paragraph; co-owners: from 31 December 2026, fourth paragraph).",
+          "resolutionEvidence": ["p-f2742eb930416eb13e0b2686", "p-28a3aa149894312ea8626b71"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-53edace37665231e73ef188a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2742eb930416eb13e0b2686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77080107dadecb8e56d55df3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32df2c1b2328b7b230b4999b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a06740228cef90a730b76c8",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 3 § 2, 1°/3 to 1°/5 and 2°."
+        },
+        {
+          "passageId": "p-20488a47ae988cacdc628ca9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-34b476e993da8e10c26da20c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db7a66cccb115aec2bc30ff3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fbeaa2e5d078467a56a9830",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f5bf045fae89160643411c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7e51d92849ecc4672494e6d",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "VLAREMA art. 5.4.2 (under-20 m² exemption), used in the owner successor."
+        },
+        {
+          "passageId": "p-28a3aa149894312ea8626b71",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art. 33/14 § 1 (certificate at transfer)."
+        },
+        {
+          "passageId": "p-54d249780b0e6e6cbeb8284c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "VLAREMA art. 5.4.1, 11° (protocol guidelines on summing ground areas)."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-15: split into lk-3f212252-e6f8-4cba-94e4-1db50e842dd8 (owner, 2031, with the VLAREMA art. 5.4.2 exemption) and lk-59c3d389-1941-4047-8668-b984eca4a7f1 (association of co-owners, 2026).",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-3f212252-e6f8-4cba-94e4-1db50e842dd8",
+        "lk-59c3d389-1941-4047-8668-b984eca4a7f1"
+      ]
+    },
+    {
+      "propositionId": "lk-a2a114e3-a0bc-4a78-bc64-ae9740ef35fc",
+      "inputSha256": "79c9e8807fef3cc592b0f659c4512650aebc30b1d644d79bdd0dc72c6826dd2d",
+      "outputSha256": "05ab5ac0a0174059ada8cd893b138eab770707015868fb1cdaea232c941fc69a",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f1] The power to let an internal prevention adviser or environmental coordinator draw up the inventory has been used: VLAREMA art. 5.4.11 (version from 8 April 2024, passage p-b6afa4bd3bca577e25da6973) allows it for the part of an accessible construction owned or operated by the employer where it employs workers, if the person holds a personal certificate as asbestos inventory expert, acts as employee of the owner or operator, and the employer is registered with a recognised asbestos certification body. The record also omits that the access right must be exercised reasonably and proportionately (art. 33/10 § 3, fourth paragraph). The record names two actors (expert and owner); acceptable as one procedure.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add the three cumulative conditions of VLAREMA art. 5.4.11 to the exception and the reasonable-and-proportionate limit on access as a condition.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "VLAREMA art. 5.4.11 (version from 8 April 2024) verified: its three cumulative conditions and the certification body's supervision are in the exception of successor lk-c0691675-1842-43b6-b654-88eb065a6d69; the reasonable-and-proportionate limit on access is a condition of successor lk-f76b75c3-dcfc-4ee7-bd74-7ae78347966b.",
+          "resolutionEvidence": ["p-b6afa4bd3bca577e25da6973", "p-03d61f300d5f95510b8f16e5"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] Two actors and at least four independently amendable rules are combined: the expert must draw up the inventory under the inspection protocol; the owner must report known or should-be-known enclosed or covered asbestos materials; the owner must give a declaration on honour; the owner must open the property for a safe and complete inventory; plus an enabling power for internal prevention advisers or environmental coordinators. Different actors and triggers belong in separate records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) the expert/protocol rule, (b) the owner's reporting duty with declaration on honour, and (c) the owner's access duty; keep the internal-adviser option as an exception or enabling note on (a); link successors.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-c0691675-1842-43b6-b654-88eb065a6d69 (expert drawing up the inventory under the inspection protocol, with the internal-adviser route), lk-507c593a-bcc8-4ceb-a9f0-cf53aa254fe8 (owner's report of enclosed or covered materials and declaration on honour) and lk-f76b75c3-dcfc-4ee7-bd74-7ae78347966b (owner's access duty); successors carry SPLIT_FROM edges; the original has lifecycle SPLIT and its review is set to null.",
+          "resolutionEvidence": ["p-03d61f300d5f95510b8f16e5"]
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f2] The access duty is qualified: 'Dit recht van toegang moet uitgeoefend worden op een redelijke en proportionele wijze' and the government may set further rules. The record leaves conditions empty and the owner's 'actor' is not limited to an accessible construction with a risk building year for the reporting duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the reasonable-and-proportionate limit on the right of access and the government's power to set further rules to the access record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Successor lk-f76b75c3-dcfc-4ee7-bd74-7ae78347966b adds the reasonable-and-proportionate limit and the government's power to set further rules, and limits the access duty to an accessible construction with a risk building year as the text does; successor lk-507c593a-bcc8-4ceb-a9f0-cf53aa254fe8 names the owner of the construction for which the inventory is drawn up, as the text does not restrict it further.",
+          "resolutionEvidence": ["p-03d61f300d5f95510b8f16e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d8e8a95dbbba338147d70b70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03d61f300d5f95510b8f16e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8bfaa42af3d6895e8bd790d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6afa4bd3bca577e25da6973",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "VLAREMA art. 5.4.11 (internal prevention adviser conditions)."
+        },
+        {
+          "passageId": "p-3a06740228cef90a730b76c8",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3 § 2, 2° (risk building year), used in the access successor."
+        },
+        {
+          "passageId": "p-20488a47ae988cacdc628ca9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 3 § 2, 9° (accessible construction), used in the access successor."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-15: split into lk-c0691675-1842-43b6-b654-88eb065a6d69 (expert and protocol, internal-adviser route under VLAREMA art. 5.4.11), lk-507c593a-bcc8-4ceb-a9f0-cf53aa254fe8 (owner report and declaration on honour) and lk-f76b75c3-dcfc-4ee7-bd74-7ae78347966b (owner access duty, reasonable and proportionate).",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-c0691675-1842-43b6-b654-88eb065a6d69",
+        "lk-507c593a-bcc8-4ceb-a9f0-cf53aa254fe8",
+        "lk-f76b75c3-dcfc-4ee7-bd74-7ae78347966b"
+      ]
+    },
+    {
+      "propositionId": "lk-a67a7e79-18ab-4b84-90b7-ff16961afdae",
+      "inputSha256": "fee4d4f3ea5f8c9cb6fff688ad48b2cb76a0c3a85340a0a729c81694baa9fc47",
+      "outputSha256": "5363a3e220f08a05315916bfe9eabacf1860d8e762468bf0a9425844b295e72f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] One record bundles independently amendable clauses with different actors and consequences of the annex 15 model: (1) the eighteen-month permit deadline with the government's consent and termination by law per location (art. I.4) and of the agreement with refund of the superficies fee (art. II.13); (2) the government's right to terminate where the permit requires essential design changes; (3) the thirty-year superficies term (art. II.4); (4) the duty to build to the approved programme, ABSW 2003 and the selected offer; (5) the ban on other buildings and the consent requirement for altering, demolishing or removing (art. II.6). The 'exceptions' field holds a prohibition, not an exception. The record's kind 'deadline' fits only (1).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into: a deadline record for the eighteen-month permit term and its consequences (arts. I.4, II.13); a record for the termination right on essential design changes; a record for the superficies term; an obligation for building to programme, ABSW 2003 and offer; a prohibition for other buildings and for altering, demolishing or removing without prior written consent.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into five successors: lk-7e07d980-9156-40ab-a170-c51d3de3d640 (eighteen-month permit deadline and consequences, arts. I.4 and II.13), lk-2b3213c9-759b-4955-84a3-d6a8772bdab8 (government right to terminate per location or adapt the design, art. I.4), lk-a8c1def5-5716-4748-a231-59b4f2744eb2 (thirty-year superficies term, art. II.4), lk-248f1e2e-37f4-464b-8690-3d93d12c0e61 (obligation to build to programme, ABSW 2003 and offer, art. II.6) and lk-69f29e81-70a8-4f90-85f7-97a974aa7146 (prohibitions on other buildings and on altering, demolishing or removing without consent, art. II.6). The consent rule is now an exception of the prohibition record, not a misfiled exception.",
+          "resolutionEvidence": [
+            "p-e973f38134c3216c7e601059",
+            "p-623cf50d690949522905ec66",
+            "p-03fb812d7c3bd2dc5881d35e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[Opus a f2] The model recites art. 5.7, last paragraph, of the Besluit Vlaamse Codex Wonen van 2021 as its basis, but the archived consolidation shows art. 5.7 only as '...' in its version from 1 January 2023; whether the model still has a legal basis or is used for new agreements is uncertain and should be stated.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in the limitations that art. 5.7 appears emptied in the 2023 consolidation and the model may apply only to agreements already concluded.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Each successor states in its limitations that the preamble cites art. 5.7, last paragraph, which the archived consolidation shows only as \"...\" from 1 January 2023, so the model's continued basis and use for new agreements are unverified; the preamble citation is quoted as e1 in each successor.",
+          "resolutionEvidence": ["p-93568c9ec5da83c77d1a5a7f", "p-337ef87e212c2b81558e9a13"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record joins at least five independent contractual rules with different actors and consequences: the 18-month permit condition with termination per location (I.4, Flemish government/private partner), the deemed termination of the whole agreement with refund of the superficies fee (II.13), the government's right to terminate where the permit requires essential design changes (I.4), the 30-year superficies term (II.4), and the building-programme obligations and prohibitions on other buildings and on altering or demolishing without consent (II.6). The actor field names two parties without saying which duty is whose.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into separate records: (a) permit within 18 months and its consequences (I.4 per location after established default; II.13 deemed termination and refund), (b) government's right to terminate or adapt the design for essential permit conditions, (c) superficies duration and renewal, (d) building-programme duty and prohibitions under II.6; link successors.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as Opus a f1, with each duty assigned to its actor: the private partner for the permit deadline, the building duty and the prohibitions; the Flemish government for the termination or adaptation right; both superficies parties for the term.",
+          "resolutionEvidence": [
+            "p-e973f38134c3216c7e601059",
+            "p-623cf50d690949522905ec66",
+            "p-03fb812d7c3bd2dc5881d35e"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f2] Art. I.4 lets the Flemish government, instead of terminating, adapt the design with a possible change of the canon, provided net building costs stay at or below 80% of the VMSW maximum building costs (C-2001); II.4 allows express renewal (no tacit renewal) at least six months before the 30 years end; II.6 requires the destination to be kept unless the grantor consents in writing. None is recorded. The termination right is filed as a 'condition' of the private partner's action although it is a separate right of the government.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e5", "e6"],
+          "proposedCorrection": "In the successor records, add the design-adaptation alternative with the 80% cap, the renewal rule and the destination-keeping rule, and record the termination right as the government's right, not as a condition of the partner's duty.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Added in the successors: the design-adaptation alternative with the 80 % cap of the VMSW maximum building costs (C-2001) and the termination right as the government's own right (lk-2b3213c9-759b-4955-84a3-d6a8772bdab8); express renewal at least six months before the end, no tacit renewal, lapse by law (lk-a8c1def5-5716-4748-a231-59b4f2744eb2); keeping the destination unless the grantor consents in writing (lk-69f29e81-70a8-4f90-85f7-97a974aa7146).",
+          "resolutionEvidence": ["p-e973f38134c3216c7e601059", "p-623cf50d690949522905ec66"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7a4324e9ea3f96e805f2346b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-674cc16749106a1a0060cca7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93568c9ec5da83c77d1a5a7f",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Preamble citing art. 5.7, last paragraph."
+        },
+        {
+          "passageId": "p-e973f38134c3216c7e601059",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-725d2157b002d4105adf39bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b117551270db96968a55a15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03fb812d7c3bd2dc5881d35e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89797df1d785c9958e01581e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-623cf50d690949522905ec66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526277255a9ba11ce1360c0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-337ef87e212c2b81558e9a13",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 5.7 shown as \"...\" from 1 January 2023."
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-15: split into five successors: lk-7e07d980-9156-40ab-a170-c51d3de3d640, lk-2b3213c9-759b-4955-84a3-d6a8772bdab8, lk-a8c1def5-5716-4748-a231-59b4f2744eb2, lk-248f1e2e-37f4-464b-8690-3d93d12c0e61, lk-69f29e81-70a8-4f90-85f7-97a974aa7146.",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-7e07d980-9156-40ab-a170-c51d3de3d640",
+        "lk-2b3213c9-759b-4955-84a3-d6a8772bdab8",
+        "lk-a8c1def5-5716-4748-a231-59b4f2744eb2",
+        "lk-248f1e2e-37f4-464b-8690-3d93d12c0e61",
+        "lk-69f29e81-70a8-4f90-85f7-97a974aa7146"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w5/stage-imp/run-lr5-opus-w5-9ce7-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  }
+}

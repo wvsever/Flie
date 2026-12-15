@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-3c2f84a8-ec75-40b4-9314-99e4837a8ac0",
+  "kind": "obligation",
+  "title": "On the undertaking's own premises and grounds (not on temporary or mobile construction sites), workers who come into contact with dirt or are at risk of intoxication or contamination must wash their hands and either change or put on overclothing before entering the refectory (Codex arts. III.1-1 and III.1-59)",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-1f24a830-60a9-4314-9290-4bfaa728e3d2"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-73bd2121d39f9470dea8614f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Wanneer de werknemers in aanraking komen met vuil of indien er een risico bestaat op intoxicatie of besmetting moeten de werknemers, vooraleer zij de refter binnenkomen, de handen wassen en hetzij zich omkleden, hetzij overkleding aantrekken."
+    },
+    {
+      "id": "e2",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-aa0e03bae59da47b0a11d80b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze titel is van toepassing op elke plaats die bestemd is als locatie voor werkplekken in gebouwen van de onderneming of inrichting, met inbegrip van elke andere plaats op het terrein van de onderneming of inrichting waartoe de werknemer in het kader van de uitvoering van zijn werk toegang heeft."
+    },
+    {
+      "id": "e3",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-aa0e03bae59da47b0a11d80b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze titel is niet van toepassing op:"
+    },
+    {
+      "id": "e4",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-aa0e03bae59da47b0a11d80b",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "tijdelijke of mobiele bouwplaatsen;"
+    }
+  ],
+  "actor": {
+    "text": "Workers who come into contact with dirt or are at risk of intoxication or contamination.",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "Before entering the refectory, wash their hands and either change clothes or put on overclothing.",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Book III title 1 applies to places intended for workplaces in the buildings of the undertaking or establishment, including any other place on its grounds to which the worker has access for the work; it does not apply to temporary or mobile construction sites, nor to transport means used outside the undertaking, extractive industries, fishing vessels or outlying farm and forest land (art. III.1-1).",
+      "evidenceIds": ["e2", "e3", "e4"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "Text read in the archived Justel consolidation of the Code on well-being at work of 28 April 2017 (wellbeing-at-work-code-2017, Dutch), whose title note gives text updates to 3 June 2026; force on 15 December 2026 was not verified against the Belgian Official Gazette. The extraction replaces the section sign, the degree sign and some accented letters with U+FFFD, so quotes stop before those characters and some end mid-phrase.",
+    "Negative scenario: a temporary or mobile construction site is outside Book III title 1 (art. III.1-1, 2°).",
+    "Whether the employer must provide the means or enforce this duty is not stated in art. III.1-59 and is not modelled.",
+    "LR5 improvement 2026-12-15 (Opus, run-lr5-opus-w5-2032-imp): split from the compound record lk-e91e482f-325a-43d5-91c4-1da287dbf718, which two blind Opus initial reviews (run-lr5-opus-w5-2032-a and -b) found bundled the employer's refectory duty (art. III.1-58) with the separate hygiene duty of workers (art. III.1-59), without the title-wide exclusion of temporary or mobile construction sites; this record states one of them. The original keeps its text and history.",
+    "Research proposition, not validated; empty claim arrays do not establish the absence of conditions or exceptions. Not legal advice and not an executable rule."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-e91e482f-325a-43d5-91c4-1da287dbf718",
+      "evidenceIds": ["e1", "e2", "e3", "e4"],
+      "note": "Atomic successor of the compound original, from the same archived text."
+    }
+  ],
+  "review": null
+}
