@@ -848,6 +848,20 @@ class SubmissionTest(Fixture):
         self.assertEqual(published["status"], "OK", published["errors"])
         self.assertEqual(remote.remote_branch_tip(ex, published["result"]["branch"]), published["result"]["commit"])
 
+    def test_staged_results_reuse_exact_immutable_blob(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [2])
+        self.ok(ex, "submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(2, self.digest(2))])})
+        with mock.patch.object(ex.store, "read_blob", wraps=ex.store.read_blob) as read:
+            first = ex.staged_results()
+            self.assertEqual(len(first), 1)
+            self.assertEqual(ex.staged_results(), first)
+            self.assertEqual(read.call_count, 1)
+            ex.store.refresh()
+            self.assertEqual(ex.staged_results(), first)
+            self.assertEqual(read.call_count, 1)
+
     def test_parallel_publications_of_same_submission_create_only_one_branch(self):
         from concurrent.futures import ThreadPoolExecutor
 

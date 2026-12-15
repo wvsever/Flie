@@ -21,7 +21,8 @@ def quantiles(values):
             for name, rank in (("p50", 50), ("p95", 95), ("max", 100))}
 
 
-def benchmark(sessions, isolated):
+def benchmark(sessions, publication_workers):
+    isolated = publication_workers > 0
     f = fixture.Fixture()
     f.setUp()
     try:
@@ -44,7 +45,7 @@ def benchmark(sessions, isolated):
             qid, next_package = f.define(setup, [next_n], actor)
             work.append((actor, staged["requestId"], qid, next_package["packageId"], next_n))
         core = f.runner()
-        publication = f.runner() if isolated else core
+        publishers = [f.runner() for _ in range(publication_workers)] if isolated else [core]
         measurements = []
         started = time.monotonic()
 
@@ -64,7 +65,7 @@ def benchmark(sessions, isolated):
             call(core, "submit.result", {"fence": claim["result"]["fence"], "result": fixture.result(
                 package, "INITIAL_REVIEW", actor, [fixture.item(n, f.digest(n))])}, actor, ready)
 
-        def run_publication(row):
+        def run_publication(publication, row):
             actor, submission, _, _, _ = row
             call(publication, "publish.prepare", {"submissionRequestIds": [submission]}, actor, started)
 
@@ -73,16 +74,23 @@ def benchmark(sessions, isolated):
                 fn(row)
 
         if isolated:
-            with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
-                futures = [pool.submit(lane, fn) for fn in (run_core, run_publication)]
+            with concurrent.futures.ThreadPoolExecutor(max_workers=1 + publication_workers) as pool:
+                futures = [pool.submit(lane, run_core)]
+                # Assign a stable partition and one executor per worker, never share a mutable store.
+                def publication_lane(ex, rows):
+                    for row in rows:
+                        run_publication(ex, row)
+                futures.extend(pool.submit(publication_lane, ex, work[i::publication_workers])
+                               for i, ex in enumerate(publishers))
                 for future in futures:
                     future.result()
         else:
             for row in work:
-                run_publication(row)
+                run_publication(core, row)
                 run_core(row)
         elapsed = time.monotonic() - started
-        return {"sessions": sessions, "scheduler": "isolated" if isolated else "single",
+        return {"sessions": sessions, "scheduler": "single" if not isolated else f"isolated-{publication_workers}",
+                "publicationWorkers": publication_workers,
                 "completed": len(measurements), "elapsedSeconds": round(elapsed, 4),
                 "responsesPerMinute": round(len(measurements) * 60 / elapsed, 3),
                 "latencySeconds": quantiles([row["latency"] for row in measurements]),
@@ -102,16 +110,18 @@ def main():
     args.output.mkdir(parents=True, exist_ok=True)
     report = {"scope": "synthetic local Git factory handlers; excludes setup and GitHub scheduling", "workloads": []}
     lines = ["# Factory executor lane benchmark", "", report["scope"], "",
-             "| Sessions | Single responses/min | Isolated responses/min | Speedup | Single P95 (s) | Isolated P95 (s) |",
-             "| ---: | ---: | ---: | ---: | ---: | ---: |"]
+             "| Sessions | Single req/min | Isolated req/min | Parallel-3 req/min | Speedup vs single | Single P95 (s) | Isolated P95 (s) | Parallel P95 (s) |",
+             "| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for sessions in args.sessions:
         if sessions < 1 or sessions > 50:
             parser.error("sessions must be 1..50")
-        before, after = benchmark(sessions, False), benchmark(sessions, True)
+        before, isolated, after = (benchmark(sessions, workers) for workers in (0, 1, 3))
         speedup = round(after["responsesPerMinute"] / before["responsesPerMinute"], 3)
-        report["workloads"].append({"before": before, "after": after, "throughputRatio": speedup})
-        lines.append(f"| {sessions} | {before['responsesPerMinute']} | {after['responsesPerMinute']} | "
-                     f"{speedup} | {before['latencySeconds']['p95']} | {after['latencySeconds']['p95']} |")
+        report["workloads"].append({"before": before, "isolated": isolated, "after": after,
+                                    "throughputRatio": speedup})
+        lines.append(f"| {sessions} | {before['responsesPerMinute']} | {isolated['responsesPerMinute']} | "
+                     f"{after['responsesPerMinute']} | {speedup} | {before['latencySeconds']['p95']} | "
+                     f"{isolated['latencySeconds']['p95']} | {after['latencySeconds']['p95']} |")
         # Save after each completed workload, so a failed larger run does not erase the earlier evidence.
         (args.output / "executor-benchmark.json").write_text(json.dumps(report, indent=2) + "\n")
         (args.output / "executor-benchmark.md").write_text("\n".join(lines) + "\n")

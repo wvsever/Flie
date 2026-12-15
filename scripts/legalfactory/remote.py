@@ -283,6 +283,7 @@ class Executor:
         self.ledger_factory, self.store = ledger_factory, store
         self._snapshot_fn = snapshot
         self._snapshots = {}
+        self._staged_cache = {}
         self._validator = validator
         self.digest_fn = digest_fn or queue.review_module().proposition_digest
         self.tools = tools or Tools(self.root)
@@ -481,16 +482,20 @@ class Executor:
 
     def staged_results(self):
         """Result files staged by earlier submissions and not yet in main: [(file name, result)]."""
+        # Reuse parsed results only for the exact blob identities in the current response snapshot.
+        # The store is append-only, but keying by blob rather than name also handles a pruned/rebuilt tree.
         out = []
-        for path in self.store.list("submissions"):
-            if path.endswith("/result.json"):
-                raw = self.store.read(path)
-                try:
-                    result = json.loads(raw)
-                    out.append((results_mod.RESULT_NAME.format(package=result["packageId"], phase=result["phase"],
-                                                               session=result["actor"]["sessionId"]), result))
-                except (ValueError, KeyError, TypeError):
-                    continue
+        current = {}
+        for path, sha in sorted(self.store.blobs("submissions").items()):
+            if not path.endswith("/result.json"):
+                continue
+            if sha not in self._staged_cache:
+                result = json.loads(self.store.read_blob(sha))
+                self._staged_cache[sha] = (results_mod.RESULT_NAME.format(
+                    package=result["packageId"], phase=result["phase"], session=result["actor"]["sessionId"]), result)
+            current[sha] = self._staged_cache[sha]
+            out.append(current[sha])
+        self._staged_cache = current
         return out
 
 
@@ -1321,7 +1326,8 @@ def op_submit_result(ex, request, given):
         raise Refusal("INVALID", "ASSIGNMENT_MISMATCH", "assigned must list exactly the claimed package's members")
     name = results_mod.RESULT_NAME.format(package=result["packageId"], phase=phase, session=request["sessionId"])
     data = pretty(result)
-    for staged_name, staged in ex.staged_results():
+    staged_results = ex.staged_results()
+    for staged_name, staged in staged_results:
         if staged_name == name:
             if pretty(staged) == data:
                 raise Refusal("CONFLICT", "DUPLICATE_SUBMISSION", f"{name} is already staged with the same content",
@@ -1341,7 +1347,7 @@ def op_submit_result(ex, request, given):
         raise Refusal("STALE", "DIGEST_CHANGED", f"{len(stale)} record(s) were read at a digest that is not current",
                       {"stale": stale})
     files = {}
-    known = results_mod.plain(snap["results"]) + [r for _, r in ex.staged_results()]
+    known = results_mod.plain(snap["results"]) + [r for _, r in staged_results]
     if phase in REVIEW_PHASES:
         if p.get("propositions"):
             raise invalid("a review submits findings only; corrections are an IMPROVEMENT under an IMPROVER claim")
