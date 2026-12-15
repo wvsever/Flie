@@ -1,0 +1,607 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-32e5865a1f1e772ca56e7d4b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "gpt62-pr328-review-20261215",
+    "assignedBy": "owner-request"
+  },
+  "baseCommit": "07412150da6eedf441df513a0ea0d3acdf70775d",
+  "startedAt": "2026-12-15T14:51:53Z",
+  "completedAt": "2026-12-15T14:54:00Z",
+  "assigned": [
+    "lk-4d57f015-b827-4c2c-b7fa-37762747843c",
+    "lk-5d00c73c-8c45-4903-be37-16048a905d2f",
+    "lk-82ec12e6-02c4-4fa3-9109-c4fef915a7e7",
+    "lk-90154822-981e-45d2-9d0f-77e692284e3f",
+    "lk-a01e8745-ac82-4101-b703-db2c69ea38d9",
+    "lk-ac81ed72-edfd-432d-9177-a8d669016410",
+    "lk-b17259fe-1183-4441-9840-0b82273009de",
+    "lk-c9ff8169-3b29-4874-bd8d-1ceee0d67c42",
+    "lk-d3ce7f2e-784b-4c65-9126-5a303469df53",
+    "lk-dddd6e0b-0229-4550-b9a4-4a9eab49c802"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-4d57f015-b827-4c2c-b7fa-37762747843c",
+      "inputSha256": "f348ea7c6d881e7698812f9eae510538b0a50c23a5b9224a2bb900a43f702a72",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 51ter supports the delegation but e1 quotes only the form/content fragment, not the storage/transmission and training-type clauses or precise references.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote the remaining clauses and identify art. 49 §2, art. 50 fourth paragraph and art. 51 §3quater precisely.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The record correctly restricts itself to an uncommenced archived provision. The consolidation annotation is not itself the binding commencement mechanism.",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Bind the 2012 programme-law commencement clause and record actual commencement as unverified until the implementing decree is located; preserve non-operative status.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9de24ea6979143c8b227761a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 51ter delegation and undetermined entry annotation."
+        },
+        {
+          "passageId": "p-2844a3f9a986b4692d4b41ee",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Related white-collar training plan provision."
+        }
+      ],
+      "unreadSources": [
+        "Live authentic consolidated Justel source could not be retrieved; archive and official guidance consulted, but later amendments and applicable sector instruments not exhaustively independently verified."
+      ],
+      "notes": "No current training-plan duty inferred. CORRECT is for evidence completeness, not a finding that the research reference is substantively false."
+    },
+    {
+      "propositionId": "lk-5d00c73c-8c45-4903-be37-16048a905d2f",
+      "inputSha256": "5b160dbdc3161d4b43c361f44d967dd0f7103ba83c1f3f7bb2cfb02edb166700",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The €5 fallback is triggered in the absence of a collective agreement, not simply absence of an agreement or plan. The §7 comparator hierarchy and §77/1 §6 derogation conditions must remain distinct.",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Specify CBA absence, same employer manual-worker comparison, hypothetical competent joint committee CBA, art. 51 fallback, and narrowly applicable approved company-plan derogation (minimum €2); bind each clause.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "The doubling provision for training plans has undetermined commencement and is included alongside operative amounts.",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "Separate the non-operative future doubling provision from the operative supplement; verify the commencement clause before any activation.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 29 provides a separate additional supplement without prejudice to the art. 77/4 §7 supplement.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cross-reference the distinct art. 29 obligation without conflating the two; verify applicable CBA supplements.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 77/4 §7 supplement and future doubling."
+        },
+        {
+          "passageId": "p-2844a3f9a986b4692d4b41ee",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 77/8 training plan."
+        },
+        {
+          "passageId": "p-f63bd577f538984da202973d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 77/1 §6 company-plan derogation."
+        },
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 29 additional payment."
+        }
+      ],
+      "unreadSources": [
+        "Live authentic consolidated Justel source could not be retrieved; archive and official guidance consulted, but later amendments and applicable sector instruments not exhaustively independently verified."
+      ],
+      "notes": "The statutory €5 fallback is not the separately indexed Art. 29 supplement."
+    },
+    {
+      "propositionId": "lk-82ec12e6-02c4-4fa3-9109-c4fef915a7e7",
+      "inputSha256": "b6490469353368a71176a04ebe142b4e58ad64298dbc059faf2a750df2f00713",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 77/5 §1 also refers to the public-sector working-time Act of 14 December 2000, arts. 7 §3 and 8 §3, omitted from the source enumeration. The art. 20bis average is tested over the period preceding suspension, only where that regime applies.",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Restore the complete statutory cross-references, identify applicability under the CBA Act, and preserve the precise pre-suspension average test.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The limitation implies that any positive catch-up-rest or overtime balance blocks suspension. The statute requires full days of catch-up rest and the specific art. 20bis average test; not every positive balance is necessarily equivalent.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Do not generalise to every positive balance; distinguish full-day entitlement, half-day rights and the conditional flexible-hours regime. Full rest days to attain the average are a mechanism, not a waiver.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 77/5 eligibility preconditions."
+        },
+        {
+          "passageId": "p-56896541c7333c44d793c993",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Sunday compensatory rest full/half-day distinction."
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 20bis flexible schedule average."
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 26bis reference periods."
+        },
+        {
+          "passageId": "p-ea43371c55879a264aada94d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Holiday compensatory rest."
+        },
+        {
+          "passageId": "p-4877576935ea42f3aa2402aa",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 12 derogations."
+        }
+      ],
+      "unreadSources": [
+        "Live authentic consolidated Justel source could not be retrieved; archive and official guidance consulted, but later amendments and applicable sector instruments not exhaustively independently verified."
+      ],
+      "notes": "Do not infer a blanket overtime-balance gate."
+    },
+    {
+      "propositionId": "lk-90154822-981e-45d2-9d0f-77e692284e3f",
+      "inputSha256": "02585d36844d32e7183200a9f48fbd05df046c69cce53b460b7e5c40729cc345",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 77/1 §2 distinguishes enterprises with and without a trade-union delegation. In the first category, a company plan is conditional on failed negotiations two weeks after the formal invitation.",
+          "evidenceIds": ["e1", "e7"],
+          "proposedCorrection": "Represent all four statutory alternatives and the formal negotiation gate. Confirm applicable intersectoral or sector CBA before asserting eligibility.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Company-plan approval is not unconditional: the Commission checks statutory criteria, plan compliance and evidence that the arrangement avoids dismissals. The independent art. 77/3 proof filing at least 14 days in advance is a different clock.",
+          "evidenceIds": ["e5", "e6", "e8"],
+          "proposedCorrection": "Bind the approval criteria, filing channel and distinct clocks; cross-reference the advance filing record; preserve the employer/Commission distinction.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Eligibility, Commission procedure and amount derogation are distinct decisions.",
+          "evidenceIds": ["e5", "e8"],
+          "proposedCorrection": "Separate or explicitly cross-reference the approval procedure and conditional derogation (including §6 €2 floor).",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54af684b8b726a4b28a82c59",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 77/1 §1–3 alternatives and plan approval."
+        },
+        {
+          "passageId": "p-b626b711710a1c2f2d0d2670",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 77/2."
+        },
+        {
+          "passageId": "p-d2283e975524e2307e200a4a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 77/1 criteria and conditions."
+        },
+        {
+          "passageId": "p-f63bd577f538984da202973d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Derogation conditions."
+        },
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Separate advance RVA notification."
+        }
+      ],
+      "unreadSources": [
+        "Live authentic consolidated Justel source could not be retrieved; archive and official guidance consulted, but later amendments and applicable sector instruments not exhaustively independently verified."
+      ],
+      "notes": "Check CBA 183 and relevant PC 200 coverage independently, not inferred from generic rules."
+    },
+    {
+      "propositionId": "lk-a01e8745-ac82-4101-b703-db2c69ea38d9",
+      "inputSha256": "de8017d498843781965ef1182c507be28b2a00a28c8d14d64da5b9027e2eea28",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "The record's limitation identifies the binding RD of 3 May 1999 but its evidence array does not cite it. Art. 1 specifically establishes the first seven days at normal wage and subsequent capped normal wage; art. 2 has a distinct cumulative-breach regime.",
+          "evidenceIds": ["e3", "e4", "e5", "e7", "e8"],
+          "proposedCorrection": "Add art. 1 p-72bb3360559ae8b088937b7e as direct evidence and separate the distinct art. 2 scenario. Quote complete statutory clauses instead of e7's fragment.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "RVA's prior-working-day acceptance and the Act's period before communication are not interchangeable. The record already flags register Q-e694eb3e-46b8-4934-af39-ec38bd4aeb8d row 37 as unresolved.",
+          "evidenceIds": ["e1", "e2", "e5", "e6"],
+          "proposedCorrection": "Keep guidance and legal duty distinct, retain the unresolved register reference, and prevent an executable wage-start calculation until reconciled. Check the monthly-notification exemption and permitted alternative channels.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "The historical €3,500.99 is not established by the decree; later T66 amounts are distinct dated guidance. The binding rule is the unemployment-benefit wage ceiling.",
+          "evidenceIds": ["e3", "e4", "e9", "e10", "e11", "e12"],
+          "proposedCorrection": "Represent the dynamic legal ceiling, attach dated historical figures as non-operative context and verify the authoritative indexed amount before current use.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6f52595bd97801c2af40b214",
+          "outcome": "CONTEXT_ONLY",
+          "note": "E21 guidance."
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 51 monthly notification."
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 51 §7 wage duty."
+        },
+        {
+          "passageId": "p-72bb3360559ae8b088937b7e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "RD 3 May 1999 art. 1 normal wage definition."
+        },
+        {
+          "passageId": "p-1987e33ea5989f40f4481755",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Separate cumulative breach rule art. 2."
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Alternative channels."
+        },
+        {
+          "passageId": "p-96f2fd1f660ca49c6a139648",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Dated T66 amount."
+        },
+        {
+          "passageId": "p-f43e47e11619447b8acc12d6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Historical T66 amount."
+        }
+      ],
+      "unreadSources": [
+        "Live authentic consolidated Justel source could not be retrieved; archive and official guidance consulted, but later amendments and applicable sector instruments not exhaustively independently verified."
+      ],
+      "notes": "Do not close the existing conflict or treat the guidance as binding legislation. Existing register cited in record limitations."
+    },
+    {
+      "propositionId": "lk-ac81ed72-edfd-432d-9177-a8d669016410",
+      "inputSha256": "0e769fabb37f283bbbe41f4e871317c9594c959481ae9d20caf744129fb4ca97",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The statutory €4,000 figure is presented as an operative threshold without the dated adjustment basis. Current FPS guidance gives an adjusted threshold; the daily €5 base is explicitly indexed in art. 29.",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Separate nominal statutory bases from effective dated thresholds; locate the applicable adjustment instrument and verify the current amount rather than copying a web figure.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The art. 29 supplement is additional to the art. 51 §8 and art. 77/4 §7 supplements. Conditions must preserve covered benefit days, same-employer/calendar-year count and the precise CBA wage-percentage equivalent exception, not any agreement.",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e7"],
+          "proposedCorrection": "Bind the without-prejudice clause and exact equivalent-payment condition; preserve force-majeure exclusion and 26/27-day boundary. Verify the sector fund's legal responsibility.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 29 full text and amendments."
+        }
+      ],
+      "unreadSources": [
+        "Live authentic consolidated Justel source could not be retrieved; archive and official guidance consulted, but later amendments and applicable sector instruments not exhaustively independently verified."
+      ],
+      "notes": "Current official guidance indicates €4,284 from January 2026 and €5.41 daily from September 2026, but the applicable binding adjustment instrument has not been independently established. No operative amount approved."
+    },
+    {
+      "propositionId": "lk-b17259fe-1183-4441-9840-0b82273009de",
+      "inputSha256": "cf1d2c45b1e6b586904a434f090387837dd1774829e65f4b57c3640be19fdf94",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The downward trend must be confirmed only if the reduction is not in the last quarter. Production decline needs a weighted calculation across all products and a corresponding reduction in productive work hours, plus supporting records. VAT returns alone do not prove production decline.",
+          "evidenceIds": ["e1", "e5", "e6"],
+          "proposedCorrection": "Restore criterion-specific proof and comparison rules, including the conditional confirmation and non-VAT exception.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The 10% manual-worker economic unemployment calculation uses the quarter preceding the quarter of art. 77/3 notification and may refer to a technical business unit, legal entity or establishment unit.",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Capture precise quarter boundary, entity alternatives and denominator; distinguish §5 declaration on honour.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "Orders criterion omits all-orders weighting, corresponding productive-hours decline, required dossier and conditional confirmation in subsequent quarters.",
+          "evidenceIds": ["e3", "e5", "e6"],
+          "proposedCorrection": "Bind the full criterion and its proof, and retain separate ministerial-recognition route.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d2283e975524e2307e200a4a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 77/1 §4 and associated criteria."
+        },
+        {
+          "passageId": "p-54af684b8b726a4b28a82c59",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 77/1 scheme context."
+        },
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 77/3 proof notification."
+        }
+      ],
+      "unreadSources": [
+        "Live authentic consolidated Justel source could not be retrieved; archive and official guidance consulted, but later amendments and applicable sector instruments not exhaustively independently verified."
+      ],
+      "notes": "A simple 10% numerical threshold is not sufficient to establish legal qualification."
+    },
+    {
+      "propositionId": "lk-c9ff8169-3b29-4874-bd8d-1ceee0d67c42",
+      "inputSha256": "dee75e46ec24e94cf3dcd11ebb7ace3bccfcfcb7dc75ae3c254b5d2f15d1f6ee",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 77/7 maxima and conversion are supported, but art. 77/4 §5 determines which notified calendar weeks count and when later weeks can be excluded after a valid early resumption and advance RVA communication.",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Add direct evidence for §5, distinguish notified periods from actual unemployed days, and keep calendar-week and combination constraints. Do not infer a free 32-week partial-work allowance from the conversion factor.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ec8dff3b18adb7a8e4c803ab",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 77/7 statutory caps and conversion."
+        },
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 77/4 §5 duration and early resumption."
+        }
+      ],
+      "unreadSources": [
+        "Live authentic consolidated Justel source could not be retrieved; archive and official guidance consulted, but later amendments and applicable sector instruments not exhaustively independently verified."
+      ],
+      "notes": "The 16/26 maxima themselves are not disputed; review correction concerns the counting basis."
+    },
+    {
+      "propositionId": "lk-d3ce7f2e-784b-4c65-9126-5a303469df53",
+      "inputSha256": "1c141e5cc36d3f8aabedbd19e875612b79f2c787b7c216960fac79c86d204d9f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The title and condition present the training-plan indication as part of the current communication even though art. 49 of the 2012 amendment has undetermined commencement.",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Keep the current monthly report separate from the non-operative training-plan indication; add binding commencement evidence when found.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The statute delegates electronic-report modalities to the King. 'Immediately' must not be interpreted as a complete filing window, and the alternative channels and any applicable exceptions require the actual implementing provision.",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Cross-reference the implementing legislation and scoped reporting windows; distinguish statutory duty from RVA instructions.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 77/4 §1/1 monthly communication."
+        },
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Entry-into-force annotation."
+        },
+        {
+          "passageId": "p-2844a3f9a986b4692d4b41ee",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 77/8."
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Related art. 51 modalities."
+        }
+      ],
+      "unreadSources": [
+        "Live authentic consolidated Justel source could not be retrieved; archive and official guidance consulted, but later amendments and applicable sector instruments not exhaustively independently verified."
+      ],
+      "notes": "Do not activate the training-plan indication without current legal force."
+    },
+    {
+      "propositionId": "lk-dddd6e0b-0229-4550-b9a4-4a9eab49c802",
+      "inputSha256": "ad5cbf2363fc343860369822fe8ba1b38c9f547cf79c9567f9ee8f5ff7875b40",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The notice must include the commitment under art. 30quinquies second paragraph, but the cited fragments do not bind the fourth item and its meaning. This is a material condition, not merely a reference.",
+          "evidenceIds": ["e3", "e4", "e8", "e9"],
+          "proposedCorrection": "Add the full 4° notice requirement and art. 30quinquies passage; preserve the identification exception for individual notices.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "Art. 77/4 §2 separately requires communication to the works council or, in its absence, the trade-union delegation. The §4 repetition refers to §1. The separate art. 77/3 proof filing is not the seven-day notice.",
+          "evidenceIds": ["e2", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Preserve distinct recipients, conditional recipient order, scope of repetition, seven-day exclusion of notification day, and the preliminary 14-day eligibility filing; bind applicable electronic communication modalities.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 77/4 §§1,2,4."
+        },
+        {
+          "passageId": "p-3a219d4181e6e7494907924a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 30quinquies economic reason and outsourcing restriction."
+        },
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art. 77/3 distinct preliminary filing."
+        }
+      ],
+      "unreadSources": [
+        "Live authentic consolidated Justel source could not be retrieved; archive and official guidance consulted, but later amendments and applicable sector instruments not exhaustively independently verified."
+      ],
+      "notes": "Keep employee notice privacy and statutory recipients; do not extend a posted notice to public publication."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 07412150da6eedf441df513a0ea0d3acdf70775d",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 7.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 07412150da6eedf441df513a0ea0d3acdf70775d",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.3
+    }
+  ]
+}
