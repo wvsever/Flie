@@ -1,0 +1,627 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-20320a4cbda64a66b1eb3ec0",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-2032-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "406361ec2ca900b30289fa3c43c186668127a4a4",
+  "startedAt": "2026-12-15T21:08:01Z",
+  "completedAt": "2026-12-15T21:10:31Z",
+  "assigned": [
+    "lk-d947128d-aa98-48b0-a707-7a8e5093c464",
+    "lk-d98c21bf-4dad-4f4e-a0df-5a19e9e68f49",
+    "lk-d9b41498-aa06-4f37-8ef4-eab575e7c804",
+    "lk-de868649-83c3-4e2d-a304-72bbb714022f",
+    "lk-def01fda-50d5-4f5b-a464-679b5a9b819b",
+    "lk-df14dedc-74e2-4f51-b5ba-a788c28bc09e",
+    "lk-e15ff631-ff39-4f9f-9389-8932cf0e33f5",
+    "lk-e27e32ef-d8a4-48d7-ad97-669173a34162",
+    "lk-e91e482f-325a-43d5-91c4-1da287dbf718",
+    "lk-e93bac25-ee41-4fca-823f-d263d14c4fde"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d947128d-aa98-48b0-a707-7a8e5093c464",
+      "inputSha256": "e23418a5d7b4f04c4ad040cad238730e8dcf2bf861bd4a0e9a9f620cd2252b04",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record bundles the employer's duties (§§ 1, 5 and 6: take special measures after the prevention adviser's advice, inform workers and third parties, train and instruct) with the separate duty in § 7, whose actors are the employer, the workers and other persons present, who must apply the measures in force. These are different actors with an independently amendable consequence. The title's 'everyone present must apply them, including on sites with several employers' also merges the § 7 duty with the § 2, 4° measure category (contacts with third parties and several employers at one workplace), which § 7 does not say.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e6"],
+          "proposedCorrection": "Split into (a) the employer's duty under §§ 1, 5 and 6 (measures, presumption by the Generic Guide with sector additions, equivalence proof, information, training) and (b) the § 7 duty of employer, workers and other persons present to apply the measures in force. Keep the § 2, 4° multi-employer and off-site worksite items as content of the employer's measures, not of the § 7 duty.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "§ 3 lets the employer itself activate phase 2 or 3 in the undertaking after advice of the prevention adviser-occupational physician, and lets a joint-committee protocol or the competent authority activate them for a sector or all undertakings; phases return by the same procedure. The record mentions only phase 1 for the two months after the emergency.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add a condition or a linked record stating that measures vary by phase and that phases 2 and 3 are activated by the employer after the occupational physician's advice, by a sector protocol or by the authority (§ 3).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-63ef3bb4b25786522038ba19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2ffa2118c7b2dfe71e0d9e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eeba4bf7d2a750aef1e48dd2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99fce003013385e573d49fcf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e23418a5d7b4f04c4ad040cad238730e8dcf2bf861bd4a0e9a9f620cd2252b04",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. I.2-27 applies to every employer under the Code, including construction employers, but only while an epidemic emergency is declared under the Act of 14 August 2021 and for two months after it.",
+        "blind": true
+      },
+      "notes": "Text and quotes match art. I.2-27 §§ 1-7; presumption and equivalence rule correctly stated. Split the § 7 duty of all persons present."
+    },
+    {
+      "propositionId": "lk-d98c21bf-4dad-4f4e-a0df-5a19e9e68f49",
+      "inputSha256": "f9ab2424351a776468b84516c3fe38f484e0bc1076ce186f9dcf064462305a93",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception for lifting persons with equipment not designed for it is restricted by art. IV.4-18, which refers to art. IV.4-7: it is allowed only in exceptional situations where the risk analysis shows that safety is ensured (in particular against falling and crushing), only cranes, forklifts, telehandlers, mobile cranes with telescopic boom and truck-mounted cranes qualify, and using other equipment, in particular construction site machines, to lift persons is prohibited. The record leaves chapters IV and V unread and states the exception without these limits, which overstates it for construction sites.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add the art. IV.4-18 limits to the exception (risk analysis showing safety, closed list of eligible equipment, explicit ban on construction site machines and other equipment) with a quote, or link the existing record on art. IV.4-18 and say the exception is limited by it.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Four articles with independent consequences are bundled under kind 'prohibition': art. IV.4-6 (stability of demountable or mobile lifting equipment), IV.4-7 (lifting persons), IV.4-8 (suspended loads) and IV.4-9 (choice and marking of lifting accessories). IV.4-6 and IV.4-9 are recorded as 'conditions', but they are separate duties, not prerequisites of the lifting-persons or suspended-load rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into separate records: lifting persons (IV.4-7 with IV.4-18), suspended loads (IV.4-8), stability of mobile and demountable lifting equipment (IV.4-6) and lifting accessories (IV.4-9, possibly with storage under IV.4-10). Record each duty as action, not as a condition.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ac318a8e7fdc091d7a1eb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-544f13940d6ad4faf09f3aee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea990d5614e5d8d2b625b7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-623d0f17a6e1b823f9d7a048",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4050d668394067574cf5365e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b69fc134c4838ca38c295ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad9c0bd7ff91b616aba2927",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f9ab2424351a776468b84516c3fe38f484e0bc1076ce186f9dcf064462305a93",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book IV title 4 on lifting equipment applies to employers whose workers use lifting equipment, which includes construction sites with cranes, hoists and telehandlers.",
+        "blind": true
+      },
+      "notes": "Quotes accurate. The exception is limited by art. IV.4-18; split the four articles."
+    },
+    {
+      "propositionId": "lk-d9b41498-aa06-4f37-8ef4-eab575e7c804",
+      "inputSha256": "cb3ed177ee3802dad4af5a237dc81eec0174234fb54f13273dee31d536ca1547",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. VI.3-42 (prior examination of whether asbestos must first be treated, with priority to removal) applies only to work on installations, machines, boilers and similar and only as far as technically possible, and was amended separately by the royal decree of 19 December 2025. Art. VI.3-43 (work plan) applies to all chapter IX work. Bundling the two makes the actor text limit the work-plan duty to installations, machines and boilers, which art. VI.3-43 does not do.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e17", "e4", "e18"],
+          "proposedCorrection": "Split into a record for art. VI.3-42 (scope: installations, machines, boilers etc., as far as technically possible) and a record for art. VI.3-43 (work plan for every chapter IX repair or maintenance work). In the work-plan record the actor is the employer carrying out chapter IX work under art. VI.3-41.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "'Inspectors receive a copy on request before the works start' is a duty of the employer, not a condition of the work plan.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "Move it to the action (or timing) of the work-plan record.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-313c70db84f1b5c0babc80f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d318244f777fa2aef748ae0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dd9b31d16f11672b1396068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c4ca5166393446c3050cd98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cb19f28e8b0de08efebca09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cb3ed177ee3802dad4af5a237dc81eec0174234fb54f13273dee31d536ca1547",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Chapter IX of book VI title 3 applies to repair and maintenance work on asbestos-containing material where the limit value may be exceeded, which construction and installation companies carry out.",
+        "blind": true
+      },
+      "notes": "Quotes and amendment dates match. Split arts. VI.3-42 and VI.3-43 because their scopes differ."
+    },
+    {
+      "propositionId": "lk-de868649-83c3-4e2d-a304-72bbb714022f",
+      "inputSha256": "3ebb872b6b2cccf787a3752abf89b83b00bfd8e0d031c0e3726d57961d197057",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Under art. VI.4-4, 3° the referential is a condition for recognition: the applicant must show that it has the technical and organisational capacity to comply with annex VI.4-2 for the removal techniques it applies for. The actor 'undertaking that demolishes or removes asbestos' and the obligation framing do not show that it is a recognition condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "State in the actor or a condition that the referential applies to undertakings applying for or holding recognition under art. VI.4-4 for the chosen techniques.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing claim (validation of general work methods for simple handling within two years after the notification, point 2.1.3) is a separate requirement of the annex, not a deadline of the point 1.6.1 notification procedure.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Remove the point 2.1.3 timing from this record or move it to a record for point 2.1.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5bb591b9e4c5200eb9e12aed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c67d6e7c728f1ce7b3ae9ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b7126437dc6e0a17eee30d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d985b08439fc581460de921",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2a55746f9a8cda20111157c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbdb98407469154f1598eb6d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3ebb872b6b2cccf787a3752abf89b83b00bfd8e0d031c0e3726d57961d197057",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex VI.4-2 is the technical referential that an undertaking applying for recognition for asbestos demolition or removal must be able to meet (art. VI.4-4, 3°), which concerns specialised construction contractors.",
+        "blind": true
+      },
+      "notes": "Point 1.6.1 content correctly listed; minor actor and timing clean-up."
+    },
+    {
+      "propositionId": "lk-def01fda-50d5-4f5b-a464-679b5a9b819b",
+      "inputSha256": "a113d539b2cbdd68976288ff0d2c2b80382ec9a6898c208441d3f9dfb1ef26e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. II.7-3, 2° excludes from prior advice on new technologies the consequences covered by a collective agreement with equivalent guarantees. This textual exception is noted only in limitations as 'not modelled'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add the exception to exceptions with a quote from art. II.7-3, 2°.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. II.7-1 gives the extended meaning of Committee (union delegation, then workers) only for chapters II and III of title 7; art. II.7-27 is in chapter IV, where Committee means the Committee for prevention and protection at work only. The timing claims from II.7-27 should not be read as applying to the fallback bodies.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Limit the actor fallback to the prior-advice duty of art. II.7-3 and state that the art. II.7-27 timing rules apply to a Committee.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb742eab4573fdba157aeacd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fbb3207f1a5a28c65a58fae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a988f3b8f53269fd46472da3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3667144da37cc089afb9845b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d62f0d9cd6867c1f5e39516",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-842093d2b21213be64d8705a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a113d539b2cbdd68976288ff0d2c2b80382ec9a6898c208441d3f9dfb1ef26e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Arts. II.7-3 and II.7-27 apply to every employer with a Committee or, under art. II.7-1, the union delegation or the workers themselves, including construction employers.",
+        "blind": true
+      },
+      "notes": "List of items under art. II.7-3 is complete and accurate."
+    },
+    {
+      "propositionId": "lk-df14dedc-74e2-4f51-b5ba-a788c28bc09e",
+      "inputSha256": "4b40a8ec6ab4d222d6afcd46e0dee2bb3ad4ff30c21bdf53ce52dba9ded8da8f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Which agents are in scope depends on the definitions in art. VI.2-2 (CLP categories 1A or 1B, annex VI.2-1, VI.2-2 and VI.2-4 lists); the record does not cite them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition or link stating that the agents are those defined in art. VI.2-2.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7e5e3f75c83ccee2a4f92def",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30a8fb87e84f43be3ba121eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2aedfc5afd1cc9b7f694d1c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c007f4ad41551c69d32ec042",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dc1dd5ffd87e4997d176178",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4b40a8ec6ab4d222d6afcd46e0dee2bb3ad4ff30c21bdf53ce52dba9ded8da8f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction work commonly exposes workers to carcinogenic agents and processes listed in the annexes (for example respirable crystalline silica, wood dust), so book VI title 2 applies where such exposure can occur.",
+        "blind": true
+      },
+      "notes": "Scope, exclusion, annex VI.2-3 limit and the yearly review are correctly stated."
+    },
+    {
+      "propositionId": "lk-e15ff631-ff39-4f9f-9389-8932cf0e33f5",
+      "inputSha256": "629426cfed945508351c9c08b2e1e8c0dbe8e8e8e6c68286eaceb7919ef857e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-44eaf19339b2822e6b3f6a27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b57d005042e78362282c4565",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bab7fd6afb7948387b197b1b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "629426cfed945508351c9c08b2e1e8c0dbe8e8e8e6c68286eaceb7919ef857e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VI title 1 on chemical agents applies to construction employers using hazardous chemical agents; the low-risk exemption excludes chapters IV, V and IX, not chapter VI on information.",
+        "blind": true
+      },
+      "notes": "All five items, the form, the update rule and the diisocyanates sentence match art. VI.1-27. The low-risk exemption does not cover chapter VI."
+    },
+    {
+      "propositionId": "lk-e27e32ef-d8a4-48d7-ad97-669173a34162",
+      "inputSha256": "9a2da27b4269f2da3230807bff884c90ddb539c9ce1d392d127f2b44a68d6399",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record bundles the employer's requirements on the work clothing (§ 1, first paragraph, and § 2) with the separate prohibition on a worker wearing loose work clothing near moving dangerous work equipment (§ 1, second paragraph), which has a different actor and trigger.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "proposedCorrection": "Split the loose-clothing prohibition (actor: worker near moving dangerous equipment, with the employer's general duty to ensure it) into its own record; keep the clothing requirements and the inscription limit in another.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. IX.3-1 defines the scope: work clothing worn in soiling activities without risks requiring protective clothing; protective clothing is PPE under title 2, and a prescribed uniform is not work clothing unless it also protects against soiling. The record has no scope condition, and the title reads as applying to all work clothing. Items 3° (activity requirements and working conditions) and 4° (ergonomics) of § 1 are also missing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. IX.3-1 scope and the omitted § 1, 3° and 4° requirements.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-420c1171c6e51b8783b725d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d00fbcc373fc1768252c4a41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2a0708a07465d43696a1539",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9a2da27b4269f2da3230807bff884c90ddb539c9ce1d392d127f2b44a68d6399",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book IX title 3 applies to work clothing that workers in soiling activities must wear, which is common in construction.",
+        "blind": true
+      },
+      "notes": "Quotes accurate; split the worker's loose-clothing prohibition and add the IX.3-1 scope."
+    },
+    {
+      "propositionId": "lk-e91e482f-325a-43d5-91c4-1da287dbf718",
+      "inputSha256": "ff56f8828c7a0b4a9da18d5979322a6f751a0e1459024323dd47e275d3b16a11",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. III.1-1 states that title 1 of book III does not apply to temporary or mobile construction sites (2°) and applies to places in the buildings of the undertaking and its grounds. The record gives only 'for its own premises' and 'none for sites' in limitations, without the exclusion or a quote. The title reads as a general refectory rule.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the art. III.1-1 scope and the exclusion of temporary or mobile construction sites as a scope condition with a quote, and say in the title that it applies to the undertaking's own premises.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art. III.1-59 is a duty of workers (wash hands and change or cover clothes before entering the refectory). It is recorded as a condition of the employer's refectory duty, but it has a different actor and is not a prerequisite of it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Split art. III.1-59 into its own record with the worker as actor; keep art. III.1-58 (employer's refectory, Committee-agreed waiver, office eating with prior agreement of the occupational physician and Committee) in this one.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b675885483b339dec519e21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2baf0f771f56030dcdc825f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73bd2121d39f9470dea8614f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fa1f56790a630683192bb86e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ff56f8828c7a0b4a9da18d5979322a6f751a0e1459024323dd47e275d3b16a11",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. III.1-1 excludes temporary or mobile construction sites from book III title 1, so these refectory rules apply to a construction company only at its own premises (offices, depots), not on its sites.",
+        "blind": true
+      },
+      "notes": "Quotes match; title-wide exclusion of construction sites missing and worker duty bundled."
+    },
+    {
+      "propositionId": "lk-e93bac25-ee41-4fca-823f-d263d14c4fde",
+      "inputSha256": "e87d79438782b3c2e52ae5a111c60c524c98c4c90d2f6b416282e5fce01af1db",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The art. VI.2-7 regime for unforeseen incidents or accidents that may cause abnormal exposure is recorded as a condition of the art. VI.2-6 planned high-exposure work. It is a separate trigger that applies to any incident, not only during maintenance-type work, and it also requires protective clothing and respiratory equipment to be provided and worn (VI.2-7, 2°), which the record omits. Art. VI.2-8 (access to risk zones identified by the VI.2-3 analysis) is a third, general duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into three records: VI.2-6 (planned work with foreseeable large increase in exposure, after Committee consultation; include that exposure is limited to the strict minimum and never permanent), VI.2-7 (incidents: inform workers and Committee as soon as possible; only indispensable workers, with protective clothing and respiratory equipment, no unprotected workers until normal conditions return) and VI.2-8 (access to risk zones).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0c04bc041080345d7a888945",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66fdefc9ac47f78bd0e83b8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10095ac89e63e527cbf87cc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-887df3f08e1bd749be9530ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8a6106a699af85a56ea7c22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e87d79438782b3c2e52ae5a111c60c524c98c4c90d2f6b416282e5fce01af1db",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book VI title 2 applies to construction work with exposure to carcinogenic, mutagenic, reprotoxic or endocrine-disrupting agents, for example maintenance or demolition releasing silica dust.",
+        "blind": true
+      },
+      "notes": "Quotes accurate; three triggers bundled and the incident PPE duty missing."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.6,
+      "detail": "run once by the orchestrator at 406361ec2ca900b30289fa3c43c186668127a4a4 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.9,
+      "detail": "run once by the orchestrator at 406361ec2ca900b30289fa3c43c186668127a4a4 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

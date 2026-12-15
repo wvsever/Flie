@@ -1,0 +1,554 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-3535ec1ed03b3ddb369030ce",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-3535-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "adb144f248da13cf8b5970de0aa17e5bb67ddb57",
+  "startedAt": "2026-12-15T21:22:35Z",
+  "completedAt": "2026-12-15T21:31:51Z",
+  "assigned": [
+    "lk-ef3a086a-563d-4c56-a5d2-4463642efaf5",
+    "lk-f07901f4-cd33-49ca-a4f6-964a92526589",
+    "lk-f6653f1d-29de-428d-b31f-56057c575e06",
+    "lk-f80c5fb1-8cee-4461-be64-869526d3313d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-ef3a086a-563d-4c56-a5d2-4463642efaf5",
+      "inputSha256": "ea67bba16f156de837463867088b0f683ffd9cb5c47b8618f5141736c049a157",
+      "outputSha256": "0e92e0a52ba20766449c65c67e96efe157fdce99e523884380065b109a889b3e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-ce752356-a09b-47c1-ae28-d79941d99330",
+        "lk-fd754ace-b280-4874-bb57-eeef657b3c39",
+        "lk-c6b6894f-1937-4e5e-bc5f-199fafaaabe8",
+        "lk-8b8b30d4-36e3-4bad-9971-eaa8141587c8",
+        "lk-4f9e5ce0-a8ce-4582-8850-f1b596063d67"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus a f1] Art. VI.1-18 is in chapter IV of book VI title 1. Under art. VI.1-14, where the risk analysis shows only a slight risk given the quantities present and the measures under VI.1-11 and VI.1-12 suffice, chapters IV, V and IX do not apply, so the regular measurement duty does not apply either; only if the workers' representatives contest the result do VI.1-18 third and fourth paragraphs apply. The record states the measurement duty for every employer with chemical agents that may endanger health and omits this cross-referenced exception (recorded separately in lk-edf4a2b5 but not linked).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. VI.1-14 slight-risk exception (with its contest rule) to each successor record and link lk-edf4a2b5-1262-4fa6-a38a-439250ed19d9 as a dependency.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Every successor (lk-ce752356-a09b-47c1-ae28-d79941d99330, lk-fd754ace-b280-4874-bb57-eeef657b3c39, lk-c6b6894f-1937-4e5e-bc5f-199fafaaabe8, lk-8b8b30d4-36e3-4bad-9971-eaa8141587c8, lk-4f9e5ce0-a8ce-4582-8850-f1b596063d67) now carries the art. VI.1-14 slight-risk exemption with evidence from p-076db34b (chapters IV, V and IX disapplied; chapter IV heading follows art. VI.1-14 and ends before chapter V after art. VI.1-20) and a DEPENDS_ON edge to lk-edf4a2b5-1262-4fa6-a38a-439250ed19d9. The contest rule is applied as written: it revives only the third and fourth paragraphs of art. VI.1-18 (successors lk-fd754ace-b280-4874-bb57-eeef657b3c39 and lk-c6b6894f-1937-4e5e-bc5f-199fafaaabe8), not the regular measurement or art. VI.1-19.",
+          "resolutionEvidence": [
+            "p-076db34b10e8c097ef805278",
+            "p-2400559655e178cf2df27867",
+            "p-7262cde386f59474be758ba5"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f2] The record bundles independently triggered duties from two articles: regular measurement and after changes (VI.1-18 first para), frequency under NBN EN 689 (second para), measurement on request of the prevention adviser or workers' representatives (third para), use of a recognised laboratory on dispute, doubt, inspector request or lack of reliable facilities (fourth para), using the results in the risk analysis (VI.1-19 first para) and immediate action when an annex VI.1-1 limit value is exceeded (VI.1-19 second para). These have distinct triggers and consequences.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into at least: (a) periodic/after-change measurement with frequency under NBN EN 689 and the 'other evaluation methods' exception; (b) measurement on request; (c) recognised laboratory in the four listed cases; (d) immediate remedial action when a limit value is exceeded, with VI.1-19 first paragraph as context or its own record.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into five atomic successors: lk-ce752356-a09b-47c1-ae28-d79941d99330 (art. VI.1-18 paras 1-2, regular and change-triggered measurement, NBN EN 689 frequency), lk-fd754ace-b280-4874-bb57-eeef657b3c39 (para 3, on request), lk-c6b6894f-1937-4e5e-bc5f-199fafaaabe8 (para 4, recognised laboratory in the listed cases), lk-8b8b30d4-36e3-4bad-9971-eaa8141587c8 (art. VI.1-19 para 1, results used in the risk analysis) and lk-4f9e5ce0-a8ce-4582-8850-f1b596063d67 (art. VI.1-19 para 2, immediate remedy above an annex VI.1-1 limit), each with SPLIT_FROM. Original kept with lifecycle SPLIT and review null.",
+          "resolutionEvidence": ["p-2400559655e178cf2df27867", "p-7262cde386f59474be758ba5"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f3] The 'other evaluation methods' exception qualifies only the first paragraph (regular measurement). The record words it as 'Measurement is not needed', which reads as also removing the on-request measurements of the third paragraph ('Tevens laat de werkgever ...') and the laboratory duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Limit the exception to the regular measurement duty of VI.1-18 first paragraph.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "In lk-ce752356-a09b-47c1-ae28-d79941d99330 the 'other evaluation methods' clause is an exception limited to the first-paragraph measurements; it does not appear in lk-fd754ace-b280-4874-bb57-eeef657b3c39 or lk-c6b6894f-1937-4e5e-bc5f-199fafaaabe8.",
+          "resolutionEvidence": ["p-2400559655e178cf2df27867"]
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f1] Arts. VI.1-18 and VI.1-19 sit in chapter IV of book VI title 1 (arts. VI.1-15 to VI.1-20, 'Bijzondere preventiemaatregelen'). Under art. VI.1-14 chapter IV does not apply where the risk analysis shows only a slight risk given the quantities present and the general measures of arts. VI.1-11 and VI.1-12 suffice; only if the workers' representatives in the Committee contest that result do the third and fourth paragraphs of art. VI.1-18 apply. The record omits this exemption and its actor 'every employer with chemical agents that may endanger health' states the duty without it.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e4", "e5"],
+          "proposedCorrection": "Add an exception (linked EXCEPTION_TO from lk-edf4a2b5-1262-4fa6-a38a-439250ed19d9): arts. VI.1-18 and VI.1-19 do not apply when art. VI.1-14's slight-risk finding holds, except that on contest by the workers' representatives the on-request measurement and recognised-laboratory rules (art. VI.1-18, third and fourth paragraphs) still apply. Narrow the actor accordingly.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Every successor (lk-ce752356-a09b-47c1-ae28-d79941d99330, lk-fd754ace-b280-4874-bb57-eeef657b3c39, lk-c6b6894f-1937-4e5e-bc5f-199fafaaabe8, lk-8b8b30d4-36e3-4bad-9971-eaa8141587c8, lk-4f9e5ce0-a8ce-4582-8850-f1b596063d67) now carries the art. VI.1-14 slight-risk exemption with evidence from p-076db34b (chapters IV, V and IX disapplied; chapter IV heading follows art. VI.1-14 and ends before chapter V after art. VI.1-20) and a DEPENDS_ON edge to lk-edf4a2b5-1262-4fa6-a38a-439250ed19d9. The contest rule is applied as written: it revives only the third and fourth paragraphs of art. VI.1-18 (successors lk-fd754ace-b280-4874-bb57-eeef657b3c39 and lk-c6b6894f-1937-4e5e-bc5f-199fafaaabe8), not the regular measurement or art. VI.1-19.",
+          "resolutionEvidence": [
+            "p-076db34b10e8c097ef805278",
+            "p-2400559655e178cf2df27867",
+            "p-7262cde386f59474be758ba5"
+          ]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The record bundles at least five independently amendable duties with different triggers from two articles: periodic and change-triggered measurement (VI.1-18 para 1), setting frequency under NBN EN 689 (para 2), measurement on request of the prevention adviser or workers' representatives (para 3), use of a recognised laboratory on dispute, doubt, inspector's request or lacking facilities (para 4), taking results into account in the risk analysis (VI.1-19 para 1) and immediate action on exceeding an annex VI.1-1 limit value (VI.1-19 para 2).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into at least: (a) periodic/change-triggered measurement with frequency under NBN EN 689 and the alternative-evaluation exception; (b) measurement on request; (c) recognised laboratory in the four listed cases; (d) immediate remedial measures when a limit value is exceeded, with (e) use of results in the risk analysis kept with (a) or separate.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into five atomic successors: lk-ce752356-a09b-47c1-ae28-d79941d99330 (art. VI.1-18 paras 1-2, regular and change-triggered measurement, NBN EN 689 frequency), lk-fd754ace-b280-4874-bb57-eeef657b3c39 (para 3, on request), lk-c6b6894f-1937-4e5e-bc5f-199fafaaabe8 (para 4, recognised laboratory in the listed cases), lk-8b8b30d4-36e3-4bad-9971-eaa8141587c8 (art. VI.1-19 para 1, results used in the risk analysis) and lk-4f9e5ce0-a8ce-4582-8850-f1b596063d67 (art. VI.1-19 para 2, immediate remedy above an annex VI.1-1 limit), each with SPLIT_FROM. Original kept with lifecycle SPLIT and review null.",
+          "resolutionEvidence": ["p-2400559655e178cf2df27867", "p-7262cde386f59474be758ba5"]
+        },
+        {
+          "id": "f6",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f3] The 'unless other evaluation methods clearly show optimal prevention and protection' clause qualifies only the measurements of the first paragraph; it does not remove the on-request measurements of the third paragraph or the laboratory rule. The record states it as 'Measurement is not needed' without that limit.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Scope the exception to the first-paragraph measurements only.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "In lk-ce752356-a09b-47c1-ae28-d79941d99330 the 'other evaluation methods' clause is an exception limited to the first-paragraph measurements; it does not appear in lk-fd754ace-b280-4874-bb57-eeef657b3c39 or lk-c6b6894f-1937-4e5e-bc5f-199fafaaabe8.",
+          "resolutionEvidence": ["p-2400559655e178cf2df27867"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2400559655e178cf2df27867",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7262cde386f59474be758ba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-076db34b10e8c097ef805278",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21502be364fd046c7b7c0a7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-885c6de866260c3ead3a8ddb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "NBN EN 689 (paid standard, not archived)",
+        "Codex annex VI.1-1 limit values (not restated)"
+      ],
+      "notes": "Original kept with lifecycle SPLIT, a dated limitation and review null. Successor digests: lk-ce752356-a09b-47c1-ae28-d79941d99330 339fad053ab544317efda80300c05db5be583fb87d52f2cc48d13bd0d8063fde; lk-fd754ace-b280-4874-bb57-eeef657b3c39 f3be44a36018650f8fe61ffe64eefc538f27bb1cb410389ad971fbe608f2c353; lk-c6b6894f-1937-4e5e-bc5f-199fafaaabe8 c41e5822f305df11a581dbb6655c5e873d98d5328abb0d67b4232e7841d9ade2; lk-8b8b30d4-36e3-4bad-9971-eaa8141587c8 f05fffd629b2dee0493c0b5eda45b829fdf81db38d718cbc1c73c9fcb9685ad3; lk-4f9e5ce0-a8ce-4582-8850-f1b596063d67 9f087cefb9a88acc81d933146feeafa04cf1c78dd3aaa73e5aa72741e571de77."
+    },
+    {
+      "propositionId": "lk-f07901f4-cd33-49ca-a4f6-964a92526589",
+      "inputSha256": "16afb686030a7f6d0b36f6b45f5d7a04b6edb0a9c12979e6de14d1fa1608bdd5",
+      "outputSha256": "8f88d21bb43c7420b03422b55746a2932fa065d089385cf63ccb325aa43cc1e7",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-3c219b46-1247-4bfd-a3cd-a739e4400518",
+        "lk-3667ffce-e0f5-4b9e-a66c-17f77444b302",
+        "lk-c0f1a25b-f315-4f0e-81f6-11687761b501",
+        "lk-ae6b911c-f32a-4553-9370-d694bcebcf29",
+        "lk-e852c1b2-e29a-430c-b9ab-ec0ab63ce8a2"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Art. IV.5-2 §§ 2, 4, 5 and 6 contain distinct duties with distinct triggers: safe working floor (§2), fall protection with priority for collective measures and interruption only at ladder/stair access (§4), choice of access means allowing evacuation (§5), and, triggered only when specific work requires temporary removal of collective protection, substitute protection, a ban on working until it is in place and re-installation afterwards (§6). §6 in particular is an independently triggered prohibition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split at least into: (a) fall protection with priority for collective protection and interruption only at ladder/stair access (§4); (b) removal of collective protection: substitute protection, no work until in place, re-installation (§6); (c) working floor and access means (§§2, 5), or record a justified non-split.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-3c219b46-1247-4bfd-a3cd-a739e4400518 (para 2 working floor), lk-3667ffce-e0f5-4b9e-a66c-17f77444b302 (para 3 dimensions and loads), lk-c0f1a25b-f315-4f0e-81f6-11687761b501 (para 4 fall protection, collective priority, configuration and strength, interruption only at ladder or stair access), lk-ae6b911c-f32a-4553-9370-d694bcebcf29 (para 5 access means) and lk-e852c1b2-e29a-430c-b9ab-ec0ab63ce8a2 (para 6 removal of collective protection: substitutes, no work until in place, restore), each with SPLIT_FROM and the para 1 framing as a condition. Book IV title 5 has no title-wide exemption in arts. IV.5-1 to IV.5-3.",
+          "resolutionEvidence": ["p-a6db2d698c9b283a7f624174", "p-149bf87c41266bd6a5a1312f"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "[Opus a f2] The record omits §3 (dimensions and characteristics adapted to the work and foreseeable loads) and §5 third paragraph (transfer between access means and platforms may not create additional fall risks), and does not link annex IX.1-2, which implements IV.5-2 §§4-5 with quantified guardrails (falls over 2 m; rail 1 to 1.2 m, intermediate rail 40-50 cm, toe board at least 15 cm).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Mention §3 and §5 third paragraph in limitations or a successor, and link the record(s) on annex IX.1-2 as the quantitative implementation.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Para 3 is now lk-3667ffce-e0f5-4b9e-a66c-17f77444b302; para 4 second sentence added to lk-c0f1a25b-f315-4f0e-81f6-11687761b501; para 5 third sentence added to lk-ae6b911c-f32a-4553-9370-d694bcebcf29; annex IX.1-2 records lk-42f4a2af and lk-54ba422d named in the limitations of lk-c0f1a25b-f315-4f0e-81f6-11687761b501 (no edge added on unassigned records).",
+          "resolutionEvidence": ["p-a6db2d698c9b283a7f624174", "p-c857e00fa159099fc8fd3f76"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Art. IV.5-2 has five separate principles (paras 2 to 6) with different triggers; the record bundles the working-floor duty, fall-protection priority, choice of access means, and the paragraph 6 regime that is triggered only when a collective fall protection is temporarily removed for specific work and carries its own prohibition (no work until substitutes are in place) and restoration duty. Para 6 is an independent trigger and consequence.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split at least the paragraph 6 regime (substitute protection before work, no work until in place, restore afterwards) from the general paragraphs 2 to 5 duties; consider separate records for fall protection (para 4) and access means (para 5).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-3c219b46-1247-4bfd-a3cd-a739e4400518 (para 2 working floor), lk-3667ffce-e0f5-4b9e-a66c-17f77444b302 (para 3 dimensions and loads), lk-c0f1a25b-f315-4f0e-81f6-11687761b501 (para 4 fall protection, collective priority, configuration and strength, interruption only at ladder or stair access), lk-ae6b911c-f32a-4553-9370-d694bcebcf29 (para 5 access means) and lk-e852c1b2-e29a-430c-b9ab-ec0ab63ce8a2 (para 6 removal of collective protection: substitutes, no work until in place, restore), each with SPLIT_FROM and the para 1 framing as a condition. Book IV title 5 has no title-wide exemption in arts. IV.5-1 to IV.5-3.",
+          "resolutionEvidence": ["p-a6db2d698c9b283a7f624174", "p-149bf87c41266bd6a5a1312f"]
+        },
+        {
+          "id": "f4",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] Paragraph 3 (dimensions and characteristics of the equipment adapted to the work and foreseeable loads), paragraph 4 second sentence (configuration and strength must prevent or arrest a fall so as to prevent injury) and paragraph 5 third sentence (stepping between access means and platforms must add no fall risk) are not covered and not noted as omitted. Paragraph 1 frames paras 2 to 6 as principles the employer takes into account when setting material measures.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e8"],
+          "proposedCorrection": "Cover or list as uncovered §3, §4 second sentence and §5 third sentence in the successor records.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Para 3 is now lk-3667ffce-e0f5-4b9e-a66c-17f77444b302; para 4 second sentence added to lk-c0f1a25b-f315-4f0e-81f6-11687761b501; para 5 third sentence added to lk-ae6b911c-f32a-4553-9370-d694bcebcf29; annex IX.1-2 records lk-42f4a2af and lk-54ba422d named in the limitations of lk-c0f1a25b-f315-4f0e-81f6-11687761b501 (no edge added on unassigned records).",
+          "resolutionEvidence": ["p-a6db2d698c9b283a7f624174", "p-c857e00fa159099fc8fd3f76"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6db2d698c9b283a7f624174",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-149bf87c41266bd6a5a1312f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daed01908bd41ccc62149a43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c857e00fa159099fc8fd3f76",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Original kept with lifecycle SPLIT, a dated limitation and review null. Successor digests: lk-3c219b46-1247-4bfd-a3cd-a739e4400518 9866d51809ca44d383aa31b0e5202bb23072d787cfde8fe9fdd948266b001dd9; lk-3667ffce-e0f5-4b9e-a66c-17f77444b302 01f9b0bf4eed93dffca56ffef3f7c103a886df7d450c8078293800b90f8a0f43; lk-c0f1a25b-f315-4f0e-81f6-11687761b501 c91b4e76859c259c7c6c6a5f8baa1dfd8d9c20a30d9a279bd787c87d5776e179; lk-ae6b911c-f32a-4553-9370-d694bcebcf29 ac76b27ddacbba252fce64f7906120f501e90ad990c28b2e6d913f8c580c2767; lk-e852c1b2-e29a-430c-b9ab-ec0ab63ce8a2 931d047b7b684663ea9854c1079670c3fac89781072d9afa540ee8b3ad26f0ee."
+    },
+    {
+      "propositionId": "lk-f6653f1d-29de-428d-b31f-56057c575e06",
+      "inputSha256": "b3c8b186e6158d63da2bcf2dd9ea5a6d241501b00c173188e521aa720dd738f6",
+      "outputSha256": "5c9701d2a102b87194328e126ae2b495c0abf00cb36fa2a9605dc7baaa4c4ef6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-1d5cd189-e934-48f3-8895-7021cdb80741",
+        "lk-43670473-ef26-4392-9112-8e1d9571f7d2",
+        "lk-9e6c19f0-d06e-4a71-8c7c-d1f3f98cc1d0",
+        "lk-6561c903-73f0-4487-9b7b-cdb1bd2310f1"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Art. IV.2-14 contains two duties with different triggers and scope: (a) equipment whose safety depends on installation: first check after installation and before first use and after each assembly at a new location; (b) equipment subject to deterioration: periodic checks/tests and special checks after exceptional events. In addition it lays down separate duties to record, keep and make results available, and to have equipment used outside the undertaking accompanied by physical proof of the last check. These are independently amendable consequences.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e8", "e9"],
+          "proposedCorrection": "Split into (a) installation-dependent equipment checks, (b) periodic and special checks of equipment subject to deterioration, and (c) written record and on-site proof of last check (applying to both), each with the 'experts, without prejudice to EDTC inspections' condition.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into lk-1d5cd189-e934-48f3-8895-7021cdb80741 (first paragraph, installation-dependent equipment), lk-43670473-ef26-4392-9112-8e1d9571f7d2 (second and third paragraphs, periodic and special checks), lk-9e6c19f0-d06e-4a71-8c7c-d1f3f98cc1d0 (written record, availability and retention) and lk-6561c903-73f0-4487-9b7b-cdb1bd2310f1 (physical proof when used outside the undertaking); the expert/EDTC clause stays a condition of lk-1d5cd189-e934-48f3-8895-7021cdb80741 and lk-43670473-ef26-4392-9112-8e1d9571f7d2. Book IV title 2 applies to all work equipment; no title-wide exemption found.",
+          "resolutionEvidence": ["p-7586f37d419926793e19420b"]
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] Recording, keeping and availability of results and the physical proof travelling with the equipment are stated as 'conditions' although they are separate duties, not prerequisites of the check duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Move them to action (or to their own successor record).",
+          "rootCause": "OTHER",
+          "resolutionNote": "Record keeping and physical proof are now the actions of their own successors lk-9e6c19f0-d06e-4a71-8c7c-d1f3f98cc1d0 and lk-6561c903-73f0-4487-9b7b-cdb1bd2310f1, not conditions.",
+          "resolutionEvidence": ["p-7586f37d419926793e19420b"]
+        },
+        {
+          "id": "f3",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] The written-record, retention and inspector-availability duty and the duty that equipment used outside the undertaking carries physical proof of its last check are separate obligations of art. IV.2-14, not conditions of the check duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Move conditions 2 and 3 into the action (or separate obligations); keep only the competent-person and EDTC clause as a condition.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Record keeping and physical proof are now the actions of their own successors lk-9e6c19f0-d06e-4a71-8c7c-d1f3f98cc1d0 and lk-6561c903-73f0-4487-9b7b-cdb1bd2310f1, not conditions.",
+          "resolutionEvidence": ["p-7586f37d419926793e19420b"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7586f37d419926793e19420b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598c73bea55d29eda00e9247",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Original kept with lifecycle SPLIT, a dated limitation and review null. Successor digests: lk-1d5cd189-e934-48f3-8895-7021cdb80741 6d7cd6bc57ed8fda6a6342e4647179e940169f25283a953bad9219b30a4f0f9d; lk-43670473-ef26-4392-9112-8e1d9571f7d2 7f2e8a64618a0944426259a7d548fc1b40187c20f3ff72ec2011da228ce518d3; lk-9e6c19f0-d06e-4a71-8c7c-d1f3f98cc1d0 f12a866ee96e7b583346682511925d0565ba4782aaa862b9587380d5a6c2aba7; lk-6561c903-73f0-4487-9b7b-cdb1bd2310f1 498dcebd25d1596c5c5b4dbd16ac77e4a574166f97e365c616ac64d84ca7ee72."
+    },
+    {
+      "propositionId": "lk-f80c5fb1-8cee-4461-be64-869526d3313d",
+      "inputSha256": "5fad761a3784ea3bde7afa51c52ab655f8aac6b527e0c37a0c820bfe1bcdb448",
+      "outputSha256": "e58c74883c0e191c443ed40b6c25a38f1b2dfca5c4f6b2b1d8d41c5704a7f8bd",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-47c6f704-856e-4b0d-ad96-e5cb5d21c336",
+        "lk-01dc737c-3faf-4ef9-a9db-85cc5ceeb214",
+        "lk-e475d3c0-5c19-4fef-828d-8428d6e470ec",
+        "lk-6cbaa129-6921-412f-82bd-3d0923b6d680",
+        "lk-f547061b-fba3-4b49-96d1-3adbddb7f9ba",
+        "lk-90d6d057-9fac-48b5-b42c-5983782d7e3c",
+        "lk-d1b5bfbf-b83c-480f-8a4b-11be2210eca9",
+        "lk-b555dc58-fde5-4673-9246-de62e0f455ce"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record bundles seven articles (III.5-16, -20, -21, -24, -25, -40, -66) with distinct duties, a prohibition and transitional rules: pressure protection, bonding/earthing, static charges, identification plate, refilling ban, bund for tanks, and transitional rules for existing reservoirs.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e7", "e9", "e11", "e14", "e17"],
+          "proposedCorrection": "Split per duty group: equipment of reservoirs (III.5-16, -20, -21), identification plate (III.5-24), refilling prohibition (III.5-25), bund for tanks with double-wall exception (III.5-40), and transitional rules for existing reservoirs/tanks (III.5-66, III.5-67).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split per article: lk-47c6f704-856e-4b0d-ad96-e5cb5d21c336 (III.5-16 with III.5-66 para 1 second sentence), lk-01dc737c-3faf-4ef9-a9db-85cc5ceeb214 (III.5-20 incl. cathodic-protection paragraph), lk-e475d3c0-5c19-4fef-828d-8428d6e470ec (III.5-21), lk-6cbaa129-6921-412f-82bd-3d0923b6d680 (III.5-24), lk-f547061b-fba3-4b49-96d1-3adbddb7f9ba (III.5-25 prohibition), lk-90d6d057-9fac-48b5-b42c-5983782d7e3c (III.5-66 para 1 first sentence), lk-d1b5bfbf-b83c-480f-8a4b-11be2210eca9 (III.5-66 para 2 tightness test) and lk-b555dc58-fde5-4673-9246-de62e0f455ce (III.5-40 with III.5-67); each SPLIT_FROM and DEPENDS_ON lk-6dde8eeb-6caf-4846-8bd0-7d4082b60493. Chapter III (arts. III.5-15 to III.5-26) is general for all fixed reservoirs (heading in p-fa5050a7).",
+          "resolutionEvidence": [
+            "p-811f8ce8ac5cf99da1c6add9",
+            "p-6c7196fc6571ce705f9ddedb",
+            "p-4142965a99236ae41489d51a",
+            "p-7acf51384c3dbdc5697ab503",
+            "p-55c608d094742ea88fa2226d",
+            "p-b3b2d17f77336d434ee34b1f",
+            "p-fde3b7c5b91ab73e5915e2cf",
+            "p-fa5050a705ffa9b1818c9f2d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] The actor relies only on the quantity thresholds of art. III.5-1, 3°. Title 5 also does not apply to transport vehicles, production apparatus and linked pumps and buffer vessels, fuel tanks of vehicles and combustion engines, liquefied flammable gases and dispensing pumps (art. III.5-1, 1°, 2°, 4° to 6°), nor to short-term storage linked to transport (art. III.5-3); and 'opslag' only covers quantities exceeding daily (24 h) consumption (art. III.5-2 § 1, 1°). For a construction company, machine fuel tanks and site fuel dispensers are typical cases that are excluded.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15", "e16"],
+          "proposedCorrection": "State all exclusions of arts. III.5-1 and III.5-3 and the 24-hour storage definition in the actor or conditions of each successor.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Each successor states the storage definition (more than 24 h consumption, art. III.5-2 para 1 1°) and thresholds as a condition, and the exclusions of art. III.5-1 1°, 2°, 4° to 6°, art. III.5-3 (with its counter-exception) and art. III.5-5 ministerial derogations as exceptions, with quotes, plus a DEPENDS_ON edge to the scope record lk-6dde8eeb.",
+          "resolutionEvidence": [
+            "p-9731886e2fcce40d31195b68",
+            "p-116dacb7c4db61b2bed3cfbe",
+            "p-8c80e0fb8c3669fbb3e15756",
+            "p-a18a43ea1a76253fcfa803f4"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f3] The bund duty of art. III.5-40 is stated without the transitional rule of art. III.5-67: tanks existing on 25 May 1998 that do not fully meet arts. III.5-39 to III.5-44 may remain in use only if they are permitted tanks. The record cites III.5-66 but not III.5-67, so the transitional treatment of existing tanks is incomplete.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Add art. III.5-67 to the transitional rules (successor on existing reservoirs/tanks) and cross-reference it from the bund record.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-b555dc58-fde5-4673-9246-de62e0f455ce (bund, art. III.5-40) now has the art. III.5-67 transitional rule (existing tanks not fully meeting arts. III.5-39 to III.5-44 stay in use only if permitted, with the art. III.5-2 13° definition); art. III.5-5 derogations are an exception in every successor.",
+          "resolutionEvidence": [
+            "p-fe04fc1f0fa84e69984aecee",
+            "p-b3b2d17f77336d434ee34b1f",
+            "p-a18a43ea1a76253fcfa803f4",
+            "p-116dacb7c4db61b2bed3cfbe"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus a f4] The refilling ban of art. III.5-25 is a prohibition, not an exception, and the bund of art. III.5-40 is a duty, not a condition of the other duties.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e8", "e9"],
+          "proposedCorrection": "Classify the refilling ban as its own prohibition record and the bund as an action of its successor record.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The refilling ban is its own prohibition lk-f547061b-fba3-4b49-96d1-3adbddb7f9ba (with the expert-examination exception) and the bund the action of lk-b555dc58-fde5-4673-9246-de62e0f455ce.",
+          "resolutionEvidence": ["p-55c608d094742ea88fa2226d", "p-b3b2d17f77336d434ee34b1f"]
+        },
+        {
+          "id": "f5",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] Seven articles with different objects (all fixed reservoirs, above-ground tanks only, existing reservoirs) and different consequences are bundled: pressure protection (III.5-16), bonding and earthing (III.5-20), static prevention (III.5-21), identification plate (III.5-24), refilling prohibition (III.5-25), bund (III.5-40) and transitional continued-use and tightness-test rules (III.5-66).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e7", "e9", "e11", "e14", "e17", "e19"],
+          "proposedCorrection": "Split per article (or at least: general reservoir equipment III.5-16/20/21; plate III.5-24; refill prohibition III.5-25; bund for tanks III.5-40; transitional rules III.5-66).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split per article: lk-47c6f704-856e-4b0d-ad96-e5cb5d21c336 (III.5-16 with III.5-66 para 1 second sentence), lk-01dc737c-3faf-4ef9-a9db-85cc5ceeb214 (III.5-20 incl. cathodic-protection paragraph), lk-e475d3c0-5c19-4fef-828d-8428d6e470ec (III.5-21), lk-6cbaa129-6921-412f-82bd-3d0923b6d680 (III.5-24), lk-f547061b-fba3-4b49-96d1-3adbddb7f9ba (III.5-25 prohibition), lk-90d6d057-9fac-48b5-b42c-5983782d7e3c (III.5-66 para 1 first sentence), lk-d1b5bfbf-b83c-480f-8a4b-11be2210eca9 (III.5-66 para 2 tightness test) and lk-b555dc58-fde5-4673-9246-de62e0f455ce (III.5-40 with III.5-67); each SPLIT_FROM and DEPENDS_ON lk-6dde8eeb-6caf-4846-8bd0-7d4082b60493. Chapter III (arts. III.5-15 to III.5-26) is general for all fixed reservoirs (heading in p-fa5050a7).",
+          "resolutionEvidence": [
+            "p-811f8ce8ac5cf99da1c6add9",
+            "p-6c7196fc6571ce705f9ddedb",
+            "p-4142965a99236ae41489d51a",
+            "p-7acf51384c3dbdc5697ab503",
+            "p-55c608d094742ea88fa2226d",
+            "p-b3b2d17f77336d434ee34b1f",
+            "p-fde3b7c5b91ab73e5915e2cf",
+            "p-fa5050a705ffa9b1818c9f2d"
+          ]
+        },
+        {
+          "id": "f6",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] Art. III.5-67 (shown as context) lets tanks existing on 25 May 1998 that do not fully meet arts. III.5-39 to III.5-44 stay in use if they are permitted tanks; this is a transitional exception to the bund requirement of art. III.5-40 and is omitted, so the record states the bund as unconditional for every above-ground tank. Art. III.5-5 (ministerial derogations from the technical rules) is also not mentioned.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e9", "e10"],
+          "proposedCorrection": "Add the art. III.5-67 transitional exception to the bund claim and note art. III.5-5 derogations.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-b555dc58-fde5-4673-9246-de62e0f455ce (bund, art. III.5-40) now has the art. III.5-67 transitional rule (existing tanks not fully meeting arts. III.5-39 to III.5-44 stay in use only if permitted, with the art. III.5-2 13° definition); art. III.5-5 derogations are an exception in every successor.",
+          "resolutionEvidence": [
+            "p-fe04fc1f0fa84e69984aecee",
+            "p-b3b2d17f77336d434ee34b1f",
+            "p-a18a43ea1a76253fcfa803f4",
+            "p-116dacb7c4db61b2bed3cfbe"
+          ]
+        },
+        {
+          "id": "f7",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus b f3] The actor relies only on the quantity thresholds of art. III.5-1, 3°. Title 5 also excludes transport vehicles, production apparatus and linked buffer vessels, vehicle and engine fuel tanks, liquefied flammable gases and dispensing pumps (art. III.5-1, 1°, 2°, 4° to 6°) and short-term storage linked to transport (art. III.5-3), and 'opslag' means keeping more than the daily (24 h) consumption (art. III.5-2, § 1, 1°).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e15", "e16"],
+          "proposedCorrection": "Add the other art. III.5-1 exclusions, art. III.5-3 and the 'opslag' definition to the scope.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Each successor states the storage definition (more than 24 h consumption, art. III.5-2 para 1 1°) and thresholds as a condition, and the exclusions of art. III.5-1 1°, 2°, 4° to 6°, art. III.5-3 (with its counter-exception) and art. III.5-5 ministerial derogations as exceptions, with quotes, plus a DEPENDS_ON edge to the scope record lk-6dde8eeb.",
+          "resolutionEvidence": [
+            "p-9731886e2fcce40d31195b68",
+            "p-116dacb7c4db61b2bed3cfbe",
+            "p-8c80e0fb8c3669fbb3e15756",
+            "p-a18a43ea1a76253fcfa803f4"
+          ]
+        },
+        {
+          "id": "f8",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus b f4] The refilling prohibition of art. III.5-25 is filed as an exception and the bund duty of art. III.5-40 as a condition; both are independent obligations or prohibitions, not derogations or prerequisites of the equipment duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7", "e9"],
+          "proposedCorrection": "Record them as their own prohibition and obligation in the successor records.",
+          "rootCause": "OTHER",
+          "resolutionNote": "The refilling ban is its own prohibition lk-f547061b-fba3-4b49-96d1-3adbddb7f9ba (with the expert-examination exception) and the bund the action of lk-b555dc58-fde5-4673-9246-de62e0f455ce.",
+          "resolutionEvidence": ["p-55c608d094742ea88fa2226d", "p-b3b2d17f77336d434ee34b1f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-811f8ce8ac5cf99da1c6add9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c7196fc6571ce705f9ddedb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4142965a99236ae41489d51a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7acf51384c3dbdc5697ab503",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-55c608d094742ea88fa2226d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b3b2d17f77336d434ee34b1f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fde3b7c5b91ab73e5915e2cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe04fc1f0fa84e69984aecee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9731886e2fcce40d31195b68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-116dacb7c4db61b2bed3cfbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c80e0fb8c3669fbb3e15756",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a18a43ea1a76253fcfa803f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa5050a705ffa9b1818c9f2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11326da907d3f3a403d3c045",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Codex annexes III.5-2 to III.5-4 (not read)"],
+      "notes": "Original kept with lifecycle SPLIT, a dated limitation and review null. Successor digests: lk-47c6f704-856e-4b0d-ad96-e5cb5d21c336 f61cdba8df30875a1ab1a8ec46ff19630a2c0b59607b0ca50a2d68ccac175f12; lk-01dc737c-3faf-4ef9-a9db-85cc5ceeb214 bec7addb31b870d3bfec7fae2f5796bd09a807f20e2955e91df63f2bd4135e91; lk-e475d3c0-5c19-4fef-828d-8428d6e470ec 8f2026d3bca65224d70f5f461931252f3eae8b6b0f9ea2f277cdb101515bd575; lk-6cbaa129-6921-412f-82bd-3d0923b6d680 f6b3a02ce0a4a2be3a6dbfd1a5fea25f72d605f7ed5c94b973c6632cfcf21f86; lk-f547061b-fba3-4b49-96d1-3adbddb7f9ba c7d4724d02f1a040ce4e9e0ad06cca5b2f8fb089871f2a9e7b3d8075c8d7a76c; lk-90d6d057-9fac-48b5-b42c-5983782d7e3c 504fce815fa2f72677bcb9dd0ae02c14cb87d4907772bef4fe3c07d56fc57172; lk-d1b5bfbf-b83c-480f-8a4b-11be2210eca9 7928aac4681285ac80666d9e114b253654c270b28e2c8bc615a06f3d40866f24; lk-b555dc58-fde5-4673-9246-de62e0f455ce cfc3b15fa41b69caa74da889fedba3a7a6989794745a4079e0f7310cb3053a11."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

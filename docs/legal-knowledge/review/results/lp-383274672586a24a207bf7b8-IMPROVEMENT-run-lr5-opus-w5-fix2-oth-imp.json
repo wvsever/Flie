@@ -1,0 +1,528 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-383274672586a24a207bf7b8",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-fix2-oth-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "4ba91715f99f82d3a9b8c7002ec13d57a3c928fd",
+  "startedAt": "2026-12-15T22:10:35Z",
+  "completedAt": "2026-12-15T22:21:55Z",
+  "assigned": [
+    "lk-1a816371-209e-4a16-9ce1-baeef27d87e8",
+    "lk-1ec33937-3aae-4fac-9572-6c731d53ea80",
+    "lk-2eb0dc24-67bf-4c16-913b-117b2a1c9df5",
+    "lk-7628c901-a4fc-45d2-9b44-5be09e802fd4",
+    "lk-c6e74e41-1743-4e19-9fd1-32a3abd85059",
+    "lk-d09670cf-dc36-4de0-9c05-17c6b4cdfef8",
+    "lk-d6c72927-5930-4b4f-b2dc-adca9f1383ef",
+    "lk-ee8072ce-6b8a-4170-81c9-3ca62fdfb31e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1a816371-209e-4a16-9ce1-baeef27d87e8",
+      "inputSha256": "45e4de0bfb54ca1f023df713a1f0bf16ff8a1c88a554aa763ce4502fd73ca8c6",
+      "outputSha256": "604c426d2e4c42cb32a24053bb50a8398ca2e4994d31fc50641e482673ca7ab8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-d472e5cd-0865-4e52-9c60-464f933204ae",
+        "lk-5dd3dd5d-e394-43bc-8d68-1b5a85ba19c1",
+        "lk-b1deda27-253a-4c34-a6c2-53ce82f426a9"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[GPT-6.2 lr7c06 f1] The owner's conditional installation and maintenance duty is conflated with the permitting authority's dossier transmission duty and the commission's assessment power. Distinct actors and triggers are present.",
+          "evidenceIds": ["e8", "e9", "e10", "e17", "e18", "e27"],
+          "proposedCorrection": "Split the authority and commission actions or retain them as explicitly linked context, not owner duties.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Upheld: art. 22 ('moeten ... voorgelegd worden', 'Indien de veiligheidscommissie dit noodzakelijk oordeelt, wordt de [eigenaar] verplicht') and royal decree of 25 July 2008 arts. 8 and 9 give three actors. Split into lk-d472e5cd-0865-4e52-9c60-464f933204ae (owner's duty, DEPENDS_ON the commission record), lk-5dd3dd5d-e394-43bc-8d68-1b5a85ba19c1 (authority's dossier and transmission, art. 8 §§ 1-2, with the dossier contents and permit term now quoted) and lk-b1deda27-253a-4c34-a6c2-53ce82f426a9 (commission's assessment, decision by registered letter 14 days before the term, deemed not necessary without a timely decision, DEPENDS_ON the authority record). The original is SPLIT and kept as the historical composite.",
+          "resolutionEvidence": [
+            "p-9803644a99f0b72d98f36d15",
+            "p-d623cdda17108103f282c994",
+            "p-2070678e1514a4aed5aef86c",
+            "p-4b162989cfa9a7cfda08c0d4"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 lr7c06 f2] Archived criterion wording for surface area loses the squared unit; current authentic instrument and commencement basis remain unresolved. The thresholds are strict, not inclusive.",
+          "evidenceIds": ["e12", "e7", "e16", "e25"],
+          "proposedCorrection": "Obtain the authentic 2013 decree, check commencement and 2018 amendment, preserve strictly greater thresholds and hazardous mixture qualification; do not infer owner duty absent a necessary-coverage decision.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Partly upheld. The archived art. 1, § 2, 3° reads '2 500 m' (e25 kept exactly); the owner successor lk-d472e5cd-0865-4e52-9c60-464f933204ae now states each criterion as a strict 'more than' threshold (150 and 2,500 m² themselves do not qualify), adds the dangerous-substance qualification 'in de zin van artikel 1, § 2, van het koninklijk besluit van 11 januari 1993' (new e31) and makes the commission's necessity decision an explicit trigger without which no owner duty arises (art. 9, § 2 deemed not necessary). Commencement stays on archived art. 4 (e28) with the reported publication date as a limitation; the 2018 amendment is the Act's bouwheer-to-owner change (e13), already stated. The authentic Gazette text of the 2013 decree is not archived, so m² and the publication date remain bounded by the existing source limitation rather than resolved.",
+          "resolutionEvidence": [
+            "p-dbcef822b7fc835adab00540",
+            "p-5b36e98e446acc5d5384b31e",
+            "p-9803644a99f0b72d98f36d15"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d623cdda17108103f282c994",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9803644a99f0b72d98f36d15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2070678e1514a4aed5aef86c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b162989cfa9a7cfda08c0d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbcef822b7fc835adab00540",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b36e98e446acc5d5384b31e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the royal decree of 15 December 2013 (NUMAC 2013000848) and its publication date; whether the royal decrees were adapted to the 2018 owner wording."
+      ],
+      "notes": "SPLIT into three atomic successors by actor; original kept as historical composite (lifecycle SPLIT, schemaVersion 1.2.0). No other record has a DEPENDS_ON or EXCEPTION_TO edge to the original."
+    },
+    {
+      "propositionId": "lk-1ec33937-3aae-4fac-9572-6c731d53ea80",
+      "inputSha256": "fbb1cff42c67f19a384c444fd5938c38fc8031c6ce6eb45ce89d5b006a09f138",
+      "outputSha256": "c53a221934afcb05fef549651c0e56af122db565f3e276115a536880aae00803",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[GPT-6.2 p1020 f1] Article 6.12.1 limits chapter 6.12 to outdoor construction, demolition and infrastructure works performed by a contractor. Article 6.12.7 requires procedures and instructions including at least the relevant elements of Annex 6.12, not every listed operational measure unconditionally. The standalone title does not retain the outdoor contractor scope.",
+          "evidenceIds": [],
+          "proposedCorrection": "State outdoor contractor scope in the title and preserve the relevance qualification on Annex 6.12. Do not apply the short-duration exception of article 6.12.3 to article 6.12.7 or flatten the annex into standalone universal numerical rules.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Upheld: art. 6.12.1 'Dit hoofdstuk is van toepassing op alle bouw-, sloop- en infrastructuurwerken in openlucht die worden uitgevoerd door een aannemer.' The title and actor now carry that scope (indoor works a negative case); the title calls annex 6.12 a list of elements to be considered; the wheel-loader 1 m quantity is qualified as an annex element binding only as far as relevant ('minstens de relevante elementen'); a limitation records that the art. 6.12.3 less-than-a-day exception ('Dit artikel is niet van toepassing', p-319024e51a70d8bfa3b292e9) is limited to that article.",
+          "resolutionEvidence": ["e13", "e1", "e2", "e5", "p-319024e51a70d8bfa3b292e9"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-70c0024b3babbd976ae52dc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba0b0de9b2f5ff9755e3678c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c3bc4961222336ccb1fb5e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-851406d9466061975007eb50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-319024e51a70d8bfa3b292e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1feb00f985dafda0c2b9a34d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Scope added to title and actor; quantity qualified; no other claim changed."
+    },
+    {
+      "propositionId": "lk-2eb0dc24-67bf-4c16-913b-117b2a1c9df5",
+      "inputSha256": "792d006319193db79e24015e0b820b75eb4adfc0187203609524a3440db73f99",
+      "outputSha256": "2529552eca7b16605acda442d499ed8aaf1e596ac6602a22260877d728e4c934",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 lr7c06 f1] The archived article 8(2) supports three buffer categories, including minimum 6m or greater authorization width, 1m and upstream slope at least 10%; separate article 8(1) risk-area prohibitions expanded by 2017 decree must not be conflated with buffers. Current authorization reference requires checking.",
+          "evidenceIds": ["e9", "e10", "e13", "e31", "e32"],
+          "proposedCorrection": "Link the separate expanded protected-area rules; verify current consolidated scope and authorization instrument. Outside a buffer is not by itself permission.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Upheld in substance; the three buffers were already correct and are unchanged. A new condition separates them from the art. 8, § 1 protected-area prohibitions (record lk-e71d8c46-fb83-4d27-a029-e9bc6920b6d7) and the Government's power to extend both lists (art. 8, § 3, 'De Regering kan de lijst van gebieden bedoeld in de paragrafen 1 en 2 aanvullen'), names the decree of 23 November 2017 on zones at risk for the aquatic environment (NUMAC 2017031729) from the archived Justel implementing-decree list, and states that being outside a buffer is not permission. The 2017 decree text and the current product-authorisation instrument (archived text still cites the royal decree of 28 February 1994) are not archived, so they are recorded as unknown, not resolved.",
+          "resolutionEvidence": [
+            "e48",
+            "e49",
+            "e50",
+            "p-2a9724fa23b8b82b6541042a",
+            "p-a043fc1fd96bc65b77229c23"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a9724fa23b8b82b6541042a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-530588b0b53446604caf5345",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a043fc1fd96bc65b77229c23",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Brussels Government decree of 23 November 2017 (NUMAC 2017031729) text; current product authorisation instrument."
+      ],
+      "notes": "Separate-prohibition condition and limitation added; buffers unchanged."
+    },
+    {
+      "propositionId": "lk-7628c901-a4fc-45d2-9b44-5be09e802fd4",
+      "inputSha256": "5dd9c899155e66a14985e2cdbaef687d039270c7b083c8cc1fc25fd670bf6cee",
+      "outputSha256": "a4654e53f3ee4161ba066f53f69b98e97cb9e8de83e8ba1b69a65a4b7445eb35",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-58723dbc-9bbd-469f-a54c-3a797d0b1307",
+        "lk-e6d526cd-80f7-4974-9f89-6aaf8ee10075"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[GPT-6.2 lr7c06 f1] General user prohibition, public-space manager affirmative measures and derogation notification/assurance have different actors and triggers.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e19"],
+          "proposedCorrection": "Separate or explicitly cross-link manager duties; verify existing derogation record and link rather than duplicate. Preserve public-space exclusions and avoid implying all contractors are managers.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Upheld: art. 6, § 1 has two sentences with different actors ('Het is verboden om pesticiden te gebruiken in openbare ruimten.' / 'De beheerder van openbare ruimten dient andere technieken te gebruiken dan pesticiden.'). Split into lk-58723dbc-9bbd-469f-a54c-3a797d0b1307 (prohibition on any user, art. 3, 4° and 9° quoted) and lk-e6d526cd-80f7-4974-9f89-6aaf8ee10075 (manager's duty, art. 3, 13°), both keeping the art. 3, 14° definition with exclusions and the 2019 timing. The manager successor says a contractor is a manager only while performing plant maintenance and protection services for a public service; other contractors fall under the general prohibition. The derogation is not duplicated: both bind lk-85eaf370-389b-474a-8ec2-2b7c8c49e016 by DEPENDS_ON.",
+          "resolutionEvidence": [
+            "p-a6209e93d625d5422b09899d",
+            "p-0a1f19539edb0305a8de14f4",
+            "p-bf2dd94b6642619e7a4bf07d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[GPT-6.2 lr7c06 f2] Textual reference alone does not establish all cumulative article 9(4) conditions and 2024 notice obligation for the actor.",
+          "evidenceIds": ["e11", "e12", "e13", "e33", "e34", "e35", "e36"],
+          "proposedCorrection": "Verify and bind the existing exception record and 2024 amendment; retain restrictions and actor distinctions.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Upheld: both successors now carry a DEPENDS_ON edge to lk-85eaf370-389b-474a-8ec2-2b7c8c49e016, which quotes the art. 9, § 4 conditions and the decree of 6 June 2024, art. 5 notice; the exception text says the derogation applies only if those conditions are met and that this record does not establish them. Art. 9, § 3 (no derogation in the art. 8, § 2 buffers) is kept.",
+          "resolutionEvidence": ["e33", "e13", "p-530588b0b53446604caf5345"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6209e93d625d5422b09899d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0a1f19539edb0305a8de14f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf2dd94b6642619e7a4bf07d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-530588b0b53446604caf5345",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "SPLIT into two successors by actor; original kept as historical composite. The successors also correct the carried limitation 'Concerns plant protection products, not all biocides': art. 3, 4° of the archived consolidation defines pesticides as plant protection products and biocides. The parent lk-b42ab5b7 (already SPLIT) lists the original among its successors; no DEPENDS_ON or EXCEPTION_TO edge targets the original."
+    },
+    {
+      "propositionId": "lk-c6e74e41-1743-4e19-9fd1-32a3abd85059",
+      "inputSha256": "3c0a8ab4a98c44fdc327021d35ed372b40ea9eea8d51bc25840d2b02bda0a65b",
+      "outputSha256": "03c6dd9a39c689087f03aab072dfada6cdc4cbdb573030675df1e8e032000694",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[GPT-6.2 pr235 f1] The workplace scope restriction is only in limitations; III.3-28 must not be generalized to temporary/mobile construction sites.",
+          "evidenceIds": ["e1", "e5"],
+          "proposedCorrection": "Put the III.3-1/III.1-1 scope into structured conditions, preserving application to construction contractors working at a covered host establishment.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Upheld: art. III.3-1 'Deze titel is van toepassing op de arbeidsplaatsen bedoeld in artikel III.1-1.' and art. III.1-1 (host's buildings and grounds; 'Deze titel is niet van toepassing op: ... tijdelijke of mobiele bouwplaatsen;') are now quoted and form the first condition, which keeps application to contractors working at a covered host establishment.",
+          "resolutionEvidence": ["e7", "e8", "e9", "e10"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "[GPT-6.2 pr235 f2] Article III.3-27 also requires the host to ensure the contractors understand the supplied information.",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Add or link this contextual obligation without confusing it with the prior-permission trigger.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Upheld: 'De werkgever vergewist zich ervan dat de aannemers de informatie die hen is verstrekt begrijpen.' added to the art. III.3-27 context condition, marked as context and not the permission trigger.",
+          "resolutionEvidence": ["e11"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-890d35b80b54dc9ef9153325",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7839be2d915e765750a33507",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-136bf54f67c1ab78226412ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1513416ac67fd75a552969d6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Scope condition and understanding duty added; permission obligation unchanged."
+    },
+    {
+      "propositionId": "lk-d09670cf-dc36-4de0-9c05-17c6b4cdfef8",
+      "inputSha256": "fb1a3e1713e2d00f7436bacd9a905c8f14875934d2b7d31da97425e70ea45bda",
+      "outputSha256": "fea0172686da3464a5a754500611532ddef3317bfaafdbcedc8251ae70679d54",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[GPT-6.2 pr235 f1] The text allows the union delegation to approve alternative heater placement only in the absence of the Committee; the proposition presents the two as alternatives without that prerequisite.",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Specify the fallback and retain the prior agreement requirement. Keep the existing below-5-degree quantity and weather trigger; do not invent a stop-work rule.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Upheld: art. V.1-6 reads 'Indien de vertegenwoordigers van de werknemers in het Comit[é], of bij ontstentenis de vakbondsafvaardiging, vooraf hun akkoord geven'. The condition and title now state that the union delegation agrees only where there is no Committee, with prior agreement kept; period, weather trigger and 5 °C quantity unchanged; no stop-work rule.",
+          "resolutionEvidence": ["e4", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a7d607fa09253d11b44919b7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "Fallback order of the agreement corrected."
+    },
+    {
+      "propositionId": "lk-d6c72927-5930-4b4f-b2dc-adca9f1383ef",
+      "inputSha256": "ea5af8d9244704e4741989415f97b8e3ce9029025edf4b9a4f1a31369732f88c",
+      "outputSha256": "25a9d921f6a9a6aaf37a94d8ebf98d96f6aea19f05b2e45a0638390c8d7b7633",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "successorIds": [
+        "lk-cb1c3afb-8d3a-4599-aca7-216e4814b012",
+        "lk-e551883e-2571-4601-acbf-b6278b63907b"
+      ],
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[GPT-6.2 lr7c06 f1] Exposure measurement method and duration, sample/filter-loading requirement and laboratory accreditation deadline are distinct rules, with different responsible actors.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e6", "e8", "e9", "e10", "e11", "e12"],
+          "proposedCorrection": "Split VI.3-19 measurement, VI.3-25 sample duration and VI.3-18 laboratory accreditation; retain conditional short-work exception and exact inclusive transition dates.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Upheld. Split into lk-cb1c3afb-8d3a-4599-aca7-216e4814b012 (art. VI.3-19: method, 4 h and 1,000 fibres/m3, short-work exception, NBN T96-102 or equivalent until 20 December 2027 inclusive, art. 61 repeal; actor from art. VI.3-17 now quoted) and lk-e551883e-2571-4601-acbf-b6278b63907b (art. VI.3-18 accreditation by 20 December 2029, art. 60). The art. VI.3-25 sample duration (7.2 of NBN ISO 14966:2021, NBN T96-102 point 4.4 until 20 December 2027, art. 62 repeal, art. VI.3-24 scope) is already stated atomically in lk-943f9b75-a7fa-4831-a465-2c9797f136e6, so no duplicate successor was created; the lifecycle reason names it.",
+          "resolutionEvidence": [
+            "p-1d6e007c77b9d4ce3a49fc49",
+            "p-4e4f01eb526b1ad531c43eb0",
+            "p-2e65a4932c593fd34a3007b8",
+            "p-2ff7f308878bf1748fbdc56b",
+            "p-44e17037c1a653c7cacf7409",
+            "p-dbd7061ed63736628af1fedc"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "[GPT-6.2 lr7c06 f2] Article 61 supports the VI.3-19 transition only; VI.3-25 sunset requires article 62. Electron microscopy wording is guidance, while legal text permits equivalent or more precise alternatives.",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Add exact art 62 evidence p-76091c9e4c311b278c5bd5b0, verify quotations, keep FPS guidance distinct from legal rule, preserve 4h default and 1000 fibres/m3 and Dec 20 2027 inclusive transition.",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Upheld for art. 62: art. 61 ('In artikel VI.3-19 ... wordt het vierde lid opgeheven met ingang van 21 december 2027') covers VI.3-19 only. Successor lk-cb1c3afb-8d3a-4599-aca7-216e4814b012 cites art. 61 only for the VI.3-19 transition; the VI.3-25 sunset under art. 62 ('In artikel VI.3-25 ... wordt het vierde lid, ingevoegd bij dit besluit, opgeheven met ingang van 21 december 2027') stays with lk-943f9b75 (its e8/e13). The FPS electron-microscopy statement remains a guidance-only condition next to the binding art. VI.3-19 rule; 4 h, 1,000 fibres/m3 and the inclusive 20 December 2027 date are kept.",
+          "resolutionEvidence": [
+            "p-521d555cba5c97866f08f22b",
+            "p-76091c9e4c311b278c5bd5b0",
+            "p-709125ebd270c58bde7f4280"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1d6e007c77b9d4ce3a49fc49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-521d555cba5c97866f08f22b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76091c9e4c311b278c5bd5b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c033d484843fbeb0de0a350c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ff7f308878bf1748fbdc56b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-44e17037c1a653c7cacf7409",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-709125ebd270c58bde7f4280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4e4f01eb526b1ad531c43eb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2e65a4932c593fd34a3007b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbd7061ed63736628af1fedc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Referenced NBN standards; book II, title 6 recognition rules."],
+      "notes": "SPLIT into two successors; VI.3-25 part owned by existing lk-943f9b75. No DEPENDS_ON or EXCEPTION_TO edge targets the original, but lk-943f9b75 (limitations and SUPERSEDES note), lk-7d6c8fe9 and lk-2c12b9ae name the original in text as the owner of the art. VI.3-19 method, now lk-cb1c3afb-8d3a-4599-aca7-216e4814b012."
+    },
+    {
+      "propositionId": "lk-ee8072ce-6b8a-4170-81c9-3ca62fdfb31e",
+      "inputSha256": "9773d28fc7b318082736f6547b6ff6c64ab3cce81d163d6e0313e9cb6dbb1d33",
+      "outputSha256": "4303d1737d2f5dcfd957e2e0cf1220f10d8d8ad094b27c47c2b379a40a8057e5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 p1014 f1] The ministerial art. 50 wording retains the aspirant reference, but BVR 30 November 2018 art. 39 removes the aspirant certificate and repeals the enabling §4 of art. 8.5.1 from 1 January 2019 (art. 72); existing aspirants were converted under the transitional rule. The title and actor currently treat an applicant for an aspirant certificate as a live category.",
+          "evidenceIds": ["e2", "e3", "e12", "e13", "e16"],
+          "proposedCorrection": "Preserve the exact ministerial wording and historical provenance; archive and cite the 2018 amendment and transition, qualify the actor to current certificate applicants, and explain the obsolete ministerial wording without inventing a new certification route. Keep the unknown categories 1°/1 and 4°.",
+          "resolution": "BOUNDED",
+          "resolutionNote": "Upheld on the archived current Energy Order: art. 8.5.1 (version 1536406 from 8 January 2026) provides only for the 'certificaat van bekwaamheid', shows '§ 4. ...' (repealed, new e17), and no archived passage of the Energy Order mentions an aspirant certificate. Title and actor now limit the applicant to the certificate of competence and call the aspirant wording of art. 50 obsolete, quoted unchanged as provenance; categories 1°/1 and 4° stay unknown. The BVR of 30 November 2018 (NUMAC 2018015561) and its transitional rule are not archived, so the repeal date and conversion of existing aspirants are recorded as unknown, not stated as fact: bounded until that decree is archived.",
+          "resolutionEvidence": [
+            "e17",
+            "e13",
+            "p-85daf17d88995287cf939e5b",
+            "p-81420ea41c11bbcbad85f728",
+            "p-5deac2a72663e3285c32b6ec"
+          ],
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-26fb8f571955b6a483e69d28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-81420ea41c11bbcbad85f728",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85daf17d88995287cf939e5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish Government decree of 30 November 2018 (NUMAC 2018015561), arts. 39 and 72 and transitional rule."
+      ],
+      "notes": "Aspirant certificate no longer treated as live; repealing decree not archived."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.6,
+      "detail": "exit 0; 7340 propositions; version-status warnings only, none on assigned or new propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.2,
+      "detail": "7340 records, 853 edges: 0 errors, 13 warnings (none on assigned or new propositions), 0 cycles; register 0 errors"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  }
+}

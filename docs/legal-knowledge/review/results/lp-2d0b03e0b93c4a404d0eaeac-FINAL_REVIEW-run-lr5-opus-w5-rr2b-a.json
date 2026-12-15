@@ -1,0 +1,960 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2d0b03e0b93c4a404d0eaeac",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-rr2b-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "1c109f688fdb516b2a40f971056fdba9dc655051",
+  "startedAt": "2026-12-15T22:24:53Z",
+  "completedAt": "2026-12-15T22:27:26Z",
+  "assigned": [
+    "lk-1ec33937-3aae-4fac-9572-6c731d53ea80",
+    "lk-2eb0dc24-67bf-4c16-913b-117b2a1c9df5",
+    "lk-58723dbc-9bbd-469f-a54c-3a797d0b1307",
+    "lk-5dd3dd5d-e394-43bc-8d68-1b5a85ba19c1",
+    "lk-b1deda27-253a-4c34-a6c2-53ce82f426a9",
+    "lk-c6e74e41-1743-4e19-9fd1-32a3abd85059",
+    "lk-cb1c3afb-8d3a-4599-aca7-216e4814b012",
+    "lk-d09670cf-dc36-4de0-9c05-17c6b4cdfef8",
+    "lk-d472e5cd-0865-4e52-9c60-464f933204ae",
+    "lk-e551883e-2571-4601-acbf-b6278b63907b",
+    "lk-e6d526cd-80f7-4974-9f89-6aaf8ee10075",
+    "lk-ee8072ce-6b8a-4170-81c9-3ca62fdfb31e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1ec33937-3aae-4fac-9572-6c731d53ea80",
+      "inputSha256": "c53a221934afcb05fef549651c0e56af122db565f3e276115a536880aae00803",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5216def3cde0038e31859ab6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70c0024b3babbd976ae52dc5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7994c675b60f28b2be8bcd8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f31bf73fdc503018778accd1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8c3bc4961222336ccb1fb5e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-851406d9466061975007eb50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-030fe5f1abc5bcd896afc365",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e86f6c159526a5ea369499",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-880f808d7ad283d5f0e9d0ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c55f993247e4c3872de6dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba0b0de9b2f5ff9755e3678c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1feb00f985dafda0c2b9a34d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of VLAREM II chapter 6.12 and annex 6.12 (only Codex Vlaanderen consolidations archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "c53a221934afcb05fef549651c0e56af122db565f3e276115a536880aae00803",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 6.12.1 limits chapter 6.12 to outdoor building, demolition and infrastructure works by a contractor, which covers a Belgian construction company working in Flanders.",
+        "blind": true
+      },
+      "notes": "Checked arts. 6.12.1, 6.12.3 (one-day exception confined to that article), 6.12.7, 6.12.8 and annex 6.12 against the archived consolidations of 1995 and 2026-12-13; wording identical; annex elements correctly framed as elements to consider."
+    },
+    {
+      "propositionId": "lk-2eb0dc24-67bf-4c16-913b-117b2a1c9df5",
+      "inputSha256": "2529552eca7b16605acda442d499ed8aaf1e596ac6602a22260877d728e4c934",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The restriction to plant protection products is correct, but it rests on art. 2 of the archived ordinance ('Deze ordonnantie is van toepassing op pesticiden die gewasbeschermingsmiddelen zijn in de zin van artikel 3, 4°, a)'), which is not cited; the limitation 'not all biocides' understates it, since art. 2 excludes biocides from the ordinance altogether.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Add an evidence quote from art. 2 and say in the actor or a limitation that the ordinance applies only to plant protection products (art. 2), so biocides are outside it.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38f9e4b2d42d8eac05223ce0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a9724fa23b8b82b6541042a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-530588b0b53446604caf5345",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e02b8e1a163ac751fedb2a9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-327e80dfb2f98facfbf1cc90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a043fc1fd96bc65b77229c23",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2e47eef04fe77f63f1de67e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels Government decree of 23 November 2017 on pesticides in zones at risk for the aquatic environment (NUMAC 2017031729), listed only",
+        "Royal decree of 28 February 1994 and current product authorisation instruments",
+        "Amendments of the ordinance after the Justel text update of 18 June 2014"
+      ],
+      "attestation": {
+        "propositionSha256": "2529552eca7b16605acda442d499ed8aaf1e596ac6602a22260877d728e4c934",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 8, § 2 binds any user applying plant protection products in the Brussels-Capital Region, including a construction company doing site or verge maintenance.",
+        "blind": true
+      },
+      "notes": "Three buffer zones, the no-derogation rule of art. 9, § 3 and the separate art. 8, § 1 and § 3 points match the archived Dutch text; the 2017 decree is correctly left unknown."
+    },
+    {
+      "propositionId": "lk-58723dbc-9bbd-469f-a54c-3a797d0b1307",
+      "inputSha256": "528f04789ad649c7f4b9d33540d6ddf444da6ad72b31dca57890c8bfb77b5bd4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Title, actor and limitation state that the prohibition covers 'plant protection products and biocides (art. 3, 4°)'. The scope article of the same archived ordinance, art. 2, reads 'Deze ordonnantie is van toepassing op pesticiden die gewasbeschermingsmiddelen zijn in de zin van artikel 3, 4°, a)'; the ordinance therefore applies only to plant protection products, and biocide use in public spaces is outside art. 6, § 1. The record overstates the scope of a prohibition and would wrongly flag biocide use (for example disinfectants or wood preservatives) by a contractor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e63", "e64"],
+          "proposedCorrection": "Add an evidence quote from art. 2 and restrict the title, actor and limitation to plant protection products within the meaning of art. 3, 5°; state that biocides fall outside the ordinance under art. 2 and that whether other instruments restrict biocide use in public spaces is unknown here.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fda1fd6b42cd36682f3d954f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6209e93d625d5422b09899d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38f9e4b2d42d8eac05223ce0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf2dd94b6642619e7a4bf07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a1f19539edb0305a8de14f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25e3f72f67a680327647333f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a9724fa23b8b82b6541042a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-530588b0b53446604caf5345",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e02b8e1a163ac751fedb2a9c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94f415f804cd415240b43158",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-85eaf370-389b-474a-8ec2-2b7c8c49e016": "66ae42dc3d55ede7013083b9c18195d8566aca8019491915aff5c6e051a828c6"
+      },
+      "unreadSources": [
+        "Annex IV of the ordinance",
+        "Forest Code of 19 December 1854, art. 1",
+        "Amendments of the ordinance after the Justel text update of 18 June 2014"
+      ],
+      "attestation": {
+        "propositionSha256": "528f04789ad649c7f4b9d33540d6ddf444da6ad72b31dca57890c8bfb77b5bd4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 6, § 1, first paragraph binds anyone, including a construction contractor, using plant protection products in Brussels public spaces.",
+        "blind": true
+      },
+      "notes": "Public-space definition, exclusions, transition to 1 January 2019 and the art. 9, § 1 derogation (bound to lk-85eaf370) match the text; only the scope article is missed."
+    },
+    {
+      "propositionId": "lk-5dd3dd5d-e394-43bc-8d68-1b5a85ba19c1",
+      "inputSha256": "75c454dcc7140f402408c822673a8e48d5a2ae787dd3b50e86c1d9a9722b014a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The royal decree of 15 December 2013 (art. 3) only inserted the dossier content list into art. 8, § 1; the dossier and transmission duty of the first paragraph and § 2 date from the original 2008 decree. The title and timing read as if the whole procedure started on 1 May 2014.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e17", "e26"],
+          "proposedCorrection": "Say that the duty to compile and send the dossier is in the original art. 8 and that only the content list (1° to 5°) applies from 1 May 2014.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f804ff9a5094b13174e48b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d623cdda17108103f282c994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f42e4f4d9f717333bb3a32a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3500358fca9fbd291c14c3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9803644a99f0b72d98f36d15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e1f62fc8750c3d2fabfd001",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ab07592bd1dfb3e06c54ed5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2070678e1514a4aed5aef86c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b162989cfa9a7cfda08c0d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-648ac594234e59763a56a371",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbcef822b7fc835adab00540",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70c67909d3109b9e0494f637",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts of the royal decrees of 25 July 2008 and 15 December 2013",
+        "FPS Interior 2023 consolidation (cited in limitations, not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "75c454dcc7140f402408c822673a8e48d5a2ae787dd3b50e86c1d9a9722b014a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The actor is the permitting authority, not a construction company; the record says so and is documentation only.",
+        "blind": true
+      },
+      "notes": "Actor, dossier contents, permit-term statement and the commission's fallback power match the archived art. 8."
+    },
+    {
+      "propositionId": "lk-b1deda27-253a-4c34-a6c2-53ce82f426a9",
+      "inputSha256": "bebdc4d06945d36ce7bba0a668bbe1edcffe13b17333eccc0d25b2af22fc1650",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 9, § 2 refers to the deadline of § 1, second paragraph (decision sent at the latest 14 days before the end of the permit term); the record's 'within that term' can be read as the permit term itself.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e19", "e20", "e21"],
+          "proposedCorrection": "Write 'within the term referred to in art. 9, § 1, second paragraph' and note that whether this means the 14-days-before deadline or the permit term is not settled in the archived text.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1f804ff9a5094b13174e48b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d623cdda17108103f282c994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f42e4f4d9f717333bb3a32a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3500358fca9fbd291c14c3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9803644a99f0b72d98f36d15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e1f62fc8750c3d2fabfd001",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ab07592bd1dfb3e06c54ed5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2070678e1514a4aed5aef86c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b162989cfa9a7cfda08c0d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ff2c79b6d0cf4c36ee88291",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5dd3dd5d-e394-43bc-8d68-1b5a85ba19c1": "75c454dcc7140f402408c822673a8e48d5a2ae787dd3b50e86c1d9a9722b014a"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the royal decree of 25 July 2008"
+      ],
+      "attestation": {
+        "propositionSha256": "bebdc4d06945d36ce7bba0a668bbe1edcffe13b17333eccc0d25b2af22fc1650",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The actor is the ASTRID safety commission, not a construction company; documentation only.",
+        "blind": true
+      },
+      "notes": "Assessment, extent decision, registered letter to bouwheer and authority and the deemed-not-necessary rule match art. 22 and art. 9."
+    },
+    {
+      "propositionId": "lk-c6e74e41-1743-4e19-9fd1-32a3abd85059",
+      "inputSha256": "03c6dd9a39c689087f03aab072dfada6cdc4cbdb573030675df1e8e032000694",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. III.3-28 speaks of 'een bijkomende risicofactor' read in the fire-prevention title; calling it a fire-risk factor is a reasonable contextual reading but not the literal wording. The negative scenario should also note that construction works carried out inside a host establishment may themselves form a temporary or mobile construction site, excluded by art. III.1-1, 2°; that is a fact question, not a given.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e10"],
+          "proposedCorrection": "Quote 'additional risk factor' and add that whether the works form a temporary or mobile construction site must be determined case by case.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7839be2d915e765750a33507",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-890d35b80b54dc9ef9153325",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1513416ac67fd75a552969d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6bd3df50ccad9047ff71c14e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e7158b3db93214d4b87f9c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-136bf54f67c1ab78226412ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-214a13026c53a8a95139cbd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff5861b406fdf77e4959d701",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a97cb8c4a9b7c252f002552",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "03c6dd9a39c689087f03aab072dfada6cdc4cbdb573030675df1e8e032000694",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction contractor working in a client employer's establishment covered by Book III title 3 is the counterparty signing the permit document.",
+        "blind": true
+      },
+      "notes": "Arts. III.3-1, III.1-1, III.3-27 and III.3-28 verified in the archived Codex HTML (latin-1, HTML stripped); wording unchanged."
+    },
+    {
+      "propositionId": "lk-cb1c3afb-8d3a-4599-aca7-216e4814b012",
+      "inputSha256": "5d863fb4d213d4a8c7406363eaee4c5f893ddcfef0093f12c23d3a2c93999f50",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2ff7f308878bf1748fbdc56b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1d6e007c77b9d4ce3a49fc49",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e88be04237c25be99914dc4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44e17037c1a653c7cacf7409",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-521d555cba5c97866f08f22b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76091c9e4c311b278c5bd5b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-709125ebd270c58bde7f4280",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bc77f7408d24f10ad4a7288",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e4f01eb526b1ad531c43eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e65a4932c593fd34a3007b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02b0afdd69b184871f300396",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bbd4b7ddd4c0b657838be53b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "NBN ISO 14966:2021 and NBN T96-102 standards",
+        "Book II, title 6 recognition rules"
+      ],
+      "attestation": {
+        "propositionSha256": "5d863fb4d213d4a8c7406363eaee4c5f893ddcfef0093f12c23d3a2c93999f50",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Asbestos air measurements on construction and demolition sites are commissioned by the employer under art. VI.3-17.",
+        "blind": true
+      },
+      "notes": "Art. 14, 61 and 64 of the 2025 decree and the consolidated art. VI.3-19 with its future-law version match; FPS guidance is labelled as guidance and the binding text is given precedence."
+    },
+    {
+      "propositionId": "lk-d09670cf-dc36-4de0-9c05-17c6b4cdfef8",
+      "inputSha256": "fea0172686da3464a5a754500611532ddef3317bfaafdbcedc8251ae70679d54",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dae3faa5b2269d600f22b666",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7d607fa09253d11b44919b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5c6fadc9af6c79f37d90ab70",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fea0172686da3464a5a754500611532ddef3317bfaafdbcedc8251ae70679d54",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Outdoor workplaces such as construction sites are expressly covered by art. V.1-6.",
+        "blind": true
+      },
+      "notes": "Period, 5 °C trigger and the Committee-first, union-delegation-fallback agreement verified in the archived Codex HTML."
+    },
+    {
+      "propositionId": "lk-d472e5cd-0865-4e52-9c60-464f933204ae",
+      "inputSha256": "75f3b08214082dd7122da292d827013845d492c9972d4820eadfbb0e1862d986",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1f804ff9a5094b13174e48b7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d623cdda17108103f282c994",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f42e4f4d9f717333bb3a32a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0165b02bb7c6bed9d4ee717",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfc37636bab688fa50722423",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73553fbc96b8253da6ef50e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4b315befbfbf3ab1d7d950a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3956ef9a6ee3c373def1179f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3500358fca9fbd291c14c3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9803644a99f0b72d98f36d15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e1f62fc8750c3d2fabfd001",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-27f4d5820fc0684dae017313",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e08f862c7f013d3a4d28f6b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1886449b1a9ff22c9d57815",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32ca45d6792817d584b0acef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-356e4580729d5ee2b332649f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bb51525fb4f51f4d26767e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc982feb558ca58a88d4608c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2070678e1514a4aed5aef86c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b162989cfa9a7cfda08c0d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ff2c79b6d0cf4c36ee88291",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-648ac594234e59763a56a371",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dbcef822b7fc835adab00540",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70c67909d3109b9e0494f637",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c0ed0be320a1a8870cfd387",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b36e98e446acc5d5384b31e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-152205d4146a0a51bc04d56e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-b1deda27-253a-4c34-a6c2-53ce82f426a9": "bebdc4d06945d36ce7bba0a668bbe1edcffe13b17333eccc0d25b2af22fc1650"
+      },
+      "unreadSources": [
+        "Authentic Belgian Official Gazette text of the royal decree of 15 December 2013 (m² unit; publication date)",
+        "Web reproductions cited in limitations (etaamb, FPS Interior consolidation), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "75f3b08214082dd7122da292d827013845d492c9972d4820eadfbb0e1862d986",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The duty falls on the owner of new large works, which can include a construction company that owns such works; ordinary contractors are not the actor.",
+        "blind": true
+      },
+      "notes": "Owner substitution from 5 October 2018, the commission trigger, criteria thresholds as strict 'more than' and the 1 July 2007 versus 7 January 2007 conflict (documentation only) are correctly stated; the m² reliance on unarchived reproductions is disclosed."
+    },
+    {
+      "propositionId": "lk-e551883e-2571-4601-acbf-b6278b63907b",
+      "inputSha256": "7d11adf6538295efc3f2f554540300cde95dead2c93c1614cb8133d0dde6cbd4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0cc1987e56eea22086438cbd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c78685d1a0fd3205db4b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c0597f8381199cfb901d061",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e4f01eb526b1ad531c43eb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e65a4932c593fd34a3007b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02b0afdd69b184871f300396",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f41f5821c2721574073d81c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ff7f308878bf1748fbdc56b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d6e007c77b9d4ce3a49fc49",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-270648b9b1fac96c59be320f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44e17037c1a653c7cacf7409",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-521d555cba5c97866f08f22b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Book II, title 6 recognition rules", "NBN EN ISO/IEC 17025"],
+      "attestation": {
+        "propositionSha256": "7d11adf6538295efc3f2f554540300cde95dead2c93c1614cb8133d0dde6cbd4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The actor is a recognised laboratory, not a construction company; relevance is limited to records the company keeps.",
+        "blind": true
+      },
+      "notes": "Arts. 13, 60 and 64 of the 2025 decree and the consolidated art. VI.3-18 with its future-law version match the record."
+    },
+    {
+      "propositionId": "lk-e6d526cd-80f7-4974-9f89-6aaf8ee10075",
+      "inputSha256": "17d0a9f29becfc398981a03f2a0d2faf3b47e17b927aa3be0b545479255b77eb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says art. 3, 4° defines pesticides as plant protection products and biocides but omits art. 2, which applies the ordinance only to plant protection products; for a manager maintaining plants the practical effect is small, but the note is misleading.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add that art. 2 limits the ordinance to plant protection products (art. 3, 4°, a)), so the manager's duty concerns those products only.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fda1fd6b42cd36682f3d954f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6209e93d625d5422b09899d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38f9e4b2d42d8eac05223ce0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf2dd94b6642619e7a4bf07d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a1f19539edb0305a8de14f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-25e3f72f67a680327647333f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a9724fa23b8b82b6541042a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-530588b0b53446604caf5345",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e02b8e1a163ac751fedb2a9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-85eaf370-389b-474a-8ec2-2b7c8c49e016": "66ae42dc3d55ede7013083b9c18195d8566aca8019491915aff5c6e051a828c6"
+      },
+      "unreadSources": [
+        "Annex IV of the ordinance",
+        "Forest Code of 19 December 1854, art. 1",
+        "Amendments of the ordinance after the Justel text update of 18 June 2014"
+      ],
+      "attestation": {
+        "propositionSha256": "17d0a9f29becfc398981a03f2a0d2faf3b47e17b927aa3be0b545479255b77eb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or landscaping contractor maintaining plants in Brussels public spaces for a public service is a manager under art. 3, 13°.",
+        "blind": true
+      },
+      "notes": "Manager definition, negative case for other contractors, public-space definition, transition and derogation link match the archived text."
+    },
+    {
+      "propositionId": "lk-ee8072ce-6b8a-4170-81c9-3ca62fdfb31e",
+      "inputSha256": "4303d1737d2f5dcfd957e2e0cf1220f10d8d8ad094b27c47c2b379a40a8057e5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 8.5.1, § 1 of the Energy Order introduces the certificate of competence 'op vrijwillige basis'; the record does not say the certificate is voluntary, so the conditions could be read as a licence to perform the works.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14"],
+          "proposedCorrection": "Add to the actor or a limitation that the certificate is voluntary (art. 8.5.1, § 1) and these are conditions for obtaining it, not for doing the works.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-de27433c1db64ca22208715d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26fb8f571955b6a483e69d28",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0ad90f9c6bf221344a0bca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51982e1c55cac822aa1c2207",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81420ea41c11bbcbad85f728",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85daf17d88995287cf939e5b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53cc2d1c60b9a94265eddfb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7524295787e767f633acd72f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Flemish Government decree of 30 November 2018 (NUMAC 2018015561) on the aspirant certificate",
+        "Annex files of the ministerial decree of 28 December 2018"
+      ],
+      "attestation": {
+        "propositionSha256": "4303d1737d2f5dcfd957e2e0cf1220f10d8d8ad094b27c47c2b379a40a8057e5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Installer certification categories (PV, solar thermal, heat pumps, insulation) concern construction-trade workers in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 50 paragraphs three to five, the category list of art. 8.5.1, § 1 and § 3, 3° match; categories 1°/1 and 4° correctly left unknown; the three paragraphs share actor and trigger, so no split is needed."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.3,
+      "detail": "run once by the orchestrator at 1c109f688fdb516b2a40f971056fdba9dc655051 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.7,
+      "detail": "run once by the orchestrator at 1c109f688fdb516b2a40f971056fdba9dc655051 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}
