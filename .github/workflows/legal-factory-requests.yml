@@ -335,7 +335,6 @@ jobs:
             .cache/legal-index
           key: legal-factory-${{ hashFiles('scripts/legal-review.py', 'scripts/legal-index.py', 'scripts/legal-context.py', 'docs/legal-knowledge/generated/sources.jsonl') }}-${{ steps.fingerprint.outputs.hash }}
 
-
   start-publication-ci:
     # Pull-request runs triggered by this workflow's pushes wait for approval, so the required check never reaches a
     # publication branch. Start CI on unqueued publications; an enabled queue owns CI for eligible ready PRs.
