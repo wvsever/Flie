@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-04245bbccbfe0b16c794740e",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-near-ready-20261214-1746"
+  },
+  "baseCommit": "870729248b88fb40ea8223980031d27576fe5d52",
+  "startedAt": "2026-12-14T16:47:00Z",
+  "completedAt": "2026-12-14T17:06:52Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964"
+    }
+  ],
+  "assigned": ["lk-1bc493f0-0c9d-4ad2-91b5-ade8b4e1000a"],
+  "items": [
+    {
+      "propositionId": "lk-1bc493f0-0c9d-4ad2-91b5-ade8b4e1000a",
+      "inputSha256": "3b49e9ae819d5b0035a48a4d4dbf9d879edf896baed6ada1531a8c16f6e03575",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Dutch 'houders' denotes physical containers, not the legal actor. The record assigns the obligation to an object. Article 12(1)(g) sets a condition on placing on the market, subsequent supply or making available to another person. Article 12(7) specifies container label content in passive voice, not a generic duty of all holders/operators.",
+          "proposedCorrection": "Describe the undertaking placing/supplying/making the relevant containers available under Article 12(1)(g); retain the passive product requirement in 12(7) and do not invent a universal installer relabelling duty. Add exact evidence from 12(1).",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "TRANSLATION",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Article 38 expressly makes Article 12 applicable from 1 January 2025, while Article 37(2) continues the previous regulation's labelling provision through 31 December 2024. The proposition omits that temporal boundary. Official text: https://eur-lex.europa.eu/eli/reg/2024/573/oj/eng.",
+          "proposedCorrection": "Add evidenced application date 2025-01-01 and distinguish entry into force of the regulation from application of Article 12.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The core Article 12(7) content is supported, but the explicit implementing instrument 2024/2174 requires additional precise label text and conditions. Its Article 1 includes the reclaimed-gas statement and a mixture adjustment rule; the record's generic limitation does not identify the concrete implementing rules. See https://eur-lex.europa.eu/eli/reg_impl/2024/2174/oj and the consolidated version including amendment 2025/1870.",
+          "proposedCorrection": "Acquire and verify the current implementing instrument, including amendment 2025/1870; link a separate existing label-format proposition if available, otherwise expressly delimit this record to Article 12(7) and cite the concrete implementing requirements. Do not equate compliant labelling with authorization for refrigerant use under Article 13.",
+          "missingSource": "Commission Implementing Regulation (EU) 2024/2174, as amended by 2025/1870",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c435cb474bc7423307c85687",
+          "outcome": "YIELDED_CLAIMS",
+          "note": "Art 12(7), core indication and batch/facility information supported."
+        },
+        {
+          "passageId": "p-5f7515f155a04f1275352373",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art 12(1), supply/market scope and container category."
+        },
+        {
+          "passageId": "p-2ac496983029ac0ca5674d0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f0fca0f4b54f5ff5442746b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art 12(17) implementing power."
+        },
+        {
+          "passageId": "p-4950824e32a38882a68b9c0c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Art 2 general scope."
+        }
+      ],
+      "unreadSources": [
+        "Full current consolidated implementing act 2024/2174 including amendment 2025/1870: official excerpts retrieved; full article-by-article verification and archive binding remain outstanding."
+      ],
+      "registerLinks": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "3b49e9ae819d5b0035a48a4d4dbf9d879edf896baed6ada1531a8c16f6e03575",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      },
+      "notes": "Core textual interpretation confirmed against archived Dutch article 12(7) and official EUR-Lex. Conditional relevance for Belgian HVAC/refrigeration contractors that place/supply containers; no general construction-worker duty. No PASS claimed; full context and implementing source verification outstanding. Independent review made without other reviewer conclusions on this digest."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 870729248b88fb40ea8223980031d27576fe5d52",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 8.6
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 870729248b88fb40ea8223980031d27576fe5d52",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.6
+    }
+  ],
+  "notes": "Independent source-backed review only; no changes or approval. Current main blob matched pinned record before submission."
+}
