@@ -216,7 +216,7 @@ class RequestHealthTest(Fixture):
             self.assertEqual(report["currentRequestIds"], 2)
             self.assertEqual(report["currentAnsweredIds"], 1)
             self.assertEqual(report["currentUnansweredIds"], 1)
-            self.assertEqual(report["unansweredByLane"], {"read-only": 0, "serialized": 1})
+            self.assertEqual(report["unansweredByLane"], {"read-only": 0, "serialized": 1, "publication": 0})
             self.assertEqual(report["unansweredOver15Minutes"], 1)
             self.assertEqual(report["responseStatuses"]["INVALID"], 1)
             self.assertEqual(report["executorErrorRate"], 0)
@@ -317,11 +317,11 @@ class PendingLaneRoutingTest(Fixture):
         with mock.patch.object(cli, "ROOT", self.seed), mock.patch.object(cli, "executor", return_value=ex), \
                 mock.patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
             self.assertEqual(cli.main(["pending", "--branch", branch]), 0)
-            self.assertEqual(output.read_text(), "pending=3\nread_only=2\nserialized=1\n")
+            self.assertEqual(output.read_text(), "pending=3\nread_only=2\nserialized=1\npublication=0\n")
             self.assertEqual(cli.main(["--lane", "read-only", "process", "--branch", branch]), 0)
             output.write_text("")
             self.assertEqual(cli.main(["pending", "--branch", branch]), 0)
-            self.assertEqual(output.read_text(), "pending=1\nread_only=0\nserialized=1\n")
+            self.assertEqual(output.read_text(), "pending=1\nread_only=0\nserialized=1\npublication=0\n")
         for body in (first, second):
             response = json.loads(ex.store.read(remote.response_path(body["requestId"])))
             self.assertEqual(response["requestId"], body["requestId"])
@@ -345,12 +345,12 @@ class PendingLaneRoutingTest(Fixture):
             for lane, expected in (("all", 2), ("read-only", 1), ("serialized", 1)):
                 output.write_text("")
                 self.assertEqual(cli.main(["--lane", lane, "pending", "--branch", branch]), 0)
-                self.assertEqual(output.read_text(), f"pending={expected}\nread_only=1\nserialized=1\n")
+                self.assertEqual(output.read_text(), f"pending={expected}\nread_only=1\nserialized=1\npublication=0\n")
 
             # A read-only-only push should not queue a serialized job; an empty branch queues neither.
             for session, bodies, expected in ((SESSION_B, [self.request("metrics.report", {}, SESSION_B)],
-                                                "pending=1\nread_only=1\nserialized=0\n"),
-                                               ("empty-session", [], "pending=0\nread_only=0\nserialized=0\n")):
+                                                "pending=1\nread_only=1\nserialized=0\npublication=0\n"),
+                                               ("empty-session", [], "pending=0\nread_only=0\nserialized=0\npublication=0\n")):
                 other = remote.REQUEST_PREFIX + session
                 git(self.seed, "checkout", "-b", other, "main")
                 for body in bodies:
@@ -361,6 +361,108 @@ class PendingLaneRoutingTest(Fixture):
                 output.write_text("")
                 self.assertEqual(cli.main(["pending", "--branch", other]), 0)
                 self.assertEqual(output.read_text(), expected)
+
+
+class PublicationLaneTest(Fixture):
+    def test_independent_claim_completes_while_publication_is_validating(self):
+        from concurrent.futures import ThreadPoolExecutor
+
+        publisher = self.runner()
+        package, fence = self.claim(publisher, [1])
+        submitted = self.ok(publisher, "submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(1, self.digest(1))])})
+        claimant = self.runner()
+        qid, other = self.define(claimant, [2], SESSION_B)
+        validating = threading.Event()
+        release = threading.Event()
+        original_checks = publisher.publish_checks
+
+        def blocked_checks(worktree, base_ref):
+            validating.set()
+            if not release.wait(20):
+                raise AssertionError("independent claim did not unblock publication")
+            return original_checks(worktree, base_ref)
+
+        publisher.publish_checks = blocked_checks
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            publication = pool.submit(self.ok, publisher, "publish.prepare",
+                                      {"submissionRequestIds": [submitted["requestId"]]})
+            try:
+                self.assertTrue(validating.wait(20), "publication never entered validation")
+                response = self.ok(claimant, "claims.claim", {"packageId": other["packageId"],
+                                   "role": "REVIEWER", "queueRequestId": qid}, SESSION_B)
+                self.assertGreater(response["result"]["fence"], fence)
+                self.assertFalse(publication.done())
+            finally:
+                release.set()
+            self.assertEqual(publication.result(timeout=20)["status"], "OK")
+
+    def test_publications_are_not_executed_by_claim_writer(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch)
+        publish = self.request("publish.prepare", {})
+        claim = self.request("claims.claim", {})
+        read = self.request("metrics.report", {})
+        for body in (publish, claim, read):
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "mixed publication and claim")
+        git(self.seed, "push", "origin", branch)
+        ex = self.runner()
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex):
+            self.assertEqual(cli.main(["--lane", "serialized", "sweep"]), 0)
+            self.assertTrue(ex.store.exists(remote.response_path(claim["requestId"])))
+            self.assertFalse(ex.store.exists(remote.response_path(publish["requestId"])))
+            self.assertFalse(ex.store.exists(remote.response_path(read["requestId"])))
+            self.assertEqual(cli.main(["--lane", "publication", "sweep"]), 0)
+            self.assertTrue(ex.store.exists(remote.response_path(publish["requestId"])))
+
+    def test_cross_branch_publication_dependency_is_deferred(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        submit = self.request("submit.result", {}, SESSION_A)
+        publish = self.request("publish.prepare", {"submissionRequestIds": [submit["requestId"]]}, SESSION_B)
+        for body in (submit, publish):
+            git(self.seed, "checkout", "-b", remote.REQUEST_PREFIX + body["sessionId"], "main")
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+            git(self.seed, "add", "-A")
+            git(self.seed, "commit", "-m", "cross-branch dependency")
+            git(self.seed, "push", "origin", remote.REQUEST_PREFIX + body["sessionId"])
+        ex = self.runner()
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex):
+            self.assertEqual(cli.main(["--lane", "publication", "sweep"]), 0)
+            self.assertFalse(ex.store.exists(remote.response_path(publish["requestId"])))
+            self.assertEqual(cli.main(["--lane", "serialized", "sweep"]), 0)
+            self.assertEqual(cli.main(["--lane", "publication", "sweep"]), 0)
+            self.assertEqual(json.loads(ex.store.read(remote.response_path(publish["requestId"])))["status"],
+                             "NOT_FOUND")
+
+    def test_publication_waits_for_durable_submission_response(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch)
+        submit = self.request("submit.result", {})
+        publish = self.request("publish.prepare", {"submissionRequestIds": [submit["requestId"]]})
+        for body in (publish, submit):
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "dependent publication")
+        git(self.seed, "push", "origin", branch)
+        ex = self.runner()
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex):
+            self.assertEqual(cli.main(["--lane", "publication", "sweep"]), 0)
+            self.assertFalse(ex.store.exists(remote.response_path(publish["requestId"])))
+            self.assertEqual(cli.main(["--lane", "serialized", "sweep"]), 0)
+            self.assertTrue(ex.store.exists(remote.response_path(submit["requestId"])))
+            self.assertEqual(cli.main(["--lane", "publication", "sweep"]), 0)
+            response = json.loads(ex.store.read(remote.response_path(publish["requestId"])))
+            self.assertEqual(response["status"], "NOT_FOUND")
 
 
 class RequestValidationTest(Fixture):
@@ -720,11 +822,78 @@ class SubmissionTest(Fixture):
         review = self.send(ex, self.request("submit.result", {"fence": fence, "result": result(
             package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(2, self.digest(2))])}))
         body = self.request("publish.prepare", {"submissionRequestIds": [review["requestId"]]})
-        lost, _ = ex.process(json.dumps(body).encode(), f"{body['requestId']}.json", SESSION_A)  # crash after push
+        lost, _ = ex.process(json.dumps(body).encode(), f"{body['requestId']}.json", SESSION_A)
         self.assertEqual(lost["status"], "OK", lost["errors"])
+        # New prepare leaves both refs untouched until answer commits atomically.
+        self.assertFalse(remote.remote_branch_tip(ex, lost["result"]["branch"]))
+        # Reproduce an orphan created by the OLD non-atomic executor for rollout compatibility.
+        git(ex.root, "push", "origin", f"{lost['result']['commit']}:refs/heads/{lost['result']['branch']}")
         replay = self.send(self.runner(), body)
         self.assertTrue(replay["result"]["replayed"])
         self.assertEqual(replay["result"]["commit"], lost["result"]["commit"])
+
+    def test_atomic_prepare_crash_before_commit_leaves_no_publication(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [2])
+        review = self.ok(ex, "submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(2, self.digest(2))])})
+        body = self.request("publish.prepare", {"submissionRequestIds": [review["requestId"]]})
+        raw = json.dumps(body).encode()
+        prepared, _ = ex.process(raw, body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(prepared["status"], "OK", prepared["errors"])
+        self.assertIsNone(remote.remote_branch_tip(ex, prepared["result"]["branch"]))
+        self.assertFalse(ex.store.exists(remote.response_path(body["requestId"])))
+        self.assertFalse(ex.store.exists("publications/" + review["requestId"]))
+        published = self.send(self.runner(), body)
+        self.assertEqual(published["status"], "OK", published["errors"])
+        self.assertEqual(remote.remote_branch_tip(ex, published["result"]["branch"]), published["result"]["commit"])
+
+    def test_staged_results_reuse_exact_immutable_blob(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [2])
+        self.ok(ex, "submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(2, self.digest(2))])})
+        with mock.patch.object(ex.store, "read_blob", wraps=ex.store.read_blob) as read:
+            first = ex.staged_results()
+            self.assertEqual(len(first), 1)
+            self.assertEqual(ex.staged_results(), first)
+            self.assertEqual(read.call_count, 1)
+            ex.store.refresh()
+            self.assertEqual(ex.staged_results(), first)
+            self.assertEqual(read.call_count, 1)
+
+    def test_parallel_publications_of_same_submission_create_only_one_branch(self):
+        from concurrent.futures import ThreadPoolExecutor
+
+        seed = self.runner()
+        package, fence = self.claim(seed, [2])
+        review = self.ok(seed, "submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(2, self.digest(2))])})
+        runners = [self.runner(), self.runner()]
+        barrier = threading.Barrier(2)
+        bodies = [self.request("publish.prepare", {"submissionRequestIds": [review["requestId"]]})
+                  for _ in runners]
+        for ex in runners:
+            checks = ex.publish_checks
+
+            def synchronized_checks(worktree, base_ref, original=checks):
+                result = original(worktree, base_ref)
+                barrier.wait(timeout=20)
+                return result
+
+            ex.publish_checks = synchronized_checks
+
+        def publish(ex, body):
+            return self.send(ex, body)
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            outcomes = list(pool.map(publish, runners, bodies))
+        self.assertEqual(sorted(row["status"] for row in outcomes), ["CONFLICT", "OK"])
+        refs = git(self.origin, "for-each-ref", "--format=%(refname)", "refs/heads/" + remote.PUBLISH_PREFIX)
+        self.assertEqual(len(refs.splitlines()), 1)
+        seed.store.refresh()
+        winner = next(row for row in outcomes if row["status"] == "OK")
+        self.assertEqual(seed.store.read("publications/" + review["requestId"]).decode(), winner["requestId"])
 
     def test_complete_after_review_and_replay(self):
         ex = self.runner()

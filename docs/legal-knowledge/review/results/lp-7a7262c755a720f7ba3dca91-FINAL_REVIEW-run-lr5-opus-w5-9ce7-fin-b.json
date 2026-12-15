@@ -1,0 +1,690 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7a7262c755a720f7ba3dca91",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-9ce7-fin-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "864efe4eae454d53febc41e272caebcad0e0022e",
+  "startedAt": "2026-12-15T21:45:55Z",
+  "completedAt": "2026-12-15T21:47:35Z",
+  "assigned": [
+    "lk-248f1e2e-37f4-464b-8690-3d93d12c0e61",
+    "lk-2b3213c9-759b-4955-84a3-d6a8772bdab8",
+    "lk-2e5e6485-b5a7-4df9-b55b-1865f640cce7",
+    "lk-3f212252-e6f8-4cba-94e4-1db50e842dd8",
+    "lk-507c593a-bcc8-4ceb-a9f0-cf53aa254fe8",
+    "lk-59c3d389-1941-4047-8668-b984eca4a7f1",
+    "lk-69f29e81-70a8-4f90-85f7-97a974aa7146",
+    "lk-7e07d980-9156-40ab-a170-c51d3de3d640",
+    "lk-a8c1def5-5716-4748-a231-59b4f2744eb2",
+    "lk-c0691675-1842-43b6-b654-88eb065a6d69",
+    "lk-f76b75c3-dcfc-4ee7-bd74-7ae78347966b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-248f1e2e-37f4-464b-8690-3d93d12c0e61",
+      "inputSha256": "9e8ec8aca35f082d989c248db55dcad451b64193e606772866be2260d673ec4c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-674cc16749106a1a0060cca7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93568c9ec5da83c77d1a5a7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e973f38134c3216c7e601059",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-725d2157b002d4105adf39bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-623cf50d690949522905ec66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526277255a9ba11ce1360c0b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Prestatiebestek ABSW 2003",
+        "Annex 15 bijlage 4 (offer) and approved building programme"
+      ],
+      "attestation": {
+        "propositionSha256": "9e8ec8aca35f082d989c248db55dcad451b64193e606772866be2260d673ec4c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Model PPP contract clause in the archived Besluit Vlaamse Codex Wonen annex 15; concerns a construction company only as private partner (superficiary) or its contractor, as the record states.",
+        "blind": true
+      },
+      "notes": "Quotes of art. II.6, first and second paragraphs, match the archive; actor and object correct; contractual nature, uncertain legal basis (art. 5.7 shown as '...') and unread ABSW 2003 are disclosed. No blocking finding."
+    },
+    {
+      "propositionId": "lk-2b3213c9-759b-4955-84a3-d6a8772bdab8",
+      "inputSha256": "eb7d34b95312b4cea048e82eab64b308d5c72167868c710be1ba400b3c266d85",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "The clause grants the Flemish government a right (termination or design adaptation); 'exception' is not the most accurate kind, as it is not a derogation from a stated rule but a discretionary power.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Consider kind 'permission' or 'right' if the schema allows; otherwise note in the title that it is a power of the government."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-674cc16749106a1a0060cca7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93568c9ec5da83c77d1a5a7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e973f38134c3216c7e601059",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-725d2157b002d4105adf39bd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["VMSW maximum building costs C-2001"],
+      "attestation": {
+        "propositionSha256": "eb7d34b95312b4cea048e82eab64b308d5c72167868c710be1ba400b3c266d85",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Model PPP contract clause; affects a construction company only as private partner.",
+        "blind": true
+      },
+      "notes": "Art. I.4, second and third paragraphs, quoted correctly; termination right and alternative design adaptation with the 80 % cap correctly stated as government powers."
+    },
+    {
+      "propositionId": "lk-2e5e6485-b5a7-4df9-b55b-1865f640cce7",
+      "inputSha256": "2ea8321deef11634e6db84b584d97b7360a8271d8805d8c4a47eb16b4a8c193a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/conditions/4",
+          "explanation": "'Not as a permanent alternative to removal' goes beyond the text: only a risk-control measure is defined as temporary pending removal; safe management (10°/1) keeps low-risk materials in that status without a stated end.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Say that a risk-control measure is temporary pending removal and that safe management keeps low-risk materials low-risk, without stating that enclosure can never be lasting.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0a10013468a3d2270fcb8979",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-53edace37665231e73ef188a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2742eb930416eb13e0b2686",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c2da223b17177e19e138b40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad1f9981b8ee2565b67030a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38fbca2c18b9de426f196c14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32df2c1b2328b7b230b4999b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a06740228cef90a730b76c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20488a47ae988cacdc628ca9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f5bf045fae89160643411c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2ea8321deef11634e6db84b584d97b7360a8271d8805d8c4a47eb16b4a8c193a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Enclosing or covering asbestos materials, including roof and facade cladding, is construction work a contractor performs in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 33/1 § 2 (2024-07-20) quoted correctly; three cumulative conditions, roof/facade ban and definitions (5°/1, 5°/2, 8°/1, 10°/1) verified."
+    },
+    {
+      "propositionId": "lk-3f212252-e6f8-4cba-94e4-1db50e842dd8",
+      "inputSha256": "4f6a2f49ea6b1af55d80a223ac172f4a4173d6f78c22195a3a7cc47e11eb6f7d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-53edace37665231e73ef188a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2742eb930416eb13e0b2686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77080107dadecb8e56d55df3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32df2c1b2328b7b230b4999b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a06740228cef90a730b76c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20488a47ae988cacdc628ca9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f5bf045fae89160643411c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34b476e993da8e10c26da20c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db7a66cccb115aec2bc30ff3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fbeaa2e5d078467a56a9830",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fc46c872120638ce464ec78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7e51d92849ecc4672494e6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f3f89a97f947f4bf6a02ee6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47e49daa55772bee8a32afbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28a3aa149894312ea8626b71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9b902f3cda81debd4bd5600",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Inspectieprotocol asbestinventarisatie"],
+      "attestation": {
+        "propositionSha256": "4f6a2f49ea6b1af55d80a223ac172f4a4173d6f78c22195a3a7cc47e11eb6f7d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Owner duty for buildings from 2000 or earlier; affects a construction company as owner of its own buildings and as transfer-related context.",
+        "blind": true
+      },
+      "notes": "Art. 33/9 § 1 first paragraph, art. 33/13, art. 3 § 2 definitions, art. 33/14 § 1 and VLAREMA art. 5.4.2 (version 2024-04-08, no other paragraphs, not touched by the archived 2026 amendment) all verified; no postponement found in archived VLAREMA. Exceptions and powers correctly stated."
+    },
+    {
+      "propositionId": "lk-507c593a-bcc8-4ceb-a9f0-cf53aa254fe8",
+      "inputSha256": "ddd4dbd16a2c41dbb96fb59e33e7a5892a6d048f8ef5812b6c66cf7cd7334319",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title makes the declaration on honour depend on the owner knowing of enclosed materials ('an owner who knows ... reports them ... and gives'); in the text the declaration is a separate unconditional sentence that every owner gives. The action field states it correctly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Reword: an owner who knows or should know of enclosed or covered asbestos materials reports them; every owner gives the expert a declaration on honour that it does not know and should not know of unreported ones."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d8e8a95dbbba338147d70b70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03d61f300d5f95510b8f16e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8bfaa42af3d6895e8bd790d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Inspectieprotocol asbestinventarisatie"],
+      "attestation": {
+        "propositionSha256": "ddd4dbd16a2c41dbb96fb59e33e7a5892a6d048f8ef5812b6c66cf7cd7334319",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Owner duty during an asbestos inventory; concerns a construction company as owner of its own buildings.",
+        "blind": true
+      },
+      "notes": "Art. 33/10 § 3, second paragraph, quoted correctly."
+    },
+    {
+      "propositionId": "lk-59c3d389-1941-4047-8668-b984eca4a7f1",
+      "inputSha256": "6472d8d8778a655d53aeebb86b2f317c2f6d53abc289dafd3056c235582179db",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-53edace37665231e73ef188a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f2742eb930416eb13e0b2686",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77080107dadecb8e56d55df3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32df2c1b2328b7b230b4999b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a06740228cef90a730b76c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20488a47ae988cacdc628ca9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f5bf045fae89160643411c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-34b476e993da8e10c26da20c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db7a66cccb115aec2bc30ff3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fbeaa2e5d078467a56a9830",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47e49daa55772bee8a32afbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28a3aa149894312ea8626b71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9b902f3cda81debd4bd5600",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6472d8d8778a655d53aeebb86b2f317c2f6d53abc289dafd3056c235582179db",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Duty on associations of co-owners; a construction company is concerned only as co-owner or as contractor for common parts.",
+        "blind": true
+      },
+      "notes": "Art. 33/9 § 1 second paragraph, two-year postponement power, art. 33/13 exclusion and art. 33/14 § 1 fourth paragraph verified; uncertainty about VLAREMA art. 5.4.2 for common parts properly disclosed."
+    },
+    {
+      "propositionId": "lk-69f29e81-70a8-4f90-85f7-97a974aa7146",
+      "inputSha256": "f57b90fc636a73e40f463711a8ed0cadc13a87fc51d5b209c1e7994d3ebf3a50",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Joins two prohibitions and a duty to keep the destination; acceptable as they share actor, clause and consent mechanism, but the ban on restoring the land to its original state at the end (sixth paragraph) is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Optionally add a limitation noting art. II.6, sixth paragraph (no restoration of the land at the end) as a related clause not covered."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-674cc16749106a1a0060cca7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93568c9ec5da83c77d1a5a7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e973f38134c3216c7e601059",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-725d2157b002d4105adf39bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-623cf50d690949522905ec66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526277255a9ba11ce1360c0b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f57b90fc636a73e40f463711a8ed0cadc13a87fc51d5b209c1e7994d3ebf3a50",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Model PPP contract clause; affects a construction company only as private partner.",
+        "blind": true
+      },
+      "notes": "Art. II.6, third and fourth paragraphs, quoted correctly; consent exception rightly limited to altering, demolishing or removing and to the destination."
+    },
+    {
+      "propositionId": "lk-7e07d980-9156-40ab-a170-c51d3de3d640",
+      "inputSha256": "e6917c9603bd2d466b6512fd05dd2295357313329cde6c7373b271446cd1c6f4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The text does not impose a duty to obtain the permit; it makes definitive consent and continuation depend on it. Also 'de overeenkomst' in art. II.13 is read as the superficies agreement, which is plausible in chapter II but not certain.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "State the action as a condition with consequences rather than a duty, and note that 'de overeenkomst' in art. II.13 may mean the superficies agreement or the whole agreement."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-674cc16749106a1a0060cca7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93568c9ec5da83c77d1a5a7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e973f38134c3216c7e601059",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-725d2157b002d4105adf39bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b117551270db96968a55a15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03fb812d7c3bd2dc5881d35e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89797df1d785c9958e01581e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Algemene aannemingsvoorwaarden (KB 26 september 1996), art. 20 § 2"],
+      "attestation": {
+        "propositionSha256": "e6917c9603bd2d466b6512fd05dd2295357313329cde6c7373b271446cd1c6f4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Model PPP contract clause; affects a construction company only as private partner.",
+        "blind": true
+      },
+      "notes": "Arts. I.4 first paragraph and II.13 quoted correctly; same eighteen-month trigger with two consequences, combination disclosed as undetermined."
+    },
+    {
+      "propositionId": "lk-a8c1def5-5716-4748-a231-59b4f2744eb2",
+      "inputSha256": "48643b50fd4289765c149cf10da2a1310ea1115e96814b7a0b73e6ed977542de",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Earlier ending is possible under the same model (art. II.13 lapse by law, art. II.5 termination for non-payment, art. II.14 with art. IV.1); the empty exceptions array could suggest the thirty years always run.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add a limitation that the superficies may end earlier under arts. II.5, II.13 and IV.1 of the model."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-674cc16749106a1a0060cca7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93568c9ec5da83c77d1a5a7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e973f38134c3216c7e601059",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-725d2157b002d4105adf39bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-623cf50d690949522905ec66",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526277255a9ba11ce1360c0b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Wet van 10 januari 1824 over het recht van opstal / Burgerlijk Wetboek boek 3 (maximum term)"
+      ],
+      "attestation": {
+        "propositionSha256": "48643b50fd4289765c149cf10da2a1310ea1115e96814b7a0b73e6ed977542de",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Model PPP contract clause; affects a construction company only as private partner.",
+        "blind": true
+      },
+      "notes": "Art. II.4 quoted correctly; term, renewal conditions, no tacit renewal and lapse by law verified."
+    },
+    {
+      "propositionId": "lk-c0691675-1842-43b6-b654-88eb065a6d69",
+      "inputSha256": "5e9d4353108cdd4594712a9766a5173049f2bb1dffab9cbee301625da6da3beb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d8e8a95dbbba338147d70b70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03d61f300d5f95510b8f16e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8bfaa42af3d6895e8bd790d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b6f514bf2fce0615750911",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6afa4bd3bca577e25da6973",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab23f3720ed7fbccbb7b3ed6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Inspectieprotocol asbestinventarisatie", "Certificatiereglement asbest"],
+      "attestation": {
+        "propositionSha256": "5e9d4353108cdd4594712a9766a5173049f2bb1dffab9cbee301625da6da3beb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Who may draw up an asbestos inventory; relevant to a construction company owning or operating buildings with internal prevention advisers.",
+        "blind": true
+      },
+      "notes": "Art. 33/10 § 3 first, third and last paragraphs and VLAREMA art. 5.4.11 (2024-04-08) verified; the three cumulative conditions and supervision correctly stated."
+    },
+    {
+      "propositionId": "lk-f76b75c3-dcfc-4ee7-bd74-7ae78347966b",
+      "inputSha256": "7b1b57d8806f92ae67b54d0a362e0abcffe74a7888d9d9cb1f97b06db120a45a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d8e8a95dbbba338147d70b70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03d61f300d5f95510b8f16e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8bfaa42af3d6895e8bd790d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-32df2c1b2328b7b230b4999b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a06740228cef90a730b76c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20488a47ae988cacdc628ca9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f5bf045fae89160643411c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7b1b57d8806f92ae67b54d0a362e0abcffe74a7888d9d9cb1f97b06db120a45a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Owner duty to give access for the inventory; concerns a construction company as owner of its own buildings.",
+        "blind": true
+      },
+      "notes": "Art. 33/10 § 3, fourth paragraph, quoted correctly with the reasonable-and-proportionate limit and definitions."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 9.9,
+      "detail": "run once by the orchestrator at 864efe4eae454d53febc41e272caebcad0e0022e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.1,
+      "detail": "run once by the orchestrator at 864efe4eae454d53febc41e272caebcad0e0022e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}
