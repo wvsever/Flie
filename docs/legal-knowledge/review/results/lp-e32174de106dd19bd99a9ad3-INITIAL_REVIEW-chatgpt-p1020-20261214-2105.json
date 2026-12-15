@@ -1,0 +1,458 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e32174de106dd19bd99a9ad3",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1020-20261214-2105"
+  },
+  "baseCommit": "92f6a0a54d18627ed884295cdf017bb5c30d7047",
+  "startedAt": "2026-12-14T20:05:00Z",
+  "completedAt": "2026-12-14T20:22:11Z",
+  "assigned": [
+    "lk-06b6920e-1d54-498f-8bd4-0333c112ab1f",
+    "lk-0d239501-5d3b-41e2-be46-0388dfc76d6c",
+    "lk-2e357e8a-9bf4-41df-8d25-fdf4d0ef631d",
+    "lk-656bcec1-028e-4fd5-893b-60c4cf1f5396",
+    "lk-66823804-3150-4460-9b0c-8e13b858e6f9",
+    "lk-877bd244-2801-473f-9ea2-90a3044c44db",
+    "lk-8d1905c8-ea5a-4e4a-84d3-33793b6eac6d",
+    "lk-9cd28853-c75b-4549-afb9-80cfaa43d862",
+    "lk-c28ed0a5-245d-4c85-8913-53d04132c9a6",
+    "lk-ed48f3df-2489-4fbc-9cb6-2043bab37615"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-9cd28853-c75b-4549-afb9-80cfaa43d862",
+      "inputSha256": "4d477cd34860cbdae41ac5bc3804e5135299eb188bb839f94c11915d741b3575",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The archived 1 October 2026 industrial-emissions decree article 3 reinstates art. 1.2.2.2: a ministerial emerging-tech deviation from 4.1.2.1 §1 may last at most 30 months and also covers corresponding permit conditions, subject to the stated procedure. Art. 4.1.2.1 §2 separately deems compliance with decree/permit conditions consistent with §1. The title's always and empty exceptions obscure both.",
+          "proposedCorrection": "Add evidenced structured exception and deeming context; do not treat the ministerial deviation as automatic.",
+          "evidenceIds": ["e1", "e5"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e40b3557afd0d58a870c6e6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db9ae63b00a7360ee7fd3eb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-daba1ad11a1c421daa62aa5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33cbefc39387747fd40c7c27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dcf7de21e67fad1cca7f5f2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Negative case: a valid ministerial deviation for the relevant requirements; not a blanket exemption. Scope remains classified operations, not all contractors.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-8d1905c8-ea5a-4e4a-84d3-33793b6eac6d",
+      "inputSha256": "7b4ed26f513a423dbee0585ecbe1bb5e1f5b8e55eed0e53dd37a3cd197a28a20",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record duty is limited to the alternative thresholds and permit proviso of art. 4.4.7.2.3; its standalone title reads as a general maintenance-record requirement. The types of installation stated in the title are in art. 4.4.7.1.1 §2, which was read as context but is not cited as evidence.",
+          "proposedCorrection": "Put the conditional classified-installation scope in the title, cite §2 directly and link the existing threshold proposition if it is a canonical dependency. Do not invent a retention term.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2a81824dcea2fa57d8d5fe02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43a2c3799b69fe5f7930a825",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63fd265cf3468851b75d0c71",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Negative case: classified depot with precisely 5000 m² and both tonnage measures at or below 70000 t/year, absent other permit terms. Strict greater-than, OR, not AND. The threshold text was also compared with https://wetwetwet.be/nl/vlarem2/a/4.4.7.2.3 (non-authentic consolidation).",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-0d239501-5d3b-41e2-be46-0388dfc76d6c",
+      "inputSha256": "55ce0e64231e309d641376c9c160946518bbfc20711c32b699f6d52f5b953e78",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The actual cited text and a second non-authentic consolidation both show mg/Nm® rather than the claimed cubic-metre unit. The likely correction is not an authenticated unit.",
+          "proposedCorrection": "Acquire the Belgian Gazette publication of the 16 May 2014 inserting decree and verify the unit; until then preserve unknown rather than asserting the unit in the title.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Article 4.4.7.2.1 permits operator classification for persistently different or unlisted substance properties; the examples do not establish unconditional category. Article 4.4.7.2.3 expressly covers 2.4–2.9, not 2.2bis.",
+          "proposedCorrection": "Link classification context, bound examples to their actual properties and do not import 2.3 thresholds into 2.2bis.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9df34378171a26e81b9b36d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a670db8708e3fb17d08efb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87fd1d1174fb9dab07442b57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43a2c3799b69fe5f7930a825",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfa05101451144b877e58355",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bba69c450484a67ccd845958",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d088c7e86d113785730a343c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aae6ff484820d53a326d2261",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b95b106c96f5ee35348b7ce6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47a5a6205711e214ab9e730b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Negative case: a silo of material properly classified SC3 does not trigger this provision. Classification of temporary site installations remains a fact-specific unresolved dependency. Cross-check https://wetwetwet.be/nl/vlarem2/a/4.4.7.2.2bis.",
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Gazette publication of 16 May 2014 inserting decree: unit not confirmed."
+      ]
+    },
+    {
+      "propositionId": "lk-877bd244-2801-473f-9ea2-90a3044c44db",
+      "inputSha256": "1e9a27df207bf70831e94c03787622abf58f16bcbfb5f6a0d160fd142f568857",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "For a listed substance the departure requires properties that constantly place the substance in another category during its stay at the site; a transient difference is not enough. The record conflates this with the unlisted-substance documentation regime and does not cite its full operative text.",
+          "proposedCorrection": "Keep annex examples as a definition; narrow the override to the statutory triggers, cite the full paragraph, and link the separate operator obligations rather than duplicating them.",
+          "evidenceIds": ["e8"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fd355f6b8c5aa3b9e6eca6b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47a5a6205711e214ab9e730b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a670db8708e3fb17d08efb8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Negative case: a listed material whose properties briefly vary is not automatically reclassified under point 1. Sand examples are not generic moisture thresholds.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-ed48f3df-2489-4fbc-9cb6-2043bab37615",
+      "inputSha256": "0dc2913ddbbcb38efdd7a8c06f2e47511ab037af21f4a05afd9ba13ca14f1b52",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Point 1 deals with persistently different listed goods and availability of justification; point 2 with unlisted goods, recording before receipt, and an immediate response to unexpected category. The title combines different triggers and consequences.",
+          "proposedCorrection": "Split into canonical classification/justification obligations and unexpected-delivery response; retain the composite as a predecessor, link annex definition and avoid duplicate records.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The pre-receipt recording sentence follows point 2 (unlisted goods); the record extends it to both branches without evidence.",
+          "proposedCorrection": "Limit the claim to the context supported by point 2 or explicitly record interpretive uncertainty; distinguish persistent difference from an unexpected arrival.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a670db8708e3fb17d08efb8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Negative case: ordinary listed goods matching their annex classification do not trigger special self-classification. The minister's power to amend the annex is separate.",
+      "dependencyDigests": {}
+    },
+    {
+      "propositionId": "lk-66823804-3150-4460-9b0c-8e13b858e6f9",
+      "inputSha256": "5d5f5fc6f2f3b1e3cb7dcd88b24d7848531362305909588b5ea5ab86dd9ab796",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Source prevention, transport/loading loss, waste containment, product-working pollution and demolition/removal are distinct triggers and outcomes. Part 6 is for non-classified installations; the broad title/actor does not say so.",
+          "proposedCorrection": "Split by operative trigger, preserve the original as predecessor, distinguish parallel classified-installation rules and cite scope evidence.",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/limitations",
+          "explanation": "The provision is not permission to use or remove asbestos: REACH restrictions and Belgian worker-protection/removal rules constrain it. The article also separately refers to emission limits and §2 restrictions.",
+          "proposedCorrection": "Resolve or explicitly flag canonical REACH, Belgian worker protection and removal dependencies; do not infer authorization. Check authentic annex units before numeric use.",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ea3a6976d956aa61866630c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-753e7c0528b92092bdd12c7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e15c4e2489ceef55a1caced5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57d42c3879418cbfc643f090",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Negative case: a classified installation needs its applicable Part 4 provision, not an automatic application of Part 6. Federal source and full amendment history not verified in this review.",
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian federal worker-protection and removal provisions; full amendment history not verified."
+      ]
+    },
+    {
+      "propositionId": "lk-06b6920e-1d54-498f-8bd4-0333c112ab1f",
+      "inputSha256": "f5139b71e3066f19fe799a15a2bd7fd6e336fa621586c523e2b428bc08ce8a9a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Entry 6 point 2 separately permits Member States to allow placing on the market of whole legacy articles subject to high health protection; point 3 makes relevant derogations subject to supplier labelling. The current record only captures continued use, leaving the blanket market prohibition incomplete.",
+          "proposedCorrection": "Add the conditional national-market exception and labeling condition; verify Belgian implementing position, do not claim a Belgian derogation exists. Keep expired chrysotile electrolysis derogation historical.",
+          "evidenceIds": ["e1", "e2"],
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-57d42c3879418cbfc643f090",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0bbf8f74fd1c0b2606ad83a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Negative case: article first installed in 2005 or later does not satisfy the pre-2005 legacy use exception. Primary amending instrument checked: https://eur-lex.europa.eu/eli/reg/2016/1005/oj/eng (electrolysis transition ended 1 July 2025). No Belgian exemption verified.",
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian rules implementing any legacy whole-article marketing derogation not verified."
+      ]
+    },
+    {
+      "propositionId": "lk-656bcec1-028e-4fd5-893b-60c4cf1f5396",
+      "inputSha256": "b5e898b7efa10d259569168480ca6e3eeec9c73cbc70595e9963128fa061a5b1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-319024e51a70d8bfa3b292e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba0b0de9b2f5ff9755e3678c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7994c675b60f28b2be8bcd8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1feb00f985dafda0c2b9a34d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6408a60dc5b0bb3d5aa2f9aa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Outdoor contractor works; at least one of the four feasible alternatives, not all four; art. 6.12.3 excludes site total duration less than one day, not the general art. 6.12.2 duty. Negative case: indoor works or total site duration half a day. Verified against archived legal text, Kustcodex chapter 6.12 and the original inserting decree art. 168 (https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1027169). The alternatives implement one duty, not four separate mandatory obligations.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b5e898b7efa10d259569168480ca6e3eeec9c73cbc70595e9963128fa061a5b1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Outdoor contractor works; at least one of the four feasible alternatives, not all four; art. 6.12.3 excludes site total duration less than one day, not the general art. 6.12.2 duty. Negative case: indoor works or total site duration half a day. Verified against archived legal text, Kustcodex chapter 6.12 and the original inserting decree art. 168 (https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1027169). The alternatives implement one duty, not four separate mandatory obligations.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-2e357e8a-9bf4-41df-8d25-fdf4d0ef631d",
+      "inputSha256": "494c74c531cad9c573830e0f0e84c2710639a09cdf4d1029e204ce58c8b56881",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6408a60dc5b0bb3d5aa2f9aa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba0b0de9b2f5ff9755e3678c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7994c675b60f28b2be8bcd8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-319024e51a70d8bfa3b292e9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1feb00f985dafda0c2b9a34d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "Applies to outdoor contractor demolition when dry weather OR wind causing visible dispersion, subject to safety; negative case: demolition lasting half a day, even on a longer construction site. Exact wording and application date confirmed in archived source, Kustcodex chapter 6.12 and inserting decree art. 168 (https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1027169). No automatic weather threshold inferred.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "494c74c531cad9c573830e0f0e84c2710639a09cdf4d1029e204ce58c8b56881",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to outdoor contractor demolition when dry weather OR wind causing visible dispersion, subject to safety; negative case: demolition lasting half a day, even on a longer construction site. Exact wording and application date confirmed in archived source, Kustcodex chapter 6.12 and inserting decree art. 168 (https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1027169). No automatic weather threshold inferred.",
+        "blind": false
+      }
+    },
+    {
+      "propositionId": "lk-c28ed0a5-245d-4c85-8913-53d04132c9a6",
+      "inputSha256": "ae5ef862f1119f9da920bd0d4fed81107263e80af570adf798e17346ffc5c84f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5216def3cde0038e31859ab6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba0b0de9b2f5ff9755e3678c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7994c675b60f28b2be8bcd8a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "notes": "One conditional speed-limit obligation; 3500 kg exactly falls in 30 km/h roadworks branch, below 3500 kg in 40 km/h branch, ordinary building site 20 km/h. Negative case: ordinary driving outside the works. Actor context identifies executor via art. 6.12.8; no permission to override stricter road rules or track employees. Exact archived wording confirmed against Kustcodex chapter 6.12 and inserting decree art. 168 (https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1027169). The explanatory report mentions worksite roads; do not elevate it to a new legal exception.",
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "ae5ef862f1119f9da920bd0d4fed81107263e80af570adf798e17346ffc5c84f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "One conditional speed-limit obligation; 3500 kg exactly falls in 30 km/h roadworks branch, below 3500 kg in 40 km/h branch, ordinary building site 20 km/h. Negative case: ordinary driving outside the works. Actor context identifies executor via art. 6.12.8; no permission to override stricter road rules or track employees. Exact archived wording confirmed against Kustcodex chapter 6.12 and inserting decree art. 168 (https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1027169). The explanatory report mentions worksite roads; do not elevate it to a new legal exception.",
+        "blind": false
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at f19423d19468d1b5d9597fa7b3e38cb725795f25",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 7.8
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at f19423d19468d1b5d9597fa7b3e38cb725795f25",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.4
+    }
+  ],
+  "notes": "Non-blind reassessment; archived prior conclusions were encountered during recovery, no independent blind attestation claimed. Current main compare from archived bundle base showed no changes to these ten proposition files or archived sources. Reused actual deterministic checks from matching digest bundle at f19423d19468d1b5d9597fa7b3e38cb725795f25; refreshed requests are separate. No formal certification or executable rule. PASS only for the three source-confirmed chapter 6.12 claims; other records have material open findings."
+}
