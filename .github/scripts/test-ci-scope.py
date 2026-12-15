@@ -38,6 +38,30 @@ class ScopeTests(unittest.TestCase):
             "docs/legal-knowledge/review/review-result.schema.json"
         ]), "full")
 
+    def test_lr7_assessment_records(self):
+        # PR 374 ran all six browser shards for digest-bound assessment data.
+        assessment = "docs/legal-knowledge/review/assessments/qa-" + "a" * 64 + ".json"
+        run = "docs/legal-knowledge/review/runs/lr7-c.jsonl"
+        self.assertEqual(scope.classify([assessment, run]), "legal")
+        self.assertEqual(scope.classify([assessment, "backend/src/index.ts"]), "full")
+        self.assertEqual(scope.classify([assessment, "scripts/legal-factory.py"]), "full")
+        for path in (
+            "docs/legal-knowledge/review/assessments/assessment.schema.json",
+            "docs/legal-knowledge/review/assessments/qa-invalid.json",
+            "docs/legal-knowledge/review/assessments/qa-" + "a" * 63 + ".json",
+        ):
+            self.assertEqual(scope.classify([path]), "full")
+        raw = b":100644 100644 abc def M\0" + assessment.encode() + b"\0"
+        sha = "c" * 40
+        env = {"GITHUB_REF": "refs/heads/legal-factory/publish/fr-x", "GITHUB_SHA": sha}
+        with patch.object(scope, "git", side_effect=[sha.encode(), b"a" * 40, b"a" * 40, raw]):
+            self.assertEqual(scope.dispatch_mode(env), "legal")
+        event = {"pull_request": {"base": {"sha": "base"}, "head": {"sha": "head"}}}
+        with patch.object(scope, "git", side_effect=[b"base head\n", raw]):
+            self.assertEqual(scope.pr_mode(event), "legal")
+        with patch.object(scope, "git", side_effect=[sha.encode(), b"", raw]):
+            self.assertEqual(scope.push_mode({"before": "a" * 40, "after": sha}), "legal")
+
     def test_push_scope(self):
         base, head = "a" * 40, "b" * 40
         event = {"before": base, "after": head, "forced": False}
