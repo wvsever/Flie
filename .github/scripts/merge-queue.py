@@ -1,5 +1,6 @@
 """Reconcile Flie's durable, opt-in PR queue using only trusted main code."""
 import base64
+from collections import OrderedDict
 import datetime
 import hashlib
 import importlib.util
@@ -29,6 +30,15 @@ FACTORY_BRANCH = "legal-factory/requests/" + FACTORY_SESSION
 FACTORY_RESPONSES = "legal-factory/responses"
 FACTORY_WORKFLOW = "legal-factory-requests.yml"
 FACTORY_RETRY_MINUTES = 15
+# A priority label advances the effective creation time by two hours. An older
+# ordinary PR eventually outranks newly arriving priority work.
+PRIORITY_ADVANCE = datetime.timedelta(hours=2)
+IMMUTABLE_CACHE_MAX_ENTRIES = 128
+IMMUTABLE_CACHE_MAX_BYTES = 16 * 1024 * 1024
+IMMUTABLE_CACHE = OrderedDict()
+IMMUTABLE_CACHE_BYTES = 0
+IMMUTABLE_CACHE_HITS = 0
+IMMUTABLE_CACHE_MISSES = 0
 
 
 def setting(name, default, low, high):
@@ -87,7 +97,46 @@ def parse_time(value):
 REQUEST_ID = re.compile(r"fr-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\Z")
 
 
+def immutable_read_path(path):
+    """Only address immutable objects by complete object ID, never a branch, PR or check."""
+    return bool(re.fullmatch(
+        r"/git/(?:commits|trees)/[0-9a-f]{40}|"
+        r"/compare/[0-9a-f]{40}\.\.\.[0-9a-f]{40}\?per_page=1", path))
+
+
+def remember_immutable(key, raw):
+    global IMMUTABLE_CACHE_BYTES
+    if len(raw) > IMMUTABLE_CACHE_MAX_BYTES:
+        return
+    old = IMMUTABLE_CACHE.pop(key, None)
+    if old is not None:
+        IMMUTABLE_CACHE_BYTES -= len(old)
+    IMMUTABLE_CACHE[key] = raw
+    IMMUTABLE_CACHE_BYTES += len(raw)
+    while (len(IMMUTABLE_CACHE) > IMMUTABLE_CACHE_MAX_ENTRIES
+           or IMMUTABLE_CACHE_BYTES > IMMUTABLE_CACHE_MAX_BYTES):
+        _, old = IMMUTABLE_CACHE.popitem(last=False)
+        IMMUTABLE_CACHE_BYTES -= len(old)
+
+
+def reset_immutable_cache():
+    global IMMUTABLE_CACHE_BYTES, IMMUTABLE_CACHE_HITS, IMMUTABLE_CACHE_MISSES
+    IMMUTABLE_CACHE.clear()
+    IMMUTABLE_CACHE_BYTES = IMMUTABLE_CACHE_HITS = IMMUTABLE_CACHE_MISSES = 0
+
+
 def api(method, path, body=None, token=None):
+    global IMMUTABLE_CACHE_HITS, IMMUTABLE_CACHE_MISSES
+    # The worker's ordinary token is fixed. Never share a read made with an
+    # explicit token or memoize any write, check run, ref, review or PR state.
+    key = None
+    if method == "GET" and body is None and token is None and immutable_read_path(path):
+        key = (os.environ.get("GITHUB_API_URL", "https://api.github.com"), ROOT, path)
+        if key in IMMUTABLE_CACHE:
+            IMMUTABLE_CACHE.move_to_end(key)
+            IMMUTABLE_CACHE_HITS += 1
+            return json.loads(IMMUTABLE_CACHE[key])  # caller gets an independent object
+        IMMUTABLE_CACHE_MISSES += 1
     data = None if body is None else json.dumps(body).encode()
     request = urllib.request.Request(
         os.environ.get("GITHUB_API_URL", "https://api.github.com") + ROOT + path,
@@ -98,7 +147,10 @@ def api(method, path, body=None, token=None):
         })
     with urllib.request.urlopen(request, timeout=30) as response:
         raw = response.read()
-        return json.loads(raw) if raw else None
+        result = json.loads(raw) if raw else None
+        if key is not None and isinstance(result, dict) and not result.get("truncated"):
+            remember_immutable(key, raw)
+        return result
 
 
 def graphql(query, variables):
@@ -146,12 +198,18 @@ def labels(pr):
     return {item["name"] for item in pr["labels"]}
 
 
+def priority_key(pr):
+    created = parse_time(pr["created_at"])
+    urgent = PRIORITY in labels(pr)
+    return (created - PRIORITY_ADVANCE if urgent else created, not urgent, created, pr["number"])
+
+
 def candidates(pulls):
     return sorted(
         (p for p in pulls if READY in labels(p) and not p["draft"]
          and p["state"] == "open" and p["base"]["ref"] == "main"
          and not p.get("head", {}).get("ref", "").startswith(BATCH_PREFIX)),
-        key=lambda p: (PRIORITY not in labels(p), p["created_at"], p["number"]))
+        key=priority_key)
 
 
 def protection_ok(rules):
@@ -664,6 +722,7 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
 
 def main(continuous=False):
     DECISIONS.clear()
+    reset_immutable_cache()
     enabled = os.environ.get("QUEUE_ENABLED", "").lower() == "true"
     print("Queue writes enabled" if enabled else "Read-only dry run")
     rules = api("GET", "/rules/branches/main")
@@ -694,7 +753,9 @@ def summary(enabled):
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if not path:
         return
-    lines = ["## Flie merge queue", "", "Writes enabled." if enabled else "Read-only dry run.", ""]
+    lines = ["## Flie merge queue", "", "Writes enabled." if enabled else "Read-only dry run.", "",
+             f"Immutable API reads: {IMMUTABLE_CACHE_HITS} cache hit(s), {IMMUTABLE_CACHE_MISSES} miss(es).",
+             "Live head, checks, rules and reviews are never cached.", ""]
     if DECISIONS:
         lines += ["| PR | State | Reason |", "| --- | --- | --- |"]
         lines += [f"| #{n} | `{s}` | {r.replace('|', '/')} |" for n, s, r in DECISIONS]
@@ -717,7 +778,7 @@ def pending_sync(pr, base):
 def in_flight_first(pulls):
     """Order the queue so that work already invested in the current main goes first: a PR that is up to date with
     main (synchronized, CI running or done) or a publication whose publish.sync onto this main is pending. Within
-    each group the queue's own order (queue:priority, then age) holds. Without this, a PR labelled later but older,
+    each group the queue's effective priority/age order holds. Without this, a PR labelled later but older,
     or a priority PR, would be synchronized and merged past the head and invalidate its CI or Factory sync."""
     base = main_sha()
     ranked = []
