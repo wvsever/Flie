@@ -420,6 +420,27 @@ class PublicationLaneTest(Fixture):
             self.assertEqual(cli.main(["--lane", "publication", "sweep"]), 0)
             self.assertTrue(ex.store.exists(remote.response_path(publish["requestId"])))
 
+    def test_cross_branch_publication_dependency_is_deferred(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        submit = self.request("submit.result", {}, SESSION_A)
+        publish = self.request("publish.prepare", {"submissionRequestIds": [submit["requestId"]]}, SESSION_B)
+        for body in (submit, publish):
+            git(self.seed, "checkout", "-b", remote.REQUEST_PREFIX + body["sessionId"], "main")
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+            git(self.seed, "add", "-A")
+            git(self.seed, "commit", "-m", "cross-branch dependency")
+            git(self.seed, "push", "origin", remote.REQUEST_PREFIX + body["sessionId"])
+        ex = self.runner()
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex):
+            self.assertEqual(cli.main(["--lane", "publication", "sweep"]), 0)
+            self.assertFalse(ex.store.exists(remote.response_path(publish["requestId"])))
+            self.assertEqual(cli.main(["--lane", "serialized", "sweep"]), 0)
+            self.assertEqual(cli.main(["--lane", "publication", "sweep"]), 0)
+            self.assertEqual(json.loads(ex.store.read(remote.response_path(publish["requestId"])))["status"],
+                             "NOT_FOUND")
+
     def test_publication_waits_for_durable_submission_response(self):
         spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
         cli = importlib.util.module_from_spec(spec)
