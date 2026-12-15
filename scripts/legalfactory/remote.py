@@ -610,9 +610,10 @@ def op_claim(ex, request, given):
             raise invalid("LR7-D remediation packages require an IMPROVER claim")
         # Re-evaluate the authoritative assessment and claims at acquisition time.
         try:
+            claim_now = ex.now()
             recheck = improvement.plan_rejected(ex.root, ex.snapshot(True), package,
                                                 [m["id"] for m in package["members"]],
-                                                package["assessmentAsOf"], led.load(), ex.now())
+                                                claim_now.date().isoformat(), led.load(), claim_now)
         except ValueError as error:
             raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
         if recheck["counts"]["RECHECK"]:

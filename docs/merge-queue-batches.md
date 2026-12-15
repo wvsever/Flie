@@ -6,9 +6,10 @@ The queue may combine up to four existing ready, owner-authored source PRs (conf
 
 ## Admission
 
-- Same repository, non-draft, unblocked, non-priority main PRs with successful CI on each exact head.
+- Same repository, non-draft, unblocked main PRs with successful CI on each exact head.
 - No unresolved conversations or outstanding changes requested. External contributors retain the ordinary review path.
-- Priority PRs stay on the ordinary path. The current in-flight ordering is retained.
+- Priority is a selection order, not a global batching veto. The current in-flight ordering is retained; an
+  incompatible first candidate proceeds individually, never overtaken by a batch.
 - Only normal added/modified Markdown or authored legal-record files recognized by CI routing, up to 100 total.
 - No overlapping paths, deletions, renames, executable files, symlinks, generated JSON or application/workflow code.
 - A source path must be unchanged in main since its merge base. Factory publications must include current main
@@ -25,7 +26,7 @@ by the exact head/base; no agent or queue process bypasses publication validatio
 
 The queue starts or approves CI on all prepared current heads, so their runs can overlap. Final admission repeats
 the normal exact-head-green and disjoint-path checks; stale source heads never enter a group. A refusal, timeout
-(10 minutes per pending preparation request), red CI or priority PR returns control to the ordinary queue. This is
+(10 minutes per pending preparation request), red CI or an incompatible leading PR returns control to the ordinary queue. This is
 not an atomic multi-branch push: partially prepared source branches remain independently valid and queued.
 
 ## Execution
@@ -46,3 +47,11 @@ PRs remain in the ordinary queue. The deterministic closed group prevents retryi
 A refused or unavailable group cannot authorize a merge. Existing in-flight groups should be resolved before
 disabling the feature. Start conservatively and measure combined CI, actual source PR closures and throughput
 before broadening the eligibility rules.
+
+The ordinary and integration merge paths verify the actual required check from GitHub Actions (app 15368), not
+only the workflow conclusion. If a synthetic test merge has a check, the parents must match current main and the
+source head and that check must be green; otherwise the head check must be green. The merge API remains the final
+authority. The specific HTTP 405 "Required status check ... is expected" may be retried within five minutes of
+the successful CI run, up to three refusals per exact head/base/run in one worker. Other ruleset failures remain
+blocking. A missing or non-green check never authorizes a merge. Retry counters are per worker, not durable;
+the CI age bound prevents indefinite immediate retries across restarts.
