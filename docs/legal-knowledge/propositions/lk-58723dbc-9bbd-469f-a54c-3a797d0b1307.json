@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "id": "lk-58723dbc-9bbd-469f-a54c-3a797d0b1307",
   "kind": "prohibition",
-  "title": "Brussels pesticides ordinance art. 6, § 1, first paragraph: no one may use pesticides (plant protection products and biocides) in public spaces as defined in art. 3, 14°; fully from 1 January 2019 after the art. 6, § 2 transition, subject only to the restricted art. 9, § 1 derogation",
+  "title": "Brussels pesticides ordinance art. 6, § 1, first paragraph: no one may use pesticides that are plant protection products (art. 2 with art. 3, 4°, a); biocides are outside the ordinance) in public spaces as defined in art. 3, 14°; fully from 1 January 2019 after the art. 6, § 2 transition, subject only to the restricted art. 9, § 1 derogation",
   "jurisdiction": "BE-BRU",
   "regulatoryIds": [
     "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
@@ -198,11 +198,21 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "iedereen die pesticiden gebruikt bij de uitoefening van zijn beroepsactiviteit, en onder anderen de operatoren, technici, werkgevers en zelfstandigen en hun respectieve onderaannemers, zowel in de landbouwsector als in andere sectoren. De beheerders van openbare ruimten worden als professionele gebruikers beschouwd;"
+    },
+    {
+      "id": "e66",
+      "sourceId": "brussels-pesticides-ordinance-2013-06-20",
+      "sourceSha256": "1ec05cabf3b4af950d93ccdc25b00e776f7eeb48bb448ea70ae8bff09ae3200f",
+      "passageId": "p-94f415f804cd415240b43158",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze ordonnantie is van toepassing op pesticiden die gewasbeschermingsmiddelen zijn in de zin van artikel 3,"
     }
   ],
   "actor": {
-    "text": "Anyone who uses pesticides in a public space: plant protection products and biocides (art. 3, 4°), including professional users such as operators, employers, self-employed persons and their subcontractors in any sector (art. 3, 9°). A construction contractor working in a public space is bound by this prohibition whether or not it is a manager of public spaces.",
-    "evidenceIds": ["e1", "e63", "e64", "e65"]
+    "text": "Anyone who uses pesticides that are plant protection products (art. 2 with art. 3, 4°, a) and 5°) in a public space, including professional users such as operators, employers, self-employed persons and their subcontractors in any sector (art. 3, 9°). Biocides (art. 3, 4°, b)) are outside the ordinance under art. 2, so their use is not covered by this prohibition; whether other instruments restrict biocide use in public spaces is unknown here. A construction contractor working in a public space is bound by this prohibition whether or not it is a manager of public spaces.",
+    "evidenceIds": ["e1", "e66", "e63", "e64", "e65"]
   },
   "action": {
     "text": "Does not use pesticides in public spaces.",
@@ -233,10 +243,11 @@
   "quantities": [],
   "limitations": [
     "GPT-6.2 draft correction 2026-12-11: Article 3, 14° checked against archived Dutch text and French published-text reproduction (NUMAC 2013031469). Verify the referenced Forest Code and current Annex IV; exclusions from this definition do not imply permission to apply pesticides. Acceptance probes: public-domain bank, forest property of any area, exclusively public-service nursery, Annex IV site. Independent final-digest review required.",
-    "Brussels ordinance of 20 June 2013; archived consolidation updated to 18 June 2014, later amendments not exhaustively excluded. Annex IV and implementing decrees not fully reviewed. In that consolidation art. 3, 4° defines pesticides as plant protection products and biocides; later amendments of the definition were not verified.",
+    "Brussels ordinance of 20 June 2013; archived consolidation updated to 18 June 2014, later amendments not exhaustively excluded. Annex IV and implementing decrees not fully reviewed. In that consolidation art. 3, 4° defines pesticides as plant protection products (a) and biocides (b), but art. 2 (unamended in the archive) applies the ordinance only to pesticides that are plant protection products within the meaning of art. 3, 4°, a); later amendments of art. 2 or of the definition were not verified.",
     "Source and context limitations of the historical parent remain applicable; re-read original, surrounding provisions, annexes and authentic current legislation. No executable rule.",
     "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
-    "LR5 improvement 2026-12-15: created as an atomic successor of lk-7628c901-a4fc-45d2-9b44-5be09e802fd4, split because the GPT-6.2 final review of 14 December (ATOMICITY, SPLIT disposition) found that record bundled the general prohibition on any user, the affirmative duty of public-space managers and the art. 9 derogation; the derogation is not duplicated but bound to lk-85eaf370-389b-474a-8ec2-2b7c8c49e016 by DEPENDS_ON."
+    "LR5 improvement 2026-12-15: created as an atomic successor of lk-7628c901-a4fc-45d2-9b44-5be09e802fd4, split because the GPT-6.2 final review of 14 December (ATOMICITY, SPLIT disposition) found that record bundled the general prohibition on any user, the affirmative duty of public-space managers and the art. 9 derogation; the derogation is not duplicated but bound to lk-85eaf370-389b-474a-8ec2-2b7c8c49e016 by DEPENDS_ON.",
+    "LR5 improvement 2026-12-15: scope corrected after the blind final reviews of package lp-2d0b03e0b93c4a404d0eaeac (SCOPE, MAJOR): the title and actor said the ban covers plant protection products and biocides, but art. 2 of the archived ordinance limits it to plant protection products (art. 3, 4°, a)); art. 2 is now quoted (e66) and biocides are stated to be outside this prohibition."
   ],
   "relationships": [
     {
