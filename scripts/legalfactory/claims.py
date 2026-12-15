@@ -251,6 +251,13 @@ class Ledger:
             live = [c for c in data["claims"] if c["state"] in ACTIVE]
             if any(c["packageId"] == package["packageId"] and c["session"] == session for c in live):
                 raise ConflictError(f"{session} already holds a claim on {package['packageId']}")
+            if package.get("scope", "").startswith("source-recheck:"):
+                if role != "REVIEWER":
+                    raise ConflictError("source recheck requires REVIEWER")
+                if any(ids & {m["id"] for m in c["members"]} for c in live):
+                    raise ConflictError("source recheck overlaps an active claim")
+                if any(c["packageId"] == package["packageId"] and c["state"] == "READY" for c in data["claims"]):
+                    raise ConflictError("source recheck package already completed")
             if role == "IMPROVER":
                 for c in live:
                     if c["role"] == "IMPROVER" and ids & {m["id"] for m in c["members"]}:

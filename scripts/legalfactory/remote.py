@@ -428,7 +428,7 @@ class Executor:
                 data = self.stored_json(p["queueRequestId"], name)
                 if data is None:
                     continue
-                for pack in data.get("packages", [data]):
+                for pack in data.get("packages", [data]) + data.get("recheckPackages", []):
                     if pack.get("packageId") == package_id:
                         return pack
             raise Refusal("NOT_FOUND", "PACKAGE_NOT_FOUND", f"{package_id} is not in the files of {p['queueRequestId']}")
@@ -605,6 +605,17 @@ def op_claim(ex, request, given):
     if changed:
         raise Refusal("STALE", "PACKAGE_STALE", f"{len(changed)} member digest(s) changed since the package was built; "
                                                 f"rebuild the queue", {"changed": changed})
+    if package.get("scope", "").startswith("source-recheck:"):
+        if p["role"] != "REVIEWER":
+            raise invalid("source recheck packages require an independent REVIEWER claim")
+        try:
+            recheck = improvement.plan_rejected(ex.root, ex.snapshot(True), package,
+                                                [m["id"] for m in package["members"]],
+                                                package["assessmentAsOf"], led.load(), ex.now())
+        except ValueError as error:
+            raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
+        if not any(k["packageId"] == package["packageId"] for k in recheck["recheckPackages"]):
+            raise Refusal("CONFLICT", "SOURCE_RECHECK_CHANGED", "replan the source recheck")
     if package.get("scope", "").startswith("remediation:"):
         if p["role"] != "IMPROVER":
             raise invalid("LR7-D remediation packages require an IMPROVER claim")
@@ -844,7 +855,8 @@ def op_remediation_plan(ex, request, given):
                                          p["asOf"], ex.ledger(request).load(), ex.now())
     except ValueError as error:
         raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
-    return {"counts": plan["counts"], "packages": plan["packages"], "items": plan["items"]}, {"plan.json": dumps(plan)}
+    return {"counts": plan["counts"], "packages": plan["packages"], "items": plan["items"],
+            "recheckPackages": plan["recheckPackages"]}, {"plan.json": dumps(plan)}
 
 
 # ---- operations: validation and checks ----------------------------------------------------------------------------
@@ -1378,7 +1390,8 @@ def check_assessments(ex, snap, result, name, known, assessments):
     from . import policy, quality
     schema, domains = quality.load_contract(ex.root)
     reference = f"{queue.RESULTS}/{name}"
-    indexed = {reference: result}
+    indexed = {f"{queue.RESULTS}/{filename}": previous for filename, previous in snap["results"]}
+    indexed[reference] = result
     policies = policy.load(ex.root / quality.REVIEW / "policy")
     registry = queue.read_sources(ex.root)
     passages = quality.index_passages(ex.root)

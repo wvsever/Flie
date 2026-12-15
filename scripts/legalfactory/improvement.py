@@ -1,5 +1,5 @@
 """Conservative, read-only routing of improvement work. Never changes the review gate."""
-from . import claims, pilot, protocol, queue, quality, rejection_inventory
+from . import claims, pilot, protocol, queue, quality, rejection_inventory, source_recheck
 
 
 def plan(snap, package, follow_up=()):
@@ -75,7 +75,7 @@ def plan(snap, package, follow_up=()):
                        for route in ("IMPROVE", "NO_EDIT", "RECHECK", "EXCLUDED")}}
 
 
-def remediation_plan(snap, package, selected, projection, inventory, read_record, ledger, now):
+def remediation_plan(snap, package, selected, projection, inventory, read_record, ledger, now, indexed_sources=None):
     """Explicit LR7-D handoff; read-only, never changes a rejection or grants a lease.
 
     The projection and inventory must be derived by the executor from the same
@@ -97,11 +97,12 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
               and protocol._instant(c["expiresAt"]) > now for m in c["members"]}
     blocked_claims = {m["id"] for c in ledger["claims"] if c["state"] == "BLOCKED"
                       for m in c["members"] if snap["records"].get(m["id"], {}).get("digest") == m["digest"]}
+    indexed_sources = indexed_sources or {}
     items = []
     for pid in sorted(selected):
         rec, q, inv = snap["records"].get(pid), projected.get(pid), rejected.get(pid)
         digest = rec["digest"] if rec else None
-        reasons, findings = [], []
+        reasons, findings, targets = [], [], []
         if not rec or not q or digest != pins[pid] or q["propositionDigest"] != digest:
             reasons.append("STALE_OR_MISSING_REVISION")
         elif rec["lifecycle"] != "ACTIVE" or rec["status"] != "REJECTED" or not inv:
@@ -117,19 +118,24 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
                 reasons.append("UNRESOLVED_REFERENCES")
             if q["conflicts"] or q["dimensions"]["correctness"] == "DISPUTED":
                 reasons.append("ASSESSMENT_CONFLICT")
-            if q["productRelevance"]["construction"] not in ("DIRECT", "CONDITIONAL", "INDIRECT"):
+            if q["productRelevance"]["construction"] == "UNKNOWN":
                 reasons.append("CONSTRUCTION_RELEVANCE_NOT_ESTABLISHED")
             current = [a for a in q["assessments"] if quality.assessment_current(a, projection["asOf"])]
             if not current:
                 reasons.append("NO_CURRENT_ASSESSMENT")
+            sidecars = {a["id"]: read_record(quality.ASSESSMENTS + "/" + a["id"] + ".json") for a in current}
+            rechecked = {link["resultReference"] for sidecar in sidecars.values()
+                         for link in sidecar.get("sourceRechecks", [])}
             for a in current:
-                sidecar = read_record(quality.ASSESSMENTS + "/" + a["id"] + ".json")
+                sidecar = sidecars[a["id"]]
                 result = read_record(a["resultReference"])
                 if (quality.assessment_id(sidecar) != a["id"] or sidecar["propositionId"] != pid
                         or sidecar["propositionDigest"] != digest or sidecar["resultReference"] != a["resultReference"]
                         or queue.sha(result) != sidecar["resultSha256"]):
                     raise ValueError("assessment/result binding mismatch: " + pid)
                 item = next(i for i in result["items"] if i["propositionId"] == pid and i["inputSha256"] == digest)
+                if a["resultReference"] in rechecked:
+                    continue  # explicit independent recheck accounts for all old material findings
                 if (item.get("unreadSources") or any(d["missingSources"] for d in
                         list(sidecar["dimensions"].values()) + list(sidecar["productRelevance"].values()))
                         or any(f.get("missingSource") for f in item["findings"] if f["resolution"] == "OPEN")):
@@ -145,8 +151,8 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
                         findings.append({"assessmentId": a["id"], "resultReference": a["resultReference"],
                                          "findingId": f["findingId"], "subcode": f["subcode"]})
             # Also respect current blockers and disputed reviews not linked by a sidecar.
-            for _, result in snap["results"]:
-                if result["phase"] == "IMPROVEMENT":
+            for name, result in snap["results"]:
+                if result["phase"] == "IMPROVEMENT" or source_recheck.result_ref(name) in rechecked:
                     continue
                 if any(b["propositionId"] == pid and b.get("inputSha256", digest) == digest
                        for b in result["blocked"]):
@@ -157,19 +163,49 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
                     reasons.append("UNRESOLVED_REVIEW_DISPOSITION")
             if not findings:
                 reasons.append("NO_LINKED_MATERIAL_REMEDIATION_FINDING")
+            # Historical sidecars may be stale precisely because their sources changed.
+            for a in q["assessments"]:
+                if a["resultReference"] in rechecked:
+                    continue
+                sidecar = read_record(quality.ASSESSMENTS + "/" + a["id"] + ".json")
+                if sidecar["propositionDigest"] != digest:
+                    continue
+                previous = read_record(a["resultReference"])
+                item = next(i for i in previous["items"] if i["propositionId"] == pid
+                            and i["inputSha256"] == digest)
+                labels = source_recheck.missing_labels(item, sidecar)
+                if not labels:
+                    continue
+                candidates = source_recheck.candidate_sources(labels, sidecar.get("sourceDigests", {}),
+                                                              snap.get("sources", {}), indexed_sources)
+                if candidates:
+                    targets.append({"assessmentId": a["id"], "resultReference": a["resultReference"],
+                                    "resultSha256": sidecar["resultSha256"],
+                                    "missingSourceLabels": sorted(labels), "sources": candidates})
         if pid in active or pid in blocked_claims:
             reasons.append("LIVE_OR_BLOCKED_CLAIM")
         items.append({"id": pid, "pinnedDigest": pins[pid], "currentDigest": digest,
                       "route": "RECHECK" if reasons else "IMPROVE",
-                      "reasons": sorted(set(reasons)), "findings": findings})
+                      "reasons": sorted(set(reasons)), "findings": findings,
+                      "constructionRelevance": q["productRelevance"]["construction"] if q else "UNKNOWN",
+                      "retrievalPromotionAuthorized": False,
+                      "recheckTargets": sorted(targets, key=lambda x: x["assessmentId"])})
     edits = [{"id": i["id"], "digest": i["currentDigest"]} for i in items if i["route"] == "IMPROVE"]
     scope = "remediation:" + package["packageId"] + ":" + projection["asOf"]
     version = protocol.CURRENT_PROTOCOL_VERSION
-    packages = [{"packageId": pilot.package_id(scope, [(m["id"], m["digest"]) for m in edits], version),
-                 "scope": scope, "protocolVersion": version, "members": edits,
-                 "assessmentAsOf": projection["asOf"]}] if edits else []
+    packages = [{"packageId": pilot.package_id(scope, [(m["id"], m["digest"]) for m in batch], version),
+                 "scope": scope, "protocolVersion": version, "members": batch,
+                 "assessmentAsOf": projection["asOf"]}
+                for start in range(0, len(edits), 10) for batch in [edits[start:start + 10]]]
+    recheck_items = [i for i in items if i["route"] == "RECHECK" and i["recheckTargets"]
+                     and not set(i["reasons"]) & {"LIVE_OR_BLOCKED_CLAIM", "ASSESSMENT_CONFLICT",
+                                                "STALE_OR_MISSING_REVISION", "NOT_ACTIVE_REJECTED", "STALE_INVENTORY"}]
+    rechecks = source_recheck.packages(recheck_items, "source-recheck", projection["asOf"])
+    completed = {c.get("packageId") for c in ledger["claims"] if c["state"] == "READY"}
+    rechecks = [p for p in rechecks if p["packageId"] not in completed]
     return {"schemaVersion": "1.0.0", "parentPackageId": package["packageId"],
             "baseCommit": snap["baseCommit"], "asOf": projection["asOf"], "items": items, "packages": packages,
+            "recheckPackages": rechecks,
             "counts": {route: sum(i["route"] == route for i in items) for route in ("IMPROVE", "RECHECK")}}
 
 
@@ -185,4 +221,8 @@ def plan_rejected(root, snap, package, selected, as_of, ledger, now):
             raise ValueError("unsafe assessment/result reference")
         return json.loads(path.read_bytes())
 
-    return remediation_plan(snap, package, selected, projection, inventory, read_record, ledger, now)
+    import hashlib
+    indexed_sources = {p.stem: hashlib.sha256(p.read_bytes()).hexdigest()
+                       for p in (root / "docs/legal-knowledge/generated/passages").glob("*.jsonl")
+                       if p.stat().st_size}
+    return remediation_plan(snap, package, selected, projection, inventory, read_record, ledger, now, indexed_sources)

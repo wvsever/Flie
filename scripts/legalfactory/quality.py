@@ -9,7 +9,7 @@ import json
 import pathlib
 import re
 
-from . import claims, graph, policy, protocol, queue, rejection_inventory, results
+from . import claims, graph, policy, protocol, queue, rejection_inventory, results, source_recheck
 
 REVIEW = "docs/legal-knowledge/review"
 ASSESSMENTS = REVIEW + "/assessments"
@@ -55,6 +55,7 @@ def validate_schema(value, spec, where="$"):
         if spec.get("format") == "date":
             day(value)
     if isinstance(value, list):
+        require(len(value) >= spec.get("minItems", 0), f"{where}: too few items")
         if spec.get("uniqueItems"):
             require(len({rejection_inventory.stable(v) for v in value}) == len(value), f"{where}: duplicate items")
         for i, item in enumerate(value):
@@ -337,6 +338,7 @@ def validate_assessment(a, schema, domains, raw, digests, registry, indexed_resu
             stale.append("SOURCE_DIGEST_CHANGED_OR_MISSING")
         if any(v is None for v in expected_sources.values()) or any(v is None for v in a["sourceDigests"].values()):
             stale.append("SOURCE_UNKNOWN")
+    stale.extend(source_recheck.validate_links(a, result, item, indexed_results, passages, raw))
     return sorted(set(stale))
 
 

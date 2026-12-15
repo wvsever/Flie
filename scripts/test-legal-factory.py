@@ -964,9 +964,30 @@ class RejectedRemediationRoutingTests(unittest.TestCase):
         self.assertEqual(args[0], before)
         self.assertEqual(plan, improvement.remediation_plan(*args))
 
+    def test_contextual_legal_defect_routes_without_retrieval_promotion(self):
+        from legalfactory import improvement
+        args = self.make()
+        args[3]["records"][0]["productRelevance"]["construction"] = "CONTEXTUAL"
+        plan = improvement.remediation_plan(*args)
+        self.assertEqual(plan["counts"]["IMPROVE"], 1)
+        self.assertFalse(plan["items"][0]["retrievalPromotionAuthorized"])
+
+    def test_exact_source_candidate_and_deterministic_batch(self):
+        from legalfactory import source_recheck
+        sources = {"act-2025": {"sha256": "a" * 64}, "act": {"sha256": "b" * 64}}
+        index = {"act-2025": "c" * 64, "act": "d" * 64}
+        self.assertEqual(source_recheck.candidate_sources(["Need act-2025 Art 2"], {}, sources, index),
+                         [{"sourceId": "act-2025", "sourceSha256": "a" * 64, "indexSha256": "c" * 64}])
+        self.assertFalse(source_recheck.candidate_sources(["unidentified legislation"], {}, sources, index))
+        items = [{"id": pid(n), "currentDigest": "a" * 64, "recheckTargets": [{"sourceId": "act"}]}
+                 for n in range(1, 23)]
+        packs = source_recheck.packages(items, "source-recheck", "2026-12-14")
+        self.assertEqual([len(p["members"]) for p in packs], [10, 10, 2])
+        self.assertEqual(packs, source_recheck.packages(items, "source-recheck", "2026-12-14"))
+
     def test_refuses_stale_conflicting_scope_only_missing_source_and_claims(self):
         from legalfactory import improvement
-        for defect in ("stale", "conflict", "scope", "missing", "claim", "unassessed", "blocked", "scope_finding"):
+        for defect in ("stale", "conflict", "missing", "claim", "unassessed", "blocked", "scope_finding"):
             with self.subTest(defect=defect):
                 args = self.make()
                 snap, package, selected, projection, inv, read, ledger, now = args
@@ -975,8 +996,6 @@ class RejectedRemediationRoutingTests(unittest.TestCase):
                     package["members"][0]["digest"] = "b" * 64
                 elif defect == "conflict":
                     q["conflicts"] = [{"dimension": "correctness"}]
-                elif defect == "scope":
-                    q["productRelevance"]["construction"] = "CONTEXTUAL"
                 elif defect == "missing":
                     inv["records"][0]["sourceRegistryIssues"] = ["missing"]
                 elif defect == "claim":
