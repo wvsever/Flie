@@ -2920,6 +2920,8 @@ export const pagesEn = {
     'new worker: welcome not recorded. Record below who accompanies them and that the information and instructions were given. Planning and time recording go on without it.',
   'ready.code.sheet-unknown':
     'agency worker: no workstation sheet recorded, and whether health surveillance applies to the post is not recorded. The user company draws up a sheet for an agency worker on a post or function with compulsory health surveillance (Codex art. X.2-3, § 2); which posts need it follows your risk analysis. Ask the agency or your prevention adviser, then record the sheet below; Flie does not decide it.',
+  'ready.code.sheet-due':
+    'agency worker: health surveillance applies to the post, and no workstation sheet number is recorded. The user company draws up the sheet before the work starts (Codex art. X.2-3, § 2); record its number below. Planning and time recording go on without it.',
   'ready.code.health-surveillance-unknown':
     'agency worker: whether health surveillance applies is recorded as unknown. Ask the agency or your prevention adviser; Flie does not decide it.',
   'welcome.title': 'Welcome of new workers',
@@ -2952,7 +2954,7 @@ export const pagesEn = {
   'welcome.save': 'Record the welcome',
   'welcome.sheetHint':
     'Agency worker: record the workstation sheet’s number and date, never its content. A sheet is due for a post or function with compulsory health surveillance (Codex art. X.2-3, § 2); its form is free (art. X.2-5, § 1). The sheet, or a register with its number, may serve as the welcome document.',
-  'welcome.sheetNumber': 'Workstation sheet number',
+  'welcome.sheetNumber': 'Workstation sheet number (if a sheet is due)',
   'welcome.sheetDate': 'Date of the sheet',
   'welcome.health': 'Health surveillance applies',
   'welcome.health.unknown': 'Unknown',

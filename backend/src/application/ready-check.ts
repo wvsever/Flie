@@ -115,7 +115,7 @@ export interface ReadyWelcome {
     readonly version: number;
   } | null;
   readonly sheet?: {
-    readonly sheetNumber: string;
+    readonly sheetNumber: string | null;
     readonly sheetDate: string | null;
     readonly healthSurveillance: 'yes' | 'no' | 'unknown';
     readonly version: number;

@@ -570,7 +570,19 @@ describe('the welcome of a new worker (BC44, ADR 0065)', () => {
     expect(
       codes([entry({ agency: true, sheet: { ...sheet, healthSurveillance: 'yes' } })]),
     ).toEqual([['gap', 'welcome-missing']]);
-    // Never a gap about the sheet, whatever is recorded.
+    // Yes with no number: the sheet is due, a gap; no with no number raises nothing (migration
+    // 0097 made the number optional).
+    const unnumbered = { ...sheet, sheetNumber: null };
+    expect(
+      codes([entry({ agency: true, sheet: { ...unnumbered, healthSurveillance: 'yes' } })]),
+    ).toEqual([
+      ['gap', 'welcome-missing'],
+      ['gap', 'sheet-due'],
+    ]);
+    expect(
+      codes([entry({ agency: true, sheet: { ...unnumbered, healthSurveillance: 'no' } })]),
+    ).toEqual([['gap', 'welcome-missing']]);
+    // With a number, never a gap about the sheet, whatever is recorded.
     for (const health of ['yes', 'no', 'unknown'] as const)
       expect(
         codes([entry({ agency: true, sheet: { ...sheet, healthSurveillance: health } })]).some(

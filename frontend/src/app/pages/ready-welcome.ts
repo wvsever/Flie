@@ -196,7 +196,6 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
                 [id]="'sheet-number-' + entry().engagementId"
                 maxlength="40"
                 autocomplete="off"
-                required
                 [value]="sheetNumber()"
                 (input)="sheetNumber.set($any($event.target).value)"
               />
@@ -229,7 +228,7 @@ const REFUSALS: Readonly<Record<string, MessageKey>> = {
             </div>
           </div>
           <p class="row-actions">
-            <button type="submit" class="btn" [disabled]="busy() || sheetNumber().trim() === ''">
+            <button type="submit" class="btn" [disabled]="busy()">
               {{ i18n.t('welcome.saveSheet') }}
             </button>
           </p>
@@ -278,7 +277,7 @@ export class ReadyWelcomeEntry implements OnInit {
   ngOnInit(): void {
     const sheet = this.entry().sheet;
     if (sheet !== undefined && sheet !== null) {
-      this.sheetNumber.set(sheet.sheetNumber);
+      this.sheetNumber.set(sheet.sheetNumber ?? '');
       this.sheetDate.set(sheet.sheetDate ?? '');
       this.health.set(sheet.healthSurveillance);
     }
@@ -290,7 +289,7 @@ export class ReadyWelcomeEntry implements OnInit {
 
   protected sheetText(sheet: NonNullable<ReadyWelcome['sheet']>): string {
     return this.i18n.t('welcome.statementSheet', {
-      number: sheet.sheetNumber,
+      number: sheet.sheetNumber ?? '—',
       date: sheet.sheetDate === null ? '—' : this.i18n.formatLocalDate(sheet.sheetDate),
       health: this.i18n.t(this.healthKey(sheet.healthSurveillance)),
     });

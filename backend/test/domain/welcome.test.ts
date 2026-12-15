@@ -73,9 +73,18 @@ describe('readSheet', () => {
     });
   });
 
-  it('refuses a missing or long number, a bad date and any other answer', () => {
-    expect(readSheet({})).toMatchObject({ ok: false, field: 'sheetNumber' });
-    expect(readSheet({ sheetNumber: '   ' })).toMatchObject({ ok: false, field: 'sheetNumber' });
+  it('reads a missing or blank number as none: no sheet is due without health surveillance', () => {
+    expect(readSheet({ healthSurveillance: 'no' })).toEqual({
+      ok: true,
+      sheetNumber: null,
+      sheetDate: null,
+      healthSurveillance: 'no',
+    });
+    expect(readSheet({ sheetNumber: '   ' })).toMatchObject({ ok: true, sheetNumber: null });
+  });
+
+  it('refuses a long or non-text number, a bad date and any other answer', () => {
+    expect(readSheet({ sheetNumber: 42 })).toMatchObject({ ok: false, field: 'sheetNumber' });
     expect(readSheet({ sheetNumber: 'x'.repeat(41) })).toMatchObject({
       ok: false,
       reason: 'length',

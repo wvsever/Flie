@@ -2965,6 +2965,8 @@ export const pagesNl: PageMessages = {
     'nieuwe werknemer: onthaal niet geregistreerd. Vul hieronder in wie hem of haar begeleidt en dat de informatie en instructies gegeven zijn. Planning en tijdregistratie gaan zonder door.',
   'ready.code.sheet-unknown':
     'uitzendkracht: geen werkpostfiche ingevuld, en of gezondheidstoezicht op de werkpost van toepassing is, is niet ingevuld. De gebruiker stelt een werkpostfiche op voor elke uitzendkracht op een werkpost of functie waarvoor gezondheidstoezicht verplicht is (codex art. X.2-3, § 2); welke werkposten dat zijn, volgt uit je risicoanalyse. Vraag het aan het uitzendbureau of je preventieadviseur en vul de fiche dan hieronder in; Flie beslist het niet.',
+  'ready.code.sheet-due':
+    'uitzendkracht: gezondheidstoezicht geldt voor de werkpost en er is geen nummer van de werkpostfiche geregistreerd. De gebruiker stelt de fiche op voor het werk begint (Codex art. X.2-3, § 2); registreer het nummer hieronder. Planning en tijdregistratie gaan door zonder.',
   'ready.code.health-surveillance-unknown':
     'uitzendkracht: of gezondheidstoezicht van toepassing is, staat op onbekend. Vraag het aan het uitzendbureau of je preventieadviseur; Flie beslist het niet.',
   'welcome.title': 'Onthaal van nieuwe werknemers',
@@ -2998,7 +3000,7 @@ export const pagesNl: PageMessages = {
   'welcome.save': 'Onthaal registreren',
   'welcome.sheetHint':
     'Uitzendkracht: vul het nummer en de datum van de werkpostfiche in, nooit de inhoud. Een fiche is nodig voor een werkpost of functie waarvoor gezondheidstoezicht verplicht is (codex art. X.2-3, § 2); de vorm ervan is vrij (art. X.2-5, § 1). De fiche, of een register met het nummer ervan, kan als onthaaldocument dienen.',
-  'welcome.sheetNumber': 'Nummer van de werkpostfiche',
+  'welcome.sheetNumber': 'Nummer van de werkpostfiche (als een fiche nodig is)',
   'welcome.sheetDate': 'Datum van de fiche',
   'welcome.health': 'Gezondheidstoezicht van toepassing',
   'welcome.health.unknown': 'Onbekend',

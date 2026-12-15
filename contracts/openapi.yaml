@@ -7257,10 +7257,16 @@ paths:
           application/json:
             schema:
               type: object
-              required: [version, sheetNumber]
+              required: [version]
               properties:
                 version: { type: integer, minimum: 0 }
-                sheetNumber: { type: string, minLength: 1, maxLength: 40 }
+                sheetNumber:
+                  {
+                    type: [string, 'null'],
+                    minLength: 1,
+                    maxLength: 40,
+                    description: Optional since migration 0097; a sheet is due only on a post with compulsory health surveillance.,
+                  }
                 sheetDate: { type: [string, 'null'], format: date }
                 healthSurveillance: { type: string, enum: [yes, no, unknown] }
       responses:
@@ -10705,7 +10711,7 @@ components:
       required: [sheetNumber, sheetDate, healthSurveillance, version]
       properties:
         engagementId: { type: string, format: uuid }
-        sheetNumber: { type: string, minLength: 1, maxLength: 40 }
+        sheetNumber: { type: [string, 'null'], minLength: 1, maxLength: 40 }
         sheetDate: { type: [string, 'null'], format: date }
         healthSurveillance: { type: string, enum: [yes, no, unknown] }
         version: { type: integer }

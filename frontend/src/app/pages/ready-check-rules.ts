@@ -53,6 +53,9 @@ export type ReadyCode =
   // unknown (ADR 0065 amendment of 15 December 2026).
   | 'welcome-missing'
   | 'sheet-unknown'
+  // Health surveillance recorded as yes and no sheet number recorded: the sheet is due (art.
+  // X.2-3, § 2; migration 0097 made the number optional).
+  | 'sheet-due'
   | 'health-surveillance-unknown';
 
 export interface ReadyItem {
@@ -129,7 +132,7 @@ export interface ReadyWelcome {
     readonly version: number;
   } | null;
   readonly sheet?: {
-    readonly sheetNumber: string;
+    readonly sheetNumber: string | null;
     readonly sheetDate: string | null;
     readonly healthSurveillance: 'yes' | 'no' | 'unknown';
     readonly version: number;
@@ -391,8 +394,8 @@ function safetyItems(
  * die tewerkgesteld wordt op een werkpost of functie waarvoor gezondheidstoezicht verplicht is"
  * (Codex art. X.2-3, § 2; amendment of 15 December 2026), so its absence is a question, not a
  * gap: with no sheet recorded, whether health surveillance applies is not known either, and a
- * sheet recorded with health surveillance unknown keeps that question open. A sheet recorded
- * with yes or no raises nothing. Nothing is held.
+ * sheet recorded with health surveillance unknown keeps that question open. Yes with no sheet
+ * number is a gap (the sheet is due); yes with a number, or no, raises nothing. Nothing is held.
  */
 function welcomeItems(workerId: string, name: string, inputs: ReadyInputs): ReadyItem[] {
   const entry = inputs.welcome?.find((each) => each.workerId === workerId);
@@ -402,6 +405,8 @@ function welcomeItems(workerId: string, name: string, inputs: ReadyInputs): Read
   if (entry.record === null) items.push({ ...base, kind: 'gap', code: 'welcome-missing' });
   if (entry.agency && entry.sheet === null)
     items.push({ ...base, kind: 'unknown', code: 'sheet-unknown' });
+  if (entry.agency && entry.sheet?.healthSurveillance === 'yes' && entry.sheet.sheetNumber === null)
+    items.push({ ...base, kind: 'gap', code: 'sheet-due' });
   if (entry.agency && entry.sheet?.healthSurveillance === 'unknown')
     items.push({ ...base, kind: 'unknown', code: 'health-surveillance-unknown' });
   return items;

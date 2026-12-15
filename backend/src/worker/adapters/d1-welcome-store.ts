@@ -14,7 +14,7 @@ interface WelcomeRow {
 
 interface SheetRow {
   engagement_id: string;
-  sheet_number: string;
+  sheet_number: string | null;
   sheet_date: string | null;
   health_surveillance: HealthSurveillance;
   version: number;

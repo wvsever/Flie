@@ -2315,6 +2315,8 @@ All four periods are set to one year, and the nightly run repeats until every sw
 - **Browser:** `CHECK_PORT_OFFSET=800 npx playwright test tests/e2e/work-rules-hours.spec.ts tests/e2e/welcome.spec.ts tests/e2e/ready-check.spec.ts`: 18 of 18 passed on mobile and desktop Chromium.
 - **Other steps:** `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm run check:repo` passed; `CHECK_PORT_OFFSET=800 npm run test:backend` passed (544 unit, 982 in workerd, 21 on Node.js). The full `npm run check` was not run.
 
+**Results: optional sheet number, 15 December 2026** — Migration `0097_workstation_sheet_number_optional.sql` rebuilds the table with `sheet_number` optional. `backend/test/domain/welcome.test.ts` reads a missing or blank number as none and refuses a non-text one; `backend/test/worker/welcome-api.test.ts` records "health surveillance: no" without a number, stores `NULL` and still refuses a 41-character number; `ready-check-rules.spec.ts` shows "sheet due" for yes without a number and nothing for no without a number. `npm run test:backend`: 548 unit, 984 Worker and 21 Node.js host tests passed; `npm run test:frontend`: 900 passed; `npm run typecheck` ok. The full check is recorded in the implementation plan's copy-ready task.
+
 ## EV-cef7a05c-3210-4126-918e-3e32140919b2
 
 **Itemised quotations**

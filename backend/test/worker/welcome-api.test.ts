@@ -44,7 +44,7 @@ interface Welcome {
     organiserName: string;
     version: number;
   } | null;
-  sheet?: { sheetNumber: string; healthSurveillance: string; version: number } | null;
+  sheet?: { sheetNumber: string | null; healthSurveillance: string; version: number } | null;
 }
 
 const today = (): string => localDateIn(new Date(), ZONE);
@@ -332,6 +332,27 @@ describe("an agency worker's workstation sheet", () => {
       expect(row.metadata).not.toContain('SYNTH-WS');
       expect(row.metadata).not.toContain('"no"');
     }
+  });
+
+  it('records "health surveillance: no" without a sheet number (migration 0097)', async () => {
+    await planTomorrow();
+    const saved = await sheet(admin, { version: 0, healthSurveillance: 'no' });
+    expect(saved.status, await saved.clone().text()).toBe(200);
+    expect((await welcomeOf(admin, TEMP))?.sheet).toMatchObject({
+      sheetNumber: null,
+      healthSurveillance: 'no',
+      version: 1,
+    });
+    const stored = await env.DB.prepare(
+      'SELECT sheet_number FROM workstation_sheets WHERE engagement_id = ?',
+    )
+      .bind(TEMP_ENGAGEMENT)
+      .first<{ sheet_number: string | null }>();
+    expect(stored?.sheet_number).toBeNull();
+    // A number, when given, still keeps its length.
+    expect(await reason(await sheet(admin, { version: 1, sheetNumber: 'x'.repeat(41) }))).toBe(
+      'length',
+    );
   });
 
   it('is for administrators and agency engagements only, and hidden from supervisors', async () => {

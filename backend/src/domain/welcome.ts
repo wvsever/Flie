@@ -34,7 +34,7 @@ export interface WelcomeRecord {
 
 export interface WorkstationSheet {
   readonly engagementId: string;
-  readonly sheetNumber: string;
+  readonly sheetNumber: string | null;
   readonly sheetDate: LocalDate | null;
   readonly healthSurveillance: HealthSurveillance;
   readonly version: number;
@@ -75,11 +75,14 @@ export function readWelcome(
 export function readSheet(
   body: Readonly<Record<string, unknown>>,
 ): Read<Pick<WorkstationSheet, 'sheetNumber' | 'sheetDate' | 'healthSurveillance'>> {
-  const rawNumber = body['sheetNumber'];
-  if (typeof rawNumber !== 'string') return bad('sheetNumber', 'required');
-  const sheetNumber = rawNumber.trim().replace(/\s+/g, ' ');
-  if (sheetNumber === '') return bad('sheetNumber', 'required');
-  if (sheetNumber.length > SHEET_NUMBER_MAX) return bad('sheetNumber', 'length');
+  // Optional since migration 0097: no sheet is drawn up for a post without compulsory health
+  // surveillance (Codex art. X.2-3, § 2), so "no" can be recorded without a number.
+  const rawNumber = body['sheetNumber'] ?? null;
+  if (rawNumber !== null && typeof rawNumber !== 'string') return bad('sheetNumber', 'type');
+  const trimmed = rawNumber === null ? '' : rawNumber.trim().replace(/\s+/g, ' ');
+  const sheetNumber = trimmed === '' ? null : trimmed;
+  if (sheetNumber !== null && sheetNumber.length > SHEET_NUMBER_MAX)
+    return bad('sheetNumber', 'length');
   const rawDate = body['sheetDate'] ?? null;
   if (rawDate !== null && rawDate !== '' && !isLocalDate(rawDate)) return bad('sheetDate', 'date');
   const sheetDate = rawDate === '' ? null : rawDate;

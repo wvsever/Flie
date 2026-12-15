@@ -3002,6 +3002,8 @@ export const pagesFr: PageMessages = {
     'nouveau travailleur : accueil non enregistré. Indiquez ci-dessous qui l’accompagne et que les informations et instructions ont été données. Le planning et l’enregistrement du temps continuent sans cela.',
   'ready.code.sheet-unknown':
     'intérimaire : aucune fiche de poste de travail renseignée, et l’application de la surveillance de santé au poste n’est pas renseignée. L’utilisateur établit une fiche pour l’intérimaire occupé à un poste ou une fonction soumis à une surveillance de santé obligatoire (code, art. X.2-3, § 2) ; les postes concernés découlent de votre analyse des risques. Demandez à l’agence ou à votre conseiller en prévention, puis renseignez la fiche ci-dessous ; Flie ne le décide pas.',
+  'ready.code.sheet-due':
+    'intérimaire : la surveillance de santé s’applique au poste et aucun numéro de fiche de poste de travail n’est enregistré. L’utilisateur établit la fiche avant le début du travail (Code, art. X.2-3, § 2) ; enregistrez son numéro ci-dessous. La planification et l’enregistrement du temps continuent sans elle.',
   'ready.code.health-surveillance-unknown':
     'intérimaire : l’application de la surveillance de santé est renseignée comme inconnue. Demandez à l’agence ou à votre conseiller en prévention ; Flie ne le décide pas.',
   'welcome.title': 'Accueil des nouveaux travailleurs',
@@ -3034,7 +3036,7 @@ export const pagesFr: PageMessages = {
   'welcome.save': 'Enregistrer l’accueil',
   'welcome.sheetHint':
     'Intérimaire : renseignez le numéro et la date de la fiche de poste de travail, jamais son contenu. Une fiche est due pour un poste ou une fonction soumis à une surveillance de santé obligatoire (code, art. X.2-3, § 2) ; sa forme est libre (art. X.2-5, § 1). La fiche, ou un registre avec son numéro, peut servir de document d’accueil.',
-  'welcome.sheetNumber': 'Numéro de la fiche de poste de travail',
+  'welcome.sheetNumber': 'Numéro de la fiche de poste de travail (si une fiche est due)',
   'welcome.sheetDate': 'Date de la fiche',
   'welcome.health': 'Surveillance de santé applicable',
   'welcome.health.unknown': 'Inconnu',
