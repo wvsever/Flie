@@ -50,6 +50,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           OWNER_MERGE_TOKEN: ${{ steps.owner-token.outputs.token }}
           QUEUE_ENABLED: ${{ vars.FLIE_MERGE_QUEUE_ENABLED }}
+          QUEUE_RELOAD: 'true'
           # Opt in only if measurements show the Factory usually executes after the preceding merge.
           SPECULATIVE_SYNC: ${{ vars.FLIE_MERGE_QUEUE_SPECULATIVE_SYNC }}
           # 1 disables integration batches; 2–8 bounds source PRs per protected merge.

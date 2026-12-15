@@ -27,9 +27,43 @@ class BatchTests(unittest.TestCase):
                             candidates=lambda p: sorted(p, key=lambda x: x["number"]),
                             in_flight_first=lambda p: p, notice=Mock())
         q.api = lambda method, path: next(p for p in prs if p["number"] == int(path.split("/")[-1]))
-        changes.side_effect = lambda q, pr, owner, base, cache: [{"path": f"docs/{pr['number']}.md"}]
+        changes.side_effect = lambda q, pr, owner, base, cache, **kw: [{"path": f"docs/{pr['number']}.md"}]
         result = batch.choose(q, prs, "owner", BASE, 4)
         self.assertEqual(result["members"], [[1, A], [2, B]])
+
+    @patch.object(batch, "member_changes")
+    def test_lookahead_and_durable_fairness(self, changes):
+        prs = [source(i, format(i, "040x")) for i in range(1, 7)]
+        comments = {}
+        def api(method, path, body=None):
+            number = int(path.split("/")[2])
+            if method == "POST":
+                comments.setdefault(number, []).append({"user": {"login": batch.BOT}, **body})
+                return {}
+            return prs[number - 1]
+        q = SimpleNamespace(labels=lambda p: set(), candidates=lambda p: p,
+                            in_flight_first=lambda p: p, notice=Mock(), api=api,
+                            pages=lambda path: comments.get(int(path.split("/")[2]), []))
+        def changed(q, pr, owner, base, cache, **kw):
+            if pr["number"] in (1, 3):
+                raise batch.Ineligible("incompatible")
+            return [{"path": f"docs/{pr['number']}.md"}]
+        changes.side_effect = changed
+        deferred = []
+        data = batch.choose(q, prs, "owner", BASE, 4, deferred)
+        self.assertEqual([m[0] for m in data["members"]], [2, 4, 5, 6])
+        self.assertEqual([p["number"] for p in deferred], [1, 3])
+        self.assertTrue(batch.record_deferrals(q, deferred))
+        self.assertFalse(batch.record_deferrals(q, deferred))
+        self.assertIsNone(batch.choose(q, prs, "owner", OLD, 4))
+
+    def test_code_admission_is_narrow_and_cannot_change_ci_policy(self):
+        self.assertTrue(batch.supported_paths(["frontend/src/app/a.ts", "docs/a.md"]))
+        self.assertTrue(batch.supported_paths(["backend/src/a.ts"]))
+        for path in (".github/workflows/ci.yml", "scripts/legalfactory/remote.py",
+                     "frontend/src/app/a.spec.ts", "backend/src/tests/a.ts",
+                     "package.json", "docs/legal-knowledge/generated/a.json"):
+            self.assertFalse(batch.supported_paths([path]), path)
 
     def test_manifest_binds_order_base_and_heads(self):
         data = batch.manifest(BASE, [[1, A], [2, B]])
@@ -41,6 +75,30 @@ class BatchTests(unittest.TestCase):
         for members in ([[1, A]], [[1, A], [1, B]], [[1, A], [2, A]], [[1, BASE], [2, B]]):
             with self.assertRaises(batch.Ineligible):
                 batch.manifest(BASE, members)
+
+    def test_shared_backlog_line_merge_is_exact_and_conflict_closed(self):
+        original = "heading\nfirst\nsecond\nthird\n"
+        one = "heading\nFIRST\nsecond\nthird\n"
+        two = "heading\nfirst\nsecond\nTHIRD\n"
+        self.assertEqual(batch.merge_text(original, [one, two]), "heading\nFIRST\nsecond\nTHIRD\n")
+        self.assertEqual(batch.merge_text(original, [two, one]), "heading\nFIRST\nsecond\nTHIRD\n")
+        self.assertEqual(batch.merge_text(original, [one, one]), one)
+        with self.assertRaises(batch.Ineligible):
+            batch.merge_text(original, [one, "heading\nOTHER\nsecond\nthird\n"])
+        with self.assertRaises(batch.Ineligible):
+            batch.merge_text(original, [original + "a\n", original + "b\n"])
+
+    def test_shared_path_coalescing_is_narrow(self):
+        q = SimpleNamespace()
+        changes = [{"path": "docs/texts-to-download.md", "mode": "100644", "type": "blob", "sha": sha}
+                   for sha in (A, B)]
+        with patch.object(batch, "tree_of", return_value=BASE), \
+                patch.object(batch, "entry", return_value=("100644", "blob", OLD)), \
+                patch.object(batch, "blob_text", side_effect=["a\nb\nc\n", "A\nb\nc\n", "a\nb\nC\n"]):
+            self.assertEqual(batch.coalesce_changes(q, BASE, changes, {}), [
+                {"path": "docs/texts-to-download.md", "mode": "100644", "type": "blob", "content": "A\nb\nC\n"}])
+        with self.assertRaises(batch.Ineligible):
+            batch.coalesce_changes(q, BASE, [dict(c, path="docs/legal-sources.md") for c in changes], {})
 
     def test_path_collisions(self):
         self.assertTrue(batch.paths_overlap("docs/a.md", "docs/a.md"))
@@ -172,7 +230,7 @@ class BatchTests(unittest.TestCase):
             if path.startswith("/pulls/"):
                 return prs[int(path.split("/")[-1]) - 1]
             return {"behind_by": 0}
-        q = SimpleNamespace(main_sha=lambda: BASE, api=api)
+        q = SimpleNamespace(main_sha=lambda: BASE, api=api, publication_id=lambda ref: ref.startswith("legal-factory/"))
         self.assertEqual(batch.prepare(q, prs, "owner", BASE, 4), "busy")
         self.assertEqual([c.args[1]["number"] for c in ci.call_args_list], [1, 2])
 

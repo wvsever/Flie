@@ -962,6 +962,25 @@ def prefile_next(head, ordered, prefiles):
         return
 
 
+def policy_changed(verified):
+    """Yield to a fresh checkout after trusted queue implementation changes."""
+    if os.environ.get("QUEUE_RELOAD") != "true":
+        return False
+    base = main_sha()
+    if base == verified.get("base"):
+        return False
+    root = Path(__file__).resolve().parents[2]
+    for name in (".github/scripts/merge-queue.py", ".github/scripts/merge-queue-batch.py",
+                 ".github/scripts/ci-scope.py", ".github/workflows/merge-queue.yml"):
+        content = (root / name).read_bytes()
+        local = hashlib.sha1(f"blob {len(content)}\0".encode() + content).hexdigest()
+        if api("GET", f"/contents/{name}?ref={base}")["sha"] != local:
+            notice("Trusted queue policy changed on main; yielding to a fresh worker")
+            return True
+    verified["base"] = base
+    return False
+
+
 def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
     """Drain successive heads in one serialized job, bounded by the job and CI age limits.
 
@@ -972,6 +991,7 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
     deadline = monotonic() + budget_seconds
     prefiles = {}
     failures = 0
+    verified_policy = {}
     batch = None
     if BATCH_SIZE >= 2 and owner_token:
         spec = importlib.util.spec_from_file_location(
@@ -979,6 +999,9 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
         batch = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(batch)
     while monotonic() < deadline:
+        if policy_changed(verified_policy):
+            request_followup(True)
+            return failures
         if batch is not None:
             try:
                 result = batch.step(sys.modules[__name__], owner, owner_token, BATCH_SIZE)
@@ -1006,6 +1029,9 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
         attempted = set()
         while monotonic() < deadline:
             try:
+                if policy_changed(verified_policy):
+                    request_followup(True)
+                    return failures
                 pr = api("GET", f"/pulls/{number}")
                 if not candidates([pr]):
                     break
