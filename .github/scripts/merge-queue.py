@@ -68,6 +68,9 @@ DECISIONS = []  # (number, state, reason) of this sweep, for the job summary
 sleep = time.sleep
 monotonic = time.monotonic
 POLL_SECONDS = 20
+# Never repeatedly invalidate a recent CI run merely to update its base.
+# Bound the grace so stale work cannot starve the queue.
+SYNC_CI_GRACE_SECONDS = 180
 # Prefiling can overlap a slow Factory executor, but a fast executor completes against the old main and
 # causes another sync plus stale CI. Default to one current-base sync per selected publication.
 SPECULATIVE_SYNC = os.environ.get("SPECULATIVE_SYNC", "").lower() == "true"
@@ -487,6 +490,15 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
         if busy:
             mark(pr, "queue:stale", "Behind main; synchronized when it reaches the head of the queue", enabled)
             return "skip"
+        # Let recent exact-head CI finish before a queue-driven branch update. Held
+        # runs have not started and must not delay synchronization. A bounded grace
+        # allows progress even if the previous validation is stuck.
+        running = ci_runs(head)
+        if ci_state(running, head, branch) == "pending":
+            active = latest_run(running, head, branch)
+            if (now() - parse_time(active["created_at"])).total_seconds() < SYNC_CI_GRACE_SECONDS:
+                mark(pr, "queue:waiting", "Recent exact-head CI running; defer synchronization", enabled)
+                return "retry"
         if publication and len(files) == pr["changed_files"]:
             # An earlier speculative request fetches main when it executes. If main moved
             # while that request is pending, let it finish before filing a replacement.
@@ -579,6 +591,10 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
             mark(pr, "queue:waiting", f"Infrastructure failure in {run['html_url']} ({why}); re-running the failed "
                  f"jobs on the same head (retry {attempt} of {INFRA_RETRIES})", enabled)
             if enabled:
+                fresh = api("GET", f"/pulls/{number}")
+                if not candidates([fresh]) or fresh["head"]["sha"] != head or main_sha() != base:
+                    notice(f"#{number}: not retrying obsolete CI head {head[:12]}")
+                    return "retry"
                 api("POST", f"/actions/runs/{run['id']}/rerun-failed-jobs")
             return "busy"
         if kind == "infrastructure":
