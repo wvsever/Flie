@@ -1,0 +1,446 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9d119bc2097649f1052a5b2b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w9p95-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "41668253acfd7eeab8506ef65b47b2b8c917bc34",
+  "startedAt": "2026-12-12T02:02:53Z",
+  "completedAt": "2026-12-12T02:05:10Z",
+  "assigned": [
+    "lk-5d4005b8-410b-4fc2-af63-613b833769fa",
+    "lk-3692d547-32e8-417e-a116-60ece3355997",
+    "lk-44888d9b-3f70-4bc1-8e53-dfbdb0a2e770",
+    "lk-475ffa10-60fa-4a64-b10c-aa9f1985f58b",
+    "lk-47edbfc0-1d51-4b51-b3fe-927e7eb56f46",
+    "lk-4b6baf6f-b67d-4c3b-8cea-d24825e9fd97",
+    "lk-4d5981e9-84de-457d-9d7a-6429c45df1f6",
+    "lk-520bc2fa-da5c-47fc-8302-c4b667390ee4",
+    "lk-55411989-0e5f-4cd9-870e-9de7f75af592",
+    "lk-5546fcc4-5703-4e5b-9f81-4a9fe4bdd9b1"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-5d4005b8-410b-4fc2-af63-613b833769fa",
+      "inputSha256": "46382506a8b771807836340e94ad857d9a7605b6748429024a34602d0c83a26c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5c2fb5b5be282664ca75eeae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a91bc3fc6b273bd6d843e301",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa421cbd0164e47cb298d7c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc78ab7e40943ef9b729fcf5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f79da04446e805b5521cbadf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d031fe6973dd84dd1c9c912",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92a6634f1aa4fb02c991b4e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d807ba2d8cb6bcddd5d22181",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-11a36fafd1f77dd5ebcd1f1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0913673003060d6c5d68ba5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "46382506a8b771807836340e94ad857d9a7605b6748429024a34602d0c83a26c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction employer paying wages by transfer into a worker's current account is the payer under Judicial Code art. 1411bis § 4 and RD 4 July 2006 art. 3 (code /A/).",
+        "blind": true
+      },
+      "notes": "Verified art. 1411bis §§ 1-5 and the Act of 30 March 2026 art. 80 (fine of EUR 200-5,000 replaced by level 1, max EUR 40,000) in the archived harmonisation act; RD 4 July 2006 arts. 1-4 match. Obligation in § 4 covers 1409 and 1410 § 1, 2° to 8° and § 2; employer wages are 1409 (/A/). No material gap."
+    },
+    {
+      "propositionId": "lk-3692d547-32e8-417e-a116-60ece3355997",
+      "inputSha256": "f1fb010d48f7036ae10510232fee09076fef28979144d60c6d524e7dc3a37a1c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 41 requires the evaluation for all activities that may involve a specific exposure risk, as a general prior risk analysis (Code art. X.5-4, with information to all women workers concerned under X.5-6); it is not triggered by a particular employee being pregnant or breastfeeding, unlike arts. 42-44, which apply once the worker has informed the employer (art. 41bis). The title 'for pregnant or breastfeeding employees' can be read as triggered by a known pregnancy.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Title: 'Labour Act art. 41: for every activity with a specific exposure risk, the employer evaluates in advance, with its prevention service, the risks for pregnancy, breastfeeding and the child, and determines general measures'; add a note that the duty does not depend on a notified pregnancy (contrast art. 41bis).",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0465b9ea7747191e34329882",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-334bcb8a1bdca3ad7ce53505",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-556855eba5bccfe33a59db75",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Code on well-being at work annex X.5-1 (not read)"],
+      "attestation": {
+        "propositionSha256": "f1fb010d48f7036ae10510232fee09076fef28979144d60c6d524e7dc3a37a1c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers under the Labour Act have activities with specific exposure risks (agents, processes, working conditions) covered by art. 41.",
+        "blind": true
+      },
+      "notes": "Text and implementing Code arts. X.5-4 to X.5-7 checked; one minor framing point in the title."
+    },
+    {
+      "propositionId": "lk-44888d9b-3f70-4bc1-8e53-dfbdb0a2e770",
+      "inputSha256": "b965c9a586d382a7eb667496fc07ad123e4597ce29c420d97d3327586a49939d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-051d7c6f27c4f5134aa12dda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2468476d92d8240d8cc36be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fdd7b7d5a130a168f1ee3102",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68390c1a6cd21b2ae1e8f0d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b965c9a586d382a7eb667496fc07ad123e4597ce29c420d97d3327586a49939d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The art. 35 § 1 definition applies to construction employers under the Labour Act; PC 124 is not among the § 5 distribution committees.",
+        "blind": true
+      },
+      "notes": "Whole art. 35 (Act of 18 May 2026, in force 1 June 2026) read incl. § 5 definitions; record matches; art. 3 exclusions do not make a definition wrong."
+    },
+    {
+      "propositionId": "lk-475ffa10-60fa-4a64-b10c-aa9f1985f58b",
+      "inputSha256": "4a9152423a6a17fd2c774aa2eae5863c509df2ba096e95b5b167a451404ded52",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9489352f5707f2246a382bf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad623f544f59068205dde56b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3187d811727ce7eb439c21fa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4a9152423a6a17fd2c774aa2eae5863c509df2ba096e95b5b167a451404ded52",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers on distant sites or with a weekly rest day besides Sunday can fall under art. 20 §§ 1-2 of the Labour Act.",
+        "blind": true
+      },
+      "notes": "Art. 20 matches; arts. 22-24, 29 § 2 and RD 18 January 1984 (performance statement for art. 20 § 2 regimes) are linked but do not change this exception."
+    },
+    {
+      "propositionId": "lk-47edbfc0-1d51-4b51-b3fe-927e7eb56f46",
+      "inputSha256": "00ff049dbd8d55e130aeba98ebccd82bccadc35e069222295c5319992bc4249e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Art. 38bis sits in chapter III, section V of the Labour Act. Art. 3 § 3 excludes chapter III sections 2 and 4 to 7 for workers designated by the King as holding a managerial post or position of trust, domestic workers and commercial representatives; art. 3 § 1 (public bodies, family undertakings, fishing crew), art. 3bis (home workers, incl. structural teleworkers under the home-work rules), art. 3ter (doctors etc.) and art. 3quater (air crew) also exclude it. The record states the ban for every employer and worker with no scope condition, so a company (or a Flie warning built on it) would treat work outside scheduled hours by managerial or trusted staff or home workers as a breach when the ban does not apply to them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition/exception citing labour-act-1971 art. 3 § 1, § 3 and arts. 3bis to 3quater: the ban does not apply to workers in a managerial post or position of trust designated by royal decree, domestic workers, commercial representatives, home workers (unless the King extends it), the excluded public-sector and family-undertaking workers, doctors and air crew; narrow the actor to 'employer of workers covered by chapter III, section V' and note that the royal decree listing managerial posts was not read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a6d7aa774c8c5d647972f888",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a5e742519652ba0b24b6d24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dd885806e7bf645e3bb084c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 10 February 1965 designating managerial posts and positions of trust (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "00ff049dbd8d55e130aeba98ebccd82bccadc35e069222295c5319992bc4249e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The art. 38bis ban applies to construction employers for their workers within Labour Act chapter III section V, subject to the art. 3 to 3quater exclusions.",
+        "blind": true
+      },
+      "notes": "Wording and the eight exceptions match art. 38bis; the scope exclusions of arts. 3, 3bis, 3ter and 3quater for chapter III section V are missing."
+    },
+    {
+      "propositionId": "lk-4b6baf6f-b67d-4c3b-8cea-d24825e9fd97",
+      "inputSha256": "3d0f44e0006037a9c26a69d20b81f64efac6240aca46c4650adb9b0c6dfc70db",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d9190caa9eae66e3b8b1bee8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a095c551bbc51bfe5690552",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24b8107523ffe4cde0dd8232",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3d0f44e0006037a9c26a69d20b81f64efac6240aca46c4650adb9b0c6dfc70db",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to any pregnant employee of a Belgian construction employer who has informed the employer.",
+        "blind": true
+      },
+      "notes": "Art. 39bis matches; conditions and certificate rule correct."
+    },
+    {
+      "propositionId": "lk-4d5981e9-84de-457d-9d7a-6429c45df1f6",
+      "inputSha256": "fd3d05eec0a5ba3ad828108f64e88cabbfc1fcf15cc71a78ad7316cbc72f7416",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d4ab5a3e7943bd6840216d67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb6a6fa9842a591b0eed81f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9e1182be0002e35ce54b3fa4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fd3d05eec0a5ba3ad828108f64e88cabbfc1fcf15cc71a78ad7316cbc72f7416",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers can employ young workers (e.g. apprentices, students) covered by Labour Act art. 34.",
+        "blind": true
+      },
+      "notes": "Art. 34 matches; chapter III section 3 is not excluded by art. 3 § 1/§ 3 or 3bis, so the scope holds."
+    },
+    {
+      "propositionId": "lk-520bc2fa-da5c-47fc-8302-c4b667390ee4",
+      "inputSha256": "0cc3adece72fa4ff52144abbd00d17ab49161017fdfc5bebee4aeddcb687cfb5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9bdf5f20376c001a03a4afce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5da024104fd972fcea367939",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfefbe4c84cc587e828a584e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0cc3adece72fa4ff52144abbd00d17ab49161017fdfc5bebee4aeddcb687cfb5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to employees of a construction employer for whom an art. 42 or 43 maternity measure was taken.",
+        "blind": true
+      },
+      "notes": "Art. 43bis matches; actor is the employee; Code art. X.5-9 reference noted."
+    },
+    {
+      "propositionId": "lk-55411989-0e5f-4cd9-870e-9de7f75af592",
+      "inputSha256": "098b44a7b1351a637ca1c7a4924c5a8141c0ddd9b453b336802d9dab160c4d24",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-eb6a6fa9842a591b0eed81f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e1182be0002e35ce54b3fa4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-051d7c6f27c4f5134aa12dda",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "098b44a7b1351a637ca1c7a4924c5a8141c0ddd9b453b336802d9dab160c4d24",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers can employ young workers covered by Labour Act art. 34bis.",
+        "blind": true
+      },
+      "notes": "Art. 34bis matches in full (§§ 1-3); section 3 not excluded by art. 3."
+    },
+    {
+      "propositionId": "lk-5546fcc4-5703-4e5b-9f81-4a9fe4bdd9b1",
+      "inputSha256": "2ca92ec9c3626618950851a5887b840c06d485227088fd33351418eaad659439",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-436105e921b38c5a30d79880",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7f7c64dcd1660ca97aed747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb2041321b97f068b281ac6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a78e32927b256e29166ba5f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc1c4325b62d3bf7b7bdc380",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2ca92ec9c3626618950851a5887b840c06d485227088fd33351418eaad659439",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers fall under Labour Act chapter III section 1 Sunday rest unless an art. 3 exclusion applies; the Act of 6 April 1960 adds a construction-specific ban.",
+        "blind": true
+      },
+      "notes": "Arts. 11-14 match; art. 3 exclusions and the Act of 6 April 1960 are flagged in limitations."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.0,
+      "detail": "run once by the orchestrator at d92914a828182fd2bfb01abb92365007cdb39ed2 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.9,
+      "detail": "run once by the orchestrator at d92914a828182fd2bfb01abb92365007cdb39ed2 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}
