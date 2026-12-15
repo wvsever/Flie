@@ -29,7 +29,7 @@ import { ReadyWelcomeEntry } from './ready-welcome';
 /** Items about a newcomer's welcome (BC44): answered in the welcome list below, not elsewhere. */
 const WELCOME_CODES: ReadonlySet<string> = new Set([
   'welcome-missing',
-  'sheet-missing',
+  'sheet-unknown',
   'health-surveillance-unknown',
 ]);
 

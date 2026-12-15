@@ -516,6 +516,8 @@ export const pagesFr: PageMessages = {
   'planWorkRules.weeklyMax': '{name}, cette semaine : {hours} h planifiées, au-delà de {limit} h',
   'planWorkRules.next':
     'En dehors des horaires de votre règlement de travail : un horaire en dehors demande une modification du règlement de travail (loi sur les règlements de travail, art. 11 et 12) ou une dérogation.',
+  'planWorkRules.temporary':
+    'Une lecture pas encore vérifiée (loi sur les règlements de travail, art. 14) : une modification temporaire du début ou de la fin de la journée normale de travail ou des temps de repos, faite en vertu d’une dérogation au régime de la durée du travail, ne suit pas la procédure des art. 11 à 13, mais les travailleurs concernés doivent en être informés au moins 24 heures à l’avance par un avis daté et signé, affiché dans les locaux de l’entreprise, qui indique la date d’entrée en vigueur de la modification. Il n’est pas établi qu’un chantier compte comme ces locaux ni qu’un avis électronique suffise.',
   'planWorkRules.reminder':
     'Un employeur qui n’a pas de règlement de travail disponible sur le lieu des travaux ne peut pas invoquer les dérogations aux horaires de la loi du 6 avril 1960 (art. 5, alinéa 3). Une impression des horaires enregistrés par Flie ne remplace pas le règlement de travail.',
   'planWorkRules.planned':
@@ -2998,8 +3000,8 @@ export const pagesFr: PageMessages = {
     'planifié sur un chantier hors de Belgique ({country}), sans certificat A1 délivré par la Belgique renseigné comme valable ce jour-là. Demandez à votre secrétariat social ou à votre conseiller s’il en faut un, et renseignez-le dans le dossier avec la Belgique comme pays de délivrance.',
   'ready.code.welcome-missing':
     'nouveau travailleur : accueil non enregistré. Indiquez ci-dessous qui l’accompagne et que les informations et instructions ont été données. Le planning et l’enregistrement du temps continuent sans cela.',
-  'ready.code.sheet-missing':
-    'intérimaire : le numéro de la fiche de poste de travail n’est pas renseigné. Renseignez-le ci-dessous.',
+  'ready.code.sheet-unknown':
+    'intérimaire : aucune fiche de poste de travail renseignée, et l’application de la surveillance de santé au poste n’est pas renseignée. L’utilisateur établit une fiche pour l’intérimaire occupé à un poste ou une fonction soumis à une surveillance de santé obligatoire (code, art. X.2-3, § 2) ; les postes concernés découlent de votre analyse des risques. Demandez à l’agence ou à votre conseiller en prévention, puis renseignez la fiche ci-dessous ; Flie ne le décide pas.',
   'ready.code.health-surveillance-unknown':
     'intérimaire : l’application de la surveillance de santé est renseignée comme inconnue. Demandez à l’agence ou à votre conseiller en prévention ; Flie ne le décide pas.',
   'welcome.title': 'Accueil des nouveaux travailleurs',
@@ -3031,7 +3033,7 @@ export const pagesFr: PageMessages = {
     'Vous êtes enregistré comme organisateur, et la déclaration porte votre nom.',
   'welcome.save': 'Enregistrer l’accueil',
   'welcome.sheetHint':
-    'Intérimaire : renseignez le numéro et la date de la fiche de poste de travail, jamais son contenu. La fiche, ou un registre avec son numéro, peut servir de document d’accueil.',
+    'Intérimaire : renseignez le numéro et la date de la fiche de poste de travail, jamais son contenu. Une fiche est due pour un poste ou une fonction soumis à une surveillance de santé obligatoire (code, art. X.2-3, § 2) ; sa forme est libre (art. X.2-5, § 1). La fiche, ou un registre avec son numéro, peut servir de document d’accueil.',
   'welcome.sheetNumber': 'Numéro de la fiche de poste de travail',
   'welcome.sheetDate': 'Date de la fiche',
   'welcome.health': 'Surveillance de santé applicable',

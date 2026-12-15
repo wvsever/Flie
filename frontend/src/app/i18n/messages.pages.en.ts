@@ -496,6 +496,8 @@ export const pagesEn = {
   'planWorkRules.weeklyMax': '{name}, this week: {hours} h planned, above {limit} h',
   'planWorkRules.next':
     'Outside the hours in your work rules: a schedule outside them needs a work-rules change (Work Rules Act arts. 11 and 12) or a derogation.',
+  'planWorkRules.temporary':
+    'A reading not yet reviewed (Work Rules Act art. 14): a temporary change of the start or end of the normal working day or of the breaks, made under a derogation from the working-time rules, skips the procedure of arts. 11 to 13, but the workers concerned must be told at least 24 hours ahead by a dated and signed notice posted in the premises that states the date the change takes effect. Whether a construction site counts as the premises, and whether an electronic notice is enough, is not established.',
   'planWorkRules.reminder':
     'An employer who has no work rules available at the place of the works cannot rely on the derogations from the hours of the Act of 6 April 1960 (art. 5, third paragraph). A printout of the hours Flie recorded does not replace the work rules.',
   'planWorkRules.planned':
@@ -2916,8 +2918,8 @@ export const pagesEn = {
     'planned on a site outside Belgium ({country}), with no A1 certificate issued by Belgium recorded as valid on this day. Ask your social secretariat or adviser whether one is needed, and record it in the dossier with Belgium as the issuing country.',
   'ready.code.welcome-missing':
     'new worker: welcome not recorded. Record below who accompanies them and that the information and instructions were given. Planning and time recording go on without it.',
-  'ready.code.sheet-missing':
-    'agency worker: the workstation sheet’s number is not recorded. Record it below.',
+  'ready.code.sheet-unknown':
+    'agency worker: no workstation sheet recorded, and whether health surveillance applies to the post is not recorded. The user company draws up a sheet for an agency worker on a post or function with compulsory health surveillance (Codex art. X.2-3, § 2); which posts need it follows your risk analysis. Ask the agency or your prevention adviser, then record the sheet below; Flie does not decide it.',
   'ready.code.health-surveillance-unknown':
     'agency worker: whether health surveillance applies is recorded as unknown. Ask the agency or your prevention adviser; Flie does not decide it.',
   'welcome.title': 'Welcome of new workers',
@@ -2949,7 +2951,7 @@ export const pagesEn = {
     'You are recorded as the organiser, and the statement carries your name.',
   'welcome.save': 'Record the welcome',
   'welcome.sheetHint':
-    'Agency worker: record the workstation sheet’s number and date, never its content. The sheet, or a register with its number, may serve as the welcome document.',
+    'Agency worker: record the workstation sheet’s number and date, never its content. A sheet is due for a post or function with compulsory health surveillance (Codex art. X.2-3, § 2); its form is free (art. X.2-5, § 1). The sheet, or a register with its number, may serve as the welcome document.',
   'welcome.sheetNumber': 'Workstation sheet number',
   'welcome.sheetDate': 'Date of the sheet',
   'welcome.health': 'Health surveillance applies',

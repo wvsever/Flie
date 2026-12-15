@@ -505,6 +505,8 @@ export const pagesNl: PageMessages = {
   'planWorkRules.weeklyMax': '{name}, deze week: {hours} u gepland, boven {limit} u',
   'planWorkRules.next':
     'Buiten de uren van je arbeidsreglement: een rooster daarbuiten vraagt een wijziging van het arbeidsreglement (Arbeidsreglementenwet art. 11 en 12) of een afwijking.',
+  'planWorkRules.temporary':
+    'Een nog niet nagekeken lezing (Arbeidsreglementenwet art. 14): een tijdelijke wijziging van het begin of einde van de gewone arbeidsdag of van de rusttijden, ingevolge een afwijking van de arbeidsduurregeling, volgt de procedure van art. 11 tot 13 niet, maar de betrokken werknemers moeten ten minste 24 uur vooraf worden ingelicht met een gedagtekend en ondertekend bericht, aangeplakt in de lokalen van de inrichting, dat de datum van inwerkingtreding van de wijziging vermeldt. Of een werf als die lokalen geldt en of een elektronisch bericht volstaat, is niet vastgesteld.',
   'planWorkRules.reminder':
     'Een werkgever die op de plaats van de werken geen arbeidsreglement ter beschikking heeft, kan zich niet beroepen op de afwijkingen van de uren van de wet van 6 april 1960 (art. 5, derde lid). Een afdruk van de uren die Flie vastlegde vervangt het arbeidsreglement niet.',
   'planWorkRules.planned':
@@ -2961,8 +2963,8 @@ export const pagesNl: PageMessages = {
     'gepland op een werf in {country}, zonder A1-attest van België dat voor deze dag geldig is ingevuld. Vraag je sociaal secretariaat of adviseur of er een nodig is, en vul het in het dossier in met België als land van afgifte.',
   'ready.code.welcome-missing':
     'nieuwe werknemer: onthaal niet geregistreerd. Vul hieronder in wie hem of haar begeleidt en dat de informatie en instructies gegeven zijn. Planning en tijdregistratie gaan zonder door.',
-  'ready.code.sheet-missing':
-    'uitzendkracht: het nummer van de werkpostfiche is niet ingevuld. Vul het hieronder in.',
+  'ready.code.sheet-unknown':
+    'uitzendkracht: geen werkpostfiche ingevuld, en of gezondheidstoezicht op de werkpost van toepassing is, is niet ingevuld. De gebruiker stelt een werkpostfiche op voor elke uitzendkracht op een werkpost of functie waarvoor gezondheidstoezicht verplicht is (codex art. X.2-3, § 2); welke werkposten dat zijn, volgt uit je risicoanalyse. Vraag het aan het uitzendbureau of je preventieadviseur en vul de fiche dan hieronder in; Flie beslist het niet.',
   'ready.code.health-surveillance-unknown':
     'uitzendkracht: of gezondheidstoezicht van toepassing is, staat op onbekend. Vraag het aan het uitzendbureau of je preventieadviseur; Flie beslist het niet.',
   'welcome.title': 'Onthaal van nieuwe werknemers',
@@ -2995,7 +2997,7 @@ export const pagesNl: PageMessages = {
     'Jij wordt geregistreerd als organisator, en de verklaring draagt jouw naam.',
   'welcome.save': 'Onthaal registreren',
   'welcome.sheetHint':
-    'Uitzendkracht: vul het nummer en de datum van de werkpostfiche in, nooit de inhoud. De fiche, of een register met het nummer ervan, kan als onthaaldocument dienen.',
+    'Uitzendkracht: vul het nummer en de datum van de werkpostfiche in, nooit de inhoud. Een fiche is nodig voor een werkpost of functie waarvoor gezondheidstoezicht verplicht is (codex art. X.2-3, § 2); de vorm ervan is vrij (art. X.2-5, § 1). De fiche, of een register met het nummer ervan, kan als onthaaldocument dienen.',
   'welcome.sheetNumber': 'Nummer van de werkpostfiche',
   'welcome.sheetDate': 'Datum van de fiche',
   'welcome.health': 'Gezondheidstoezicht van toepassing',
