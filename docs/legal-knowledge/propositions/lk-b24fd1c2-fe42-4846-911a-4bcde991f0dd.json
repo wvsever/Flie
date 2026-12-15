@@ -125,6 +125,46 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "ondernemingsnummer van het uitzendkantoor waarvoor ze werken."
+    },
+    {
+      "id": "e13",
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a",
+      "passageId": "p-47634b600e5998c07f35c260",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De verplichtingen in verband met de aanwezigheidsregistratie, die met toepassing van deze afdeling berusten bij de werkgever zijn"
+    },
+    {
+      "id": "e14",
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a",
+      "passageId": "p-47634b600e5998c07f35c260",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "ten laste van de gebruiker."
+    },
+    {
+      "id": "e15",
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a",
+      "passageId": "p-8e9bd7ac6be1801242e271d9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever is verantwoordelijk voor de aflevering van het registratiemiddel aan zijn werknemers"
+    },
+    {
+      "id": "e16",
+      "sourceId": "welfare-act-1996",
+      "sourceSha256": "8564e08dcf4c736e9a637d8928a39b5c84a6797b36fed35c12a629cddaaef72a",
+      "passageId": "p-8e9bd7ac6be1801242e271d9",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "zijn aanwezigheid op de bouwplaats te registreren"
     }
   ],
   "actor": {
@@ -155,18 +195,23 @@
     {
       "text": "RSZ FAQ of 15 October 2025 (INSTRUCTION, not law), for cleaning activities only: the enterprise that uses temporary, agency or seconded workers provides the registration means, and those workers use the enterprise number of the agency they work for.",
       "evidenceIds": ["e9", "e10", "e11", "e12"]
+    },
+    {
+      "text": "Binding basis (law, Welfare at Work Act, art. 31octies, inserted by the Act of 8 December 2013, in force 1 April 2014): the presence-registration obligations that rest on the employer under the section on presence registration (arts. 31bis to 31octies, construction sites within art. 31bis) are borne by the user, in accordance with art. 19 of the Act of 24 July 1987 on temporary work. Those employer obligations include delivering to the workers a registration means (art. 31sexies, § 2); each person on the site registers his own presence (art. 31sexies, § 1). The law thus shifts the employer's duties to the user; it does not itself say that the user registers the worker's presence, which is RSZ's wording.",
+      "evidenceIds": ["e13", "e14", "e15", "e16"]
     }
   ],
   "exceptions": [],
   "timing": [],
   "quantities": [],
   "limitations": [
-    "Source is an archived RSZ Checkinatwork web page (INSTRUCTION), not law; verify against the Welfare at Work Act (art. 31bis ff.), its implementing royal decrees and their current versions and effective dates before applying.",
+    "Sources e1 to e12 are archived RSZ and Working in Belgium pages and guides (INSTRUCTION), not law. The binding basis cited is the consolidated Welfare at Work Act (arts. 31octies and 31sexies, e13 to e16); art. 19 of the Act of 24 July 1987 on temporary work and the implementing royal decrees are not archived here and were not read; check their current versions and effective dates before applying.",
     "The page does not say what happens if Dimona data are missing or inconsistent.",
     "The Check in and out at work pages (rsz-ciao-who, workinginbelgium-check-in-and-out-at-work, rsz-ciao-employer-page) are guidance for the IN and OUT regime that RSZ announces for 1 April 2027 (the royal decree of 16 September 2026, legislation, sets 1 January 2027; see lk-aa1ec90e-95f6-4805-8dfc-0a5b353c2bd1). They no longer say that the user undertaking itself declares the agency worker's presence; RSZ's REST user guide 1.4 (guidance) shows that registrations are still checked against Dimona; which enterprise number an agency worker enters in construction is not stated (the 2025 FAQ gives the agency's number for cleaning only).",
     "Research proposition only; not legal advice and no executable rule. Empty arrays do not establish absence of conditions, exceptions or timing.",
     "Second-reader check 2026-12-08: title now says that this is RSZ guidance, not law, as the limitations already did; the claims are unchanged.",
-    "Follow-up 2026-12-10: RSZ's REST user guide 1.4 and the 2025 FAQ (guidance, not law) were added; the Dimona link is now documented at guidance level. The FAQ's rule on the agency's enterprise number concerns cleaning and is not stated for construction."
+    "Follow-up 2026-12-10: RSZ's REST user guide 1.4 and the 2025 FAQ (guidance, not law) were added; the Dimona link is now documented at guidance level. The FAQ's rule on the agency's enterprise number concerns cleaning and is not stated for construction.",
+    "LR5 improvement 2026-12-15: added the binding basis, Welfare at Work Act art. 31octies (user bears the employer's presence-registration obligations for agency workers, art. 19 of the Act of 24 July 1987) and art. 31sexies, §§ 1 and 2 (own registration; employer delivers the registration means), with quotes e13 to e16; see also lk-020cdcb6-e8f2-4397-b781-e212327b8346. The RSZ wording remains guidance; the title is unchanged because the record's main claim is RSZ's."
   ],
   "secondOpinions": [
     {
@@ -176,14 +221,5 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-checkinatwork-and-check-in-and-out-at-work"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-2c4bad74-a7af-4510-89b3-81d0c6065a48",
-    "propositionSha256": "100b5711ab08a7e675051c72957b598b1158ebce4876b11c6435850ea5c14fae",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: the RSZ pages, REST user guide 1.4 and the 2025 FAQ were read; all are guidance and marked as such, the cleaning-only FAQ rule is kept apart, and every claim has a quote. It applies to a construction company that uses temporary agency workers."
-  }
+  "review": null
 }
