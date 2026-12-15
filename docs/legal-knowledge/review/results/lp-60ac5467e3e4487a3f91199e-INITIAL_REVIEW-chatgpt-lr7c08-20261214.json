@@ -1,0 +1,472 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-60ac5467e3e4487a3f91199e",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-lr7c08-20261214"
+  },
+  "baseCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+  "startedAt": "2026-12-14T19:24:00Z",
+  "completedAt": "2026-12-14T19:28:00Z",
+  "assigned": [
+    "lk-172709be-0dd8-4438-a9f1-5e76e73dce22",
+    "lk-1a0e6b24-778e-44cf-8bc0-aad162799b18",
+    "lk-348062cd-d180-41f7-9217-5d5bbbb6ff63",
+    "lk-37a8682d-bf59-4663-9d22-3a22a0e1c5fd",
+    "lk-51fb1c50-2f4e-43bd-a840-994e2016a668",
+    "lk-56a86b5e-2fb9-4e16-bd97-c8c226b187a9",
+    "lk-7b6a8bb5-bd2f-4ae3-bfa2-77658c11b79a",
+    "lk-7b7f06bf-5699-47cd-99d8-a8bcce7afde7",
+    "lk-cbb7d5d4-c9ad-4ca7-bc9f-2263e8b3c352",
+    "lk-e4a3c132-b95d-4e32-809f-4f9f4746d40b"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-172709be-0dd8-4438-a9f1-5e76e73dce22",
+      "inputSha256": "b6d6c8e00afc9c51d6da3a829e14e8a64bd27725e783c4c3ff028f2c4c4750eb",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The enacted Book 7 provision is future law; the record does not explicitly state its commencement.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add 1 September 2027 commencement and Art.49 transitional qualification. Retain restricted court-related context.",
+          "evidenceIds": ["e1"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d27fa1d8533d104492d82cbb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        }
+      ],
+      "unreadSources": [
+        "Bind authoritative Art.49-50 commencement and transitional text; exhaustive related-record comparison and applicable predecessor regime not closed."
+      ],
+      "dependencyDigests": {},
+      "notes": "Existing rejection retained; The court may end sequestration upon an interested party's application and determines the recipient. This is complementary, not duplicative of forced-sale and attachment-release handover. Non-blind supplemental assessment, no readiness promotion."
+    },
+    {
+      "propositionId": "lk-1a0e6b24-778e-44cf-8bc0-aad162799b18",
+      "inputSha256": "280669e07195d7563e5af0d79fcc13a1476b9d8f01bb2e92fb72d8d7f7c32058",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art.7.4.53 excludes vehicles, their loads left on site and live animals. The unconditional guest notification proposition does not capture that scope restriction.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the statutory exclusions and precise applicability; preserve the attributable non-performance exception.",
+          "evidenceIds": ["e1", "e2"]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action/evidenceIds",
+          "explanation": "Loss of right is supported by e2, not e1 alone.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Bind e2 to the forfeiture statement.",
+          "evidenceIds": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bdf044f7ab7e59dc5b980492",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        }
+      ],
+      "unreadSources": [
+        "Bind complete Art.7.4.53 passage p-d1d700e7bfe239958ba97678 and Art.49-50; verify full predecessor regime."
+      ],
+      "dependencyDigests": {},
+      "notes": "Existing rejection retained; The immediate notice requirement and imputable non-performance exception are supported, but Art.7.4.53 excludes vehicles and their loads left on site and live animals from Arts.7.4.47-52; the operative notice scope is incomplete. Non-blind supplemental assessment, no readiness promotion."
+    },
+    {
+      "propositionId": "lk-348062cd-d180-41f7-9217-5d5bbbb6ff63",
+      "inputSha256": "30e82a0593283f1a84affdb1d39018bc1f1f5d8c9a6cd9dfcf4a91f6ba3b24bb",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art.221(1) corrective powers and GDPR Art.83(7) authority basis are not conditions of Art.221(2) exemption.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Separate contextual legal basis and corrective powers; specify the public-law person offering goods or services on a market as the actual counter-exception.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Corrective powers are an independent legal effect.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Separate Art.221(1), including judicial-task carveout, rather than bundling it into the exemption.",
+          "evidenceIds": ["e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5c476ae8a8995b15d860c98e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        },
+        {
+          "passageId": "p-b5d98621ecd749c2b646b1b0",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        },
+        {
+          "passageId": "p-3d3fa949d040e296a095c05e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        }
+      ],
+      "unreadSources": [
+        "Full Art.5 actor categories and amendments after archive consolidation; current force verification and any judicial scope exceptions."
+      ],
+      "dependencyDigests": {},
+      "notes": "Existing rejection retained; The core fine exemption and market exception are correct. Separate paragraph 1 corrective powers and GDPR legal basis from the paragraph 2 applicability conditions; they are not predicates. Paragraph 1 itself has judicial-task qualification. Non-blind supplemental assessment, no readiness promotion."
+    },
+    {
+      "propositionId": "lk-37a8682d-bf59-4663-9d22-3a22a0e1c5fd",
+      "inputSha256": "6dbd1f4ac4e7356d2bc78c9304e66ea0ffe41316a5757b94c2abbcf82bd3aa24",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Credit agreement signature validity and copy delivery are separate legal effects.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Separate formation, lender proof, copy delivery and conditional special formalities; preserve mortgage-credit-only scope.",
+          "evidenceIds": ["e1", "e4", "e5", "e7"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Intermediary copy, integral repayment plan and relevant movable-purpose formalities occur in the same paragraph but are not captured.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Link distinct rules and verify current amendment and implementing history.",
+          "evidenceIds": ["e1", "e5", "e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4cd6bfec28816eb40214cf42",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        }
+      ],
+      "unreadSources": [
+        "Full current amendment history including 2018 text and implementing criteria, distinct intermediary-copy and special movable-purpose context; no extrapolation to work-order signature."
+      ],
+      "dependencyDigests": {},
+      "notes": "Existing rejection retained; Signature alternatives and burden on lender are supported. Copy delivery, formation and possible special wording/date/address for covered movable-purpose credit have distinct conditions. Royal power to set criteria is not an ordinary factual condition. Non-blind supplemental assessment, no readiness promotion."
+    },
+    {
+      "propositionId": "lk-51fb1c50-2f4e-43bd-a840-994e2016a668",
+      "inputSha256": "2bbefd2c53f4e432d90a927e38ebb9f374faff17b95a77a762f78eb9313c2f4b",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The decision commenced on 1 April 2019, not the adoption date; the record does not bind point 11 or the footnote device definition.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Bind commencement, precise device definition and GDPR Art.35(4), while retaining non-exhaustive Art.35(1),(3) and checking later lists.",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-85e7f21af37880d130053f61",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        },
+        {
+          "passageId": "p-2bd2595cbfb4a8d325c24e23",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        }
+      ],
+      "unreadSources": [
+        "Verify continued currency or replacement of list, GDPR Art.35(4) binding authority, device definition and archive-indexed point 11."
+      ],
+      "dependencyDigests": {},
+      "notes": "Existing rejection retained; Official decision visually confirms pre-processing DPIA for automated health-data collection by an active implantable medical device; no scale qualifier in item 3. Decision point 11 establishes 1 April 2019; list is non-exhaustive and evolutive. Non-blind supplemental assessment, no readiness promotion."
+    },
+    {
+      "propositionId": "lk-56a86b5e-2fb9-4e16-bd97-c8c226b187a9",
+      "inputSha256": "18ca821171cc7932aa7fbe8133a5d6756d448ef5efe1b24a253aceef2fa3656f",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Ambiguous action suggests proportional treatment of conforming periods, while §4 refunds the nonconforming share plus prepaid remaining period under the specified exception.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Rewrite refund formula and 14-day notice trigger; retain without delay, same payment means unless express consent and no extra cost, no fee.",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6d4cf7182e8a0e67d6a90262",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        }
+      ],
+      "unreadSources": [
+        "Bind Art.49-50 and predecessor/transition, Art.7.2.57 trigger and linked §2-3/5 duties; exhaustive corpus uniqueness."
+      ],
+      "dependencyDigests": {},
+      "notes": "Existing rejection retained; Operative action's conforming-period phrasing is ambiguous; exception correctly states nonconforming part plus prepaid remaining period for paid continuous supply conforming during part of period. Distinct from §5 content retrieval. Non-blind supplemental assessment, no readiness promotion."
+    },
+    {
+      "propositionId": "lk-7b6a8bb5-bd2f-4ae3-bfa2-77658c11b79a",
+      "inputSha256": "05c50974c414069e1c09b0515197ebb3ac4763a1a4389807ee9c1bd7346e7d65",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The cumulative conditions for the exclusion are placed as exceptions to the exclusion.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Represent all three as conjunctive applicability predicates; do not extend to paid service or unrelated data processing.",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-91183db713c34dbf3392c9a9",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        }
+      ],
+      "unreadSources": [
+        "Bind Art.49-50 and predecessor regime, Art.7.2.38 scope and other exclusions; no inferred exemption from GDPR or paid service rules."
+      ],
+      "dependencyDigests": {},
+      "notes": "Existing rejection retained; All three requirements are cumulative: free/open licence, no consumer price and supplied personal data processed solely for security, compatibility or interoperability of that software. They are applicability conditions for the exclusion, not exceptions to it. Non-blind supplemental assessment, no readiness promotion."
+    },
+    {
+      "propositionId": "lk-7b7f06bf-5699-47cd-99d8-a8bcce7afde7",
+      "inputSha256": "647667927046a2bf97b579b838cfa5229f3faebdc0f57e52a779ce329ba34191",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The conditional advance notice refers to §2; linked termination and §4 unchanged-product exception are material context.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Link §2 thirty-day later-of deadline and negative-impact threshold, §3 refund cross-reference and §4 unchanged conforming product retained free. Keep permission and remedies distinct.",
+          "evidenceIds": ["e1", "e4", "e5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-40c9d47f5349a42df7fb80f4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        }
+      ],
+      "unreadSources": [
+        "Bind commencement/transitional provisions and predecessor regime, full §§2-4 linked remedies and scope; exhaustive comparison."
+      ],
+      "dependencyDigests": {},
+      "notes": "Existing rejection retained; Four cumulative conditions including advance durable-medium notice in §2 cases; §5 bundle exclusion correct. §§2-4 add distinct free dissolution remedy within thirty days of later of notice or change, negative access/use impact unless insufficiently serious, Art.7.2.59 applies, carveout where unchanged conforming product retained free. Non-blind supplemental assessment, no readiness promotion."
+    },
+    {
+      "propositionId": "lk-cbb7d5d4-c9ad-4ca7-bc9f-2263e8b3c352",
+      "inputSha256": "a2ab875c09adc4b6aaeb7e00882c3c60feef2c912d5092e4becf44bdf5d49315",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Forced-sale handover is a distinct trigger and recipient/instruction consequence from lifting of attachment.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Separate or explicitly model alternative triggers and recipients; preserve sibling judicial termination as separate effect.",
+          "evidenceIds": ["e1", "e2"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d27fa1d8533d104492d82cbb",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        }
+      ],
+      "unreadSources": [
+        "Bind Art.49-50 and applicable predecessor/transition; exhaustive uniqueness unresolved."
+      ],
+      "dependencyDigests": {},
+      "notes": "Existing rejection retained; Attachment lifting ends sequestration by operation of law with handover to attached party; forced sale requires handover per executing bailiff/notary instructions. Separate triggers/consequences; judicial termination sibling distinct. Non-blind supplemental assessment, no readiness promotion."
+    },
+    {
+      "propositionId": "lk-e4a3c132-b95d-4e32-809f-4f9f4746d40b",
+      "inputSha256": "9aba73bf5c3b34a2bb9b0bb7b8b0944ddf8e031e42f312ae7b4c767923cd5ca3",
+      "digestVersion": "2",
+      "disposition": "REJECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Art.100/14 requires GDPR Art.14(5)(d) cannot be invoked in the specific case. Harm test omits investigation, preparatory work, secrecy and safety.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Separate each right, list exact applicable controllers and disjunctive harm conditions, information-right proviso and unrelated-data exclusion.",
+          "evidenceIds": ["e1", "e5", "e6", "e8"]
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "Necessity and five-year maximum after final end of judicial, administrative and extrajudicial procedures and appeals, Art.89 exception, DPO complaint/judicial remedies and complete restoration requirements are missing.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Bind complete retention provision and exceptions, DPO remedy notice/reasons, judicial authorization for judicially collected information, fines decision where applicable and administration decision; distinguish one-year preparatory period from overall investigation.",
+          "evidenceIds": ["e11", "e12", "e19", "e20", "e21"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Four GDPR rights and multiple safeguards are bundled; controllers and data subjects have different roles.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Split article-specific derogations and safeguards; never apply as employer right to refuse worker request.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35cc91203df1c3730eb7aa5e",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        },
+        {
+          "passageId": "p-fb94f78a464022bd32754c20",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        },
+        {
+          "passageId": "p-f09fd321a6eb0d18622cb78b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        },
+        {
+          "passageId": "p-713da5a7a92f16fee0278c0a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        },
+        {
+          "passageId": "p-c5b65155fefc4b90e60de39b",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        },
+        {
+          "passageId": "p-fba491291268853f372377d1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        },
+        {
+          "passageId": "p-a2ba7eb2253918492b933d0c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        },
+        {
+          "passageId": "p-2d7870e25fbe4b2dd60df952",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        },
+        {
+          "passageId": "p-cdd63c81e2a442560113aab4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        },
+        {
+          "passageId": "p-28a869820e5092b1495bd5f1",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        },
+        {
+          "passageId": "p-11a2dc6dbc9b1fd65e6ddeee",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        },
+        {
+          "passageId": "p-699213a143fc8b48af97ad9a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        },
+        {
+          "passageId": "p-4353836d43fedffa3eba085d",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited archive excerpt and available target article context; not an exhaustive independent reread of every authentic source."
+        }
+      ],
+      "unreadSources": [
+        "Verify each full article and distinct article-specific effects, authentic 2018 and 2023 amendments and later currency; quote complete harm and restoration provisions, GDPR Art.89 and 14(5)(d)."
+      ],
+      "dependencyDigests": {},
+      "notes": "Existing rejection retained; Information derogation requires inability to rely on GDPR 14(5)(d); harm grounds also cover investigation, preparatory work, criminal investigation secrecy and safety. Retention and distinct restoration safeguards omitted; four rights and several controllers conflated. Non-blind supplemental assessment, no readiness promotion."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 9e49014a40d043372274f9664f10897b1a4b6374",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 9e49014a40d043372274f9664f10897b1a4b6374",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.8
+    }
+  ],
+  "notes": "LR7C-08, exact ten records. Non-blind reconciliation after archived Opus A/B; no PASS, no change to original decisions. Prior structural validation at 9e49014a; current claim confirms exact ten digests. Source checks: official Justel https://www.ejustice.just.fgov.be/eli/loi/2026/07/22/2026005775/justel and https://refli.be/fr/lex/2026005775 Arts49-50; GBA decision https://gegevensbeschermingsautoriteit.be/publications/beslissing-nr.-01-2019-van-16-januari-2019.pdf printed pp3-5 visually checked; https://www.jurion.fanc.fgov.be/jurdb-consult/plainWettekstServlet?lang=fr&wettekstId=27609 ; https://etaamb.openjustice.be/fr/loi-du-22-avril-2016_n2016011178.html ; https://etaamb.openjustice.be/fr/loi-du-18-avril-2017_n2017030176 ; https://economie.fgov.be/fr/themes/services-financiers/credit-hypothecaire/conclusion-du-contrat-de ; https://etaamb.openjustice.be/nl/wet-van-13-mei-2023_n2023203101.html. Evidence limitations preserved. Archived quotations previously validated, not full source/force closure; uniqueness unknown."
+}
