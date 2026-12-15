@@ -471,6 +471,8 @@ jobs:
       - name: Test legal knowledge candidate extraction
         run: python3 scripts/test-legal-knowledge.py
 
+      - name: Test source dependency discovery
+        run: python3 scripts/test-legal-source-dependencies.py
       - name: Test legal context bundle
         run: python3 scripts/test-legal-context.py
 
