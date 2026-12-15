@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d9e5cde76e14222d3f3754fb",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w9p101-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "150d943b568e66327745d4fe4c67fa2c8877d8db",
+  "startedAt": "2026-12-12T02:10:58Z",
+  "completedAt": "2026-12-12T02:12:05Z",
+  "assigned": ["lk-946a6365-1058-49c3-a086-cb79f17fd260"],
+  "items": [
+    {
+      "propositionId": "lk-946a6365-1058-49c3-a086-cb79f17fd260",
+      "inputSha256": "649ba1f5bc82c42f3e08f32e8b4ead5da2e0f861823cfe1bf1a218aea33fe7af",
+      "outputSha256": "cd7364d6fb1cfde25442ba1fbc9dfc0b0e1f80657d39d314a43826760032c2da",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] The actor reads 'Foreign employer invoking a scheme comparable to PC 124 fidelity stamps'. Under art. 1 § 2 as replaced from 1 January 2019 (pc124-cao-2019-02-14-stamps, p-66e26472dc0a3b144dce0a0c) the fidelity-stamp exemption that the collection body assesses exists only for a foreign employer established in an EU Member State whose temporarily posted workers already receive comparable benefits. Read alone, the record could suggest that a non-EU employer can obtain the exemption through this assessment.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Narrow the actor or add a condition: the comparable-scheme assessment concerns the art. 1 § 2 fidelity-stamp exemption, which is available only to a foreign employer established in an EU Member State (cite p-66e26472dc0a3b144dce0a0c); add a negative scenario for a non-EU employer.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against art. 2 (p-66e26472dc0a3b144dce0a0c): the exemption applies to a foreign employer established in an EU Member State whose workers already receive comparable benefits. Actor narrowed, condition added with new evidence e8 and e9 from that passage, and a dated limitation records that the EU restriction comes from art. 1 § 2, not art. 3, plus a non-EU negative scenario. Review set to null.",
+          "resolutionEvidence": ["e8", "e9", "p-66e26472dc0a3b144dce0a0c"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1687a4f55f54c881ed9763ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa7fe89b8fc30ba3f2df7fd7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66e26472dc0a3b144dce0a0c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d63293b9d4e6ce0dfc6d6d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3394423aebe19728bd0da889",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["Amendments of the 2013 PC 124 stamps CAO after 2019 were not searched."],
+      "notes": "Reviewer b passed; reviewer a's MINOR scope finding applied (EU-established employer condition from art. 1 § 2)."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH"
+    }
+  ],
+  "effort": {
+    "toolCalls": 12
+  }
+}
