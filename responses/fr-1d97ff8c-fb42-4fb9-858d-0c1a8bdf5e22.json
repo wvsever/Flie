@@ -1,0 +1,63 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-15T14:11:00Z",
+  "executorCommit": "b1098d5dc9c7f749838b79ecfa1ec619f8f24a40",
+  "requestCommit": "2195f56412b26d233e4587475ea0884d3684cb30",
+  "runAttempt": "1",
+  "runId": "49559359843",
+  "startedAt": "2026-12-15T14:10:52Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [
+  {
+   "bytes": 1358,
+   "path": "responses/fr-1d97ff8c-fb42-4fb9-858d-0c1a8bdf5e22/plan.json",
+   "sha256": "5857c1548be1a39e088bcdef8ed4b9f8aa6f1b36d4e1f7225d253a91a8a82e85"
+  }
+ ],
+ "operation": "improvement.plan",
+ "requestId": "fr-1d97ff8c-fb42-4fb9-858d-0c1a8bdf5e22",
+ "requestSha256": "7b175e7e86bd892c2bb92b6d04bee02a5236ebcd7c6825e66a3d316ac6ceed80",
+ "result": {
+  "counts": {
+   "EXCLUDED": 0,
+   "IMPROVE": 1,
+   "NO_EDIT": 0,
+   "RECHECK": 0
+  },
+  "items": [
+   {
+    "currentDigest": "761dde1ab301093c11a23efdfce3628cc2bea1c1e19720c28de7fe13602cb8be",
+    "id": "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+    "pinnedDigest": "761dde1ab301093c11a23efdfce3628cc2bea1c1e19720c28de7fe13602cb8be",
+    "readinessReasons": [
+     "needs an independent PASS from Sonnet or Opus or GPT-6.2 on this digest",
+     "needs an independent PASS from Opus on this digest",
+     "needs an independent PASS from Sonnet or Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Opus on this digest [policy 2.0.0, honoured]",
+     "needs an independent PASS from Fable or Opus on this digest [policy 1.0.0, honoured]"
+    ],
+    "reason": "review finding or explicit follow-up requires investigation",
+    "reviewResults": [],
+    "route": "IMPROVE"
+   }
+  ],
+  "packages": [
+   {
+    "members": [
+     {
+      "digest": "761dde1ab301093c11a23efdfce3628cc2bea1c1e19720c28de7fe13602cb8be",
+      "id": "lk-0039a617-357b-4042-8062-0cc9b51403fe"
+     }
+    ],
+    "packageId": "lp-a6694ac3d364887d04f4fbb5",
+    "protocolVersion": "1.1.0",
+    "scope": "improvement:lp-70495173a314101502b8a21d"
+   }
+  ]
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "gpt62-pr328-followup-20261214",
+ "status": "OK"
+}
