@@ -1,0 +1,625 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-ad97ff8c-fb42-4fb9-858d-0c1a8bdf5e31",
+  "sessionId": "gpt62-pr328-followup-20261214",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 258,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-a6694ac3d364887d04f4fbb5",
+      "phase": "IMPROVEMENT",
+      "actor": {
+        "role": "IMPROVER",
+        "family": "GPT-6.2",
+        "sessionId": "gpt62-pr328-followup-20261214"
+      },
+      "baseCommit": "2f8c42cbf5462438037a645ea218e9c6b8f63a04",
+      "startedAt": "2026-12-15T14:12:11Z",
+      "completedAt": "2026-12-15T14:14:37.165Z",
+      "assigned": [
+        "lk-0039a617-357b-4042-8062-0cc9b51403fe"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+          "inputSha256": "761dde1ab301093c11a23efdfce3628cc2bea1c1e19720c28de7fe13602cb8be",
+          "outputSha256": "a4335f55b7af48d0b24df78b887e27d8079c3c2218eb478dc05d1832cfc6ff14",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "changeKind": "SUBSTANTIVE",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "ATOMICITY",
+              "severity": "MAJOR",
+              "path": "/timing",
+              "explanation": "Prior merged record combines employer scenario 2 guidance with independently amendable worker application and payment-institution dossier receipt duties.",
+              "evidenceIds": [
+                "e9",
+                "e18",
+                "e24"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Removed operative payment-institution deadlines from employer claim; bounded the remaining application and timing material as non-operative context. Related existing worker, institution, forms and employer certificate records were read and identified without promoting any restricted record. Prior findings and conflict IDs are retained.",
+              "resolutionEvidence": [
+                "p-4433ffbb6664d45953b28a42",
+                "e18",
+                "e24",
+                "e9"
+              ]
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "severity": "MAJOR",
+              "path": "/actor",
+              "explanation": "The previous title and agency-worker scope could be read as applying to all temporary unemployment or all agency workers.",
+              "evidenceIds": [
+                "e7",
+                "e31",
+                "e33",
+                "e34"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "E21 economic construction scope is explicit, including the restricted eligible agency category and specified alternating-training apprentices. The statutory certificate duty is limited to art. 137's enumerated suspension grounds; other eligibility and pension-age triggers remain outside the record.",
+              "resolutionEvidence": [
+                "e31",
+                "e33",
+                "e34"
+              ]
+            },
+            {
+              "id": "f3",
+              "code": "CONDITIONS",
+              "severity": "MAJOR",
+              "path": "/conditions/0",
+              "explanation": "The prior Q/S change wording did not clearly preserve the first benefit-seeking unemployment day and lacked the statutory definitions.",
+              "evidenceIds": [
+                "e12",
+                "e14",
+                "e32",
+                "e35",
+                "e36",
+                "e37"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Bind art. 133 b/c to first unemployment day for which benefits are requested, not contract-change date. Read and bind art. 99 definitions including compensated rest and apprentice-specific Q. Explicitly separate annual higher-benefit condition and b/d ex officio context.",
+              "resolutionEvidence": [
+                "e14",
+                "e22",
+                "e32",
+                "e35",
+                "e36",
+                "e37"
+              ]
+            },
+            {
+              "id": "f4",
+              "code": "ACTOR",
+              "severity": "MAJOR",
+              "path": "/action",
+              "explanation": "Prior text omitted art. 138bis §1 agent/mandatary and understandable-language copy condition.",
+              "evidenceIds": [
+                "e19",
+                "e20",
+                "e29",
+                "e30"
+              ],
+              "resolution": "RESOLVED",
+              "resolutionNote": "Add employer/agent/mandatary and immediate copy in language understandable to insured person; retain guidance versus binding-law distinction and no universal ASR technical payload claim.",
+              "resolutionEvidence": [
+                "e19",
+                "e20",
+                "e29",
+                "e30"
+              ]
+            },
+            {
+              "id": "f5",
+              "code": "AUTHORITY",
+              "severity": "MAJOR",
+              "path": "/limitations",
+              "explanation": "The annual-only employer statutory trigger, benefit-interruption versus absence-of-unemployment wording, and ASR-data versus dossier-receipt timing remain distinct unresolved authority/context questions.",
+              "evidenceIds": [
+                "e3",
+                "e5",
+                "e10",
+                "e18",
+                "e22"
+              ],
+              "resolution": "BOUNDED",
+              "resolutionNote": "Keep d-only statutory trigger UNKNOWN; do not infer general exemption or unconditional legal duty. Explicitly distinguish the legal objects and retain the three conflict IDs; mixed-trigger precedence and technical message contract remain unvalidated. Prior legal analysis retained as history.",
+              "resolutionEvidence": [
+                "e3",
+                "e5",
+                "e10",
+                "e18",
+                "e22",
+                "p-4433ffbb6664d45953b28a42"
+              ]
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-4119770423d9dea987d8737e",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 133 a–d, benefits interruption and first benefit-seeking day, b/d ex officio."
+            },
+            {
+              "passageId": "p-03f9c371ff57b0670446cdde",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 137 express a/b/c certificate scope and enumerated statutory suspension grounds."
+            },
+            {
+              "passageId": "p-b5bba7cf68e41e6eaae4606b",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "Art. 138bis immediate understandable-language copy, employer, agent or mandatary."
+            },
+            {
+              "passageId": "p-09073563713e41f1113ce950",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Article 99 Q/S definitions including apprentice exception, archived and current consolidated Justel read."
+            },
+            {
+              "passageId": "p-cbed162168a88bd458e9c8fd",
+              "outcome": "YIELDED_CLAIMS",
+              "note": "E21 specific worker, eligible agency-worker and specified apprentice scope."
+            },
+            {
+              "passageId": "p-4433ffbb6664d45953b28a42",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 92 separate institution dossier receipt periods, not employer ASR deadline; overlapping record read."
+            },
+            {
+              "passageId": "p-deff2d08edc2fe25eacb98e1",
+              "outcome": "CONTEXT_ONLY",
+              "note": "Art. 87 application forms and electronic context; no additional employer trigger inferred."
+            }
+          ],
+          "registerLinks": [
+            "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
+            "Q-7813be60-b184-4102-a7b6-1ee366c79831",
+            "Q-ab4dd00a-7b9c-4192-98c2-1c5323720b8a",
+            "Q-cb3e216f-f556-4e91-9120-307dd97427e9"
+          ],
+          "unreadSources": [
+            "Full statutory eligibility conditions for each apprentice category and full ASR technical message contract not independently validated; no general eligibility or technical rule asserted.",
+            "Authentic Gazette versions and full effective-date verification not independently repeated; current consolidated Justel and archived passages checked for the scoped changes."
+          ],
+          "notes": "Follow-up to merged PR #328, issue #232. Improvement only; no independent PASS or factory-ready attestation. Prior substantive findings and related record restrictions preserved."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "Remote Factory validate.proposition fr-8d97ff8c-fb42-4fb9-858d-0c1a8bdf5e29 (schema)",
+          "result": "PASS",
+          "kind": "SCHEMA"
+        },
+        {
+          "command": "Remote Factory validate.proposition fr-8d97ff8c-fb42-4fb9-858d-0c1a8bdf5e29 (evidence)",
+          "result": "PASS",
+          "kind": "EVIDENCE",
+          "detail": "29 evidence references; all valid on exact output digest."
+        },
+        {
+          "command": "Remote Factory validate.proposition fr-8d97ff8c-fb42-4fb9-858d-0c1a8bdf5e29 (graph)",
+          "result": "PASS",
+          "kind": "GRAPH"
+        },
+        {
+          "command": "Remote Factory validate.history fr-9d97ff8c-fb42-4fb9-858d-0c1a8bdf5e30",
+          "result": "PASS",
+          "kind": "OTHER",
+          "detail": "No errors; expected improvement-chain requirement satisfied by this input/output-bound submission."
+        }
+      ],
+      "notes": "Non-blind improvement by original QA session. Research integration only; independent final-digest review required under policy 2.1.0."
+    },
+    "propositions": {
+      "lk-0039a617-357b-4042-8062-0cc9b51403fe": {
+        "schemaVersion": "1.2.0",
+        "id": "lk-0039a617-357b-4042-8062-0cc9b51403fe",
+        "kind": "obligation",
+        "title": "RVA E21 guidance: employer ASR scenario 2 for economic temporary unemployment in construction",
+        "jurisdiction": "BE",
+        "regulatoryIds": [
+          "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "sourceId": "rva-infoblad-e21-construction-economic",
+            "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+            "passageId": "p-879fd3386b558db11de6aacb",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Verricht een elektronische aangifte (ASR scenario 2) indien de arbeider een uitkeringsaanvraag moet indienen."
+          },
+          {
+            "id": "e2",
+            "sourceId": "rva-infoblad-e21-construction-economic",
+            "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+            "passageId": "p-e1d35ac24e49240a85eda1f7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "bij de eerste tijdelijke werkloosheid van de arbeider in uw onderneming;"
+          },
+          {
+            "id": "e3",
+            "sourceId": "rva-infoblad-e21-construction-economic",
+            "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+            "passageId": "p-e1d35ac24e49240a85eda1f7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "indien hij opnieuw tijdelijk werkloos wordt gesteld na een onderbreking van de uitkeringen tijdelijke werkloosheid van minstens 36 maanden;"
+          },
+          {
+            "id": "e4",
+            "sourceId": "rva-infoblad-e21-construction-economic",
+            "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+            "passageId": "p-e1d35ac24e49240a85eda1f7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "indien hij opnieuw tijdelijk werkloos wordt gesteld na een wijziging van zijn contractuele arbeidsregeling (de factor Q of S)"
+          },
+          {
+            "id": "e5",
+            "sourceId": "rva-infoblad-e21-construction-economic",
+            "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+            "passageId": "p-e1d35ac24e49240a85eda1f7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "bij de eerste tijdelijke werkloosheid na 30/09 (in functie van de eventuele jaarlijkse herziening van het bedrag van de uitkering)."
+          },
+          {
+            "id": "e6",
+            "sourceId": "rva-infoblad-e21-construction-economic",
+            "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+            "passageId": "p-e1d35ac24e49240a85eda1f7",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "U overhandigt, ter informatie, een print van de elektronische aangifte aan de arbeider."
+          },
+          {
+            "id": "e7",
+            "sourceId": "rva-infoblad-e21-construction-economic",
+            "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+            "passageId": "p-64c719cdb0e952b9cd0d51e9",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Wanneer het gaat om uitzendarbeiders, moet de ASR altijd verricht worden door het uitzendkantoor, met vermelding van het KBO-nummer."
+          },
+          {
+            "id": "e8",
+            "sourceId": "rva-infoblad-e21-construction-economic",
+            "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+            "passageId": "p-a42a60bcfe9dbc152f0f14db",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De werknemer houdt ter informatie de afdruk bij van de elektronische aangifte die u hebt overhandigd en contacteert zo snel mogelijk zijn uitbetalingsinstelling (ABVV, SYNOVA, ACV, HVW) om een kaart C3.2-werknemer (aanvraag om uitkeringen tijdelijke werkloosheid) in te vullen."
+          },
+          {
+            "id": "e9",
+            "sourceId": "rva-infoblad-e21-construction-economic",
+            "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+            "passageId": "p-a42a60bcfe9dbc152f0f14db",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De arbeider wordt voor het eerst tijdelijk werkloos gesteld op 16 juni. De uitkeringsaanvraag moet op het werkloosheidsbureau toekomen ten laatste op 31 augustus."
+          },
+          {
+            "id": "e10",
+            "sourceId": "unemployment-royal-decree-1991",
+            "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+            "passageId": "p-4119770423d9dea987d8737e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "gedurende ten minste 36 kalendermaanden"
+          },
+          {
+            "id": "e12",
+            "sourceId": "unemployment-royal-decree-1991",
+            "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+            "passageId": "p-4119770423d9dea987d8737e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "na iedere wijziging van de factor Q of van de factor S"
+          },
+          {
+            "id": "e13",
+            "sourceId": "unemployment-royal-decree-1991",
+            "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+            "passageId": "p-4119770423d9dea987d8737e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de aanvraag die uitsluitend valt onder toepassing van deze littera, en in voorkomend geval onder de toepassing van littera d), wordt ambtshalve door de uitbetalingsinstelling ingediend"
+          },
+          {
+            "id": "e14",
+            "sourceId": "unemployment-royal-decree-1991",
+            "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+            "passageId": "p-4119770423d9dea987d8737e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "bij de eerste dag tijdelijke werkloosheid, waarvoor hij uitkeringen wenst te bekomen na de indiensttreding bij een nieuwe werkgever"
+          },
+          {
+            "id": "e18",
+            "sourceId": "unemployment-royal-decree-1991",
+            "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+            "passageId": "p-03f9c371ff57b0670446cdde",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "a), b) en c)"
+          },
+          {
+            "id": "e19",
+            "sourceId": "unemployment-royal-decree-1991",
+            "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+            "passageId": "p-b5bba7cf68e41e6eaae4606b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "door middel van een elektronische techniek overmaken"
+          },
+          {
+            "id": "e20",
+            "sourceId": "unemployment-royal-decree-1991",
+            "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+            "passageId": "p-b5bba7cf68e41e6eaae4606b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "onmiddellijk aan de sociaal verzekerde een afschrift"
+          },
+          {
+            "id": "e22",
+            "sourceId": "unemployment-royal-decree-1991",
+            "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+            "passageId": "p-4119770423d9dea987d8737e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "bij de eerste dag tijdelijke werkloosheid gelegen in elke periode van 1 oktober tot 30 september van het daarop volgende jaar, indien de werknemer een hogere uitkering wenst te bekomen"
+          },
+          {
+            "id": "e23",
+            "sourceId": "unemployment-royal-decree-1991",
+            "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+            "passageId": "p-4119770423d9dea987d8737e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de aanvraag die uitsluitend valt onder de toepassing van deze littera [11 , en in voorkomend geval onder de toepassing van littera b),]11 wordt ambtshalve door de uitbetalingsinstelling ingediend"
+          },
+          {
+            "id": "e24",
+            "sourceId": "unemployment-royal-decree-1991",
+            "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+            "passageId": "p-03f9c371ff57b0670446cdde",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "een tweede exemplaar van het \" bewijs van tijdelijke werkloosheid \", vermeldend de gegevens vereist voor de uitkeringsaanvraag"
+          },
+          {
+            "id": "e25",
+            "sourceId": "unemployment-ministerial-decree-1991",
+            "sourceSha256": "d5bc01cc120acbe6811923485362699c441e060107e0044d99b28a0dcb558122",
+            "passageId": "p-deff2d08edc2fe25eacb98e1",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "vervolledigd met het tweede exemplaar van het \"bewijs van tijdelijke werkloosheid\" C 3.2-Werkgever"
+          },
+          {
+            "id": "e29",
+            "sourceId": "unemployment-royal-decree-1991",
+            "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+            "passageId": "p-b5bba7cf68e41e6eaae4606b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "De werkgever, zijn aangestelde of lasthebber moet"
+          },
+          {
+            "id": "e30",
+            "sourceId": "unemployment-royal-decree-1991",
+            "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+            "passageId": "p-b5bba7cf68e41e6eaae4606b",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "Dit afschrift is in een voor de sociaal verzekerde begrijpelijke taal opgesteld."
+          },
+          {
+            "id": "e31",
+            "sourceId": "unemployment-royal-decree-1991",
+            "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+            "passageId": "p-03f9c371ff57b0670446cdde",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "aan de werknemer wiens arbeidsprestaties tijdelijk verminderd of geschorst zijn"
+          },
+          {
+            "id": "e32",
+            "sourceId": "unemployment-royal-decree-1991",
+            "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+            "passageId": "p-4119770423d9dea987d8737e",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "bij de eerste dag tijdelijke werkloosheid waarvoor hij uitkeringen wenst te bekomen na iedere wijziging van de factor Q of van de factor S, bedoeld in artikel 99;"
+          },
+          {
+            "id": "e33",
+            "sourceId": "rva-infoblad-e21-construction-economic",
+            "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+            "passageId": "p-cbed162168a88bd458e9c8fd",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "voor uitzendarbeiders, aangeworven ter vervanging van arbeiders die arbeidsongeschikt zijn"
+          },
+          {
+            "id": "e34",
+            "sourceId": "rva-infoblad-e21-construction-economic",
+            "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+            "passageId": "p-cbed162168a88bd458e9c8fd",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "voor leerlingen arbeiders die een alternerende opleiding volgen beoogd in artikel 1bis van het KB van 28.11.1969"
+          },
+          {
+            "id": "e35",
+            "sourceId": "unemployment-royal-decree-1991",
+            "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+            "passageId": "p-09073563713e41f1113ce950",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de contractueel gemiddelde wekelijkse arbeidsduur, verhoogd met de betaalde uren inhaalrust ingevolge een regeling tot vermindering van de arbeidsduur"
+          },
+          {
+            "id": "e36",
+            "sourceId": "unemployment-royal-decree-1991",
+            "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+            "passageId": "p-09073563713e41f1113ce950",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "de gemiddelde wekelijkse arbeidsduur van de maatpersoon, verhoogd met de betaalde uren inhaalrust ingevolge een regeling tot vermindering van de arbeidsduur"
+          },
+          {
+            "id": "e37",
+            "sourceId": "unemployment-royal-decree-1991",
+            "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+            "passageId": "p-09073563713e41f1113ce950",
+            "versionId": "",
+            "versionStart": "",
+            "versionEnd": "",
+            "quote": "of het gemiddeld aantal uren dat dient voor de berekening van de vergoeding, indien het een leerling betreft bedoeld in artikel 27"
+          }
+        ],
+        "actor": {
+          "text": "Employer in the Belgian construction sector within the economic temporary-unemployment scope of RVA E21 (PC 124); for eligible temporary-agency workers, the temporary-work agency submits the declaration. For the electronic transmission covered by RD art. 138bis §1, the employer, its agent or mandatary is the actor.",
+          "evidenceIds": [
+            "e1",
+            "e7",
+            "e29"
+          ]
+        },
+        "action": {
+          "text": "E21 administrative guidance instructs the employer to submit electronic ASR scenario 2 on its own initiative in the listed situations and provide the worker a copy. The binding RD art. 137 §1 2° c) certificate duty expressly covers art. 133 §1 4° a), b) and c) within the statutory suspension grounds in art. 137 §1 2°. Under art. 138bis §1, covered data are transmitted electronically and an immediate copy of that communication is supplied in a language understandable to the insured person. The wider statutory employer trigger in a d)-only annual-reassessment case remains UNKNOWN; E21's annual procedure is not a statutory exemption or an unconditional binding default.",
+          "evidenceIds": [
+            "e1",
+            "e5",
+            "e6",
+            "e18",
+            "e19",
+            "e20",
+            "e24",
+            "e29",
+            "e30",
+            "e31"
+          ]
+        },
+        "conditions": [
+          {
+            "text": "E21 lists alternative employer declaration occasions: first temporary unemployment in the undertaking; renewed temporary unemployment following an interruption of temporary-unemployment benefit receipt of at least 36 months; renewed temporary unemployment following a Q/S change; or the first temporary unemployment after 30 September for possible reassessment. For the statutory cross-reference, art. 133 §1 4° a) uses at least 36 calendar months without receipt of temporary-unemployment benefits, not merely absence of unemployment; b) and c) concern the first unemployment day for which benefits are requested after the relevant change, not the date of the Q/S change or commencement with a new employer alone. The d) application condition of seeking a higher benefit on the first temporary unemployment day in the 1 October–30 September period is not an unconditional employer filing trigger. If a), b) or c) independently applies, d) does not remove that express certificate duty. For that statutory trigger, art. 99 defines Q as contractual average weekly hours including paid compensatory rest for working-time reduction (or the average hours used to calculate remuneration for the art. 27, 14° apprentice); S is the comparator person's average weekly hours including that paid compensatory rest. This is definitional context only, not a separate calculation rule.",
+            "evidenceIds": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e10",
+              "e12",
+              "e14",
+              "e18",
+              "e22",
+              "e32",
+              "e35",
+              "e36",
+              "e37"
+            ]
+          },
+          {
+            "text": "For the eligible agency workers within E21's economic-unemployment scope (agency workers recruited to replace incapacitated workers), the temporary-work agency makes the ASR and states the enterprise number. E21 also covers workers and specified alternating-training apprentices; this record does not decide eligibility beyond the leaflet's scope.",
+            "evidenceIds": [
+              "e7",
+              "e33",
+              "e34"
+            ]
+          },
+          {
+            "text": "Non-operative context only: E21 also discusses worker contact with the payment institution, but this is not a universal personal-filing requirement or employer precondition. RD art. 133 §1 4° b)/d) ex officio application provisions and MD art. 87 application forms are separate worker/payment-institution matters; see the related existing research records identified in limitations, not an additional employer duty. The ex officio rule covers b) or d) alone or both together, not concurrent a) or c) cases.",
+            "evidenceIds": [
+              "e8",
+              "e13",
+              "e23",
+              "e25"
+            ]
+          }
+        ],
+        "exceptions": [],
+        "timing": [
+          {
+            "text": "E21's June 16 to August 31 example concerns the benefit application reaching the unemployment office, not the employer ASR deadline; it is retained solely as historical source context. No general employer filing deadline is established from that example. The immediate copy requirement for covered electronic communications is stated in the action above.",
+            "evidenceIds": [
+              "e9",
+              "e20",
+              "e30"
+            ]
+          }
+        ],
+        "quantities": [],
+        "limitations": [
+          "INSTRUCTION source: RVA/ONEM employer information leaflet E21 on temporary unemployment for economic reasons in construction (archived page, update of 18 March 2025). It is administrative guidance describing RVA practice, not legislation; it does not override the underlying law (Art. 51 of the Employment Contracts Act of 3 July 1978, the royal decree of 25 November 1991 and the PC 124 royal decree of 30 July 2010), which was not re-read for this proposition.",
+          "The leaflet's examples of application deadlines contain an impossible date ('31 september'), so the general application deadline rule was not inferred from them and was not verified.",
+          "The current version of the leaflet, later RVA updates, effective dates and the current consolidated legal provisions were not verified.",
+          "Research proposition only; empty arrays do not establish absence of conditions or exceptions. Not legal advice and no executable rule.",
+          "LR5 improvement 2026-12-11 (GPT-6.2, owner-requested): Made the alternative triggers explicit and distinguished worker application timing from employer ASR timing. The current public RVA E21 page (https://www.rva.be/werkgevers/tijdelijke-werkloosheid/tijdelijke-werkloosheid---bouwsector) corroborates the alternative triggers; it is guidance. The underlying general application deadline and current legal applicability remain unverified.",
+          "LR5 issue #232, 2026-12-11: archived RD 25 November 1991 arts. 133, 137 and 138bis and MD 26 November 1991 art. 92 read against official Justel and RVA worker guidance. Worker guidance says more than three years while art. 133 uses at least 36 calendar months; the binding text controls that threshold. E21 and current RVA guidance describe annual reassessment ASR, whereas art. 137 §1 2° c) expressly names a), b), c) only. Exact statutory basis for employer ASR in a d)-only case and current technical contract remain open; no validated default or executable rule. Refer to issue #232 for conflict and independent-review acceptance. Strike/lockout and incomplete dossier cases are outside this narrow guidance proposition. Previous limitations record earlier research state, not a denial that the archived decrees were read in this revision.",
+          "LR5 reconciliation 2026-12-14: Justel RD arts. 133, 137 and 138bis and MD arts. 87 and 92 checked against the archive. RD 24 September 2006 art. 3(a), effective 1 October 2006, explicitly narrowed the certificate reference to a), b), c) (and then-applicable 5°); see NUMAC 2006202973 as reproduced at https://etaamb.openjustice.be/nl/koninklijk-besluit-van-24-september-2006_n2006202973 . Current 2026/4 ASR Scenario 2 instructions at https://www.socialsecurity.be/employer/instructions/drs/nl/latest/instructions/onemrva/scenario_02/when.html and RVA T32 (25 August 2026) at https://www.rva.be/burgers/tijdelijke-werkloosheid/hebt-u-recht-op-uitkeringen-tijdelijke-werkloosheid retain the annual declaration procedure. T32 confirms ex officio b/d applications and 36-month dossier receipt, but says more than three years for the interruption. These web comparisons are research context, not newly archived evidence. The d)-only statutory employer obligation is bounded UNKNOWN, not a refusal to follow official practice. No technical payload or executable legal rule validated; independent final review still required.",
+          "Follow-up candidate 2026-12-14 (non-operative research draft): narrow the operative claim to employer ASR/copy under E21 and the express statutory certificate cross-reference; worker application and institution dossier-receipt obligations are independently amendable matters. Existing records for reconciliation only, not affirmative retrieval or validated dependencies: lk-6bc0cfd3-b35e-4f77-9326-6882973de31a (worker application), lk-5c3def68-cf3f-479f-bf39-992551d347bd (institution deadlines, REJECTED), lk-6da8e97e-1165-4022-873b-e67a73a71ffc (forms). Preserve their history/restrictions; verify the separate art. 137 record before making canonical links. Do not duplicate those claims here. The three open questions remain Q-7813be60-b184-4102-a7b6-1ee366c79831, Q-ab4dd00a-7b9c-4192-98c2-1c5323720b8a, Q-cb3e216f-f556-4e91-9120-307dd97427e9. Historical earlier limitations and notes are retained, but do not imply their earlier uncertainty still applies to every fact. No general ASR contract, full eligible-category determination, Q/S definition or mixed-trigger deadline precedence validated. Further claim-bound evidence and review required.",
+          "15 December 2026 post-merge reconciliation: E21 archived full context confirms the eligible categories (workers, agency workers recruited to replace incapacitated workers, and specified alternating-training apprentices). The ASR 2026/4 instruction's absence-of-temporary-unemployment wording is not necessarily identical to interruption of benefit receipt under art. 133 a); its two-month ASR-data transmission wording is not the same legal object as art. 92 dossier receipt. The employer duty under art. 137 applies within its enumerated statutory suspension grounds; the E21 record is confined to economic temporary unemployment. T32's separate after-pension-age application/declaration occasion is outside the present E21/art. 133 §1 4° scope; no comprehensive ASR trigger list is asserted. Q/S definitions and the precise eligible apprentice conditions require separate source-bound review.",
+          "15 December 2026 source-bound follow-up: E21 eligibility now bound to archived passage p-cbed162168a88bd458e9c8fd; the art. 99 Q/S definitions are bound to p-09073563713e41f1113ce950, subject to archive validation. Related existing art. 137 certificate proposition lk-a23edc8c-7d33-4079-8c80-fe53b8dba75c was located and read; keep its restrictions and reconcile it separately rather than duplicate its wider certificate duties. This resolves the earlier outstanding lookup, not the readiness of that record. Do not treat other related research records as affirmative authority."
+        ],
+        "secondOpinions": [
+          {
+            "reviewer": "Fable",
+            "reviewedOn": "2026-12-08",
+            "verdict": "OK",
+            "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-economic-temporary-unemployment-rva-e21-2010-and-2011-decrees"
+          }
+        ],
+        "review": null
+      }
+    }
+  },
+  "baseCommit": "2f8c42cbf5462438037a645ea218e9c6b8f63a04",
+  "createdAt": "2026-12-15T14:14:37.165Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
