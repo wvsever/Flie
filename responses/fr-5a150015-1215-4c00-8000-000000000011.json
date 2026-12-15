@@ -1,0 +1,102 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-15T18:38:15Z",
+  "executorCommit": "c031cb02ac34921980926c688a98245b195f5da9",
+  "requestCommit": "aa7f7c8b0597baaab4e8e818d6042b38bccd94db",
+  "runAttempt": "1",
+  "runId": "49616231491",
+  "startedAt": "2026-12-15T18:38:12Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-5a150015-1215-4c00-8000-000000000011",
+ "requestSha256": "5b0912e714ee828b9d727e11ecebd106b79f9d421e5e5f75256dff8e6811f353",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "1c53c4d369a3a8d4a1ff782885b3a6a1d97eb19e9f4b0031b0a15ebe2839f400",
+   "digestVersion": "2",
+   "executorCommit": "c031cb02ac34921980926c688a98245b195f5da9",
+   "mainCommit": "c031cb02ac34921980926c688a98245b195f5da9",
+   "propositionDigests": {
+    "lk-269e9259-c5dd-404d-9151-02b7cc6e8bbe": "6c3f6a4e4af2b230df2c677cd581d55305b3cbf3c64b00b99b369779f2b393e1"
+   },
+   "sourcesDigest": "78a1350d8353c9e93e6394ea52fce362046f2ea0ac4a1c61b605e50b65910bc8",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "inputSha256": "a74a1d83dd816d703b553e7542ee2f7536db225ae7e6496bf26c63b32f7e859f",
+    "kind": "inline"
+   },
+   "validatorFingerprint": "2c82905fd1c535d41eba981c78ac9b7b82fb42e9bfd80938fb72c281eda63c5f"
+  },
+  "diagnostics": [],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "1f2baca7f9e4de1446636ac5302b8a8d25b4e0807d1e0938f251a4ae730471c8",
+    "diagnostics": [
+     {
+      "action": "a correction must start from main's revision (guard rule c)",
+      "check": "binding",
+      "code": "DIFFERS_FROM_MAIN",
+      "message": "main holds digest 1f2baca7f9e4; this record has 6c3f6a4e4af2",
+      "propositionId": "lk-269e9259-c5dd-404d-9151-02b7cc6e8bbe",
+      "severity": "INFO"
+     }
+    ],
+    "digest": "6c3f6a4e4af2b230df2c677cd581d55305b3cbf3c64b00b99b369779f2b393e1",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-4ae70e6a17960a6029a6dd71",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-4ae70e6a17960a6029a6dd71",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-0e5a990d3a474372ddb8b232",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-dc6ebc0dd3e5545dd9f1eda1",
+      "sourceId": "flemish-heritage-government-decree-2014",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "MISS",
+    "propositionId": "lk-269e9259-c5dd-404d-9151-02b7cc6e8bbe",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "DIFFERS_FROM_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 1,
+   "valid": 1
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1-015-20261215-handoff",
+ "status": "OK"
+}
