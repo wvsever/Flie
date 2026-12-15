@@ -1,0 +1,664 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8363fd4001f7e9dab8568aff",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w9p93-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "41668253acfd7eeab8506ef65b47b2b8c917bc34",
+  "startedAt": "2026-12-12T02:02:54Z",
+  "completedAt": "2026-12-12T02:05:24Z",
+  "assigned": [
+    "lk-dd168b5d-ae23-4c2c-b3d2-c18ce4f4c75c",
+    "lk-de12268b-a577-454e-9707-0dfe146fd270",
+    "lk-16d62694-ee5e-4e65-82a1-2d4e837d7af8",
+    "lk-1de2e5d6-d16b-4247-a0f5-96386f64244c",
+    "lk-2da07e43-376d-4864-9952-ed9a291ede43",
+    "lk-4c9b464a-55ea-419a-89fe-e1bffa26a585",
+    "lk-68bff9be-2200-4e42-b2a7-06fc1e98d246",
+    "lk-75e58ef1-3028-45d7-bb64-027aa2724768",
+    "lk-89b35b69-578b-4781-8fc3-a42e423db89c",
+    "lk-980fb672-e4d9-44be-a863-e2d8476f7a6a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-dd168b5d-ae23-4c2c-b3d2-c18ce4f4c75c",
+      "inputSha256": "5afcb623f61934583080d1201856d7effafb824de5c5ea1d678650984c78a48a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The record states an unconditional duty to reimburse from the first km (train users scale A, all other means scale B for the total distance actually travelled) with empty exceptions. The travel CLA it summarises (156421, archived as pc124-cao-2019-09-30-travel) limits this: art. 2 § 2 says the reimbursement on railway tariffs is due 'lorsque l'ouvrier se déplace par ses propres moyens', and where the employer puts a vehicle at the worker's disposal the worker only gets the travel reimbursement for the leg between home and the agreed pick-up point (plus the mobility allowance for the whole trip); art. 6 (as replaced by 181686 and 198496, and as reproduced on the same sheet) gives a cyclist a bicycle allowance instead of the art. 4 reimbursement. A company using crew vans, which is common in construction, would compute scale B on the whole home-to-site distance and overpay, or a cyclist would be paid twice.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add a condition: due when the worker travels by own means (CLA 156421 art. 2 § 2, first sentence); where the employer provides transport, only the home to pick-up point leg is reimbursed under scale A/B (art. 2 § 2, last paragraph). Add an exception: a worker travelling by bicycle receives the bicycle allowance instead (art. 6 as amended; link lk-2da07e43-376d-4864-9952-ed9a291ede43). Cite pc124-cao-2019-09-30-travel art. 2 and art. 4 directly.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says the deposited scales A and B are still to be obtained, but copies of barema A and B from 1 February 2026 are archived (pc124-barema-a-2026-02-01, pc124-barema-b-2026-02-01; secondary copies published by a signatory union, registry deposit not online).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Point to the archived secondary copies of barema A and B (1 February 2026) and state that they are secondary, not the registry deposit.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a22e291fe102061e9a39a9ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73b71d22e5786f312ac47f5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b32d54becb6ec94b15037052",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00a52256106da38214c276ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1717f8aa7ed5e577ebda13dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5d0869da185ecb95fbb67f2c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5afcb623f61934583080d1201856d7effafb824de5c5ea1d678650984c78a48a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds PC 124 employers of manual workers (CLA 156421 art. 1, generally binding by royal decree of 6 September 2020 per the sheet).",
+        "blind": true
+      },
+      "notes": "Art. 4 quoted correctly from sheet and matches CLA 156421 art. 4; misses the own-means condition and employer-vehicle limit of art. 2 § 2 and the bicycle substitution of art. 6."
+    },
+    {
+      "propositionId": "lk-de12268b-a577-454e-9707-0dfe146fd270",
+      "inputSha256": "c49d55e9c281223eec5a7a4d4f5bacc87e5b0e7f4e1b70f45a855413fb23ed1f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6f195a710def9d1c0ab605dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c1444c69cc4a3119acd70e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-64807aaa6661ed3ad0e1451c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2d961c6fef18176a4f06daa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e11a8c0aefc76448c6aa7ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af2ada328570ae84734e66bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14076ff1293f4eedae72d238",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20dca576856104e5d0c74265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e9fbc1d0454f447ff2b0bcef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-90ba00f2f6f4b32fcfee839d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca8a8336ddb2e8c4c6dbc789",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d549923fe931176c9fe1d98a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c49d55e9c281223eec5a7a4d4f5bacc87e5b0e7f4e1b70f45a855413fb23ed1f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Royal decree no. 213 art. 1 applies to employers under PC 124 and their manual workers.",
+        "blind": true
+      },
+      "notes": "Checked against royal decree no. 213 art. 7 § 2 (Justel; 96 hours by Act 23 April 2015, in force 27 April 2015) and art. 1 scope; Saturday ban of 1960 Act art. 4, 2° still in force (only 1° removed from 1 June 2026). Conditions complete."
+    },
+    {
+      "propositionId": "lk-16d62694-ee5e-4e65-82a1-2d4e837d7af8",
+      "inputSha256": "7b133ad53f9592c2f0df3ec4c6f40c57cd4d238a8cc085fa2c9a372c2c419379",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4462aed9ba9c466c0ba3f7fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff2699cf7b10db63bdb7535b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86e484035cf6a1fea02043f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adea51e604822bf56a09f7c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f49d583783dd65961131c6d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24932cecc543733d5851c7fb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d75a3aee58e16bae9adf5c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f4ec9e054834a1952f25d97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d905ee385c749a7d31292e57",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3de8125b7bcca19d74ec9788",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b408f177a0c7fc3829e14a26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8aa833bce7307c9268be136",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63d2a114ab4a458129ee08e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5851a9e49adc33f11df431f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0402e8414bda4cacbce3074",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b58ae6a35eb29b7e06bee24b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1afff080f2d15a104b222dca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c88d93ec392b712f2f892b8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5324fda7d3e7536fdc511653",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e8c6c669f9a0f79208290ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c723f2d0ab71b83977b92d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3ad05756a53178d34f9bc2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-384076158ee5caffb9ca3388",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7af872a5b2e30a00d83a99b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e368a41bca44b22b1a24544",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a697d61c3b1144682431b98f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37886b99f618efb80ac3e3f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a7ce1092ff0d21bb87c13459",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b10d7b922e4e22a2a1200b1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fcc032c697a727b762ac196",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed1aea246f83e2481c787390",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-acc3cc21040ffcb18262bd3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ae128e204eef00d406019586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83cc8f26ed3a0eb4a76c103f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47f8677e9bf403c017b835b9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7b133ad53f9592c2f0df3ec4c6f40c57cd4d238a8cc085fa2c9a372c2c419379",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Travel CLA 156421 as amended applies to PC 124 employers and manual workers.",
+        "blind": true
+      },
+      "notes": "Thresholds and dates verified in deposited CLAs 156421 (art. 10, art. 12 § 3), 181686 (art. 5, 6) and 198496 (art. 5, 6); binding mechanism under 1968 Act arts. 19, 26, 28, 31 stated correctly."
+    },
+    {
+      "propositionId": "lk-1de2e5d6-d16b-4247-a0f5-96386f64244c",
+      "inputSha256": "b6c1a683ad9682af1884cdd859d5cb890a2de97927602c2f42617be06569f697",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Title says 'unless exempted' and the exception only points to a separate proposition. Under CLA 117345 art. 1 § 2 as replaced by CLA 151099 art. 2 (and the sheet), the exemption is open only to a foreign employer established in an EU member state whose posted workers already get a comparable bonus; a non-EU employer cannot be exempted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Say in the exception (and title) that only an employer established in an EU member state can be exempted, and link lk-75e58ef1-3028-45d7-bb64-027aa2724768.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4462aed9ba9c466c0ba3f7fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff2699cf7b10db63bdb7535b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86e484035cf6a1fea02043f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d34c5f948629c56b9d7a4ec4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b6c1a683ad9682af1884cdd859d5cb890a2de97927602c2f42617be06569f697",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to foreign employers posting PC 124 workers to Belgium; relevant to a Belgian construction company only as a client or main contractor of posted staff.",
+        "blind": true
+      },
+      "notes": "9.12% (9% + 0.12%) verified in CLA 117345 art. 2; foreign-employer scope verified in CLA 151099 art. 2."
+    },
+    {
+      "propositionId": "lk-2da07e43-376d-4864-9952-ed9a291ede43",
+      "inputSha256": "8879b9dda9e2d9bae958735484fdaa69ca6f9fb6089ab3fd35f44d41bf160044",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Timing is empty and the title gives EUR 0.32 without a date. CLA 198496 art. 6 puts its art. 4 (EUR 0.32 with the higher-of rule) in force only on 1 October 2026; from 1 September 2023 to 30 September 2026 the amount was the NLC CLA 164 amount (181686 art. 4), and EUR 0.24 under the original 2019 text. The third limitation still calls the effective date unverified, contradicting the second-reader note.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add timing: EUR 0.32 (or the higher CLA 164 amount) from 1 October 2026 (198496 art. 6, second paragraph); CLA 164 amount from 1 September 2023; EUR 0.24 from 1 December 2019. Cite pc124-cao-2026-02-05-travel and pc124-cao-2023-06-26-travel, and drop the stale 'effective date not verified' wording.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-48e27f37cbe03af5d42046f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5051811705a77249da581e06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-27b5c13eba752d218e1cba94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1eff2d88249700b155883a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-274536de03295477ba07d998",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3385c1e6d37875ec69a7f3c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "National Labour Council collective agreement no. 164 of 24 January 2023 (bicycle allowance amount)"
+      ],
+      "attestation": {
+        "propositionSha256": "8879b9dda9e2d9bae958735484fdaa69ca6f9fb6089ab3fd35f44d41bf160044",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Travel CLA 156421 as amended applies to PC 124 employers and manual workers.",
+        "blind": true
+      },
+      "notes": "Verified against CLA 156421 art. 6 and replacements by 181686 art. 4 and 198496 art. 4; CLA 164 per-km amount not archived."
+    },
+    {
+      "propositionId": "lk-4c9b464a-55ea-419a-89fe-e1bffa26a585",
+      "inputSha256": "0b0385e60de0642d0ba17e536371f9ecfaa5b04850be674ef8e86569f1de7292",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6ba438682406ab48d0d7db07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a5222e31f4fe5526e7c20cca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4cfd73decb2241a1c13e59a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0b0385e60de0642d0ba17e536371f9ecfaa5b04850be674ef8e86569f1de7292",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLA 78810 art. 1 applies to PC 124 employers and manual workers.",
+        "blind": true
+      },
+      "notes": "Matches CLA 78810 art. 36 (chapter 4 section 2, chapter 5); amendments 2009, 2014 and 2023 do not touch art. 36."
+    },
+    {
+      "propositionId": "lk-68bff9be-2200-4e42-b2a7-06fc1e98d246",
+      "inputSha256": "2e98bb8586766b6fce97d4191c2a7801bb33ef8e65b4bb42205783a90d4011b0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action says weekly working time is 38 hours, citing CLA 78810 among the sources, but CLA 78810 art. 8 fixes the normal weekly duration at 40 hours over five days; the 38-hour figure is an annual average after rest days (royal decree no. 213 art. 2 and the rest-days CLA/royal decree). Only the limitation explains this; a scheduler could read a 38-hour week.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State in the action that the normal weekly duration is 40 hours (CLA 78810 art. 8) and that rest days bring it to 38 hours on an annual average.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1c6c73c43d48822e1b529a03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-939bf664c53bf7f4c8b39508",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7f2451942dedfa47cc7a946",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "2e98bb8586766b6fce97d4191c2a7801bb33ef8e65b4bb42205783a90d4011b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Working-time CLAs apply to PC 124 employers and manual workers.",
+        "blind": true
+      },
+      "notes": "38 h is the sheet summary; CLA 78810 art. 8 sets 40 h a week."
+    },
+    {
+      "propositionId": "lk-75e58ef1-3028-45d7-bb64-027aa2724768",
+      "inputSha256": "ed2fb9b10ce3e105c14a768d1200112a5dd1d6e13672157b4c9b7f52ea0bb846",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ff2699cf7b10db63bdb7535b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86e484035cf6a1fea02043f5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d34c5f948629c56b9d7a4ec4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ed2fb9b10ce3e105c14a768d1200112a5dd1d6e13672157b4c9b7f52ea0bb846",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to foreign employers posting PC 124 workers to Belgium; relevant to a Belgian construction company only as a client or main contractor of posted staff.",
+        "blind": true
+      },
+      "notes": "Matches CLA 117345 art. 1 § 3 as added by CLA 151099 art. 3 (Limosa registration, OPOC equivalence assessment, EU-only exemption)."
+    },
+    {
+      "propositionId": "lk-89b35b69-578b-4781-8fc3-a42e423db89c",
+      "inputSha256": "08407c58d2ba9b725e676318c431404be4dcf8b9bd7a9b7d9209453a76252de7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a5222e31f4fe5526e7c20cca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4cfd73decb2241a1c13e59a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6c8862c65affe5fb580432f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "08407c58d2ba9b725e676318c431404be4dcf8b9bd7a9b7d9209453a76252de7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLA 78810 applies to PC 124 employers and manual workers.",
+        "blind": true
+      },
+      "notes": "Matches CLA 78810 art. 48 (chapter 6 section 3); not amended by the archived amending CLAs."
+    },
+    {
+      "propositionId": "lk-980fb672-e4d9-44be-a863-e2d8476f7a6a",
+      "inputSha256": "4678b962c25235ba1fa3f531adc4e0309abc6b808c7b70616b973698b8b9f307",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-30ecc4881ddf991c374898d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecf352347b17665de72d9bad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c21055c6a4dd16c3420fcb0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-662eb36265fce00979bbc866",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e680b244339027f674172ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-121770d601780853e9c32a7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1b2620b0375fa0dd3c87764",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46e096d631cc5f1c5a58fbb5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 18 May 2026 (2026-05-18/09) amending Labour Act art. 26bis § 1bis",
+        "Royal decree of 11 September 2013 on raising procedures"
+      ],
+      "attestation": {
+        "propositionSha256": "4678b962c25235ba1fa3f531adc4e0309abc6b808c7b70616b973698b8b9f307",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "CLA 123050 and Labour Act art. 26bis apply to PC 124 employers.",
+        "blind": true
+      },
+      "notes": "Labour Act art. 26bis § 1bis (143 h since 1 February 2017) and § 2bis (91 h, raisable to 130/143) read in Justel; unknowns stated."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 17.0,
+      "detail": "run once by the orchestrator at d92914a828182fd2bfb01abb92365007cdb39ed2 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 1.9,
+      "detail": "run once by the orchestrator at d92914a828182fd2bfb01abb92365007cdb39ed2 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}
