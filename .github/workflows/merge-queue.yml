@@ -4,11 +4,8 @@ on:
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
-  # Wake up when CI finishes so a green head merges without waiting for the schedule. The run
-  # uses main's definition and code; no pull-request code is checked out or executed.
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
+  # CI completion and label events go through merge-queue-wake.yml, which coalesces
+  # redundant pending successors. The cron and explicit dispatch remain recovery paths.
 
 permissions: {}
 
@@ -72,4 +69,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Preserve an existing successor rather than replacing it with another pending run.
+          if runs=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/merge-queue.yml/runs?per_page=100"); then
+            if jq -e 'any(.workflow_runs[]; .status == "queued" or .status == "pending" or .status == "requested" or .status == "waiting")' <<<"$runs" >/dev/null; then
+              echo "A successor is already queued."
+              exit 0
+            fi
+          fi
           gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/merge-queue.yml/dispatches" -f ref=main

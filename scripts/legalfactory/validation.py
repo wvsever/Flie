@@ -70,8 +70,12 @@ class Context:
 
     def indexed(self):
         if self._indexed is None:
-            self._indexed = {p["id"]: p for p in
-                             self.review.index.read_passages(self.root / "docs/legal-knowledge/generated")}
+            self._indexed = {}
+            for passage in self.review.index.read_passages(self.root / "docs/legal-knowledge/generated"):
+                if passage["id"] in self._indexed:
+                    self._indexed = None
+                    raise ValueError("duplicate passage ID")
+                self._indexed[passage["id"]] = passage
         return self._indexed
 
     def topics(self):
@@ -94,10 +98,11 @@ class Context:
             hashes = sorted({(e["sourceId"], e["sourceSha256"]) for e in proposition.get("evidence", [])})
             if not hashes or any(sid not in sources or sources[sid]["sha256"] != h for sid, h in hashes):
                 return None
-            reports = sorted(o["report"].split("#")[0] for o in proposition.get("secondOpinions", []) if "report" in o)
-            return queue.evidence_key(proposition, digest, [h for _, h in hashes], self.fingerprint(),
-                                      [[r, (self.root / r).is_file()] for r in reports])
-        except (TypeError, KeyError, AttributeError):
+            if getattr(self, "_validation_inputs", None) is None:
+                self._validation_inputs = self.review.ArchiveValidationInputs(
+                    self.root, self.archive().registry, self.indexed(), self.topics())
+            return self._validation_inputs.key(proposition)
+        except (TypeError, KeyError, AttributeError, ValueError, OSError):
             return None
 
     def sources(self):

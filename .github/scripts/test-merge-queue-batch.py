@@ -176,6 +176,59 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(batch.prepare(q, prs, "owner", BASE, 4), "busy")
         self.assertEqual([c.args[1]["number"] for c in ci.call_args_list], [1, 2])
 
+    def test_adaptive_file_budget_keeps_small_batches_and_hard_cap(self):
+        self.assertTrue(batch.within_file_budget(7, 28, 4))
+        self.assertTrue(batch.within_file_budget(1, 35, 40))
+        self.assertFalse(batch.within_file_budget(2, 35, 10))
+        self.assertFalse(batch.within_file_budget(1, 80, 21))
+
+    @patch.object(batch, "prior_groups")
+    def test_failed_group_halves_durably_then_falls_back_to_single(self, prior):
+        members = [[i, format(i, "040x")] for i in range(1, 9)]
+        full = batch.manifest(BASE, members)
+        four = batch.manifest(BASE, members[:4])
+        two = batch.manifest(BASE, members[:2])
+        abandoned = {"state": "closed", "merged_at": None}
+        history = {batch.branch(full): [abandoned], batch.branch(four): [abandoned]}
+        prior.side_effect = lambda q, name: history.get(name, [])
+        q = SimpleNamespace(notice=Mock())
+        self.assertEqual(batch.untried_prefix(q, full), two)
+        history[batch.branch(two)] = [abandoned]
+        # Simulated restart: no in-memory state is used for the failed prefix.
+        self.assertIsNone(batch.untried_prefix(SimpleNamespace(notice=Mock()), full))
+        history[batch.branch(full)] = [{"state": "open", "merged_at": None}]
+        self.assertIsNone(batch.untried_prefix(q, full))
+        history[batch.branch(full)] = [{"state": "closed", "merged_at": "2026-12-15T12:00:00Z"}]
+        self.assertIsNone(batch.untried_prefix(q, full))
+
+    @patch.object(batch, "group_ci")
+    def test_combined_validation_launches_both_while_first_is_pending(self, ci):
+        q, pr = SimpleNamespace(), source()
+        ci.side_effect = ["busy", "busy"]
+        self.assertEqual(batch.combined_validation(q, pr, True), "busy")
+        self.assertEqual([c.args[2] for c in ci.call_args_list], ["ci.yml", "legal-quality.yml"])
+        for states in (["success", "busy"], ["busy", "success"]):
+            ci.side_effect = states
+            self.assertEqual(batch.combined_validation(q, pr, True), "busy")
+        ci.side_effect = ["success", "success"]
+        self.assertEqual(batch.combined_validation(q, pr, True), "success")
+        ci.side_effect = ["busy", "failed"]
+        with self.assertRaises(batch.Ineligible):
+            batch.combined_validation(q, pr, True)
+        ci.side_effect = ["success"]
+        self.assertEqual(batch.combined_validation(q, pr, False), "success")
+
+    def test_lr7_routing_is_conservative_for_incomplete_or_legal_paths(self):
+        pr = dict(source(), changed_files=1)
+        q = SimpleNamespace(pages=Mock(return_value=[{"filename": "docs/readme.md"}]))
+        self.assertFalse(batch.group_needs_lr7(q, pr))
+        q.pages.return_value = [{"filename": "docs/legal-knowledge/review/results/x.json"}]
+        self.assertTrue(batch.group_needs_lr7(q, pr))
+        q.pages.return_value = []
+        self.assertTrue(batch.group_needs_lr7(q, pr))
+        q.pages.return_value = [{"filename": "docs/readme.md"}, {"filename": "docs/other.md"}]
+        self.assertTrue(batch.group_needs_lr7(q, pr))
+
     def test_disabled_or_missing_review_only_token(self):
         q = SimpleNamespace(pages=Mock())
         self.assertEqual(batch.step(q, "owner", "", 4), "fallback")

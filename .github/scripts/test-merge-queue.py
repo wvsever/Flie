@@ -670,6 +670,17 @@ class QueueSimulation(unittest.TestCase):
         self.assertIn("Synchronizing with main", self.decisions(1)[0][1])
         self.assertEqual(self.gh.merges(), [])
 
+    def test_recent_stale_head_ci_is_not_cancelled_by_update(self):
+        self.gh.add(1, behind=1)
+        self.gh.main = "m1"
+        run = self.pending(1)
+        self.sweep()
+        self.assertEqual(self.gh.updates(), [])
+        self.assertTrue(any("defer synchronization" in reason for _, reason in self.decisions(1)))
+        run["created_at"] = (NOW - datetime.timedelta(seconds=q.SYNC_CI_GRACE_SECONDS)).isoformat()
+        self.sweep()
+        self.assertEqual(self.gh.updates(), ["/pulls/1/update-branch"])
+
     def test_unknown_mergeability_is_not_a_conflict(self):
         # GitHub answers mergeable: null until it has computed it; that is not a conflict.
         self.gh.add(1, behind=1, mergeable=None, files=("docs/legal-knowledge/propositions/lk-x.json",))

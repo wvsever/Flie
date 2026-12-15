@@ -15,6 +15,9 @@ import urllib.parse
 PREFIX = "merge-queue/group/"
 BOT = "github-actions[bot]"
 MAX_FILES = 100
+# Keep larger groups for small changes and smaller groups for dense changes.
+# Two compatible members may exceed this soft target, but never MAX_FILES.
+SOFT_FILES = 40
 # Preparation is deliberately bounded more tightly than ordinary Factory recovery.
 PREPARE_MINUTES = 10
 SHA = re.compile(r"[0-9a-f]{40}\Z")
@@ -110,6 +113,11 @@ def paths_overlap(first, second):
     return first == second or first.startswith(second + "/") or second.startswith(first + "/")
 
 
+def within_file_budget(count, total, added):
+    """Adapt to the observed file workload while preserving the original hard limit."""
+    return total + added <= MAX_FILES and (count < 2 or total + added <= SOFT_FILES)
+
+
 def member_changes(q, pr, owner, base, cache, preparing=False):
     require(eligible(q, pr, owner), "source PR is not eligible")
     number, head, ref = pr["number"], pr["head"]["sha"], pr["head"]["ref"]
@@ -196,7 +204,7 @@ def choose(q, listed, owner, base, size):
         pr = q.api("GET", f"/pulls/{item['number']}")
         try:
             additions = member_changes(q, pr, owner, base, cache)
-            if (len(changes) + len(additions) > MAX_FILES
+            if (not within_file_budget(len(members), len(changes), len(additions))
                     or any(paths_overlap(a["path"], b["path"]) for a in additions for b in changes)):
                 break
         except (Ineligible, urllib.error.HTTPError) as error:
@@ -207,6 +215,30 @@ def choose(q, listed, owner, base, size):
         if len(members) == size:
             break
     return manifest(base, members) if len(members) >= 2 else None
+
+
+def untried_prefix(q, data):
+    """Use durable PR tombstones to halve failed groups, never overtake the leading member.
+
+    The base and ordered exact heads are part of the group identity. A closed,
+    unmerged group on this snapshot is not attempted again, even after restart.
+    A two-member failure returns control to the single-PR queue.
+    """
+    while len(data["members"]) >= 2:
+        previous = prior_groups(q, branch(data))
+        if not previous:
+            return data
+        # An active or already merged group is not a failed validation to split.
+        if any(pr.get("state") != "closed" or pr.get("merged_at") for pr in previous):
+            return None
+        length = len(data["members"])
+        if length == 2:
+            q.notice("Two-member group previously abandoned; process leading PR individually")
+            return None
+        smaller = max(2, length // 2)
+        q.notice(f"Previously abandoned {length}-member group; trying ordered prefix of {smaller}")
+        data = manifest(data["base"], data["members"][:smaller])
+    return None
 
 
 def start(q, data, owner):
@@ -264,6 +296,36 @@ def group_ci(q, pr, workflow):
     return state
 
 
+def lr7_paths(paths):
+    """Match the legal-data trigger of legal-quality.yml, conservatively including legal research."""
+    return any(path.startswith(("docs/legal-knowledge/propositions/", "docs/legal-knowledge/review/",
+                                "docs/legal-knowledge/generated/", "docs/regulations"))
+               for path in paths) or _scope.classify(paths) != "markdown"
+
+
+def group_needs_lr7(q, pr):
+    # Missing, partial or ambiguous file information must not suppress validation.
+    files = list(q.pages(f"/pulls/{pr['number']}/files"))
+    if not files or len(files) != pr.get("changed_files"):
+        return True
+    paths = [file.get("filename") for file in files]
+    if not all(isinstance(path, str) and path for path in paths) or len(set(paths)) != len(paths):
+        return True
+    return lr7_paths(paths)
+
+
+def combined_validation(q, pr, needs_lr7):
+    """Start/approve both validation workflows before waiting for either to finish."""
+    state = group_ci(q, pr, "ci.yml")
+    require(state in ("busy", "success"), "combined CI failed")
+    if needs_lr7:
+        legal = group_ci(q, pr, "legal-quality.yml")
+        require(legal in ("busy", "success"), "combined LR7 reconciliation failed")
+        if legal == "busy":
+            return "busy"
+    return state
+
+
 def reconcile_group(q, pr, owner, owner_token):
     try:
         data = parse(pr)
@@ -278,15 +340,13 @@ def reconcile_group(q, pr, owner, owner_token):
             source = q.api("GET", f"/pulls/{number}")
             require(eligible(q, source, owner) and source["head"]["sha"] == head,
                     "source membership or head changed")
-        state = group_ci(q, pr, "ci.yml")
-        if state == "busy":
+        needs_lr7 = group_needs_lr7(q, pr)
+        if combined_validation(q, pr, needs_lr7) == "busy":
             return "busy"
-        require(state == "success", "combined CI failed")
         root, changes = combined_changes(q, data, owner)
-        # Match the LR7 workflow's legal-data paths; dispatch it explicitly if GitHub held/suppressed the event.
-        if any(c["path"].startswith(("docs/legal-knowledge/propositions/", "docs/legal-knowledge/review/",
-                                     "docs/legal-knowledge/generated/", "docs/regulations"))
-               for c in changes):
+        # Independently re-evaluate the exact combined tree. A partial or inaccurate
+        # file listing cannot bypass the original LR7 requirement.
+        if not needs_lr7 and lr7_paths([c["path"] for c in changes]):
             state = group_ci(q, pr, "legal-quality.yml")
             if state == "busy":
                 return "busy"
@@ -353,7 +413,8 @@ def prepare_candidates(q, listed, owner, base, size):
             break
         try:
             additions = member_changes(q, pr, owner, base, cache, preparing=True)
-            require(len(changes) + len(additions) <= MAX_FILES, "group exceeds file bound")
+            require(within_file_budget(len(selected), len(changes), len(additions)),
+                    "group exceeds adaptive file budget")
             require(not any(paths_overlap(a["path"], b["path"]) for a in additions for b in changes),
                     "source PR paths overlap")
         except (Ineligible, urllib.error.HTTPError) as error:
@@ -462,6 +523,9 @@ def step(q, owner, owner_token, size):
     try:
         if data is None:
             return prepare(q, listed, owner, base, size)
+        data = untried_prefix(q, data)
+        if data is None or q.main_sha() != data["base"]:
+            return "fallback"
         return start(q, data, owner)
     except (Ineligible, urllib.error.HTTPError) as error:
         q.notice(f"Merge group not started: {error}")
