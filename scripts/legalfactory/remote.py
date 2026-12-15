@@ -1743,6 +1743,16 @@ def op_quality_report(ex, request, given):
             "evidenceValidationPerformed": report["evidenceValidationPerformed"]}, files
 
 
+def op_source_coverage(ex, request, given):
+    p = params(given, required={"asOf": date}, optional={"validateEvidence": boolean})
+    from . import quality, sourcecoverage
+    cache = _quality_cache(ex)
+    projection = quality.build(ex.root, p["asOf"], evidence_cache=cache if p.get("validateEvidence", True) else None)
+    report = sourcecoverage.build(ex.root, projection, cache_dir=cache.parent / "source-coverage")
+    return {"baseCommit": report["baseCommit"], "metrics": report["metrics"],
+            "confirmedCompleteness": report["confirmedCompleteness"]}, sourcecoverage.files(report)
+
+
 def op_retrieval_query(ex, request, given):
     p = params(given, required={"asOf": date},
                optional={"domain": DOMAIN, "modes": MODE_LIST, "text": text(200), "actor": text(120),
@@ -1810,6 +1820,7 @@ OPERATIONS = {
     "validate.proposition": (op_validate_proposition, "schema, evidence and graph diagnostics for 1 to 200 records"),
     "validate.branch": (op_validate_branch, "validate a branch or pull request's legal changes with main's code"),
     "validate.history": (op_validate_history, "review-history guard on a branch, or for inline corrections"),
+    "source.coverage": (op_source_coverage, "Known legal source coverage and dependency blockers"),
     "quality.report": (op_quality_report, "LR7 quality projection: dimensions, relevance, conflicts and review status"),
     "retrieval.query": (op_retrieval_query, "LR7 retrieval: propositions by domain, mode, date, actor and quality"),
 }
