@@ -20,6 +20,10 @@ MAX_FILES = 100
 SOFT_FILES = 40
 # Preparation is deliberately bounded more tightly than ordinary Factory recovery.
 PREPARE_MINUTES = 10
+# One durable bypass per skipped PR, at most three skipped PRs and twelve inspected per batch.
+LOOKAHEAD = 12
+MAX_DEFERRED = 3
+DEFER_MARKER = "<!-- flie-merge-queue:batch-deferral:v1 -->"
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 MARKER = "Flie merge group v1\n"
 
@@ -118,6 +122,16 @@ def within_file_budget(count, total, added):
     return total + added <= MAX_FILES and (count < 2 or total + added <= SOFT_FILES)
 
 
+def supported_paths(names):
+    """Allow reduced-CI content or narrowly scoped application source; never CI/workflow code."""
+    if _scope.classify(names) in ("legal", "markdown"):
+        return True
+    return all(_scope.classify([path]) in ("legal", "markdown")
+               or (re.fullmatch(r"(?:frontend|backend)/src/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.(?:ts|html|css|scss)", path)
+                   and not re.search(r"(?:^|/)(?:test|tests|__tests__)(?:/|$)|\.(?:spec|test)\.", path))
+               for path in names)
+
+
 def member_changes(q, pr, owner, base, cache, preparing=False):
     require(eligible(q, pr, owner), "source PR is not eligible")
     number, head, ref = pr["number"], pr["head"]["sha"], pr["head"]["ref"]
@@ -135,8 +149,8 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
     changed = comparison.get("files", [])
     require(0 < len(changed) == pr["changed_files"] <= MAX_FILES, "incomplete or oversized diff")
     names = [f["filename"] for f in changed]
-    require(len(set(names)) == len(names) and _scope.classify(names) in ("legal", "markdown"),
-            "source contains code, unknown paths or duplicate paths")
+    require(len(set(names)) == len(names) and supported_paths(names),
+            "source contains unsupported code, unknown paths or duplicate paths")
     ancestor = comparison["merge_base_commit"]["sha"]
     roots = [tree_of(q, sha, cache) for sha in (ancestor, base, head)]
     result = []
@@ -196,25 +210,65 @@ def prior_groups(q, name):
     return list(q.pages("/pulls?" + query))
 
 
-def choose(q, listed, owner, base, size):
-    """Take a bounded compatible prefix in the same priority/in-flight order as the single queue."""
+def may_defer(q, pr, skipped):
+    """Do not repeatedly overtake a PR, even across workers, heads or base changes."""
+    if len(skipped) >= MAX_DEFERRED:
+        return False
+    comments = q.pages(f"/issues/{pr['number']}/comments")
+    return not any((c.get("user") or {}).get("login") == BOT
+                   and (c.get("body") or "").startswith(DEFER_MARKER) for c in comments)
+
+
+def record_deferrals(q, skipped):
+    # Write before group creation: a crash can lose a batching opportunity, but
+    # cannot reset fairness. A previous group attempt counts even if it failed.
+    for pr in skipped:
+        if not may_defer(q, pr, []):
+            return False
+    for pr in skipped:
+        q.api("POST", f"/issues/{pr['number']}/comments", {
+            "body": DEFER_MARKER + "\nThe queue may overtake this PR once for a compatible integration batch. "
+            "Future batches must respect its place in the queue."})
+    return True
+
+
+def scan(q, listed, owner, base, size, preparing=False):
+    """Bounded ordered search; all selected heads still undergo exact admission."""
     queued = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
-    cache, members, changes = {}, [], []
-    for item in q.in_flight_first(queued):
+    cache, selected, changes, skipped = {}, [], [], []
+    committed_skips = []
+    for item in q.in_flight_first(queued)[:LOOKAHEAD]:
         pr = q.api("GET", f"/pulls/{item['number']}")
         try:
-            additions = member_changes(q, pr, owner, base, cache)
-            if (not within_file_budget(len(members), len(changes), len(additions))
-                    or any(paths_overlap(a["path"], b["path"]) for a in additions for b in changes)):
-                break
+            additions = member_changes(q, pr, owner, base, cache, preparing=preparing)
+            require(within_file_budget(len(selected), len(changes), len(additions)),
+                    "group exceeds adaptive file budget")
+            require(not any(paths_overlap(a["path"], b["path"]) for a in additions for b in changes),
+                    "source PR paths overlap")
         except (Ineligible, urllib.error.HTTPError) as error:
             q.notice(f"#{pr['number']}: not batching ({error})")
-            break
-        members.append([pr["number"], pr["head"]["sha"]])
+            if not may_defer(q, pr, skipped):
+                q.notice(f"#{pr['number']}: batch fairness fence; ordinary queue gets its turn")
+                break
+            skipped.append(pr)
+            continue
+        selected.append(pr)
         changes.extend(additions)
-        if len(members) == size:
+        committed_skips = list(skipped)
+        if len(selected) == size:
             break
-    return manifest(base, members) if len(members) >= 2 else None
+    q.notice(f"Batch admission: candidates={len(queued)} selected={len(selected)} "
+             f"deferred={len(committed_skips)} files={len(changes)} preparing={preparing}")
+    return selected, committed_skips
+
+
+def choose(q, listed, owner, base, size, deferred=None):
+    selected, skipped = scan(q, listed, owner, base, size)
+    if len(selected) < 2:
+        return None
+    if deferred is not None:
+        deferred.extend(skipped)
+    return manifest(base, [[p["number"], p["head"]["sha"]] for p in selected])
 
 
 def untried_prefix(q, data):
@@ -404,26 +458,8 @@ def reconcile_group(q, pr, owner, owner_token):
 
 
 def prepare_candidates(q, listed, owner, base, size):
-    """Select a disjoint Factory-only prefix without requiring post-sync CI yet."""
-    queued = q.candidates([p for p in listed if "queue:blocked" not in q.labels(p)])
-    cache, selected, changes = {}, [], []
-    for item in q.in_flight_first(queued):
-        pr = q.api("GET", f"/pulls/{item['number']}")
-        if not q.publication_id(pr["head"]["ref"]):
-            break
-        try:
-            additions = member_changes(q, pr, owner, base, cache, preparing=True)
-            require(within_file_budget(len(selected), len(changes), len(additions)),
-                    "group exceeds adaptive file budget")
-            require(not any(paths_overlap(a["path"], b["path"]) for a in additions for b in changes),
-                    "source PR paths overlap")
-        except (Ineligible, urllib.error.HTTPError) as error:
-            q.notice(f"#{pr['number']}: not preparing a Factory batch ({error})")
-            break
-        selected.append(pr)
-        changes.extend(additions)
-        if len(selected) == size:
-            break
+    """Preflight compatible sources before CI; fenced sync remains Factory-only."""
+    selected, _ = scan(q, listed, owner, base, size, preparing=True)
     return selected if len(selected) >= 2 else []
 
 
@@ -481,7 +517,7 @@ def prepare_syncs(q, stale, base):
 
 
 def prepare(q, listed, owner, base, size):
-    """Hold main while at least two compatible Factory members sync and run CI."""
+    """Hold main while compatible members prepare; only Factory members need fenced sync."""
     selected = prepare_candidates(q, listed, owner, base, size)
     if not selected or q.main_sha() != base:
         return "fallback"
@@ -493,7 +529,7 @@ def prepare(q, listed, owner, base, size):
             return "fallback"
         head = fresh["head"]["sha"]
         comparison = q.api("GET", f"/compare/{base}...{head}?per_page=1")
-        (stale if comparison["behind_by"] else current).append(fresh)
+        (stale if comparison["behind_by"] and q.publication_id(fresh["head"]["ref"]) else current).append(fresh)
     if q.main_sha() != base:
         return "fallback"
     # Start/approve checks on all current members, not just the first one.
@@ -519,12 +555,15 @@ def step(q, owner, owner_token, size):
     if active:
         return reconcile_group(q, q.api("GET", f"/pulls/{active[0]['number']}"), owner, owner_token)
     base = q.main_sha()
-    data = choose(q, listed, owner, base, size)
+    deferred = []
+    data = choose(q, listed, owner, base, size, deferred)
     try:
         if data is None:
             return prepare(q, listed, owner, base, size)
         data = untried_prefix(q, data)
         if data is None or q.main_sha() != data["base"]:
+            return "fallback"
+        if not record_deferrals(q, deferred):
             return "fallback"
         return start(q, data, owner)
     except (Ineligible, urllib.error.HTTPError) as error:
