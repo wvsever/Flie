@@ -1,0 +1,444 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-7a3fccbb40b82a9b1ab69c96",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-20322-fin-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "864efe4eae454d53febc41e272caebcad0e0022e",
+  "startedAt": "2026-12-15T21:45:54Z",
+  "completedAt": "2026-12-15T21:46:58Z",
+  "assigned": [
+    "lk-ad00aa71-f9f1-4ee2-a0fd-32f20be43b3d",
+    "lk-baedbcdf-0279-49c6-bb0e-f9454363d45c",
+    "lk-cfcf26f5-8bae-431c-93e7-c73a3a2969fd",
+    "lk-de868649-83c3-4e2d-a304-72bbb714022f",
+    "lk-def01fda-50d5-4f5b-a464-679b5a9b819b",
+    "lk-dff0b74a-1108-4865-8401-e5edad941436",
+    "lk-f5ee77d5-f45a-4e2d-a790-d1b688e67fdc",
+    "lk-fc02233a-5d60-4288-b62a-f9fefa943008"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-ad00aa71-f9f1-4ee2-a0fd-32f20be43b3d",
+      "inputSha256": "598d55b7c3e16e37fb74330e2c913d7a6687eb94b24a30d8598d79b162cd4b3c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-420c1171c6e51b8783b725d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d00fbcc373fc1768252c4a41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2a0708a07465d43696a1539",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-734670898330594a72b68665",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "598d55b7c3e16e37fb74330e2c913d7a6687eb94b24a30d8598d79b162cd4b3c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers near moving dangerous work equipment fall under Book IX title 3 of the Codex, which applies to all employers.",
+        "blind": true
+      },
+      "notes": "Art. IX.3-2 § 1 last paragraph verified; one prohibition addressed to the worker; work-clothing definition of IX.3-1 correctly scoped."
+    },
+    {
+      "propositionId": "lk-baedbcdf-0279-49c6-bb0e-f9454363d45c",
+      "inputSha256": "559c62ff9e27dc60b3c4c08e32d9e7d2a35ee9e72728c1b59bf617d38b64cccb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-66fdefc9ac47f78bd0e83b8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10095ac89e63e527cbf87cc9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-887df3f08e1bd749be9530ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5e3f75c83ccee2a4f92def",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30a8fb87e84f43be3ba121eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2aedfc5afd1cc9b7f694d1c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "559c62ff9e27dc60b3c4c08e32d9e7d2a35ee9e72728c1b59bf617d38b64cccb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction work can expose workers to carcinogenic agents such as crystalline silica or diesel exhaust, within Book VI title 2.",
+        "blind": true
+      },
+      "notes": "Art. VI.2-7 verified in full; title 2 scope and exclusions of art. VI.2-1 correctly stated; one incident regime per article."
+    },
+    {
+      "propositionId": "lk-cfcf26f5-8bae-431c-93e7-c73a3a2969fd",
+      "inputSha256": "db720534b7d0e90a633de86b3e87a1b9f411eaf2ea6a6b29cf00098dd7405533",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. IV.4-7 makes the exceptional use subject to chapters IV and V of title 4. The archived chapter IV also contains art. IV.4-19 (adapted equipment equated with lifting machines under ARAB art. 267.2.1, inspection before use and periodic inspections covering the whole, total payload at most half the load capacity, 80 kg per person plus at least 40 kg equipment) and art. IV.4-20 (control post permanently manned while workers are in the raised basket), and chapter V (art. IV.4-21) applies ARAB art. 453. The limitation says these were not read, although they are archived; the record warns that further conditions exist, so this does not block.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e8"],
+          "proposedCorrection": "Add arts. IV.4-19 and IV.4-20 (and the reference of art. IV.4-21 to ARAB art. 453, marked as not read) to the exception's conditions, and replace 'were not read' by the actual extent read.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ac318a8e7fdc091d7a1eb94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-544f13940d6ad4faf09f3aee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ea990d5614e5d8d2b625b7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad9c0bd7ff91b616aba2927",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4050d668394067574cf5365e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f010ee0b383dce136786b7e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f53c5e648e403ad239fe2bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b34e1a24ce046dd0b2da04b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "db720534b7d0e90a633de86b3e87a1b9f411eaf2ea6a6b29cf00098dd7405533",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies lift workers with cranes, telehandlers and site machines, governed by Book IV title 4.",
+        "blind": true
+      },
+      "notes": "Arts. IV.4-5, IV.4-7 and IV.4-18 verified; prohibition, exception and permitted equipment list correct."
+    },
+    {
+      "propositionId": "lk-de868649-83c3-4e2d-a304-72bbb714022f",
+      "inputSha256": "acf486fb5c456fd326ded6fa01663bd94bd4cb6c1186dcb71def2a340042a83f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5bb591b9e4c5200eb9e12aed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c67d6e7c728f1ce7b3ae9ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b7126437dc6e0a17eee30d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d985b08439fc581460de921",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2a55746f9a8cda20111157c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbdb98407469154f1598eb6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-978a7f39c401646ab7c828c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-255f3e3cc540e047213b6c92",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cd3cdbc6e3098192a3d1c97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72e97cdb7fbaa679f6b0c058",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-26b62002128c9ed1198f9185",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7e2318c5150cb3df83bb4440",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-815fa7730379833a757b4fd9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0979d3d1734d63cf7576deb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c96636cc1bcda838b55e95e5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86dcc734763e937c3bf00903",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "acf486fb5c456fd326ded6fa01663bd94bd4cb6c1186dcb71def2a340042a83f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only if it is a recognised asbestos remover or uses the simple-handling technique, as the record states.",
+        "blind": true
+      },
+      "notes": "Annex VI.4-2 point 1.6.1 verified item by item; actor limited to recognition (VI.4-4, 3°) and simple-handling (VI.4-20, VI.4-21, 2°) undertakings; annex version 22-12-2025 correct."
+    },
+    {
+      "propositionId": "lk-def01fda-50d5-4f5b-a464-679b5a9b819b",
+      "inputSha256": "ab638876448ace323be12477117111c06a97dac4440de4355b193b923bca3548",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cb742eab4573fdba157aeacd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fbb3207f1a5a28c65a58fae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a988f3b8f53269fd46472da3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3667144da37cc089afb9845b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d62f0d9cd6867c1f5e39516",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-842093d2b21213be64d8705a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a64bf8505561d597cd502fff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b9d7dc4fecae0bc5a4a3273",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ab638876448ace323be12477117111c06a97dac4440de4355b193b923bca3548",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Every Belgian employer, including construction companies, must consult its Committee, union delegation or workers under Book II title 7.",
+        "blind": true
+      },
+      "notes": "Arts. II.7-1, II.7-3 and II.7-27 verified; II.7-27 confirmed in chapter IV (heading 'De werking van het Comité') so the fallback limitation is right; CLA exception correctly limited to 2°."
+    },
+    {
+      "propositionId": "lk-dff0b74a-1108-4865-8401-e5edad941436",
+      "inputSha256": "f3d8c6683b5279fc8c2c57fbbbd69a4cdf774cf5cf6bd05ee0ef4d4337cbb4e8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-420c1171c6e51b8783b725d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d00fbcc373fc1768252c4a41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2a0708a07465d43696a1539",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-164ac1f41e2e040aee5046e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-734670898330594a72b68665",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f3d8c6683b5279fc8c2c57fbbbd69a4cdf774cf5cf6bd05ee0ef4d4337cbb4e8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction work is typically soiling, so construction employers provide work clothing under Book IX title 3.",
+        "blind": true
+      },
+      "notes": "Arts. IX.3-1 and IX.3-2 verified; requirements and inscription limit accurate; PPE boundary stated."
+    },
+    {
+      "propositionId": "lk-f5ee77d5-f45a-4e2d-a790-d1b688e67fdc",
+      "inputSha256": "5771f5b935bb829f33a4b5a90790002000e75b2c8e618d8a00181c515d1010e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3d318244f777fa2aef748ae0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8dd9b31d16f11672b1396068",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c4ca5166393446c3050cd98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cb19f28e8b0de08efebca09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-313c70db84f1b5c0babc80f6",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5771f5b935bb829f33a4b5a90790002000e75b2c8e618d8a00181c515d1010e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Repair and maintenance on buildings with asbestos-containing material is common construction work under Book VI title 3 chapter IX.",
+        "blind": true
+      },
+      "notes": "Art. VI.3-43 verified item a to g plus copy, availability and addendum rules; chapter IX scope from VI.3-41; VI.3-1 adds no exclusion."
+    },
+    {
+      "propositionId": "lk-fc02233a-5d60-4288-b62a-f9fefa943008",
+      "inputSha256": "f5ee756154fa898a75bd69d8764b58f1d8314db26e8fcd64c49a10d112a7b75d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a2ffa2118c7b2dfe71e0d9e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eeba4bf7d2a750aef1e48dd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99fce003013385e573d49fcf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63ef3bb4b25786522038ba19",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f5ee756154fa898a75bd69d8764b58f1d8314db26e8fcd64c49a10d112a7b75d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to every employer and person on a construction workplace during a declared epidemic emergency.",
+        "blind": true
+      },
+      "notes": "Art. I.2-27 § 7 verified; temporal scope from § 1 correctly placed as condition; insertion date correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 9.9,
+      "detail": "run once by the orchestrator at 864efe4eae454d53febc41e272caebcad0e0022e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.1,
+      "detail": "run once by the orchestrator at 864efe4eae454d53febc41e272caebcad0e0022e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 16
+  }
+}
