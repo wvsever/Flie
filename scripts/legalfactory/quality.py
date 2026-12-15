@@ -9,7 +9,7 @@ import json
 import pathlib
 import re
 
-from . import claims, graph, policy, protocol, queue, rejection_inventory, results
+from . import claims, graph, policy, protocol, queue, rejection_inventory, results, source_blockers
 
 REVIEW = "docs/legal-knowledge/review"
 ASSESSMENTS = REVIEW + "/assessments"
@@ -19,6 +19,7 @@ VERSION = "1.0.0"
 DIMENSIONS = {"correctness":["CORRECT","INCORRECT","PARTIALLY_CORRECT","UNVERIFIED","DISPUTED"],"contextCompleteness":["COMPLETE","PARTIAL","MISSING","UNKNOWN"],"evidenceCompleteness":["COMPLETE","PARTIAL","MISSING","CONTRADICTORY","UNKNOWN"],"legalForce":["IN_FORCE","FUTURE","REPEALED","EXPIRED","ANNULLED","UNKNOWN"],"applicability":["VERIFIED","PARTIAL","UNKNOWN","NOT_APPLICABLE"],"atomicity":["ATOMIC","COMPOUND","UNKNOWN"],"uniqueness":["UNIQUE","DUPLICATE","OVERLAPPING","UNKNOWN"],"logicalCompleteness":["COMPLETE","PARTIAL","AMBIGUOUS","UNKNOWN"]}
 RELEVANCE = ["DIRECT","CONDITIONAL","INDIRECT","CONTEXTUAL","IRRELEVANT","UNKNOWN"]
 SUBCODES = {"MISSING_SOURCE":["EVIDENCE"],"INSUFFICIENT_EVIDENCE":["EVIDENCE"],"EXTRACTION_ERROR":["EVIDENCE"],"MISSING_CONTEXT":["COVERAGE"],"MISSING_DEFINITION":["COVERAGE"],"MISSING_EXCEPTION":["EXCEPTIONS"],"MISSING_CONDITION":["CONDITIONS"],"INCORRECT_INTERPRETATION":["MODALITY"],"OUTDATED_LEGISLATION":["CURRENCY"],"INCORRECT_LEGAL_FORCE":["CURRENCY"],"INCORRECT_ACTOR":["ACTOR"],"INCORRECT_SCOPE":["SCOPE"],"INCORRECT_QUANTITY":["QUANTITY"],"INCORRECT_TIMING":["TIME"],"AMBIGUOUS_LOGIC":["LOGIC"],"AUTHORITY_MISMATCH":["AUTHORITY"],"NON_ATOMIC":["ATOMICITY"],"DUPLICATE":["GRAPH"],"MISSING_DEPENDENCY":["GRAPH"],"OUTSIDE_PRODUCT_SCOPE":["RELEVANCE"],"CONTRADICTORY_SOURCES":["EVIDENCE","AUTHORITY"]}
+SUBCODES.update(source_blockers.SEMANTIC_SUBCODES)
 UNKNOWN = {k: "UNVERIFIED" if k == "correctness" else "UNKNOWN" for k in DIMENSIONS}
 UNQUALIFIED = {"CORRECT", "COMPLETE", "IN_FORCE", "VERIFIED", "ATOMIC", "UNIQUE"}
 CONTEXT_DEFECTS = {"COVERAGE", "EXCEPTIONS", "CONDITIONS"}
@@ -261,6 +262,9 @@ def validate_assessment(a, schema, domains, raw, digests, registry, indexed_resu
         require(fid in findings and findings[fid]["code"] in SUBCODES[subcode], "subcode/primary finding mismatch")
         require((fid, subcode) not in seen, "duplicate finding subcode")
         seen.add((fid, subcode))
+        if subcode in source_blockers.SEMANTIC_SUBCODES:
+            require(findings[fid].get("missingSource") or findings[fid].get("evidenceIds"),
+                    "specific source finding requires a named source or evidence")
         if subcode == "CONTRADICTORY_SOURCES":
             require(item["disposition"] == "CONFLICT", "contradictory sources require CONFLICT disposition")
     open_codes = {f["code"] for f in findings.values() if f["severity"] in protocol.BLOCKING and
@@ -448,6 +452,7 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
         except (ValueError, KeyError, TypeError, protocol.ProtocolError) as e:
             invalid.append({"file":path.name, "error":str(e)})
     history = rejection_inventory._index_results(results_entries)
+    source_catalog = source_blockers.Catalog(root)
     rows = []
     for pid, record in records.items():
         row = project(pid, by_pid[pid], domains, as_of)
@@ -463,6 +468,8 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
                                     "temporalValidity":e["temporalValidity"],
                                     "resultReference":e["assessment"]["resultReference"],
                                     "findingSubcodes":e["assessment"]["findingSubcodes"]} for e in by_pid[pid]]})
+        row["sourceBlockerDiagnostics"] = source_blockers.project(
+            pid, raw, source_catalog, [e for e in by_pid[pid] if assessment_current(e, as_of)], indexed)
         rows.append(row)
     finding_links = {(e["assessment"]["resultReference"], f["findingId"], f["subcode"], e["assessment"]["propositionId"])
                      for entries in by_pid.values() for e in entries if assessment_current(e, as_of)
@@ -492,7 +499,9 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
                "dimensions":{k:dict(collections.Counter(r["dimensions"][k] for r in rows)) for k in DIMENSIONS},
                "productRelevance":{d:dict(collections.Counter(r["productRelevance"][d] for r in rows)) for d in domains},
                "reviewStatus":dict(collections.Counter(r["reviewStatus"] for r in rows))}
-    return {"schemaVersion":VERSION, "geographicalScope":"BE", "domains":domains,
+    summary["sourceBlockerCounts"] = source_blockers.counts(rows)
+    summary["propositionsWithSourceBlockers"] = sum(bool(r["sourceBlockerDiagnostics"]) for r in rows)
+    return {"schemaVersion":VERSION, "sourceBlockerSchemaVersion":source_blockers.VERSION, "geographicalScope":"BE", "domains":domains,
             "baseCommit":queue.base_commit(root), "asOf":as_of, "policyVersion":policy.current(policies)["policyVersion"],
             "ledgerProvided":ledger is not None, "ledgerAt":ledger_at, "ledgerDigest":queue.sha(ledger) if ledger is not None else None,
             "sourceRegistryDigest":queue.sha(sorted([k,v["sha256"]] for k,v in source_registry.items())),

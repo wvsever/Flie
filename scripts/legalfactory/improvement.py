@@ -162,6 +162,11 @@ def remediation_plan(snap, package, selected, projection, inventory, read_record
         items.append({"id": pid, "pinnedDigest": pins[pid], "currentDigest": digest,
                       "route": "RECHECK" if reasons else "IMPROVE",
                       "reasons": sorted(set(reasons)), "findings": findings})
+    for i in items:
+        q = projected.get(i["id"], {})
+        # Do not publish diagnostics for a different revision than the pinned item.
+        i["sourceBlockerDiagnostics"] = (q.get("sourceBlockerDiagnostics", [])
+                                         if i["currentDigest"] == i["pinnedDigest"] == q.get("propositionDigest") else [])
     edits = [{"id": i["id"], "digest": i["currentDigest"]} for i in items if i["route"] == "IMPROVE"]
     scope = "remediation:" + package["packageId"] + ":" + projection["asOf"]
     version = protocol.CURRENT_PROTOCOL_VERSION
