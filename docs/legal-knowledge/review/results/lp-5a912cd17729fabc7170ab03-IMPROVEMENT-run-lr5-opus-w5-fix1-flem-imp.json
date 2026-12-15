@@ -1,0 +1,201 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5a912cd17729fabc7170ab03",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-fix1-flem-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "139cdb68248839f01af39719b3994b81e39fa5d2",
+  "startedAt": "2026-12-15T21:51:28Z",
+  "completedAt": "2026-12-15T21:55:33Z",
+  "assigned": ["lk-e2c025ea-0afa-4b08-9f0f-b532009be713"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.8,
+      "detail": "run once by the orchestrator at 139cdb68248839f01af39719b3994b81e39fa5d2 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.1,
+      "detail": "run once by the orchestrator at 139cdb68248839f01af39719b3994b81e39fa5d2 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.3,
+      "detail": "run by the improver after the edit"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w5/stage-imp/run-lr5-opus-w5-fix1-flem-imp",
+      "result": "PASS",
+      "kind": "SCHEMA",
+      "seconds": 1
+    }
+  ],
+  "effort": {
+    "toolCalls": 26
+  },
+  "items": [
+    {
+      "propositionId": "lk-e2c025ea-0afa-4b08-9f0f-b532009be713",
+      "inputSha256": "db24d8656b9ced7affafeef2edb8c45656f6fb7e20891333741942c28f6619cb",
+      "outputSha256": "7d4133d2237066ab4cde8eb04d0fbde9dd50b85bff652fcc5cc8301cddd09e61",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/3",
+          "explanation": "[Opus fin-a f1, fin-b f1] The art. 7.3 exemptions of the permit-free acts decree of 16 July 2010 are stated unconditionally (also in the title), although arts. 1.2 to 1.6 of the same archived decree limit all its exemptions: other rules such as heritage and archaeology remain applicable (1.2); no conflict with urban planning regulations or express permit conditions (1.3); no conflict with municipal spatial implementation plans, special plans or parcelling permits under fifteen years old not on the municipal list (1.4); not where an EIA, appropriate assessment or mobility study is required (1.5); not in watercourse strips, ditch easement zones or bank zones, with a derogation (1.6).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e14", "e15"],
+          "proposedCorrection": "Add to both art. 7.3 exceptions (and the title) the general limits of arts. 1.2 to 1.6 of the decree of 16 July 2010, citing the archived passages, and remove the statement that these general provisions were not checked.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified against the archived Codex text (art. 1.2 from 2016-06-01, 1.3 from 2017-02-23, 1.4 from 2018-11-22, 1.5 from 2016-09-29, 1.6 from 2025-01-01, no end dates). Added evidence e18-e23 quoting those articles, a new last exception stating the general limits, a cross-reference in both art. 7.3 exceptions, the limits in the title and an art. 1.4/1.6 quantity item; the 'general provisions were not checked' sentence was replaced and a dated limitation line added.",
+          "resolutionEvidence": [
+            "e18",
+            "e19",
+            "e20",
+            "e21",
+            "e22",
+            "e23",
+            "p-d7a4fccf269555d4f8f83cd0",
+            "p-03c47f66de1acf65fdf8a19a",
+            "p-90a8f0e2cc1c29fb75a168d7",
+            "p-0c8063a1ad7f92270adf7575",
+            "p-ba59975285746dbdc3d93c41"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus fin-a f2] The emergency-shelter exception omits that temporarily protected persons are those protected under arts. 57/29 to 57/36 of the Act of 15 December 1980, and does not list condition 4 (temporary shelter) as a condition but only via timing.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e7", "e8"],
+          "proposedCorrection": "Name the statutory basis of temporary protection (Act of 15 December 1980, arts. 57/29-57/36) and state condition 4 explicitly.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Confirmed in art. 2, para. 1, third subparagraph (version from 2025-07-28). The exception now names arts. 57/29 to 57/36 of the Act of 15 December 1980 (e24) and states condition 4 'the shelter is temporary' (e25), with the periods kept under timing.",
+          "resolutionEvidence": ["e24", "e25", "p-60c6805fc434bec818b3f052"]
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/4",
+          "explanation": "[Opus fin-b f2] The limitation says art. 1 of the decree of 14 April 2000 'may define the listed main functions' and appears only as '...'. Art. 14.2 of the permit-free acts decree of 16 July 2010 repealed arts. 1, 3 and 4 of the 2000 decree, which explains the '...' entries.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "State that arts. 1, 3 and 4 were repealed with effect from 1 December 2010 by the permit-free acts decree of 16 July 2010, citing that passage, and drop the suggestion that art. 1 may define the main functions.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Verified: art. 14.1 names the decree of 14 April 2000, art. 14.2 ('In hetzelfde besluit') repeals arts. 1, 3 and 4, art. 15.1 sets entry into force on 1 December 2010, matching the archived '...' versions from 2010-12-01. Limitations 0 and 4 corrected, a timing item added with evidence e26-e28.",
+          "resolutionEvidence": [
+            "e26",
+            "e27",
+            "e28",
+            "p-000fb21dcd7d7fa6b24ebae2",
+            "p-3f9d3840f6bc7c844b33904f",
+            "p-e26148ef6ef9aa5dd8439b31"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60c6805fc434bec818b3f052",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b72e2a9abdcbc950c4ac101",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edab6e8420b95da4730947d2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ce78a5c1a1b0ae2edb69986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83071c8a245e25a72d5d8ba5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7a4fccf269555d4f8f83cd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03c47f66de1acf65fdf8a19a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90a8f0e2cc1c29fb75a168d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c8063a1ad7f92270adf7575",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba59975285746dbdc3d93c41",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-000fb21dcd7d7fa6b24ebae2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f9d3840f6bc7c844b33904f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e26148ef6ef9aa5dd8439b31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-95a161bf10fea659a2ec65e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2b5256bb973f15e76d3f61d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88a5edfaeb836b2040ea24d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eddf9d6f2ce57bf83b2c3ef1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-95e3bd8ef4dfb2aa1c35b644",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0429990d80e1b406a810b27",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "notes": "LR5 improvement 2026-12-15: general limits of arts. 1.2-1.6 of the permit-free acts decree added to the art. 7.3 exemptions; repeal of arts. 1, 3 and 4 of the 2000 decree recorded; emergency-shelter basis and condition 4 stated."
+    }
+  ]
+}
