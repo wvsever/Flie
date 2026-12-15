@@ -333,6 +333,7 @@ class Executor:
     # -- entry point --------------------------------------------------------------------------------------------
     def process(self, raw, file_name, branch_session, request_commit=None, branch_problem=None):
         """Answer one request. Returns (response, files {store path: bytes}). Never raises for a bad request."""
+        self.pending_publication = None
         started = self.now()
         request_id = file_name[:-5] if file_name.endswith(".json") else file_name
         response = {"schemaVersion": SCHEMA_VERSION, "requestId": request_id, "sessionId": branch_session,
@@ -384,7 +385,17 @@ class Executor:
         response, files = self.process(raw, file_name, branch_session, request_commit, branch_problem)
         files[response_path(request_id)] = dumps(response)
         try:
-            self.store.write(files, f"respond {request_id} {response['status']}")
+            if self.pending_publication and response["status"] == "OK":
+                branch, commit, base = self.pending_publication
+
+                def recheck_main():
+                    if remote_branch_tip(self, self.main_ref) != base:
+                        raise claims.LedgerError("main advanced before atomic publication; retry original request")
+
+                self.store.write(files, f"respond {request_id} OK", publication=(branch, commit),
+                                 before_push=recheck_main)
+            else:
+                self.store.write(files, f"respond {request_id} {response['status']}")
         except AlreadyExists as clash:
             self.store.refresh()
             if self.store.exists(response_path(request_id)):
@@ -395,7 +406,13 @@ class Executor:
             response["errors"] = [{"code": "ALREADY_STORED", "message": f"{clash}: another request stored this first; "
                                                                         "nothing was stored for this request"}]
             response["files"] = []
-            self.store.write({response_path(request_id): dumps(response)}, f"respond {request_id} CONFLICT")
+            try:
+                self.store.write({response_path(request_id): dumps(response)}, f"respond {request_id} CONFLICT")
+            except AlreadyExists:
+                self.store.refresh()
+                if self.store.exists(response_path(request_id)):
+                    return None
+                raise
         return response
 
     # -- helpers ------------------------------------------------------------------------------------------------
@@ -1498,18 +1515,11 @@ def format_files(ex, cwd, paths):
         ex.formatter(paths, cwd)
 
 
-def commit_and_push(ex, cwd, branch, message, paths, new_branch=True):
+def commit_publication(ex, cwd, message, paths):
+    """Prepare a local commit only. Executor.answer publishes it atomically with the response."""
     ex.git("add", "--", *paths, cwd=cwd)
     ex.git("commit", "--quiet", "--no-verify", "-m", message, cwd=cwd)
-    commit = ex.git("rev-parse", "HEAD", cwd=cwd)
-    done = subprocess.run(["git", "push", "--quiet", ex.remote, f"HEAD:refs/heads/{branch}"], cwd=cwd,
-                          capture_output=True, env=git_env())
-    if done.returncode:
-        err = done.stderr.decode(errors="replace")
-        if any(t in err for t in ("rejected", "non-fast-forward", "fetch first", "already exists")):
-            raise Refusal("CONFLICT", "BRANCH_CHANGED", f"{branch} changed or already exists; fetch its response")
-        raise claims.LedgerError(f"git push failed: {err.strip()[:300]}")
-    return commit
+    return ex.git("rev-parse", "HEAD", cwd=cwd)
 
 
 def remote_branch_tip(ex, branch):
@@ -1530,8 +1540,8 @@ def op_publish_prepare(ex, request, given):
     branch = PUBLISH_PREFIX + request["requestId"]
     tip = remote_branch_tip(ex, branch)
     if tip:  # an interrupted run pushed the branch but stored no response: answer from the branch
-        ex.git("fetch", "--quiet", "--no-tags", ex.remote, f"refs/heads/{branch}")
-        if request["requestId"] in ex.git("log", "--format=%B", f"{ex.remote}/{ex.main_ref}..FETCH_HEAD"):
+        ex.git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", ex.remote, tip)
+        if request["requestId"] in ex.git("log", "--format=%B", f"{ex.remote}/{ex.main_ref}..{tip}"):
             return {"branch": branch, "commit": tip, "replayed": True, "compareUrl": compare_url(ex, branch)}, \
                 {f"/publications/{rid}": request["requestId"].encode() for rid in p["submissionRequestIds"]}
         raise Refusal("CONFLICT", "BRANCH_EXISTS", f"{branch} already exists")
@@ -1553,9 +1563,12 @@ def op_publish_prepare(ex, request, given):
             assessments.append(("docs/legal-knowledge/review/assessments/" + pathlib.PurePosixPath(path).name,
                                 ex.store.read(path)))
         staged.append((rid, response["result"]["resultFile"], result_raw, props))
-    ex.git("fetch", "--quiet", "--no-tags", ex.remote, f"+refs/heads/{ex.main_ref}:refs/remotes/{ex.remote}/"
-                                                       f"{ex.main_ref}")
-    base_ref = f"{ex.remote}/{ex.main_ref}"
+    # Pin the exact base object, not a shared remote-tracking ref that another
+    # publication worker can move while this worker validates.
+    base_ref = remote_branch_tip(ex, ex.main_ref)
+    if base_ref is None:
+        raise claims.LedgerError("main not available for publication")
+    ex.git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", ex.remote, base_ref)
     with Worktree(ex, base_ref) as wt:
         main_commit = ex.git("rev-parse", "HEAD", cwd=wt)
         digest = ex.digest_fn
@@ -1611,7 +1624,8 @@ def op_publish_prepare(ex, request, given):
         # publishing a branch validated against a superseded tree.
         if remote_branch_tip(ex, ex.main_ref) != main_commit:
             raise claims.LedgerError("main advanced during publication checks; retry the same request")
-        commit = commit_and_push(ex, wt, branch, message, changed)
+        commit = commit_publication(ex, wt, message, changed)
+        ex.pending_publication = (branch, commit, main_commit)
     body = (f"Remote factory publication {request['requestId']} on main {main_commit[:12]}.\n\n"
             + "\n".join(f"- `{name}` (submission {rid})" for rid, name, _, _ in staged)
             + "\n\nDeterministic checks run by the executor: "

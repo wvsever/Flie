@@ -822,11 +822,64 @@ class SubmissionTest(Fixture):
         review = self.send(ex, self.request("submit.result", {"fence": fence, "result": result(
             package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(2, self.digest(2))])}))
         body = self.request("publish.prepare", {"submissionRequestIds": [review["requestId"]]})
-        lost, _ = ex.process(json.dumps(body).encode(), f"{body['requestId']}.json", SESSION_A)  # crash after push
+        lost, _ = ex.process(json.dumps(body).encode(), f"{body['requestId']}.json", SESSION_A)
         self.assertEqual(lost["status"], "OK", lost["errors"])
+        # New prepare leaves both refs untouched until answer commits atomically.
+        self.assertFalse(remote.remote_branch_tip(ex, lost["result"]["branch"]))
+        # Reproduce an orphan created by the OLD non-atomic executor for rollout compatibility.
+        git(ex.root, "push", "origin", f"{lost['result']['commit']}:refs/heads/{lost['result']['branch']}")
         replay = self.send(self.runner(), body)
         self.assertTrue(replay["result"]["replayed"])
         self.assertEqual(replay["result"]["commit"], lost["result"]["commit"])
+
+    def test_atomic_prepare_crash_before_commit_leaves_no_publication(self):
+        ex = self.runner()
+        package, fence = self.claim(ex, [2])
+        review = self.ok(ex, "submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(2, self.digest(2))])})
+        body = self.request("publish.prepare", {"submissionRequestIds": [review["requestId"]]})
+        raw = json.dumps(body).encode()
+        prepared, _ = ex.process(raw, body["requestId"] + ".json", SESSION_A)
+        self.assertEqual(prepared["status"], "OK", prepared["errors"])
+        self.assertIsNone(remote.remote_branch_tip(ex, prepared["result"]["branch"]))
+        self.assertFalse(ex.store.exists(remote.response_path(body["requestId"])))
+        self.assertFalse(ex.store.exists("publications/" + review["requestId"]))
+        published = self.send(self.runner(), body)
+        self.assertEqual(published["status"], "OK", published["errors"])
+        self.assertEqual(remote.remote_branch_tip(ex, published["result"]["branch"]), published["result"]["commit"])
+
+    def test_parallel_publications_of_same_submission_create_only_one_branch(self):
+        from concurrent.futures import ThreadPoolExecutor
+
+        seed = self.runner()
+        package, fence = self.claim(seed, [2])
+        review = self.ok(seed, "submit.result", {"fence": fence, "result": result(
+            package["packageId"], "INITIAL_REVIEW", SESSION_A, [item(2, self.digest(2))])})
+        runners = [self.runner(), self.runner()]
+        barrier = threading.Barrier(2)
+        bodies = [self.request("publish.prepare", {"submissionRequestIds": [review["requestId"]]})
+                  for _ in runners]
+        for ex in runners:
+            checks = ex.publish_checks
+
+            def synchronized_checks(worktree, base_ref, original=checks):
+                result = original(worktree, base_ref)
+                barrier.wait(timeout=20)
+                return result
+
+            ex.publish_checks = synchronized_checks
+
+        def publish(ex, body):
+            return self.send(ex, body)
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            outcomes = list(pool.map(publish, runners, bodies))
+        self.assertEqual(sorted(row["status"] for row in outcomes), ["CONFLICT", "OK"])
+        refs = git(self.origin, "for-each-ref", "--format=%(refname)", "refs/heads/" + remote.PUBLISH_PREFIX)
+        self.assertEqual(len(refs.splitlines()), 1)
+        seed.store.refresh()
+        winner = next(row for row in outcomes if row["status"] == "OK")
+        self.assertEqual(seed.store.read("publications/" + review["requestId"]).decode(), winner["requestId"])
 
     def test_complete_after_review_and_replay(self):
         ex = self.runner()

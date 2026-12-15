@@ -303,11 +303,11 @@ jobs:
           LEGAL_FACTORY_FORMATTER: npx --yes prettier@3.10.1
         run: |
           if [ "$EVENT" = push ]; then
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --first "$REQUEST_BRANCH" --drain-passes 3
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --publication-workers 3 --first "$REQUEST_BRANCH" --drain-passes 3
           elif [ "$MODE" = serialized ]; then
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --first legal-factory/requests/flie-merge-queue --drain-passes 3
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --publication-workers 3 --first legal-factory/requests/flie-merge-queue --drain-passes 3
           else
-            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep
+            python3 scripts/legal-factory-remote.py --main "$MAIN_BRANCH" --lane publication sweep --publication-workers 3
           fi
 
       # Cached extractions of other extraction code are never read again; drop them so this cache does not keep

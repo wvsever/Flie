@@ -13,6 +13,7 @@ branches, against the latest main, and store the responses on the response branc
 No model calls and no secrets: the workflow's own token pushes only the claims, response and publication branches."""
 import argparse
 import collections
+import concurrent.futures
 import datetime
 import json
 import os
@@ -299,19 +300,54 @@ def cmd_sweep(args):
         passes += 1
         before = sum(statuses.values())
         deferred = set()
+        def visit(worker, sha, branch):
+            local_statuses = collections.Counter()
+            local_deferred = set()
+            try:
+                process_branch(worker, branch, sha, main_ref, args.lane, answered, local_statuses,
+                               active[branch], known_pending, cycles, local_deferred)
+                return local_statuses, local_deferred, 0, 0
+            except SystemExit as error:
+                print(f"{branch}: skipped: {error}", file=sys.stderr)
+                return local_statuses, local_deferred, 1, 0
+            except Exception as error:
+                print(f"{branch}: not finished, retried by the next run: {type(error).__name__}: {error}", file=sys.stderr)
+                return local_statuses, local_deferred, 0, 1
+
+        def collect(outcome):
+            nonlocal skipped, failed
+            counts, waiting, skip_count, fail_count = outcome
+            statuses.update(counts)
+            deferred.update(waiting)
+            skipped += skip_count
+            failed += fail_count
+
+        parallel, sequential = [], []
         for sha, branch in changed:
             seen[branch] = sha
             if branch not in active:
                 continue
-            try:
-                process_branch(ex, branch, sha, main_ref, args.lane, answered, statuses,
-                               active[branch], known_pending, cycles, deferred)
-            except SystemExit as error:
-                skipped += 1
-                print(f"{branch}: skipped: {error}", file=sys.stderr)
-            except Exception as error:  # infrastructure: leave its requests unanswered for the next run
-                failed += 1
-                print(f"{branch}: not finished, retried by the next run: {type(error).__name__}: {error}", file=sys.stderr)
+            if args.lane == "publication":
+                pub_rows = [raw for _, _, raw in active[branch] if remote.lane_of(raw) == "publication"]
+                if not pub_rows:
+                    continue
+                # Keep sync operations sequential (shared publication branches), and
+                # preserve each request branch's internal ordering.
+                if args.publication_workers > 1 and all(json.loads(raw).get("operation") == "publish.prepare"
+                                                        for raw in pub_rows):
+                    parallel.append((sha, branch))
+                    continue
+            sequential.append((sha, branch))
+        if parallel:
+            # Each worker has its own response store and pinned publication worktree.
+            # Atomic branch+response commits arbitrate overlapping submission sets.
+            with concurrent.futures.ThreadPoolExecutor(max_workers=args.publication_workers) as pool:
+                futures = [pool.submit(visit, executor(args), sha, branch) for sha, branch in parallel]
+                for future in futures:
+                    collect(future.result())
+            ex.store.refresh()
+        for sha, branch in sequential:
+            collect(visit(ex, sha, branch))
         # A no-work pass exits immediately; no idle polling, and no retry loop on a failing branch.
         if failed or skipped or sum(statuses.values()) == before:
             break
@@ -538,6 +574,8 @@ def main(argv=None):
     s.set_defaults(fn=cmd_process)
     s = sub.add_parser("sweep")
     s.add_argument("--first", help="request branch to answer before the others (the branch that was pushed)")
+    s.add_argument("--publication-workers", type=int, choices=(1, 2, 3, 4), default=1,
+                   help="maximum parallel prepare workers across request branches; sync stays sequential")
     s.add_argument("--drain-passes", type=int, choices=(1, 2, 3), default=1,
                    help="maximum passes; later passes inspect changed tips only, while main is unchanged")
     s.set_defaults(fn=cmd_sweep)
