@@ -4,6 +4,7 @@
 A bare repository stands for GitHub; clones of it stand for the Actions runners of concurrent workflow runs. The
 claim ledger, the response branch and publication branches are real git branches of that bare repository. Synthetic
 propositions only; no network, no model, no corpus reads."""
+import argparse
 import copy
 import datetime
 import importlib.util
@@ -183,6 +184,115 @@ class Fixture(unittest.TestCase):
 
     def digest(self, n):
         return DIGEST(prop(n))
+
+
+class RequestHealthTest(Fixture):
+    def test_batch_fetch_and_report_include_durable_backlog_and_response_status(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+        created = (now - datetime.timedelta(minutes=20)).isoformat()
+        self.clock.t = now - datetime.timedelta(seconds=10)
+        first = self.request("unknown.operation", {}, createdAt=created)
+        pending = self.request("claims.claim", {}, SESSION_B, createdAt=created)
+        for session, body in ((SESSION_A, first), (SESSION_B, pending)):
+            branch = remote.REQUEST_PREFIX + session
+            git(self.seed, "checkout", "-b", branch, "main")
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+            git(self.seed, "add", "-A")
+            git(self.seed, "commit", "-m", "request")
+            git(self.seed, "push", "origin", branch)
+        ex = self.runner()
+        args = argparse.Namespace(remote="origin", hours=1, sample_limit=10, branch=None)
+        with mock.patch.object(cli, "ROOT", ex.root):
+            heads = dict((branch, sha) for sha, branch in cli.request_heads(args))
+            self.assertEqual(len(heads), 2)
+            commit = heads[remote.REQUEST_PREFIX + SESSION_A]
+            raw = subprocess.check_output(["git", "show", f"{commit}:{remote.REQUEST_DIR}/{first['requestId']}.json"],
+                                          cwd=ex.root)
+            ex.answer(raw, first["requestId"] + ".json", SESSION_A, commit)
+            report = cli.health_report(args, now=now.timestamp() + 30)
+            self.assertEqual(report["currentRequestIds"], 2)
+            self.assertEqual(report["currentAnsweredIds"], 1)
+            self.assertEqual(report["currentUnansweredIds"], 1)
+            self.assertEqual(report["unansweredByLane"], {"read-only": 0, "serialized": 1})
+            self.assertEqual(report["unansweredOver15Minutes"], 1)
+            self.assertEqual(report["responseStatuses"]["INVALID"], 1)
+            self.assertEqual(report["executorErrorRate"], 0)
+            self.assertEqual(report["nonOkResponseRate"], 1)
+            self.assertEqual(report["responseSeconds"]["samples"], 1)
+            self.assertEqual(report["sampleBindingMismatches"], 0)
+            git(self.seed, "push", "origin", "--delete", remote.REQUEST_PREFIX + SESSION_B)
+            self.assertEqual(len(cli.request_heads(args)), 1)
+
+
+class WarmSweepTest(Fixture):
+    def test_second_pass_answers_arrival_on_changed_branch_without_new_worker(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch)
+        first = self.request("claims.claim", {})
+        later = self.request("claims.claim", {})
+
+        def push(body):
+            write_json(self.seed / remote.REQUEST_DIR / f"{body['requestId']}.json", body)
+            git(self.seed, "add", "-A")
+            git(self.seed, "commit", "-m", "request")
+            git(self.seed, "push", "origin", branch)
+
+        push(first)
+        ex = self.runner()
+        process = cli.process_branch
+        visits = []
+
+        def arriving(*args, **kwargs):
+            count = process(*args, **kwargs)
+            visits.append(args[2])
+            if len(visits) == 1:
+                push(later)
+            return count
+
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "process_branch", side_effect=arriving):
+            self.assertEqual(cli.main(["--lane", "serialized", "sweep", "--drain-passes", "3"]), 0)
+        self.assertEqual(len(visits), 2)
+        self.assertNotEqual(visits[0], visits[1])
+        for body in (first, later):
+            response = json.loads(ex.store.read(remote.response_path(body["requestId"])))
+            self.assertEqual(response["status"], "INVALID")
+
+    def test_changed_main_stops_warm_pass(self):
+        spec = importlib.util.spec_from_file_location("factory_remote_cli", HERE / "legal-factory-remote.py")
+        cli = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cli)
+        branch = remote.REQUEST_PREFIX + SESSION_A
+        git(self.seed, "checkout", "-b", branch)
+        first = self.request("claims.claim", {})
+        write_json(self.seed / remote.REQUEST_DIR / f"{first['requestId']}.json", first)
+        git(self.seed, "add", "-A")
+        git(self.seed, "commit", "-m", "request")
+        git(self.seed, "push", "origin", branch)
+        ex = self.runner()
+        process = cli.process_branch
+        visits = []
+
+        def arriving(*args, **kwargs):
+            count = process(*args, **kwargs)
+            visits.append(args[2])
+            git(self.seed, "checkout", "main")
+            git(self.seed, "commit", "--allow-empty", "-m", "new main")
+            git(self.seed, "push", "origin", "main")
+            return count
+
+        with mock.patch.object(cli, "ROOT", ex.root), mock.patch.object(cli, "executor", return_value=ex), \
+                mock.patch.object(cli, "process_branch", side_effect=arriving), \
+                mock.patch.object(cli, "request_heads", wraps=cli.request_heads) as scans:
+            self.assertEqual(cli.main(["--lane", "serialized", "sweep", "--drain-passes", "3"]), 0)
+            self.assertEqual(scans.call_count, 1)
+        self.assertEqual(len(visits), 1)
 
 
 class PendingLaneRoutingTest(Fixture):
