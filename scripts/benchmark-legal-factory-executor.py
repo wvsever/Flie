@@ -46,6 +46,10 @@ def benchmark(sessions, publication_workers):
             work.append((actor, staged["requestId"], qid, next_package["packageId"], next_n))
         core = f.runner()
         publishers = [f.runner() for _ in range(publication_workers)] if isolated else [core]
+        # The unit-test fixture suppresses response-store retry sleeps. Restore the
+        # production jittered backoff for contention benchmarks and count it in latency.
+        for executor in [core, *publishers]:
+            executor.store.sleep = time.sleep
         measurements = []
         started = time.monotonic()
 
