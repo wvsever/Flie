@@ -15,13 +15,16 @@ for result in json.loads(report.read_text())["results"]:
     count = old.get("attempts", 0) + 1
     outcome = result["outcome"]
     status = result.get("httpStatus")
-    retryable = outcome == "NOT_DOWNLOADED" and (status is None or status in {408, 425, 429} or status >= 500)
+    retryable = outcome == "NOT_DOWNLOADED" and (result.get("reason") == "incomplete HTTP response" or (result.get("reason") != "invalid URL or publisher redirect rejected" and (status is None or status in {408, 425, 429} or status >= 500)))
     candidate = outcome == "DOWNLOADED_UNREVIEWED"
     permanent = not candidate and not retryable
     delay = 7 if candidate else min(30, 2 ** min(count, 5))
+    failed = set(old.get("failedLocations", []))
+    if permanent:
+        failed.add(row["url"])
     state[key] = {"attempts": count, "outcome": outcome, "retryable": retryable,
                   "permanent": permanent, "httpStatus": status,
                   "reason": result.get("reason"), "sha256": result.get("sha256"),
                   "nextAttempt": (today + dt.timedelta(days=delay)).isoformat() if not permanent else None,
-                  "url": row["url"]}
+                  "url": row["url"], "failedLocations": sorted(failed)}
 output.write_text(json.dumps(state, indent=2, sort_keys=True) + "\n")
