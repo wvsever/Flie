@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1265. Passage ranges: 162430.
+Sources: 1271. Passage ranges: 162526.
 
 ## Extraction status
 
-- EXTRACTED: 1235
+- EXTRACTED: 1241
 - EXTRACTED_WITH_GAPS: 16
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -76,6 +76,9 @@ Sources: 1265. Passage ranges: 162430.
 | [National Labour Council collective agreement no. 108 of 16 July 2013 on temporary work and agency work, as amended by no. 108/2 of 24 July 2018, coordinated text](sources/nar-cao-108-temporary-work-coordinated.md) | VERIFIED | EXTRACTED | 143 |
 | [National Labour Council collective agreement no. 109 of 12 February 2014 on the reasons for dismissal, coordinated text](sources/nar-cao-109-dismissal-reasons.md) | VERIFIED | EXTRACTED | 33 |
 | [National Labour Council collective agreement no. 164 of 24 January 2023 on the employer contribution to cycling between home and work](sources/nar-cao-164-bicycle.md) | VERIFIED | EXTRACTED | 22 |
+| [National Labour Council agreement no. 179 of 21 October 2025 setting for 1 January 2026 to 31 December 2027 the interprofessional framework for landing jobs (age limit 55) for workers with a long career, a heavy job or from a company in difficulty or restructuring](sources/nar-cao-179-landing-jobs-2026-2027.md) | VERIFIED | EXTRACTED | 24 |
+| [National Labour Council agreement no. 180 of 21 October 2025 setting for 1 January 2028 to 30 June 2029 the interprofessional framework for landing jobs (age limit 55) for workers with a long career, a heavy job or from a company in difficulty or restructuring](sources/nar-cao-180-landing-jobs-2028-2029.md) | VERIFIED | EXTRACTED | 25 |
+| [National Labour Council agreement no. 184 of 4 February 2026 on converting the health index from base 2013 to base 2025 in collective agreements](sources/nar-cao-184-health-index-base-2025.md) | VERIFIED | EXTRACTED | 12 |
 | [National Labour Council collective agreement no. 46 of 23 March 1990 on accompanying measures for shift work with night performances and other forms of work with night performances, as amended by agreements nos. 46 sexies and 46 septies of 1995, coordinated text of 17 December 2019; superseded by the coordinated text of 30 May 2023 (&#96;nar-cao-46-night-work-coordinated&#96;), which adds the indexation coefficients of agreements nos. 46/25 (2021) and 46/26 (2022); the binding royal decree is &#96;nar-cao-46-binding-gazette-1990-06-13&#96;](sources/nar-cao-46-night-work.md) | SUPERSEDED | EXTRACTED | 52 |
 | [National collective agreement No. 46 of 23 March 1990 on shift work with night work and other night work, coordinated version with Nos. 46 sexies and 46 septies (NAR)](sources/nar-cao-46-night-work-coordinated.md) | VERIFIED | EXTRACTED | 51 |
 | [National Labour Council collective agreement no. 68 of 16 June 1998 on camera surveillance at the workplace, coordinated text](sources/nar-cao-68-camera-surveillance.md) | VERIFIED | EXTRACTED_WITH_GAPS | 34 |
@@ -866,6 +869,9 @@ Sources: 1265. Passage ranges: 162430.
 | [Flemish ministerial decree of 28 June 2022 on the rules and technical requirements for works under art. 5.189, par. 2 of the Besluit Vlaamse Codex Wonen van 2021, Mijn VerbouwPremie (Codex Vlaanderen open data)](sources/mvp-technical-ministerial-decree-2022.md) | VERIFIED | EXTRACTED | 11 |
 | [Flemish ministerial decree of 25 February 2026 on the rules and technical requirements of the Energiebesluit and art. 5.189 of the Besluit Vlaamse Codex Wonen van 2021, Mijn VerbouwPremie (Codex Vlaanderen open data)](sources/mvp-technical-ministerial-decree-2026.md) | VERIFIED | EXTRACTED | 23 |
 | [Royal decree of 9 March 2014 making binding national collective agreement No. 109 of 12 February 2014 on the reasons for dismissal, as published in the Belgian Official Gazette of 20 March 2014, second edition (excerpt: PDF pages 41 to 47)](sources/nar-cao-109-binding-royal-decree-2014.md) | VERIFIED | EXTRACTED | 44 |
+| [Royal decree of 19 December 2025 making National Labour Council agreement no. 179 generally binding (Gazette 31 December 2025), Justel text](sources/nar-cao-179-binding-royal-decree-2025-12-19.md) | VERIFIED | EXTRACTED | 12 |
+| [Royal decree of 19 December 2025 making National Labour Council agreement no. 180 generally binding (Gazette 31 December 2025), Justel text](sources/nar-cao-180-binding-royal-decree-2025-12-19.md) | VERIFIED | EXTRACTED | 12 |
+| [Royal decree of 30 April 2026 making National Labour Council agreement no. 184 generally binding (Gazette 8 May 2026), Justel text](sources/nar-cao-184-binding-royal-decree-2026-04-30.md) | VERIFIED | EXTRACTED | 11 |
 | [Belgian Official Gazette of 13 June 1990, first edition, with the royal decree of 10 May 1990 making national collective agreement No. 46 binding (text-only OCR transcription of PDF pages 9 to 15, pp. 12065 to 12071; the original is a scanned image without a text layer)](sources/nar-cao-46-binding-gazette-1990-06-13.md) | VERIFIED | EXTRACTED | 64 |
 | [Royal decree of 20 September 1998 making binding National Labour Council agreement no. 68 on camera surveillance at work](sources/nar-cao-68-binding-royal-decree-1998.md) | VERIFIED | EXTRACTED | 28 |
 | [Royal decree of 12 June 2002 making binding National Labour Council agreement no. 81 on monitoring electronic online communication data](sources/nar-cao-81-binding-royal-decree-2002.md) | VERIFIED | EXTRACTED | 41 |
