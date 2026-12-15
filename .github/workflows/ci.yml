@@ -432,7 +432,8 @@ jobs:
           echo "version=$(pdftotext -v 2>&1 | head -n 1 | tr -cd '[:alnum:]._-')-py$(python3 -c 'import sys; print(sys.version.split()[0])')" >> "$GITHUB_OUTPUT"
 
       - name: Restore the pdftotext extraction cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: extraction-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           # pdftotext output and extracted sources, each keyed by the hash of its inputs (extraction code, pdftotext
           # version, content), so a restored entry can only replace an identical extraction. It spares the corpus
@@ -486,19 +487,8 @@ jobs:
       - name: Test legal review protocol
         run: python3 scripts/test-legal-factory-protocol.py
 
-      - name: Test legal review shared claim ledger
-        run: python3 scripts/test-legal-factory-ledger.py
-
-      - name: Test remote legal factory execution
-        run: python3 scripts/test-legal-factory-remote.py
-
       - name: Test LR7 retrieval modes and read-only quality operations
         run: python3 scripts/test-legal-retrieval.py
-
-      - name: Test remote structured validation, request lanes and LR7 routing
-        run: |
-          python3 scripts/test-legal-factory-validation.py
-          python3 .github/scripts/test-legal-change-scope.py
 
       - name: Test legal review change guard
         run: python3 scripts/test-legal-factory-guard.py
@@ -520,34 +510,29 @@ jobs:
       - name: Test the DOCX property cleaner
         run: python3 scripts/test-legal-docx-clean.py
 
-      - name: Evidence, navigation index and personal data checks of the whole archive
-        # Three independent read-only checks over the full archive, run side by side (about 71 s one after another
-        # on the runner). Each keeps its own command and output, and the step fails if any of them fails.
+      - name: Validate archive and isolated Factory fixtures in parallel
+        # The remote, ledger and validation fixtures use temporary Git repositories and do not write to the
+        # checked-out corpus. Overlap one fixture lane with the three existing archive checks.
+        # run-parallel preserves every command's exit status and prints each lane's elapsed time.
         run: |
-          set -u
-          log="$RUNNER_TEMP/legal-checks"
-          mkdir -p "$log"
-          python3 scripts/legal-review.py check > "$log/evidence.log" 2>&1 & evidence=$!
-          python3 scripts/legal-index.py --check > "$log/navigation.log" 2>&1 & navigation=$!
-          python3 scripts/legal-personal-data.py --check > "$log/personal-data.log" 2>&1 & personal=$!
-          failed=0
-          for check in "evidence:$evidence:Validate authored propositions against archived evidence" \
-                       "navigation:$navigation:Verify the generated navigation index" \
-                       "personal-data:$personal:Reject personal data in archived legal sources"; do
-            IFS=: read -r name pid title <<< "$check"
-            if wait "$pid"; then result=passed; else result=FAILED; failed=1; fi
-            echo "::group::$title ($result)"
-            cat "$log/$name.log"
-            echo "::endgroup::"
-            if [ "$result" = FAILED ]; then echo "::error::$title failed"; fi
-          done
-          exit "$failed"
+          bash .github/scripts/run-parallel.sh \
+            'Evidence::python3 scripts/legal-review.py check' \
+            'Navigation index::python3 scripts/legal-index.py --check' \
+            'Archived-source personal data::python3 scripts/legal-personal-data.py --check' \
+            'Factory fixtures::failed=0; for script in scripts/test-legal-factory-ledger.py scripts/test-legal-factory-remote.py scripts/test-legal-factory-validation.py .github/scripts/test-legal-change-scope.py; do echo "=== $script ==="; python3 "$script" || failed=1; done; exit "$failed"'
 
       # The checks above read every archived source and mark the extracted sources they used; drop the rest before
       # the cache is saved, so entries for replaced sources or older extraction code do not accumulate. pdftotext
       # entries are kept: they depend on content only and are read again only when the extraction code changes.
       - name: Drop extracted sources this run did not use
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: find .cache/legal-index -name 'extract-*' -mmin +30 -delete
+      - name: Save extraction cache on main
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.extraction-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/legal-index
+          key: ${{ steps.extraction-cache.outputs.cache-primary-key }}
 
   verify:
     # Preserve the exact check context in .github/rulesets/protect-main.json.
