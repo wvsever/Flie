@@ -5632,6 +5632,17 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '2a6640cd00db94ed1ca52ad4db5d3aae7f64e6c1b4a87d458e95bece23e185e3',
   },
   {
+    id: 'flemish-vlarem-ii-1995-codex-2026-12-13',
+    title:
+      'VLAREM II (Flemish government decree of 1 June 1995 on general and sectoral provisions on environmental hygiene), Codex consolidated text, versions in force on 13 December 2026 (a third dated copy; flemish-vlarem-ii-1995 keeps the copy the existing propositions cite)',
+    url: 'https://codex.opendata.api.vlaanderen.be/api/WetgevingDocument/1003794/VolledigDocument',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'codex-text',
+    sha256: '7745d8da68af8f8bd71384c638e52c70af1e6f569464b6db31161e032259ceb5',
+  },
+  {
     id: 'flemish-vlarel-2010',
     title:
       'Flemish government decree of 19 November 2010 establishing the Flemish regulation on environmental recognitions (VLAREL, Gazette 1 February 2011, numac 2011035078), Codex consolidated text',
@@ -10427,6 +10438,27 @@ const SOURCES: readonly LegalSource[] = [
     ext: 'html',
     sha256: 'ab0c22854676fe59366fdecad91615bfe946cbdb4bbec078483a5f44f122ca5c',
   },
+  {
+    id: 'eu-clp-amending-regulation-2024-2865',
+    title: 'Regulation (EU) 2024/2865 amending CLP, Dutch Official Journal original',
+    url: 'https://publications.europa.eu/resource/cellar/3de01583-a6e2-11ef-85f0-01aa75ed71a1.0017.03/DOC_1',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '513bce29ffe262bc7c4b1f865d92de6d43f8479166fddb07eee3fc10cc8efe20',
+  },
+  {
+    id: 'eu-clp-application-dates-regulation-2025-2439',
+    title:
+      'Regulation (EU) 2025/2439 amending CLP application dates, Dutch Official Journal original',
+    url: 'https://publications.europa.eu/resource/cellar/1fba871a-cfea-11f0-8da2-01aa75ed71a1.0017.03/DOC_1',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '20c47bd42c9e8aeb3e67ee94fd257f27025699752661dad99667579a019a445b',
+  },
   // Sources without a copy: see "Sources without a copy" in docs/legal-sources.md.
   {
     id: 'temporary-unemployment-control-card-royal-decree-2024-07-09',
@@ -11663,6 +11695,160 @@ const SOURCES: readonly LegalSource[] = [
     sha256: 'c8968f757424ee13d9909d090f61369afd3a9d9441a79abfb741b37fdef5a6d1',
   },
   {
+    id: 'ciw-sewer-code-part-3-source-measures-2024-12-18',
+    title:
+      'Coördinatiecommissie Integraal Waterbeleid, code of good practice for the design, construction and maintenance of sewer systems, technical explanation part 3, source measures, version of 18 December 2024 (guidance, not law)',
+    url: 'https://www.integraalwaterbeleid.be/nl/publicaties/code-goede-praktijk-rioleringssystemen/CGP_deel3_bronmaatregelen_actualisatie20142.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '2743b231f0d3aa4761df68fcb6c93d168b553647f61529769fcd2727a29867a1',
+  },
+  {
+    id: 'ciw-sewer-code-part-6-sizing-2016-12',
+    title:
+      'Coördinatiecommissie Integraal Waterbeleid, code of good practice for the design, construction and maintenance of sewer systems, technical explanation part 6, sizing of rainwater and combined sewers, version of December 2016 (guidance, not law)',
+    url: 'https://www.integraalwaterbeleid.be/nl/publicaties/code-goede-praktijk-rioleringssystemen/CGP_rioleringen_uitgebreid_deel6.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '212038871e2986c567bbf58672e8381cbd67523303cf6efece919ce20423bc1a',
+  },
+  {
+    id: 'ciw-sewer-code-part-10-inspection-2021-06-18',
+    title:
+      'Coördinatiecommissie Integraal Waterbeleid, code of good practice for the design, construction and maintenance of sewer systems, technical explanation part 10, standards and minimum conditions for sewer inspection, version of 18 June 2021 (guidance, not law)',
+    url: 'https://www.integraalwaterbeleid.be/nl/publicaties/code-goede-praktijk-rioleringssystemen/deel-10-standaarden-en-minimum-voorwaarden-met-betrekking-tot-inspectie',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '0de4c7c7d20bf6b99fc76fb6f523d681cb31f1283b7445001493ff0a288b2632',
+  },
+  {
+    id: 'ciw-sewer-code-part-10-annex-1-condition-classes-2021-06-18',
+    title:
+      'Coördinatiecommissie Integraal Waterbeleid, code of good practice for the design, construction and maintenance of sewer systems, technical explanation part 10, annex 1, classification of the structural condition class (EN 13508-2), version of 18 June 2021 (guidance, not law)',
+    url: 'https://www.integraalwaterbeleid.be/nl/publicaties/code-goede-praktijk-rioleringssystemen/deel-10-standaarden-en-minimum-voorwaarden-m-b-t-inspectie-classificatie-structurele-toestandsklasse',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '6dee14300c89db971740bf74750b11ade60cf7a5b6609b24a91e5c6cd9900905',
+  },
+  {
+    id: 'vvsg-code-infrastructure-utility-works-municipal-roads-2016-10-18',
+    title:
+      'VVSG, Code voor infrastructuur- en nutswerken langs gemeentewegen (code for infrastructure and utility works along municipal roads, Code Nuts), version of 18 October 2016 (agreement framework, not law)',
+    url: 'https://www.vvsg.be/media/1701/download',
+    how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '9ae59271db3f5fa8e3d55424992dff613efe02603ef0c8965a9998f25858dd35',
+  },
+  {
+    id: 'awv-worksite-signalling-category-1-non-motorways-2015',
+    title:
+      'Agentschap Wegen en Verkeer, worksite signalling schemes, works of the 1st category on roads other than motorways with a speed limit above 90 km/h, 2015 (guidance, not law)',
+    url: 'https://wegenenverkeer.be/sites/default/files/uploads/documenten/MOW-AWV-2015-8-cat.%201%20niet-autosnelwegen.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '70d6cd68ccce360be79916b7771fe5f91a6d0ce650c90218aaab6dd762f45771',
+  },
+  {
+    id: 'awv-worksite-signalling-category-5-motorways-2015',
+    title:
+      'Agentschap Wegen en Verkeer, worksite signalling schemes, works of the 5th category on motorways, 2015 (guidance, not law)',
+    url: 'https://wegenenverkeer.be/sites/default/files/uploads/documenten/MOW-AWV-2015-8-cat.%205%20autosnelwegen.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '63705a974a7112f144e158c2d62ea356ce3b492d7a7f86afb7cbbcc6a948b910',
+  },
+  {
+    id: 'awv-worksite-signalling-category-5-non-motorways-2015',
+    title:
+      'Agentschap Wegen en Verkeer, worksite signalling schemes, works of the 5th category on roads other than motorways with a speed limit above 90 km/h, 2015 (guidance, not law)',
+    url: 'https://wegenenverkeer.be/sites/default/files/uploads/documenten/MOW-AWV-2015-8-cat.%205%20niet-autosnelwegen.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'fa54161db8ccdc56cef0ef99b9ef083eaaf61b5f2bd682d46f001a448bc214c2',
+  },
+  {
+    id: 'awv-worksite-signalling-category-6-non-motorways-2015',
+    title:
+      'Agentschap Wegen en Verkeer, worksite signalling schemes, works of the 6th category on roads other than motorways with a speed limit above 90 km/h, 2015 (guidance, not law)',
+    url: 'https://wegenenverkeer.be/sites/default/files/uploads/documenten/MOW-AWV-2015-8-cat.%206%20niet-autosnelwegen.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '006181f2eceefeb91cd7ea115d1b684cc9f77279c967a70e1b3efe1accd617c2',
+  },
+  {
+    id: 'awv-worksite-signalling-categories-1-to-4-non-motorways-2007',
+    title:
+      'Agentschap Wegen en Verkeer, worksite signalling on roads other than motorways, works of the 1st to 4th category, speed limit up to 90 km/h, 2007 (guidance, not law)',
+    url: 'https://wegenenverkeer.be/sites/default/files/uploads/documenten/Werfsignalisatie%20op%20niet-autosnelwegen.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'fd2f37c01082e6525699f3af4c4abc0ca6f6b94042fc742b052f46b24a5a4799',
+  },
+  {
+    id: 'awv-worksite-signalling-training-proof-criteria-2019-10-11',
+    title:
+      'Agentschap Wegen en Verkeer, criteria for the proof of training in worksite signalling (Standard specification 250 v4.1, section 10-4.1.3), version of 11 October 2019 (guidance, not law)',
+    url: 'https://wegenenverkeer.be/sites/default/files/uploads/documenten/criteria%20bewijs%20van%20opleiding.pdf',
+    how: 'fetch',
+    authority: 'INSTRUCTION',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '7a17481188b101bd7054476721dc52f2788e4a186901f36f9f173bf4ff3f202a',
+  },
+  {
+    id: 'sb250-v5-0-chapter-17-sewers',
+    title:
+      'Standaardbestek 250 voor de wegenbouw (Standard specification 250 for road works), version 5.0, chapter 17, sewers and drainage of water (technical specification, not law)',
+    url: 'https://assets.vlaanderen.be/image/upload/v1751966713/repositories-prd/SB250-Hoofdstuk17-versie5.0_elcuid.pdf',
+    how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'dd3504d83b9a9c578f9306a4d2d8331620ecfaa45ae4bb9c431efc2dd58b15dc',
+  },
+  {
+    id: 'sb250-v5-0-chapter-20-signalling',
+    title:
+      'Standaardbestek 250 voor de wegenbouw (Standard specification 250 for road works), version 5.0, chapter 20, signalling (technical specification, not law)',
+    url: 'https://assets.vlaanderen.be/image/upload/v1751971986/repositories-prd/SB250-Hoofdstuk20-versie5.0_edekrq.pdf',
+    how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '6f6464f63b8eaedede3c5589ec0de23014a38c53f1e06288516e6d3313787f3a',
+  },
+  {
+    id: 'sb250-v5-0-chapter-22-maintenance-and-repair',
+    title:
+      'Standaardbestek 250 voor de wegenbouw (Standard specification 250 for road works), version 5.0, chapter 22, maintenance and repair works (technical specification, not law)',
+    url: 'https://assets.vlaanderen.be/image/upload/v1751973427/repositories-prd/SB250-Hoofdstuk22-versie5.0_bnrjs5.pdf',
+    how: 'fetch',
+    authority: 'TECHNICAL_SPEC',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'ef7f7dd55a191de884a1af63f7cf97dd4292205996676e0879df0a536f670677',
+  },
+  {
     id: 'recycled-granulates-unit-regulation-ministerial-decree-2011-07-25',
     title:
       'Flemish ministerial decree of 25 July 2011 approving the unit regulation for recycled granulates (OVAM eenheidsreglement), Justel text',
@@ -11786,6 +11972,22 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'html',
     sha256: '5db9360c11d644262b06b57728fbd785ee2fcaec290197633b5977a8fcfadf6c',
+  },
+  {
+    id: 'road-discs-ministerial-decree-2002-05-14-parking-disc-gazette',
+    title:
+      'Ministerial decree of 14 May 2002 amending the ministerial decree of 1 December 1975 (parking disc, new annex 1), as published in the Belgian Official Gazette of 31 May 2002, first edition (excerpt: PDF pages 24 and 25)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2002/05/31_1.pdf#Page24',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    effectiveFrom: '2003-01-01',
+    excerptOf: {
+      originalSha256: '5fe285f2bf320da4f52b7ec5236b5c411b2ff1bbd2dfe08c01f49be3237f7d30',
+      pages: '24-25',
+    },
+    ext: 'pdf',
+    sha256: 'e9e1f6ca18d6269468bcdc66fbb32481d5b2b654e7f0d60af76e447cbc9f5814',
   },
   {
     id: 'fluvius-gas-connection-regulation-2020',
@@ -12599,6 +12801,43 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '3a26cbb67a603734c12a75a034b4f2f49f4e09a5bf658936e91b84dca777bde5',
   },
   {
+    id: 'flemish-vlarem-ii-water-amendment-commencement-ministerial-decree-2024-09-30',
+    title:
+      'Flemish ministerial decree of 30 September 2024 setting the start of the articles named in art. 65 of the Flemish government decree of 21 June 2024 on water rules (among them arts. 24 and 47) on 8 April 2025, Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2024/09/30/2024009566/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '74b178232b90b0c1c03ab8fef2dd96b3105cf7677ab20380e5fbd5ba9480e34f',
+  },
+  {
+    id: 'flemish-dewatering-areas-ministerial-decree-2025-05-19',
+    title:
+      'Flemish ministerial decree of 19 May 2025 designating the areas named in art. 5.53.6.1/2.2 of VLAREM II, under art. 63 of the Flemish government decree of 21 June 2024, Justel text (map annex not reproduced)',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/05/19/2025004194/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'fffce2f03e4b2eb54b49a4d9dd73b5454127f50467e986f7415ea3c03289f503',
+  },
+  {
+    id: 'flemish-dewatering-areas-ministerial-decree-2025-05-19-map-gazette',
+    title:
+      'Flemish ministerial decree of 19 May 2025 designating the areas of VLAREM II art. 5.53.6.1/2.2, end of the decree and its map annex, as published in the Belgian Official Gazette of 3 June 2025, first edition (excerpt: PDF pages 46 and 47)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2025/06/03_1.pdf#Page46',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '0b5b4d1ef5fa6d8386033b5f32dc140364591b25b530faf42c2639f8dee3c36f',
+      pages: '46-47',
+    },
+    ext: 'pdf',
+    sha256: 'b043eab89958791de0fbccc55c6673a095d1e00bf1a1543d8237c4f78a8b9bee',
+  },
+  {
     id: 'flemish-vlarem-dust-amendment-decree-2013-01-18',
     title:
       'Flemish government decree of 18 January 2013 amending art. 1 and annex 4 of VLAREM I and provisions of VLAREM II (Gazette 9 April 2013, numac 2013035274, Codex start date 19 April 2013), Codex text; art. 6 inserts VLAREM II section 4.4.7 (arts. 4.4.7.1.1 to 4.4.7.2.10) and art. 21 annex 4.4.7.1 on dust',
@@ -12630,6 +12869,38 @@ const SOURCES: readonly LegalSource[] = [
     status: 'VERIFIED',
     ext: 'codex-text',
     sha256: '10cd346c72af0d3371f5d781ccb26d05672204a218f995519c358b684651d3e1',
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-5-6-1-clp-decree-2014-05-16-gazette',
+    title:
+      'Flemish government decree of 16 May 2014 (CLP adaptation), annex 4: VLAREM II annex 5.6.1, separation distances for the above-ground storage of flammable liquids, as published in the Belgian Official Gazette of 24 September 2014, first edition, part 6 (excerpt: PDF pages 47 and 48, printed pages 75302 and 75303, scanned without a text layer)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2014/09/24_1_6.pdf#Page47',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    effectiveFrom: '2015-06-01',
+    excerptOf: {
+      originalSha256: '9dcb070ff2c87046dbaf3ff394d9851208b2441ea25a9b17e174a0199bc2e8ad',
+      pages: '47-48',
+    },
+    ext: 'pdf',
+    sha256: '74cdacf177dcadd838f2d563dffe60308d60dfab719f8970ad5a2bb3bdad535e',
+  },
+  {
+    id: 'flemish-vlarem-ii-annex-5-17-1-clp-decree-2014-05-16-gazette',
+    title:
+      'Flemish government decree of 16 May 2014 (CLP adaptation), annex 8: VLAREM II annex 5.17.1, separation distances for the storage of dangerous products, as published in the Belgian Official Gazette of 24 September 2014, first edition, part 6 (excerpt: PDF pages 67 to 76, printed pages 75322 to 75331, scanned without a text layer)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2014/09/24_1_6.pdf#Page67',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    effectiveFrom: '2015-06-01',
+    excerptOf: {
+      originalSha256: '9dcb070ff2c87046dbaf3ff394d9851208b2441ea25a9b17e174a0199bc2e8ad',
+      pages: '67-76',
+    },
+    ext: 'pdf',
+    sha256: '3f08b13e178b6fdf06fdd93edee7514969430a7771b609f3ae175a64eba8143f',
   },
   {
     id: 'flemish-environment-amendment-decree-2016-03-18',

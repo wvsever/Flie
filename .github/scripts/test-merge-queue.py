@@ -785,5 +785,168 @@ class QueueSimulation(unittest.TestCase):
         self.assertIsNone(q.publication_id("legal-factory/publish/not-an-id"))
 
 
+    def live(self, on_poll, budget=180):
+        # Use a virtual clock: no actual sleeping, network or workflow writes.
+        elapsed = 0
+        saved = q.monotonic, q.sleep, q.now
+        def tick(seconds):
+            nonlocal elapsed
+            self.assertEqual(seconds, q.POLL_SECONDS)
+            elapsed += seconds
+            on_poll(elapsed)
+        q.monotonic = lambda: elapsed
+        q.sleep = tick
+        q.now = lambda: NOW + datetime.timedelta(seconds=elapsed)
+        try:
+            return q.reconcile(OWNER, "app", budget)
+        finally:
+            q.monotonic, q.sleep, q.now = saved
+
+    def pending(self, number, created="2026-12-14T11:59:00Z"):
+        run = self.gh.runs[f"h{number}"][-1]
+        run.update(status="in_progress", conclusion=None, created_at=created)
+        return run
+
+    def simulate_update(self):
+        original = self.gh.api
+        def api(method, path, body=None, token=None):
+            result = original(method, path, body, token)
+            if path.endswith("/update-branch"):
+                number = int(path.split("/")[2])
+                pull = self.gh.pulls[number]
+                self.assertEqual(body["expected_head_sha"], pull["head"]["sha"])
+                new_head = pull["head"]["sha"] + "-updated"
+                pull["head"]["sha"] = new_head
+                self.gh.up_to_date.add(new_head)
+                self.gh.add_run(new_head, pull["head"]["ref"], "workflow_dispatch",
+                                "in_progress", None, "2026-12-14T12:00:00Z")
+            return result
+        q.api = api
+
+    def test_live_green_merges_and_updates_next_in_same_run(self):
+        self.gh.add(1)
+        self.gh.add(2)
+        first = self.pending(1)
+        self.gh.main = "m1"
+        self.gh.up_to_date.add("h1")
+        self.simulate_update()
+        def poll(elapsed):
+            if elapsed == 20:
+                self.assertEqual(self.gh.merges(), [])
+                first.update(status="completed", conclusion="success")
+            if elapsed == 40:
+                self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
+                self.assertEqual(self.gh.updates(), ["/pulls/2/update-branch"])
+                self.gh.runs["h2-updated"][-1].update(status="completed", conclusion="success")
+        self.assertEqual(self.live(poll), 0)
+        self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app"), ("/pulls/2/merge", "app")])
+
+    def test_live_red_ci_never_merges(self):
+        self.gh.add(1)
+        run = self.pending(1)
+        def poll(elapsed):
+            run.update(status="completed", conclusion="failure")
+            self.gh.jobs[run["id"]] = [job(7, "Browser tests", "failure", ["Browser tests"])]
+        self.assertEqual(self.live(poll), 0)
+        self.assertEqual(self.gh.merges(), [])
+        self.assertTrue(any("CI failed" in reason for _, reason in self.decisions(1)))
+
+    def test_live_main_moves_before_ci_turns_green(self):
+        self.gh.add(1)
+        first = self.pending(1)
+        self.simulate_update()
+        def poll(elapsed):
+            if elapsed == 20:
+                self.gh.main = "m1"
+                first.update(status="completed", conclusion="success")
+            if elapsed == 40:
+                self.assertEqual(self.gh.merges(), [])
+                self.assertEqual(self.gh.updates(), ["/pulls/1/update-branch"])
+                self.gh.runs["h1-updated"][-1].update(status="completed", conclusion="success")
+        self.assertEqual(self.live(poll), 0)
+        writes = [c[2] for c in self.gh.calls if c[1] == "/pulls/1/merge"]
+        self.assertEqual(writes, [{"sha": "h1-updated", "merge_method": "merge"}])
+
+    def test_live_stuck_ci_releases_head(self):
+        self.gh.add(1)
+        created = NOW - datetime.timedelta(minutes=q.CI_STUCK_MINUTES, seconds=-10)
+        self.pending(1, created.isoformat())
+        polls = []
+        self.assertEqual(self.live(polls.append), 0)
+        self.assertEqual(polls, [20])
+        self.assertEqual(self.gh.merges(), [])
+        self.assertTrue(any("no longer holding the queue" in reason for _, reason in self.decisions(1)))
+
+    def test_live_prefile_stale_after_merge_resyncs_current_base(self):
+        self.gh.add(1)
+        first = self.pending(1)
+        publication, rid = self.publication(2)
+        self.gh.main = "m1"
+        self.gh.up_to_date.add("h1")
+        old_request = q.sync_request_id(rid, "h2", "m1")
+        new_request = q.sync_request_id(rid, "h2-sync", "merge-1")
+        def respond(request):
+            self.gh.contents[f"responses/{request}.json"] = q.base64.b64encode(
+                json.dumps({"status": "OK", "result": {"merged": True}}).encode()).decode()
+        def poll(elapsed):
+            if elapsed == 20:
+                self.assertIn(f"factory-requests/{old_request}.json", self.gh.contents)
+                self.assertEqual(self.gh.merges(), [])
+                first.update(status="completed", conclusion="success")
+            if elapsed == 40:
+                self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
+                self.assertEqual(self.gh.dispatches(q.FACTORY_WORKFLOW), ["main"])
+                publication["head"]["sha"] = "h2-sync"
+                respond(old_request)
+            if elapsed == 60:
+                self.assertIn(f"factory-requests/{new_request}.json", self.gh.contents)
+                self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app")])
+                publication["head"]["sha"] = "h2-current"
+                self.gh.up_to_date.add("h2-current")
+                self.gh.add_run("h2-current", publication["head"]["ref"], "workflow_dispatch",
+                                "completed", "success", "2026-12-14T12:01:00Z")
+                respond(new_request)
+        self.assertEqual(self.live(poll), 0)
+        self.assertEqual(self.gh.dispatches(q.FACTORY_WORKFLOW), ["main", "main"])
+        self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app"), ("/pulls/2/merge", "app")])
+
+    def test_live_prefile_catches_current_main_without_duplicate(self):
+        self.gh.add(1)
+        first = self.pending(1)
+        publication, rid = self.publication(2)
+        self.gh.main = "m1"
+        self.gh.up_to_date.add("h1")
+        request = q.sync_request_id(rid, "h2", "m1")
+        def poll(elapsed):
+            if elapsed == 20:
+                self.assertIn(f"factory-requests/{request}.json", self.gh.contents)
+                first.update(status="completed", conclusion="success")
+            if elapsed == 40:
+                self.assertEqual(self.gh.main, "merge-1")
+                publication["head"]["sha"] = "h2-current"
+                self.gh.up_to_date.add("h2-current")
+                self.gh.add_run("h2-current", publication["head"]["ref"], "workflow_dispatch",
+                                "completed", "success", "2026-12-14T12:00:40Z")
+                self.gh.contents[f"responses/{request}.json"] = q.base64.b64encode(
+                    json.dumps({"status": "OK", "result": {"merged": True}}).encode()).decode()
+        self.assertEqual(self.live(poll), 0)
+        self.assertEqual(self.gh.dispatches(q.FACTORY_WORKFLOW), ["main"])
+        self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app"), ("/pulls/2/merge", "app")])
+
+    def test_live_job_budget_leaves_pending_ci_for_successor(self):
+        self.gh.add(1)
+        self.pending(1)
+        polls = []
+        with tempfile.NamedTemporaryFile("r+") as output:
+            os.environ["GITHUB_OUTPUT"] = output.name
+            try:
+                self.assertEqual(self.live(polls.append, budget=40), 0)
+                self.assertIn("followup=true", output.read())
+            finally:
+                os.environ.pop("GITHUB_OUTPUT")
+        self.assertEqual(polls, [20, 40])
+        self.assertEqual(self.gh.merges(), [])
+
+
 if __name__ == "__main__":
     unittest.main()

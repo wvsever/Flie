@@ -1781,11 +1781,11 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-98bdb417-219e-4e16-a98c-53cfbd270005](lk-98bdb417-219e-4e16-a98c-53cfbd270005.json) | Direct wall-hung toilet connection type solution | PROPOSED | ACTIVE |
 | [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80006](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80006.json) | EPS and XPS restriction in medium-rise continuous cavity type solution | RESEARCH_REVIEWED | ACTIVE |
 | [lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0017](lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0017.json) | Evacuation door swing and clear-width calculation | RESEARCH_REVIEWED | ACTIVE |
-| [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80002](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80002.json) | Exposed surfaces above suspended ceilings in escape routes | RESEARCH_REVIEWED | ACTIVE |
+| [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80002](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80002.json) | Exposed surfaces above suspended ceilings in escape routes | PROPOSED | ACTIVE |
 | [lk-f9011f22-d116-4de8-b33a-c13dc73441ba](lk-f9011f22-d116-4de8-b33a-c13dc73441ba.json) | Facade fire barrier purpose | RESEARCH_REVIEWED | ACTIVE |
-| [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003.json) | Facade product reaction-to-fire requirements | RESEARCH_REVIEWED | ACTIVE |
+| [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80003.json) | Facade product reaction-to-fire requirements | PROPOSED | ACTIVE |
 | [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80005](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80005.json) | Facade small equipment and decoration exception | RESEARCH_REVIEWED | ACTIVE |
-| [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80004](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80004.json) | Facade window and door profiles and glazing | RESEARCH_REVIEWED | ACTIVE |
+| [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80004](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80004.json) | Facade window and door profiles and glazing | PROPOSED | ACTIVE |
 | [lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0015](lk-b7ab3df9-84d2-48a5-b79d-0a1934cc0015.json) | Fire brigade staging positions for industrial buildings | RESEARCH_REVIEWED | ACTIVE |
 | [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80008](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80008.json) | Fire classification of balcony gallery and terrace coverings | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f9011f22-d116-4de8-b33a-c13dc73441be](lk-f9011f22-d116-4de8-b33a-c13dc73441be.json) | Fire resistance at service penetrations | RESEARCH_REVIEWED | ACTIVE |
@@ -1848,7 +1848,7 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-c5ab9bf2-05cc-42a4-83d9-42f603672546](lk-c5ab9bf2-05cc-42a4-83d9-42f603672546.json) | Pneumatic pellet silo loading and bonding | RESEARCH_REVIEWED | ACTIVE |
 | [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80007](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80007.json) | Raised floor exposed surface classification | RESEARCH_REVIEWED | ACTIVE |
 | [lk-62ba47a9-e4ba-4c9c-bbe3-b7d06f89000e](lk-62ba47a9-e4ba-4c9c-bbe3-b7d06f89000e.json) | Reaction to fire for evacuation route finishes | RESEARCH_REVIEWED | ACTIVE |
-| [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80001](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80001.json) | Reaction-to-fire small surface exception | RESEARCH_REVIEWED | ACTIVE |
+| [lk-17b9a2c6-4d85-4be0-a36d-75c30fd80001](lk-17b9a2c6-4d85-4be0-a36d-75c30fd80001.json) | Reaction-to-fire small surface exception | PROPOSED | ACTIVE |
 | [lk-b92c750e-51e4-4a87-b6ca-0e319a72000e](lk-b92c750e-51e4-4a87-b6ca-0e319a72000e.json) | Room lining reaction-to-fire requirements table | PROPOSED | ACTIVE |
 | [lk-98bdb417-219e-4e16-a98c-53cfbd270008](lk-98bdb417-219e-4e16-a98c-53cfbd270008.json) | Smoke damper classification for multiple parking subcompartments | PROPOSED | ACTIVE |
 | [lk-b0e631a5-f81c-44b0-b46b-a66395a71d09](lk-b0e631a5-f81c-44b0-b46b-a66395a71d09.json) | Solid fuel transport protection against flame flashback | RESEARCH_REVIEWED | ACTIVE |
@@ -3581,6 +3581,8 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-3d64e59a-3b4e-4e1b-afd3-e0038f2f478f](lk-3d64e59a-3b4e-4e1b-afd3-e0038f2f478f.json) | Electricity and gas disconnection restrictions | REJECTED | ACTIVE |
 | [lk-d37e5fa9-e7c3-4ad6-a91b-d528398440b8](lk-d37e5fa9-e7c3-4ad6-a91b-d528398440b8.json) | Electricity and gas network regional public-domain authorisations | REJECTED | ACTIVE |
 | [lk-35b8c2c7-bff7-48aa-9cf0-532d803ffaf2](lk-35b8c2c7-bff7-48aa-9cf0-532d803ffaf2.json) | Electromobility requirements for new or extensively renovated parking buildings | RESEARCH_REVIEWED | ACTIVE |
+| [lk-c7c0c39d-92e9-435c-916d-a82f4d9a4dc2](lk-c7c0c39d-92e9-435c-916d-a82f4d9a4dc2.json) | Energiebesluit art. 9.3.1 §§2–5 (version from 1 September 2026): 5% renewable share for… | PROPOSED | ACTIVE |
+| [lk-c8fc7cc6-3b58-4232-8088-fde52a529511](lk-c8fc7cc6-3b58-4232-8088-fde52a529511.json) | Energiebesluit arts. 9.2.6/2, 9.2.6/3 and 9.2.7/3: demolition exemption from general EPC… | PROPOSED | ACTIVE |
 | [lk-e6e9eb9e-04fc-41eb-96ba-79548482bd24](lk-e6e9eb9e-04fc-41eb-96ba-79548482bd24.json) | Energy data platform categories and affected construction actors | REJECTED | ACTIVE |
 | [lk-9aac156d-bae7-4a74-970a-bd61a285b1eb](lk-9aac156d-bae7-4a74-970a-bd61a285b1eb.json) | Energy fraud findings and objections | REJECTED | ACTIVE |
 | [lk-1d350e14-222a-4424-91d0-e8bd2d230633](lk-1d350e14-222a-4424-91d0-e8bd2d230633.json) | Energy fraud inspector access and occupied-building safeguards | REJECTED | ACTIVE |
@@ -3803,11 +3805,9 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-b11cb4b6-6b59-43dc-adea-20e73493e039](lk-b11cb4b6-6b59-43dc-adea-20e73493e039.json) | VEKA funding-gap and banding-factor update cycle | REJECTED | ACTIVE |
 | [lk-8c72efbb-8322-4a04-a1e9-92b77194d04b](lk-8c72efbb-8322-4a04-a1e9-92b77194d04b.json) | VEKA grant database purposes and identifiers | REJECTED | ACTIVE |
 | [lk-7af73e5f-7dfe-4748-b9e7-e73dcb588f32](lk-7af73e5f-7dfe-4748-b9e7-e73dcb588f32.json) | Vlaanderen guidance (not law) on non-residential buildings: owners of non-residential… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-c7c0c39d-92e9-435c-916d-a82f4d9a4dc2](lk-c7c0c39d-92e9-435c-916d-a82f4d9a4dc2.json) | Vlaanderen guidance (not law) on the non-residential renovation obligation, with… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f5315db3-619f-4536-af95-9863d78ce906](lk-f5315db3-619f-4536-af95-9863d78ce906.json) | Vlaanderen guidance (not law) on the non-residential renovation obligation: the Flemish… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-dada9d71-3d6f-44c4-b0d1-019f076c135e](lk-dada9d71-3d6f-44c4-b0d1-019f076c135e.json) | Vlaanderen guidance (not law), with Energiedecreet art. 11.1/1.2 (version from 21 March… | PROPOSED | ACTIVE |
 | [lk-ebabdffb-fb4f-4f55-a29a-dda09d8540ff](lk-ebabdffb-fb4f-4f55-a29a-dda09d8540ff.json) | Vlaanderen guidance (not law): an EPC for a non-residential unit is valid for at most… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-c8fc7cc6-3b58-4232-8088-fde52a529511](lk-c8fc7cc6-3b58-4232-8088-fde52a529511.json) | Vlaanderen guidance pages (not law) on the demolition exemption from the general EPC NR… | RESEARCH_REVIEWED | ACTIVE |
 
 ### REG-156e4988-c82a-4661-955d-4c6d0841d0a4 · F-gases (Regulation (EU) 2024/573) (89)
 
@@ -3817,6 +3817,7 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-a71e3d8c-a71c-4bd3-9e82-c8d2a7f10008](lk-a71e3d8c-a71c-4bd3-9e82-c8d2a7f10008.json) | Commission assessment of HFC quota phase-down on heat pumps | REJECTED | ACTIVE |
 | [lk-e9b302f1-a16b-46c8-8d3f-7c9e24b10008](lk-e9b302f1-a16b-46c8-8d3f-7c9e24b10008.json) | Electrical switchgear derogation evidence retention | PROPOSED | ACTIVE |
 | [lk-74f1cdb6-a16b-46c8-8d3f-7c9e24b10007](lk-74f1cdb6-a16b-46c8-8d3f-7c9e24b10007.json) | Electrical switchgear pre-order derogation | RESEARCH_REVIEWED | ACTIVE |
+| [lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4](lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4.json) | Energiebesluit art. 9.3.1 §1 (version from 1 September 2026): six-year non-residential… | PROPOSED | ACTIVE |
 | [lk-a0f1ce7b-73d2-48b6-9fa1-fc7ab2e10009](lk-a0f1ce7b-73d2-48b6-9fa1-fc7ab2e10009.json) | F-gas Annex IV commissioning exception evidence retention | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f1d8a3c7-a71c-4bd3-9e82-c8d2a7f10004](lk-f1d8a3c7-a71c-4bd3-9e82-c8d2a7f10004.json) | F-gas Article 7(5) records retention | REJECTED | ACTIVE |
 | [lk-d7b310c9-c48a-49e1-8d72-b7c1a6e2000b](lk-d7b310c9-c48a-49e1-8d72-b7c1a6e2000b.json) | F-gas Commission mobile equipment alternatives review | REJECTED | ACTIVE |
@@ -3886,7 +3887,6 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-d31b7e9f-e31c-46a9-8db7-d31a6f2c0008](lk-d31b7e9f-e31c-46a9-8db7-d31a6f2c0008.json) | Small self-contained HVAC and heat pump GWP 150 restriction | RESEARCH_REVIEWED | ACTIVE |
 | [lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006](lk-f4c7a61d-e31c-46a9-8db7-d31a6f2c0006.json) | Small stationary chiller full F-gas restriction | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d84a91e0-a39d-4c72-9b56-8e21d4f9a010](lk-d84a91e0-a39d-4c72-9b56-8e21d4f9a010.json) | Stationary refrigeration service GWP restriction in 2032 | RESEARCH_REVIEWED | ACTIVE |
-| [lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4](lk-0e7f7f50-4bea-4a58-9cac-8f181e2c6cb4.json) | Vlaanderen guidance (not law) on the non-residential renovation obligation, matching… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-5911cf88-dcb7-4f65-847b-939adb14c723](lk-5911cf88-dcb7-4f65-847b-939adb14c723.json) | VLAREL art. 40/1, 2°, 8° and 9° (wording from 26 November 2022): a recognised… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-6e64fd9e-4903-484f-84f9-84586c33aea3](lk-6e64fd9e-4903-484f-84f9-84586c33aea3.json) | VLAREL art. 53/7, 1° to 3° (wording from 26 November 2022): a recognised refrigeration… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-a455b0e3-ff92-4e13-aa33-3eec9a48195a](lk-a455b0e3-ff92-4e13-aa33-3eec9a48195a.json) | VLAREL art. 53/7, 4° (wording from 26 November 2022): after every top-up the recognised… | RESEARCH_REVIEWED | ACTIVE |
@@ -5576,21 +5576,22 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-bc801d32-2a8e-4646-8705-06b3074457ff](lk-bc801d32-2a8e-4646-8705-06b3074457ff.json) | Flemish single-desk premiums decree of 4 February 2022, arts. 19-21 (Energy Decision… | PROPOSED | ACTIVE |
 | [lk-12e9d80a-49c7-4539-a84b-0984bdae25ad](lk-12e9d80a-49c7-4539-a84b-0984bdae25ad.json) | Flemish single-desk premiums decree of 4 February 2022, arts. 46, 47 and 50: the decree… | REJECTED | ACTIVE |
 | [lk-64e1ed08-c35a-472c-8d89-ee43384e5269](lk-64e1ed08-c35a-472c-8d89-ee43384e5269.json) | Flemish single-desk premiums decree of 4 February 2022, arts. 9, 10 and 12 (Energy… | PROPOSED | ACTIVE |
+| [lk-411cbcdb-2ab4-4ace-9993-939465682534](lk-411cbcdb-2ab4-4ace-9993-939465682534.json) | Historical/saved technical condition under ministerial decree of 26 June 2025 art. 4… | PROPOSED | ACTIVE |
 | [lk-47456ae6-6bf0-4a48-90cd-ce4974ee86a6](lk-47456ae6-6bf0-4a48-90cd-ce4974ee86a6.json) | Mijn VerbouwPremie / Mijn VerbouwLening contractor information sheet (published 1 June… | PROPOSED | ACTIVE |
 | [lk-acb16a1c-fda4-42a9-82a9-3c17df591dc5](lk-acb16a1c-fda4-42a9-82a9-3c17df591dc5.json) | Mijn VerbouwPremie cellar or floor insulation certificate MVP-01-220523 (official form… | PROPOSED | ACTIVE |
 | [lk-22a57fec-210c-4297-9046-baacddd48022](lk-22a57fec-210c-4297-9046-baacddd48022.json) | Mijn VerbouwPremie contractor certificate for a solar water heater (form MVP-01-221219)… | PROPOSED | ACTIVE |
 | [lk-8e084d3a-a58f-4474-af32-7be4e493aa65](lk-8e084d3a-a58f-4474-af32-7be4e493aa65.json) | Mijn VerbouwPremie contractor certificate for a solar water heater (form MVP-01-221219)… | PROPOSED | ACTIVE |
 | [lk-e5e9f1d8-48ca-4197-8a46-9dc4526d9a77](lk-e5e9f1d8-48ca-4197-8a46-9dc4526d9a77.json) | Mijn VerbouwPremie contractor certificate for windows and doors (form MVP-03-010326): the… | PROPOSED | ACTIVE |
-| [lk-c9cb0632-ec43-47af-bb9a-64318653bf61](lk-c9cb0632-ec43-47af-bb9a-64318653bf61.json) | Mijn VerbouwPremie contractor information sheet (published 1 June 2026): a heat pump must… | PROPOSED | ACTIVE |
 | [lk-2562eeb2-ccad-4bed-b1b4-3b0f37c586e2](lk-2562eeb2-ccad-4bed-b1b4-3b0f37c586e2.json) | Mijn VerbouwPremie contractor information sheet (published 1 June 2026): for most… | PROPOSED | ACTIVE |
+| [lk-c9cb0632-ec43-47af-bb9a-64318653bf61](lk-c9cb0632-ec43-47af-bb9a-64318653bf61.json) | Mijn VerbouwPremie contractor information sheet of 1 June 2026: conditional heat-pump… | PROPOSED | ACTIVE |
 | [lk-bd49e6fc-5dfe-4bc5-8163-97f4ebc352bd](lk-bd49e6fc-5dfe-4bc5-8163-97f4ebc352bd.json) | Mijn VerbouwPremie heat pump boiler certificate MVP-03-260301 (official form, not law)… | PROPOSED | ACTIVE |
 | [lk-cf2200f6-7d31-48af-87e6-c4712ff8743b](lk-cf2200f6-7d31-48af-87e6-c4712ff8743b.json) | Mijn VerbouwPremie outer wall insulation certificate MVP-03-010326, cavity wall part… | PROPOSED | ACTIVE |
 | [lk-8751857c-1324-44b2-ab4f-0d3d19aea378](lk-8751857c-1324-44b2-ab4f-0d3d19aea378.json) | Ministerial decree of 20 May 2022 on energy-premium technical requirements, art. 2, 1° to… | PROPOSED | ACTIVE |
 | [lk-f6614c23-766b-4afd-8833-aba406a52c4d](lk-f6614c23-766b-4afd-8833-aba406a52c4d.json) | Ministerial decree of 20 May 2022 on energy-premium technical requirements, art. 3, 1°… | PROPOSED | ACTIVE |
 | [lk-b9b3730c-564c-44cb-9e4b-50804032b2ec](lk-b9b3730c-564c-44cb-9e4b-50804032b2ec.json) | Ministerial decree of 20 May 2022 on energy-premium technical requirements, art. 3, 2°… | PROPOSED | ACTIVE |
 | [lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1](lk-5f137c2a-e16a-4e31-959b-4bb75355dcd1.json) | Ministerial decree of 25 February 2026 (Mijn VerbouwPremie), art. 2, 1°, a)-f) and annex… | PROPOSED | ACTIVE |
-| [lk-496e5b3c-98a7-422e-bb49-086c469c521a](lk-496e5b3c-98a7-422e-bb49-086c469c521a.json) | Ministerial decree of 25 February 2026 (Mijn VerbouwPremie), art. 2, 1°, g)-i) (from 1… | PROPOSED | ACTIVE |
 | [lk-a8e1f0cf-754f-4a0c-947f-44834ae814a9](lk-a8e1f0cf-754f-4a0c-947f-44834ae814a9.json) | Ministerial decree of 25 February 2026 (Mijn VerbouwPremie), arts. 7 to 9 and preamble… | PROPOSED | ACTIVE |
+| [lk-496e5b3c-98a7-422e-bb49-086c469c521a](lk-496e5b3c-98a7-422e-bb49-086c469c521a.json) | Ministerial decree of 25 February 2026 art. 2, 1°, g)–i), items 1–9: heat-pump quality… | PROPOSED | ACTIVE |
 | [lk-99d01b58-b224-45b1-9a64-326855c98f37](lk-99d01b58-b224-45b1-9a64-326855c98f37.json) | Ministerial decree of 26 June 2025 on energy-premium technical requirements, annex 1… | PROPOSED | ACTIVE |
 | [lk-da520783-986a-4c9d-a01f-651c527ac2cd](lk-da520783-986a-4c9d-a01f-651c527ac2cd.json) | Ministerial decree of 26 June 2025 on energy-premium technical requirements, art. 2, 1°… | PROPOSED | ACTIVE |
 | [lk-992bb2c9-4ef6-432d-9849-4465359667d6](lk-992bb2c9-4ef6-432d-9849-4465359667d6.json) | Ministerial decree of 26 June 2025 on energy-premium technical requirements, art. 2, 2°… | PROPOSED | ACTIVE |
@@ -5599,7 +5600,6 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-a7914ac8-3cf0-4fcf-afe2-5bfbb02f835c](lk-a7914ac8-3cf0-4fcf-afe2-5bfbb02f835c.json) | Ministerial decree of 26 June 2025 on energy-premium technical requirements, art. 2, 5°… | PROPOSED | ACTIVE |
 | [lk-45dadece-c42c-4810-a4fe-ee13c329d676](lk-45dadece-c42c-4810-a4fe-ee13c329d676.json) | Ministerial decree of 26 June 2025 on energy-premium technical requirements, art. 2, 6°… | PROPOSED | ACTIVE |
 | [lk-f856a210-f75c-48d5-909f-4ce7b12d538d](lk-f856a210-f75c-48d5-909f-4ce7b12d538d.json) | Ministerial decree of 26 June 2025 on energy-premium technical requirements, art. 3, 1°… | PROPOSED | ACTIVE |
-| [lk-411cbcdb-2ab4-4ace-9993-939465682534](lk-411cbcdb-2ab4-4ace-9993-939465682534.json) | Ministerial decree of 26 June 2025 on energy-premium technical requirements, art. 4: the… | PROPOSED | ACTIVE |
 | [lk-f7d95e47-5737-4ba9-84c0-aff9529283ad](lk-f7d95e47-5737-4ba9-84c0-aff9529283ad.json) | Ministerial decree of 26 June 2025 on energy-premium technical requirements, arts. 5-8… | PROPOSED | ACTIVE |
 | [lk-8d665199-220d-43fd-bb11-31e554e87cd8](lk-8d665199-220d-43fd-bb11-31e554e87cd8.json) | Seven Mijn VerbouwPremie contractor certificate forms (asbestos roof removal, cellar or… | PROPOSED | ACTIVE |
 
@@ -6312,7 +6312,7 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-47134f61-ecf3-4f82-97c0-7e12309605a3](lk-47134f61-ecf3-4f82-97c0-7e12309605a3.json) | REACH Annex XVII entry 63: recovered PVC traceability evidence | RESEARCH_REVIEWED | ACTIVE |
 | [lk-93cd9fdc-3c88-4194-94a9-49968c8e5098](lk-93cd9fdc-3c88-4194-94a9-49968c8e5098.json) | REACH Annex XVII entry 63: recovered rigid PVC construction derogation | RESEARCH_REVIEWED | ACTIVE |
 | [lk-39007810-0ec8-49e0-8d74-79bdc1754754](lk-39007810-0ec8-49e0-8d74-79bdc1754754.json) | REACH Annex XVII entry 63: recovered rigid PVC lead marking | RESEARCH_REVIEWED | ACTIVE |
-| [lk-d2809d90-b58f-4ba2-93de-0c2875f7a850](lk-d2809d90-b58f-4ba2-93de-0c2875f7a850.json) | REACH Annex XVII entry 65: cellulose insulation ammonia emission | RESEARCH_REVIEWED | ACTIVE |
+| [lk-d2809d90-b58f-4ba2-93de-0c2875f7a850](lk-d2809d90-b58f-4ba2-93de-0c2875f7a850.json) | REACH Annex XVII entry 65: cellulose insulation ammonia emission | PROPOSED | ACTIVE |
 | [lk-02184638-04e6-420b-9169-c16ce20bef39](lk-02184638-04e6-420b-9169-c16ce20bef39.json) | REACH Annex XVII entry 65: cellulose insulation supplier loading information | RESEARCH_REVIEWED | ACTIVE |
 | [lk-89409f44-e6ed-4f7f-b503-8043ca60f2ad](lk-89409f44-e6ed-4f7f-b503-8043ca60f2ad.json) | REACH Annex XVII entry 65: downstream cellulose insulation loading | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d76f328b-1238-47d1-891f-89ff598e38f2](lk-d76f328b-1238-47d1-891f-89ff598e38f2.json) | REACH Annex XVII entry 68: C9–C14 PFCA manufacturing and supply | REJECTED | ACTIVE |
@@ -6331,7 +6331,7 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-5bd0a0a9-6d3e-454c-8556-c68c2d9962e1](lk-5bd0a0a9-6d3e-454c-8556-c68c2d9962e1.json) | REACH Annex XVII entry 78: industrial microplastic reporting phase-in | REJECTED | ACTIVE |
 | [lk-5d35064e-2b47-4a05-acf5-fdb41a622858](lk-5d35064e-2b47-4a05-acf5-fdb41a622858.json) | REACH Annex XVII entry 78: permanent solid matrix microplastic derogation | REJECTED | ACTIVE |
 | [lk-5eceb366-1c86-4584-b193-6185e497f7e6](lk-5eceb366-1c86-4584-b193-6185e497f7e6.json) | REACH Annex XVII entry 78: synthetic sports surfaces granular infill transition | RESEARCH_REVIEWED | ACTIVE |
-| [lk-8c5759b1-38da-4ea6-81af-7102d452b20e](lk-8c5759b1-38da-4ea6-81af-7102d452b20e.json) | REACH Annex XVII entry 79: PFHxA construction-textile exclusion | RESEARCH_REVIEWED | ACTIVE |
+| [lk-8c5759b1-38da-4ea6-81af-7102d452b20e](lk-8c5759b1-38da-4ea6-81af-7102d452b20e.json) | REACH Annex XVII entry 79: PFHxA construction-textile exclusion | PROPOSED | ACTIVE |
 | [lk-aa8a2f5c-b852-4d29-a8bc-09118ab047e9](lk-aa8a2f5c-b852-4d29-a8bc-09118ab047e9.json) | REACH Annex XVII entry 80: DMAC exposure management after 23 December 2026 | PROPOSED | ACTIVE |
 | [lk-5686ab17-d190-4e42-a335-0be939870caf](lk-5686ab17-d190-4e42-a335-0be939870caf.json) | REACH Annex XVII entry 82: PFAS foam general restriction and portable equipment… | PROPOSED | ACTIVE |
 | [lk-16a4d361-ddb7-4736-bfb4-aa73c691b89d](lk-16a4d361-ddb7-4736-bfb4-aa73c691b89d.json) | REACH Annex XVII entry 82: PFAS foam waste and unused stock labelling | PROPOSED | ACTIVE |
@@ -6400,8 +6400,8 @@ Propositions: 7242. P0: 1340, P1: 1898, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-8f7e14cd-3a4b-4dcf-ace9-3db5c8115c44](lk-8f7e14cd-3a4b-4dcf-ace9-3db5c8115c44.json) | REACH Article 31(3)(c) — requested safety sheet for mixture with occupational exposure… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-52b26fdd-39d2-4c6d-bf07-7efd47ca45c3](lk-52b26fdd-39d2-4c6d-bf07-7efd47ca45c3.json) | REACH Article 31(4) — public sales and requested safety data sheets | RESEARCH_REVIEWED | ACTIVE |
 | [lk-ed299e8f-9a50-4bc3-b6f9-647f0e92e55c](lk-ed299e8f-9a50-4bc3-b6f9-647f0e92e55c.json) | REACH Article 31(8) — first delivery of safety data sheet | RESEARCH_REVIEWED | ACTIVE |
-| [lk-f3ed4130-874d-4c12-8d90-37a0caef1c3e](lk-f3ed4130-874d-4c12-8d90-37a0caef1c3e.json) | REACH Article 31(9) — safety data sheet updates | RESEARCH_REVIEWED | ACTIVE |
-| [lk-ea7b0dc8-230e-45c1-bc60-2372517faf32](lk-ea7b0dc8-230e-45c1-bc60-2372517faf32.json) | REACH Article 32(1)(c)–(d) — information when no safety data sheet is required | RESEARCH_REVIEWED | ACTIVE |
+| [lk-f3ed4130-874d-4c12-8d90-37a0caef1c3e](lk-f3ed4130-874d-4c12-8d90-37a0caef1c3e.json) | REACH Article 31(9) — safety data sheet updates | PROPOSED | ACTIVE |
+| [lk-ea7b0dc8-230e-45c1-bc60-2372517faf32](lk-ea7b0dc8-230e-45c1-bc60-2372517faf32.json) | REACH Article 32(1)(c)–(d) — information when no safety data sheet is required | PROPOSED | ACTIVE |
 | [lk-0987a06b-f5bc-4e19-9b48-d8c19774aa94](lk-0987a06b-f5bc-4e19-9b48-d8c19774aa94.json) | REACH Article 33(1) — safe-use information to article recipients | RESEARCH_REVIEWED | ACTIVE |
 | [lk-442912f8-44e1-429a-9dc0-af77221fec81](lk-442912f8-44e1-429a-9dc0-af77221fec81.json) | REACH Article 33(2) — consumer information request for articles | RESEARCH_REVIEWED | ACTIVE |
 | [lk-c34917c0-a8cb-4672-87db-137564bc8555](lk-c34917c0-a8cb-4672-87db-137564bc8555.json) | REACH Article 34(a) — upstream communication of new hazard information | RESEARCH_REVIEWED | ACTIVE |
