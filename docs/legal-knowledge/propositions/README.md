@@ -46,7 +46,7 @@ Propositions: 7340. P0: 1340, P1: 1996, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-d140d99d-3fec-496c-8de5-c319a92e287b](lk-d140d99d-3fec-496c-8de5-c319a92e287b.json) | Cleaning/maintenance presence registration: the employer delivers to its employees a… | PROPOSED | ACTIVE |
 | [lk-214e5dd7-0a62-413c-bd69-45d4d9930a82](lk-214e5dd7-0a62-413c-bd69-45d4d9930a82.json) | Cleaning: contracting party must inform its co-contractor contractually of the… | PROPOSED | ACTIVE |
 | [lk-7a3e90a5-8c1f-4bfa-8abb-2dc5a6d68a47](lk-7a3e90a5-8c1f-4bfa-8abb-2dc5a6d68a47.json) | Commencement of the cleaning/maintenance presence registration chapter: royal decree… | PROPOSED | ACTIVE |
-| [lk-9cd6ce49-c7f5-488e-93e3-43f50b5b8531](lk-9cd6ce49-c7f5-488e-93e3-43f50b5b8531.json) | Construction-site presence registration (Wellbeing Act Chapter V Section 4) does not… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-9cd6ce49-c7f5-488e-93e3-43f50b5b8531](lk-9cd6ce49-c7f5-488e-93e3-43f50b5b8531.json) | Construction-site presence registration (Wellbeing Act Chapter V Section 4) does not… | PROPOSED | ACTIVE |
 | [lk-8d0d007c-fcb1-432b-9199-299fdf755dfe](lk-8d0d007c-fcb1-432b-9199-299fdf755dfe.json) | Contractors and subcontractors must enable registration before entering or leaving the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-bf244fd4-8fa6-479d-a700-f5bb41bf2887](lk-bf244fd4-8fa6-479d-a700-f5bb41bf2887.json) | Contractors and subcontractors must use and pass down the presence registration system… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-fc89900f-73c2-4a9a-aa86-b35699005c90](lk-fc89900f-73c2-4a9a-aa86-b35699005c90.json) | Data elements the cleaning/maintenance presence registration must show | RESEARCH_REVIEWED | ACTIVE |
@@ -57,7 +57,7 @@ Propositions: 7340. P0: 1340, P1: 1996, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3](lk-c04c4ae6-ac75-4ca7-b766-ad290bb36ac3.json) | From 1 January 2027 (legal default; RSZ guidance: 1 April 2027): readings, none of them… | PROPOSED | ACTIVE |
 | [lk-b97d2f96-2234-4d3b-ac94-1660527ce5e3](lk-b97d2f96-2234-4d3b-ac94-1660527ce5e3.json) | Guidance (undated FOD Financien page on overtime for works in immovable property, written… | PROPOSED | ACTIVE |
 | [lk-121ae916-3334-48d7-bfa4-7f65469b22a7](lk-121ae916-3334-48d7-bfa4-7f65469b22a7.json) | Historical guidance (circulars 2024/C/6 and 2025/C/53; remuneration paid or granted 2021… | PROPOSED | ACTIVE |
-| [lk-32d255b2-eb78-4493-9f1a-b141ecd3166d](lk-32d255b2-eb78-4493-9f1a-b141ecd3166d.json) | Presence and rest breaks of every natural person at a cleaning/maintenance workplace must… | PROPOSED | ACTIVE |
+| [lk-32d255b2-eb78-4493-9f1a-b141ecd3166d](lk-32d255b2-eb78-4493-9f1a-b141ecd3166d.json) | Presence and rest breaks of every natural person at a workplace where cleaning and/or… | PROPOSED | ACTIVE |
 | [lk-ffc013b2-8064-498f-a437-0b4dacf3c525](lk-ffc013b2-8064-498f-a437-0b4dacf3c525.json) | Presence registration in the RSZ database can relieve certain part-time worker… | PROPOSED | ACTIVE |
 | [lk-667e879a-cb38-4a6d-8c4e-2d8c9dda984f](lk-667e879a-cb38-4a6d-8c4e-2d8c9dda984f.json) | Purposes, controllers, retention and transparency for cleaning/maintenance presence… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-57eb9e5f-8aba-4471-a767-051a1448963e](lk-57eb9e5f-8aba-4471-a767-051a1448963e.json) | Registered data on construction sites: time of each arrival and departure, enterprise… | RESEARCH_REVIEWED | ACTIVE |
@@ -71,7 +71,7 @@ Propositions: 7340. P0: 1340, P1: 1996, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-56dbe30a-5d72-4170-8144-12602a9a96f3](lk-56dbe30a-5d72-4170-8144-12602a9a96f3.json) | Royal decree 11 February 2014 art. 13: registration through secured applications follows… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-b06a29a0-359d-4faf-9976-0df1a477cfe5](lk-b06a29a0-359d-4faf-9976-0df1a477cfe5.json) | Royal decree 11 February 2014 art. 14: contractors can consult who is registered on the… | PROPOSED | ACTIVE |
 | [lk-b4d9917a-ebc2-4a5c-9e04-50adf789311a](lk-b4d9917a-ebc2-4a5c-9e04-50adf789311a.json) | Royal decree 11 February 2014 art. 15: on registration-scope sites (works of at least EUR… | PROPOSED | ACTIVE |
-| [lk-ed6caa74-1fba-4b8b-a4b3-dd548df5523b](lk-ed6caa74-1fba-4b8b-a4b3-dd548df5523b.json) | Royal decree 11 February 2014 art. 16, first sentence: each person of Welfare Act art.… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-ed6caa74-1fba-4b8b-a4b3-dd548df5523b](lk-ed6caa74-1fba-4b8b-a4b3-dd548df5523b.json) | Royal decree 11 February 2014 art. 16, first sentence: on registration-scope sites (works… | PROPOSED | ACTIVE |
 | [lk-79d6267b-5dee-412a-9b15-7b8944f007d2](lk-79d6267b-5dee-412a-9b15-7b8944f007d2.json) | Royal decree 11 February 2014 art. 16, second and third sentences: the registration… | PROPOSED | ACTIVE |
 | [lk-c766ebe0-024d-46ec-b9d8-30a11bd647e4](lk-c766ebe0-024d-46ec-b9d8-30a11bd647e4.json) | Royal decree 11 February 2014 art. 16: informing co-contractors of accepted registration… | RESEARCH_REVIEWED | SPLIT |
 | [lk-799ac97a-e52c-47e4-86c5-0a0d0250ff96](lk-799ac97a-e52c-47e4-86c5-0a0d0250ff96.json) | Royal decree 11 February 2014 art. 1: presence-registration database security… | RESEARCH_REVIEWED | ACTIVE |
@@ -110,9 +110,9 @@ Propositions: 7340. P0: 1340, P1: 1996, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-af846e3c-81c1-4ff1-96ce-6b2820d44329](lk-af846e3c-81c1-4ff1-96ce-6b2820d44329.json) | RSZ guidance (not law): Checkinatwork: employees must make sure their presence is… | PROPOSED | ACTIVE |
 | [lk-d8cfcc55-d7ac-4a95-b2c1-8bc789a606d7](lk-d8cfcc55-d7ac-4a95-b2c1-8bc789a606d7.json) | RSZ guidance (not law): Checkinatwork: employer or contractor ensures registration of… | PROPOSED | SPLIT |
 | [lk-b34262d6-dd5d-434e-b92f-52bb2a26f8e6](lk-b34262d6-dd5d-434e-b92f-52bb2a26f8e6.json) | RSZ guidance (not law): Checkinatwork: self-employed subcontractors must be registered… | PROPOSED | SPLIT |
-| [lk-b24fd1c2-fe42-4846-911a-4bcde991f0dd](lk-b24fd1c2-fe42-4846-911a-4bcde991f0dd.json) | RSZ guidance (not law): Checkinatwork: user undertaking registers presence of temporary… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-b24fd1c2-fe42-4846-911a-4bcde991f0dd](lk-b24fd1c2-fe42-4846-911a-4bcde991f0dd.json) | RSZ guidance (not law): Checkinatwork: user undertaking registers presence of temporary… | PROPOSED | ACTIVE |
 | [lk-6f1e8371-5963-4952-b2ac-4af78d8e8180](lk-6f1e8371-5963-4952-b2ac-4af78d8e8180.json) | RSZ guidance (not law): Checkinatwork: who must be registered and shared responsibility… | PROPOSED | SPLIT |
-| [lk-e31ab330-eea3-48e1-ab4d-8fdac69a6a87](lk-e31ab330-eea3-48e1-ab4d-8fdac69a6a87.json) | RSZ guidance (not law): CIaO: IN and OUT registration for cleaning and maintenance under… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-e31ab330-eea3-48e1-ab4d-8fdac69a6a87](lk-e31ab330-eea3-48e1-ab4d-8fdac69a6a87.json) | RSZ guidance (not law): CIaO: IN and OUT registration for cleaning and maintenance under… | PROPOSED | ACTIVE |
 | [lk-967f1df8-7ac8-4563-b2f0-690eba381d53](lk-967f1df8-7ac8-4563-b2f0-690eba381d53.json) | RSZ guidance (not law; the royal decree of 16 September 2026 sets 1 January 2027): from 1… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-18eb0da5-0bed-40c7-bf5d-0eec2917f220](lk-18eb0da5-0bed-40c7-bf5d-0eec2917f220.json) | RSZ retains cleaning presence registration data at least 3 years and at most 11 years in… | PROPOSED | ACTIVE |
 | [lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8](lk-f51f8e8a-73ad-4f7a-b927-6874824e42c8.json) | Scope of the presence registration regime for cleaning and/or maintenance activities… | PROPOSED | ACTIVE |
@@ -155,7 +155,7 @@ Propositions: 7340. P0: 1340, P1: 1996, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-24f81270-21fa-4cce-97f3-4c6fc0ee5925](lk-24f81270-21fa-4cce-97f3-4c6fc0ee5925.json) | Act of 15 May 2024 art. 205: declaration of works for own-account contractors excludes… | PROPOSED | ACTIVE |
 | [lk-e77c778a-4a46-495b-9a25-6b4567d86d1e](lk-e77c778a-4a46-495b-9a25-6b4567d86d1e.json) | Act of 27 June 1969 art. 30bis § 7/1 (Act of 15 May 2024 art. 203): declaration-of-works… | REJECTED | ACTIVE |
 | [lk-b1355821-143f-4629-9d53-10aeaf1b8eb7](lk-b1355821-143f-4629-9d53-10aeaf1b8eb7.json) | Act of 8 December 2013 empowers the King to limit art. 30bis §§ 7 and 8 (declaration of… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-f63431b6-3151-4d97-b396-72b7e7b1a205](lk-f63431b6-3151-4d97-b396-72b7e7b1a205.json) | Act of 8 December 2013 redefines 'works' in art. 30bis § 1, 1° (VAT royal decree no. 1… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-f63431b6-3151-4d97-b396-72b7e7b1a205](lk-f63431b6-3151-4d97-b396-72b7e7b1a205.json) | Act of 8 December 2013 redefines 'works' in art. 30bis § 1, 1° (VAT royal decree no. 1… | PROPOSED | ACTIVE |
 | [lk-6c89c928-accb-4fef-8f1e-c7f42facb0a5](lk-6c89c928-accb-4fef-8f1e-c7f42facb0a5.json) | Art. 30bis definitions: works, principal, contractor and subcontractor for chain… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d759add6-e4a3-47ae-84c4-dc734262c09b](lk-d759add6-e4a3-47ae-84c4-dc734262c09b.json) | Art. 30bis does not apply to a natural-person principal having works done exclusively for… | PROPOSED | ACTIVE |
 | [lk-d51aaf86-8ee3-4e4d-b162-8b300497703b](lk-d51aaf86-8ee3-4e4d-b162-8b300497703b.json) | Art. 30ter: prior notification of designated activities and 5% of undeclared activities… | PROPOSED | ACTIVE |
@@ -1185,14 +1185,14 @@ Propositions: 7340. P0: 1340, P1: 1996, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-946a6365-1058-49c3-a086-cb79f17fd260](lk-946a6365-1058-49c3-a086-cb79f17fd260.json) | PC 124 stamps: the collection body assesses whether a foreign scheme is comparable… | PROPOSED | ACTIVE |
 | [lk-506b6c2c-6180-44c1-8489-fe60bf28ba48](lk-506b6c2c-6180-44c1-8489-fe60bf28ba48.json) | Posted workers in PC 124, for work in the first 12 months of the actual posting (18 after… | PROPOSED | ACTIVE |
 | [lk-735d44a9-0610-4ffe-ae6e-695ce1aef55a](lk-735d44a9-0610-4ffe-ae6e-695ce1aef55a.json) | Posting Act 2002 art. 5 § 2: after 12 months of actual posting (18 months with a… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-4aae1a0a-cf78-49f8-ada4-a8828b0e8906](lk-4aae1a0a-cf78-49f8-ada4-a8828b0e8906.json) | Posting Act 2002 art. 5 §§ 1 and 3: employer of a worker posted to Belgium must respect… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-4aae1a0a-cf78-49f8-ada4-a8828b0e8906](lk-4aae1a0a-cf78-49f8-ada4-a8828b0e8906.json) | Posting Act 2002 art. 5 §§ 1 and 3: employer of a worker posted to Belgium must respect… | PROPOSED | ACTIVE |
 | [lk-7b2e814c-591b-4a46-bced-9e38f8baa645](lk-7b2e814c-591b-4a46-bced-9e38f8baa645.json) | Posting Act 2002 art. 7/1: posting employers provide on request a copy of the employment… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-5c6afba1-80ef-443d-92bb-81ddfa5846cf](lk-5c6afba1-80ef-443d-92bb-81ddfa5846cf.json) | Posting Act 2002 art. 8 (as replaced by Programme Act 2006 art. 142, from 1 April 2007)… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-8a1af178-38d3-4e88-8331-46b6aee0e99b](lk-8a1af178-38d3-4e88-8331-46b6aee0e99b.json) | Posting Act 2002 art. 9 (original text, 1 April 2002 to 31 March 2007): chapter IIbis of… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-9dfdd19f-4997-4ef3-bb3c-a36c482b7cda](lk-9dfdd19f-4997-4ef3-bb3c-a36c482b7cda.json) | Posting in PC 124 (fidelity stamps CLA art. 1 § 2): fidelity and bad-weather stamps… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-43d6e13a-6804-4c36-8dba-924f704aadf3](lk-43d6e13a-6804-4c36-8dba-924f704aadf3.json) | Programme Act (I) 2006 arts. 328, 331-333 (Labour Relations Act): parties choose employee… | PROPOSED | ACTIVE |
 | [lk-6bb085be-f14a-4607-8377-04acd857dc07](lk-6bb085be-f14a-4607-8377-04acd857dc07.json) | Programme Act (I) 2006 arts. 337/1-337/2 (Labour Relations Act): in construction (works… | PROPOSED | ACTIVE |
-| [lk-c3a2db6e-4a5c-4610-97d6-057bd3843d7a](lk-c3a2db6e-4a5c-4610-97d6-057bd3843d7a.json) | Public contracts, reliance on the capacities of other entities (Public Procurement Act of… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-c3a2db6e-4a5c-4610-97d6-057bd3843d7a](lk-c3a2db6e-4a5c-4610-97d6-057bd3843d7a.json) | Public contracts in the classic sectors, reliance on the capacities of other entities… | PROPOSED | ACTIVE |
 | [lk-04523751-5894-47a2-b9ed-f4882673993e](lk-04523751-5894-47a2-b9ed-f4882673993e.json) | Regulation 987/2009 art. 21: an employer established outside the competent Member State… | PROPOSED | ACTIVE |
 | [lk-0f3b885e-c3f3-425e-85b4-ee98087bbd00](lk-0f3b885e-c3f3-425e-85b4-ee98087bbd00.json) | Regulation 987/2009 art. 6: unless the implementing regulation provides otherwise, when… | PROPOSED | ACTIVE |
 | [lk-94ad8a63-4a81-46ca-8477-2859624c323b](lk-94ad8a63-4a81-46ca-8477-2859624c323b.json) | Royal decree of 14 January 2013, art. 12/2: the contracting authority may check exclusion… | PROPOSED | ACTIVE |
@@ -1246,7 +1246,7 @@ Propositions: 7340. P0: 1340, P1: 1996, P2: 2388, P3: 1424, UNKNOWN: 192.
 
 | Proposition | Title | Status | Lifecycle |
 |---|---|---|---|
-| [lk-20b9db32-ba78-429b-8e2c-3d2daa9e7ab0](lk-20b9db32-ba78-429b-8e2c-3d2daa9e7ab0.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 34; expired): employer… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-20b9db32-ba78-429b-8e2c-3d2daa9e7ab0](lk-20b9db32-ba78-429b-8e2c-3d2daa9e7ab0.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 34; expired): employer… | PROPOSED | ACTIVE |
 
 ### REG-1f24a830-60a9-4314-9290-4bfaa728e3d2 · Safety, qualifications and inspections (109)
 
@@ -1318,10 +1318,10 @@ Propositions: 7340. P0: 1340, P1: 1996, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-17197679-8367-4b7a-9547-7dd4b539ba72](lk-17197679-8367-4b7a-9547-7dd4b539ba72.json) | PC 124 training CAO 2021 art. 52 (historical, 2021-2022): worker repays employer-paid… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-e5d7ab60-9b7e-49ff-a478-fbd70dfc1e93](lk-e5d7ab60-9b7e-49ff-a478-fbd70dfc1e93.json) | PC 124 training CAO 2023 art. 25: workers with less than 5 years in the sector can follow… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-95942fdc-06ba-48f3-825e-056b16107724](lk-95942fdc-06ba-48f3-825e-056b16107724.json) | PC 124 training CAO 2023 art. 26: sector entrants without construction training must be… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-07faa13f-d975-4d69-8ddb-e170c6e878f4](lk-07faa13f-d975-4d69-8ddb-e170c6e878f4.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 22; expired): wage… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-4b5f52e6-c84b-41c2-b346-cf17f4ac4da6](lk-4b5f52e6-c84b-41c2-b346-cf17f4ac4da6.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 23 B; expired)… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-7f5f1785-9353-429a-91e7-9a598bafd168](lk-7f5f1785-9353-429a-91e7-9a598bafd168.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 25; expired): employer… | RESEARCH_REVIEWED | ACTIVE |
-| [lk-64b2c2dc-bb57-4f69-9772-cae8ca950e07](lk-64b2c2dc-bb57-4f69-9772-cae8ca950e07.json) | PC 124: worker repays employer-paid competence certificate or VCA attestation cost on… | RESEARCH_REVIEWED | ACTIVE |
+| [lk-07faa13f-d975-4d69-8ddb-e170c6e878f4](lk-07faa13f-d975-4d69-8ddb-e170c6e878f4.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 22; expired): wage… | PROPOSED | ACTIVE |
+| [lk-4b5f52e6-c84b-41c2-b346-cf17f4ac4da6](lk-4b5f52e6-c84b-41c2-b346-cf17f4ac4da6.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 23 B; expired)… | PROPOSED | ACTIVE |
+| [lk-7f5f1785-9353-429a-91e7-9a598bafd168](lk-7f5f1785-9353-429a-91e7-9a598bafd168.json) | PC 124 working conditions 2009-2010 (CAO 13 October 2011, art. 25; expired): employer… | PROPOSED | ACTIVE |
+| [lk-64b2c2dc-bb57-4f69-9772-cae8ca950e07](lk-64b2c2dc-bb57-4f69-9772-cae8ca950e07.json) | PC 124: worker repays employer-paid competence certificate or VCA attestation cost on… | PROPOSED | ACTIVE |
 | [lk-6c89b4fe-ee19-45e0-885f-80c92b6e612e](lk-6c89b4fe-ee19-45e0-885f-80c92b6e612e.json) | Public works, site journal (dagboek der werken) (royal decree of 14 January 2013, art.… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-76f0d7ef-7dd1-4e78-b995-4162e662d93b](lk-76f0d7ef-7dd1-4e78-b995-4162e662d93b.json) | Royal decree of 12 March 2003, art. 6: when the base wage cannot be computed from the… | RESEARCH_REVIEWED | ACTIVE |
 | [lk-d3e8196d-2f40-428a-9197-6b9b682eced5](lk-d3e8196d-2f40-428a-9197-6b9b682eced5.json) | Royal decree of 12 March 2003, arts. 1, 4° and 2: a light accident (no wage loss or… | PROPOSED | ACTIVE |
@@ -1375,7 +1375,7 @@ Propositions: 7340. P0: 1340, P1: 1996, P2: 2388, P3: 1424, UNKNOWN: 192.
 | [lk-02ede33f-ccb9-4c86-b1f0-e6ffc5486cd5](lk-02ede33f-ccb9-4c86-b1f0-e6ffc5486cd5.json) | Royal decree of 14 January 2013, art. 151: a change order in a public service contract is… | PROPOSED | ACTIVE |
 | [lk-28388bba-2953-4dc7-b656-8c16251850da](lk-28388bba-2953-4dc7-b656-8c16251850da.json) | Royal decree of 14 January 2013, art. 154: delay fines in a public service contract are… | PROPOSED | ACTIVE |
 | [lk-65cd6283-555b-46cd-b677-de17c898981d](lk-65cd6283-555b-46cd-b677-de17c898981d.json) | Royal decree of 14 January 2013, arts. 153 and 155: in a public service contract the… | PROPOSED | ACTIVE |
-| [lk-1edf4a87-32b4-4f8b-8ccc-2f1aa75c3bcd](lk-1edf4a87-32b4-4f8b-8ccc-2f1aa75c3bcd.json) | Royal decree of 14 January 2013, arts. 157 and 158: the acceptance of a public service… | PROPOSED | ACTIVE |
+| [lk-1edf4a87-32b4-4f8b-8ccc-2f1aa75c3bcd](lk-1edf4a87-32b4-4f8b-8ccc-2f1aa75c3bcd.json) | Royal decree of 14 January 2013, arts. 157 and 158 (read with art. 33): the acceptance of… | PROPOSED | ACTIVE |
 | [lk-ac060ea5-a2e0-4342-960d-3a3a47a8a8c5](lk-ac060ea5-a2e0-4342-960d-3a3a47a8a8c5.json) | Withholding tax that an employer was exempted from paying over (for example under the… | RESEARCH_REVIEWED | ACTIVE |
 
 ### REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd · Temporary unemployment and weather (40)
