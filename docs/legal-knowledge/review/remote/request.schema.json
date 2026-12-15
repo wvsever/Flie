@@ -52,6 +52,7 @@
         "remediation.plan",
         "retrieval.query",
         "source.context",
+        "source.coverage",
         "source.passages",
         "source.search",
         "submit.result",
@@ -1379,6 +1380,33 @@
         "properties": {
           "operation": {
             "const": "quality.report"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "asOf": {
+                "type": "string",
+                "format": "date"
+              },
+              "validateEvidence": {
+                "type": "boolean"
+              }
+            },
+            "required": ["asOf"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "source.coverage"
           }
         }
       },
