@@ -1,0 +1,592 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6e0b3f04481045bfb760451a",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-5aed2-fin-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "8f8c55c099b07745ba69539eb4a193fd21d4bba9",
+  "startedAt": "2026-12-15T23:18:40Z",
+  "completedAt": "2026-12-15T23:20:27Z",
+  "assigned": [
+    "lk-95425184-4d2b-400d-8c96-aac83b372335",
+    "lk-9d302ff5-cd6b-4cbb-91a9-64dc2a0e6bbf",
+    "lk-b2625f26-9581-4397-8690-f15f005f7931",
+    "lk-b43b6694-3a1c-41dc-802e-7b80192a3d37",
+    "lk-d0bb847d-36cd-407d-b205-507bff6fc8a4",
+    "lk-d2bd44e8-8330-43c5-ad73-cf70c7dc41d3",
+    "lk-effb53c3-be6d-4cf9-8b60-f2adf872e029",
+    "lk-f4485451-7633-4a6a-ab4f-86aea44916d0"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-95425184-4d2b-400d-8c96-aac83b372335",
+      "inputSha256": "55207f77716645f8430488cbf47d6b69601e0f99f681a95057023db259814e95",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3e61319e3e1fd3cf2be8774a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7ee5e766185cffe91d25eb0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e110d704d3e559aaf3d3c72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-36d0d842-76b1-4126-86a3-c2c2d9b61050": "86a5fa9aca874b34ce8f4ffacf0c42ddc2ec48b1dabdc9bb5c119f80588915b0"
+      },
+      "unreadSources": [
+        "Civil Code ten-year liability provisions (not archived; not analysed in the record)"
+      ],
+      "attestation": {
+        "propositionSha256": "55207f77716645f8430488cbf47d6b69601e0f99f681a95057023db259814e95",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns utility and infrastructure works on Ghent public domain, which Belgian construction and civil-works contractors carry out for utility companies and other clients.",
+        "blind": true
+      },
+      "notes": "Art. 44 verified against the archived PDF (page 41): 4 months / 2 years from provisional acceptance, repair duties, ten-year liability undertaking; the City (co-)client exclusion is correctly marked as a Ghent interpretative note. Force (art. 69) and limitations accurate."
+    },
+    {
+      "propositionId": "lk-9d302ff5-cd6b-4cbb-91a9-64dc2a0e6bbf",
+      "inputSha256": "f4902be7b88303e027c092254273ffb8d778ea2171c47ca9b147b60a90facb1a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The deadline 'at the latest on the next working day after the end of the works' depends on two definitions the record says were not re-read, although both are in the archived regulation: art. 59 defines a working day as Monday to Friday except statutory holidays, and art. 52 defines the end of the works as the moment the client's supervisor and the contractor jointly establish that the work is done and the nuisance has ended.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Replace 'neither definition was re-read here' with the two definitions from arts. 52 and 59, cited to their passages.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6de29d516c5dff88767ae988",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-473262deed4be2bba04bb28b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e61319e3e1fd3cf2be8774a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["SB 250 standard specifications for road works (not archived)"],
+      "attestation": {
+        "propositionSha256": "f4902be7b88303e027c092254273ffb8d778ea2171c47ca9b147b60a90facb1a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns utility and infrastructure works on Ghent public domain, which Belgian construction and civil-works contractors carry out for utility companies and other clients.",
+        "blind": true
+      },
+      "notes": "Art. 42 verified against the archived PDF (page 40). Category 3 exception for the GIPOD entry, attendance, SB 250 visual check, renewal at the client's cost and art. 50 category summary all match."
+    },
+    {
+      "propositionId": "lk-b2625f26-9581-4397-8690-f15f005f7931",
+      "inputSha256": "2fa512e47dfaf889faa0f0f236c1ebd693f66c20bfea6d8acda88ffb1780c694",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3283e36c2102ed634a5c33f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3db9eea53d5bffd15504b3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-493e88df46794d7b5e7ce2e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44a6f07fcfad003b772d4dce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607462343e60e67737f3e081",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9328a5e29bf5cb573afa4327",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0185e8c3bfd22745950c9fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ff13ff53beacdd27a830b88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-057439a9494883b3b4b750ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48d3738c2159b6a29665fec5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d14bd99104259c8a2038d821",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1849ab2c305178dff142b314",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-933a343417adf18dbf1dfe5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93862a223fc1d2c7fb98ea3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-304a561dec5f70b44a79ab95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7ec6de2c8f6a306984be00a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3bbda60179131b6bbed9785",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-317fb19b22a40ed929bd5c13",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bedb8f9763021a278efba97e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83a19946ee80bce55a4de3db",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-450af39c-6852-46d6-8294-c301b6a7ba6f": "05456c9a7124de0235c2e088c2bad840922966554c012ba74c4cf08c251ffe8d"
+      },
+      "unreadSources": [
+        "Walloon decree of 7 July 2005 (BWG 2005-07-07/41), art. 41",
+        "General regulation for labour protection (ARAB), title I and safety-signs rules",
+        "Proof of publication of Council of State judgment 52.260 in the Official Gazette"
+      ],
+      "attestation": {
+        "propositionSha256": "2fa512e47dfaf889faa0f0f236c1ebd693f66c20bfea6d8acda88ffb1780c694",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies may operate or work near fixed LPG tanks at depots or sites in Belgium; force in Flanders is unsettled and recorded as such.",
+        "blind": true
+      },
+      "notes": "Art. 20.1 verified against the archived Justel text: zone bans, signposting (1997 wording) and sewer air-trap rule; art. 1.2 exclusion, art. 22.1 transitional application of art. 20, art. 23 derogations and the unsettled Flemish force (Q-1b9e957f) are correctly stated; not stated as binding. VLAREM II art. 5.17.3.3.14 parallel ban confirmed in the archive."
+    },
+    {
+      "propositionId": "lk-b43b6694-3a1c-41dc-802e-7b80192a3d37",
+      "inputSha256": "89d8987687428b618e06c158a6faf822fb2849d671edb740e4b13148f8b628ab",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b7a89f0c957dd015d5487809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c780b2026f51ef4f22db87f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80555a0ddae329c320c2d636",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "89d8987687428b618e06c158a6faf822fb2849d671edb740e4b13148f8b628ab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns utility and infrastructure works on Ghent public domain, which Belgian construction and civil-works contractors carry out for utility companies and other clients.",
+        "blind": true
+      },
+      "notes": "Art. 27 (first part) verified against the archived PDF (page 27-28): optional report at own cost, City participation, 1-week invitation, timing before start, form. Modality (optional report, binding form/timing once made) correctly stated."
+    },
+    {
+      "propositionId": "lk-d0bb847d-36cd-407d-b205-507bff6fc8a4",
+      "inputSha256": "d4ac02203589277c3b2403b0027f5a3f50f865a825e55e5e3dbd9f436e1d4432",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3283e36c2102ed634a5c33f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3db9eea53d5bffd15504b3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-493e88df46794d7b5e7ce2e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44a6f07fcfad003b772d4dce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-607462343e60e67737f3e081",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9328a5e29bf5cb573afa4327",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0185e8c3bfd22745950c9fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ff13ff53beacdd27a830b88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-057439a9494883b3b4b750ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48d3738c2159b6a29665fec5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d14bd99104259c8a2038d821",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1849ab2c305178dff142b314",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-933a343417adf18dbf1dfe5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93862a223fc1d2c7fb98ea3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-304a561dec5f70b44a79ab95",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7ec6de2c8f6a306984be00a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eab23280f38867cff9fa8042",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d5f37e2d4ed93861ec100a29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0031c2cffdbb47b628b6c4fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-358fb94528a10fd243d3aea5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d179bea2e7537aee78a15f10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c212f3b82e68317e185d2fe2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-83a19946ee80bce55a4de3db",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "General regulation for labour protection (ARAB), art. 53 and titles I-III",
+        "Walloon decree of 7 July 2005 (BWG 2005-07-07/41), art. 41",
+        "Royal decree of 13 June 1999 on pressure equipment"
+      ],
+      "attestation": {
+        "propositionSha256": "d4ac02203589277c3b2403b0027f5a3f50f865a825e55e5e3dbd9f436e1d4432",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies may operate or work near fixed LPG tanks at depots or sites in Belgium; force in Flanders is unsettled and recorded as such.",
+        "blind": true
+      },
+      "notes": "Art. 14 verified against the archived Justel text: five-year interval, earlier term set by the body, extra examinations, water pressure test, content of the examination, ten-year safety-valve reset, report and term, art. 14.2 keeping of reports; art. 22.1 first-examination date of 27 January 1970 correct; the art. 8 approved-body uncertainty is correctly stated as unsettled. Art. 14.1 and 14.2 kept together as one examination regime is justified."
+    },
+    {
+      "propositionId": "lk-d2bd44e8-8330-43c5-ad73-cf70c7dc41d3",
+      "inputSha256": "5d608025c697160e9494970a7f5f10fa6f92789fe0e80301c72845369426b662",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-89bbb28ec197e9f88cdaf21e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d969d5facbffdab07e45ea5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28cec38bca482112ca74ff2b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e1a362b8fecd53ff19d749e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5d608025c697160e9494970a7f5f10fa6f92789fe0e80301c72845369426b662",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns utility and infrastructure works on Ghent public domain, which Belgian construction and civil-works contractors carry out for utility companies and other clients.",
+        "blind": true
+      },
+      "notes": "Art. 34.3 penalty clause verified against the archived PDF (pages 33-34): accessibility/nuisance limitation only, no per-day wording (contrast arts. 26 and 41); City sanctions correctly left to limitations."
+    },
+    {
+      "propositionId": "lk-effb53c3-be6d-4cf9-8b60-f2adf872e029",
+      "inputSha256": "a7a684844e5e99fd236417f77b41930108453d5fed94b5e273a4b27d86e0449b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "Point 4° (sorting residue counts as combustible waste and may not be landfilled under art. 4.5.1) has a different trigger and consequence from the composition limits; the record itself says it is a separate rule, yet keeps it in conditions. It is clearly labelled and left out of the title, so it does not mislead.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Move point 4° to a limitation note pointing to a separate record (or create one) rather than listing it under conditions.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46b672e302a16e7e2c2770cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02e9ea97f5d2d17760d511ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-924f69bc071cf068795c0e01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0228b9e3e01162c7381e1ca2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a7a684844e5e99fd236417f77b41930108453d5fed94b5e273a4b27d86e0449b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies produce business residual waste whose collectors apply these composition limits; the record correctly places the duty on the collector or processor and the producer's duty elsewhere.",
+        "blind": true
+      },
+      "notes": "Art. 5.5.4.4 version 1 July 2024 - 31 December 2026 (Codex 1499467) verified in the archived VLAREMA JSON; all post-2023 quantities, bag rule, post-sorting and shredding rules match; the 1 January 2027 version is correctly flagged."
+    },
+    {
+      "propositionId": "lk-f4485451-7633-4a6a-ab4f-86aea44916d0",
+      "inputSha256": "7dec1dec7909d1add2a6fc673f720a1aafd95a2dcb589a3320e8f05bc44b985a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The text reads 'zonder dat er ... een tegensprekelijke plaatsbeschrijving wordt opgesteld of zonder dat er duidelijk beeldmateriaal met datum is'. The title keeps the literal 'or without', while the trigger condition reads it as cumulative ('without ... and without'). The cumulative reading is the sensible one, since the dated images serve as alternative proof, but it is an interpretation and should be marked as such.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "State in the trigger that the text says 'or without' and that the record reads it as: the presumption applies when neither a contradictory report nor accepted dated images exist.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b7a89f0c957dd015d5487809",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c780b2026f51ef4f22db87f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-80555a0ddae329c320c2d636",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7ef260ef3c287ae5df51e714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-447b5c75683b8eba0eaa4672",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71377f919189b37521664418",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-23ee74bdfa03b522e12998a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7dec1dec7909d1add2a6fc673f720a1aafd95a2dcb589a3320e8f05bc44b985a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The record concerns utility and infrastructure works on Ghent public domain, which Belgian construction and civil-works contractors carry out for utility companies and other clients.",
+        "blind": true
+      },
+      "notes": "Art. 27 (second part) verified against the archived PDF: definition of contradictory, presumption of good condition, category 3 variant."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 9.9,
+      "detail": "run once by the orchestrator at 8f8c55c099b07745ba69539eb4a193fd21d4bba9 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.9,
+      "detail": "run once by the orchestrator at 8f8c55c099b07745ba69539eb4a193fd21d4bba9 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}
