@@ -17818,8 +17818,22 @@
    "attempt": 1,
    "baseCommit": "07412150da6eedf441df513a0ea0d3acdf70775d",
    "claimedAt": "2026-12-15T14:51:53Z",
-   "completion": null,
-   "expiresAt": "2026-12-15T18:51:53Z",
+   "completion": {
+    "blocked": [],
+    "completed": [
+     "lk-4d57f015-b827-4c2c-b7fa-37762747843c",
+     "lk-5d00c73c-8c45-4903-be37-16048a905d2f",
+     "lk-82ec12e6-02c4-4fa3-9109-c4fef915a7e7",
+     "lk-90154822-981e-45d2-9d0f-77e692284e3f",
+     "lk-a01e8745-ac82-4101-b703-db2c69ea38d9",
+     "lk-ac81ed72-edfd-432d-9177-a8d669016410",
+     "lk-b17259fe-1183-4441-9840-0b82273009de",
+     "lk-c9ff8169-3b29-4874-bd8d-1ceee0d67c42",
+     "lk-d3ce7f2e-784b-4c65-9126-5a303469df53",
+     "lk-dddd6e0b-0229-4550-b9a4-4a9eab49c802"
+    ]
+   },
+   "expiresAt": null,
    "fence": 270,
    "heartbeatAt": "2026-12-15T14:51:53Z",
    "history": [
@@ -17831,6 +17845,33 @@
      "reason": "claimed as REVIEWER",
      "requestId": "fr-4b496a25-1ac5-4eaf-a512-bca9c64fbad1",
      "to": "CLAIMED"
+    },
+    {
+     "actor": "gpt62-pr328-review-20261215",
+     "at": "2026-12-15T15:01:02Z",
+     "baseCommit": "07412150da6eedf441df513a0ea0d3acdf70775d",
+     "from": "CLAIMED",
+     "reason": "advanced for completion",
+     "requestId": "fr-7b67ee6e-aa25-40d1-87df-1afbfeb8a328",
+     "to": "REVIEWING"
+    },
+    {
+     "actor": "gpt62-pr328-review-20261215",
+     "at": "2026-12-15T15:01:02Z",
+     "baseCommit": "07412150da6eedf441df513a0ea0d3acdf70775d",
+     "from": "REVIEWING",
+     "reason": "advanced for completion",
+     "requestId": "fr-7b67ee6e-aa25-40d1-87df-1afbfeb8a328",
+     "to": "READY"
+    },
+    {
+     "actor": "gpt62-pr328-review-20261215",
+     "at": "2026-12-15T15:01:02Z",
+     "baseCommit": "07412150da6eedf441df513a0ea0d3acdf70775d",
+     "from": "READY",
+     "reason": "completed",
+     "requestId": "fr-7b67ee6e-aa25-40d1-87df-1afbfeb8a328",
+     "to": "COMPLETE"
     }
    ],
    "members": [
@@ -17878,7 +17919,7 @@
    "packageId": "lp-32e5865a1f1e772ca56e7d4b",
    "role": "REVIEWER",
    "session": "gpt62-pr328-review-20261215",
-   "state": "CLAIMED",
+   "state": "COMPLETE",
    "ttl": 14400
   },
   {
@@ -17993,5 +18034,5 @@
  ],
  "fence": 271,
  "ledgerVersion": "1.0.0",
- "revision": 355
+ "revision": 356
 }
