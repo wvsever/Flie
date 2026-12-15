@@ -1090,6 +1090,531 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '8af39337c53c05698932216481f399f6ccda7f6ba92a62c0be2a700bf1e4afc9',
   },
   {
+    id: 'pc124-cao-2005-06-02-seniority-bonus-binding-royal-decree-2006-07-12',
+    title:
+      'Royal decree of 12 July 2006 making binding the PC 124 agreement of 2 June 2005 on the seniority bonus (75641/CO/124), Gazette of 18 September 2006 (numac 2006012256, excerpt: PDF pages 23 to 24)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2006/09/18_2.pdf#Page23',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '78419cdfb3347b92a5feea1b1c63a7f2609654cda920c5c1110a6c6792e4e163',
+      pages: '23-24',
+    },
+    ext: 'pdf',
+    sha256: '6c7cad5578658d6386aa715b48d321f8d14560553f41856e27852000f915a621',
+  },
+  {
+    id: 'pc124-cao-2005-06-24-subsistence-security-schemes-binding-royal-decree-2006-08-05',
+    title:
+      'Royal decree of 5 August 2006 making binding the PC 124 agreement of 24 June 2005 on subsistence security schemes (76252/CO/124), Gazette of 23 October 2006 (numac 2006202506, excerpt: PDF pages 24 to 27)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2006/10/23_1.pdf#Page24',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '76b49a8c062ae666bb6753fc70d22e176f2e7d5d78d75973a112f7b171e8d229',
+      pages: '24-27',
+    },
+    ext: 'pdf',
+    sha256: '6bf2be5399124ef3c22957b29b5e1eb058633ffea114208d2c94c9532b308dd1',
+  },
+  {
+    id: 'pc124-cao-2005-11-10-union-delegation-binding-royal-decree-2007-01-12',
+    title:
+      'Royal decree of 12 January 2007 making binding the PC 124 agreement of 10 November 2005 on the statute of the union delegation (77421/CO/124), Gazette of 16 February 2007 (numac 2007200043, excerpt: PDF pages 36 to 38)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2007/02/16_1.pdf#Page36',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: 'de45d8161d3fac94ee5915d8a71966596322851a31a1f2f0779f7a117631a4ea',
+      pages: '36-38',
+    },
+    ext: 'pdf',
+    sha256: '449e97302a99a5a82f1c99086f207a52238f4410226e09dac6fbe139a6bbb8cc',
+  },
+  {
+    id: 'pc124-cao-2006-02-09-fbz-contribution-binding-royal-decree-2006-08-05',
+    title:
+      'Royal decree of 5 August 2006 making binding the PC 124 agreement of 9 February 2006 setting the employer contribution to the subsistence security fund (78902/CO/124), Gazette of 18 September 2006 (numac 2006202463, excerpt: PDF pages 28 to 30)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2006/09/18_2.pdf#Page28',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '78419cdfb3347b92a5feea1b1c63a7f2609654cda920c5c1110a6c6792e4e163',
+      pages: '28-30',
+    },
+    ext: 'pdf',
+    sha256: '65e60b3284a39d94ac4312c14afa668404b63c241e9188d3953ff457ed6e5838',
+  },
+  {
+    id: 'pc124-cao-2006-11-16-pension-transition-binding-royal-decree-2008-06-02',
+    title:
+      'Royal decree of 2 June 2008 making binding the PC 124 agreement of 16 November 2006 on a transitional pension scheme (81511/CO/124), Gazette of 13 August 2008 (numac 2008012733, excerpt: PDF pages 113 to 117)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2008/08/13_1.pdf#Page113',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '769efcf60b07d6a78990ccba8ac60422e81705ba52039319eb05c560a7a9b425',
+      pages: '113-117',
+    },
+    ext: 'pdf',
+    sha256: '90f473edfdf4d08ce7bbbc38e592f41b165d9014258f07891da2a03a71217709',
+  },
+  {
+    id: 'pc124-cao-2006-11-16-pension-fund-founding-binding-royal-decree-2007-06-13',
+    title:
+      'Royal decree of 13 June 2007 making binding the PC 124 agreement of 16 November 2006 founding the subsistence security fund for the supplementary pensions of construction workers (81548/CO/124), Gazette of 9 July 2007 (numac 2007201947, excerpt: PDF pages 37 to 40)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2007/07/09_1.pdf#Page37',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: 'c1b0b0a1e96631a44e8a459445ec5cbe07b56a43b4f4c0e2ae52571ce1f63949',
+      pages: '37-40',
+    },
+    ext: 'pdf',
+    sha256: '7c9d75f8af4ee4553a399cce98ef3ce34c5a26d254b8edbf33e84212f49e1bfc',
+  },
+  {
+    id: 'pc124-cao-2006-11-16-sector-pension-scheme-binding-royal-decree-2009-03-09',
+    title:
+      'Royal decree of 9 March 2009 making binding the PC 124 agreement of 16 November 2006 introducing a social sector pension scheme (81550/CO/124), Gazette of 17 April 2009 (numac 2009012101, excerpt: PDF pages 11 to 38)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2009/04/17_2.pdf#Page11',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '322f1fb9b139ed8a1f90dbeb65704677dd956b906ca7cbc25b41cd2dcb4818e8',
+      pages: '11-38',
+    },
+    ext: 'pdf',
+    sha256: '3e9a15b6c0c1b72e31580e67ce78643c0b5814bb5852b86e6c17ecbef45f4427',
+  },
+  {
+    id: 'pc124-cao-2007-06-21-union-delegation-binding-royal-decree-2008-03-17',
+    title:
+      'Royal decree of 17 March 2008 making binding the PC 124 agreement of 21 June 2007 on the statute of the union delegation (85053/CO/124), Gazette of 25 April 2008 (numac 2008012402, excerpt: PDF pages 26 to 27)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2008/04/25_2.pdf#Page26',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '820d1bede16b3e6730acf55d7ca025e1104375d2f3bc0ddbcc4ef7cfd2bdb64e',
+      pages: '26-27',
+    },
+    ext: 'pdf',
+    sha256: '4125946c23f76245b020e7c813ba9ae0f16a1118a962bb0d38aa64f026c8bcd0',
+  },
+  {
+    id: 'pc124-cao-2008-04-10-new-year-christmas-pay-binding-royal-decree-2008-10-24',
+    title:
+      'Royal decree of 24 October 2008 making binding the PC 124 agreement of 10 April 2008 paying the wage for the public holidays of 1 January and Christmas (87941/CO/124), Gazette of 28 January 2009 (numac 2008013486, excerpt: PDF pages 28)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2009/01/28_2.pdf#Page28',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: 'c42f0d827b36cabd3b45f6c5773e781ae0a96390555349f934a3b51ba64f9061',
+      pages: '28',
+    },
+    ext: 'pdf',
+    sha256: 'e06d2a5af351d862d34a3df716ada19fe93228ea180bff9a33220593284319cb',
+  },
+  {
+    id: 'pc124-cao-2009-05-14-part-time-compulsory-education-pay-binding-royal-decree-2010-04-28',
+    title:
+      'Royal decree of 28 April 2010 making binding the PC 124 agreement of 14 May 2009 on the pay of workers under part-time compulsory education (93292/CO/124), Gazette of 16 June 2010 (numac 2010012126, excerpt: PDF pages 40 to 41)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2010/06/16_1.pdf#Page40',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '22bfa9044aba40e0f620eed9bf303d2353672ed8d2deedc0e6fd33a989b2df43',
+      pages: '40-41',
+    },
+    ext: 'pdf',
+    sha256: 'cea074139bed8f41fca4b394bed44fe9200ffa4509829ca6d33bb61c6d4f39ca',
+  },
+  {
+    id: 'pc124-cao-2009-05-14-work-clothes-cleaning-binding-royal-decree-2010-04-19',
+    title:
+      'Royal decree of 19 April 2010 making binding the PC 124 agreement of 14 May 2009 on cleaning and maintenance of work clothes (93293/CO/124), Gazette of 7 July 2010 (numac 2010201964, excerpt: PDF pages 25 to 26)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2010/07/07_2.pdf#Page25',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '3e87e0aafa6b49dbcef99e2bfbb7b52ab11baac855d29a383d40f55f9f313b4b',
+      pages: '25-26',
+    },
+    ext: 'pdf',
+    sha256: '2016d945ddc8c7dc7fe6d8654b1ff700111d625219d6eb9d2f7d9422ff8bb968',
+  },
+  {
+    id: 'pc124-cao-2009-05-14-sector-pension-scheme-amendment-binding-royal-decree-2010-04-28',
+    title:
+      'Royal decree of 28 April 2010 making binding the PC 124 agreement of 14 May 2009 amending the social sector pension scheme of 16 November 2006 (81511/CO/124) (93300/CO/124), Gazette of 29 July 2010 (numac 2010202163, excerpt: PDF pages 8 to 9)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2010/07/29_2.pdf#Page8',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '769efcf60b07d6a78990ccba8ac60422e81705ba52039319eb05c560a7a9b425',
+      pages: '8-9',
+    },
+    ext: 'pdf',
+    sha256: '90f473edfdf4d08ce7bbbc38e592f41b165d9014258f07891da2a03a71217709',
+  },
+  {
+    id: 'pc124-cao-2009-11-06-union-delegation-binding-royal-decree-2010-06-13',
+    title:
+      'Royal decree of 13 June 2010 making binding the PC 124 agreement of 6 November 2009 on the statute of the union delegation (96382/CO/124), Gazette of 26 August 2010 (numac 2010202883, excerpt: PDF pages 9 to 10)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2010/08/26_1.pdf#Page9',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: 'd0aecfd733523237929b6fa35710af940ba9ed331ecf749c66362470176ce2bf',
+      pages: '9-10',
+    },
+    ext: 'pdf',
+    sha256: 'cf6f1aa3877645a623acf133d0d024296b21cc2cab403126650892761095c823',
+  },
+  {
+    id: 'pc124-cao-2009-12-03-sector-pension-scheme-binding-royal-decree-2010-12-06',
+    title:
+      'Royal decree of 6 December 2010 making binding the PC 124 agreement of 3 December 2009 on the social sector pension scheme (97008/CO/124), Gazette of 23 December 2010 (numac 2010012332, excerpt: PDF pages 45 to 66)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2010/12/23_1.pdf#Page45',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '71544b89b8034a6052742dd38bdb26cf7d3a2c842b356a6df0927a97b75b777e',
+      pages: '45-66',
+    },
+    ext: 'pdf',
+    sha256: '7282136ab28bf3a57e823f134e741689e9fac974a122c2f06f458fb25eb5faef',
+  },
+  {
+    id: 'pc124-cao-2009-12-17-medical-plan-binding-royal-decree-2010-07-09',
+    title:
+      'Royal decree of 9 July 2010 making binding the PC 124 agreement of 17 December 2009 on the medical plan (97027/CO/124), Gazette of 1 September 2010 (numac 2010203466, excerpt: PDF pages 2 to 4)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2010/09/01_2.pdf#Page2',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '69717bd655d52975821b6376795e85debbd2a061642cd4d07ab703e9af7eb205',
+      pages: '2-4',
+    },
+    ext: 'pdf',
+    sha256: 'a2087eaf2b17ecfc42eba784f34dd50d2c740a00099e10045f38c1aaf6550574',
+  },
+  {
+    id: 'pc124-cao-2010-01-21-fbz-contribution-binding-royal-decree-2010-07-30',
+    title:
+      'Royal decree of 30 July 2010 making binding the PC 124 agreement of 21 January 2010 setting the employer contribution to the subsistence security fund (98659/CO/124), Gazette of 7 October 2010 (numac 2010203904, excerpt: PDF pages 28 to 29)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2010/10/07_2.pdf#Page28',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '8e47c9f26674bd6c648f7374d5ac1dbbb779426335d3a727ef39eb776270287a',
+      pages: '28-29',
+    },
+    ext: 'pdf',
+    sha256: '2cada88888a16db48f0168c1ce36e8f5e0e9d5cbc081d69552edeb5fa21214f9',
+  },
+  {
+    id: 'pc124-cao-2010-11-18-hospitalisation-insurance-binding-royal-decree-2011-06-19',
+    title:
+      'Royal decree of 19 June 2011 making binding the PC 124 agreement of 18 November 2010 on hospitalisation insurance (102745/CO/124), Gazette of 11 August 2011 (numac 2011012037, excerpt: PDF pages 51 to 61)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2011/08/11_1.pdf#Page51',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: 'eb24a2c17751bba7ac0906e9ab81d02429c5ad3425c1bd91452f99b19b2f69aa',
+      pages: '51-61',
+    },
+    ext: 'pdf',
+    sha256: '6af5d48c87a8c8f463bc24a312769945a03aea96644541da6d247e232bf7047a',
+  },
+  {
+    id: 'pc124-cao-2010-11-18-medical-plan-binding-royal-decree-2011-06-20',
+    title:
+      'Royal decree of 20 June 2011 making binding the PC 124 agreement of 18 November 2010 on the medical plan (102843/CO/124), Gazette of 4 August 2011 (numac 2011202730, excerpt: PDF pages 21 to 22)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2011/08/04_1.pdf#Page21',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '41ed36c64748317ef9a3b7fd5b88699da20177f9b3c1b2f9eb42f836db97e924',
+      pages: '21-22',
+    },
+    ext: 'pdf',
+    sha256: 'ad08c8d4dba81410fa6bf116924d4ec9e1162b2aa2cbe5bdb908451c86115413',
+  },
+  {
+    id: 'pc124-cao-2011-07-01-working-time-organisation-binding-royal-decree-2012-10-10',
+    title:
+      'Royal decree of 10 October 2012 making binding the PC 124 agreement of 1 July 2011 on the organisation of working time (104948/CO/124), Gazette of 13 November 2012 (numac 2012205614, excerpt: PDF pages 35 to 37)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2012/11/13_1.pdf#Page35',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: 'faebbf607ba41df6113930bce0a9ca1b5f7bc95b9248af7395da4c00ae190705',
+      pages: '35-37',
+    },
+    ext: 'pdf',
+    sha256: 'f05685c301325f3a7a33b88fe3f380e59b0df2103c72a180ff0b021b950e6d11',
+  },
+  {
+    id: 'pc124-cao-2011-08-18-sector-pension-scheme-amendment-binding-royal-decree-2012-03-13',
+    title:
+      'Royal decree of 13 March 2012 making binding the PC 124 agreement of 18 August 2011 amending the agreement of 16 November 2006 introducing a social sector pension scheme (105880/CO/124), Gazette of 4 July 2012 (numac 2012012005, excerpt: PDF pages 28 to 30)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2012/07/04_1.pdf#Page28',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '83824fc69319e3a0830e5539a459bb23d886716115da88e56975097f6763b8f0',
+      pages: '28-30',
+    },
+    ext: 'pdf',
+    sha256: '610c40cc30dea9acff92d3a81988c04671a8aeb28b26f5e4f6bf5de0a948a813',
+  },
+  {
+    id: 'pc124-cao-2012-04-12-hospitalisation-insurance-binding-royal-decree-2013-06-10',
+    title:
+      'Royal decree of 10 June 2013 making binding the PC 124 agreement of 12 April 2012 on hospitalisation insurance (110876/CO/124), Gazette of 9 October 2013 (numac 2013012189, excerpt: PDF pages 25 to 34)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2013/10/09_1.pdf#Page25',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '231f218a150c105726b1f9898d01e83fd5dd1120a40c2a36c86780dd7b542c46',
+      pages: '25-34',
+    },
+    ext: 'pdf',
+    sha256: 'f3440cf0fac96241da46576129112e026b27458ca39f9a99aba3509ee063b0a5',
+  },
+  {
+    id: 'pc124-cao-2013-06-13-dredging-seafarers-binding-royal-decree-2014-02-21',
+    title:
+      'Royal decree of 21 February 2014 making binding the PC 124 agreement of 13 June 2013 on setting, under the Maritime Labour Convention of 23 February 2006, additional rules for open-ended contracts of seafarers on seagoing ships (116028/CO/124), Gazette of 5 August 2014 (numac 2014012001, excerpt: PDF pages 33 to 41)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2014/08/05_1.pdf#Page33',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '078c5dd401fb84eb20746608334aaa32013a266b81660156bb4ab71710efb36a',
+      pages: '33-41',
+    },
+    ext: 'pdf',
+    sha256: '399d6156825c88bf6ef9c767300620c5d695eb15780d188c205daa3f3d4662a4',
+  },
+  {
+    id: 'pc124-cao-2014-04-17-pension-regulation-art-6-4-binding-royal-decree-2015-01-08',
+    title:
+      'Royal decree of 8 January 2015 making binding the PC 124 agreement of 17 April 2014 amending art. 6.4 of the pension regulation (122094/CO/124), Gazette of 18 February 2015 (numac 2015012003, excerpt: PDF pages 109 to 111)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2015/02/18_2.pdf#Page109',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: 'b77ee4f12d05d94f16b5091a65e93f55e8978add641e63b9f7646a91a2310aa9',
+      pages: '109-111',
+    },
+    ext: 'pdf',
+    sha256: 'f780d6fefff2adcf6c139a5e931c9aeafdfcd4c07954c829340de171a7186451',
+  },
+  {
+    id: 'pc124-cao-2015-12-10-time-credit-binding-royal-decree-2017-01-08',
+    title:
+      'Royal decree of 8 January 2017 making binding the PC 124 agreement of 10 December 2015 on time credit (132264/CO/124), Gazette of 20 February 2017 (numac 2016205433, excerpt: PDF pages 106 to 107)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2017/02/20_2.pdf#Page106',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '1ed70fe058eff773b17ba82723d7c550e4576f53e928af12283b39490681f164',
+      pages: '106-107',
+    },
+    ext: 'pdf',
+    sha256: '306f9ea46a47afd743eb924cf6c1656d86d55d597226c00b7fbb251288d10b84',
+  },
+  {
+    id: 'pc124-cao-2015-12-10-pension-solidarity-regulations-coordination-binding-royal-decree-2017-03-07',
+    title:
+      'Royal decree of 7 March 2017 making binding the PC 124 agreement of 10 December 2015 amending and coordinating the pension and solidarity regulations (132267/CO/124), Gazette of 28 March 2017 (numac 2016012294, excerpt: PDF pages 8 to 31)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2017/03/28_1.pdf#Page8',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '8bc4657e5975f043c77393880df881c2650c79a39fa37f7a516e0bb91de60a83',
+      pages: '8-31',
+    },
+    ext: 'pdf',
+    sha256: '82b55ffe348bc6a8efab2879e0853977d171387bbcf20142bb0c18c3e7556b64',
+  },
+  {
+    id: 'pc124-cao-2016-06-30-pension-transition-binding-royal-decree-2017-08-11',
+    title:
+      'Royal decree of 11 August 2017 making binding the PC 124 agreement of 30 June 2016 on a transitional pension scheme (134502/CO/124), Gazette of 7 September 2017 (numac 2017200630, excerpt: PDF pages 37 to 38)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2017/09/07_1.pdf#Page37',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '608da29bb50c8abeecc5c5c1e6a5377e18c4b33372571b90237a94b7842d9cf5',
+      pages: '37-38',
+    },
+    ext: 'pdf',
+    sha256: 'ee2dac564024b90de423243ecf311370f4c5efd5ad8bd776ede41248e8d9e207',
+  },
+  {
+    id: 'pc124-cao-2016-06-30-fbz-lump-sum-contribution-binding-royal-decree-2017-02-16',
+    title:
+      'Royal decree of 16 February 2017 making binding the PC 124 agreement of 30 June 2016 setting the lump-sum employer contribution to the subsistence security fund and its quarterly amount (134505/CO/124), Gazette of 21 March 2017 (numac 2017010215, excerpt: PDF pages 31 to 32)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2017/03/21_1.pdf#Page31',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '8699b6ab795414f473c2cd433b0165bb235521625468ed94dbdf16e810a589b4',
+      pages: '31-32',
+    },
+    ext: 'pdf',
+    sha256: '2c58b676042e22480cfecb2933f3eea8c7c4b05eeb608489978d37665d4f6599',
+  },
+  {
+    id: 'pc124-cao-2017-06-29-sector-pension-scheme-binding-royal-decree-2018-05-15',
+    title:
+      'Royal decree of 15 May 2018 making binding the PC 124 agreement of 29 June 2017 on the social sector pension scheme (140767/CO/124), Gazette of 6 June 2018 (numac 2018010927, excerpt: PDF pages 10 to 32)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2018/06/06_1.pdf#Page10',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '33efa6b4a49c5e53ffc4f238557dd11a61f31b8512162e24107149512a97cf30',
+      pages: '10-32',
+    },
+    ext: 'pdf',
+    sha256: 'fddf740ffbb028e7e0b3eb25685df8262c568a0b69b93f77a0fe8b30ea8a5019',
+  },
+  {
+    id: 'pc124-cao-2017-10-12-fbz-quarterly-contribution-amendment-binding-royal-decree-2018-06-27',
+    title:
+      'Royal decree of 27 June 2018 making binding the PC 124 agreement of 12 October 2017 amending the agreement of 3 June 2004 setting the quarterly lump-sum contribution to the subsistence security fund (142822/CO/124), Gazette of 27 July 2018 (numac 2018011541, excerpt: PDF pages 82 to 84)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2018/07/27_1.pdf#Page82',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '554f33badd6ce2c61c7d218de6acd3f750cc8a5eb417cf5e0a1bb0096bc6d6d8',
+      pages: '82-84',
+    },
+    ext: 'pdf',
+    sha256: '370eee73c67282b9e6987fd6d479fa0d66778c2daf913c99cf2c4d825e66b3f0',
+  },
+  {
+    id: 'pc124-cao-2018-04-12-sector-pension-scheme-amendment-binding-royal-decree-2018-08-17',
+    title:
+      'Royal decree of 17 August 2018 making binding the PC 124 agreement of 12 April 2018 amending the sector pension scheme (146012/CO/124), Gazette of 5 September 2018 (numac 2018203633, excerpt: PDF pages 122 to 123)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2018/09/05_1.pdf#Page122',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: 'c907bb5e0897e2c7e6e0333a37d043d75f0286e4bfa26d7e060c5b219770f915',
+      pages: '122-123',
+    },
+    ext: 'pdf',
+    sha256: 'a8749f81a7ab157ad578000f6871879b4bf92621da892f94802ce34fdcdfe89a',
+  },
+  {
+    id: 'pc124-cao-2019-02-14-sector-pension-scheme-binding-royal-decree-2019-08-17',
+    title:
+      'Royal decree of 17 August 2019 making binding the PC 124 agreement of 14 February 2019 on the social sector pension scheme (151100/CO/124), Gazette of 6 September 2019 (numac 2019012657, excerpt: PDF pages 97 to 125)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2019/09/06_1.pdf#Page97',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '7335862ec8b1afcf9a730c08313dd54064dc1a30c4661e356664cc231697b4a9',
+      pages: '97-125',
+    },
+    ext: 'pdf',
+    sha256: 'aabc85ea1c8acde8498cf6e24e640df573d3355759c1f1d8da0e3393f2d11f34',
+  },
+  {
+    id: 'pc124-cao-2019-09-30-driver-code-95-training-costs-binding-royal-decree-2020-03-06',
+    title:
+      'Royal decree of 6 March 2020 making binding the PC 124 agreement of 30 September 2019 on various working conditions (costs of the code 95 professional competence training of drivers) (155211/CO/124), Gazette of 13 May 2020 (numac 2020200812, excerpt: PDF pages 88 to 89)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2020/05/13_1.pdf#Page88',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '92d21e58f0993d9a22f3c83880ea211e374cd05792377ec2719e2eade9c8479f',
+      pages: '88-89',
+    },
+    ext: 'pdf',
+    sha256: '2faac225122dc3d834945823c47912ca090ba04dd40fe415bb50334e6b52d8a6',
+  },
+  {
+    id: 'pc124-cao-2019-09-30-union-premium-binding-royal-decree-2020-07-08',
+    title:
+      'Royal decree of 8 July 2020 making binding the PC 124 agreement of 30 September 2019 on the social benefit of the union premium (155212/CO/124), Gazette of 10 August 2020 (numac 2020202666, excerpt: PDF pages 64 to 66)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2020/08/10_1.pdf#Page64',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '4c296b057d9f6231d73b83e02665fa7fa15687d1440ddabff451f474bd83a2e2',
+      pages: '64-66',
+    },
+    ext: 'pdf',
+    sha256: 'fe189a235c09a7a455b72f6f86b4890115f923f9423649ae70dc3a069b4a20a3',
+  },
+  {
+    id: 'pc124-cao-2020-12-10-solidarity-regulation-amendment-binding-royal-decree-2021-04-18',
+    title:
+      'Royal decree of 18 April 2021 making binding the PC 124 agreement of 10 December 2020 amending the solidarity regulation of the social sector pension scheme (162701/CO/124), Gazette of 10 May 2021 (numac 2021201369, excerpt: PDF pages 44 to 46)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2021/05/10_1.pdf#Page44',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: '59b398fa25b2194d8abb4f593b2fc9e967e02b00cc5d5de9cc4212321d4e4977',
+      pages: '44-46',
+    },
+    ext: 'pdf',
+    sha256: 'f3331a0cd98eb08ff33f4ab98681ba7cf83180ef5881e24ec93ffe303260ebf3',
+  },
+  {
+    id: 'pc124-cao-2021-12-16-maternity-protection-constructiv-allowance-binding-royal-decree-2022-10-14',
+    title:
+      'Royal decree of 14 October 2022 making binding the PC 124 agreement of 16 December 2021 on the Constructiv allowance during suspension of the contract for maternity protection (170938/CO/124), Gazette of 6 March 2023 (numac 2022204968, excerpt: PDF pages 24 to 25)',
+    url: 'https://www.ejustice.just.fgov.be/mopdf/2023/03/06_1.pdf#Page24',
+    how: 'browser',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    excerptOf: {
+      originalSha256: 'ab479f58df42242037dccc95acfff19058d8b86ab2cfc1eb38fd188f73492de9',
+      pages: '24-25',
+    },
+    ext: 'pdf',
+    sha256: 'c65f75e0a7444f6f22d2b45d0b365eeb1dc4ce2573ef8c9f6efb35b1f1e81388',
+  },
+  {
     id: 'pc124-cao-2010-01-21-fbz-contribution',
     title:
       'PC 124 collective agreement of 21 January 2010 setting the employer contribution to the subsistence security fund (98659/CO/124)',
