@@ -964,6 +964,38 @@ class RejectedRemediationRoutingTests(unittest.TestCase):
         self.assertEqual(args[0], before)
         self.assertEqual(plan, improvement.remediation_plan(*args))
 
+    def test_future_domain_gap_does_not_block_independent_construction_correction(self):
+        from legalfactory import improvement, quality, queue
+        for scope in ("future", "core", "construction", "unread", "finding"):
+            with self.subTest(scope=scope):
+                args = self.make()
+                snap, package, selected, projection, inv, read, ledger, now = args
+                q = projection["records"][0]["assessments"][0]
+                files = read.__self__
+                a = files.pop(quality.ASSESSMENTS + "/" + q["id"] + ".json")
+                result = files[q["resultReference"]]
+                item = result["items"][0]
+                a["productRelevance"]["future-domain"] = {"missingSources": ["future-text"]}
+                if scope == "core":
+                    a["dimensions"]["correctness"] = {"missingSources": ["future-text"]}
+                elif scope == "construction":
+                    a["productRelevance"]["construction"] = {"missingSources": ["future-text"]}
+                elif scope == "unread":
+                    item["unreadSources"] = ["future-text"]
+                elif scope == "finding":
+                    item["findings"][0]["missingSource"] = "future-text"
+                a["resultSha256"] = queue.sha(result)
+                q["id"] = quality.assessment_id(a)
+                files[quality.ASSESSMENTS + "/" + q["id"] + ".json"] = a
+                plan = improvement.remediation_plan(*args)
+                row = plan["items"][0]
+                self.assertEqual(row["route"], "IMPROVE" if scope == "future" else "RECHECK")
+                self.assertEqual(row["findings"][0]["remediationEligible"], scope == "future")
+                self.assertEqual(bool(plan["packages"]), scope == "future")
+                self.assertTrue(all(b["requiresIndependentReview"] for b in row["sourceBlockers"]))
+                self.assertEqual(all(b["blocksConstructionCorrection"] for b in row["sourceBlockers"]),
+                                 scope != "future")
+
     def test_refuses_stale_conflicting_scope_only_missing_source_and_claims(self):
         from legalfactory import improvement
         for defect in ("stale", "conflict", "scope", "missing", "claim", "unassessed", "blocked", "scope_finding"):

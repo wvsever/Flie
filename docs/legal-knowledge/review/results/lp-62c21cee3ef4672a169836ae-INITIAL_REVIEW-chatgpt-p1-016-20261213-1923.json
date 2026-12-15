@@ -1,0 +1,612 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-62c21cee3ef4672a169836ae",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-016-20261213-1923"
+  },
+  "baseCommit": "8da8cd48f789a3f94de96878d848e68a34592b8f",
+  "startedAt": "2026-12-15T13:55:17Z",
+  "completedAt": "2026-12-15T14:00:43.754Z",
+  "assigned": [
+    "lk-0b160003-b110-4e16-8016-00000000529d",
+    "lk-0b160003-b110-4e16-8016-0000000052ea",
+    "lk-0b160003-b110-4e16-8016-000000005346",
+    "lk-0caf2eab-46d3-4e71-bff6-b34cd0dce7bb",
+    "lk-0cbb4de1-3aa6-4587-ae79-2a30bc886502",
+    "lk-101b714a-cc72-4ae3-836a-5bd982212da1",
+    "lk-216b9f11-c8db-4eb8-912f-dafcb32d8c64",
+    "lk-2343e65a-b31d-4681-ba68-d53355eeef30",
+    "lk-2866505c-373e-4eeb-8f3c-fca2c20b572a",
+    "lk-2cae53a1-2916-4255-b7c3-27f0249fe348"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-00000000529d",
+      "inputSha256": "16c6ae944306b53b6a64f29411b4e3cfd8e69a2740d008b7e639df8459c4ab8d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Art. 174bis §7 sets the maximum from dossier closure, not processing or handling generally. Its register exception refers specifically to the art. 5 §1 register maintained by OVAM, not every soil-data file held by the Flemish Government.",
+          "proposedCorrection": "Say dossier closure; preserve both ceilings and scope the exception to the art. 5 §1 register for the duration of its statutory task. Cite art. 5 §1 and distinguish purpose-specific controller roles and GDPR storage limitation.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c8be7638ee59ce44ecbdb628",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41d3e33e8faad16a3d971093",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-486b62f5fbd3a4617881197f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-97e356c581d8b16eb736c282",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c870695c216e9a8f05b3be6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chains not exhaustively examined; current official Codex consolidation and archived target text/context read. Complete implementing rules and case-specific applicability remain unverified where indicated."
+      ],
+      "notes": "Both periods and the register exception match the consolidated text. Negative example: an ordinary administrative appeal file is not the land register merely because it concerns land. The actual applicable limitation period and necessary retention are case-specific; no universal contractor retention rule.",
+      "attestation": {
+        "propositionSha256": "16c6ae944306b53b6a64f29411b4e3cfd8e69a2740d008b7e639df8459c4ab8d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-0000000052ea",
+      "inputSha256": "4c20dde3e92250c76844cfc31d060cf558ac03573decaadbc1e976fb8f6b8992",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "The period is correct but 'paragraph 2 work' is not anchored to an article or explained. Art. 174quater §§1–2 cover the expert as controller for five specified functions, not all of the expert's business records.",
+          "proposedCorrection": "Anchor the trigger in art. 174quater §2 and specify the five purposes (investigations/reports, remediation projects, follow-up, soil measures, material use/traceability). Preserve maximum rather than minimum retention and GDPR necessity.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c0f48091c372d35699b337af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-951d4e895821464fccfa67ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0fb903629bfe6b446f64a6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e2132b40a68232cb568bd73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-89e170dd8bbc5379583d31c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b93c3cc6b6d29eba36901813",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chains not exhaustively examined; current official Codex consolidation and archived target text/context read. Complete implementing rules and case-specific applicability remain unverified where indicated."
+      ],
+      "notes": "Current Codex from 20 August 2026 matches archive. Ordinary staff payroll is not governed by this soil-purpose retention rule; the termination trigger is the relevant statutory work, not a customer's contract date.",
+      "attestation": {
+        "propositionSha256": "4c20dde3e92250c76844cfc31d060cf558ac03573decaadbc1e976fb8f6b8992",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-000000005346",
+      "inputSha256": "e952c4f8cc409c649d8a5fea1abb3eadbb4c8f5efe7494478dc44650d382c941",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Title 'recognized soil organization' can conflate title III chapter XIII section II organizations with recognized remediation organizations under art. 95, which now have their own controller rule in art. 174septies. The action does not identify the processing purposes under art. 174quinquies §2.",
+          "proposedCorrection": "Identify the chapter XIII section II organizations by art. 139 categories and the §2 material-use and traceability/art. 138 §1 purposes. Distinguish art. 95 bodies and their separate statutory regime; preserve both maximum periods.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-99e259364e287a571dcfece9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65932e48a1ab600a0e08cd65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6c60fe1277c1710464181b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea1a58badfaa4f98e8fc4c87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78c424dada467c41a117b496",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a193f828e9cfdf7050d7f61b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a385de98be01e3602c599bc4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chains not exhaustively examined; current official Codex consolidation and archived target text/context read. Complete implementing rules and case-specific applicability remain unverified where indicated."
+      ],
+      "notes": "Article 174quinquies applies to specific soil-material organizations (management, temporary storage, cleaning and dredged-material storage/treatment). A recognized art. 95 remediation organization is not automatically one of these. No blanket retention rule for all construction firms.",
+      "attestation": {
+        "propositionSha256": "e952c4f8cc409c649d8a5fea1abb3eadbb4c8f5efe7494478dc44650d382c941",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0caf2eab-46d3-4e71-bff6-b34cd0dce7bb",
+      "inputSha256": "19247e89011cff1e673123dbb9566aae75fb3731ac9281bca35160cc48f36920",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The additional claim that another person may undertake the investigation is unsupported by e1 (art. 124 §1 only). It is legally supported by §2 but the record conflates the manager's obligation with the other person's permission.",
+          "proposedCorrection": "Add exact art. 124 §2 quotation and distinguish permitted other investigator from the designated manager's duty; link art. 125 §3 expert supervision and separate VLAREBO art. 153 report submission requirement if covering the process. Do not infer every waterbed is designated or that voluntary third-party action transfers all obligations.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e4ae794f5db6c5d9d931cb9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22d069a8d846f4560aca6038",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1596746b4161642e8d251c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9df840ba966de46fe96af0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-472561104d8a5a07286a7248",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chains not exhaustively examined; current official Codex consolidation and archived target text/context read. Complete implementing rules and case-specific applicability remain unverified where indicated."
+      ],
+      "notes": "Current Codex art. 124 confirms both paragraphs. VLAREBO art. 153 requires the report of a §1 investigation within 30 days after conclusion; do not confuse this with the designation-specific investigation period. Actual designation and deadline for a particular waterbed not established.",
+      "attestation": {
+        "propositionSha256": "19247e89011cff1e673123dbb9566aae75fb3731ac9281bca35160cc48f36920",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-0cbb4de1-3aa6-4587-ae79-2a30bc886502",
+      "inputSha256": "87f27da1b895fa452da23cd7067854ceedccef69ca87cb6e9040d40178db38bc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The title promises the governing regime and e2 expressly supports the inverse branch, but the action says to check the full article instead. It omits the exclusive new-contamination regime when the post-28 October 1995 portion predominates and omits the OVAM allocation determination context.",
+          "proposedCorrection": "Represent both exhaustive branches under art. 27 §2 and the dates, including equality governed exclusively by historical rules. Cite/link the §1 expert allocation and OVAM decision. Distinguish gemengde from vermengde contamination under arts. 27bis–ter.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bcb362d4612071d6ae150623",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d20fa8782c8bd5c6a173584",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bacf8683910d5749eca62bf4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16cb955802ca20b7ae2d7d5b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chains not exhaustively examined; current official Codex consolidation and archived target text/context read. Complete implementing rules and case-specific applicability remain unverified where indicated."
+      ],
+      "notes": "Current official art. 27 §2 matches archived future version 1429113 for the regime selection; unknown commencement of the future §1 appeal change does not alter this decision branch. A greater new portion does not receive historical rules simply because some contamination is old.",
+      "attestation": {
+        "propositionSha256": "87f27da1b895fa452da23cd7067854ceedccef69ca87cb6e9040d40178db38bc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-101b714a-cc72-4ae3-836a-5bd982212da1",
+      "inputSha256": "fcfe873d99c9a220a117f17b5ebe640dbd817f4a2021d4e657d3318a44a1412d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The marginal-review statement is supported by art. 155 §1 second paragraph but not by e1's quoted first paragraph. 'OVAM expert decisions' is broader than the statutory exception for the parts of designation/exemption decisions in which OVAM acted as soil expert. The appellate actor deciding is the Flemish Government, not the appellant.",
+          "proposedCorrection": "Add exact second paragraph evidence; identify Government as decision-maker, marginal review of other decisions or relevant parts, and the limited full-review rule. Link art. 153 appeal scope and non-suspensive character, record future repeal with commencement unknown.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77e160a1c0cd4549bcb8e9b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chains not exhaustively examined; current official Codex consolidation and archived target text/context read. Complete implementing rules and case-specific applicability remain unverified where indicated."
+      ],
+      "notes": "Current Codex version 20 August 2026 verified, including §1 second paragraph. Archived future versions 1429133–35 repeal the procedure at a date to be determined. Do not activate that repeal prematurely. No full appeal of every OVAM decision.",
+      "attestation": {
+        "propositionSha256": "fcfe873d99c9a220a117f17b5ebe640dbd817f4a2021d4e657d3318a44a1412d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-216b9f11-c8db-4eb8-912f-dafcb32d8c64",
+      "inputSha256": "32ddcedf410229aabbdf2066ab0738cc5382395ed923fb722c2c0f17f73aaf15",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 97 §1 transfers only the descriptive investigation/remediation duty for contamination covered by the agreement and expressly provides that the duty returns when the agreement terminates. The current action omits both effects and can be read as a permanent general transfer.",
+          "proposedCorrection": "State scope of covered contamination, actual transfer of duty and return on termination. Retain the activity-specific recognized art. 95 organization and government agreement conditions. Distinguish voluntary art. 92 engagement and §2 approved annual programme; do not infer transfer of all civil liability or costs.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b7dee78342a150a7d160f838",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53e6c903270f6ba36db6b2ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-39b0036224c24fe3e46cd17d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80638c0ad6d665e656ee5b73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a297a3e25d6df069cf4b0f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d666803d2d24c4f6dc8d369",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chains not exhaustively examined; current official Codex consolidation and archived target text/context read. Complete implementing rules and case-specific applicability remain unverified where indicated."
+      ],
+      "notes": "Current art. 97 confirms return of duty on termination and scope of agreement. A contract with an ordinary remediation contractor is not the statutory transfer. Actual organization recognition, activity and current implementing contract terms need case-specific verification.",
+      "attestation": {
+        "propositionSha256": "32ddcedf410229aabbdf2066ab0738cc5382395ed923fb722c2c0f17f73aaf15",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2343e65a-b31d-4681-ba68-d53355eeef30",
+      "inputSha256": "1f5444d5f89c0cd60d48300049e72c4ee0cd7a4245b41f08c76dfbde496f27c1",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The current allocation and interested-person appeal claim is accurate, but archived future art. 27 version 1429113 removes the explicit appeal sentence and future arts. 153–155 are repealed, with commencement determined by Government. Current art. 153 specifies non-suspensive appeal.",
+          "proposedCorrection": "Record current and future texts separately, add current art. 153–155 reference and unknown commencement. Do not present future repeal as in force or infer no alternative review exists.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d20fa8782c8bd5c6a173584",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcb362d4612071d6ae150623",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79fe547ed71c75817acf51e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ee692fe745af6021a41f48ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chains not exhaustively examined; current official Codex consolidation and archived target text/context read. Complete implementing rules and case-specific applicability remain unverified where indicated."
+      ],
+      "notes": "Official current consolidation preserves the appeal. Allocation is expert's reasonable most accurate split, followed by OVAM decision on reasoned report, not an automatic assessment by owner or contractor. Future amendment commencement remains undetermined.",
+      "attestation": {
+        "propositionSha256": "1f5444d5f89c0cd60d48300049e72c4ee0cd7a4245b41f08c76dfbde496f27c1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2866505c-373e-4eeb-8f3c-fca2c20b572a",
+      "inputSha256": "a19369bd6a4d52954bb4b52736d0d823418a5dfe5b9098055cc191987098c4a3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "Art. 140 §2 e2 expressly allows Government to determine that art. 141 does not apply when derogating from the art. 138 implementing regime. The action omits this consequence and optional prospective after-use from e1. Art. 141 otherwise triggers a site investigation by OVAM.",
+          "proposedCorrection": "Add conditional art. 141 disapplication as an additional discretionary decision, not an automatic result of designation or derogation. Distinguish OVAM designation §1, Government §2 and optional after-use. Cite art. 141 default and site-decision deadline.",
+          "evidenceIds": ["e1", "e2"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ea7c1ab433fc8f6b0b2ad8c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-826913472e6f9978d714cb7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78c424dada467c41a117b496",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e534a73a551ea978e1634366",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f8f74d669008e2c67ae80ac",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chains not exhaustively examined; current official Codex consolidation and archived target text/context read. Complete implementing rules and case-specific applicability remain unverified where indicated."
+      ],
+      "notes": "Current Codex arts. 140–141 match archived wording. Mere designation does not abolish the investigation; explicit Government determination in the §2 derogation context is required. Actual site-specific decision and derogations not verified.",
+      "attestation": {
+        "propositionSha256": "a19369bd6a4d52954bb4b52736d0d823418a5dfe5b9098055cc191987098c4a3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    },
+    {
+      "propositionId": "lk-2cae53a1-2916-4255-b7c3-27f0249fe348",
+      "inputSha256": "7ddc46b61f8ec35ee17eadddd69ea9a78000e223299b0d8ff9e91eebc0be3c2f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Art. 82quater's cross-reference to art. 82ter is the decisive eligibility condition: the recognized Fund must have declared a title III cooperation-agreement intervention application admissible and complete. Without explicit context, a tank leak alone may be taken to exempt ordinary remediation duties.",
+          "proposedCorrection": "Add arts. 82bis–ter evidence and explicit acceptance gate. Preserve exact exclusions of art. 9 §§2–4 and art. 19 only when special procedure is followed. Note art. 82quinquies distinguishes permit-requiring decisions by OVAM from other decisions by Fund; do not infer blanket permit exemption.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-db7e0e4a2354de8ca182a79a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4178dc85b1f1addb25eeefc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2a64a2f990014f0aa8d22d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38afe03527504390fc5d4617",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd846d57ea767fb982582574",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-274a0d517be488b80925f489",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0aa21fcb5abc9e7848961a3a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette amendment chains not exhaustively examined; current official Codex consolidation and archived target text/context read. Complete implementing rules and case-specific applicability remain unverified where indicated."
+      ],
+      "notes": "Official art. 82ter–quinquies verified. An application merely submitted, not yet declared admissible and complete, does not establish special procedure eligibility. Full cooperation agreement and specific fund decision not independently verified; no universal tank-remediation exception.",
+      "attestation": {
+        "propositionSha256": "7ddc46b61f8ec35ee17eadddd69ea9a78000e223299b0d8ff9e91eebc0be3c2f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": true
+      }
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 8da8cd48f789a3f94de96878d848e68a34592b8f",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 11
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 8da8cd48f789a3f94de96878d848e68a34592b8f",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.4
+    },
+    {
+      "command": "remote validate.proposition fr-981a3d08-660a-4b79-9c73-c33d841b1407",
+      "kind": "SCHEMA",
+      "result": "PASS",
+      "detail": "10/10 schema evidence graph validation on 8da8cd48f789a3f94de96878d848e68a34592b8f; 46b4784bc9147c948d29c3d05542d2b46da4adb1e59bfc84a9ec27d29eac52b6"
+    }
+  ]
+}

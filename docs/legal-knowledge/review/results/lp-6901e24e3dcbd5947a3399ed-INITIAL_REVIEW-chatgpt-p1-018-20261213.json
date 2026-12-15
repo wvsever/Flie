@@ -1,0 +1,683 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6901e24e3dcbd5947a3399ed",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1-018-20261213"
+  },
+  "baseCommit": "b1098d5dc9c7f749838b79ecfa1ec619f8f24a40",
+  "startedAt": "2026-12-14T17:46:00Z",
+  "completedAt": "2026-12-15T14:10:06Z",
+  "sourceSnapshot": [
+    {
+      "sourceId": "flemish-vlarebo-2007",
+      "sourceSha256": "a96a1f95ce946570018fad1cc132685b8ab04d9ec86de1ac3a1eb25a3fe6a9ad"
+    }
+  ],
+  "assigned": [
+    "lk-7016b71a-2f4a-42a2-af92-000000000094",
+    "lk-7016b71a-2f4a-42a2-af92-000000000095",
+    "lk-7016b71a-2f4a-42a2-af92-000000000096",
+    "lk-7016b71a-2f4a-42a2-af92-000000000097",
+    "lk-7016b71a-2f4a-42a2-af92-000000000098",
+    "lk-7016b71a-2f4a-42a2-af92-000000000099",
+    "lk-7016b71a-2f4a-42a2-af92-000000000100",
+    "lk-7016b71a-2f4a-42a2-af92-000000000101",
+    "lk-7016b71a-2f4a-42a2-af92-000000000102",
+    "lk-7016b71a-2f4a-42a2-af92-000000000104"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000094",
+      "inputSha256": "36c898f7c73a35227774ab228eb8fa95d77398ee24906e99655f50b692b2387b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The proposition says archived but omits the decisive positive applicability boundary and exclusions. VLAREBO Article 21 and Annex I (current Codex, Article 21 version 12 February 2024) concern pre-1 June 2015 operation; later-start activities use column 8. Annex I notes (2)–(4) freeze referenced law/rubrics at 31 May 2015 and incorporate historical remarks and exceptions. O/A/B are soil-investigation categories, not environmental-permit classes.",
+          "proposedCorrection": "Bind Article 21 archived passage p-b564b7b32e629bfb1133cd69, add explicit pre-1 June 2015 scope, five exclusions (closure before 11 February 1946, qualifying temporary and mobile/movable activities, qualifying distinguishable waste functional surfacing, qualifying remediation installation), and preserve the historical footnote scope. Check later supplementary permits and actual operations. Do not infer automatic due dates; Articles 61–64 and Bodemdecreet apply separately. https://codex.vlaanderen.be/portals/codex/documenten/1016744.html",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "explanation": "The historical VLAREM I rubric 1.2 on printed p.3 expressly excludes temporary storage at a construction site. Annex I note (4) incorporates this exception. The >5,000 kg threshold and A category are correct.",
+          "proposedCorrection": "Add the specific temporary construction-site storage exception, with archived historical evidence. Distinguish storage from use of the materials.",
+          "missingSource": "Historical VLAREM I annex 1, consolidated 31 May 2015, read externally at relevant rubric, not bound in current archive: https://ovam.vlaanderen.be/documents/177281/4315030/Vlarem%2BI%2Bdd%2B20150531.pdf/17a3a4be-d969-9f03-9425-30885a16b811?download=true&t=1665052134549&version=1.0",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9aff58caeb21fa7f9a20e3b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-173acca20b88f796baccbcc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2f2d146a4f31e42005d325c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical VLAREM I relevant rows read externally; archive registration and exact evidence binding missing. All authentic amending instruments and cross-referenced definitions, current column 8 and complete site-specific history not reconciled; context bundle has truncated sections."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "36c898f7c73a35227774ab228eb8fa95d77398ee24906e99655f50b692b2387b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Direct conditional relevance to construction material storage. Numerical/category match only; no PASS asserted."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000095",
+      "inputSha256": "778895e9c2ee5f2d37fcf6884d00871194dc4766dce73f4cbcefe75f003e6074",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The proposition says archived but omits the decisive positive applicability boundary and exclusions. VLAREBO Article 21 and Annex I (current Codex, Article 21 version 12 February 2024) concern pre-1 June 2015 operation; later-start activities use column 8. Annex I notes (2)–(4) freeze referenced law/rubrics at 31 May 2015 and incorporate historical remarks and exceptions. O/A/B are soil-investigation categories, not environmental-permit classes.",
+          "proposedCorrection": "Bind Article 21 archived passage p-b564b7b32e629bfb1133cd69, add explicit pre-1 June 2015 scope, five exclusions (closure before 11 February 1946, qualifying temporary and mobile/movable activities, qualifying distinguishable waste functional surfacing, qualifying remediation installation), and preserve the historical footnote scope. Check later supplementary permits and actual operations. Do not infer automatic due dates; Articles 61–64 and Bodemdecreet apply separately. https://codex.vlaanderen.be/portals/codex/documenten/1016744.html",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Historical rubric 6.3, p.32, notes possible overlap with rubrics 1 and 6.2. The area threshold >=25 ha and B category match. A single category must not be inferred to exhaust all site classifications.",
+          "proposedCorrection": "Add overlap note and preserve above-ground fossil fuels and area, not tank volume. Negative scenario: ordinary small construction fuel storage does not trigger this row.",
+          "missingSource": "Historical VLAREM I annex 1, consolidated 31 May 2015, read externally at relevant rubric, not bound in current archive: https://ovam.vlaanderen.be/documents/177281/4315030/Vlarem%2BI%2Bdd%2B20150531.pdf/17a3a4be-d969-9f03-9425-30885a16b811?download=true&t=1665052134549&version=1.0",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee7ff1a03f81626150843c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fde99cdc8520bd4f2b384fa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1174c405435ddec8c976fdad",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical VLAREM I relevant rows read externally; archive registration and exact evidence binding missing. All authentic amending instruments and cross-referenced definitions, current column 8 and complete site-specific history not reconciled; context bundle has truncated sections."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "778895e9c2ee5f2d37fcf6884d00871194dc4766dce73f4cbcefe75f003e6074",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Conditional or contextual for very large fuel-storage sites, not normal construction fuel stores. Numerical/category match only; no PASS asserted."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000096",
+      "inputSha256": "105ff76e9019ad06bd5254aa0bf47631b8075df1244f3343f26e55e1f42b3791",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The proposition says archived but omits the decisive positive applicability boundary and exclusions. VLAREBO Article 21 and Annex I (current Codex, Article 21 version 12 February 2024) concern pre-1 June 2015 operation; later-start activities use column 8. Annex I notes (2)–(4) freeze referenced law/rubrics at 31 May 2015 and incorporate historical remarks and exceptions. O/A/B are soil-investigation categories, not environmental-permit classes.",
+          "proposedCorrection": "Bind Article 21 archived passage p-b564b7b32e629bfb1133cd69, add explicit pre-1 June 2015 scope, five exclusions (closure before 11 February 1946, qualifying temporary and mobile/movable activities, qualifying distinguishable waste functional surfacing, qualifying remediation installation), and preserve the historical footnote scope. Check later supplementary permits and actual operations. Do not infer automatic due dates; Articles 61–64 and Bodemdecreet apply separately. https://codex.vlaanderen.be/portals/codex/documenten/1016744.html",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "explanation": "Rubric 26.2, p.108, expressly excludes storage falling under rubric 48. The existing actor includes the exclusion but conditions and exceptions do not specify the historical reference. A and >10 tonnes match.",
+          "proposedCorrection": "Make rubric 48 exclusion explicit and bind the referenced rubric as of 31 May 2015. Distinguish preparation under 26.1 and gelatin production under 26.3.",
+          "missingSource": "Historical VLAREM I annex 1, consolidated 31 May 2015, read externally at relevant rubric, not bound in current archive: https://ovam.vlaanderen.be/documents/177281/4315030/Vlarem%2BI%2Bdd%2B20150531.pdf/17a3a4be-d969-9f03-9425-30885a16b811?download=true&t=1665052134549&version=1.0",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3f004aeb39bfb58c61f35c55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5b42a6464c57174be2f1e1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0630d709cc90f4b2dcd70c12",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical VLAREM I relevant rows read externally; archive registration and exact evidence binding missing. All authentic amending instruments and cross-referenced definitions, current column 8 and complete site-specific history not reconciled; context bundle has truncated sections."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "105ff76e9019ad06bd5254aa0bf47631b8075df1244f3343f26e55e1f42b3791",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Conditional for large adhesive storage facilities operated by construction suppliers or contractors. Numerical/category match only; no PASS asserted."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000097",
+      "inputSha256": "4e7f025e69e98af98a6223f87400c25991a6a3424b7ae02e56278034434cd307",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The proposition says archived but omits the decisive positive applicability boundary and exclusions. VLAREBO Article 21 and Annex I (current Codex, Article 21 version 12 February 2024) concern pre-1 June 2015 operation; later-start activities use column 8. Annex I notes (2)–(4) freeze referenced law/rubrics at 31 May 2015 and incorporate historical remarks and exceptions. O/A/B are soil-investigation categories, not environmental-permit classes.",
+          "proposedCorrection": "Bind Article 21 archived passage p-b564b7b32e629bfb1133cd69, add explicit pre-1 June 2015 scope, five exclusions (closure before 11 February 1946, qualifying temporary and mobile/movable activities, qualifying distinguishable waste functional surfacing, qualifying remediation installation), and preserve the historical footnote scope. Check later supplementary permits and actual operations. Do not infer automatic due dates; Articles 61–64 and Bodemdecreet apply separately. https://codex.vlaanderen.be/portals/codex/documenten/1016744.html",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "evidenceIds": ["e1"],
+          "explanation": "The actor paraphrase omits ash and fired earth, and says listed exclusions without naming rubrics 20.3.5, 30.2.2° and 30.9. The source distinguishes total installed motive power and categories O for >10–200 kW inclusive and >200 kW. Exactly 10 kW not in these Annex I rows.",
+          "proposedCorrection": "Specify all materials, all three exclusions and total installed motive power; preserve the two threshold bands, including the negative case <=10 kW for this row. Distinguish mortar plants under 30.3.",
+          "missingSource": "Historical VLAREM I annex 1, consolidated 31 May 2015, read externally at relevant rubric, not bound in current archive: https://ovam.vlaanderen.be/documents/177281/4315030/Vlarem%2BI%2Bdd%2B20150531.pdf/17a3a4be-d969-9f03-9425-30885a16b811?download=true&t=1665052134549&version=1.0",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a96ffdefbe9e7699cec3bda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88fa5f212359d51c074da825",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical VLAREM I relevant rows read externally; archive registration and exact evidence binding missing. All authentic amending instruments and cross-referenced definitions, current column 8 and complete site-specific history not reconciled; context bundle has truncated sections."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "4e7f025e69e98af98a6223f87400c25991a6a3424b7ae02e56278034434cd307",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Direct conditional relevance to construction-product manufacturing, not ordinary construction activity. Numerical/category match only; no PASS asserted."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000098",
+      "inputSha256": "de0a0de8ce93e9c856c09c76245eaaaca8019c3fc252f2f4db3fa74ee87befad",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The proposition says archived but omits the decisive positive applicability boundary and exclusions. VLAREBO Article 21 and Annex I (current Codex, Article 21 version 12 February 2024) concern pre-1 June 2015 operation; later-start activities use column 8. Annex I notes (2)–(4) freeze referenced law/rubrics at 31 May 2015 and incorporate historical remarks and exceptions. O/A/B are soil-investigation categories, not environmental-permit classes.",
+          "proposedCorrection": "Bind Article 21 archived passage p-b564b7b32e629bfb1133cd69, add explicit pre-1 June 2015 scope, five exclusions (closure before 11 February 1946, qualifying temporary and mobile/movable activities, qualifying distinguishable waste functional surfacing, qualifying remediation installation), and preserve the historical footnote scope. Check later supplementary permits and actual operations. Do not infer automatic due dates; Articles 61–64 and Bodemdecreet apply separately. https://codex.vlaanderen.be/portals/codex/documenten/1016744.html",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "The >500 t/day rotary and >50 t/day other kiln capacities and O category match Annex I. The historical VLAREM I table p.122 separately shows O,S. Do not equate O to absence of the separate article 33bis investigation duty.",
+          "proposedCorrection": "Preserve strict capacity thresholds by kiln type; bound Annex I O to this classification and check separate Article 33bis/column 8 applicability and timing without asserting an unsupported duty.",
+          "missingSource": "Historical VLAREM I annex 1, consolidated 31 May 2015, read externally at relevant rubric, not bound in current archive: https://ovam.vlaanderen.be/documents/177281/4315030/Vlarem%2BI%2Bdd%2B20150531.pdf/17a3a4be-d969-9f03-9425-30885a16b811?download=true&t=1665052134549&version=1.0",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a96ffdefbe9e7699cec3bda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88fa5f212359d51c074da825",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical VLAREM I relevant rows read externally; archive registration and exact evidence binding missing. All authentic amending instruments and cross-referenced definitions, current column 8 and complete site-specific history not reconciled; context bundle has truncated sections."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "de0a0de8ce93e9c856c09c76245eaaaca8019c3fc252f2f4db3fa74ee87befad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Conditional for cement-clinker manufacturers; indirect for ordinary purchasers. Numerical/category match only; no PASS asserted."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000099",
+      "inputSha256": "b6ff4f2fb91cb3ba32f2b954db11fd90f2422f434f94bdaab8afbe1aac3102cc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The proposition says archived but omits the decisive positive applicability boundary and exclusions. VLAREBO Article 21 and Annex I (current Codex, Article 21 version 12 February 2024) concern pre-1 June 2015 operation; later-start activities use column 8. Annex I notes (2)–(4) freeze referenced law/rubrics at 31 May 2015 and incorporate historical remarks and exceptions. O/A/B are soil-investigation categories, not environmental-permit classes.",
+          "proposedCorrection": "Bind Article 21 archived passage p-b564b7b32e629bfb1133cd69, add explicit pre-1 June 2015 scope, five exclusions (closure before 11 February 1946, qualifying temporary and mobile/movable activities, qualifying distinguishable waste functional surfacing, qualifying remediation installation), and preserve the historical footnote scope. Check later supplementary permits and actual operations. Do not infer automatic due dates; Articles 61–64 and Bodemdecreet apply separately. https://codex.vlaanderen.be/portals/codex/documenten/1016744.html",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "explanation": "Historical rubric 30.4 p.122 directs cold-asphalt production to rubric 30.1. Annex I note (4) incorporates that remark. A category for asphalt concrete plants is correct but actor is overbroad without this qualifier.",
+          "proposedCorrection": "Add cold-asphalt exclusion and archived evidence; distinguish plant operation from storage or road-laying work.",
+          "missingSource": "Historical VLAREM I annex 1, consolidated 31 May 2015, read externally at relevant rubric, not bound in current archive: https://ovam.vlaanderen.be/documents/177281/4315030/Vlarem%2BI%2Bdd%2B20150531.pdf/17a3a4be-d969-9f03-9425-30885a16b811?download=true&t=1665052134549&version=1.0",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a96ffdefbe9e7699cec3bda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88fa5f212359d51c074da825",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical VLAREM I relevant rows read externally; archive registration and exact evidence binding missing. All authentic amending instruments and cross-referenced definitions, current column 8 and complete site-specific history not reconciled; context bundle has truncated sections."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "b6ff4f2fb91cb3ba32f2b954db11fd90f2422f434f94bdaab8afbe1aac3102cc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Direct conditional relevance for operators of asphalt concrete plants. Numerical/category match only; no PASS asserted."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000100",
+      "inputSha256": "74ca231de82491ba7bf0c0eb9c6608eb4a2904650b7d62c412b5d8c0f1f19812",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The proposition says archived but omits the decisive positive applicability boundary and exclusions. VLAREBO Article 21 and Annex I (current Codex, Article 21 version 12 February 2024) concern pre-1 June 2015 operation; later-start activities use column 8. Annex I notes (2)–(4) freeze referenced law/rubrics at 31 May 2015 and incorporate historical remarks and exceptions. O/A/B are soil-investigation categories, not environmental-permit classes.",
+          "proposedCorrection": "Bind Article 21 archived passage p-b564b7b32e629bfb1133cd69, add explicit pre-1 June 2015 scope, five exclusions (closure before 11 February 1946, qualifying temporary and mobile/movable activities, qualifying distinguishable waste functional surfacing, qualifying remediation installation), and preserve the historical footnote scope. Check later supplementary permits and actual operations. Do not infer automatic due dates; Articles 61–64 and Bodemdecreet apply separately. https://codex.vlaanderen.be/portals/codex/documenten/1016744.html",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Historical rubric 30.5 p.122 classifies facilities processing loose asbestos B. The classification concerns historical risk land, not permission to handle or process asbestos. A present-day contractor's removal activity is not automatically this historical plant activity.",
+          "proposedCorrection": "Retain the B classification and explicitly limit it to historical installation assessment; distinguish asbestos removal, waste management and worker-protection rules. Do not infer permitted activity.",
+          "missingSource": "Historical VLAREM I annex 1, consolidated 31 May 2015, read externally at relevant rubric, not bound in current archive: https://ovam.vlaanderen.be/documents/177281/4315030/Vlarem%2BI%2Bdd%2B20150531.pdf/17a3a4be-d969-9f03-9425-30885a16b811?download=true&t=1665052134549&version=1.0",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a96ffdefbe9e7699cec3bda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88fa5f212359d51c074da825",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical VLAREM I relevant rows read externally; archive registration and exact evidence binding missing. All authentic amending instruments and cross-referenced definitions, current column 8 and complete site-specific history not reconciled; context bundle has truncated sections."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "74ca231de82491ba7bf0c0eb9c6608eb4a2904650b7d62c412b5d8c0f1f19812",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Contextual to contaminated historical sites; conditional for specialist operators. Numerical/category match only; no PASS asserted."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000101",
+      "inputSha256": "aeb13ce484b1f5412b8574745e40e981f98275a03abf36f13d9082e8c783b59a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The proposition says archived but omits the decisive positive applicability boundary and exclusions. VLAREBO Article 21 and Annex I (current Codex, Article 21 version 12 February 2024) concern pre-1 June 2015 operation; later-start activities use column 8. Annex I notes (2)–(4) freeze referenced law/rubrics at 31 May 2015 and incorporate historical remarks and exceptions. O/A/B are soil-investigation categories, not environmental-permit classes.",
+          "proposedCorrection": "Bind Article 21 archived passage p-b564b7b32e629bfb1133cd69, add explicit pre-1 June 2015 scope, five exclusions (closure before 11 February 1946, qualifying temporary and mobile/movable activities, qualifying distinguishable waste functional surfacing, qualifying remediation installation), and preserve the historical footnote scope. Check later supplementary permits and actual operations. Do not infer automatic due dates; Articles 61–64 and Bodemdecreet apply separately. https://codex.vlaanderen.be/portals/codex/documenten/1016744.html",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "evidenceIds": ["e1"],
+          "explanation": "A for >10–200 kW inclusive and B for >200 kW match the table; the historical 5–10 kW row on p.122 has no VLAREBO letter. Wording should bind total motive power and not imply no other duty for a lower-power installation.",
+          "proposedCorrection": "Retain precise mutually exclusive bands and total motive power. Explicit negative case 5–10 kW yields neither of these two categories from this row alone; consider whether the two categories require distinct atomic records. Separate asbestos safety restrictions.",
+          "missingSource": "Historical VLAREM I annex 1, consolidated 31 May 2015, read externally at relevant rubric, not bound in current archive: https://ovam.vlaanderen.be/documents/177281/4315030/Vlarem%2BI%2Bdd%2B20150531.pdf/17a3a4be-d969-9f03-9425-30885a16b811?download=true&t=1665052134549&version=1.0",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a96ffdefbe9e7699cec3bda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88fa5f212359d51c074da825",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical VLAREM I relevant rows read externally; archive registration and exact evidence binding missing. All authentic amending instruments and cross-referenced definitions, current column 8 and complete site-specific history not reconciled; context bundle has truncated sections."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "aeb13ce484b1f5412b8574745e40e981f98275a03abf36f13d9082e8c783b59a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Contextual for historical asbestos-processing premises; not a permission or universal contractor duty. Numerical/category match only; no PASS asserted."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000102",
+      "inputSha256": "9d4cd21cb1dfa4527e3c870a7cbbc3f45fac602d6d7933e17bc8f2a274d4bf71",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The proposition says archived but omits the decisive positive applicability boundary and exclusions. VLAREBO Article 21 and Annex I (current Codex, Article 21 version 12 February 2024) concern pre-1 June 2015 operation; later-start activities use column 8. Annex I notes (2)–(4) freeze referenced law/rubrics at 31 May 2015 and incorporate historical remarks and exceptions. O/A/B are soil-investigation categories, not environmental-permit classes.",
+          "proposedCorrection": "Bind Article 21 archived passage p-b564b7b32e629bfb1133cd69, add explicit pre-1 June 2015 scope, five exclusions (closure before 11 February 1946, qualifying temporary and mobile/movable activities, qualifying distinguishable waste functional surfacing, qualifying remediation installation), and preserve the historical footnote scope. Check later supplementary permits and actual operations. Do not infer automatic due dates; Articles 61–64 and Bodemdecreet apply separately. https://codex.vlaanderen.be/portals/codex/documenten/1016744.html",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "evidenceIds": ["e1"],
+          "explanation": "Brickworks are O in rubric 30.9 and expressly excluded from the general mineral-product rubric 30.2, 1°. Preserve this distinction rather than infer a second classification from general manufacturing power.",
+          "proposedCorrection": "Add distinction from 30.2, 1° and retain scope to brickworks operations; no automatic obligation on bricklayers or other purchasers.",
+          "missingSource": "Historical VLAREM I annex 1, consolidated 31 May 2015, read externally at relevant rubric, not bound in current archive: https://ovam.vlaanderen.be/documents/177281/4315030/Vlarem%2BI%2Bdd%2B20150531.pdf/17a3a4be-d969-9f03-9425-30885a16b811?download=true&t=1665052134549&version=1.0",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b64933fbc3944967935420ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a96ffdefbe9e7699cec3bda",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88fa5f212359d51c074da825",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical VLAREM I relevant rows read externally; archive registration and exact evidence binding missing. All authentic amending instruments and cross-referenced definitions, current column 8 and complete site-specific history not reconciled; context bundle has truncated sections."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "9d4cd21cb1dfa4527e3c870a7cbbc3f45fac602d6d7933e17bc8f2a274d4bf71",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Direct conditional for brickworks operators; indirect/contextual for contractors. Numerical/category match only; no PASS asserted."
+    },
+    {
+      "propositionId": "lk-7016b71a-2f4a-42a2-af92-000000000104",
+      "inputSha256": "dd1d1ff3dacdf07680e87e408be5ab699c4b6784d27230105054a69c2482ea20",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "evidenceIds": ["e1"],
+          "explanation": "The proposition says archived but omits the decisive positive applicability boundary and exclusions. VLAREBO Article 21 and Annex I (current Codex, Article 21 version 12 February 2024) concern pre-1 June 2015 operation; later-start activities use column 8. Annex I notes (2)–(4) freeze referenced law/rubrics at 31 May 2015 and incorporate historical remarks and exceptions. O/A/B are soil-investigation categories, not environmental-permit classes.",
+          "proposedCorrection": "Bind Article 21 archived passage p-b564b7b32e629bfb1133cd69, add explicit pre-1 June 2015 scope, five exclusions (closure before 11 February 1946, qualifying temporary and mobile/movable activities, qualifying distinguishable waste functional surfacing, qualifying remediation installation), and preserve the historical footnote scope. Check later supplementary permits and actual operations. Do not infer automatic due dates; Articles 61–64 and Bodemdecreet apply separately. https://codex.vlaanderen.be/portals/codex/documenten/1016744.html",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "evidenceIds": ["e1"],
+          "explanation": "Historical rubric 60 pp.196–197 assigns waste filling to rubric 2 and excludes qualifying functional raising/backfill above ground level for site preparation or construction works. Limited sorting/sieving is included. Annex I O applies for capacity strictly >10,000 m³ of specified uncontaminated material. Actor omits partial filling and water bodies/ponds.",
+          "proposedCorrection": "Add precise historical exclusions and included activities; specify full/partial filling, ponds/water bodies, uncontaminated excavated soil and dredged/cleared sediment. Distinguish historical risk category from later permit rules and actual land-use conditions.",
+          "missingSource": "Historical VLAREM I annex 1, consolidated 31 May 2015, read externally at relevant rubric, not bound in current archive: https://ovam.vlaanderen.be/documents/177281/4315030/Vlarem%2BI%2Bdd%2B20150531.pdf/17a3a4be-d969-9f03-9425-30885a16b811?download=true&t=1665052134549&version=1.0",
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a3cdf867b23d11a83f77919",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c74c985c71f1b74d2a1adf7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69d966f71da0e8828495b495",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Historical VLAREM I relevant rows read externally; archive registration and exact evidence binding missing. All authentic amending instruments and cross-referenced definitions, current column 8 and complete site-specific history not reconciled; context bundle has truncated sections."
+      ],
+      "registerLinks": ["REG-1cc2f949-a294-424f-92f2-1da01744e317"],
+      "dependencyDigests": {},
+      "attestation": {
+        "propositionSha256": "dd1d1ff3dacdf07680e87e408be5ab699c4b6784d27230105054a69c2482ea20",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": false,
+        "applicability": "NOT_CHECKED",
+        "blind": false
+      },
+      "notes": "Direct conditional relevance to earthworks and excavation-filling contractors. Numerical/category match only; no PASS asserted."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at fd8a46e1a6791ef7e2f00dc4037d9fb1a73ee5a8",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 9.5
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at fd8a46e1a6791ef7e2f00dc4037d9fb1a73ee5a8",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 2.4
+    }
+  ],
+  "notes": "Independent review of ten unchanged records; review bundle and archive evidence read, current consolidated VLAREBO Article 21 and official historical VLAREM I table visually checked. Prior checks copied unchanged; current validation fr-7bced3d7-6bf7-4630-a467-6e24fb2ae33a confirms 10/10 current digests and zero errors/warnings. All ten require correction and independent final review; no proposition changed."
+}
