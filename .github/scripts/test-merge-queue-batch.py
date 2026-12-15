@@ -19,6 +19,18 @@ def source(number=1, head=A, ref="research/a"):
 
 
 class BatchTests(unittest.TestCase):
+    @patch.object(batch, "member_changes")
+    def test_priority_pr_can_start_a_compatible_batch(self, changes):
+        prs = [source(2, B), source(1, A)]
+        prs[1]["labels"] = [{"name": "queue:priority"}]
+        q = SimpleNamespace(labels=lambda p: {l["name"] for l in p.get("labels", [])},
+                            candidates=lambda p: sorted(p, key=lambda x: x["number"]),
+                            in_flight_first=lambda p: p, notice=Mock())
+        q.api = lambda method, path: next(p for p in prs if p["number"] == int(path.split("/")[-1]))
+        changes.side_effect = lambda q, pr, owner, base, cache: [{"path": f"docs/{pr['number']}.md"}]
+        result = batch.choose(q, prs, "owner", BASE, 4)
+        self.assertEqual(result["members"], [[1, A], [2, B]])
+
     def test_manifest_binds_order_base_and_heads(self):
         data = batch.manifest(BASE, [[1, A], [2, B]])
         pr = {"body": batch.body(data), "head": {"ref": batch.branch(data)}}
