@@ -2691,6 +2691,72 @@ const SOURCES: readonly LegalSource[] = [
     sha256: '85e9decaec0b68a0e6f1c047706aec9065e900b97b997e6b98b7202de717e776',
   },
   {
+    id: 'nar-cao-179-landing-jobs-2026-2027',
+    title:
+      'National Labour Council agreement no. 179 of 21 October 2025 setting for 1 January 2026 to 31 December 2027 the interprofessional framework for landing jobs (age limit 55) for workers with a long career, a heavy job or from a company in difficulty or restructuring',
+    url: 'https://cnt-nar.be/sites/default/files/documents/nl/cao-179_2.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: 'afc5998b9be57cf2ba0bdda3ba05152df4ce660ccbe9a78380b4d93cc5805780',
+  },
+  {
+    id: 'nar-cao-179-binding-royal-decree-2025-12-19',
+    title:
+      'Royal decree of 19 December 2025 making National Labour Council agreement no. 179 generally binding (Gazette 31 December 2025), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/12/19/2025008857/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'eee0984fc31380665d9fcefa4d3911c533059a75c99fb9000281c521fcba2d85',
+  },
+  {
+    id: 'nar-cao-180-landing-jobs-2028-2029',
+    title:
+      'National Labour Council agreement no. 180 of 21 October 2025 setting for 1 January 2028 to 30 June 2029 the interprofessional framework for landing jobs (age limit 55) for workers with a long career, a heavy job or from a company in difficulty or restructuring',
+    url: 'https://cnt-nar.be/sites/default/files/documents/nl/cao-180_2.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '632c667eb002440da704bf6fbded98ba56555b3e47a408270fa5febf3ddd7386',
+  },
+  {
+    id: 'nar-cao-180-binding-royal-decree-2025-12-19',
+    title:
+      'Royal decree of 19 December 2025 making National Labour Council agreement no. 180 generally binding (Gazette 31 December 2025), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2025/12/19/2025008855/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: 'e9fbb136c946038d342867fc5f05ae9c8a757c1670d46843cde8c15d71addc99',
+  },
+  {
+    id: 'nar-cao-184-health-index-base-2025',
+    title:
+      'National Labour Council agreement no. 184 of 4 February 2026 on converting the health index from base 2013 to base 2025 in collective agreements',
+    url: 'https://cnt-nar.be/sites/default/files/documents/nl/cao-cct-184.pdf',
+    how: 'fetch',
+    authority: 'CAO',
+    status: 'VERIFIED',
+    ext: 'pdf',
+    sha256: '8ad6830c9e377af52b900ccfff5e8671ffaed24316eab1d305e440ebf592900b',
+  },
+  {
+    id: 'nar-cao-184-binding-royal-decree-2026-04-30',
+    title:
+      'Royal decree of 30 April 2026 making National Labour Council agreement no. 184 generally binding (Gazette 8 May 2026), Justel text',
+    url: 'https://www.ejustice.just.fgov.be/eli/besluit/2026/04/30/2026201012/justel',
+    how: 'fetch',
+    authority: 'LEGISLATION',
+    status: 'VERIFIED',
+    ext: 'html',
+    sha256: '4f5f9001dada06b4b9a18c104841852a980f6a6301077c2187b3d1884fca7a81',
+  },
+  {
     id: 'nar-cao-98-12-binding-royal-decree-gazette-2026-04-01',
     title:
       'Royal decree of 22 March 2026 making National Labour Council agreement no. 98/12 binding, with the agreement and its annexed list of eco-cheque products and services (Dutch and French, printed as images), as published in the Belgian Official Gazette of 1 April 2026, first edition (excerpt: PDF pages 49 to 55, Gazette pages 19635 to 19641)',
