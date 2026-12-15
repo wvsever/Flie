@@ -125,6 +125,46 @@
       "versionStart": "2026-07-10",
       "versionEnd": "",
       "quote": "3° ventilatie."
+    },
+    {
+      "id": "e13",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-919799b66148ab8069308a60",
+      "versionId": "1540859",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "het energieverbruik permanent controleren, bijhouden, analyseren en de bijsturing ervan mogelijk maken;"
+    },
+    {
+      "id": "e14",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-919799b66148ab8069308a60",
+      "versionId": "1540859",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "de energie-efficiëntie van het gebouw toetsen, rendementsverliezen van technische bouwsystemen opsporen, en de persoon die verantwoordelijk is voor het beheer van de voorzieningen of de technische installaties, informeren over de mogelijkheden om de energie-efficiëntie te verbeteren;"
+    },
+    {
+      "id": "e15",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-919799b66148ab8069308a60",
+      "versionId": "1540859",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "communicatie met verbonden technische bouwsystemen en andere apparaten in het gebouw mogelijk maken, en interoperabel zijn met technische bouwsystemen van verschillende soorten eigendomstechnologieën, toestellen en fabrikanten;"
+    },
+    {
+      "id": "e16",
+      "sourceId": "flemish-energy-decree-2009",
+      "sourceSha256": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c",
+      "passageId": "p-919799b66148ab8069308a60",
+      "versionId": "1540859",
+      "versionStart": "2026-03-21",
+      "versionEnd": "",
+      "quote": "de binnenmilieukwaliteit monitoren."
     }
   ],
   "actor": {
@@ -132,8 +172,8 @@
     "evidenceIds": ["e8", "e9"]
   },
   "action": {
-    "text": "Has a building automation and control system.",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Have a building automation and control system capable at minimum of continuously monitoring, recording and analysing energy consumption and enabling adjustment; benchmarking building energy efficiency, detecting technical-system efficiency losses and informing the responsible manager; communicating with connected systems and being interoperable across technologies, devices and manufacturers; and monitoring indoor environmental quality.",
+    "evidenceIds": ["e1", "e2", "e13", "e14", "e15", "e16"]
   },
   "conditions": [
     {
@@ -153,7 +193,7 @@
   ],
   "timing": [
     {
-      "text": "By 31 December 2025.",
+      "text": "The archived decree version beginning 21 March 2026 states a deadline of 31 December 2025. Verify the contemporaneous law and exceptions before assessing historic non-compliance; do not retrospectively apply the July 2026 implementing wording.",
       "evidenceIds": ["e1", "e2"]
     },
     {
@@ -170,7 +210,8 @@
   "limitations": [
     "flemish-nonresidential-energy-guidance is a text-only snapshot of a Vlaanderen.be web page (authority INSTRUCTION): government guidance, not a legal instrument. It cannot change what the law requires; the snapshot date and whether the page was changed since were not verified.",
     "Energiedecreet art. 11.1/1.2 (version from 21 March 2026) and Energiebesluit art. 9.4.1 (version from 10 July 2026) are the legal basis, not the guidance snapshot. Do not apply the July 2026 wording retrospectively without verifying the earlier version. Check ministerial calculation and technical requirements and any separate inspection exemption before making a technical compliance determination. Do not simply add unrelated heating and cooling capacities or infer the installer is liable; applicability to an HVAC contractor is conditional on its role.",
-    "Former formal review on the previous digest is preserved in git history; independent review of the revised digest is required. Empty arrays do not establish absence of other conditions or exceptions. Not legal advice and no executable rule."
+    "Former formal review on the previous digest is preserved in git history; independent review of the revised digest is required. Empty arrays do not establish absence of other conditions or exceptions. Not legal advice and no executable rule.",
+    "The four statutory minimum capabilities are now explicit. Any delegated ministerial specifications, historical 2025 applicability, exemptions and current versions still require verification. A device described as automation is not sufficient by itself."
   ],
   "secondOpinions": [
     {

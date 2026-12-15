@@ -51,6 +51,20 @@ Status: accepted by the agent on 2026-12-13 at the owner's request ("implement a
 
 Not changed: required CI and its check name, the history guard, the evidence check of `legal-review.py check`, independent review, the claim ledger and publication rules. Measurements are in [remote execution](../legal-knowledge/review/remote-execution.md#optimisation-of-13-december-2026).
 
+## Amendment: route pending requests before execution (14 December 2026)
+
+A lightweight, contents-read-only job on each request-branch push uses the same unanswered-request scan and operation classification as the executor. It outputs both lane counts. Only lanes with unanswered work on that branch enter their execution queues; a failed classification or missing output defaults to executing the corresponding lane, not discarding requests. The serialized lane still sweeps all branches under the existing global concurrency group, including dependent earlier reads in createdAt order. Scheduled and manual sweeps are unchanged and recover unanswered requests and expired leases. Publication CI dispatch runs only after a serialized execution succeeds or fails (including partial publication failures), not after a skipped or cancelled pending job; dispatch sweeps share a separate concurrency group.
+
+This is backward-compatible with request filenames, request bodies, response storage, fencing, evidence checks and review policy. It trades a small classification checkout per push for avoiding unnecessary executor queue entries and publication CI sweeps. Because GitHub uses the pushed branch's workflow definition, sessions on older request branches need to incorporate the updated main workflow by merging/rebasing main before benefiting. Batch independent requests in a single commit; poll their existing request IDs instead of generating new IDs when a workflow is pending or cancelled. No throughput guarantee is made until post-merge pilot measurements.
+
+## Amendment: coalesce branch-local classifier and read-only worker (14 December 2026)
+
+Status: accepted by the agent on 2026-12-14 at the owner's request to reduce Actions backlog. No required check or legal policy changes.
+
+The classifier and branch-local read-only worker now share one job and one checkout, in the existing read-only concurrency group per request branch. Each worker scans the latest branch tip, so GitHub may replace a pending worker without dropping any durable unanswered requests; the running worker is not cancelled. A read-only batch uses one runner job instead of two. Empty and mutation-only branches skip PDF tooling, cache restore, validation and cache save. Classification failure or unknown counts conservatively trigger both lanes. The serialized job retains its global group, latest-main checkout, all-branch sweep, fencing and scheduled/manual recovery. On a mixed batch it starts after the branch-local worker finishes, so mutation latency can increase; submit read-only and dependent mutation stages separately where practical. The existing publication CI job remains isolated with its own permissions. Actual throughput and latency need post-merge measurement; no new capacity promise.
+
+Agents should synchronize their request branches with main once after the rollout, preserving all request files, then use multi-record operations and atomic commits for independent requests, polling existing response IDs without creating retry pushes. An interrupted or superseded workflow is not by itself a reason to create a new request ID.
+
 ## Owner actions
 
 1. Merge the pull request: the push trigger only exists once the workflow file is on main.
