@@ -53,6 +53,47 @@ class QualityTests(unittest.TestCase):
         return q.project(PID,[{"id":str(i),"assessment":a,"staleReasons":[]} for i,a in enumerate(assessments)],
                          self.domains,DATE)
 
+    def adversarial_fixture(self):
+        check = {"challenge":"Test a synthetic counterexample", "outcome":"SURVIVED",
+                 "reasoning":"Synthetic evidence-based explanation", "evidenceRefs":["e1"],
+                 "missingSources":[], "findingIds":[]}
+        return {k:copy.deepcopy(check) for k in ["statutoryContext","definitionsActorsResponsibilities","conditionsExceptionsExclusions","thresholdsQuantitiesUnitsDeadlines","crossReferencesDependencies","jurisdictionSectorApplicability","hierarchyForceAmendmentsTransitions","logicalCompletenessAtomicityContradictions"]}
+
+    def test_adversarial_checklist_is_complete_and_evidence_bound(self):
+        self.a["adversarialReview"] = self.adversarial_fixture()
+        self.assertEqual(self.validate(), [])
+        del self.a["adversarialReview"]["conditionsExceptionsExclusions"]
+        with self.assertRaises(ValueError):
+            self.validate()
+        self.a["adversarialReview"] = self.adversarial_fixture()
+        self.a["adversarialReview"]["statutoryContext"]["evidenceRefs"] = ["e99"]
+        with self.assertRaisesRegex(ValueError, "unknown challenge evidence"):
+            self.validate()
+
+    def test_adversarial_disproof_requires_finding_and_nonpass(self):
+        self.a["adversarialReview"] = self.adversarial_fixture()
+        c = self.a["adversarialReview"]["jurisdictionSectorApplicability"]
+        c["outcome"] = "DISPROVED"
+        with self.assertRaisesRegex(ValueError, "unresolved linked finding"):
+            self.validate()
+        c["findingIds"] = ["f1"]
+        self.assertEqual(self.validate(), [])
+        self.result["items"][0]["disposition"] = "PASS"
+        with self.assertRaisesRegex(ValueError, "cannot support PASS"):
+            self.validate()
+
+    def test_adversarial_missing_evidence_is_not_a_pass(self):
+        self.a["adversarialReview"] = self.adversarial_fixture()
+        c = self.a["adversarialReview"]["statutoryContext"]
+        c["missingSources"] = ["unread primary source"]
+        with self.assertRaisesRegex(ValueError, "without missing sources"):
+            self.validate()
+        c["outcome"] = "UNRESOLVED"
+        self.assertEqual(self.validate(), [])
+        self.result["items"][0]["disposition"] = "PASS"
+        with self.assertRaisesRegex(ValueError, "cannot support PASS"):
+            self.validate()
+
     def test_scope_independent_of_correctness(self):
         self.assertEqual(self.validate(),[])
         p=self.project(self.a)
