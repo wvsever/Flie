@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1271. Passage ranges: 162526.
+Sources: 1313. Passage ranges: 163921.
 
 ## Extraction status
 
-- EXTRACTED: 1241
+- EXTRACTED: 1283
 - EXTRACTED_WITH_GAPS: 16
 - MANUAL_REVIEW: 8
 - NO_COPY: 6
@@ -97,18 +97,43 @@ Sources: 1271. Passage ranges: 162526.
 | [PC 124 collective agreement of 4 December 2014 on the conditions and arrangements for agency work in construction (125614/CO/124), made binding by royal decree of 26 October 2015](sources/pc124-agency-work-cao-2014-12-04.md) | VERIFIED | EXTRACTED | 38 |
 | [A PC 124 decision fixing the collective building holiday dates for 2027](sources/pc124-building-holiday-2027.md) | EXISTENCE_UNCONFIRMED | NO_COPY | 0 |
 | [PC 124 agreement of 5 July 2001 setting the employer contribution to the subsistence security fund (58062/CO/124)](sources/pc124-cao-2001-07-05-fbz-contribution.md) | VERIFIED | MANUAL_REVIEW | 0 |
+| [PC 124 collective agreement of 2 June 2005 on the seniority bonus (75641/CO/124)](sources/pc124-cao-2005-06-02-seniority-bonus.md) | VERIFIED | EXTRACTED | 6 |
+| [PC 124 collective agreement of 24 June 2005 on subsistence security schemes (76252/CO/124)](sources/pc124-cao-2005-06-24-subsistence-security-schemes.md) | VERIFIED | EXTRACTED | 17 |
+| [PC 124 collective agreement of 10 November 2005 on the statute of the union delegation (77421/CO/124)](sources/pc124-cao-2005-11-10-union-delegation.md) | VERIFIED | EXTRACTED | 10 |
 | [PC 124 agreement of 22 December 2005 on the organisation of working time (78810/CO/124)](sources/pc124-cao-2005-12-22-working-time.md) | VERIFIED | EXTRACTED | 158 |
+| [PC 124 collective agreement of 9 February 2006 setting the employer contribution to the subsistence security fund (78902/CO/124)](sources/pc124-cao-2006-02-09-fbz-contribution.md) | VERIFIED | EXTRACTED | 10 |
 | [PC 124 agreement of 22 June 2006 on new work regimes for undertakings producing or delivering ready-mixed concrete (80435/CO/124), deposited text; binding royal decree of 18 May 2008 (Gazette 3 July 2008) per the FOD WASO search, not in the copy](sources/pc124-cao-2006-06-22-ready-mixed-work-regimes.md) | VERIFIED | EXTRACTED | 29 |
+| [PC 124 collective agreement of 16 November 2006 founding the subsistence security fund for the supplementary pensions of construction workers (81548/CO/124)](sources/pc124-cao-2006-11-16-pension-fund-founding.md) | VERIFIED | EXTRACTED | 27 |
+| [PC 124 collective agreement of 16 November 2006 on a transitional pension scheme (81511/CO/124)](sources/pc124-cao-2006-11-16-pension-transition.md) | VERIFIED | EXTRACTED | 29 |
+| [PC 124 collective agreement of 16 November 2006 introducing a social sector pension scheme (81550/CO/124)](sources/pc124-cao-2006-11-16-sector-pension-scheme.md) | VERIFIED | EXTRACTED | 168 |
+| [PC 124 collective agreement of 21 June 2007 on the statute of the union delegation (85053/CO/124)](sources/pc124-cao-2007-06-21-union-delegation.md) | VERIFIED | EXTRACTED | 8 |
 | [PC 124 agreement of 13 September 2007 on fixed-term and replacement contracts (85650/CO/124), deposited text; binding royal decree of 18 May 2008 (Gazette 3 July 2008) per the FOD WASO search, not in the copy](sources/pc124-cao-2007-09-13-fixed-term-replacement-contracts.md) | VERIFIED | EXTRACTED | 5 |
+| [PC 124 collective agreement of 10 April 2008 paying the wage for the public holidays of 1 January and Christmas (87941/CO/124)](sources/pc124-cao-2008-04-10-new-year-christmas-pay.md) | VERIFIED | EXTRACTED | 5 |
 | [PC 124 agreement of 27 November 2008 on the use of planned availability time (91407/CO/124)](sources/pc124-cao-2008-11-27-availability-time.md) | VERIFIED | EXTRACTED | 5 |
+| [PC 124 collective agreement of 14 May 2009 on the pay of workers under part-time compulsory education (93292/CO/124)](sources/pc124-cao-2009-05-14-part-time-compulsory-education-pay.md) | VERIFIED | EXTRACTED | 4 |
+| [PC 124 collective agreement of 14 May 2009 amending the social sector pension scheme of 16 November 2006 (81511/CO/124) (93300/CO/124)](sources/pc124-cao-2009-05-14-sector-pension-scheme-amendment.md) | VERIFIED | EXTRACTED | 9 |
 | [PC 124 agreement of 14 May 2009 on the seniority bonus (93291/CO/124), deposited text; binding royal decree of 28 April 2010 (Gazette 16 June 2010) per the FOD WASO search, not in the copy](sources/pc124-cao-2009-05-14-seniority-bonus.md) | VERIFIED | EXTRACTED | 8 |
+| [PC 124 collective agreement of 14 May 2009 on cleaning and maintenance of work clothes (93293/CO/124)](sources/pc124-cao-2009-05-14-work-clothes-cleaning.md) | VERIFIED | EXTRACTED | 5 |
 | [PC 124 agreement of 8 October 2009 on new work regimes (96323/CO/124), amending the agreement of 22 June 2006 for undertakings producing or delivering ready-mixed concrete, deposited text; binding royal decree of 13 June 2010 per the FOD WASO search, not in the copy](sources/pc124-cao-2009-10-08-ready-mixed-work-regimes-amendment.md) | VERIFIED | EXTRACTED | 17 |
 | [PC 124 agreement of 8 October 2009 amending the agreement of 22 December 2005 on the organisation of working time (96322/CO/124): replaces art. 54 (Saturday work in the building-materials trade), in force 1 October 2009; binding royal decree of 13 June 2010 archived separately as pc124-working-time-cao-binding-2010-06-13](sources/pc124-cao-2009-10-08-working-time-amendment.md) | VERIFIED | EXTRACTED | 6 |
+| [PC 124 collective agreement of 6 November 2009 on the statute of the union delegation (96382/CO/124)](sources/pc124-cao-2009-11-06-union-delegation.md) | VERIFIED | EXTRACTED | 5 |
+| [PC 124 collective agreement of 3 December 2009 on the social sector pension scheme (97008/CO/124)](sources/pc124-cao-2009-12-03-sector-pension-scheme.md) | VERIFIED | EXTRACTED | 148 |
+| [PC 124 collective agreement of 17 December 2009 on the medical plan (97027/CO/124)](sources/pc124-cao-2009-12-17-medical-plan.md) | VERIFIED | EXTRACTED | 16 |
+| [PC 124 collective agreement of 21 January 2010 setting the employer contribution to the subsistence security fund (98659/CO/124)](sources/pc124-cao-2010-01-21-fbz-contribution.md) | VERIFIED | EXTRACTED | 5 |
+| [PC 124 collective agreement of 18 November 2010 on hospitalisation insurance (102745/CO/124)](sources/pc124-cao-2010-11-18-hospitalisation-insurance.md) | VERIFIED | EXTRACTED | 66 |
+| [PC 124 collective agreement of 18 November 2010 on the medical plan (102843/CO/124)](sources/pc124-cao-2010-11-18-medical-plan.md) | VERIFIED | EXTRACTED | 8 |
 | [PC 124 collective agreement of 10 February 2011 on accidents that may give rise to post-traumatic support (103472/CO/124)](sources/pc124-cao-2011-02-10-post-traumatic-support.md) | VERIFIED | EXTRACTED | 13 |
+| [PC 124 collective agreement of 1 July 2011 on the organisation of working time (104948/CO/124)](sources/pc124-cao-2011-07-01-working-time-organisation.md) | VERIFIED | EXTRACTED | 6 |
+| [PC 124 collective agreement of 18 August 2011 amending the agreement of 16 November 2006 introducing a social sector pension scheme (105880/CO/124)](sources/pc124-cao-2011-08-18-sector-pension-scheme-amendment.md) | VERIFIED | EXTRACTED | 9 |
 | [PC 124 CAO of 13 October 2011 on working conditions (deposit 106851, open-ended): pay before the end of the pay day, without prejudice to the Act of 12 April 1965](sources/pc124-cao-2011-10-13-conditions.md) | VERIFIED | EXTRACTED | 125 |
+| [PC 124 collective agreement of 12 April 2012 on hospitalisation insurance (110876/CO/124)](sources/pc124-cao-2012-04-12-hospitalisation-insurance.md) | VERIFIED | EXTRACTED | 67 |
 | [PC 124 agreement of 13 June 2013 on the wage and working conditions of workers in dredging undertakings (116029/CO/124), deposited text; open-ended, in force 1 August 2013 (art. 23), replaces 113954/CO/124; binding royal decree of 21 February 2014 (Gazette 5 August 2014) per FOD WASO's agreement search, read 8 December 2026, not in the copy](sources/pc124-cao-2013-06-13-dredging-conditions.md) | VERIFIED | EXTRACTED | 36 |
+| [PC 124 collective agreement of 13 June 2013 on setting, under the Maritime Labour Convention of 23 February 2006, additional rules for open-ended contracts of seafarers on seagoing ships (116028/CO/124)](sources/pc124-cao-2013-06-13-dredging-seafarers.md) | VERIFIED | EXTRACTED | 51 |
 | [PC 124 collective agreement of 12 September 2013 on fidelity stamps and bad-weather stamps](sources/pc124-cao-2013-09-12-fidelity-and-bad-weather-stamps.md) | VERIFIED | EXTRACTED | 48 |
+| [PC 124 collective agreement of 17 April 2014 amending art. 6.4 of the pension regulation (122094/CO/124)](sources/pc124-cao-2014-04-17-pension-regulation-art-6-4.md) | VERIFIED | EXTRACTED | 6 |
 | [PC 124 collective agreement of 12 June 2014 on various working conditions incl. board and lodging (123026/CO/124)](sources/pc124-cao-2014-06-12-board-lodging.md) | VERIFIED | EXTRACTED | 13 |
+| [PC 124 collective agreement of 12 June 2014 amending three agreements of 25 June 2009 on employment and training (123031/CO/124)](sources/pc124-cao-2014-06-12-employment-training-amendment.md) | VERIFIED | EXTRACTED | 15 |
+| [PC 124 collective agreement of 12 June 2014 making staff available (123029/CO/124)](sources/pc124-cao-2014-06-12-staff-provision.md) | VERIFIED | EXTRACTED | 19 |
 | [PC 124 collective agreement of 12 June 2014 on the contribution to travel costs (123377/CO/124), replaced from 1 December 2019 by the agreement of 30 September 2019 (history only)](sources/pc124-cao-2014-06-12-travel-costs.md) | SUPERSEDED | EXTRACTED | 36 |
 | [PC 124 collective agreement of 12 June 2014 on sector wage scales (123027/CO/124)](sources/pc124-cao-2014-06-12-wage-scales.md) | VERIFIED | EXTRACTED | 20 |
 | [PC 124 collective agreement of 12 June 2014 on wage supplements (123049/CO/124): special and unhealthy works, shift work and work outside normal day hours; in force 1 July 2014, replacing chapters 10, 12 and 13 of the 2011 conditions agreement (art. 8), deposited text](sources/pc124-cao-2014-06-12-wage-supplements.md) | VERIFIED | EXTRACTED | 19 |
@@ -119,16 +144,33 @@ Sources: 1271. Passage ranges: 162526.
 | [PC 124 collective agreement of 4 December 2014 on the duty to inform Constructiv (125599/CO/124), with the copy of the declaration of works on site (art. 4); binding royal decree of 2 July 2015 not in the copy](sources/pc124-cao-2014-12-04-constructiv-information.md) | VERIFIED | EXTRACTED | 7 |
 | [PC 124 collective agreement of 4 December 2014 on the statute of the union delegation (125600/CO/124)](sources/pc124-cao-2014-12-04-union-delegation.md) | VERIFIED | EXTRACTED | 5 |
 | [PC 124 collective agreement of 19 November 2015 on the statute of the union delegation (131215/CO/124)](sources/pc124-cao-2015-11-19-union-delegation.md) | VERIFIED | EXTRACTED | 103 |
+| [PC 124 collective agreement of 10 December 2015 amending and coordinating the pension and solidarity regulations (132267/CO/124)](sources/pc124-cao-2015-12-10-pension-solidarity-regulations-coordination.md) | VERIFIED | EXTRACTED | 157 |
+| [PC 124 collective agreement of 10 December 2015 on time credit (132264/CO/124)](sources/pc124-cao-2015-12-10-time-credit.md) | VERIFIED | EXTRACTED | 11 |
+| [PC 124 collective agreement of 10 December 2015 on sector wage scales (132262/CO/124)](sources/pc124-cao-2015-12-10-wage-scales.md) | VERIFIED | EXTRACTED | 6 |
 | [PC 124 collective agreement of 11 February 2016 (132620/CO/124) amending the 2014 travel agreement, with Baremas A and B from 1 February 2016 annexed (historical; the 2014 agreement ended on 30 November 2019)](sources/pc124-cao-2016-02-11-travel-baremas.md) | VERIFIED | EXTRACTED | 24 |
 | [PC 124 collective agreement of 10 March 2016 on humanisation of work (133006/CO/124)](sources/pc124-cao-2016-03-10-humanisation-of-work.md) | VERIFIED | EXTRACTED | 35 |
+| [PC 124 collective agreement of 30 June 2016 setting the employer contribution to the national action committee for safety and hygiene (navb-cnac Constructiv) (134503/CO/124)](sources/pc124-cao-2016-06-30-constructiv-safety-contribution.md) | VERIFIED | EXTRACTED | 29 |
+| [PC 124 collective agreement of 30 June 2016 setting the lump-sum employer contribution to the subsistence security fund and its quarterly amount (134505/CO/124)](sources/pc124-cao-2016-06-30-fbz-lump-sum-contribution.md) | VERIFIED | EXTRACTED | 8 |
+| [PC 124 collective agreement of 30 June 2016 on a transitional pension scheme (134502/CO/124)](sources/pc124-cao-2016-06-30-pension-transition.md) | VERIFIED | EXTRACTED | 6 |
+| [PC 124 collective agreement of 29 June 2017 on the social sector pension scheme (140767/CO/124)](sources/pc124-cao-2017-06-29-sector-pension-scheme.md) | VERIFIED | EXTRACTED | 156 |
+| [PC 124 collective agreement of 29 June 2017 on wage scales (140759/CO/124)](sources/pc124-cao-2017-06-29-wage-scales.md) | VERIFIED | EXTRACTED | 6 |
+| [PC 124 collective agreement of 12 October 2017 amending the agreement of 3 June 2004 setting the quarterly lump-sum contribution to the subsistence security fund (142822/CO/124)](sources/pc124-cao-2017-10-12-fbz-quarterly-contribution-amendment.md) | VERIFIED | EXTRACTED | 11 |
 | [PC 124 collective agreement of 9 November 2017 amending the agreement of 10 March 2016 on humanisation of work (142851/CO/124)](sources/pc124-cao-2017-11-09-humanisation-of-work-amendment.md) | VERIFIED | EXTRACTED | 5 |
+| [PC 124 collective agreement of 12 April 2018 amending the sector pension scheme (146012/CO/124)](sources/pc124-cao-2018-04-12-sector-pension-scheme-amendment.md) | VERIFIED | EXTRACTED | 5 |
+| [PC 124 collective agreement of 14 February 2019 on the social sector pension scheme (151100/CO/124)](sources/pc124-cao-2019-02-14-sector-pension-scheme.md) | VERIFIED | EXTRACTED | 230 |
 | [PC 124 collective agreement of 14 February 2019 (151099/CO/124) amending, for foreign employers, the agreement of 12 September 2013 on loyalty stamps and bad-weather stamps](sources/pc124-cao-2019-02-14-stamps.md) | VERIFIED | EXTRACTED | 10 |
+| [PC 124 collective agreement of 9 July 2019 on sector wage scales (153140/CO/124)](sources/pc124-cao-2019-07-09-wage-scales.md) | VERIFIED | EXTRACTED | 6 |
+| [PC 124 collective agreement of 30 September 2019 on various working conditions (costs of the code 95 professional competence training of drivers) (155211/CO/124)](sources/pc124-cao-2019-09-30-driver-code-95-training-costs.md) | VERIFIED | EXTRACTED | 7 |
 | [PC 124 collective agreement of 30 September 2019 executing Labour Act art. 26bis (overtime) for certain companies](sources/pc124-cao-2019-09-30-overtime.md) | VERIFIED | EXTRACTED | 5 |
 | [PC 124 collective agreement of 30 September 2019 on communication on the construction site (155208/CO/124)](sources/pc124-cao-2019-09-30-site-communication.md) | VERIFIED | EXTRACTED | 6 |
 | [PC 124 collective agreement of 30 September 2019 on travel cost allowance (156421/CO/124)](sources/pc124-cao-2019-09-30-travel.md) | VERIFIED | EXTRACTED | 30 |
+| [PC 124 collective agreement of 30 September 2019 on the social benefit of the union premium (155212/CO/124)](sources/pc124-cao-2019-09-30-union-premium.md) | VERIFIED | EXTRACTED | 13 |
 | [PC 124 collective agreement of 30 September 2019 amending the agreement of 12 June 2014 on worker categories](sources/pc124-cao-2019-09-30-worker-categories-amendment.md) | VERIFIED | EXTRACTED | 6 |
 | [PC 124 agreement of 9 January 2020 amending the agreement of 12 June 2014 on worker categories (157427/CO/124), deposited text; binding royal decree of 22 June 2020 per the FOD WASO search, not in the copy](sources/pc124-cao-2020-01-09-worker-categories-amendment.md) | VERIFIED | EXTRACTED | 6 |
 | [PC 124 collective agreement of 9 January 2020 on working time reduction, rest days 2021-2022 (157426/CO/124)](sources/pc124-cao-2020-01-09-working-time-reduction.md) | VERIFIED | EXTRACTED | 24 |
+| [PC 124 collective agreement of 10 December 2020 amending the solidarity regulation of the social sector pension scheme (162701/CO/124)](sources/pc124-cao-2020-12-10-solidarity-regulation-amendment.md) | VERIFIED | EXTRACTED | 9 |
+| [PC 124 collective agreement of 1 December 2021 on sector wage scales (170263/CO/124)](sources/pc124-cao-2021-12-01-wage-scales.md) | VERIFIED | EXTRACTED | 5 |
+| [PC 124 collective agreement of 16 December 2021 on the Constructiv allowance during suspension of the contract for maternity protection (170938/CO/124)](sources/pc124-cao-2021-12-16-maternity-protection-constructiv-allowance.md) | VERIFIED | EXTRACTED | 11 |
 | [PC 124 agreement of 16 December 2021 on risk groups (169183/CO/124), deposited text; 1 January 2021 to 31 December 2022 (art. 34); binding royal decree of 1 May 2022 (Gazette 20 September 2022) per FOD WASO's agreement search, read 8 December 2026, not in the copy](sources/pc124-cao-2021-12-16-risk-groups.md) | SUPERSEDED | EXTRACTED | 44 |
 | [PC 124 agreement of 20 January 2022 amending the agreement of 12 June 2014 on worker categories (172483/CO/124), deposited text; binding royal decree of 14 October 2022 per the FOD WASO search, not in the copy](sources/pc124-cao-2022-01-20-worker-categories-amendment.md) | VERIFIED | EXTRACTED | 9 |
 | [PC 124 collective agreement of 10 February 2022 on reduction of working time, 6 rest days a year 2023-2026 (172954/CO/124)](sources/pc124-cao-2022-02-10-rest-days.md) | VERIFIED | EXTRACTED | 25 |
