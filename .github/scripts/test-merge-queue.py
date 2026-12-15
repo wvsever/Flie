@@ -7,6 +7,7 @@ import json
 import os
 import pathlib
 import tempfile
+from unittest.mock import patch
 import unittest
 
 spec = importlib.util.spec_from_file_location("merge_queue", pathlib.Path(__file__).with_name("merge-queue.py"))
@@ -626,6 +627,17 @@ class QueueSimulation(unittest.TestCase):
         self.assertIn("Synchronizing with main", self.decisions(1)[0][1])
         self.assertEqual(self.gh.merges(), [])
 
+    def test_recent_stale_head_ci_is_not_cancelled_by_update(self):
+        self.gh.add(1, behind=1)
+        self.gh.main = "m1"
+        run = self.pending(1)
+        self.sweep()
+        self.assertEqual(self.gh.updates(), [])
+        self.assertTrue(any("defer synchronization" in reason for _, reason in self.decisions(1)))
+        run["created_at"] = (NOW - datetime.timedelta(seconds=q.SYNC_CI_GRACE_SECONDS)).isoformat()
+        self.sweep()
+        self.assertEqual(self.gh.updates(), ["/pulls/1/update-branch"])
+
     def test_unknown_mergeability_is_not_a_conflict(self):
         # GitHub answers mergeable: null until it has computed it; that is not a conflict.
         self.gh.add(1, behind=1, mergeable=None, files=("docs/legal-knowledge/propositions/lk-x.json",))
@@ -880,6 +892,7 @@ class QueueSimulation(unittest.TestCase):
         self.assertEqual(self.gh.merges(), [])
         self.assertTrue(any("no longer holding the queue" in reason for _, reason in self.decisions(1)))
 
+    @patch.object(q, "SPECULATIVE_SYNC", True)
     def test_live_prefile_stale_after_merge_resyncs_current_base(self):
         self.gh.add(1)
         first = self.pending(1)
@@ -913,6 +926,7 @@ class QueueSimulation(unittest.TestCase):
         self.assertEqual(self.gh.dispatches(q.FACTORY_WORKFLOW), ["main", "main"])
         self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app"), ("/pulls/2/merge", "app")])
 
+    @patch.object(q, "SPECULATIVE_SYNC", True)
     def test_live_prefile_catches_current_main_without_duplicate(self):
         self.gh.add(1)
         first = self.pending(1)
@@ -931,6 +945,33 @@ class QueueSimulation(unittest.TestCase):
                 self.gh.add_run("h2-current", publication["head"]["ref"], "workflow_dispatch",
                                 "completed", "success", "2026-12-14T12:00:40Z")
                 self.gh.contents[f"responses/{request}.json"] = q.base64.b64encode(
+                    json.dumps({"status": "OK", "result": {"merged": True}}).encode()).decode()
+        self.assertEqual(self.live(poll), 0)
+        self.assertEqual(self.gh.dispatches(q.FACTORY_WORKFLOW), ["main"])
+        self.assertEqual(self.gh.merges(), [("/pulls/1/merge", "app"), ("/pulls/2/merge", "app")])
+
+    @patch.object(q, "SPECULATIVE_SYNC", False)
+    def test_live_waits_for_current_main_before_syncing_next_publication(self):
+        self.gh.add(1)
+        first = self.pending(1)
+        publication, rid = self.publication(2)
+        self.gh.main = "m1"
+        self.gh.up_to_date.add("h1")
+        stale = q.sync_request_id(rid, "h2", "m1")
+        current = q.sync_request_id(rid, "h2", "merge-1")
+        def poll(elapsed):
+            self.assertNotIn(f"factory-requests/{stale}.json", self.gh.contents)
+            if elapsed == 20:
+                self.assertEqual(self.gh.dispatches(q.FACTORY_WORKFLOW), [])
+                first.update(status="completed", conclusion="success")
+            if elapsed == 40:
+                self.assertEqual(self.gh.main, "merge-1")
+                self.assertIn(f"factory-requests/{current}.json", self.gh.contents)
+                publication["head"]["sha"] = "h2-current"
+                self.gh.up_to_date.add("h2-current")
+                self.gh.add_run("h2-current", publication["head"]["ref"], "workflow_dispatch",
+                                "completed", "success", "2026-12-14T12:00:40Z")
+                self.gh.contents[f"responses/{current}.json"] = q.base64.b64encode(
                     json.dumps({"status": "OK", "result": {"merged": True}}).encode()).decode()
         self.assertEqual(self.live(poll), 0)
         self.assertEqual(self.gh.dispatches(q.FACTORY_WORKFLOW), ["main"])
