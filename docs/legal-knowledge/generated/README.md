@@ -4,11 +4,11 @@
 
 Every registered source has its own page, including missing texts. Structural candidates are not reviewed legal conclusions. Source hashes tie locators to the exact archived version.
 
-Sources: 1161. Passage ranges: 158415.
+Sources: 1169. Passage ranges: 158516.
 
 ## Extraction status
 
-- EXTRACTED: 1133
+- EXTRACTED: 1141
 - EXTRACTED_WITH_GAPS: 16
 - MANUAL_REVIEW: 6
 - NO_COPY: 6
@@ -35,7 +35,7 @@ Sources: 1161. Passage ranges: 158415.
 - [Construction Products Regulation (EU) 2024/3110 (P1)](topics/reg-f70b5d3d-5a4e-41e4-8a41-a7d3e07d4ac4.md) (2 explicitly linked sources)
 - [Electrical installations: AREI / RGIE (P1)](topics/reg-36746b90-b0ee-4a77-aa2a-efbe3ec886d7.md) (2 explicitly linked sources)
 - [Gas installations (P1)](topics/reg-fdaaffbd-d799-449e-9dbb-e0a7cd532c46.md) (4 explicitly linked sources)
-- [Chemicals: REACH and CLP (P1)](topics/reg-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8.md) (2 explicitly linked sources)
+- [Chemicals: REACH and CLP (P1)](topics/reg-ebc416c7-5bc0-4d26-bd8d-a5cd3e2c12e8.md) (4 explicitly linked sources)
 - [Flanders: soil movement (grondverzet) (P1)](topics/reg-1cc2f949-a294-424f-92f2-1da01744e317.md) (2 explicitly linked sources)
 - [Flanders: soil investigation and remediation duties (P2)](topics/reg-13bb05c1-4dc9-4261-abea-04c747b06c05.md) (0 explicitly linked sources)
 - [Wallonia: soil and excavated soil traceability (Walterre) (P1)](topics/reg-a72cab9c-7b96-411c-93f5-a0770ae45bca.md) (0 explicitly linked sources)
@@ -520,6 +520,8 @@ Sources: 1161. Passage ranges: 158415.
 | [Act of 14 August 2021 on administrative police measures during an epidemic emergency (Pandemic Act), Justel consolidated text](sources/epidemic-emergency-police-measures-act-2021-08-14.md) | VERIFIED | EXTRACTED | 33 |
 | [Directive (EU) 2019/882 on the accessibility requirements for products and services (European Accessibility Act), Dutch text as published; annex I holds the requirements](sources/eu-accessibility-act-directive-2019-882.md) | VERIFIED | EXTRACTED | 86 |
 | [Regulation (EU) 2024/1689 (AI Act), Dutch consolidated text of 27 July 2026](sources/eu-ai-act-regulation-2024-1689.md) | VERIFIED | EXTRACTED | 227 |
+| [Regulation (EU) 2024/2865 amending CLP, Dutch Official Journal original](sources/eu-clp-amending-regulation-2024-2865.md) | VERIFIED | EXTRACTED | 62 |
+| [Regulation (EU) 2025/2439 amending CLP application dates, Dutch Official Journal original](sources/eu-clp-application-dates-regulation-2025-2439.md) | VERIFIED | EXTRACTED | 6 |
 | [Regulation (EC) No 1272/2008 (CLP), Dutch consolidated text of 1 July 2026, converted to plain text (the HTML is 27 MB, mostly embedded pictograms)](sources/eu-clp-regulation-1272-2008.md) | VERIFIED | EXTRACTED | 902 |
 | [Regulation (EU) 2024/3110, construction products, Dutch text as published](sources/eu-construction-products-regulation-2024-3110.md) | VERIFIED | EXTRACTED | 471 |
 | [Regulation (EU) No 305/2011, construction products, Dutch consolidated text of 29 May 2026](sources/eu-construction-products-regulation-305-2011.md) | VERIFIED | EXTRACTED | 59 |
@@ -564,6 +566,8 @@ Sources: 1161. Passage ranges: 158415.
 | [Flemish government decree of 8 December 2006 on the maintenance and inspection of central heating appliances for buildings or domestic hot water (Gazette 27 April 2007, numac 2007035507), Codex consolidated text](sources/flemish-central-heating-maintenance-decree-2006-12-08.md) | VERIFIED | EXTRACTED | 101 |
 | [Flemish decree of 10 July 2026 amending the decree of 5 April 1995 (DABM) and the decree of 25 April 2014 on the environmental permit, transposing Directive (EU) 2024/1785](sources/flemish-dabm-amendment-decree-2026-07-10.md) | VERIFIED | EXTRACTED | 37 |
 | [Flemish decree of 5 April 1995 containing general provisions on environmental policy (DABM, Gazette 3 June 1995, numac 1995035716), Codex consolidated text](sources/flemish-dabm-decree-1995.md) | VERIFIED | EXTRACTED | 986 |
+| [Flemish ministerial decree of 19 May 2025 designating the areas named in art. 5.53.6.1/2.2 of VLAREM II, under art. 63 of the Flemish government decree of 21 June 2024, Justel text (map annex not reproduced)](sources/flemish-dewatering-areas-ministerial-decree-2025-05-19.md) | VERIFIED | EXTRACTED | 10 |
+| [Flemish ministerial decree of 19 May 2025 designating the areas of VLAREM II art. 5.53.6.1/2.2, end of the decree and its map annex, as published in the Belgian Official Gazette of 3 June 2025, first edition (excerpt: PDF pages 46 and 47)](sources/flemish-dewatering-areas-ministerial-decree-2025-05-19-map-gazette.md) | VERIFIED | EXTRACTED | 6 |
 | [Flemish government decree of 29 May 2026 amending various provisions on energy and climate (Energiebesluit amendments)](sources/flemish-energy-climate-amending-decree-2026-05-29.md) | VERIFIED | EXTRACTED | 103 |
 | [Flemish decree of 8 May 2009 on general energy policy provisions (Energiedecreet, incl. EPB duties) (Codex Vlaanderen open data)](sources/flemish-energy-decree-2009.md) | VERIFIED | EXTRACTED | 844 |
 | [Flemish government decree of 19 November 2010 on general energy policy provisions (Energiebesluit, incl. energy premiums) (Codex Vlaanderen open data)](sources/flemish-energy-decree-2010.md) | VERIFIED | EXTRACTED | 1731 |
@@ -669,15 +673,18 @@ Sources: 1161. Passage ranges: 158415.
 | [VLAREM II annex 4.1.12 (form for notifying an incident), Belgian Official Gazette of 10 September 2013, first edition (text-only transcription by hand of PDF pages 186 to 190, printed pages 63662 to 63666; the original form is images without a text layer)](sources/flemish-vlarem-ii-annex-4-1-12-gazette-2013-09-10-transcription.md) | VERIFIED | EXTRACTED | 8 |
 | [VLAREM II annex 4.5.4 (noise guide values for classified installations), version from 4 October 2014, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-4-5-4-2014-10-04.md) | VERIFIED | EXTRACTED | 1 |
 | [VLAREM II annex 5.17.1 (separation distances for stores of dangerous products), version from 1 June 2015, one Codex Vlaanderen article version with its tables](sources/flemish-vlarem-ii-annex-5-17-1-2015-06-01.md) | VERIFIED | EXTRACTED | 8 |
+| [Flemish government decree of 16 May 2014 (CLP adaptation), annex 8: VLAREM II annex 5.17.1, separation distances for the storage of dangerous products, as published in the Belgian Official Gazette of 24 September 2014, first edition, part 6 (excerpt: PDF pages 67 to 76, printed pages 75322 to 75331, scanned without a text layer)](sources/flemish-vlarem-ii-annex-5-17-1-clp-decree-2014-05-16-gazette.md) | VERIFIED | EXTRACTED | 1 |
 | [VLAREM II annex 5.53.1 (code of good practice for drilling, operating and closing groundwater wells), annex 5 to the Flemish government decree of 19 September 2008, as published in the Belgian Official Gazette of 27 January 2009, first edition, third part (excerpt: PDF pages 108 to 120, printed pages 4724 to 4736; scanned images without a text layer)](sources/flemish-vlarem-ii-annex-5-53-1-gazette-2009-01-27-part-1.md) | VERIFIED | EXTRACTED | 1 |
 | [VLAREM II annex 5.53.1 (code of good practice for drilling, operating and closing groundwater wells), continued, Belgian Official Gazette of 27 January 2009, first edition, fourth part (excerpt: PDF pages 1 to 42, printed pages 4737 to 4778, the whole part; scanned images without a text layer)](sources/flemish-vlarem-ii-annex-5-53-1-gazette-2009-01-27-part-2.md) | VERIFIED | EXTRACTED | 3 |
 | [VLAREM II annex 5.6.1 (separation distances for above-ground storage of flammable liquids), version from 1 June 2015, one Codex Vlaanderen article version with its table](sources/flemish-vlarem-ii-annex-5-6-1-2015-06-01.md) | VERIFIED | EXTRACTED | 2 |
+| [Flemish government decree of 16 May 2014 (CLP adaptation), annex 4: VLAREM II annex 5.6.1, separation distances for the above-ground storage of flammable liquids, as published in the Belgian Official Gazette of 24 September 2014, first edition, part 6 (excerpt: PDF pages 47 and 48, printed pages 75302 and 75303, scanned without a text layer)](sources/flemish-vlarem-ii-annex-5-6-1-clp-decree-2014-05-16-gazette.md) | VERIFIED | EXTRACTED | 1 |
 | [VLAREM II art. 1.1.2 (definitions), version of 11 December 2026, one Codex Vlaanderen article version](sources/flemish-vlarem-ii-art-1-1-2-2026-12-11.md) | VERIFIED | EXTRACTED | 57 |
 | [VLAREM II art. 1.1.2 (definitions), version from 12 December 2026, one Codex Vlaanderen article version](sources/flemish-vlarem-ii-art-1-1-2-2026-12-12.md) | VERIFIED | EXTRACTED | 57 |
 | [Flemish government decree of 12 September 2025 amending VLAREM II and VLAREM III for the BAT conclusions on waste-gas treatment in the chemical sector (Gazette 25 November 2025, numac 2025008482), Codex text](sources/flemish-vlarem-ii-chemical-waste-gas-bat-amendment-decree-2025-09-12.md) | VERIFIED | EXTRACTED | 391 |
 | [Flemish government decree of 11 September 2026 amending VLAREM II as regards explosives (Gazette 2 October 2026, numac 2026007109, in force 3 November 2026), Codex text; the last amendment of VLAREM II annex 1 before the industrial emissions decree of 1 October 2026](sources/flemish-vlarem-ii-explosives-amendment-decree-2026-09-11.md) | VERIFIED | EXTRACTED | 5 |
 | [Flemish government decree of 1 October 2026 amending various environmental decrees to transpose Directive (EU) 2024/1785 on industrial emissions and landfill (Gazette 20 November 2026, numac 2026008277), Codex text](sources/flemish-vlarem-ii-industrial-emissions-amendment-decree-2026-10-01.md) | VERIFIED | EXTRACTED | 266 |
 | [Flemish government decree of 6 September 2024 amending VLAREM II as regards plastic pellets, fuels and flammable liquids, the storage of dangerous products and private fuel-oil tanks (Gazette 30 October 2024, numac 2024009829, in force 1 January 2025), Codex text](sources/flemish-vlarem-ii-plastic-pellets-fuels-storage-amendment-decree-2024-09-06.md) | VERIFIED | EXTRACTED | 242 |
+| [Flemish ministerial decree of 30 September 2024 setting the start of the articles named in art. 65 of the Flemish government decree of 21 June 2024 on water rules (among them arts. 24 and 47) on 8 April 2025, Justel text](sources/flemish-vlarem-ii-water-amendment-commencement-ministerial-decree-2024-09-30.md) | VERIFIED | EXTRACTED | 10 |
 | [Flemish government decree of 21 June 2024 amending VLAREM II, VLAREL and the environmental permit decree of 27 November 2015 as regards water rules (Gazette 26 September 2024, numac 2024008551), Codex text; behind the VLAREM II versions from 8 April 2025 of arts. 5.53.6.1.1, 5.53.6.1.3 and 6.2.2.1.2, although Codex dates its art. 47 on art. 6.2.2.1.2 from 26 September 2025](sources/flemish-vlarem-ii-water-amendment-decree-2024-06-21.md) | VERIFIED | EXTRACTED | 284 |
 | [Flemish government decree of 17 February 2012 establishing VLAREMA (Codex Vlaanderen open data)](sources/flemish-vlarema-2012.md) | VERIFIED | EXTRACTED | 1469 |
 | [Flemish government decree of 5 June 2026 amending VLAREMA and the environmental enforcement decree of 23 May 2025 (Gazette 13 July 2026, numac 2026005268, Codex start date 23 July 2026), Codex text; behind the VLAREMA versions from 23 July 2026 of arts. 4.5.2 and 6.1.1.2](sources/flemish-vlarema-amendment-decree-2026-06-05.md) | VERIFIED | EXTRACTED | 56 |
@@ -1000,6 +1007,7 @@ Sources: 1161. Passage ranges: 158415.
 | [Royal decree of 26 November 2013 implementing art. 191 par. 3 of the Act of 27 December 2006 (risk-group projects for under-26s)](sources/risk-groups-royal-decree-2013-11-26-art-191-3.md) | VERIFIED | EXTRACTED | 93 |
 | [Royal decree of 1 December 1975, general regulation on road traffic (Road Code), consolidated, incl. art. 78.1.1 on signalling permits for works](sources/road-code-1975.md) | VERIFIED | EXTRACTED | 337 |
 | [Ministerial decree of 1 December 1975 setting the characteristics of certain discs, markings and plates prescribed by the road traffic regulation (parking disc), Justel text](sources/road-discs-ministerial-decree-1975-12-01.md) | VERIFIED | EXTRACTED | 14 |
+| [Ministerial decree of 14 May 2002 amending the ministerial decree of 1 December 1975 (parking disc, new annex 1), as published in the Belgian Official Gazette of 31 May 2002, first edition (excerpt: PDF pages 24 and 25)](sources/road-discs-ministerial-decree-2002-05-14-parking-disc-gazette.md) | VERIFIED | EXTRACTED | 5 |
 | [Ministerial decree of 11 October 1976 setting the minimum dimensions and the special placement conditions of road signs, Justel text](sources/road-signs-dimensions-ministerial-decree-1976-10-11.md) | VERIFIED | EXTRACTED | 205 |
 | [Road Traffic Act of 16 March 1968, consolidated](sources/road-traffic-act-1968.md) | VERIFIED | EXTRACTED | 224 |
 | [Ministerial decree of 7 May 1999 on signalling works and obstacles on the public road, consolidated](sources/road-works-signalling-ministerial-decree-1999.md) | VERIFIED | EXTRACTED | 39 |
