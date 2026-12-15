@@ -48,6 +48,24 @@ RUN_49164526632 = [
 EXIT_1 = [{"title": "", "message": "Process completed with exit code 1."}]
 
 
+class PolicyReload(unittest.TestCase):
+    def test_reloads_only_when_trusted_policy_changes(self):
+        root = pathlib.Path(q.__file__).resolve().parents[2]
+        def api(method, path):
+            name = path.removeprefix("/contents/").split("?")[0]
+            raw = (root / name).read_bytes()
+            return {"sha": q.hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()}
+        verified = {}
+        with patch.dict(os.environ, {"QUEUE_RELOAD": "true"}), \
+                patch.object(q, "main_sha", return_value="a"), patch.object(q, "api", side_effect=api) as read:
+            self.assertFalse(q.policy_changed(verified))
+            self.assertEqual(read.call_count, 4)
+            self.assertFalse(q.policy_changed(verified))
+            self.assertEqual(read.call_count, 4)
+            with patch.object(q, "main_sha", return_value="b"), patch.object(q, "api", return_value={"sha": "changed"}):
+                self.assertTrue(q.policy_changed(verified))
+
+
 class FailureClassification(unittest.TestCase):
     def test_run_49164526632_is_infrastructure(self):
         kind, why = q.classify_failure(RUN_49164526632, {4: EXIT_1, 6: EXIT_1})
