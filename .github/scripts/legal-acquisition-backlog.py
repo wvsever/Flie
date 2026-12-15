@@ -54,6 +54,11 @@ def identity(row):
     return ("UNRESOLVED", row["id"], row.get("url") or "")
 
 
+def file_digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
 def archive_state(root, row, indexed, reviewed):
     name, digest = row.get("file"), row.get("sha256")
     if not name or not digest:
@@ -61,7 +66,7 @@ def archive_state(root, row, indexed, reviewed):
     if pathlib.Path(name).name != name or not HEX.fullmatch(digest):
         return "ARCHIVE_INVALID"
     path = root / "legal-sources" / name
-    if not path.is_file() or path.is_symlink() or hashlib.file_digest(path.open("rb"), "sha256").hexdigest() != digest:
+    if not path.is_file() or path.is_symlink() or file_digest(path) != digest:
         return "ARCHIVE_INVALID"
     idx = indexed.get(row["id"], {})
     if idx.get("sha256") != digest or idx.get("extraction") != "EXTRACTED" or not idx.get("passages"):
@@ -123,6 +128,9 @@ def build(root, registry, candidates, indexed, reviewed, findings, critical, pre
     by_id = collections.defaultdict(list)
     for row in registry:
         by_id[row["id"]].append(row)
+    registry_keys = collections.defaultdict(list)
+    for row in registry:
+        registry_keys[identity(row)].append(row)
     for row in candidates:
         if not ID.fullmatch(row["id"]):
             raise ValueError("invalid candidate identifier")
@@ -131,8 +139,7 @@ def build(root, registry, candidates, indexed, reviewed, findings, critical, pre
     for key, rows in groups.items():
         ids = sorted({r["id"] for r in rows})
         # Same ID does not imply the same version/language.
-        matches = [r for r in registry if identity(r) == key or
-                   (r["id"] in ids and r.get("url") in {x.get("url") for x in rows})]
+        matches = registry_keys.get(key, [])
         states = [(r["id"], archive_state(root, r, indexed, reviewed), r) for r in matches]
         valid = [s for s in states if s[1] not in {"ARCHIVE_MISSING", "ARCHIVE_INVALID"}
                  and s[2].get("status") != "RELATED_DOCUMENT_FOUND" and not s[2].get("excerptOf")]
@@ -145,6 +152,9 @@ def build(root, registry, candidates, indexed, reviewed, findings, critical, pre
                    "/mopdf/" not in r["url"].lower()]
         waiting = [r for i in ids for r in by_id[i] if
                    r.get("status") == "NOT_PUBLICLY_AVAILABLE" or r.get("recheckAfter", "") > day]
+        old = previous.get(key_hash, {})
+        failed_locations = set(old.get("failedLocations", []))
+        alternatives = [r for r in fetches if r["url"] not in failed_locations]
         if valid:
             status = valid[0][1]
         elif any(s[1] == "ARCHIVE_INVALID" for s in states):
@@ -156,12 +166,13 @@ def build(root, registry, candidates, indexed, reviewed, findings, critical, pre
         elif not fetches:
             status = "MANUAL_REVIEW"
         else:
-            status = failure_state(previous, key_hash, day) or "READY_FOR_CANDIDATE_FETCH"
+            status = ("READY_FOR_CANDIDATE_FETCH" if old.get("permanent") and alternatives
+                      else failure_state(previous, key_hash, day) or "READY_FOR_CANDIDATE_FETCH")
         report.append({"key": key_hash, "identity": list(key), "sourceIds": ids, "locations": locations,
                        "archiveMatches": [{"id": s[0], "state": s[1]} for s in states],
                        "constructionFindingCount": len(blocked), "propositionIds": sorted(blocked),
                        "criticalDependency": bool(set(ids) & critical), "status": status,
-                       "candidates": fetches})
+                       "candidates": alternatives or fetches})
     report.sort(key=lambda r: (-r["constructionFindingCount"], -r["criticalDependency"], r["key"]))
     selected, used = [], set()
     for row in report:
