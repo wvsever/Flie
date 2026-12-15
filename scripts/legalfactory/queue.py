@@ -101,14 +101,15 @@ def revalidate(snap, graph_ok=None, evidence_ok=None):
 # ---- explicit validation ---------------------------------------------------------------------------------------
 
 EVIDENCE_CACHE = "docs/legal-knowledge/review/.cache/evidence-validation.json"
-EVIDENCE_CACHE_VERSION = "1"
+EVIDENCE_CACHE_VERSION = "2"
 
 
 def validator_fingerprint(root):
     """Version of the per-proposition validator: hash of the scripts and register text it reads."""
     root = pathlib.Path(root)
     h = hashlib.sha256(EVIDENCE_CACHE_VERSION.encode())
-    for name in ("scripts/legal-review.py", "scripts/legal-index.py", "docs/regulations-details.md"):
+    for name in ("scripts/legal-review.py", "scripts/legal-index.py", "scripts/legalfactory/graph.py",
+                 "scripts/legal-sources.ts", "docs/regulations-details.md"):
         path = root / name
         h.update(path.read_bytes() if path.is_file() else b"-")
     return h.hexdigest()
@@ -134,6 +135,20 @@ def validate_evidence(root, raw, sources, digest_fn, validator=None, cache_path=
         cache = {}
     fingerprint = validator_fingerprint(root)
     out, fresh, dirty = {}, None, False
+    inputs = None
+    if validator is None:
+        review = review_module()
+        archive = review.Archive(root)
+        indexed = {}
+        for passage in review.index.read_passages(root / "docs/legal-knowledge/generated"):
+            if passage["id"] in indexed:
+                raise ValueError("duplicate passage ID")
+            indexed[passage["id"]] = passage
+        current_topics = set(review.index.REG.findall((root / "docs/regulations-details.md").read_text()))
+        inputs = review.ArchiveValidationInputs(root, archive.registry, indexed, current_topics)
+        def fresh(proposition, report_exists):
+            return review.validate(proposition, archive.registry, indexed, current_topics,
+                                   archive.text, report_exists, archive.dates)
     for pid in sorted(raw):
         p = raw[pid]
         hashes = sorted({(e["sourceId"], e["sourceSha256"]) for e in p.get("evidence", [])})
@@ -141,19 +156,22 @@ def validate_evidence(root, raw, sources, digest_fn, validator=None, cache_path=
             out[pid] = False
             continue
         reports = sorted(o["report"].split("#")[0] for o in p.get("secondOpinions", []) if "report" in o)
-        key = evidence_key(p, digest_fn(p), [h for _, h in hashes], fingerprint,
-                           [[r, (root / r).is_file()] for r in reports])
-        if cache.get(pid) == key:
+        # Injected validators are a distinct cache domain; their synthetic
+        # records must never authorize a real archive validation.
+        key = (inputs.key(p) if inputs is not None else
+               evidence_key(p, digest_fn(p), [h for _, h in hashes], "injected:" + fingerprint,
+                            [[r, (root / r).is_file()] for r in reports]))
+        if key is not None and cache.get(pid) == key:
             out[pid] = True
             continue
         if fresh is None:
-            from . import record  # imported late: record imports this module
-            fresh = validator or record.default_validator(root)[0]
+            fresh = validator
         try:
             fresh(p, lambda path: (root / path).is_file())
             out[pid] = True
-            cache[pid] = key
-            dirty = True
+            if key is not None:
+                cache[pid] = key
+                dirty = True
         except Exception:  # any failure of the validator is a failed validation, never a pass
             out[pid] = False
             if pid in cache:
