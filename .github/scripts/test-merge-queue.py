@@ -1110,5 +1110,73 @@ class QueueSimulation(unittest.TestCase):
         self.assertEqual(self.gh.merges(), [])
 
 
+
+class FormattingRepair(unittest.TestCase):
+    def test_scope_and_config(self):
+        self.assertTrue(q.format_repair_path("docs/legal-knowledge/proposition-1.2.0.schema.json"))
+        self.assertTrue(q.format_repair_path("docs/legal-knowledge/review/quality-assessment.schema.json"))
+        self.assertTrue(q.format_repair_path("frontend/src/example.ts"))
+        for path in ("docs/legal-knowledge/propositions/x.json", "docs/legal-knowledge/review/results/x.json",
+                     "docs/legal-knowledge/generated/x.schema.json", "legal-sources/foo.json",
+                     ".github/workflows/test.yml", "package-lock.json", "frontend/../x.ts"):
+            self.assertFalse(q.format_repair_path(path), path)
+        self.assertTrue(q.format_config_changed([{"filename": "frontend/.prettierrc"}]))
+        self.assertTrue(q.format_config_changed([{"filename": "package.json"}]))
+
+    def test_ci_failure_shape(self):
+        aggregate = job(2, q.CHECK, "failure", ["Require every selected job to succeed"])
+        formatting = job(1, "Legal formatting and repository checks", "failure", ["Format legal JSON"])
+        self.assertTrue(q.format_jobs_only([formatting, aggregate]))
+        self.assertFalse(q.format_jobs_only([formatting, aggregate,
+                                            job(3, "Legal knowledge index", "failure", ["Test discovery"])]))
+        self.assertFalse(q.format_jobs_only([job(1, "Legal formatting and repository checks", "failure",
+                                                ["Install locked dependencies for legal JSON formatting"])]))
+
+    def test_json_guard(self):
+        self.assertTrue(q.same_json(q.strict_json(b'{"x":[1,true]}'), q.strict_json(b'{ "x": [1, true] }')))
+        self.assertFalse(q.same_json(q.strict_json(b'{"x":true}'), q.strict_json(b'{"x":1}')))
+        self.assertFalse(q.same_json(q.strict_json(b'{"x":9007199254740993}'),
+                                     q.strict_json(b'{"x":9007199254740992}')))
+        with self.assertRaises(ValueError):
+            q.strict_json(b'{"x":1,"x":2}')
+
+    def test_tree_does_not_follow_symlink(self):
+        with patch.object(q, "api", return_value={"tree": [{"path": "x.json", "type": "blob",
+                                                           "mode": "120000", "sha": "x"}]}):
+            self.assertIsNone(q.format_tree_entry("tree", "x.json"))
+
+    def test_repair_uses_nonforced_ref_and_preserves_labels(self):
+        head, base, branch = "head", "base", "research/format"
+        pull = dict(pr(999, [q.READY, "queue:blocked"]), changed_files=1,
+                    head={"sha": head, "ref": branch})
+        path = "docs/legal-knowledge/proposition-1.2.0.schema.json"
+        writes = []
+        def api(method, route, body=None):
+            if method != "GET":
+                writes.append((method, route, body))
+                return {"sha": "tree2" if route == "/git/trees" else "new"}
+            if route.startswith("/actions/runs/"):
+                return {"jobs": [job(1, "Legal formatting and repository checks", "failure", ["Format legal JSON"])]}
+            if route == "/git/commits/head":
+                return {"message": "agent edit", "tree": {"sha": "tree"}}
+            if route == "/git/blobs/blob":
+                return {"encoding": "base64", "size": 7, "content": "eyJ4IjoxfQ=="}
+            if route == "/pulls/999":
+                return pull
+            if route.startswith("/git/ref/"):
+                return {"object": {"sha": head}}
+            raise AssertionError(route)
+        with patch.object(q, "FORMAT_REPAIR_ATTEMPTED", set()), patch.object(q, "api", side_effect=api), \
+                patch.object(q, "pages", return_value=[{"filename": path, "status": "modified", "sha": "blob"}]), \
+                patch.object(q, "format_tree_entry", return_value={"sha": "blob", "mode": "100644"}), \
+                patch.object(q, "prettier_bytes", return_value=b'{ "x": 1 }\n'), \
+                patch.object(q, "same_repo", return_value=True), patch.object(q, "main_sha", return_value=base):
+            self.assertEqual(q.format_repair(pull, base, {"id": 1}), "new")
+            self.assertIsNone(q.format_repair(pull, base, {"id": 1}))
+        self.assertEqual(writes[-1], ("PATCH", "/git/refs/heads/research/format", {"sha": "new", "force": False}))
+        self.assertEqual(writes[1][2]["parents"], [head])
+        self.assertEqual(writes[0][2]["tree"][0]["path"], path)
+
+
 if __name__ == "__main__":
     unittest.main()
