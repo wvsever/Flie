@@ -1,0 +1,174 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-15T13:42:15Z",
+  "executorCommit": "ba42364e2780b2ffd89c926cdce40ed4a8d3ce45",
+  "requestCommit": "533396d9ccd859b239976e8bf969e739e3b3c491",
+  "runAttempt": "1",
+  "runId": "49553655454",
+  "startedAt": "2026-12-15T13:42:14Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "claims.status",
+ "requestId": "fr-2df9fc5b-f9e2-40a7-8496-c0b4b1f91d02",
+ "requestSha256": "ace35798d41bed4b74ffe45eed84f142964ba0763a65804b7abd48cd336be770",
+ "result": {
+  "ownClaims": [
+   {
+    "attempt": 1,
+    "expiresAt": null,
+    "fence": 87,
+    "packageId": "lp-1ca7bd5224883d32c499a086",
+    "role": "IMPROVER",
+    "state": "QUEUED"
+   },
+   {
+    "attempt": 2,
+    "expiresAt": null,
+    "fence": 103,
+    "packageId": "lp-1ca7bd5224883d32c499a086",
+    "role": "IMPROVER",
+    "state": "COMPLETE"
+   },
+   {
+    "attempt": 1,
+    "expiresAt": null,
+    "fence": 126,
+    "packageId": "lp-42df273d612947d9be21efd1",
+    "role": "REVIEWER",
+    "state": "COMPLETE"
+   },
+   {
+    "attempt": 1,
+    "expiresAt": null,
+    "fence": 136,
+    "packageId": "lp-c0ae7fb0ea399f23abf6db41",
+    "role": "IMPROVER",
+    "state": "QUEUED"
+   },
+   {
+    "attempt": 1,
+    "expiresAt": null,
+    "fence": 158,
+    "packageId": "lp-b00356a524ff31df2af4b074",
+    "role": "REVIEWER",
+    "state": "QUEUED"
+   },
+   {
+    "attempt": 1,
+    "expiresAt": "2026-12-15T17:31:29Z",
+    "fence": 240,
+    "packageId": "lp-964ff8e97a0121028c5fba6f",
+    "role": "REVIEWER",
+    "state": "CLAIMED"
+   }
+  ],
+  "status": {
+   "expired": [
+    {
+     "expiresAt": "2026-12-15T13:40:37Z",
+     "fence": 228,
+     "packageId": "lp-37b9e75dd3b5de90290af370",
+     "role": "REVIEWER",
+     "session": "gpt-near-ready-20261214-1645",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-15T13:40:41Z",
+     "fence": 229,
+     "packageId": "lp-df8d6da68b1a3887663193e4",
+     "role": "REVIEWER",
+     "session": "gpt-near-ready-20261214-1645",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-15T13:42:12Z",
+     "fence": 231,
+     "packageId": "lp-f07d4e61badc8d40593211b2",
+     "role": "REVIEWER",
+     "session": "chatgpt-lr7c04-20261214",
+     "state": "CLAIMED"
+    }
+   ],
+   "live": [
+    {
+     "expiresAt": "2026-12-15T13:42:16Z",
+     "fence": 232,
+     "packageId": "lp-c00f3f3fcbff53b1b222f4f7",
+     "role": "REVIEWER",
+     "session": "chatgpt-20261214-nearready-1745",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-15T13:42:20Z",
+     "fence": 233,
+     "packageId": "lp-bc02eea09873428ee1b9beb2",
+     "role": "REVIEWER",
+     "session": "chatgpt-20261214-nearready-1745",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-15T13:43:16Z",
+     "fence": 235,
+     "packageId": "lp-4d1b7a2d3c8505bc6acea49e",
+     "role": "REVIEWER",
+     "session": "chatgpt-p1-008-20261212-b",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-15T13:43:50Z",
+     "fence": 236,
+     "packageId": "lp-9aadaa75d1a9dbf0d21b2afe",
+     "role": "REVIEWER",
+     "session": "chatgpt-p1007-20261214-2110",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-15T13:45:36Z",
+     "fence": 238,
+     "packageId": "lp-31dc178abaf52fa0ff107554",
+     "role": "REVIEWER",
+     "session": "chatgpt-p1-008-20261212-b",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-15T17:11:54Z",
+     "fence": 239,
+     "packageId": "lp-d29e0cc4d8f23f8c1362d2e8",
+     "role": "REVIEWER",
+     "session": "chatgpt-p1-005-readiness-20261214",
+     "state": "CLAIMED"
+    },
+    {
+     "expiresAt": "2026-12-15T17:31:29Z",
+     "fence": 240,
+     "packageId": "lp-964ff8e97a0121028c5fba6f",
+     "role": "REVIEWER",
+     "session": "chatgpt-p1013-20261213-1922",
+     "state": "CLAIMED"
+    }
+   ],
+   "stale": []
+  },
+  "summary": {
+   "membersBlocked": 5,
+   "membersCompleted": 263,
+   "revision": 318,
+   "states": {
+    "AWAITING_REVIEW": 0,
+    "BLOCKED": 1,
+    "CLAIMED": 10,
+    "COMPLETE": 41,
+    "IMPROVING": 0,
+    "QUEUED": 188,
+    "READY": 0,
+    "REVIEWING": 0,
+    "STALE": 0
+   }
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-p1013-20261213-1922",
+ "status": "OK"
+}
