@@ -1,0 +1,389 @@
+{
+  "schemaVersion": "1.0.0",
+  "requestId": "fr-43f28bae-c5e7-4af4-976a-e88e2ef60c68",
+  "sessionId": "chatgpt-near-ready-20261214-1746",
+  "operation": "submit.result",
+  "parameters": {
+    "fence": 245,
+    "result": {
+      "schemaVersion": "1.1.0",
+      "protocolVersion": "1.1.0",
+      "policyVersion": "2.1.0",
+      "packageId": "lp-0dec9598f45cfa83eaa095ab",
+      "phase": "INITIAL_REVIEW",
+      "actor": {
+        "role": "REVIEWER",
+        "family": "GPT-6.2",
+        "sessionId": "chatgpt-near-ready-20261214-1746"
+      },
+      "baseCommit": "c0aafd325381fbe2354763ffcefb1dba9150d8d4",
+      "startedAt": "2026-12-15T13:46:00Z",
+      "completedAt": "2026-12-15T13:50:00Z",
+      "assigned": [
+        "lk-3cafab6c-90ac-4aef-88d0-c70ead473425",
+        "lk-3d7bce21-cffd-4203-81b5-a11cd4e81e69",
+        "lk-68a804fd-da5e-4a1a-88ae-6ed31cb2199e",
+        "lk-68f85964-85b2-47c2-a1dc-4609a8572c8a",
+        "lk-a39656b6-d500-42d6-a17d-cf01b3edb331"
+      ],
+      "items": [
+        {
+          "propositionId": "lk-3cafab6c-90ac-4aef-88d0-c70ead473425",
+          "inputSha256": "61812607c602c555b92984d819531a5ccc1cf73c6a6cd66e87b35563cd30e854",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "path": "/action/text",
+              "explanation": "Article 5.16.3.3 §4 requires suitable equipment for recovery; title includes it but action does not. Direct classified-installation scope and separate incorporation under 6.8.1.2 are not operative conditions.",
+              "proposedCorrection": "Add suitable equipment to action, explicitly bind rubric 16.3 and non-classified incorporation with its exception; separate one-month definitive decommissioning from recovery on decommissioning or draining for repair. Bind relevant recognised technician rules and EU recovery obligations.",
+              "evidenceIds": [
+                "e1",
+                "e2"
+              ],
+              "severity": "MAJOR",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-da4e59eb4615ddfcd60b4639",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-7f587e773f780f5c9fe9d66f",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9d383e2397d2f6602ebad21a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "registerLinks": [
+            "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
+            "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "61812607c602c555b92984d819531a5ccc1cf73c6a6cd66e87b35563cd30e854",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          },
+          "notes": "Core one-month deadline and dedicated marked containers supported. Do not treat all repair as draining."
+        },
+        {
+          "propositionId": "lk-3d7bce21-cffd-4203-81b5-a11cd4e81e69",
+          "inputSha256": "6dad3452c64540350d7e24cc385c0e3c2a25183ba4b8fdbb6148398e42a1c898",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "path": "/conditions",
+              "explanation": "2015/2067 repealed from 29 September 2024 by 2024/2215. Article 11 provides correlation, Article 10 transition. Regulation 2024/573 and 2024/590 replace the older principal regulations with correlation provisions. The record leaves actual certification and exception scope unresolved.",
+              "proposedCorrection": "Bind successor articles/correlation tables, distinguish existing categories and transitional training from new certificate types; do not assume old Flemish wording or certificates are automatically invalid.",
+              "evidenceIds": [
+                "e1",
+                "e3",
+                "e4",
+                "e6"
+              ],
+              "severity": "MAJOR",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "SCOPE",
+              "path": "/title",
+              "explanation": "Company recognition is required for four named activities, not every leak check or recovery; title can be read more broadly than action. Non-classified section scope not explicit.",
+              "proposedCorrection": "Correct title and actor-specific duties, specify non-classified scope, preserve trainee full responsibility and manufacturer-site F-gas-only exception.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e5"
+              ],
+              "severity": "MAJOR",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-47b41c6dcc4cef7f7b796aea",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-25d840d888a8c364ddafb12a",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-9d383e2397d2f6602ebad21a",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "registerLinks": [
+            "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
+            "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "6dad3452c64540350d7e24cc385c0e3c2a25183ba4b8fdbb6148398e42a1c898",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          },
+          "notes": "Official 2024/2215 https://eur-lex.europa.eu/eli/reg_impl/2024/2215/oj ; 2024/573 https://eur-lex.europa.eu/eli/reg/2024/573/oj ; 2024/590 https://eur-lex.europa.eu/eli/reg/2024/590/oj. Newer archived VLAREM article retains old text."
+        },
+        {
+          "propositionId": "lk-68a804fd-da5e-4a1a-88ae-6ed31cb2199e",
+          "inputSha256": "0716c0041fca43823573cbb7ec887d6083b2b06744b2cf4c8449c50526da5771",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CONDITIONS",
+              "path": "/action",
+              "explanation": "The second paragraph requires insulation containing ODS or F-gases to be degassed with a closed system in a permitted installation. Record combines general gas removal and technician recognition but omits this specific treatment condition. Trainee and 2015/2067 exceptions qualify F-gas installations, not ODS recovery generally.",
+              "proposedCorrection": "Split gas removal/insulation treatment and technician recognition with precise waste-facility scope; restrict exceptions to their statutory paragraphs and substances.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7"
+              ],
+              "severity": "MAJOR",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "CURRENCY",
+              "path": "/limitations",
+              "explanation": "The obsolete EU references need legal correlation: 2024/2215 Article 11 and transition Article 10, and 2024/590 repeal/correlation provisions. General warning does not resolve applicability.",
+              "proposedCorrection": "Bind current EU provisions and archive evidence, check distinct VLAREM waste-facility and customer-site rules.",
+              "evidenceIds": [
+                "e2",
+                "e4"
+              ],
+              "severity": "MAJOR",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-16c9e0023593f4500d38f76d",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-cc02c977cf5ad294cfc2ca20",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "registerLinks": [
+            "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
+            "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "0716c0041fca43823573cbb7ec887d6083b2b06744b2cf4c8449c50526da5771",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          },
+          "notes": "Relevant primarily to authorised waste processing, not automatically all demolition contractors. No current EU certificate validity conclusion."
+        },
+        {
+          "propositionId": "lk-68f85964-85b2-47c2-a1dc-4609a8572c8a",
+          "inputSha256": "00514b6eab804165a44aaa869ae4c03811645b3846b826be3fc64c94510b181b",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "TIME",
+              "path": "/action/text",
+              "explanation": "§6 requires measures as quickly as possible, no later than 14 days after detection, achievable under best available techniques; action compresses this into tracing/sealing within 14 days, omitting urgency and the BAT qualifier. §3 point 2 separately requires immediate repairs.",
+              "proposedCorrection": "Restore urgency, BAT scope, exact detection trigger, follow-up check not on repair day and separate immediate requirement. Bind the twelve-month and fourteen-day periods to determination of consecutive annual loss >10% each year.",
+              "evidenceIds": [
+                "e4",
+                "e5",
+                "e6"
+              ],
+              "severity": "MAJOR",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "path": "/conditions",
+              "explanation": "The record aggregates distinct scopes and triggers for annual loss, refill, repair, shutdown, derogation and >100% notification. §5 thresholds govern following paragraphs; non-classified incorporation also requires chapter-specific conditions.",
+              "proposedCorrection": "Separate or bind atomic duties; preserve strict and inclusive thresholds, named enforcement division and written letter/email route. Distinguish EU leak-check obligations and regional additional duties.",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6",
+                "e7",
+                "e8"
+              ],
+              "severity": "MAJOR",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-407d00c046de4acd9048f66a",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-b4a8094789e5e467549ffc86",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-96c670cf8f08b43a3ea7fe58",
+              "outcome": "CONTEXT_ONLY"
+            },
+            {
+              "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "registerLinks": [
+            "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
+            "REG-21d350fa-36ce-433c-9ee8-9e67afa27362"
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "00514b6eab804165a44aaa869ae4c03811645b3846b826be3fc64c94510b181b",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          },
+          "notes": "No claim of a universal 14-day grace period. EU and Flemish regimes coexist."
+        },
+        {
+          "propositionId": "lk-a39656b6-d500-42d6-a17d-cf01b3edb331",
+          "inputSha256": "d514c48c92da02fc23b43538fcb1224e4d20cfe1eef9b6e0b5e6e24d70ea3b68",
+          "digestVersion": "2",
+          "disposition": "CORRECT",
+          "findings": [
+            {
+              "id": "f1",
+              "code": "CURRENCY",
+              "path": "/timing",
+              "explanation": "Evidence explicitly ends on 10 December 2026. Main includes later archived VLAREM copies dated 10 and 13 December, but this context bundle fails to list corresponding Art 1.1.2 versions. Earlier amendment reasoning is not itself a current source binding.",
+              "proposedCorrection": "Locate the later consolidated definitions, verify exact effective period and wording, preserve historical version and use a current successor or versioned evidence. Resolve old EU references with 2024/573 and 2024/590 correlation provisions.",
+              "evidenceIds": [
+                "e1",
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ],
+              "severity": "MAJOR",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            },
+            {
+              "id": "f2",
+              "code": "CONDITIONS",
+              "path": "/action",
+              "explanation": "Six legal definitions are combined and repair has no substantive definition in action; detailed limits of maintenance, repair and decommissioning are not represented independently.",
+              "proposedCorrection": "Split independently retrievable definitions or bind existing duplicates; represent scope heading and definition text accurately without construing definitions as duties.",
+              "evidenceIds": [
+                "e2",
+                "e3",
+                "e4",
+                "e5",
+                "e6"
+              ],
+              "severity": "MAJOR",
+              "rootCause": "MISSING_CONTEXT",
+              "resolution": "OPEN"
+            }
+          ],
+          "passages": [
+            {
+              "passageId": "p-48da6d7684e6d9148a1ac489",
+              "outcome": "YIELDED_CLAIMS"
+            },
+            {
+              "passageId": "p-228c51de6098f1e0fd848cdf",
+              "outcome": "CONTEXT_ONLY"
+            }
+          ],
+          "registerLinks": [
+            "REG-156e4988-c82a-4661-955d-4c6d0841d0a4"
+          ],
+          "dependencyDigests": {},
+          "attestation": {
+            "propositionSha256": "d514c48c92da02fc23b43538fcb1224e4d20cfe1eef9b6e0b5e6e24d70ea3b68",
+            "policyVersion": "2.1.0",
+            "evidenceRead": true,
+            "contextRead": false,
+            "applicability": "NOT_CHECKED",
+            "blind": true
+          },
+          "notes": "Historical wording supported; later full definitions not located in context. Do not approve current legal force."
+        }
+      ],
+      "blocked": [],
+      "checks": [
+        {
+          "command": "python3 scripts/legal-review.py check --blind",
+          "detail": "run by the remote factory executor at c0aafd325381fbe2354763ffcefb1dba9150d8d4",
+          "kind": "EVIDENCE",
+          "result": "PASS",
+          "seconds": 7.5
+        },
+        {
+          "command": "python3 scripts/legal-factory.py graph",
+          "detail": "run by the remote factory executor at c0aafd325381fbe2354763ffcefb1dba9150d8d4",
+          "kind": "GRAPH",
+          "result": "PASS",
+          "seconds": 2.3
+        }
+      ],
+      "sourceSnapshot": [
+        {
+          "sourceId": "flemish-vlarem-ii-1995",
+          "sourceSha256": "1acee144abbbdf63070c7b021b5b0958dd36b24d55dab42cf4325eddedbe744c"
+        }
+      ],
+      "notes": "Independent review of archived Flemish propositions against blind evidence, newer archive excerpts and official EU successor regulations. All require remediation. Current complete source/dependency binding, classification and applicability not attested. No edits or readiness promotion."
+    }
+  },
+  "baseCommit": "c0aafd325381fbe2354763ffcefb1dba9150d8d4",
+  "createdAt": "2026-12-15T13:50:00Z",
+  "actor": {
+    "family": "GPT-6.2"
+  }
+}
