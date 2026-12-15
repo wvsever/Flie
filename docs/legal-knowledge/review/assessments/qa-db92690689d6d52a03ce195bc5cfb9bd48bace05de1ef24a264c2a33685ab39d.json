@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "1.0.0",
+  "propositionId": "lk-51db0f17-2309-465c-884e-bc68af2c4c67",
+  "propositionDigest": "755911aca9166ea30268d6eb9a3f65f1ead031d5116ef33ad5cc637affc4cce6",
+  "digestVersion": "2",
+  "dependencyDigests": {},
+  "sourceDigests": {
+    "flemish-energy-decree-2009": "b3fe90b808925546237c7ea1400cac659e55c9f35eb7c4a3aae7b082676a7a2c"
+  },
+  "policyVersion": "2.1.0",
+  "asOf": "2026-12-14",
+  "reviewerSession": "chatgpt-lr7c-p2-energy-20261214",
+  "resultReference": "docs/legal-knowledge/review/results/lp-dd3779fb2d86d5143c4d2593-INITIAL_REVIEW-chatgpt-lr7c-p2-energy-20261214.json",
+  "resultSha256": "1e05948b66f7256e7654b843e969cacd07a480eeed2798769274951cc1a65db1",
+  "provenance": "INDEPENDENT_SEMANTIC",
+  "dimensions": {
+    "correctness": {
+      "value": "UNVERIFIED",
+      "rationale": "The 60-day regulator period after receipt and 15-day operator advisory period are supported. §2 also contains four refusal grounds, additional scrutiny for installations connected before 1 January 2019 changing connection from that date, and five-year automatic lapse without commissioning.",
+      "reviewedScope": "Energiedecreet art 4.5.1 §2 cross-site direct line/pipe procedure",
+      "evidenceRefs": ["e1", "e2"],
+      "missingSources": [
+        "Authentic current amendment chain, Government conditions and complete linked authorisation provisions."
+      ]
+    },
+    "contextCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "The 60-day regulator period after receipt and 15-day operator advisory period are supported. §2 also contains four refusal grounds, additional scrutiny for installations connected before 1 January 2019 changing connection from that date, and five-year automatic lapse without commissioning. Two distinct procedural actors and periods are combined.",
+      "reviewedScope": "Energiedecreet art 4.5.1 §2 cross-site direct line/pipe procedure",
+      "evidenceRefs": ["e1", "e2"],
+      "missingSources": [
+        "Authentic current amendment chain, Government conditions and complete linked authorisation provisions."
+      ]
+    },
+    "evidenceCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Archived evidence passed exact quotation checks, but complete current source and amendment context not established.",
+      "reviewedScope": "Energiedecreet art 4.5.1 §2 cross-site direct line/pipe procedure",
+      "evidenceRefs": ["e1", "e2"],
+      "missingSources": [
+        "Authentic current amendment chain, Government conditions and complete linked authorisation provisions."
+      ]
+    },
+    "legalForce": {
+      "value": "UNKNOWN",
+      "rationale": "The current Codex consolidation corroborates the narrow provision; authentic amendment/commencement history not fully verified.",
+      "reviewedScope": "Energiedecreet art 4.5.1 §2 cross-site direct line/pipe procedure",
+      "evidenceRefs": ["e1", "e2"],
+      "missingSources": [
+        "Authentic current amendment chain, Government conditions and complete linked authorisation provisions."
+      ]
+    },
+    "applicability": {
+      "value": "PARTIAL",
+      "rationale": "Statutory actor and narrow scenario identified, but applicability to an actual company/case is conditional.",
+      "reviewedScope": "Energiedecreet art 4.5.1 §2 cross-site direct line/pipe procedure",
+      "evidenceRefs": ["e1", "e2"],
+      "missingSources": [
+        "Authentic current amendment chain, Government conditions and complete linked authorisation provisions."
+      ],
+      "scenario": {
+        "actor": "Flemish Utilities Regulator and relevant network operator",
+        "jurisdiction": "BE-VLG",
+        "facts": ["Cross-site direct electricity line or gas pipe application"],
+        "sectorContext": {
+          "status": "PARTIAL"
+        }
+      }
+    },
+    "atomicity": {
+      "value": "COMPOUND",
+      "rationale": "Several distinct duties, permissions, actors or time periods are represented together.",
+      "reviewedScope": "Energiedecreet art 4.5.1 §2 cross-site direct line/pipe procedure",
+      "evidenceRefs": ["e1", "e2"],
+      "missingSources": []
+    },
+    "uniqueness": {
+      "value": "UNKNOWN",
+      "rationale": "Duplicate scan returned zero pairs but skipped one bucket; exhaustive semantic uniqueness not verified.",
+      "reviewedScope": "Energiedecreet art 4.5.1 §2 cross-site direct line/pipe procedure",
+      "evidenceRefs": ["e1", "e2"],
+      "missingSources": ["Complete semantic corpus comparison"]
+    },
+    "logicalCompleteness": {
+      "value": "PARTIAL",
+      "rationale": "Keep two actors and clocks distinct. Link complete authorisation conditions and expiry; do not import 90-day extension/tacit authorisation from closed distribution network article 4.6.1.",
+      "reviewedScope": "Energiedecreet art 4.5.1 §2 cross-site direct line/pipe procedure",
+      "evidenceRefs": ["e1", "e2"],
+      "missingSources": [
+        "Authentic current amendment chain, Government conditions and complete linked authorisation provisions."
+      ]
+    }
+  },
+  "productRelevance": {
+    "construction": {
+      "value": "CONTEXTUAL",
+      "rationale": "Useful construction context, not a direct ordinary contractor obligation.",
+      "reviewedScope": "Energiedecreet art 4.5.1 §2 cross-site direct line/pipe procedure",
+      "evidenceRefs": ["e1", "e2"],
+      "missingSources": []
+    }
+  },
+  "findingSubcodes": [
+    {
+      "findingId": "f1",
+      "subcode": "MISSING_CONTEXT"
+    },
+    {
+      "findingId": "f2",
+      "subcode": "NON_ATOMIC"
+    }
+  ]
+}

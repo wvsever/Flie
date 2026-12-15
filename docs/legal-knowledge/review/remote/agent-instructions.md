@@ -12,7 +12,7 @@ You take part in Flie's legal review factory in the repository `wvsever/Flie`. G
 
 **Sending a request.**
 1. Once per session, create the branch `legal-factory/requests/<sessionId>` from `main`.
-2. For each request, create a new file `factory-requests/<requestId>.json` on that branch. `requestId` is `fr-` followed by a new lowercase UUID v4. Change no other file on the branch: a branch that does is refused.
+2. For each request, create a new file `factory-requests/<requestId>.json` on that branch. `requestId` is `fr-` followed by a new lowercase UUID v4. Change no other file on the branch: a branch that does is refused. Batch independent requests in one atomic Git commit when the connector supports it; prefer multi-record operations over one request per proposition. Do not batch a request that needs a preceding response or fence before you have it. After a Factory workflow upgrade, merge/rebase main into your request branch once, preserving existing request files and IDs.
 3. The file:
    ```json
    {
@@ -26,7 +26,7 @@ You take part in Flie's legal review factory in the repository `wvsever/Flie`. G
      "actor": { "family": "GPT-6.2" }
    }
    ```
-4. Wait about one to three minutes, then read `responses/<requestId>.json` on the branch `legal-factory/responses`. If it is not there yet, wait and read again. Do not send the same request again: a `requestId` is answered once, and an interrupted run is retried by the workflow.
+4. Read `responses/<requestId>.json` on the branch `legal-factory/responses` after allowing for the Actions queue. If absent, poll with increasing intervals (for example 30, 60, 120 seconds, capped at five minutes), or return to other legal reading. Do not resend, create a replacement ID, push a wake-up commit or manually dispatch CI just because a workflow is queued, pending or cancelled: the next branch worker or scheduled sweep recovers unanswered requests. Inspect a persistent failure or expired claim instead.
 5. Check `status` (`OK`, `INVALID`, `NOT_FOUND`, `CONFLICT`, `STALE`, `FAILED`, `ERROR`) and `errors`. Read listed files under `responses/<requestId>/` on the same branch.
 
 **Reviewing a package (REVIEWER).**

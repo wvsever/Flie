@@ -1,0 +1,282 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6185fbf0d6bc931680f57341",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "GPT-6.2",
+    "sessionId": "chatgpt-p1014-20261213-1923"
+  },
+  "baseCommit": "0a18e46e886925aaea29efdfad387af7dbdee122",
+  "startedAt": "2026-12-14T19:40:00Z",
+  "completedAt": "2026-12-14T19:45:04.107Z",
+  "assigned": [
+    "lk-415d1600-f492-4df2-b5a2-ba776e5d3c64",
+    "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd",
+    "lk-ee8072ce-6b8a-4170-81c9-3ca62fdfb31e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-415d1600-f492-4df2-b5a2-ba776e5d3c64",
+      "inputSha256": "f509c863e5a0262724c3ce4f6b656eb42364737c6eff2f5f1032d73c1d01336d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The guidance still mentions an aspirant certificate as an available alternative. BVR 30 November 2018, art. 39, deletes that certificate from art. 8.5.1 §§1–2 and repeals §4, effective 1 January 2019 under art. 72. Its transition converts existing holders to the corresponding certificate. Current art. 8.5.1 §3 is an individual natural-person certificate. The record distinguishes form and law but does not warn that the aspirant alternative is obsolete.",
+          "proposedCorrection": "Archive the amendment (NUMAC 2018015561), cite the current art. 8.5.1 §§1–3 and transition; retain the exact guidance quote as historical/contradictory wording, not a currently available option. Distinguish the certified natural person from the contracting company.",
+          "evidenceIds": ["e15", "e18", "e19"],
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN",
+          "missingSource": "BVR 30 November 2018, NUMAC 2018015561, arts. 39, 72 and transition in Energiebesluit art. 12.3.5 historical wording; https://etaamb.openjustice.be/nl/besluit-van-de-vlaamse-regering-van-30-november-2018_n2018015561.html"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The form's BIM number and architect choice are not a complete statutory eligibility test; the current MB 25 February 2026 arts. 3 and 6 distinguish two premium routes and refer to a manager or employee's certification at the time of works. The separate earlier quality validation route needs dated analysis.",
+          "proposedCorrection": "Link the current binding proposition lk-0f5b23f0-24a4-4c08-944e-728af591c98f and retain the precise form scope, form date uncertainty, alternative certificate equivalence, and unresolved validation route.",
+          "evidenceIds": ["e6", "e7", "e8", "e18"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9222545c952f7227151e35b2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-e9e5e2becee7b8e4c9a432c6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-5a8c7078833d5d8bc1947762",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-c1bb121e812a192479522f44",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-263017744f54f92e05f93cdc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-1f320fce421604eae23ac2fc",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-51982e1c55cac822aa1c2207",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-81420ea41c11bbcbad85f728",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        }
+      ],
+      "unreadSources": [
+        "Full authentic 2018 Gazette and current form validity not archived/verified here; HTML amendment mirror and current Codex checked. All historical premium cohorts and post-2026 third-party validation route not verified."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind targeted spot check of existing factory-ready record; no PASS or approval. No proposition edited."
+    },
+    {
+      "propositionId": "lk-99bd0fe1-42a0-466c-849c-52d017d18fbd",
+      "inputSha256": "cf775ae067df0ef4e4f532ed8d0306ad1562d9d84c6d21fe647e64d509970da4",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "Art. 8.5.1 §2 (p-51982e1c55cac822aa1c2207) recognizes equivalent certificates issued under the Directive criteria by an authorised body in another region or EU Member State. The form asks for a RESCert number and this record names the form validator, but its legal conditions do not establish the equivalence alternative; its limitations explicitly state §2 was unread. A RESCert-only test could incorrectly exclude a legally equivalent holder.",
+          "proposedCorrection": "Add direct §2 evidence and explicitly distinguish the statutory certificate equivalence from the form's RESCert field; do not infer how an equivalent certificate is entered. Keep the specific premium route and F-gas qualification separate.",
+          "evidenceIds": ["e32", "e33", "e34", "e35"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The structured timing array is empty despite the technical decree's effective date and express saving for applications made before 1 March 2026 (arts. 7–8). Some conditions already mention the date; a complete applicability assessment requires the specific premium application cohort, not merely the installation or form version date.",
+          "proposedCorrection": "Add the technical-regime transition with direct evidence, separately from application eligibility, and avoid declaring the administrative form current for every cohort.",
+          "evidenceIds": ["e26", "e29", "e41", "e42"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "OPEN"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4daaeb61aa2d5006eeec9837",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-3edebdce9ebb881983cb75b4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-38203f32f22fc10aa9d90864",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-b51dce9c47e1c882511a81b6",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-090ed91dbb140ed9acb081a2",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-fcebdeac8779e3b4ee6eb8d4",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-b03c2375566a5d3c82f5fb81",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-4ae78f30e0408e3636616760",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-0606e474f00fe97d63a01b4a",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-64acc00a6cb6cabdeb957933",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-ecff76706f78f9991acda914",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-d2ce736bf1a1c320abb08c75",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-51982e1c55cac822aa1c2207",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-5a4c2e1b8e259c7b110d8d88",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-785b981678b3fbf508619d1c",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        }
+      ],
+      "unreadSources": [
+        "Underlying EU efficiency regulations, EN 14511, complete application scope and form validity not fully checked. No complete applicability attestation."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind targeted spot check of existing factory-ready record; no PASS or approval. No proposition edited."
+    },
+    {
+      "propositionId": "lk-ee8072ce-6b8a-4170-81c9-3ca62fdfb31e",
+      "inputSha256": "9773d28fc7b318082736f6547b6ff6c64ab3cce81d163d6e0313e9cb6dbb1d33",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "The ministerial art. 50 wording retains the aspirant reference, but BVR 30 November 2018 art. 39 removes the aspirant certificate and repeals the enabling §4 of art. 8.5.1 from 1 January 2019 (art. 72); existing aspirants were converted under the transitional rule. This is corroborated by the current Codex and RESCert. The title and actor currently treat an applicant for an aspirant certificate as a live category.",
+          "proposedCorrection": "Preserve the exact ministerial wording and historical provenance; archive and cite the 2018 amendment and transition, qualify the actor to current certificate applicants, and explain the obsolete ministerial wording without inventing a new certification route. Keep the unknown categories 1°/1 and 4°.",
+          "evidenceIds": ["e2", "e3", "e12", "e13", "e16"],
+          "rootCause": "STALE_VERSION",
+          "resolution": "OPEN",
+          "missingSource": "BVR 30 November 2018, NUMAC 2018015561, arts. 39, 72 and transition; https://etaamb.openjustice.be/nl/besluit-van-de-vlaamse-regering-van-30-november-2018_n2018015561.html"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-26fb8f571955b6a483e69d28",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-81420ea41c11bbcbad85f728",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        },
+        {
+          "passageId": "p-5deac2a72663e3285c32b6ec",
+          "outcome": "CONTEXT_ONLY",
+          "note": "Inspected cited quotation or targeted statutory context; not a full-context PASS."
+        }
+      ],
+      "unreadSources": [
+        "Authentic 2018 Gazette version not archived/verified here; amendment HTML mirror and current Codex checked. Other linked annexes, historical cohorts and all amendments not fully verified."
+      ],
+      "dependencyDigests": {},
+      "notes": "Non-blind targeted spot check of existing factory-ready record; no PASS or approval. No proposition edited."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "EVIDENCE",
+      "result": "PASS",
+      "seconds": 10.9
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "detail": "run by the remote factory executor at 0a18e46e886925aaea29efdfad387af7dbdee122",
+      "kind": "GRAPH",
+      "result": "PASS",
+      "seconds": 3.4
+    }
+  ],
+  "notes": "Targeted spot check with primary legal text and amendment identification; previous readiness metadata was visible, so no blind or complete context attestation. Distinguish archived source and newly identified amendment requiring acquisition."
+}
