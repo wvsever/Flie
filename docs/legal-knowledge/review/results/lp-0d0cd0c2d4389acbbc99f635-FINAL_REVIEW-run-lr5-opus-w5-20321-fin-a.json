@@ -1,0 +1,454 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0d0cd0c2d4389acbbc99f635",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w5-20321-fin-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "864efe4eae454d53febc41e272caebcad0e0022e",
+  "startedAt": "2026-12-15T21:45:54Z",
+  "completedAt": "2026-12-15T21:47:10Z",
+  "assigned": [
+    "lk-012da4b2-79cf-4f32-9da0-86aa256e502c",
+    "lk-0856a4cc-72e3-4f80-9184-2f0696259190",
+    "lk-2fd4b223-f3ab-4587-a164-505c23a8f4bb",
+    "lk-36fd5317-5208-4faa-809e-fcd7b34a0b83",
+    "lk-3c2f84a8-ec75-40b4-9314-99e4837a8ac0",
+    "lk-44518a42-1cf4-41ef-b19f-926b2c967d00",
+    "lk-5ee55a8a-cd28-4733-9486-f259105555f8",
+    "lk-68763847-532a-4e83-ac63-59a30e762b50",
+    "lk-6dcfc045-5d2a-418e-ab7d-1879aba5eea9"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-012da4b2-79cf-4f32-9da0-86aa256e502c",
+      "inputSha256": "73486ef24c3b64bc84e9c1d1c28eca4307baf4602c5e67a5bc3473cca5e5d8cf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-63ef3bb4b25786522038ba19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2ffa2118c7b2dfe71e0d9e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eeba4bf7d2a750aef1e48dd2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99fce003013385e573d49fcf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "73486ef24c3b64bc84e9c1d1c28eca4307baf4602c5e67a5bc3473cca5e5d8cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. I.2-27 binds every employer under the Codex scope (art. I.1-2), including construction employers, explicitly naming off-site work on sites and multi-employer workplaces.",
+        "blind": true
+      },
+      "notes": "Checked §§ 1-7 of art. I.2-27 in the archived Codex: trigger (royal declaration of epidemic emergency plus 2-month phase-1 tail), adviser advice, social consultation, Generic Guide presumption, information and training duties all match; § 7 correctly left to the sibling record."
+    },
+    {
+      "propositionId": "lk-0856a4cc-72e3-4f80-9184-2f0696259190",
+      "inputSha256": "f6834d08ba3f6fd5adb26bfd8fdb176aebaf335d43cb1738f61a72454ca7c96f",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. III.1-46 § 1 of the same chapter (Book III title 1 chapter VI, general provisions on social facilities) lets the social facilities of the employer's own dwelling replace the facilities of art. III.1-39, which include the refectory, when no more than five workers must use them, no specific risk of soiling, intoxication or contamination is found, the dwelling contains or adjoins the workplace, the facilities are actually made available, the competent prevention adviser gave a favourable opinion and has access during working hours, and the inspector has access during working hours; § 2 lets several employers using the same building set up common facilities in a shared room. The record lists only the two art. III.1-58 exceptions, so a small employer meeting these conditions would wrongly be told it must set up a separate refectory or obtain the Committee's agreement.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add an exception citing art. III.1-46 § 1 (employer's dwelling facilities may replace the refectory under the six cumulative conditions, at most five workers) and § 2 (common facilities for several employers using the same building), with new evidence quotes from the archived Codex; optionally note in a limitation that the underlying duty to provide a refectory is art. III.1-39, 2°, and that art. III.1-40 and annex III.1-1 set minimum requirements not modelled here.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b675885483b339dec519e21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2baf0f771f56030dcdc825f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-73bd2121d39f9470dea8614f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff5861b406fdf77e4959d701",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a97cb8c4a9b7c252f002552",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ff3104d6d2f6932944fab0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0701321eb9b851f63a8831d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51455303ad40b1e13002c864",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f6834d08ba3f6fd5adb26bfd8fdb176aebaf335d43cb1738f61a72454ca7c96f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company's own buildings and grounds (offices, depots); temporary or mobile construction sites are excluded by art. III.1-1, 2°, as the record states.",
+        "blind": true
+      },
+      "notes": "Art. III.1-58 and the III.1-1 scope are correctly read; the derogation of art. III.1-46 in the same chapter is missing."
+    },
+    {
+      "propositionId": "lk-2fd4b223-f3ab-4587-a164-505c23a8f4bb",
+      "inputSha256": "9edbeab83982e06a4ca3ef18bb0c7e9ff3983fa570f0421446dce84d9b59d31f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-3ea990d5614e5d8d2b625b7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-623d0f17a6e1b823f9d7a048",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b69fc134c4838ca38c295ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad9c0bd7ff91b616aba2927",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4050d668394067574cf5365e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ac318a8e7fdc091d7a1eb94",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9edbeab83982e06a4ca3ef18bb0c7e9ff3983fa570f0421446dce84d9b59d31f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book IV title 4 governs use of lifting equipment by any employer, including on construction sites where cranes and slings are used.",
+        "blind": true
+      },
+      "notes": "Art. IV.4-9 two paragraphs and the employer link through art. IV.4-5 match the archived text; no exception in title 4 chapter II found."
+    },
+    {
+      "propositionId": "lk-36fd5317-5208-4faa-809e-fcd7b34a0b83",
+      "inputSha256": "8a06ce6c16ac3a7a34ca3b241385e43964bf69c7b33eb64ade387913e9ae672c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-10095ac89e63e527cbf87cc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-887df3f08e1bd749be9530ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8a6106a699af85a56ea7c22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5e3f75c83ccee2a4f92def",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30a8fb87e84f43be3ba121eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2aedfc5afd1cc9b7f694d1c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8a06ce6c16ac3a7a34ca3b241385e43964bf69c7b33eb64ade387913e9ae672c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction work can expose workers to carcinogenic agents (e.g. crystalline silica, wood dust), bringing it under Book VI title 2 when the risk analysis shows it.",
+        "blind": true
+      },
+      "notes": "Art. VI.2-8 and the VI.2-1 scope (ionising-radiation exclusion, annex VI.2-3 limitation) match the archived text."
+    },
+    {
+      "propositionId": "lk-3c2f84a8-ec75-40b4-9314-99e4837a8ac0",
+      "inputSha256": "1aaf8cfaec0c8b61fb1ac44876db6804d58a6a94630fae51e0f1a7d9a6972ad5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2baf0f771f56030dcdc825f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73bd2121d39f9470dea8614f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa1f56790a630683192bb86e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff5861b406fdf77e4959d701",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa0e03bae59da47b0a11d80b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a97cb8c4a9b7c252f002552",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1aaf8cfaec0c8b61fb1ac44876db6804d58a6a94630fae51e0f1a7d9a6972ad5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company's own premises and grounds; temporary or mobile construction sites are excluded by art. III.1-1, 2°, as the record states.",
+        "blind": true
+      },
+      "notes": "Art. III.1-59 is correctly stated as a duty of the workers; scope exclusion of temporary or mobile sites present."
+    },
+    {
+      "propositionId": "lk-44518a42-1cf4-41ef-b19f-926b2c967d00",
+      "inputSha256": "6de1463379a5c027464a96306c19b0d17d4e64a331107d27b8223d2944a602cf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0c04bc041080345d7a888945",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66fdefc9ac47f78bd0e83b8d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10095ac89e63e527cbf87cc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e5e3f75c83ccee2a4f92def",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30a8fb87e84f43be3ba121eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2aedfc5afd1cc9b7f694d1c7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6de1463379a5c027464a96306c19b0d17d4e64a331107d27b8223d2944a602cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Maintenance work with foreseeable high exposure to CMR or endocrine-disrupting agents can occur in construction; Book VI title 2 then applies under art. VI.2-1.",
+        "blind": true
+      },
+      "notes": "Art. VI.2-6 trigger, Committee consultation and the three measures (including the Book III title 6 signalling reference) match the archived text."
+    },
+    {
+      "propositionId": "lk-5ee55a8a-cd28-4733-9486-f259105555f8",
+      "inputSha256": "0340271b576caeb8a5c03ff9a700fb54b5edd8a862209e724fa233717f8966ca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-544f13940d6ad4faf09f3aee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea990d5614e5d8d2b625b7f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-623d0f17a6e1b823f9d7a048",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad9c0bd7ff91b616aba2927",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4050d668394067574cf5365e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ac318a8e7fdc091d7a1eb94",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0340271b576caeb8a5c03ff9a700fb54b5edd8a862209e724fa233717f8966ca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Suspended loads are routine on construction sites; Book IV title 4 applies to any employer using lifting equipment.",
+        "blind": true
+      },
+      "notes": "Art. IV.4-8 two prohibitions, the 'required for the proper course of the work' exception and the procedure sentence are faithfully stated, with the ambiguity of the last sentence flagged."
+    },
+    {
+      "propositionId": "lk-68763847-532a-4e83-ac63-59a30e762b50",
+      "inputSha256": "75a54f4d81b168b895d8c7aee409f8cfb9c1519515872a65c82ccc35a2854184",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-313c70db84f1b5c0babc80f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3d318244f777fa2aef748ae0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8dd9b31d16f11672b1396068",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8cb19f28e8b0de08efebca09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "75a54f4d81b168b895d8c7aee409f8cfb9c1519515872a65c82ccc35a2854184",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Repair and maintenance on asbestos-containing installations is construction-relevant; Book VI title 3 applies to all Codex employers (art. VI.3-1).",
+        "blind": true
+      },
+      "notes": "Art. VI.3-42 (as amended by KB 19 December 2025, in force 22 December 2025) and its link to chapter IX (art. VI.3-41) and chapter X match the archived text."
+    },
+    {
+      "propositionId": "lk-6dcfc045-5d2a-418e-ab7d-1879aba5eea9",
+      "inputSha256": "6754b9c1c60dd66afecc635fc6d8c1b60c8b2b0cd15db85ebeff1ef41b9d4ca2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4050d668394067574cf5365e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ac318a8e7fdc091d7a1eb94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-544f13940d6ad4faf09f3aee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aad9c0bd7ff91b616aba2927",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6754b9c1c60dd66afecc635fc6d8c1b60c8b2b0cd15db85ebeff1ef41b9d4ca2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Mobile and demountable cranes are common on construction sites; Book IV title 4 applies to their use.",
+        "blind": true
+      },
+      "notes": "Art. IV.4-6 and the employer link via art. IV.4-5 match; fixed equipment correctly referred to art. IV.4-1."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 9.9,
+      "detail": "run once by the orchestrator at 864efe4eae454d53febc41e272caebcad0e0022e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.1,
+      "detail": "run once by the orchestrator at 864efe4eae454d53febc41e272caebcad0e0022e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 16
+  }
+}
