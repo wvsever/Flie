@@ -157,7 +157,60 @@ def check_validity(value, p, as_of):
 TEMPORAL_KEYS = ("entryIntoForce", "applicationFrom", "applicationUntil", "repeal")
 
 
-def temporal_validity(assessment, result, raw, as_of):
+# Each epoch applies to the whole proposition, with source/version/passage evidence.
+INTERVAL_AUTHORITIES = {"LEGISLATION", "CAO", "CASE_LAW"}
+
+
+def compile_intervals(record, registry):
+    evidence = {e["id"]: e for e in record.get("evidence", [])}
+    compiled = []
+    for interval in (record.get("legalValidity") or {}).get("intervals", []):
+        start = day(interval["from"])
+        end = day(interval["until"]) if interval["until"] is not None else datetime.date.max
+        refs = interval["evidenceIds"]
+        bindings = []
+        supported = bool(refs) and start < end
+        for ref in refs:
+            e = evidence.get(ref, {})
+            source = (registry or {}).get(e.get("sourceId"), {})
+            if (not e.get("sourceSha256") or e["sourceSha256"] != source.get("sha256")
+                    or source.get("authority") not in INTERVAL_AUTHORITIES
+                    or source.get("status") != "VERIFIED" or not e.get("passageId") or not e.get("versionId")):
+                supported = False
+            bindings.append({k: e.get(k) for k in ("id", "sourceId", "sourceSha256", "passageId", "versionId")})
+        compiled.append((start, end, interval, supported, bindings))
+    return compiled
+
+
+def interval_projection(compiled, applicable, evaluated):
+    """Reuse only within a single uncontested, evidenced half-open epoch."""
+    first, last = min(applicable, evaluated), max(applicable, evaluated)
+    intersecting = [x for x in compiled if x[0] <= last and first < x[1]]
+    active = [x for x in intersecting if x[0] <= evaluated < x[1]]
+    overlapping = any(max(a[0], b[0], first) <= last and
+                      max(a[0], b[0], first) < min(a[1], b[1])
+                      for i, a in enumerate(intersecting) for b in intersecting[i+1:])
+    reasons = set()
+    if overlapping:
+        reasons.add("TEMPORAL_SOURCE_CONFLICT")
+    if len(active) != 1:
+        reasons.add("TEMPORAL_COVERAGE_UNKNOWN")
+    if len(intersecting) != 1 or not active or not (active[0][0] <= first and last < active[0][1]):
+        if first != last:
+            reasons.add("LEGAL_TRANSITION_CROSSED")
+    if any(not x[3] for x in intersecting):
+        reasons.add("TEMPORAL_EVIDENCE_UNVERIFIED")
+    if any(x[2].get("condition") or x[2]["legalForce"] in ("UNKNOWN", "SUSPENDED")
+           or x[2]["application"] == "UNKNOWN" for x in intersecting):
+        reasons.add("TEMPORAL_COVERAGE_UNKNOWN")
+    selected = None
+    if len(active) == 1 and not reasons:
+        x = active[0]
+        selected = {**x[2], "sourceEvidence": x[4]}
+    return selected, reasons
+
+
+def temporal_validity(assessment, result, raw, as_of, registry=None, interval_cache=None):
     """Project immutable attestations against the checked-out legal timeline.
 
     Legacy assessments have no independent prospective validity attestation.
@@ -168,7 +221,7 @@ def temporal_validity(assessment, result, raw, as_of):
     evaluated = day(as_of)
     applicable = day(assessment["asOf"])
     completed = protocol._instant(result["completedAt"]).date()
-    reasons, boundaries, verified = set(), [], {}
+    reasons, boundaries, verified, intervals = set(), [], {}, {}
     if evaluated < applicable:
         reasons.add("AFTER_PROJECTION_DATE")
     if evaluated < completed:
@@ -189,6 +242,40 @@ def temporal_validity(assessment, result, raw, as_of):
                 boundaries.append({"propositionId": pid, "kind": key, "date": when.isoformat()})
                 if applicable < when <= evaluated:
                     reasons.add("LEGAL_TRANSITION_CROSSED")
+        if "intervals" in lv:
+            if interval_cache is not None:
+                if pid not in interval_cache:
+                    interval_cache[pid] = compile_intervals(record, registry)
+                compiled = interval_cache[pid]
+            else:
+                compiled = compile_intervals(record, registry)
+            selected, interval_reasons = interval_projection(compiled, applicable, evaluated)
+            reasons.update(interval_reasons)
+            intervals[pid] = selected
+            for start, end, interval, supported, _ in compiled:
+                if supported:
+                    boundaries.append({"propositionId": pid, "kind": interval["boundaryKind"], "date": start.isoformat()})
+                    if interval["until"] is not None:
+                        boundaries.append({"propositionId": pid, "kind": "INTERVAL_END", "date": end.isoformat()})
+            if not verification or day(verification) > completed:
+                reasons.add("TEMPORAL_VERIFICATION_UNKNOWN")
+            if selected:
+                force = selected["legalForce"]
+                if (force == "IN_FORCE" and
+                        (("entryIntoForce" in known and evaluated < known["entryIntoForce"]) or
+                         ("repeal" in known and evaluated >= known["repeal"]))):
+                    reasons.add("TEMPORAL_SOURCE_CONFLICT")
+                if selected["application"] == "APPLICABLE" and (
+                        ("applicationFrom" in known and evaluated < known["applicationFrom"]) or
+                        ("applicationUntil" in known and evaluated >= known["applicationUntil"])):
+                    reasons.add("TEMPORAL_SOURCE_CONFLICT")
+                if pid == assessment["propositionId"]:
+                    asserted = assessment.get("dimensions", {}).get("legalForce", {}).get("value")
+                    if asserted not in (None, "UNKNOWN", force):
+                        reasons.add("TEMPORAL_SOURCE_CONFLICT")
+            if lv.get("transitional"):
+                reasons.add("TRANSITIONAL_PROVISIONS_REQUIRE_REASSESSMENT")
+            continue
         if evaluated <= applicable:
             continue
         if not verification or day(verification) > completed:
@@ -209,6 +296,7 @@ def temporal_validity(assessment, result, raw, as_of):
             "reviewCompletedOn": completed.isoformat(),
             "sourceVerificationDate": None,
             "legalValidityVerifiedOnByProposition": verified,
+            "verifiedIntervalsByProposition": intervals,
             "evaluatedAsOf": as_of,
             "status": "REASSESS" if reasons else "VALID",
             "reasons": sorted(reasons),
@@ -436,12 +524,13 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
     invalid = []
     paths = sorted((root / ASSESSMENTS).glob("*.json"))
     passages = index_passages(root) if paths else {}
+    interval_cache = {}  # One compilation per proposition per immutable corpus snapshot.
     for path in paths:
         try:
             a = json.loads(path.read_bytes())
             require(path.stem == assessment_id(a), "filename must be content-addressed assessment ID")
             reasons = validate_assessment(a, schema, domains, raw, digests, source_registry, indexed, policies, passages)
-            temporal = temporal_validity(a, indexed[a["resultReference"]], raw, as_of)
+            temporal = temporal_validity(a, indexed[a["resultReference"]], raw, as_of, source_registry, interval_cache)
             reasons = sorted(set(reasons) | set(temporal["reasons"]))
             by_pid[a["propositionId"]].append({"id":path.stem, "assessment":a, "staleReasons":reasons,
                                               "temporalValidity":temporal})

@@ -137,7 +137,7 @@ class QualityTests(unittest.TestCase):
             self.validate()
 
     def temporal_entry(self, as_of):
-        temporal = q.temporal_validity(self.a, self.result, self.raw, as_of)
+        temporal = q.temporal_validity(self.a, self.result, self.raw, as_of, self.registry)
         return {"id":"1","assessment":self.a,"staleReasons":temporal["reasons"],
                 "temporalValidity":temporal}
 
@@ -189,6 +189,66 @@ class QualityTests(unittest.TestCase):
     def test_historical_projection_cannot_use_future_review(self):
         self.a["asOf"] = "2026-12-12"
         self.assertIn("REVIEW_AFTER_PROJECTION_DATE",self.temporal_entry("2026-12-12")["staleReasons"])
+
+    def set_epochs(self, pid, *epochs):
+        self.registry["s"].update(authority="LEGISLATION", status="VERIFIED")
+        self.raw[pid]["evidence"] = [{"id":"e1","sourceId":"s","sourceSha256":SHA,
+                                      "passageId":"p-"+"a"*24,"versionId":"v1"}]
+        self.raw[pid]["legalValidity"] = {"verifiedOn":DATE, "intervals":list(epochs)}
+
+    def epoch(self, start, end, kind="COMMENCEMENT", force="IN_FORCE", application="APPLICABLE", **extra):
+        return {"from":start, "until":end, "boundaryKind":kind, "legalForce":force,
+                "application":application, "evidenceIds":["e1"], **extra}
+
+    def test_partial_commencement_and_amendment_are_selective(self):
+        self.set_known_interval()
+        self.set_epochs(PID, self.epoch("2026-01-01","2026-12-15"),
+                        self.epoch("2026-12-15",None,"AMENDMENT"))
+        self.set_epochs(DEP, self.epoch("2026-01-01","2027-01-01"),
+                        self.epoch("2027-01-01",None,"PARTIAL_COMMENCEMENT"))
+        entry = self.temporal_entry("2026-12-14")
+        self.assertTrue(q.assessment_current(entry,"2026-12-14"))
+        self.assertEqual(entry["temporalValidity"]["verifiedIntervalsByProposition"][PID]["sourceEvidence"][0]["sourceId"],"s")
+        self.assertIn("LEGAL_TRANSITION_CROSSED",self.temporal_entry("2026-12-15")["staleReasons"])
+        self.a["asOf"] = "2026-12-15"
+        self.result["completedAt"] = "2026-12-15T10:00:00Z"
+        self.assertTrue(q.assessment_current(self.temporal_entry("2026-12-16"),"2026-12-16"))
+        self.assertIn("LEGAL_TRANSITION_CROSSED",self.temporal_entry("2027-01-01")["staleReasons"])
+
+    def test_suspension_resume_and_transition_gap(self):
+        self.set_known_interval()
+        self.set_epochs(PID, self.epoch("2026-01-01","2026-12-15"),
+                        self.epoch("2026-12-15","2026-12-20","SUSPENSION","SUSPENDED","NOT_APPLICABLE"),
+                        self.epoch("2026-12-20","2027-01-01","RESUMPTION"))
+        self.assertIn("TEMPORAL_COVERAGE_UNKNOWN",self.temporal_entry("2026-12-16")["staleReasons"])
+        self.assertIn("LEGAL_TRANSITION_CROSSED",self.temporal_entry("2026-12-21")["staleReasons"])
+        self.assertIn("TEMPORAL_COVERAGE_UNKNOWN",self.temporal_entry("2027-01-02")["staleReasons"])
+
+    def test_unresolved_conditional_commencement_and_conflicting_evidence(self):
+        self.set_known_interval()
+        self.set_epochs(PID,self.epoch("2026-01-01",None,"CONDITIONAL_COMMENCEMENT","UNKNOWN","UNKNOWN",
+                                      condition="Implementing order not verified"))
+        self.assertIn("TEMPORAL_COVERAGE_UNKNOWN",self.temporal_entry("2026-12-14")["staleReasons"])
+        self.set_epochs(PID,self.epoch("2026-01-01",None),
+                        self.epoch("2026-12-14",None,"REPEAL","REPEALED","NOT_APPLICABLE"))
+        self.assertTrue(q.assessment_current(self.temporal_entry(DATE),DATE))
+        self.assertIn("TEMPORAL_SOURCE_CONFLICT",self.temporal_entry("2026-12-14")["staleReasons"])
+
+    def test_structured_interval_requires_primary_source_and_digest(self):
+        self.set_known_interval()
+        self.set_epochs(PID,self.epoch("2026-01-01",None))
+        self.registry["s"]["authority"] = "SECONDARY"
+        self.assertIn("TEMPORAL_EVIDENCE_UNVERIFIED",self.temporal_entry("2026-12-14")["staleReasons"])
+        self.registry["s"].update(authority="LEGISLATION",sha256=OTHER)
+        self.assertIn("TEMPORAL_EVIDENCE_UNVERIFIED",self.temporal_entry("2026-12-14")["staleReasons"])
+
+    def test_explicit_transition_period_and_expiry(self):
+        self.set_known_interval()
+        self.set_epochs(PID,self.epoch("2026-01-01","2026-12-15","TRANSITION_START"),
+                        self.epoch("2026-12-15","2027-01-01","TRANSITION_END"),
+                        self.epoch("2027-01-01",None,"EXPIRATION","EXPIRED","NOT_APPLICABLE"))
+        self.assertTrue(q.assessment_current(self.temporal_entry("2026-12-14"),"2026-12-14"))
+        self.assertIn("LEGAL_TRANSITION_CROSSED",self.temporal_entry("2026-12-15")["staleReasons"])
 
     def test_legacy_digest_unchanged(self):
         p={"id":"test","schemaVersion":"1.1.0","title":"test","evidence":[]}
