@@ -1,0 +1,696 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d82ae6f2ff386e3ceb6aa77f",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-fullctx-w11p116-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ed14d9ef19cbfdb3c889327ac28ee228ec2e09e1",
+  "startedAt": "2026-12-15T21:25:47Z",
+  "completedAt": "2026-12-15T21:28:53Z",
+  "assigned": [
+    "lk-b4fa1193-a6e3-4fda-9a6d-096117408cf2",
+    "lk-cea26ca9-4014-4808-8dcc-7624a5cd845b",
+    "lk-d4842be8-5d62-4f06-96bf-ea0610b67846",
+    "lk-fff87989-8275-4cd8-a142-e807c5cdade3",
+    "lk-b0fc10b2-0065-42e5-afa8-65c686772a74",
+    "lk-b7ccb7bb-01bd-439c-be10-0a6babf09d01",
+    "lk-00229757-866c-4d48-a32f-7686e41437c6",
+    "lk-2db04352-87d9-4450-ab73-014b4bb1a78b",
+    "lk-3c5f00f2-d73f-4777-9e62-409b12f1bbc7",
+    "lk-7de305a5-c478-4dbd-bc93-071a8e083578"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b4fa1193-a6e3-4fda-9a6d-096117408cf2",
+      "inputSha256": "dbae557ea201795c79458ec8e67d4212d339f5027068450707b0a03172956d2b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c55dd0c1bbe7241c6ef095d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c2bb03fae51cba542e6032f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-497722e1c927d58020a7546b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dbae557ea201795c79458ec8e67d4212d339f5027068450707b0a03172956d2b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Non-normative Council of State advice on the decree implementing worksite presence registration, which binds Belgian construction contractors on sites of EUR 500,000 or more excl. VAT; the record is correctly labelled non-normative.",
+        "blind": true
+      },
+      "notes": "Quotes verified in p-1c2bb03f. Checked against the final decree: arts. 12 and 14 use 'aannemer(s) of onderaannemer(s) die een beroep doe(t/n) op een onderaannemer', as the limitation says. Reference record only; no rule stated."
+    },
+    {
+      "propositionId": "lk-cea26ca9-4014-4808-8dcc-7624a5cd845b",
+      "inputSha256": "f9a08b01b89305e2bc2bb8d903c6a2ab25b4e6ec8b3c0c5bda96f67671e14283",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation leaves open whether art. 17's references to art. 31bis, § 1, first paragraph, 1° to 6° use the current numbering. The archived welfare act shows art. 31bis inserted by the Act of 8 December 2013 (art. 7, in force 1 April 2014, the decree's own start date) with only § 2's amount changed since (royal decree 15 February 2016), so the eight-item list of § 1 is the original and art. 17, 3° covers design management, execution management and execution-control management (31bis, 4° to 6°). The title's 'site management' therefore omits design management.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Replace the open numbering doubt with: 'art. 31bis, § 1 has kept its 2013 numbering (only § 2's amount was amended), so art. 17, 3° covers design, execution and execution-control management'; in the title say 'design and site management'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f912da2f754f71af75f9143b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2e8ae3f48a88e0b23afd6aae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6308b1783fcaa4e9c3dc3a29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fb7cf3eb66de4358913f285",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9342c090af67c0d91705f7d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e854163fe3416e25ad9ebc5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e58022b4c58a122767dd15ac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-18f3c1f7dec3f33eac8340dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-339778fe3192c901481f11f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d03fc06e3dd6188a0260f476",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee3bfac3d569f2235fc79c7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a8ae36cbd7843f7ebfd437e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e9cba2ca1270dc53463effc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-476d8af9648181a65eddddf6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-445dccad4f6ffe5993ac1989",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c8d11dd9ba88f9340595c091",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eddac79f3e0d35030fcc88b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03e21efc0c56c980cf1723ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50448e0cddc6d6b5e135d684",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68ff7c556e98df0f784ab6a0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bf0a4ad870f7b5e8b67a21a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb44af1e645ef9cb0453a0a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bbf4f00f0cf25e68a8ecb60c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1ece5c8a28d3fb7504db1c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4717a5e587848c87d19fb144",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eefa8d21888b7ebcdd0a1e58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61d8dc52a7a42d62326094d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7a6651e43bf44eb723ac8a33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22a7fc9a1fe8fc55b1ac4e79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08256e122ca28d6ea4e0212b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4d9f8f7caa2883fb6a3ebde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b458b21a664c2ec736d8024",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-576dc6b143c594805c8af4f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b417c612ef3f5067d5729398",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bdd2fc4022757e2bf7aad80",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-41afac703ca000775c95af98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d8f197ce310b23c638751796",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57d2e169f9a9f57df615304c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06c0791c2bea35da128390bb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f9a08b01b89305e2bc2bb8d903c6a2ab25b4e6ec8b3c0c5bda96f67671e14283",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers/contractors on registration-scope sites (welfare act art. 31bis) are among the persons art. 17 lets consult presence data.",
+        "blind": true
+      },
+      "notes": "Art. 17 text verified. The royal decree of 16 September 2026 (archived checkinatwork-amendment-royal-decree-2026-09-16, arts. 1-9) amends arts. 1, 4, 7, 8, 9, 10, 11 only, confirming art. 17 is unchanged; Programme Act 2026 art. 128 amends welfare act art. 31septies only in the committee reference. RSZ guidance correctly labelled."
+    },
+    {
+      "propositionId": "lk-d4842be8-5d62-4f06-96bf-ea0610b67846",
+      "inputSha256": "8d68d8ee83d591a3f0a4650963b806985ab00708a2961516202d546f932d334e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ee15cf39e84629e515719c78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71cb68001458447a03c3279a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-83d021b5b8f853768ab857b0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8d68d8ee83d591a3f0a4650963b806985ab00708a2961516202d546f932d334e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Defines the registration means used by persons registering presence on Belgian construction sites within the registration scope.",
+        "blind": true
+      },
+      "notes": "Art. 3 text verified (all five means, identification and anti-forgery). Not amended by the royal decree of 16 September 2026 (arts. 1, 4, 7-11 only). Related device rule of art. 16 (must accept 1°, 2°, 4°, 5°; may accept 3°) belongs to its own record."
+    },
+    {
+      "propositionId": "lk-fff87989-8275-4cd8-a142-e807c5cdade3",
+      "inputSha256": "b6b805060c6df5b80013648fd2d8fafb7357db5c48710455755fadeb8021bf9f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-85048cb9293701581ed907fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-824bdc24b496b64eb80dec5e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-776dd9685320bc18838c81e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b6b805060c6df5b80013648fd2d8fafb7357db5c48710455755fadeb8021bf9f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to Belgian construction contractors that engage subcontractors on sites within presence-registration scope (welfare act art. 31bis, § 2).",
+        "blind": true
+      },
+      "notes": "Art. 12 text and the 2022 GDPR insertion verified. Art. 12 is not touched by the 2026 amending decree; its basis art. 31quinquies, fourth paragraph, still refers to the measures of the second paragraph after the Programme Act 2026 amendment. 'hun aanwezigheid' ambiguity correctly flagged."
+    },
+    {
+      "propositionId": "lk-b0fc10b2-0065-42e5-afa8-65c686772a74",
+      "inputSha256": "dc7c57305c753b8a235ca7a8b3e46ae8bca2cc8f2513d4ea1568c120caa53d4d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c9ed53316e1749c472f80593",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e89e9c6ca7c708e2a610d93",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f39d30424f9eaacd8f03d30",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dc7c57305c753b8a235ca7a8b3e46ae8bca2cc8f2513d4ea1568c120caa53d4d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The recovery-code fine scale applies to construction principals and contractors subject to the art. 53-type withholding and declaration duties.",
+        "blind": true
+      },
+      "notes": "Art. 12 text verified in the archived FisconetPlus HTML; it sits in chapter 5 (fine scale), which is not among the parts replaced by the royal decree of 17 December 2024 (chapter 2). Art. 11 B scale and art. 13 repeat definition consistent with the limitation."
+    },
+    {
+      "propositionId": "lk-b7ccb7bb-01bd-439c-be10-0a6babf09d01",
+      "inputSha256": "ef2f0971b4c46bd45277fe5acb4af1dccf785edbe4f43a401781ec568090d09d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c8dd043f66699d8e7b1f5f0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8499fda7633b752f7cb07012",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77172b15604b636b629289cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33cb258f1f8e074dfe7b2d65",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b2a40388aa5d26d62593c74e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9ec8569322046c04afae798",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e2acf8ad30d7a358b065ecc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b1e84b8714e043461d9307fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7aa60028a47ea8f1f503c0e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-690f0c25662182ebc683aafa",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ef2f0971b4c46bd45277fe5acb4af1dccf785edbe4f43a401781ec568090d09d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Basic safety training rules of the royal decree on temporary or mobile sites bind contractors, their workers and self-employed persons on Belgian construction sites, including EU-established ones.",
+        "blind": true
+      },
+      "notes": "Arts. 50quinquies and 50septies verified in both the 2023 amending decree and the consolidated 2001 decree. Exemption limited to EU-established employers/self-employed with comparable conditions, as stated. Scope exclusions of art. 2, § 2 and the 'without prejudice to art. 50bis, § 2' qualifier are not restated but do not change the claim."
+    },
+    {
+      "propositionId": "lk-00229757-866c-4d48-a32f-7686e41437c6",
+      "inputSha256": "5b39196347341a0825a685aacebaae7f44a115b066258843f30a5dadbd3b5408",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-692043f80134e76e962c7885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-2db04352-87d9-4450-ab73-014b4bb1a78b": "a706fe722c125bb990582088961d1d20213f579cb0bc7a64de5a0fe86be7ac86"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5b39196347341a0825a685aacebaae7f44a115b066258843f30a5dadbd3b5408",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies acting as principal or contractor for art. 30bis works are the actors of art. 15/1, § 5.",
+        "blind": true
+      },
+      "notes": "§ 5 and § 7 quotes verified; Programme Act 2026 art. 142 checked in the archived Justel text (amends §§ 4 and 5 references only). Programme Act 2023 art. 77 puts the chapter in force on a royal-decree date and at the latest 1 July 2024, consistent with the Justel note used. Dependency lk-2db04352 bound to its bundle digest."
+    },
+    {
+      "propositionId": "lk-2db04352-87d9-4450-ab73-014b4bb1a78b",
+      "inputSha256": "a706fe722c125bb990582088961d1d20213f579cb0bc7a64de5a0fe86be7ac86",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14a69a76698aa81f86c18665",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0816f0ee3c579c91e09a22ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-128cadafd96d426933a3f9ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d1fd1bc5f33efbce48d7361d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-216aaa164670f6e799492f67",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a706fe722c125bb990582088961d1d20213f579cb0bc7a64de5a0fe86be7ac86",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction contractors and subcontractors for art. 30bis works can be listed as RSVZ social debtors, which triggers their principals' withholding.",
+        "blind": true
+      },
+      "notes": "§§ 2 and 4 verified against the consolidated text and the Programme Act 2026 art. 142 replacement. Entry into force per Justel consistent with Programme Act 2023 art. 77 (latest 1 July 2024); application date correctly left UNKNOWN; guidance dates labelled."
+    },
+    {
+      "propositionId": "lk-3c5f00f2-d73f-4777-9e62-409b12f1bbc7",
+      "inputSha256": "fe641166935d4a15c7c1526f424e0b3de6caaad199928c2eb0b26fa0f94c5f07",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-76fa335e298d15b4d7d190f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9abccf9af6f20288f620af35",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d1f1c72098520b1cefc4554",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80441ba2c5f1825b1d9f9567",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b021e0f261028693e46417c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d029fc6cad0cc67570d7b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4c6c87b18309417acc0e3a2c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-480d18105e50960318975559",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-072f5b1e24ca60449d04edec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8382f1f93e77579d87b517e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b318df032fa7a5a808cf9e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d12402609870d65fa559f543",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f2ee966dc507a7bc4fe10a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f8b25bafad149baef83f111",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1021c54531de4522bf34e157",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18a048a20d4381df95883dd1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a6871f1e056673b13f961a38",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Royal decree of 17 July 2024 implementing art. 15/1 (not archived)"],
+      "attestation": {
+        "propositionSha256": "fe641166935d4a15c7c1526f424e0b3de6caaad199928c2eb0b26fa0f94c5f07",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Principals and contractors in construction that fail to pay over the RSVZ withholding face the art. 17bis, § 1quinquies fine.",
+        "blind": true
+      },
+      "notes": "Art. 17bis §§ 1quinquies, 2 and 2/1 and art. 17ter twelve-month notice verified. Statutory base (15% excl. VAT) correctly preferred over guidance's 'total invoice'; indexed cap arithmetic documented. Programme Act 2026 art. 143 only adds a notification route to art. 17ter."
+    },
+    {
+      "propositionId": "lk-7de305a5-c478-4dbd-bc93-071a8e083578",
+      "inputSha256": "bffed048e16cd28a91288e8f01cbc5a3d3fbffedff4971ebd0a5c87c8035c4fd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c5e4c61d79903ff517799f08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e23bfd63f92386f806b21ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-40ecd8888463131791df2e9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-80441ba2c5f1825b1d9f9567",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b021e0f261028693e46417c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3d029fc6cad0cc67570d7b6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-692043f80134e76e962c7885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2568cc1f49a6be9966f4b97e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598ed73ca5f65638c93131da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-14a69a76698aa81f86c18665",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69dc0b3e271b7290618c9d68",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-76fa335e298d15b4d7d190f3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 17 July 2024 implementing art. 15/1 (not archived)",
+        "rsvz-withholding-start-2026-10-30 (no copy)"
+      ],
+      "attestation": {
+        "propositionSha256": "bffed048e16cd28a91288e8f01cbc5a3d3fbffedff4971ebd0a5c87c8035c4fd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Determines which self-employed social debts of construction contractors/subcontractors count toward RSVZ listing and the withholding.",
+        "blind": true
+      },
+      "notes": "Art. 15/1, § 1, 5° counted debts, four exclusions (including the cumulative 'and' of the RSZ and art. 55 debts, consistent with the INASTI FAQ) and the EUR 558.55 base and King's power to EUR 5,000 verified. Guidance phasing and figures labelled as guidance."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.3,
+      "detail": "run once by the orchestrator at a6d52c5bf69a8b0c0463882ee6fa5b6af6b98cfc for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.2,
+      "detail": "run once by the orchestrator at a6d52c5bf69a8b0c0463882ee6fa5b6af6b98cfc for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}
