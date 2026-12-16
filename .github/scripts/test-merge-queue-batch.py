@@ -2,6 +2,8 @@
 import base64
 import datetime
 import importlib.util
+import io
+import urllib.error
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -60,10 +62,20 @@ class BatchTests(unittest.TestCase):
     def test_code_admission_is_narrow_and_cannot_change_ci_policy(self):
         self.assertTrue(batch.supported_paths(["frontend/src/app/a.ts", "docs/a.md"]))
         self.assertTrue(batch.supported_paths(["backend/src/a.ts"]))
-        for path in (".github/workflows/ci.yml", "scripts/legalfactory/remote.py",
-                     "frontend/src/app/a.spec.ts", "backend/src/tests/a.ts",
-                     "package.json", "docs/legal-knowledge/generated/a.json"):
+        self.assertTrue(batch.supported_paths(["scripts/legalfactory/source_recheck.py",
+                                               "scripts/test-legal-lr7-d.py"]))
+        self.assertTrue(batch.supported_paths(["scripts/legalfactory/quality.py",
+                                               "docs/legal-knowledge/review/notes.md"]))
+        self.assertTrue(batch.supported_paths(["frontend/src/app/a.spec.ts", "backend/src/tests/a.ts"]))
+        for path in (".github/workflows/ci.yml", ".github/scripts/ci-scope.py",
+                     "scripts/legalfactory/remote.py", "scripts/e2e-server.ts",
+                     "scripts/legalfactory/policy.py", "package.json",
+                     "docs/legal-knowledge/generated/a.json"):
             self.assertFalse(batch.supported_paths([path]), path)
+        record = "docs/legal-knowledge/review/results/x.json"
+        self.assertTrue(batch.supported_paths([record]))
+        self.assertFalse(batch.supported_paths(["scripts/legalfactory/quality.py", record]))
+        self.assertFalse(batch.supported_paths(["frontend/src/a.ts", record]))
 
     def test_manifest_binds_order_base_and_heads(self):
         data = batch.manifest(BASE, [[1, A], [2, B]])
@@ -157,7 +169,8 @@ class BatchTests(unittest.TestCase):
     def test_missing_group_ci_dispatch_is_bounded(self):
         q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}),
                             ci_state=Mock(return_value="missing"), sleep=Mock())
-        self.assertEqual(batch.group_ci(q, source(), "ci.yml"), "failed")
+        with self.assertRaises(batch._recovery.InfrastructureFailure):
+            batch.group_ci(q, source(), "ci.yml")
         writes = [call for call in q.api.call_args_list if call.args[0] == "POST"]
         self.assertEqual(len(writes), 1)
         self.assertEqual(q.sleep.call_count, 6)
@@ -237,8 +250,40 @@ class BatchTests(unittest.TestCase):
     def test_adaptive_file_budget_keeps_small_batches_and_hard_cap(self):
         self.assertTrue(batch.within_file_budget(7, 28, 4))
         self.assertTrue(batch.within_file_budget(1, 35, 40))
-        self.assertFalse(batch.within_file_budget(2, 35, 10))
-        self.assertFalse(batch.within_file_budget(1, 80, 21))
+        self.assertTrue(batch.within_file_budget(1, 260, 40))
+        self.assertFalse(batch.within_file_budget(1, 260, 41))
+        self.assertTrue(batch.within_file_budget(2, 90, 30))
+        self.assertFalse(batch.within_file_budget(2, 90, 31))
+
+    @patch.object(batch, "member_changes")
+    def test_code_and_legal_record_cannot_form_group(self, changes):
+        prs = [source(1, A), source(2, B)]
+        q = SimpleNamespace(labels=lambda p: set(), candidates=lambda p: p,
+                            in_flight_first=lambda p: p, notice=Mock(), pages=lambda path: [])
+        q.api = lambda method, path: prs[int(path.split("/")[-1]) - 1]
+        changes.side_effect = [
+            [{"path": "scripts/legalfactory/quality.py"}],
+            [{"path": "docs/legal-knowledge/review/results/x.json"}]]
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4))
+        changes.side_effect = [
+            [{"path": "scripts/legalfactory/quality.py"}],
+            [{"path": "docs/legal-knowledge/review/results/x.json"}]]
+        with self.assertRaises(batch.Ineligible):
+            batch.combined_changes(q, batch.manifest(BASE, [[1, A], [2, B]]), "owner")
+
+    def test_group_write_reports_operation_without_raw_body(self):
+        error = urllib.error.HTTPError(
+            "https://api.github.com/repos/x/y/pulls", 403, "Forbidden",
+            {"x-github-request-id": "ABCD:1234"}, io.BytesIO(
+                b'{"message":"GitHub Actions is not permitted to create or approve pull requests.","secret":"never-log"}'))
+        q = SimpleNamespace(api=Mock(side_effect=error), notice=Mock())
+        with self.assertRaises(urllib.error.HTTPError):
+            batch.group_write(q, "POST", "/pulls", {}, "CREATE_PR")
+        message = q.notice.call_args.args[0]
+        self.assertIn("operation=CREATE_PR", message)
+        self.assertIn("reason=ACTIONS_PR_CREATION_DISABLED", message)
+        self.assertIn("request_id=ABCD:1234", message)
+        self.assertNotIn("never-log", message)
 
     @patch.object(batch, "prior_groups")
     def test_failed_group_halves_durably_then_falls_back_to_single(self, prior):
@@ -287,11 +332,84 @@ class BatchTests(unittest.TestCase):
         q.pages.return_value = [{"filename": "docs/readme.md"}, {"filename": "docs/other.md"}]
         self.assertTrue(batch.group_needs_lr7(q, pr))
 
+
+    def test_duplicate_groups_are_closed_before_any_merge(self):
+        older = {"number": 99, "state": "open"}
+        newer = {"number": 100, "state": "open"}
+        q = SimpleNamespace(pages=Mock(return_value=[newer, older]),
+                            api=Mock(side_effect=[newer, older]))
+        with patch.object(batch, "group_pr", return_value=True), \
+                patch.object(batch, "parse", return_value={}), \
+                patch.object(batch, "close") as close, \
+                patch.object(batch, "reconcile_group") as reconcile:
+            self.assertEqual(batch.step(q, "owner", "token", 4), "busy")
+        self.assertEqual(close.call_count, 1)
+        self.assertEqual(close.call_args.args[1], newer)
+        reconcile.assert_not_called()
+
+    def test_verified_combined_ci_infrastructure_retries_but_validation_does_not(self):
+        q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}),
+                            ci_state=Mock(return_value="failed"),
+                            latest_run=Mock(return_value={"id": 99, "run_attempt": 1}),
+                            run_failure=Mock(return_value=("infrastructure", "runner lost")),
+                            INFRA_RETRIES=2)
+        self.assertEqual(batch.group_ci(q, source(), "ci.yml"), "busy")
+        q.api.assert_any_call("POST", "/actions/runs/99/rerun-failed-jobs")
+        q.api.reset_mock()
+        q.run_failure.return_value = ("validation", "test failure")
+        self.assertEqual(batch.group_ci(q, source(), "ci.yml"), "failed")
+        self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
+
     def test_disabled_or_missing_review_only_token(self):
         q = SimpleNamespace(pages=Mock())
         self.assertEqual(batch.step(q, "owner", "", 4), "fallback")
         self.assertEqual(batch.step(q, "owner", "app", 1), "fallback")
         q.pages.assert_not_called()
+
+
+    def test_workload_simulation_prefers_cheap_compatible_publications(self):
+        def profile(number, paths, lines):
+            pr = dict(source(number, format(number, "040x")), additions=lines, deletions=0)
+            return batch.workload_profile(pr, [{"path": p} for p in paths])
+        def pack(candidates, pressure=100):
+            selected = []
+            for candidate in candidates:
+                if batch.workload_admits(selected, candidate, pressure, batch.MAX_FILES):
+                    selected.append(candidate)
+            return selected
+        docs = [profile(i, [f"docs/batch-{i}-{j}.md" for j in range(10)], 100)
+                for i in range(1, 9)]
+        self.assertEqual(len(pack(docs)), 8)
+        legal = [profile(i, [f"docs/legal-knowledge/propositions/lk-{i:08x}-0000-4000-8000-{j:012x}.json"
+                             for j in range(5)], 300) for i in range(1, 9)]
+        self.assertGreaterEqual(len(pack(legal)), 4)
+        code = [profile(i, [f"frontend/src/module-{i}.ts"], 1500) for i in range(1, 9)]
+        self.assertLess(len(pack(code)), len(pack(docs)))
+        self.assertLessEqual(len(pack(code, 50)), len(pack(code)))
+        self.assertFalse(batch.workload_admits(docs, docs[0], 100, 80))
+        self.assertEqual(pack(docs), pack(docs))
+
+    def test_workload_uses_exact_head_successful_timing_and_conservative_defaults(self):
+        pr = dict(source(), additions=100, deletions=10)
+        changes = [{"path": "docs/a.md"}]
+        run = {"head_sha": A, "status": "completed", "conclusion": "success",
+               "run_started_at": "2026-12-16T04:00:00Z", "updated_at": "2026-12-16T04:06:00Z"}
+        self.assertEqual(batch.workload_profile(pr, changes, [run])["observed"], 360)
+        self.assertEqual(batch.workload_profile(pr, changes, [dict(run, head_sha=B)])["observed"], 0)
+        self.assertEqual(batch.workload_profile(pr, changes, [dict(run, conclusion="failure")])["observed"], 0)
+        unknown = batch.workload_profile(source(), changes)
+        zero = batch.workload_profile(dict(source(), additions=0, deletions=0), changes)
+        self.assertGreater(unknown["marginal"], zero["marginal"])
+        self.assertFalse(batch.workload_admits([zero], batch.workload_profile(pr, changes, [run]), 100, 100))
+
+    def test_workload_capacity_is_bounded_and_missing_is_conservative(self):
+        q = SimpleNamespace(api=Mock(side_effect=[{"total_count": 2}, {"total_count": 2}]))
+        with patch.dict(batch.os.environ, {"FLIE_QUEUE_RUNNER_CAPACITY": "4"}):
+            self.assertEqual(batch.workload_capacity(q), 50)
+            q.api = Mock(return_value={})
+            self.assertEqual(batch.workload_capacity(q), 75)
+        with patch.dict(batch.os.environ, {"FLIE_QUEUE_RUNNER_CAPACITY": "invalid"}):
+            self.assertEqual(batch.workload_capacity(q), 75)
 
 
 if __name__ == "__main__":
