@@ -84,6 +84,16 @@ class BatchTests(unittest.TestCase):
         self.assertFalse(batch.supported_paths([acquisition, "frontend/src/a.ts"]))
         self.assertFalse(batch.supported_paths(["scripts/legalfactory/quality.py", record]))
         self.assertFalse(batch.supported_paths(["frontend/src/a.ts", record]))
+        self.assertTrue(batch.supported_paths([".github/scripts/legal-acquisition-backlog.py",
+                                               "scripts/legalfactory/source_dependencies.py",
+                                               ".github/scripts/test-legal-acquisition-backlog.py"]))
+        for path in (".github/workflows/legal-source-acquisition.yml",
+                     ".github/scripts/acquire-legal-sources.py",
+                     ".github/scripts/import-reviewed-legal-sources.py",
+                     "scripts/legalfactory/guard.py", "docs/legal-knowledge/review/quality-assessment.schema.json"):
+            self.assertFalse(batch.supported_paths([path]), path)
+        self.assertFalse(batch.supported_paths([".github/scripts/legal-acquisition-backlog.py", record]))
+        self.assertFalse(batch.supported_paths([".github/scripts/legal-acquisition-backlog.py", "backend/src/a.ts"]))
 
     def test_manifest_binds_order_base_and_heads(self):
         data = batch.manifest(BASE, [[1, A], [2, B]])
@@ -406,6 +416,19 @@ class BatchTests(unittest.TestCase):
         self.assertLessEqual(len(pack(code, 50)), len(pack(code)))
         self.assertFalse(batch.workload_admits(docs, docs[0], 100, 80))
         self.assertEqual(pack(docs), pack(docs))
+
+    def test_disjoint_legal_tooling_uses_reduced_workload_budget(self):
+        def profile(number, paths):
+            pr = dict(source(number, format(number, "040x")), additions=300, deletions=0)
+            return batch.workload_profile(pr, [{"path": p} for p in paths])
+        a = profile(1, ["scripts/legalfactory/source_dependencies.py", "scripts/test-legal-source-dependencies.py"])
+        b = profile(2, [".github/scripts/legal-acquisition-backlog.py", ".github/scripts/test-legal-acquisition-backlog.py"])
+        self.assertEqual(a["mode"], "legal-tooling")
+        self.assertEqual(b["mode"], "legal-tooling")
+        self.assertEqual(batch.workload_estimate([a, b])[0], "legal-tooling")
+        self.assertTrue(batch.workload_admits([a], b, 50, 100))
+        self.assertLess(batch.workload_estimate([a, b])[1], batch.independent_workload([a, b]))
+        self.assertFalse(batch.workload_admits([a], b, 100, 3))
 
     def test_large_legal_batches_keep_reduced_ci_and_bounded_cost(self):
         def profile(number):
