@@ -1,0 +1,1021 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-017ce9faa8b3b0a3979222b6",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w10-017c-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ae74eaf348e2f29f3ffa4682175cd15d2265f640",
+  "startedAt": "2026-12-16T03:16:54Z",
+  "completedAt": "2026-12-16T03:28:56Z",
+  "assigned": [
+    "lk-00a2255d-7fa7-4f4f-ac8a-e429f1196e95",
+    "lk-49c923a4-71cd-4d98-8e07-1b9cc926f59e",
+    "lk-7a38237a-2898-4f42-a740-cb3138384436",
+    "lk-86989a7f-7a73-4aee-8919-cb3384c07b4a",
+    "lk-beb46842-420c-42b7-bdd8-ed3e7fc30815",
+    "lk-d40665f3-a040-437d-a65b-93d4e8a15f80",
+    "lk-dc4eb612-0a54-4662-aa8b-6d16f18bcef9",
+    "lk-eb394734-5bf4-44ef-81e8-600e71643919",
+    "lk-ee5d5b6f-6db0-47e8-abd2-55c61c02d4cb"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; 7780 propositions"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "0 errors, 0 cycles; 2 DEPENDENCY_ON_INACTIVE warnings for unassigned lk-28388bba and lk-65cd6283, which depend on split original lk-ee5d5b6f"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w10/stage-imp/run-lr5-opus-w10-017c-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 50
+  },
+  "items": [
+    {
+      "propositionId": "lk-00a2255d-7fa7-4f4f-ac8a-e429f1196e95",
+      "inputSha256": "4a9806e22ecfeb445401b1df2d66b1b4ae9e68bacfcfc9a1a894fa0856226fb7",
+      "outputSha256": "59e0b55d8ac4c3571775471cc15a8551e9ccd9e16dffabda7137188277cf2161",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record combines two independently amendable rules with different triggers and consequences: the three-year limitation period of art. 16 (runs from knowledge of damage, defect and liable operator; national suspension/interruption kept) and the ten-year expiry period of art. 17 (runs from placing on the market/putting into service or from the substantial modification, with the 25-year latent-injury derogation in art. 17(2)).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e5", "e8"],
+          "proposedCorrection": "Split into (a) art. 16 limitation period and (b) art. 17 expiry period with its 25-year derogation; keep the Book 6 art. 6.52 comparison as a limitation in each successor and retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against arts. 16 and 17 (p-085ea456612c944445c41b9f, p-19238a36cd1708820ae61c8c): separate provisions with different triggers. Split into lk-49bef67b-6517-4524-a27f-b1f96cfb454f (art. 16 three-year limitation period, national suspension and interruption kept, Book 6 art. 6.52 § 2 comparison) and lk-91a2c06b-3964-4cce-9513-d3ec1a8db823 (art. 17 ten-year expiry with the 25-year latent-injury derogation, Book 6 art. 6.52 § 1 comparison); each states the art. 2 scope and exclusions and the art. 21 transition.",
+          "resolutionEvidence": [
+            "p-085ea456612c944445c41b9f",
+            "p-19238a36cd1708820ae61c8c",
+            "p-4c18c0fc0fd410241aa7f60e",
+            "p-f858349c523446d7bc24da6d"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus a f2] The actor names injured persons and liable operators, but the directive's addressees are the member states (art. 24); the limitations say so, the actor text does not.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "State in the actor that the member states must provide these periods; injured persons and operators are affected only through national law.",
+          "resolutionNote": "Art. 24 addresses the directive to the member states; both successors now name the member states in the actor and say injured persons and operators are affected only through national law.",
+          "resolutionEvidence": ["p-65be69be7d06b0a1b2a4bc96"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. 16 (three-year limitation period, triggered by the injured person's knowledge of damage, defect and liable operator, subject to national suspension/interruption) and art. 17 (ten-year expiry, triggered by placing on the market or putting into service, with the 25-year latent-injury derogation) are separate provisions with distinct triggers and independently amendable consequences; the record states both as one rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e5", "e8"],
+          "proposedCorrection": "Split into (a) art. 16 limitation period and (b) art. 17 expiry period with its art. 17(2) 25-year derogation; keep the Civil Code art. 6.52 comparison in each relevant successor and link them.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against arts. 16 and 17 (p-085ea456612c944445c41b9f, p-19238a36cd1708820ae61c8c): separate provisions with different triggers. Split into lk-49bef67b-6517-4524-a27f-b1f96cfb454f (art. 16 three-year limitation period, national suspension and interruption kept, Book 6 art. 6.52 § 2 comparison) and lk-91a2c06b-3964-4cce-9513-d3ec1a8db823 (art. 17 ten-year expiry with the 25-year latent-injury derogation, Book 6 art. 6.52 § 1 comparison); each states the art. 2 scope and exclusions and the art. 21 transition.",
+          "resolutionEvidence": [
+            "p-085ea456612c944445c41b9f",
+            "p-19238a36cd1708820ae61c8c",
+            "p-4c18c0fc0fd410241aa7f60e",
+            "p-f858349c523446d7bc24da6d"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-085ea456612c944445c41b9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ed3ac0901401908de8200c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfac0402d2629a560cc52714",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19238a36cd1708820ae61c8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8249397155c39ce639b51484",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-081a4372b3bb2dd5305f326c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7acc945cb623d1d13123b6e6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "belgian-product-liability-transposition-2024-2853 (EXISTENCE_UNCONFIRMED; no Belgian transposition archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-49bef67b-6517-4524-a27f-b1f96cfb454f, lk-91a2c06b-3964-4cce-9513-d3ec1a8db823.",
+      "successorIds": [
+        "lk-49bef67b-6517-4524-a27f-b1f96cfb454f",
+        "lk-91a2c06b-3964-4cce-9513-d3ec1a8db823"
+      ]
+    },
+    {
+      "propositionId": "lk-49c923a4-71cd-4d98-8e07-1b9cc926f59e",
+      "inputSha256": "178eeadcaaec453c89cf89a3c22a3612b7b7c5e4e52bacc8e4945d884f6844de",
+      "outputSha256": "7d9d37d4ab50cd0b3f0313ed97bae38e08086703d2ab82e0741c1f9f8af574d1",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] The record bundles several distinct actors and consequences: primary liability of manufacturers and component manufacturers (art. 8(1)(a)-(b)), subsidiary liability of importer, authorised representative and fulfilment service provider (art. 8(1)(c)), the substantial-modifier-as-manufacturer rule (art. 8(2) with art. 4(18) and the art. 11(1)(g) defence), the distributor's conditional liability after a one-month identification request (art. 8(3)), joint and several liability (art. 12(1)) and the ban on contractual limitation (art. 15). The action text covers only the distributor rule, so the title is broader than the operative claim.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e9", "e10"],
+          "proposedCorrection": "Split at least into: (a) liable operators under art. 8(1); (b) substantial modifier treated as manufacturer (art. 8(2), 4(18), 11(1)(g)); (c) distributor liability after an unanswered identification request (art. 8(3)); (d) joint and several liability and no contractual limitation (arts. 12(1), 15). Retain this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against arts. 4(18), 8, 11(1)(g), 12 and 15. Split into lk-c2d64571-1ad5-4d17-86cd-70b126b27f55 (art. 8(1) liable operators), lk-6f8828e1-3caa-4024-a841-97f00b57cc8c (art. 8(2) with 4(18) and 11(1)(g)), lk-f1822d35-b05e-45f6-ad14-187e7f63c174 (art. 8(3) distributor, with art. 8(4) online platforms), lk-a502a5c6-5d1e-4e9c-8a9b-a6d798ddd436 (art. 12(1) joint and several liability, recourse reservation, art. 12(2) software exception) and lk-4239a546-9ebc-45c5-94dc-1be9a4628873 (art. 15 no limitation); each states the art. 2 scope, exclusions and art. 21 transition.",
+          "resolutionEvidence": [
+            "p-b8de4d2539b3e4cccc7f6d96",
+            "p-ac0cc1a9efb4bac3e329aa69",
+            "p-7d8a029233aa29041b5e207c",
+            "p-5be1e7329353f1063d3afc4c",
+            "p-cfac0402d2629a560cc52714"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus a f2] Recital 39 (repairs that are not substantial modifications) is placed among exceptions; a recital is interpretive, not an operative exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Move it to limitations as interpretive context from recital 39.",
+          "resolutionNote": "Recital 39 is interpretive; in lk-6f8828e1-3caa-4024-a841-97f00b57cc8c it is now a limitation, not an exception.",
+          "resolutionEvidence": ["p-3ca09e490bf8b98fc3470fe7"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] The record combines at least five independently amendable rules with different actors and triggers: liable operators (art. 8(1)), the substantial-modifier-as-manufacturer rule (art. 8(2) with art. 4(18) and the art. 11(1)(g) defence), the distributor's subsidiary liability and one-month identification duty (art. 8(3)), joint and several liability (art. 12(1)) and the ban on contractual or national limitation (art. 15). The action field covers only the distributor rule, so the record's actor, action and title do not describe one rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e5", "e6", "e9", "e10"],
+          "proposedCorrection": "Split into separate propositions for art. 8(1) liable operators, art. 8(2)/4(18)/11(1)(g) substantial modification, art. 8(3) distributor identification within one month (also noting art. 8(4) online platforms), art. 12(1) joint and several liability (with the national recourse reservation), and art. 15 non-exclusion; link them.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against arts. 4(18), 8, 11(1)(g), 12 and 15. Split into lk-c2d64571-1ad5-4d17-86cd-70b126b27f55 (art. 8(1) liable operators), lk-6f8828e1-3caa-4024-a841-97f00b57cc8c (art. 8(2) with 4(18) and 11(1)(g)), lk-f1822d35-b05e-45f6-ad14-187e7f63c174 (art. 8(3) distributor, with art. 8(4) online platforms), lk-a502a5c6-5d1e-4e9c-8a9b-a6d798ddd436 (art. 12(1) joint and several liability, recourse reservation, art. 12(2) software exception) and lk-4239a546-9ebc-45c5-94dc-1be9a4628873 (art. 15 no limitation); each states the art. 2 scope, exclusions and art. 21 transition.",
+          "resolutionEvidence": [
+            "p-b8de4d2539b3e4cccc7f6d96",
+            "p-ac0cc1a9efb4bac3e329aa69",
+            "p-7d8a029233aa29041b5e207c",
+            "p-5be1e7329353f1063d3afc4c",
+            "p-cfac0402d2629a560cc52714"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus b f2] The repairer exclusion comes from recital 39 only; it is labelled as a recital, but as an 'exception' it reads as operative law. State it as interpretive context rather than an exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Move recital 39 to limitations or mark the exception as non-binding recital context.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "Recital 39 is interpretive; in lk-6f8828e1-3caa-4024-a841-97f00b57cc8c it is now a limitation, not an exception.",
+          "resolutionEvidence": ["p-3ca09e490bf8b98fc3470fe7"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8de4d2539b3e4cccc7f6d96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac0cc1a9efb4bac3e329aa69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d8a029233aa29041b5e207c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ca09e490bf8b98fc3470fe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cfac0402d2629a560cc52714",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a63b19bdbf9d52a16c33f876",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d591b4c49667cc6cd7950339",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f37caf43d940d02e7878f43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df108af6a6ffbd33ab3cd4a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ec2c6943de8f28fad51c02b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5be1e7329353f1063d3afc4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15319f30cad0af0277761bae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fa2847255fa314c73a8ec54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6e104d3049f02542de80c596",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61853a49db221ad2f60bb0f9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-085ea456612c944445c41b9f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "belgian-product-liability-transposition-2024-2853 (EXISTENCE_UNCONFIRMED; no Belgian transposition archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-c2d64571-1ad5-4d17-86cd-70b126b27f55, lk-6f8828e1-3caa-4024-a841-97f00b57cc8c, lk-f1822d35-b05e-45f6-ad14-187e7f63c174, lk-a502a5c6-5d1e-4e9c-8a9b-a6d798ddd436, lk-4239a546-9ebc-45c5-94dc-1be9a4628873.",
+      "successorIds": [
+        "lk-c2d64571-1ad5-4d17-86cd-70b126b27f55",
+        "lk-6f8828e1-3caa-4024-a841-97f00b57cc8c",
+        "lk-f1822d35-b05e-45f6-ad14-187e7f63c174",
+        "lk-a502a5c6-5d1e-4e9c-8a9b-a6d798ddd436",
+        "lk-4239a546-9ebc-45c5-94dc-1be9a4628873"
+      ]
+    },
+    {
+      "propositionId": "lk-7a38237a-2898-4f42-a740-cb3138384436",
+      "inputSha256": "0243d8f999c5750adae153f404b19c6cf0debb7a76ce8fa7d5f3a43e3c40f268",
+      "outputSha256": "bc899af51d55751d33853db86f4a561c4f1458964805fcfbd4392597a67bc4d4",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Besides the temporal scope and transposition deadline (arts. 2(1), 21, 22(1)), the record states two unrelated, independently amendable rules: maximum harmonisation (art. 3) and the preservation of national contractual and other extra-contractual liability (art. 2(4)(b)). They have no timing trigger and do not belong in a deadline record.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Keep this record to transposition deadline, temporal scope and the repeal/transition of Directive 85/374/EEC (arts. 2(1), 21, 22(1), 24); move art. 3 (maximum harmonisation) and art. 2(4)(b) (rights under other national liability rules unaffected) to their own records with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against arts. 2, 3, 21, 22, 23 and 24. Split into lk-f2f7a018-82fe-4601-9b50-02514922801d (scope in time and transition, arts. 2(1), 21, recital 63, date note), lk-fbe082d2-ae26-4719-a3d2-4215705f0d30 (transposition, arts. 22(1), 23, 24), lk-2d94c869-1b9a-4c78-abdd-57440d38d3a1 (maximum harmonisation, art. 3, with the art. 18 example of 'unless provided otherwise') and lk-a28b76bd-5903-4b44-9a95-662d76209f91 (art. 2(4) savings).",
+          "resolutionEvidence": [
+            "p-4c18c0fc0fd410241aa7f60e",
+            "p-f858349c523446d7bc24da6d",
+            "p-4ed078248242cd5ccd890895",
+            "p-f9774902de9b36336a57ae4f",
+            "p-65be69be7d06b0a1b2a4bc96"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Combines the member states' transposition duty (art. 22(1)), the temporal scope and repeal/transition (arts. 2(1) and 21), maximum harmonisation (art. 3) and the saving of national contractual/other liability (art. 2(4)(b)). These are separate provisions with different consequences; the harmonisation rule and the saving clause in particular are independently amendable and not about scope in time.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e3", "e4", "e6", "e7"],
+          "proposedCorrection": "Keep this record for temporal scope and transition (arts. 2(1), 21, recital 63, with the date-gap note) and move art. 22(1)/24 transposition, art. 3 harmonisation and art. 2(4) savings into their own linked propositions.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against arts. 2, 3, 21, 22, 23 and 24. Split into lk-f2f7a018-82fe-4601-9b50-02514922801d (scope in time and transition, arts. 2(1), 21, recital 63, date note), lk-fbe082d2-ae26-4719-a3d2-4215705f0d30 (transposition, arts. 22(1), 23, 24), lk-2d94c869-1b9a-4c78-abdd-57440d38d3a1 (maximum harmonisation, art. 3, with the art. 18 example of 'unless provided otherwise') and lk-a28b76bd-5903-4b44-9a95-662d76209f91 (art. 2(4) savings).",
+          "resolutionEvidence": [
+            "p-4c18c0fc0fd410241aa7f60e",
+            "p-f858349c523446d7bc24da6d",
+            "p-4ed078248242cd5ccd890895",
+            "p-f9774902de9b36336a57ae4f",
+            "p-65be69be7d06b0a1b2a4bc96"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "[Opus b f2] Art. 2 also excludes free and open-source software outside a commercial activity (2(2)) and nuclear damage covered by conventions (2(3)), and saves data-protection law (2(4)(a)) and special liability regimes existing on 30 July 1985 (2(4)(c)); only 2(4)(b) is stated and the limitations do not say the others were left out.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "List art. 2(2), 2(3), 2(4)(a) and 2(4)(c) or note expressly that they are covered elsewhere.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Art. 2(2) and 2(3) are now exceptions in every successor; lk-a28b76bd-5903-4b44-9a95-662d76209f91 states art. 2(4)(a), (b) and (c) with the Book 6 art. 6.53 comparison.",
+          "resolutionEvidence": ["p-4c18c0fc0fd410241aa7f60e", "p-7acc945cb623d1d13123b6e6"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4ed078248242cd5ccd890895",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65be69be7d06b0a1b2a4bc96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fa2847255fa314c73a8ec54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f858349c523446d7bc24da6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ab80b44cc05ab2c2753d33c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7a4c65fa13fe146043a452c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7199f9690d2156e84e18a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9774902de9b36336a57ae4f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4c3dd55909ca060177d01dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ca09e490bf8b98fc3470fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5dc81d54ab44c5f3c38ac619",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f37caf43d940d02e7878f43",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "belgian-product-liability-transposition-2024-2853 (EXISTENCE_UNCONFIRMED; no Belgian transposition archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-f2f7a018-82fe-4601-9b50-02514922801d, lk-fbe082d2-ae26-4719-a3d2-4215705f0d30, lk-2d94c869-1b9a-4c78-abdd-57440d38d3a1, lk-a28b76bd-5903-4b44-9a95-662d76209f91.",
+      "successorIds": [
+        "lk-f2f7a018-82fe-4601-9b50-02514922801d",
+        "lk-fbe082d2-ae26-4719-a3d2-4215705f0d30",
+        "lk-2d94c869-1b9a-4c78-abdd-57440d38d3a1",
+        "lk-a28b76bd-5903-4b44-9a95-662d76209f91"
+      ]
+    },
+    {
+      "propositionId": "lk-86989a7f-7a73-4aee-8919-cb3384c07b4a",
+      "inputSha256": "3e5bd9959b6863552a008db902c3c3d5e978eb21ea42b6cf02affe7b3655a442",
+      "outputSha256": "12fca971880b9a0d40fe16a19c0f15b078b579dfded0fcfe3f0086604cbc367a",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus a f1] A definition record also states a substantive liability rule: the art. 11(2) carve-out from the art. 11(1)(c) defence (related service, software, missing safety updates, substantial modification under the manufacturer's control). That rule applies to any economic operator, not only the manufacturer as the title says, and is independently amendable from the art. 4 definitions; the art. 2(2) open-source exclusion is likewise a scope rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7", "e8"],
+          "proposedCorrection": "Keep the record to the definitions of product, related service, component and manufacturer's control (art. 4(1)-(5)) with the Book 6 art. 6.42 comparison; state art. 11(2) in its own record (actor: an economic operator, conditional on the manufacturer's control) and art. 2(2) as a scope record or linked exception; retain this record as SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against arts. 4(1)-(5), 2(2) and 11(2). Split into lk-826ec3a8-e0fe-406d-979d-d09f1ba28f6a (definitions of art. 4(1)-(5), including the full art. 4(5) control definition, with the art. 2(2) exclusion and Book 6 art. 6.42 comparison) and lk-b3e316a4-09c8-4808-87e6-c026f1d7c4db (art. 11(2) derogation from the art. 11(1)(c) defence, actor any economic operator, conditional on the manufacturer's control). EXCEPTION_TO was not added because no record states the art. 11(1)(c) defence.",
+          "resolutionEvidence": [
+            "p-8f37caf43d940d02e7878f43",
+            "p-7d8a029233aa29041b5e207c",
+            "p-4c18c0fc0fd410241aa7f60e"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus b f1] The definition record also states art. 11(2), a liability rule (derogation from the art. 11(1)(c) defence for related services, software, missing safety updates and substantial modification under the manufacturer's control). That is an independently amendable consequence with a different function from the art. 4 definitions and belongs in its own proposition (or in an art. 11 defences record).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Remove art. 11(2) from this definition record and state it in a separate proposition linked as EXCEPTION_TO the art. 11(1)(c) defence; keep this record for arts. 4(1)-(5), 2(2) and the Civil Code art. 6.42 comparison.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against arts. 4(1)-(5), 2(2) and 11(2). Split into lk-826ec3a8-e0fe-406d-979d-d09f1ba28f6a (definitions of art. 4(1)-(5), including the full art. 4(5) control definition, with the art. 2(2) exclusion and Book 6 art. 6.42 comparison) and lk-b3e316a4-09c8-4808-87e6-c026f1d7c4db (art. 11(2) derogation from the art. 11(1)(c) defence, actor any economic operator, conditional on the manufacturer's control). EXCEPTION_TO was not added because no record states the art. 11(1)(c) defence.",
+          "resolutionEvidence": [
+            "p-8f37caf43d940d02e7878f43",
+            "p-7d8a029233aa29041b5e207c",
+            "p-4c18c0fc0fd410241aa7f60e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f37caf43d940d02e7878f43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-15319f30cad0af0277761bae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7d8a029233aa29041b5e207c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c18c0fc0fd410241aa7f60e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8fe27332304e4529be7f7d94",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9774902de9b36336a57ae4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac0cc1a9efb4bac3e329aa69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6e93f3d5f8561298f37b40a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ca09e490bf8b98fc3470fe7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ec2c6943de8f28fad51c02b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5be1e7329353f1063d3afc4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b7199f9690d2156e84e18a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51b8e7c0c9bc2c9c0d3f0e6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a973f6abcbe609f9885a72ae",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "belgian-product-liability-transposition-2024-2853 (EXISTENCE_UNCONFIRMED; no Belgian transposition archived)"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-826ec3a8-e0fe-406d-979d-d09f1ba28f6a, lk-b3e316a4-09c8-4808-87e6-c026f1d7c4db.",
+      "successorIds": [
+        "lk-826ec3a8-e0fe-406d-979d-d09f1ba28f6a",
+        "lk-b3e316a4-09c8-4808-87e6-c026f1d7c4db"
+      ]
+    },
+    {
+      "propositionId": "lk-beb46842-420c-42b7-bdd8-ed3e7fc30815",
+      "inputSha256": "4fbfb5a6958f92fa892c68135b55b5f70107b0038099944380805dc16656b3f3",
+      "outputSha256": "d72f2476f91e8508486c86eb348e65c535151dc2774aafb9ceef51bb99349fc8",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Art. 92 § 1 (contractor must demolish and rebuild non-conforming work; otherwise ex officio at its cost and risk, plus fines; also for non-accepted products or work done in a prohibited period) is a distinct actor, trigger and consequence from the acceptance procedure of §§ 2-4 (authority draws up acceptance reports within fixed periods, guarantee period, summons). Merging by article is not a justification under the atomicity probe; § 1's ex officio and penalty consequences are also omitted.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e6"],
+          "proposedCorrection": "Split into (a) art. 92 § 1 demolition and rebuilding of non-conforming work, including ex officio performance at the contractor's cost and risk, fines, and the non-accepted products/prohibited-period case; and (b) art. 92 §§ 2-4 provisional and final acceptance procedure and guarantee period. Retain as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against the consolidated art. 92. Split into lk-4927b0f3-47db-401c-977f-a4cc8c5cbf79 (§ 1: demolition and rebuilding, ex officio performance at the contractor's cost and risk under art. 87, fines, non-accepted products and prohibited periods) and lk-81999e15-c50a-4f95-bb5a-cd8352b8ca53 (§§ 2-4: acceptance reports, guarantee period, summons, weather). Both state the decree scope (arts. 5, 6), art. 9 § 4 and the amendment and transition position.",
+          "resolutionEvidence": [
+            "p-9cdc9dec807032cd80a633e6",
+            "p-13520a31e0b7068cdf33235a",
+            "p-f883e0991051e43ee029f500",
+            "p-35bfbb6cc2a21ad20599fa07"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus a f2] The Report to the King's remark that demolition is unnecessary when requirements can be met otherwise is commentary, listed as an exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Move it to limitations as Report commentary, not an operative exception.",
+          "resolutionNote": "The Report remark is commentary; in lk-4927b0f3-47db-401c-977f-a4cc8c5cbf79 it is a limitation and the operative § 1 has no such exception.",
+          "resolutionEvidence": ["p-70844f504179259591edfdd5"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. 92 § 1 (contractor demolishes and rebuilds non-conforming work, otherwise ex officio at its cost, plus fines) is a distinct obligation with its own actor and trigger from the acceptance procedure of §§ 2-4 (authority's reports of provisional and final acceptance, guarantee period, summons, weather suspension). Merging the article 'so that it is stated once' is not a justified non-split.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e6"],
+          "proposedCorrection": "Split art. 92 § 1 (demolition and rebuilding, including § 1 second paragraph on non-accepted products and works in a prohibited period, and ex officio action) from the acceptance procedure and guarantee period of §§ 2-4.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against the consolidated art. 92. Split into lk-4927b0f3-47db-401c-977f-a4cc8c5cbf79 (§ 1: demolition and rebuilding, ex officio performance at the contractor's cost and risk under art. 87, fines, non-accepted products and prohibited periods) and lk-81999e15-c50a-4f95-bb5a-cd8352b8ca53 (§§ 2-4: acceptance reports, guarantee period, summons, weather). Both state the decree scope (arts. 5, 6), art. 9 § 4 and the amendment and transition position.",
+          "resolutionEvidence": [
+            "p-9cdc9dec807032cd80a633e6",
+            "p-13520a31e0b7068cdf33235a",
+            "p-f883e0991051e43ee029f500",
+            "p-35bfbb6cc2a21ad20599fa07"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] The statement that demolition is unnecessary if the requirements can be met otherwise comes only from the Report to the King; the operative § 1 contains no such exception. It is attributed but placed under exceptions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Move it to limitations as explanatory context, not an exception.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "The Report remark is commentary; in lk-4927b0f3-47db-401c-977f-a4cc8c5cbf79 it is a limitation and the operative § 1 has no such exception.",
+          "resolutionEvidence": ["p-70844f504179259591edfdd5"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9cdc9dec807032cd80a633e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-70844f504179259591edfdd5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66e17f31946a1222499864b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a2150d3c6178e08530b5195",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-435b0009936a31a0cfc40df6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d8a69f37793eb7ec68f91c64",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees amending the 2013 decree (2014, 2017, 2018, 2024) and their transitional provisions are not archived"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-4927b0f3-47db-401c-977f-a4cc8c5cbf79, lk-81999e15-c50a-4f95-bb5a-cd8352b8ca53.",
+      "successorIds": [
+        "lk-4927b0f3-47db-401c-977f-a4cc8c5cbf79",
+        "lk-81999e15-c50a-4f95-bb5a-cd8352b8ca53"
+      ]
+    },
+    {
+      "propositionId": "lk-d40665f3-a040-437d-a65b-93d4e8a15f80",
+      "inputSha256": "94214395d3d8446c4d955e27424309d570b20acbfc95355883701088ba9c3cf4",
+      "outputSha256": "e0f76643ca9398ca63a1ba1c3c8f7f9975e188092db3875dc810bac2b7c46e07",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Art. 76 §§ 2-3 contains three rules with distinct actors and triggers: the contracting authority's duty to set the start date within the class-dependent window with at least fifteen days' notice (and its exceptions); the contractor's duty to start on the notified day and continue regularly; and the contractor's right to demand termination when no start date is set by day 120/150, by registered sending within thirty days of the start order. The record's actor and action cover only the contractor's start duty.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e6", "e9", "e10", "e11"],
+          "proposedCorrection": "Split into (a) authority sets the start date within the window and sends the start letter at least fifteen days before (with winter, urgency, later-phase and framework exceptions); (b) contractor starts on the notified day and continues regularly; (c) contractor's right to demand termination (§ 3). Retain as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against the consolidated art. 76. Split into lk-67ef0a0d-0a3b-4915-ab03-220f6da84763 (authority sets the start date within the window, fifteen-day notice and its exceptions), lk-8e2be9e6-acae-4893-87cd-4f79d39fdb63 (contractor starts and continues regularly, with § 1 phases) and lk-8cf15c0e-cc39-45ed-8184-4b0e5e51d67a (§ 3 termination right).",
+          "resolutionEvidence": [
+            "p-9656dc660c20914187b804f8",
+            "p-13520a31e0b7068cdf33235a",
+            "p-35bfbb6cc2a21ad20599fa07"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Art. 76 §§ 1-3 combines the authority's duty to set the start date within the class-based windows with 15-day notice, the contractor's duty to start and continue regularly, and the contractor's separate right to demand termination after day 120/150 (to be exercised within 30 days of the start order). These are distinct actors, triggers and consequences.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e6", "e9", "e10", "e11", "e14"],
+          "proposedCorrection": "Split into (a) the authority's start-date window and 15-day notice with its exceptions, (b) the contractor's duty to start and continue, and (c) the contractor's termination right under § 3; link them.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against the consolidated art. 76. Split into lk-67ef0a0d-0a3b-4915-ab03-220f6da84763 (authority sets the start date within the window, fifteen-day notice and its exceptions), lk-8e2be9e6-acae-4893-87cd-4f79d39fdb63 (contractor starts and continues regularly, with § 1 phases) and lk-8cf15c0e-cc39-45ed-8184-4b0e5e51d67a (§ 3 termination right).",
+          "resolutionEvidence": [
+            "p-9656dc660c20914187b804f8",
+            "p-13520a31e0b7068cdf33235a",
+            "p-35bfbb6cc2a21ad20599fa07"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f2] The statement that the start date may also be agreed between the parties comes only from the Report to the King; operative § 2 says the authority sets it. It is attributed but sits in conditions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e12", "e13"],
+          "proposedCorrection": "Move the Report statements to limitations as explanatory context.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "The Report statements on agreed start dates and study phases are now limitations, not conditions.",
+          "resolutionEvidence": ["p-4ad888300261b8e484c3f437"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9656dc660c20914187b804f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ad888300261b8e484c3f437",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af86fce8790174f8a89b647a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b2002b20fb1dea971c759f1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f5172e3ae390226685ef6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-08df42e75f1d25dcdc55350b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees amending the 2013 decree (2014, 2017, 2018, 2024) and their transitional provisions are not archived"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-67ef0a0d-0a3b-4915-ab03-220f6da84763, lk-8e2be9e6-acae-4893-87cd-4f79d39fdb63, lk-8cf15c0e-cc39-45ed-8184-4b0e5e51d67a.",
+      "successorIds": [
+        "lk-67ef0a0d-0a3b-4915-ab03-220f6da84763",
+        "lk-8e2be9e6-acae-4893-87cd-4f79d39fdb63",
+        "lk-8cf15c0e-cc39-45ed-8184-4b0e5e51d67a"
+      ]
+    },
+    {
+      "propositionId": "lk-dc4eb612-0a54-4662-aa8b-6d16f18bcef9",
+      "inputSha256": "2f04fbb78bd72a091f0932a1ec25d11ce55f5cb6ea403e75df7f9b0fd3f33a1c",
+      "outputSha256": "3eb9464cc16e057bb738709bc554d8aa39e0516d3adef27d17f26b5ba9d52cc6",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus a f1] Art. 75 § 1 (the authority controls the works through service orders and reports, and all contract documents are notified by registered or equivalent electronic sending or acknowledged written document) is a separate rule of a different actor, framed here as a 'condition' of the contractor's direction duty, which it does not condition; the authority's right to have the representative replaced is a separate right framed as an 'exception'. The notification rule is reused by many other articles and independently amended (KB 2017).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "proposedCorrection": "Split into (a) art. 75 § 1 control by the authority and notification modes for contract documents; and (b) art. 75 § 2 contractor directs personally or appoints a representative, communicates the mandate in writing, and the authority may have the representative replaced (state as a right, with the Report's 'well-founded reasons' as commentary). Retain as SPLIT.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against the consolidated art. 75. Split into lk-c1b21b15-31e8-4082-8b21-03fa6ad17d6e (§ 1: control by service orders and reports, notification modes, without prejudice to art. 83) and lk-2463a1e0-a412-4e70-8804-6de6088639b0 (§ 2: direction personally or by a representative, written mandate with receipt, and the authority's replacement right stated as an entitlement).",
+          "resolutionEvidence": [
+            "p-af86fce8790174f8a89b647a",
+            "p-13520a31e0b7068cdf33235a",
+            "p-35bfbb6cc2a21ad20599fa07"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "[Opus b f1] Art. 75 § 1 (authority controls through service orders and reports; how documents are notified to the contractor) is a separate rule with a different actor from § 2 (contractor directs the works or appoints a representative and communicates the mandate). The record puts § 1 as a 'condition' of the contractor's duty, which it is not, and the authority's right to have the representative replaced is a separate entitlement, not an exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e5"],
+          "proposedCorrection": "Split § 1 (control and notification of service orders and reports) from § 2 (contractor's direction and representative); state the authority's replacement right as an entitlement in the § 2 record, not an exception.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against the consolidated art. 75. Split into lk-c1b21b15-31e8-4082-8b21-03fa6ad17d6e (§ 1: control by service orders and reports, notification modes, without prejudice to art. 83) and lk-2463a1e0-a412-4e70-8804-6de6088639b0 (§ 2: direction personally or by a representative, written mandate with receipt, and the authority's replacement right stated as an entitlement).",
+          "resolutionEvidence": [
+            "p-af86fce8790174f8a89b647a",
+            "p-13520a31e0b7068cdf33235a",
+            "p-35bfbb6cc2a21ad20599fa07"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] 'Reasons must be well-founded' comes only from the Report to the King; the operative text says 'te allen tijde'. Attributed, but should not qualify the rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Move the Report remark to limitations.",
+          "rootCause": "GUIDANCE_AS_LAW",
+          "resolutionNote": "The Report's 'well-founded reasons' and 'no bailiff' remarks are limitations; the operative text says 'te allen tijde'.",
+          "resolutionEvidence": ["p-00f5172e3ae390226685ef6b", "p-af86fce8790174f8a89b647a"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-af86fce8790174f8a89b647a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f5172e3ae390226685ef6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-496ab2e056ce6ee00eb8d4e1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9656dc660c20914187b804f8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-11ca35a52895962138c55994",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ad888300261b8e484c3f437",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees amending the 2013 decree (2014, 2017, 2018, 2024) and their transitional provisions are not archived"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-c1b21b15-31e8-4082-8b21-03fa6ad17d6e, lk-2463a1e0-a412-4e70-8804-6de6088639b0.",
+      "successorIds": [
+        "lk-c1b21b15-31e8-4082-8b21-03fa6ad17d6e",
+        "lk-2463a1e0-a412-4e70-8804-6de6088639b0"
+      ]
+    },
+    {
+      "propositionId": "lk-eb394734-5bf4-44ef-81e8-600e71643919",
+      "inputSha256": "dda64a90461860e99c5963a33103c2a715e6b7f9158d3fc9a71f0aa5281e0fe1",
+      "outputSha256": "ad3095fe5509c4ef74f90e102a1c0d9712e8c64a22c362b40dd25b3522cfffaa",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus a f1] The exception 'art. 90 does not apply to a works promotion contract when the promoter owns the land' comes only from the Report to the King on art. 96; operative art. 96 and the whole promotion-contract section (arts. 96-103) were repealed by the royal decree of 22 June 2017, art. 46, in force 30 June 2017. The record states a repealed exception from commentary as current, contrary to its own limitation that the operative text is followed.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Delete the promotion-contract exception (or move it to limitations as historical: the 2013 Report described an exception in art. 96, repealed by KB 22 June 2017 art. 46 from 30 June 2017).",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: the consolidated text shows art. 96 and the promotion-contract section repealed by the royal decree of 22 June 2017, art. 46, in force 30 June 2017. The exception and its Report quotation were removed from the claims; a limitation keeps the point as history and leaves the transitional position of the amending decree unknown.",
+          "resolutionEvidence": ["p-b26a2f329443e2173adfe552", "p-496b6325311adb36538eb9cc"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "[Opus b f1] The exception for works promotion contracts where the promoter owns the land rests only on the Report to the King's commentary on art. 96; art. 96 (and arts. 97 ff. on promotion contracts) was repealed by royal decree of 22 June 2017, art. 46, in force 30 June 2017, as the archived consolidated text shows. The exception is stated as current law but has no operative basis in force.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Delete the promotion-contract exception (or move it to limitations as historical: the 2013 art. 96, repealed on 30 June 2017, excluded art. 90 for promotion contracts where the promoter owned the land).",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: the consolidated text shows art. 96 and the promotion-contract section repealed by the royal decree of 22 June 2017, art. 46, in force 30 June 2017. The exception and its Report quotation were removed from the claims; a limitation keeps the point as history and leaves the transitional position of the amending decree unknown.",
+          "resolutionEvidence": ["p-b26a2f329443e2173adfe552", "p-496b6325311adb36538eb9cc"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6087ee65650b177bea414b4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bf70c2766a181d1cca752fd0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-496b6325311adb36538eb9cc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65abd6557213ee974f545c60",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-66e17f31946a1222499864b0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f1707ec1f288b5c99728187",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-435b0009936a31a0cfc40df6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7120ed71c87143950988a6a3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3564ffcd2481d8b4d7c7bc3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees amending the 2013 decree (2014, 2017, 2018, 2024) and their transitional provisions are not archived"
+      ],
+      "notes": "LR5 improvement 2026-12-16: repealed promotion-contract exception removed from the claims and kept as history."
+    },
+    {
+      "propositionId": "lk-ee5d5b6f-6db0-47e8-abd2-55c61c02d4cb",
+      "inputSha256": "c7d840ad1d1dcf92beb26cb92a27486efb62a881a48eee3d57760bdc872abd55",
+      "outputSha256": "217b168071b117df993b3be8d44d61f7ecfc679e89de6ca54464c411fe2af0ee",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus a f1] Three articles with different actors, triggers and consequences are combined: ex officio measures by the authority after an unanswered or rejected defence (art. 47), three-year exclusion after a hearing (art. 48), and the contractor's right to refund of delay fines with a ninety-day forfeiture period (art. 50). The action text mixes authority and contractor duties.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6", "e8", "e10"],
+          "proposedCorrection": "Split into (a) art. 47 ex officio measures, (b) art. 48 exclusion, (c) art. 50 refund of delay fines (with § 3 forfeiture period); retain as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against the consolidated arts. 47, 48 and 50. Split into lk-12c96671-48db-48f3-9dea-2a9b8a22c657 (art. 47 ex officio measures), lk-e1295b01-81fd-42b6-9150-1b3ea5b4bdf1 (art. 48 three-year exclusion) and lk-6218cd8e-aed6-48ef-94db-2efd92a59b11 (art. 50 refund of delay fines). Each states the scope (arts. 5, 6), art. 9 § 4 with the reasoning duty for arts. 44 to 61, and the amendment and transition position.",
+          "resolutionEvidence": [
+            "p-5de9f996cbb94918fbf3c5b1",
+            "p-250313752ad50898308f827e",
+            "p-74f4dacf3cbe99cea51b5afe",
+            "p-35bfbb6cc2a21ad20599fa07"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] Art. 50 § 1, 1° refers to the circumstances of art. 38/9 § 1 (circumstances foreign to the contracting authority), not simply 'unforeseeable circumstances'.",
+          "resolution": "RESOLVED",
+          "proposedCorrection": "Describe them as the circumstances of art. 38/9 § 1 (foreign to the contracting authority) arising before the contractual deadline.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "In lk-6218cd8e-aed6-48ef-94db-2efd92a59b11 the refund ground refers to the art. 38/9 § 1 circumstances foreign to the authority before the contractual deadlines; in lk-e1295b01-81fd-42b6-9150-1b3ea5b4bdf1 the hearing and reasoned decision are conditions.",
+          "resolutionEvidence": [
+            "p-74f4dacf3cbe99cea51b5afe",
+            "p-988de3ae73e031f8a8ea7182",
+            "p-250313752ad50898308f827e"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus b f1] Combines three articles with different actors, triggers and consequences: ex officio measures by the authority (art. 47), three-year exclusion after a hearing (art. 48) and the contractor's request for refund of delay fines within ninety days on pain of forfeiture (art. 50). The actor and action fields have to cover both authority and contractor.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e6", "e8", "e10"],
+          "proposedCorrection": "Split into separate propositions for art. 47, art. 48 and art. 50 (the latter including the art. 38/9 reference for unforeseeable circumstances, interest on refunded fines and the supplies/services start of the 90 days).",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified against the consolidated arts. 47, 48 and 50. Split into lk-12c96671-48db-48f3-9dea-2a9b8a22c657 (art. 47 ex officio measures), lk-e1295b01-81fd-42b6-9150-1b3ea5b4bdf1 (art. 48 three-year exclusion) and lk-6218cd8e-aed6-48ef-94db-2efd92a59b11 (art. 50 refund of delay fines). Each states the scope (arts. 5, 6), art. 9 § 4 with the reasoning duty for arts. 44 to 61, and the amendment and transition position.",
+          "resolutionEvidence": [
+            "p-5de9f996cbb94918fbf3c5b1",
+            "p-250313752ad50898308f827e",
+            "p-74f4dacf3cbe99cea51b5afe",
+            "p-35bfbb6cc2a21ad20599fa07"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "[Opus b f2] The prior hearing and reasoned decision are procedural conditions of the art. 48 exclusion, not an exception.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Move to conditions of the art. 48 successor.",
+          "rootCause": "OTHER",
+          "resolutionNote": "In lk-6218cd8e-aed6-48ef-94db-2efd92a59b11 the refund ground refers to the art. 38/9 § 1 circumstances foreign to the authority before the contractual deadlines; in lk-e1295b01-81fd-42b6-9150-1b3ea5b4bdf1 the hearing and reasoned decision are conditions.",
+          "resolutionEvidence": [
+            "p-74f4dacf3cbe99cea51b5afe",
+            "p-988de3ae73e031f8a8ea7182",
+            "p-250313752ad50898308f827e"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5de9f996cbb94918fbf3c5b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-74f4dacf3cbe99cea51b5afe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ac228f5e0746d564f9bc57d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-250313752ad50898308f827e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b0d549d9254dd0a6e03fb17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2c637bd9a99e2b743ead9cc5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decrees amending the 2013 decree (2014, 2017, 2018, 2024) and their transitional provisions are not archived"
+      ],
+      "notes": "LR5 improvement 2026-12-16: split into lk-12c96671-48db-48f3-9dea-2a9b8a22c657, lk-e1295b01-81fd-42b6-9150-1b3ea5b4bdf1, lk-6218cd8e-aed6-48ef-94db-2efd92a59b11.",
+      "successorIds": [
+        "lk-12c96671-48db-48f3-9dea-2a9b8a22c657",
+        "lk-e1295b01-81fd-42b6-9150-1b3ea5b4bdf1",
+        "lk-6218cd8e-aed6-48ef-94db-2efd92a59b11"
+      ]
+    }
+  ]
+}

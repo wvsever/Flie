@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-beb46842-420c-42b7-bdd8-ed3e7fc30815",
   "kind": "deadline",
   "title": "Public works, provisional and final acceptance procedure (royal decree of 14 January 2013, art. 92, with the Report to the King): work not meeting the contract or the rules of good workmanship is demolished and rebuilt by the contractor; a report of provisional acceptance or refusal is drawn up within fifteen days after the set completion date (or after receipt of the contractor's registered or equivalent electronic notice of earlier or later completion with its request for acceptance), provided test results are known; the guarantee period starts at provisional acceptance and is one year if the documents set none; final acceptance or refusal follows within the fifteen days before the guarantee period ends; the contractor is summoned at least seven days before; the work counts as finished only after removal of every deposit, obstacle or change made for the works",
@@ -183,6 +183,7 @@
     "Applies only to public contracts within the decree's scope (art. 5: not to contracts estimated below EUR 30,000, subject to art. 6; art. 6 lists exclusions), and many provisions may be derogated from in the contract documents under art. 9; private works for private clients are outside it. The contract documents of a specific tender must be read for the applicable rules.",
     "The quotes on the seven-day summons and the fifteen days before the end of the guarantee period are cut before characters the extraction could not decode; the full sentences were read in the passage.",
     "For Flie: a public-works project could track the requested and actual dates of provisional and final acceptance and the end of the guarantee period, and remind the office before final acceptance; the acceptance itself is the parties' written report. An accepted work order in Flie is an internal sign-off, not a statutory provisional or final acceptance; Flie must not label it as such. Weather days recorded in Flie are internal records.",
+    "LR5 improvement 2026-12-16: split into lk-4927b0f3-47db-401c-977f-a4cc8c5cbf79 (art. 92 § 1 demolition and rebuilding, with ex officio performance and fines) and lk-81999e15-c50a-4f95-bb5a-cd8352b8ca53 (art. 92 §§ 2-4 acceptance and guarantee period) after two blind Opus initial reviews (run-lr5-opus-w10-017c-a and -b, package lp-017ce9faa8b3b0a3979222b6) found the record compound; the Report remark is now explanatory only. The original text is kept for history and must not be used.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -193,14 +194,13 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "4fbfb5a6958f92fa892c68135b55b5f70107b0038099944380805dc16656b3f3",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. 92 §§ 1 to 4 was read in full with its footnotes, the Report to the King on it and arts. 5, 6 and 9 of the decree; the fifteen-day periods, the one-year default guarantee period, the seven-day summons and the weather rule are in the text. It applies to a construction company carrying out public works."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining art. 92 § 1 (contractor demolishes and rebuilds non-conforming work, ex officio performance, fines) and the acceptance procedure of §§ 2-4, with a Report to the King remark listed as an exception; two blind Opus initial reviews (run-lr5-opus-w10-017c-a and -b, package lp-017ce9faa8b3b0a3979222b6), 16 December 2026. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-4927b0f3-47db-401c-977f-a4cc8c5cbf79",
+      "lk-81999e15-c50a-4f95-bb5a-cd8352b8ca53"
+    ]
   }
 }
