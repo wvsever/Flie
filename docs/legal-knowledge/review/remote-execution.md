@@ -25,6 +25,8 @@ Run `python3 scripts/legal-factory-remote.py report --hours 6 --sample-limit 100
 
 Use `currentUnansweredIds`, `unansweredByLane`, `unansweredOver15Minutes` and `oldestUnanswered` to distinguish a harmless cancelled wake-up from outstanding durable work. Use `responseStatuses` and `executorErrorRate` (ERROR only) to distinguish executor defects from refusals and validation failures; `nonOkResponseRate` includes all non-OK outcomes. Throughput is durable responses per hour over the selected window, not successful workflows. P50/P95 are nearest-rank over bounded recent latency samples, with separate missing/binding counts. Queue delay uses the agent's createdAt until executor start, and end-to-end latency until the response commit. These are non-atomic snapshots and agent clocks can be wrong. No legal results are inferred from workflow cancellation.
 
+The executor report also compares adjacent equal UTC windows (start exclusive, end inclusive) using retained durable response commit timestamps. `previousWindow`, `responseCountDelta`, and `duplicateResponseObservationsInWindows` are technical response metrics, not independent legal outcomes. Latency distributions include minimum, mean, P50, P90, P95 and maximum with sample counts; latency remains a bounded current-window sample. The provenance identifies the response revision and checkout; the snapshot is non-atomic. `verifiedMaterialFindingClosure` deliberately remains unavailable in this report: consult authoritative independent finding-resolution evidence rather than treating an OK response as a legal defect resolved.
+
 ## Operations
 
 | Operation | Parameters (required in bold) | Result and files |
