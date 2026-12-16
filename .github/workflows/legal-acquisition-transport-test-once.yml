@@ -1,0 +1,31 @@
+name: Live publisher acquisition regression
+on:
+  push:
+    branches:
+      - acquisition/test-publisher-transports-20261216
+    paths:
+      - .github/workflows/legal-acquisition-transport-test-once.yml
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Offline regressions
+        run: |
+          python3 .github/scripts/test-acquire-legal-sources-language.py
+          python3 .github/scripts/test-legal-acquisition-backlog.py
+      - name: Retry failed sources
+        run: python3 .github/scripts/acquire-legal-sources.py "$RUNNER_TEMP/transport-test" docs/legal-acquisition-transport-test.json
+      - name: Retain candidate artifacts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: publisher-transport-test
+          path: ${{ runner.temp }}/transport-test/
+          retention-days: 7
+          if-no-files-found: warn
