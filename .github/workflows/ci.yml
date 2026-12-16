@@ -69,6 +69,7 @@ jobs:
         run: |
           python3 .github/scripts/test-merge-queue.py
           python3 .github/scripts/test-merge-queue-batch.py
+          python3 .github/scripts/test-merge-queue-recovery.py
           python3 .github/scripts/test-queue-cancellation-report.py
       - name: Classify changes
         id: scope
@@ -105,9 +106,10 @@ jobs:
         run: npm run check:repo
 
   format:
-    # Formatting and repository checks are independent of legal_index once the scope and history guard pass.
+    # Legal records and standalone queue tooling share repository/format checks.
+    # Queue regression tests already run in scope against the same tested tree.
     needs: scope
-    if: needs.scope.outputs.mode == 'legal'
+    if: needs.scope.outputs.mode == 'legal' || needs.scope.outputs.mode == 'queue-tooling'
     name: Legal formatting and repository checks
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -124,7 +126,7 @@ jobs:
           cache: npm
       - name: Documentation, secret, licence and release-note checks
         run: npm run check:repo
-      - name: Check changed legal files with locked Prettier
+      - name: Check changed reduced-scope files with locked Prettier
         env:
           FORMAT_PATHS: ${{ needs.scope.outputs.format_paths }}
           FORMAT_HEAD: ${{ needs.scope.outputs.format_head }}
@@ -756,12 +758,12 @@ jobs:
           set -euo pipefail
           [[ "$SCOPE_RESULT" == success ]] || exit 1
           case "$MODE" in
-            full|legal|legal-tooling|markdown) ;;
+            full|legal|legal-tooling|queue-tooling|markdown) ;;
             *) echo "Invalid CI scope: $MODE"; exit 1 ;;
           esac
           failed=0
           expected_reduced=skipped
-          if [[ "$MODE" == legal ]]; then expected_reduced=success; fi
+          if [[ "$MODE" == legal || "$MODE" == queue-tooling ]]; then expected_reduced=success; fi
           printf 'REDUCED_LEGAL: %s (expected %s)\n' "$REDUCED_LEGAL_RESULT" "$expected_reduced"
           if [[ "$REDUCED_LEGAL_RESULT" != "$expected_reduced" ]]; then failed=1; fi
           for job in STATIC BACKEND FRONTEND OPERATIONS BROWSER DEMO LEGAL_INDEX; do

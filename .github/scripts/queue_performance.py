@@ -215,7 +215,7 @@ def ci_record(data, routing=False, expected_suite=None):
     if "reason" not in clean:
         return None
     if routing:
-        if clean.get("mode") not in {"markdown", "legal", "legal-tooling", "full"}:
+        if clean.get("mode") not in {"markdown", "legal", "legal-tooling", "queue-tooling", "full"}:
             return None
         return clean
     if not expected_suite or data.get("suite") != expected_suite:
