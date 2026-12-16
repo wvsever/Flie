@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-995285c7-8619-456b-9b7d-3b1b3dd1ce1a",
   "kind": "obligation",
   "title": "After each month the employer of a worker suspended under art. 26, 49, 50, 51 or 77/4 of the Employment Contracts Act (among other cases) provides, on its own initiative, the certificate of temporary unemployment stating the hours of unemployment (unemployment royal decree art. 137, section 1, 2°, b), by transmitting its data electronically and immediately giving the worker a copy (art. 138bis, section 1); RVA guidance (E29, T79): done by a monthly ASR scenario 5 with code 5.2 for bad weather",
@@ -45,6 +45,7 @@
     "LR5 improvement 2026-12-16: two blind Opus initial reviews (run-lr5-opus-w14-883a-a and -b, package lp-883a22178c7de68e96c5cc05) found the monthly duty rested on leaflets E29 and T79 although art. 137, section 1, 2°, b), of the unemployment royal decree is archived. Rebuilt with art. 137 leading; ASR details kept as form guidance; the stale note that the statutory rules were not read is removed.",
     "The royal decree of 9 July 2024 (temporary-unemployment-control-card-royal-decree-2024-07-09), art. 7, sections 2 and 3, kept the earlier wording of arts. 137 and 138bis applicable to temporary unemployment up to 30 June 2025 (a date the Minister could move to no later than 31 December 2025) for employers and workers authorised to use a paper control card; that transitional regime has ended and is not stated here.",
     "LR5 improvement 2026-12-16: two blind Opus final reviews (run-lr5-opus-w14-g8-fa and -fb, package lp-4a689bbb35039915d1db2cc8) found that art. 138bis, section 1, of the same archived decree makes the electronic transmission of the certificate data and the worker's copy binding law, although the record called the legal basis unknown and stated them as guidance only. Art. 138bis (e10 to e16) now leads the action, actor and timing; the limitation calling the legal basis unknown was replaced by one naming the unarchived Act of 24 February 2003; ASR details stay as guidance; the actor list of art. 137, section 1, 2°, was completed.",
+    "LR5 improvement 2026-12-16: two blind Opus final reviews (run-lr5-opus-w14-fin2-fa and -fb, package lp-279d5a49dd053c8e2c4d3930) found that the binding rule (art. 137, section 1, first paragraph, 2°, b), with art. 138bis, section 1) is the same as in the active records lk-fc475247-8bca-4fc1-9851-6c55a7740ae9 (leaflet E29) and lk-c4d671b9-0414-42a5-8ad3-53e2c7f576c4 (leaflet E21), and that this record linked to neither. Merged into lk-fc475247, which now carries this record's complete actor list, the art. 138bis exclusions, the worker's copy in an understandable language, the 2017 wording date and the E29/T79 ASR guidance (code 5.2, one ASR per month) as labelled guidance. The E21 twin lk-c4d671b9 is left to a separate merge decision. This record is kept as history.",
     "Research proposition, not validated; not legal advice and not an executable rule; empty collections mean not recorded, not that none exist."
   ],
   "jurisdiction": "BE",
@@ -219,5 +220,10 @@
       "report": "docs/legal-knowledge/research-results/p1-026-030-check.md#group-bad-weather-and-the-1991-unemployment-decree"
     }
   ],
-  "review": null
+  "review": null,
+  "lifecycle": {
+    "state": "MERGED",
+    "reason": "Verified duplicate (final review run-lr5-opus-w14-fin2-fa, confirmed by -fb's twin note): lk-fc475247-8bca-4fc1-9851-6c55a7740ae9 states the same duty of art. 137, section 1, first paragraph, 2°, b), and art. 138bis, section 1, of the royal decree of 25 November 1991 with the same quotations; this record's unique content (actor list including art. 5 of the Act of 19 March 1991, art. 138bis exclusions, language of the copy, E29/T79 ASR guidance) was carried over to the survivor.",
+    "successorIds": ["lk-fc475247-8bca-4fc1-9851-6c55a7740ae9"]
+  }
 }
