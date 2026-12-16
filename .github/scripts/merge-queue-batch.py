@@ -145,7 +145,10 @@ def workload_estimate(profiles):
         directories = {path.rpartition("/")[0] for path in profile["paths"]}
         risk += 3 * len(previous & directories)
         previous.update(directories)
-    setup = max(WORKLOAD_SETUP[mode], *(profile["observed"] for profile in profiles))
+    # Estimate the work of the *new* combined tree using the current routing
+    # policy. Previous source CI wall time may include queue delay, older full
+    # routing or retries; do not charge it again as combined setup.
+    setup = WORKLOAD_SETUP[mode]
     # Full repository formatting is shared by the batch, not charged per PR.
     if manifest == "ALL":
         setup += 120
@@ -162,9 +165,14 @@ def workload_admits(profiles, candidate, pressure, hard_files):
     mode, cost = workload_estimate(combined)
     if cost > WORKLOAD_LIMIT[mode] * pressure // 100:
         return False
-    _, previous = workload_estimate(profiles)
-    # Do not increase predicted seconds per merged PR just to fill a batch.
-    return cost * len(profiles) <= previous * len(combined)
+    # Compare like-for-like: one combined validation versus independent
+    # validations of the same members. Observed exact-head timings inform
+    # diagnostics, not eligibility, so preflight and final admission agree.
+    return cost <= independent_workload(combined)
+
+
+def independent_workload(profiles):
+    return sum(workload_estimate([profile])[1] for profile in profiles)
 
 
 class Ineligible(ValueError):
@@ -244,11 +252,27 @@ def parse(pr):
     return data
 
 
+def eligibility_failures(q, pr, owner):
+    # GitHub's mergeable=null is asynchronous, especially immediately after
+    # main advances. For a constituent (never merged directly by this module),
+    # the complete raw diff, regular modes, unchanged base blobs, disjoint
+    # changes and exact combined-tree CI provide the conflict proof instead.
+    # Explicit conflicts and missing/invalid metadata still fail closed.
+    checks = {
+        "NOT_QUEUE_CANDIDATE": bool(q.candidates([pr])),
+        "OTHER_REPOSITORY": q.same_repo(pr),
+        "NOT_OWNER_AUTHORED": q.owner_authored(pr, owner),
+        "QUEUE_BLOCKED": "queue:blocked" not in q.labels(pr),
+        "INTEGRATION_BRANCH": not pr["head"]["ref"].startswith(PREFIX),
+        "SOURCE_CONFLICT": pr.get("mergeable") is not False,
+        "MERGEABILITY_METADATA_INVALID": "mergeable" in pr
+            and (pr["mergeable"] is True or pr["mergeable"] is False or pr["mergeable"] is None),
+    }
+    return [reason for reason, passed in checks.items() if not passed]
+
+
 def eligible(q, pr, owner):
-    return (bool(q.candidates([pr])) and q.same_repo(pr) and q.owner_authored(pr, owner)
-            and "queue:blocked" not in q.labels(pr)
-            and not pr["head"]["ref"].startswith(PREFIX)
-            and pr.get("mergeable") is True)
+    return not eligibility_failures(q, pr, owner)
 
 
 def tree_of(q, sha, cache):
@@ -356,7 +380,11 @@ def admission_reason(error):
 
 
 def member_changes(q, pr, owner, base, cache, preparing=False):
-    require(eligible(q, pr, owner), "source PR is not eligible")
+    if not eligible(q, pr, owner):
+        batch_diagnostic(q, "eligibility", pr=pr["number"], head=pr["head"]["sha"],
+                         base=base, reasons=eligibility_failures(q, pr, owner),
+                         mergeable=pr.get("mergeable"), mergeableState=pr.get("mergeable_state"))
+        raise Ineligible("source PR is not eligible")
     number, head, ref = pr["number"], pr["head"]["sha"], pr["head"]["ref"]
     # Preparation only selects likely-compatible PRs. Final admission never uses this exception.
     if not preparing:
@@ -580,7 +608,8 @@ def scan(q, listed, owner, base, size, preparing=False):
                                  mode=mode, estimatedSeconds=cost, pressure=pressure,
                                  budgetSeconds=WORKLOAD_LIMIT[mode] * pressure // 100,
                                  fileCount=sum(len(p["paths"]) for p in profiles + [profile]),
-                                 fileCap=hard_limit, previousEstimate=workload_estimate(profiles)[1] if profiles else 0,
+                                 fileCap=hard_limit, independentSeconds=independent_workload(profiles + [profile]),
+                                 previousEstimate=workload_estimate(profiles)[1] if profiles else 0,
                                  marginal=profile["marginal"], observedSeconds=profile["observed"])
                 raise Ineligible("group exceeds adaptive workload budget or reduces predicted throughput")
             require(supported_paths([c["path"] for c in changes + additions]),
@@ -954,7 +983,10 @@ def prepare(q, listed, owner, base, size):
         waiting |= state == "busy"
     if stale:
         return prepare_syncs(q, stale, base)
-    return "busy" if waiting else "fallback"
+    # All selected exact heads have green CI and Factory members are current.
+    # Retry final admission on fresh PR metadata before allowing a single merge
+    # to advance main. Do not treat preparation as authorization to merge.
+    return "busy" if waiting else "ready"
 
 
 def speculation_ref(predecessor_head):
@@ -1204,9 +1236,22 @@ def step(q, owner, owner_token, size):
     try:
         if data is None:
             try:
-                return prepare(q, listed, owner, base, size)
+                preparation = prepare(q, listed, owner, base, size)
             except (_recovery.InfrastructureFailure, urllib.error.URLError, TimeoutError, ConnectionError):
                 q.notice("Group preparation infrastructure unavailable; ordinary queue continues")
+                return "fallback"
+            if preparation != "ready":
+                return preparation
+            if q.main_sha() != base:
+                batch_diagnostic(q, "preparation_fallback", base=base, reason="MAIN_ADVANCED")
+                return "fallback"
+            listed = list(q.pages("/pulls?state=open&base=main"))
+            deferred = []
+            data = choose(q, listed, owner, base, size, deferred)
+            batch_diagnostic(q, "preparation_transition", base=base,
+                             reason="FINAL_ADMISSION_PASSED" if data else "FINAL_ADMISSION_REJECTED",
+                             members=[n for n, _ in data["members"]] if data else [])
+            if data is None:
                 return "fallback"
         data = untried_prefix(q, data)
         if data is None or q.main_sha() != data["base"]:
