@@ -101,8 +101,9 @@ def render_request_index(schema):
         "Read lines 6–9 for the common envelope and operation line map, then the exact operation line. Resolve relative schema references against the canonical schema. Pin all reads to one commit.",
         "```text",
         compact_json(envelope),
-        "operation line map: " + " | ".join(f"{op}={11 + i}" for i, op in enumerate(operations)),
+        "operation line map: " + " | ".join(f"{op}={12 + i}" for i, op in enumerate(operations)),
         "```",
+        "",
         "```text",
     ]
     lines.extend(compact_json({"operation": op, "parameters": parameters[op]}) for op in operations)
