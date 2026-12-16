@@ -21,7 +21,8 @@ BASE, A, B, OLD = (c * 40 for c in "abcd")
 
 
 def source(number=1, head=A, ref="research/a"):
-    return {"number": number, "head": {"sha": head, "ref": ref}, "changed_files": 1}
+    return {"number": number, "head": {"sha": head, "ref": ref}, "changed_files": 1,
+            "base": {"ref": "main", "sha": BASE}}
 
 
 class BatchTests(unittest.TestCase):
@@ -216,6 +217,32 @@ class BatchTests(unittest.TestCase):
                 B: json.dumps({"propositionId": second}).encode()}):
             batch.member_dependency_check(SimpleNamespace(), [[a], [b]], {})
 
+    def test_temporal_and_review_dependencies_block_preparation(self):
+        assessment = "qa-" + "a" * 64
+        result = "docs/legal-knowledge/review/results/lp-example-INITIAL_REVIEW-session.json"
+        attestation = "docs/legal-knowledge/review/temporal-attestations/ta-" + "b" * 64 + ".json"
+        first = {"path": "docs/legal-knowledge/review/assessments/" + assessment + ".json", "sha": A}
+        second = {"path": attestation, "sha": B}
+        third = {"path": result, "sha": OLD}
+        blobs = {A: json.dumps({"resultReference": result}).encode(),
+                 B: json.dumps({"assessmentId": assessment, "verificationResultReference": result}).encode(),
+                 OLD: b"{}"}
+        self.assertTrue(batch.supported_paths([attestation]))
+        for members in ([[first], [second]], [[first], [third]], [[second], [third]]):
+            with patch.object(batch, "exact_blobs", return_value=blobs):
+                with self.assertRaisesRegex(batch.Ineligible, "cross-member legal proposition dependency"):
+                    batch.member_dependency_check(SimpleNamespace(), members, {})
+        prs = [source(1, A), source(2, B)]
+        q = SimpleNamespace(labels=lambda p: set(), candidates=lambda p: p,
+                            in_flight_first=lambda p: p, notice=Mock(), pages=lambda path: [])
+        q.api = lambda method, path: prs[int(path.split("/")[-1]) - 1]
+        with patch.object(batch, "member_changes", side_effect=[[first], [second]]), \
+                patch.object(batch, "exact_blobs", return_value=blobs), \
+                patch.object(batch, "group_ci") as ci, patch.object(batch, "prepare_syncs") as sync:
+            self.assertEqual(batch.prepare(q, prs, "owner", BASE, 4), "fallback")
+            ci.assert_not_called()
+            sync.assert_not_called()
+
     def test_navigation_regenerated_from_exact_combined_propositions(self):
         first = "lk-11111111-1111-4111-8111-111111111111"
         second = "lk-22222222-2222-4222-8222-222222222222"
@@ -259,6 +286,8 @@ class BatchTests(unittest.TestCase):
         q = SimpleNamespace(notice=Mock(), ci_state=Mock(return_value="success"), ci_runs=Mock(return_value=[]),
                             unresolved_threads=Mock(return_value=0), owner_merge_allowed=Mock(return_value=True),
                             pages=Mock(return_value=[]), publication_id=lambda r: r.startswith("legal-factory/"))
+        q.ci_approval_state = lambda pr, base, runs, workflow="ci.yml": (
+            q.ci_state(runs, pr["head"]["sha"], pr["head"]["ref"]), runs, [])
         q.api = Mock(return_value={"ahead_by": 1, "behind_by": behind,
                                   "merge_base_commit": {"sha": OLD},
                                   "files": [{"filename": path, "status": status, "sha": B}]})
@@ -319,12 +348,27 @@ class BatchTests(unittest.TestCase):
 
     def test_missing_group_ci_dispatch_is_bounded(self):
         q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}),
-                            ci_state=Mock(return_value="missing"), sleep=Mock(), notice=Mock())
+                            ci_approval_state=Mock(return_value=("missing", [], [])), sleep=Mock(), notice=Mock())
         with self.assertRaises(batch._recovery.InfrastructureFailure):
             batch.group_ci(q, source(), "ci.yml")
         writes = [call for call in q.api.call_args_list if call.args[0] == "POST"]
         self.assertEqual(len(writes), 1)
         self.assertEqual(q.sleep.call_count, 6)
+
+    def test_group_uses_shared_approval_recovery_and_never_dispatches_hidden_run(self):
+        pr = source()
+        q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}), notice=Mock(),
+                            ci_approval_state=Mock(return_value=("hidden", [], [123])),
+                            approve_held_ci=Mock(return_value=True))
+        with self.assertRaises(batch._recovery.InfrastructureFailure):
+            batch.group_ci(q, pr, "ci.yml")
+        self.assertFalse(any(c.args[0] == "POST" for c in q.api.call_args_list))
+        q.approve_held_ci.assert_not_called()
+        recovered = [{"id": 456}]
+        q.ci_approval_state.return_value = ("held", recovered, [])
+        self.assertEqual(batch.group_ci(q, pr, "ci.yml"), "busy")
+        q.approve_held_ci.assert_called_once_with(pr, recovered)
+        q.ci_approval_state.assert_called_with(pr, BASE, [], "ci.yml")
 
     def test_stale_group_is_closed_without_touching_source_prs(self):
         data = batch.manifest(BASE, [[1, A], [2, B]])
@@ -502,7 +546,7 @@ class BatchTests(unittest.TestCase):
 
     def test_verified_combined_ci_infrastructure_retries_but_validation_does_not(self):
         q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}),
-                            ci_state=Mock(return_value="failed"),
+                            ci_approval_state=Mock(return_value=("failed", [], [])),
                             latest_run=Mock(return_value={"id": 99, "run_attempt": 1}),
                             run_failure=Mock(return_value=("infrastructure", "runner lost")),
                             INFRA_RETRIES=2, notice=Mock())
@@ -798,6 +842,15 @@ class SpeculativeTrainTests(unittest.TestCase):
                                  owner_merge_allowed=lambda pr, owner, reviews: True, pages=lambda path: [],
                                  candidates=lambda prs: prs, in_flight_first=lambda prs: prs, labels=lambda pr: set(),
                                  ci_runs=Mock(return_value=[]), ci_state=Mock(return_value="missing"))
+        self.q.ci_approval_state = lambda pr, base, runs, workflow="ci.yml": (
+            self.q.ci_state(runs, pr["head"]["sha"], pr["head"]["ref"]), runs, [])
+        def approve(pr, runs):
+            held = max(runs, key=lambda r: (r["created_at"], r["id"]), default=None)
+            if held is None or held.get("conclusion") != "action_required":
+                return False
+            self.q.api("POST", f"/actions/runs/{held['id']}/approve")
+            return True
+        self.q.approve_held_ci = approve
         self.record["rules"] = batch.rules_digest(self.q)
 
     def api(self, method, path, body=None):

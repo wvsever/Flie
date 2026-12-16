@@ -26,6 +26,15 @@ class RoutingTest(unittest.TestCase):
         self.assertTrue(r["reconcile"])
         self.assertFalse(r["tests"] or r["repeat"])
 
+    def test_append_only_temporal_attestation_reconciles_without_software_repeat(self):
+        path = "docs/legal-knowledge/review/temporal-attestations/ta-" + "a" * 64 + ".json"
+        self.assertEqual(self.route(("A", path)),
+                         {"kinds": ["results"], "tests": False, "repeat": False, "reconcile": True})
+        for status in ("M", "D"):
+            self.assertTrue(self.route((status, path))["repeat"])
+        self.assertTrue(self.route(("A", "docs/legal-knowledge/review/temporal-attestations/ta-bad.json"))["tests"])
+        self.assertTrue(self.route(("M", "docs/legal-knowledge/review/temporal-attestation.schema.json"))["tests"])
+
     def test_source_changes_reconcile_the_full_corpus(self):
         for path in ("legal-sources/be/x.pdf", "docs/legal-knowledge/generated/sources.jsonl",
                      "docs/regulations-details.md"):

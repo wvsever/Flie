@@ -447,7 +447,7 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
     # Preparation only selects likely-compatible PRs. Final admission never uses this exception.
     if not preparing:
         runs = q.ci_runs(head)
-        state = q.ci_state(runs, head, ref)
+        state, runs, _ = q.ci_approval_state(pr, base, runs)
         if state != "success":
             batch_diagnostic(q, "source_ci", pr=number, head=head, state=state)
         require(state == "success", "source CI is not green")
@@ -556,8 +556,20 @@ def exact_blobs(q, shas, cache):
     return {sha: cache[("exact-blob", sha)] for sha in shas}
 
 
+def legal_write_ids(path):
+    if _scope.PROPOSITION.fullmatch(path):
+        return {Path(path).stem}
+    if _scope.LEGAL_RECORD.fullmatch(path):
+        if path.startswith("docs/legal-knowledge/review/results/"):
+            return {path}
+        if path.startswith(("docs/legal-knowledge/review/assessments/",
+                            "docs/legal-knowledge/review/temporal-attestations/")):
+            return {path, Path(path).stem}
+    return set()
+
+
 def record_refs(value):
-    """Conservatively find explicit proposition IDs, including digest-map keys."""
+    """Find explicit proposition, assessment, attestation and result identities."""
     refs, todo = set(), [value]
     while todo:
         item = todo.pop()
@@ -566,7 +578,12 @@ def record_refs(value):
             todo.extend(item.values())
         elif isinstance(item, list):
             todo.extend(item)
-        elif isinstance(item, str) and PROP_ID.fullmatch(item):
+        elif isinstance(item, str) and (PROP_ID.fullmatch(item)
+                or re.fullmatch(r"(?:qa|ta)-[0-9a-f]{64}", item)
+                or (_scope.LEGAL_RECORD.fullmatch(item)
+                    and item.startswith(("docs/legal-knowledge/review/results/",
+                                         "docs/legal-knowledge/review/assessments/",
+                                         "docs/legal-knowledge/review/temporal-attestations/")))):
             refs.add(item)
     return refs
 
@@ -581,15 +598,15 @@ def decode_record(raw):
 
 
 def member_dependency_check(q, members, cache):
-    """Do not combine a proposition writer with another member that names it.
+    """Fence explicit cross-member legal record dependencies before CI/sync.
 
-    This is a conservative structural dependency fence, not a legal semantic
-    verdict. Independent assessments of unchanged records can still batch.
+    Independent reviews of unchanged records can batch. A reference to a
+    proposition, assessment, attestation or result written by another member
+    cannot establish independence merely by merging both trees together.
     """
     if len(members) < 2:
         return
-    writes = [{Path(c["path"]).stem for c in member if _scope.PROPOSITION.fullmatch(c["path"])}
-              for member in members]
+    writes = [set().union(*(legal_write_ids(c["path"]) for c in member)) for member in members]
     if not any(writes):
         return
     relevant = [[c for c in member if _scope.PROPOSITION.fullmatch(c["path"])
@@ -1037,12 +1054,14 @@ def start(q, data, owner):
 def group_ci(q, pr, workflow):
     head, ref = pr["head"]["sha"], pr["head"]["ref"]
     runs = q.api("GET", f"/actions/workflows/{workflow}/runs?head_sha={head}&per_page=100")["workflow_runs"]
-    state = q.ci_state(runs, head, ref)
+    state, runs, hidden = q.ci_approval_state(pr, pr["base"]["sha"], runs, workflow)
     batch_diagnostic(q, "validation", pr=pr["number"], head=head, workflow=workflow, state=state)
+    if state == "hidden":
+        batch_diagnostic(q, "hidden_approval", pr=pr["number"], head=head, workflow=workflow, suites=hidden)
+        raise _recovery.InfrastructureFailure("APPROVE_CI", "ORIGINAL_PR_RUN_NOT_LISTED")
     if state == "held":
-        for run in q.relevant_runs(runs, head, ref):
-            if run["event"] == "pull_request" and run["conclusion"] == "action_required":
-                q.api("POST", f"/actions/runs/{run['id']}/approve")
+        if not q.approve_held_ci(pr, runs):
+            raise _recovery.InfrastructureFailure("APPROVE_CI", "ORIGINAL_PR_RUN_NOT_LISTED")
         return "busy"
     if state == "missing":
         q.api("POST", f"/actions/workflows/{workflow}/dispatches", {"ref": ref})
@@ -1051,7 +1070,10 @@ def group_ci(q, pr, workflow):
         for _ in range(6):
             observed = q.api("GET", f"/actions/workflows/{workflow}/runs?head_sha={head}&per_page=100")[
                 "workflow_runs"]
-            if q.ci_state(observed, head, ref) != "missing":
+            observed_state, _, _ = q.ci_approval_state(pr, pr["base"]["sha"], observed, workflow)
+            if observed_state == "hidden":
+                raise _recovery.InfrastructureFailure("APPROVE_CI", "ORIGINAL_PR_RUN_NOT_LISTED")
+            if observed_state != "missing":
                 return "busy"
             q.sleep(5)
         raise _recovery.InfrastructureFailure("DISPATCH_WORKFLOW", "DISPATCH_NOT_VISIBLE")
@@ -1152,18 +1174,22 @@ def reconcile_group(q, pr, owner, owner_token):
             require(eligible(q, source, owner) and source["head"]["sha"] == sha
                     and not q.unresolved_threads(number)
                     and q.owner_merge_allowed(source, owner, list(q.pages(f"/pulls/{number}/reviews")))
-                    and q.ci_state(q.ci_runs(sha), sha, source["head"]["ref"]) == "success",
+                    and q.ci_approval_state(source, data["base"], q.ci_runs(sha))[0] == "success",
                     "source eligibility, CI or review changed")
         require(q.main_sha() == data["base"], "main changed before merge")
         # Same review-only App used for owner-authored PRs; every constituent is independently owner-authored.
         # GitHub's strict required CI and other core rules still enforce the merge of the group head.
-        run = q.latest_run(q.ci_runs(head), head, fresh["head"]["ref"])
+        final_state, final_runs, _ = q.ci_approval_state(fresh, data["base"], q.ci_runs(head))
+        require(final_state == "success", "combined CI disappeared or approval is unresolved")
+        run = q.latest_run(final_runs, head, fresh["head"]["ref"])
         require(run is not None, "combined CI disappeared")
         if not q.required_check_ready(fresh, data["base"]):
             if q.check_propagating(run):
                 q.notice(f"Merge group #{fresh['number']}: waiting for required check propagation")
                 return "busy"
             raise Ineligible("combined required check is not green")
+        require(not q.durable_refusal_exists(fresh, data["base"], run),
+                "combined required-check refusal previously exhausted")
         try:
             result = q.api("PUT", f"/pulls/{fresh['number']}/merge", {"sha": head, "merge_method": "merge"},
                            token=owner_token)
@@ -1176,6 +1202,8 @@ def reconcile_group(q, pr, owner, owner_token):
             if q.merge_refusal_retry(fresh, data["base"], run, error.code, detail):
                 q.notice(f"Merge group #{fresh['number']}: bounded required-check retry")
                 return "busy"
+            if q.required_check_refusal(error.code, detail):
+                q.record_durable_refusal(fresh, data["base"], run)
             raise Ineligible(f"GitHub refused group merge ({error.code})") from error
         require(result.get("merged") is True, "GitHub refused combined merge")
         q.notice(f"Merged group #{fresh['number']}: " + ", ".join(f"#{n}" for n, _ in data["members"]))
@@ -1373,7 +1401,7 @@ def speculative_source_ci(q, source):
     """Start at most one run for the exact source head; never retry red CI."""
     sha, ref = source["head"]["sha"], source["head"]["ref"]
     runs = q.ci_runs(sha)
-    state = q.ci_state(runs, sha, ref)
+    state, runs, _ = q.ci_approval_state(source, source["base"]["sha"], runs)
     if state == "missing":
         # Reuse the normal bounded dispatch/visibility path. It reads the live
         # run list again before dispatching and never cancels an existing run.
@@ -1381,13 +1409,7 @@ def speculative_source_ci(q, source):
         return True
     if state != "held":
         return False
-    pull = max((run for run in q.relevant_runs(runs, sha, ref)
-                if run["event"] == "pull_request"),
-               key=lambda run: (run["created_at"], run["id"]), default=None)
-    if pull is None or pull.get("conclusion") != "action_required":
-        return False
-    q.api("POST", f"/actions/runs/{pull['id']}/approve")
-    return True
+    return q.approve_held_ci(source, runs)
 
 
 def prepare_speculation(q, active, listed, owner, size):
