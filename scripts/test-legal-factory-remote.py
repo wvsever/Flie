@@ -1151,6 +1151,23 @@ class ReadOperationsTest(Fixture):
         for call in self.tools.calls:
             self.assertTrue(all(isinstance(a, str) for a in call))
 
+    def test_remediation_discover_recovers_without_source_ids(self):
+        ex = self.runner()
+        item = {"id": pid(1), "recheckTargets": [{"sources": [{"sourceId": "src-a"}]}]}
+        plan = {"baseCommit": ex.snapshot(False)["baseCommit"], "asOf": "2026-12-12",
+                "items": [item], "recheckPackages": [{"packageId": "stable", "members": [{"id": pid(1)}]}]}
+        with mock.patch.object(remote.improvement, "plan_rejected", return_value=plan):
+            discovered = self.ok(ex, "remediation.discover", {"asOf": "2026-12-12"})
+            explicit = self.ok(ex, "remediation.discover", {"asOf": "2026-12-12", "sourceIds": ["src-a"]})
+            missing = self.ok(ex, "remediation.discover", {"asOf": "2026-12-12", "sourceIds": ["not-indexed"]})
+        self.assertTrue(discovered["result"]["allIndexedSources"])
+        self.assertEqual(discovered["result"]["recheckPackages"], explicit["result"]["recheckPackages"])
+        self.assertEqual(missing["result"]["affectedPropositions"], 0)
+        data = ex.stored_json(discovered["requestId"], "plan.json")
+        self.assertEqual(data["matchedSourceIds"], ["src-a"])
+        self.assertEqual(data["packages"], [])
+        self.assertEqual(ex.ledger_factory().load()["claims"], [])
+
     def test_validation_operations(self):
         ex = self.runner()
         rows = self.ok(ex, "validate.propositions", {"propositions": {pid(1): prop(1, "BAD text")}})["result"]

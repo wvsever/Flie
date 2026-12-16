@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-477899bb-41b7-42ab-90cd-a0314aaf5194",
   "kind": "obligation",
-  "title": "Codex on well-being at work art. V.3-18: workers exposed to mechanical vibration are under appropriate health surveillance unless the risk assessment shows they run no health risk",
+  "title": "Codex on well-being at work arts. V.3-18 and V.3-21: workers exposed to mechanical vibration are under appropriate health surveillance unless the risk assessment shows they run no health risk; workers exposed above the daily exposure action values (2.5 m/s2 hand-arm, 0.5 m/s2 whole-body) are under surveillance in any case",
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-8e0f99f0-88ee-4621-995c-e5ee181a2b66"],
   "evidence": [
@@ -25,6 +25,66 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "De werknemers die blootgesteld worden aan mechanische trillingen"
+    },
+    {
+      "id": "e3",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-c88d2f9630a1e00f1c272189",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Werknemers die worden blootgesteld aan mechanische trillingen die de in artikelen V.3-3 en V.3-4 genoemde actiewaarden voor dagelijkse blootstelling overschrijden, worden in ieder geval onderworpen aan een passend gezondheidstoezicht."
+    },
+    {
+      "id": "e4",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-010bf61e7d1db364fbf797e3",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wordt de actiewaarde voor dagelijkse blootstelling, herleid tot dezelfde standaardreferentieperiode, vastgesteld op 2,5 m/s2."
+    },
+    {
+      "id": "e5",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-1841b113cb4299d107a11ec1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "wordt de actiewaarde voor dagelijkse blootstelling, herleid tot dezelfde standaardreferentieperiode, vastgesteld op 0,5 m/ s2."
+    },
+    {
+      "id": "e6",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-bf90cf2e7f74006610a3c876",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit gezondheidstoezicht is passend wanneer :"
+    },
+    {
+      "id": "e7",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-e7b4a2e096cd296e34b195fc",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Dit passend gezondheidstoezicht wordt uitgevoerd volgens de bepalingen van boek I, titel 4."
+    },
+    {
+      "id": "e8",
+      "sourceId": "wellbeing-at-work-code-2017",
+      "sourceSha256": "797536b13b631eb350533c54abca523fb43c14aff509e1c5c47dbabf5fe9537d",
+      "passageId": "p-187b375841867d6e6c9e3cd6",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Deze titel is van toepassing op alle activiteiten waarbij werknemers vanwege hun werk worden of kunnen worden blootgesteld aan risico's verbonden aan mechanische trillingen."
     }
   ],
   "actor": {
@@ -32,22 +92,37 @@
     "evidenceIds": ["e2"]
   },
   "action": {
-    "text": "Place them under appropriate health surveillance.",
-    "evidenceIds": ["e1"]
+    "text": "Place them under appropriate health surveillance, carried out under book I title 4 (art. V.3-20).",
+    "evidenceIds": ["e1", "e7"]
   },
-  "conditions": [],
+  "conditions": [
+    {
+      "text": "Scope: title V.3 applies to all activities in which workers are or may be exposed, through their work, to risks from mechanical vibration (art. V.3-1).",
+      "evidenceIds": ["e8"]
+    },
+    {
+      "text": "Surveillance is appropriate where (art. V.3-19) the exposure can be linked to a demonstrable disease or harmful health effects, the disease or effects are likely in the worker's specific working conditions, and tested detection techniques exist.",
+      "evidenceIds": ["e6"]
+    }
+  ],
   "exceptions": [
     {
-      "text": "Not required where the risk assessment shows no health risk.",
-      "evidenceIds": ["e1"]
+      "text": "Not required where the risk assessment shows the workers run no health risk, except that workers exposed above the daily exposure action values of arts. V.3-3 and V.3-4 are under appropriate health surveillance in any case (art. V.3-21), whatever the risk assessment says.",
+      "evidenceIds": ["e1", "e3"]
     }
   ],
   "timing": [],
-  "quantities": [],
+  "quantities": [
+    {
+      "text": "Daily exposure action values, standardised to an eight-hour reference period: 2.5 m/s2 for hand-arm vibration (art. V.3-3) and 0.5 m/s2 for whole-body vibration (art. V.3-4).",
+      "evidenceIds": ["e3", "e4", "e5"]
+    }
+  ],
   "limitations": [
     "Research package rq-2da7bac3cf0e7090712fdf281dc7b6e5 (wellbeing-at-work-code-2017). Assigned passages p-3c7a4681f787ac405064f331.",
     "Source: Codex on well-being at work of 28 April 2017, Justel consolidated Dutch text updated to 3 June 2026 (archived copy). Amendments after that date and force on 8 December 2026 were not verified. The extraction replaces the section sign, degree sign and some accented letters with U+FFFD; quotes avoid those characters.",
     "The organisation of surveillance follows book I title 4 (REG-8e0f99f0).",
+    "LR5 improvement 2026-12-16: two blind Opus reviews (run-lr5-opus-w13-874f-a and -b, 16 December 2026) found that the no-health-risk exception was stated without the override of art. V.3-21. The archived arts. V.3-1, V.3-3, V.3-4, V.3-19, V.3-20 and V.3-21 are now quoted: above the daily exposure action values surveillance is required in any case; art. V.3-19 (when surveillance is appropriate) and art. V.3-20 (book I title 4) are stated. The exposure limit values and the measurement methods of annex V.3-1 are not stated here.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -58,14 +133,5 @@
       "report": "docs/legal-knowledge/research-results/p1-061-065-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-8e0f99f0-88ee-4621-995c-e5ee181a2b66",
-    "propositionSha256": "dbade1723ba44e184892ed39a25da08eb98ebb396f0cfaa8b3002111d7d487c4",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: art. V.3-18 of the Codex was read and says what is claimed, with its exception. It applies to a company running Flie as an employer whose workers use vibrating tools or machines."
-  }
+  "review": null
 }

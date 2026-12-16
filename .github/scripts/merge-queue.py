@@ -48,12 +48,42 @@ IMMUTABLE_CACHE_HITS = 0
 IMMUTABLE_CACHE_MISSES = 0
 TELEMETRY_API_CALLS = 0
 TELEMETRY_RATE_LIMIT_FAILURES = 0
+TELEMETRY_API_FAMILIES = {}
+
+
+def api_family(request):
+    """Fixed endpoint families; never record repository paths, query values or credentials."""
+    path = urllib.parse.urlsplit(request.full_url).path
+    path = re.sub(r"^/repos/[^/]+/[^/]+", "", path)
+    method = request.get_method()
+    patterns = (
+        (r"^/pulls/\d+/merge$", "merge"),
+        (r"^/pulls/\d+/update-branch$", "update_branch"),
+        (r"^/pulls/\d+/reviews", "reviews"),
+        (r"^/pulls/\d+/files", "pr_files"),
+        (r"^/pulls/\d+$", "pr_detail"),
+        (r"^/pulls", "pr_listing"),
+        (r"^/actions/workflows/[^/]+/runs", "workflow_runs"),
+        (r"^/actions/", "actions_other"),
+        (r"^/compare/", "comparison"),
+        (r"^/git/ref", "refs"),
+        (r"^/git/", "git_objects"),
+        (r"^/contents/", "contents"),
+        (r"^/commits/[^/]+/check-runs", "required_checks"),
+        (r"^/issues/\d+/labels", "label_writes"),
+        (r"^/issues", "issues"),
+        (r"^/graphql$", "graphql"),
+    )
+    family = next((name for pattern, name in patterns if re.search(pattern, path)), "other")
+    return method + ":" + family
 
 
 def telemetry_urlopen(request, timeout):
     """Count physical queue API requests without changing their outcome."""
     global TELEMETRY_API_CALLS, TELEMETRY_RATE_LIMIT_FAILURES
     TELEMETRY_API_CALLS += 1
+    family = api_family(request)
+    TELEMETRY_API_FAMILIES[family] = TELEMETRY_API_FAMILIES.get(family, 0) + 1
     try:
         return urllib.request.urlopen(request, timeout=timeout)
     except urllib.error.HTTPError as error:
@@ -1082,6 +1112,7 @@ def summary(enabled):
     """Write every decision of this sweep to the job summary, so a waiting or blocked PR is explained in one place."""
     notice("Queue telemetry v1: " + json.dumps({"apiCalls": TELEMETRY_API_CALLS,
         "rateLimitFailures": TELEMETRY_RATE_LIMIT_FAILURES, "batchSize": BATCH_SIZE,
+        "apiFamilies": dict(sorted(TELEMETRY_API_FAMILIES.items())),
         "immutableApiCacheHits": IMMUTABLE_CACHE_HITS, "immutableApiCacheMisses": IMMUTABLE_CACHE_MISSES}, sort_keys=True))
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if not path:
@@ -1295,19 +1326,23 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
                 if policy_changed(verified_policy):
                     request_followup(True)
                     return failures
-                pr = api("GET", f"/pulls/{number}")
-                if not candidates([pr]):
-                    break
-                key = (pr["head"]["sha"], main_sha()) if SPECULATIVE_SYNC else None
-                if SPECULATIVE_SYNC and key not in attempted:
-                    try:
-                        prefile_next(pr, progress["ordered"], prefiles)
-                    except Exception as error:  # noqa: BLE001 - speculation cannot block the head
-                        notice(f"#{number}: speculative Factory sync deferred: {type(error).__name__}: {error}")
-                    # The head may still be updating or dispatching CI; try once CI is pending.
-                    sha, branch = pr["head"]["sha"], pr["head"]["ref"]
-                    if ci_state(ci_runs(sha), sha, branch) == "pending":
-                        attempted.add(key)
+                # Without speculation, the only authoritative PR read needed
+                # is the fresh one after sleeping. Do not fetch a snapshot
+                # that will be discarded before any decision is made.
+                if SPECULATIVE_SYNC:
+                    pr = api("GET", f"/pulls/{number}")
+                    if not candidates([pr]):
+                        break
+                    key = (pr["head"]["sha"], main_sha())
+                    if key not in attempted:
+                        try:
+                            prefile_next(pr, progress["ordered"], prefiles)
+                        except Exception as error:  # noqa: BLE001 - speculation cannot block the head
+                            notice(f"#{number}: speculative Factory sync deferred: {type(error).__name__}: {error}")
+                        # The head may still be updating or dispatching CI; try once CI is pending.
+                        sha, branch = pr["head"]["sha"], pr["head"]["ref"]
+                        if ci_state(ci_runs(sha), sha, branch) == "pending":
+                            attempted.add(key)
                 remaining = deadline - monotonic()
                 if remaining <= 0:
                     break

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-f5c7c43a06a394c0fa818199",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-fe9d-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f55d3abbdea3fb1c2471cbaf5d0aee9cd848d4ad",
+  "startedAt": "2026-12-16T08:56:16Z",
+  "completedAt": "2026-12-16T09:00:33Z",
+  "assigned": ["lk-07e9b1a5-0dfa-4e3f-81df-40d8fb63cd20"],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "8079 records, 0 errors, 0 cycles"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w13/stage-fix/run-lr5-opus-w13-fe9d-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "notes": "No typed relationship of an unassigned record points at the split original. Unassigned records that mention it in text: lk-5976040d-b174-4945-9125-c4cc4f8054ba, lk-2b364c61-9285-422e-811b-1236fd9081ea, lk-380fd0bf-7b24-4aa1-a9a0-a3197031a05d (SPLIT).",
+  "items": [
+    {
+      "propositionId": "lk-07e9b1a5-0dfa-4e3f-81df-40d8fb63cd20",
+      "inputSha256": "38f62bf33dd7911c9c0fd6c2c5688f69e640ab5ce839eca8ccc11e13731df025",
+      "outputSha256": "d2e598c17c00d3542ef1929e69caa1e9ccf732e5f6c4692c1fb20ef838f4a3ee",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fa f1] Art. 32 § 4 holds independently amendable rules with different consequences: (a) continuation of the contract with the user's joint and several liability for contributions, wages and benefits; (b) the pay floor (not lower than the user's workers in the same functions) with the sheltered-workshop derogation in which the official sets pay; (c) the user's responsibility under art. 19, first and second paragraphs, for the workplace labour-protection rules, a separate paragraph inserted on its own by the Act of 13 February 1998. The record states all three as one user action, and attributes the pay floor to the user although it is a rule on the remuneration owed under the employer's contract (the user is only jointly liable for it).",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into successors: (1) contract continues and user jointly and severally liable for the resulting contributions, wages, allowances and benefits; (2) pay floor equal to the user's workers in the same functions, with the sheltered-workshop exception (official sets pay, never below the art. 23 Act of 16 April 1963 minimum), actor the employer with the user's joint liability noted; (3) user responsible for applying the art. 19 workplace rules during the making-available (from 1 March 1998). Keep DEPENDS_ON lk-5976040d on each.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into three successors after verifying art. 32 § 4 in the archived text: lk-7f6afa8b-4801-4551-a3fa-0005e85044c2 (contract continues; user jointly and severally liable for the resulting contributions, wages, allowances and benefits), lk-4d08c3d0-166b-4007-8738-67f6e188dd0c (the pay floor 'In geen geval mogen die lonen ... lager zijn', with the employer bound by the continuing contract as actor and the user's joint liability noted, and the sheltered-workshop exception where the designated official sets pay, never below the art. 23 Act of 16 April 1963 minimum), lk-097d0a00-9550-4a7a-9981-9e426e99d3d6 (the art. 19, first and second paragraphs, duties of the user, inserted by the Act of 13 February 1998 with effect from 1 March 1998; list changes of 5 August 2012 and 1 July 2024 recorded). Each keeps DEPENDS_ON lk-5976040d and SPLIT_FROM this record.",
+          "resolutionEvidence": ["p-598b965f8dfca25343727884", "p-fc06f506f0299ed63b7d6473"]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus fb f1] Art. 32 § 4 holds separate rules with different actors and consequences: (1) the contract continues and the user is jointly and severally liable for contributions, wages and benefits; (2) the wages, allowances and benefits may not be lower than those of the user's workers in the same functions, a pay-parity floor that binds the employer paying them, with the separate rule that the designated official fixes the pay of sheltered-workshop workers; (3) the art. 19 workplace-rules duties apply to the user, a sentence inserted separately by the Act of 13 February 1998 and so independently amendable. One record cannot carry one actor, trigger and consequence for all three.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e7", "e8"],
+          "proposedCorrection": "Split into: (a) user's joint and several liability for the continuing contract (e1, e2); (b) pay-parity floor of the made-available worker, with the sheltered-workshop pay set by the designated official as its exception (e3, e5, e6); (c) user's responsibility for the art. 19 workplace rules during the making-available (e4, e7, e8). Keep this record as the SPLIT parent with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Split into three successors after verifying art. 32 § 4 in the archived text: lk-7f6afa8b-4801-4551-a3fa-0005e85044c2 (contract continues; user jointly and severally liable for the resulting contributions, wages, allowances and benefits), lk-4d08c3d0-166b-4007-8738-67f6e188dd0c (the pay floor 'In geen geval mogen die lonen ... lager zijn', with the employer bound by the continuing contract as actor and the user's joint liability noted, and the sheltered-workshop exception where the designated official sets pay, never below the art. 23 Act of 16 April 1963 minimum), lk-097d0a00-9550-4a7a-9981-9e426e99d3d6 (the art. 19, first and second paragraphs, duties of the user, inserted by the Act of 13 February 1998 with effect from 1 March 1998; list changes of 5 August 2012 and 1 July 2024 recorded). Each keeps DEPENDS_ON lk-5976040d and SPLIT_FROM this record.",
+          "resolutionEvidence": ["p-598b965f8dfca25343727884", "p-fc06f506f0299ed63b7d6473"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc06f506f0299ed63b7d6473",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8f81190847ad6cfd750ffd4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85756fcbde62f72ba8d52384",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec9736e0e062a0560d9ca04b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e58adcbb4e3ad1f76b2dec2d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5976040d-b174-4945-9125-c4cc4f8054ba": "ee52c145326391656ca6b6ef30bf7627f0e92cf84bc79d18195f9b4371e7f4d9"
+      },
+      "unreadSources": [
+        "Royal decree designating the official under Temporary Work Act art. 32 (not archived)",
+        "Act of 16 April 1963 on the social rehabilitation of disabled persons, art. 23 (not archived)"
+      ],
+      "successorIds": [
+        "lk-7f6afa8b-4801-4551-a3fa-0005e85044c2",
+        "lk-4d08c3d0-166b-4007-8738-67f6e188dd0c",
+        "lk-097d0a00-9550-4a7a-9981-9e426e99d3d6"
+      ],
+      "notes": "Original marked SPLIT with lifecycle successorIds and a dated limitation; review set to null. Successor digests: lk-7f6afa8b-4801-4551-a3fa-0005e85044c2, lk-4d08c3d0-166b-4007-8738-67f6e188dd0c, lk-097d0a00-9550-4a7a-9981-9e426e99d3d6 = eba36122084cd07ce20ba705d5c855458ca93d87d4e68255d91f649d090752d7, 109cbedd556b6e147d3ef497f35482e381a8b0aee548718374de722573a4a86f, b13379ff01ff80d02b2dbd6028a8a48a959f5b7403b57a9eb34d62613014e206."
+    }
+  ]
+}
