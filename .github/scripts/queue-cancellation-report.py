@@ -1,14 +1,13 @@
 """Read-only, bounded Actions cancellation diagnostics. No cancellations or retries are performed."""
 import collections
+from pathlib import Path
+import queue_performance
 import datetime as dt
 import json
 import os
-import urllib.parse
 import urllib.request
 
 WORKFLOWS = {"Flie merge queue", "Flie merge queue wake-up", "CI", "LR7 legal quality pipeline"}
-LIMIT = 500
-JOB_LIMIT = 60
 
 
 def stamp(value):
@@ -28,6 +27,7 @@ def api(path):
 
 
 def summarize(runs, jobs_by_run):
+    runs = queue_performance.unique_runs(runs)
     counts = collections.defaultdict(collections.Counter)
     records = []
     for run in runs:
@@ -36,7 +36,8 @@ def summarize(runs, jobs_by_run):
         counts[run["name"]][run.get("conclusion") or run["status"]] += 1
         if run.get("conclusion") != "cancelled":
             continue
-        jobs = jobs_by_run.get(run["id"])
+        attempt = run.get("run_attempt") or 1
+        jobs = jobs_by_run.get((run["id"], attempt), jobs_by_run.get(run["id"]))
         successor = any(other["id"] != run["id"] and other["name"] == run["name"]
                         and other.get("head_branch") == run.get("head_branch")
                         and other.get("head_sha") != run.get("head_sha")
@@ -49,62 +50,56 @@ def summarize(runs, jobs_by_run):
                        and j.get("conclusion") != "skipped"]
             seconds = sum(max(0, (stamp(j["completed_at"]) - stamp(j["started_at"])).total_seconds())
                           for j in started)
-            if not jobs:
+            if any(j.get("conclusion") != "skipped" and
+                   ((j.get("started_at") and not j.get("completed_at")) or
+                    (j.get("conclusion") in {"success", "failure", "timed_out"} and not j.get("started_at")))
+                   for j in jobs):
+                reason, seconds = "JOB_TIMING_INCOMPLETE", None
+            elif not started:
                 reason = "NO_JOB_STARTED"
             elif successor:
                 reason = "SUPERSEDED_HEAD_LIKELY"
             else:
                 reason = "CANCELLATION_CAUSE_UNKNOWN"
-        records.append({"runId": run["id"], "workflow": run["name"], "branch": run.get("head_branch"),
+        records.append({"runId": run["id"], "runAttempt": attempt, "workflow": run["name"], "branch": run.get("head_branch"),
                         "headSha": run.get("head_sha"), "reason": reason, "jobSeconds": seconds})
     return {"counts": {name: dict(values) for name, values in sorted(counts.items())},
             "cancelled": records,
             "measuredCancelledRunJobMinutes": round(sum(r["jobSeconds"] or 0 for r in records) / 60, 2),
-            "unsampledCancelledRuns": sum(r["jobSeconds"] is None for r in records)}
+            "unsampledCancelledRuns": sum(r["jobSeconds"] is None for r in records),
+            "likelySupersededCancelledRunJobMinutes": round(sum(r["jobSeconds"] or 0 for r in records
+                if r["reason"] == "SUPERSEDED_HEAD_LIKELY") / 60, 2)}
 
 
 def main():
-    cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=24)
-    query = urllib.parse.urlencode({"created": ">=" + cutoff.strftime("%Y-%m-%dT%H:%M:%SZ"), "per_page": 100})
-    runs = []
-    truncated = False
-    for page in range(1, LIMIT // 100 + 1):
-        response = api(f"/actions/runs?{query}&page={page}")
-        rows = response["workflow_runs"]
-        runs.extend(rows)
-        if len(rows) < 100:
-            break
-        if page == LIMIT // 100:
-            truncated = response["total_count"] > len(runs)
-    cancelled = [r for r in runs if r["name"] in WORKFLOWS and r.get("conclusion") == "cancelled"]
-    # Prefer expensive CI/LR7 runs over pending router cancellations when sampling job detail.
-    cancelled.sort(key=lambda r: r["name"] not in {"CI", "LR7 legal quality pipeline"})
-    details = {}
-    for run in cancelled[:JOB_LIMIT]:
-        try:
-            response = api(f"/actions/runs/{run['id']}/jobs?filter=latest&per_page=100")
-            if response["total_count"] <= len(response["jobs"]):
-                details[run["id"]] = response["jobs"]
-        except (OSError, ValueError, KeyError) as error:
-            print(f"Job detail unavailable for {run['id']}: {error}")
-    report = summarize(runs, details)
-    report.update(windowHours=24, sampledRuns=len(runs), truncated=truncated, cutoff=cutoff.isoformat())
+    now = dt.datetime.now(dt.timezone.utc)
+    performance = queue_performance.Collector(api).collect(now, summarize)
+    report = dict(performance["current"]["cancellations"])
+    report.update(windowHours=24, sampledRuns=performance["current"]["workflowAttemptsObserved"],
+                  truncated=bool(performance["coverage"]["gaps"]), cutoff=performance["current"]["start"],
+                  performance=performance)
+    output = Path(os.environ.get("METRICS_OUTPUT_DIR", "merge-queue-metrics"))
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "metrics.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    lines = ["## Actions cancellation diagnostics", "",
+             f"Sample: {report['sampledRuns']} observed attempts; "
+             f"{report['unsampledCancelledRuns']} cancelled attempts lack complete job timings.", "",
+             "| Workflow | Cancelled | All observed attempts |", "| --- | ---: | ---: |"]
+    for name, counts in report["counts"].items():
+        lines.append(f"| {name} | {counts.get('cancelled', 0)} | {sum(counts.values())} |")
+    lines += ["", f"Measured job-minutes on cancelled attempts: **{report['measuredCancelledRunJobMinutes']}**. "
+              "Elapsed job time is not billed minutes or proof of wasted computation. "
+              "Supersession is inferred, not a GitHub-provided cause.", "",
+              "| Run / attempt | Reason | Job seconds |", "| --- | --- | ---: |"]
+    for row in report["cancelled"]:
+        seconds = row["jobSeconds"] if row["jobSeconds"] is not None else "unknown"
+        lines.append(f"| {row['runId']} / {row['runAttempt']} | {row['reason']} | {seconds} |")
+    markdown = queue_performance.markdown(performance) + "\n" + "\n".join(lines) + "\n"
+    (output / "metrics.md").write_text(markdown, encoding="utf-8")
     print(json.dumps(report, indent=2))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as file:
-            file.write("## Actions cancellation diagnostics\n\n")
-            file.write(f"Sample: {len(runs)} runs, truncated: {truncated}; "
-                       f"{report['unsampledCancelledRuns']} cancelled runs lack job details.\n\n")
-            file.write("| Workflow | Cancelled | All observed runs |\n| --- | ---: | ---: |\n")
-            for name, counts in report["counts"].items():
-                file.write(f"| {name} | {counts.get('cancelled', 0)} | {sum(counts.values())} |\n")
-            file.write(f"\nMeasured job-minutes on cancelled runs: **{report['measuredCancelledRunJobMinutes']}**. "
-                       "Elapsed job time is not billed minutes or proof of wasted computation. "
-                       "Supersession is inferred, not a GitHub-provided cause.\n\n")
-            file.write("| Run | Reason | Job seconds |\n| --- | --- | ---: |\n")
-            for row in report["cancelled"]:
-                seconds = row["jobSeconds"] if row["jobSeconds"] is not None else "unknown"
-                file.write(f"| {row['runId']} | {row['reason']} | {seconds} |\n")
+            file.write(markdown)
 
 
 if __name__ == "__main__":

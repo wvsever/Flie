@@ -46,6 +46,21 @@ IMMUTABLE_CACHE = OrderedDict()
 IMMUTABLE_CACHE_BYTES = 0
 IMMUTABLE_CACHE_HITS = 0
 IMMUTABLE_CACHE_MISSES = 0
+TELEMETRY_API_CALLS = 0
+TELEMETRY_RATE_LIMIT_FAILURES = 0
+
+
+def telemetry_urlopen(request, timeout):
+    """Count physical queue API requests without changing their outcome."""
+    global TELEMETRY_API_CALLS, TELEMETRY_RATE_LIMIT_FAILURES
+    TELEMETRY_API_CALLS += 1
+    try:
+        return urllib.request.urlopen(request, timeout=timeout)
+    except urllib.error.HTTPError as error:
+        if error.code == 429 or (error.code == 403 and error.headers and
+                (error.headers.get("X-RateLimit-Remaining") == "0" or error.headers.get("Retry-After"))):
+            TELEMETRY_RATE_LIMIT_FAILURES += 1
+        raise
 
 
 def setting(name, default, low, high):
@@ -162,11 +177,16 @@ def _api_once(method, path, body=None, token=None):
             "Accept": "application/vnd.github+json",
             "X-GitHub-Api-Version": "2022-11-28",
         })
-    with urllib.request.urlopen(request, timeout=30) as response:
+    with telemetry_urlopen(request, timeout=30) as response:
         raw = response.read()
         result = json.loads(raw) if raw else None
         if key is not None and isinstance(result, dict) and not result.get("truncated"):
             remember_immutable(key, raw)
+        # One observational identifier for successful queue-session Factory filings,
+        # including batch and speculative requests. No extra reads or writes.
+        filed = re.fullmatch(r"/contents/factory-requests/(fr-[0-9a-f-]{36})\.json", path)
+        if method == "PUT" and filed and isinstance(body, dict) and body.get("branch") == FACTORY_BRANCH:
+            notice("Factory sync request filed " + filed[1])
         return result
 
 
@@ -175,9 +195,13 @@ def graphql(query, variables):
         os.environ.get("GITHUB_GRAPHQL_URL", "https://api.github.com/graphql"),
         data=json.dumps({"query": query, "variables": variables}).encode(), method="POST", headers={
             "Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/json"})
-    with urllib.request.urlopen(request, timeout=30) as response:
+    with telemetry_urlopen(request, timeout=30) as response:
         answer = json.loads(response.read())
     if answer.get("errors") or not answer.get("data"):
+        global TELEMETRY_RATE_LIMIT_FAILURES
+        if any(isinstance(error, dict) and error.get("type") == "RATE_LIMITED"
+               for error in answer.get("errors") or []):
+            TELEMETRY_RATE_LIMIT_FAILURES += 1
         raise RuntimeError(f"GraphQL query failed: {answer.get('errors')}")
     return answer["data"]
 
@@ -1022,6 +1046,8 @@ def consider(pr, owner, owner_token, enabled, busy, prefiles=None):
 
 
 def main(continuous=False):
+    global TELEMETRY_API_CALLS, TELEMETRY_RATE_LIMIT_FAILURES
+    TELEMETRY_API_CALLS = TELEMETRY_RATE_LIMIT_FAILURES = 0
     DECISIONS.clear()
     reset_immutable_cache()
     enabled = os.environ.get("QUEUE_ENABLED", "").lower() == "true"
@@ -1054,6 +1080,9 @@ def main(continuous=False):
 
 def summary(enabled):
     """Write every decision of this sweep to the job summary, so a waiting or blocked PR is explained in one place."""
+    notice("Queue telemetry v1: " + json.dumps({"apiCalls": TELEMETRY_API_CALLS,
+        "rateLimitFailures": TELEMETRY_RATE_LIMIT_FAILURES, "batchSize": BATCH_SIZE,
+        "immutableApiCacheHits": IMMUTABLE_CACHE_HITS, "immutableApiCacheMisses": IMMUTABLE_CACHE_MISSES}, sort_keys=True))
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if not path:
         return
@@ -1134,6 +1163,7 @@ def sweep(owner, owner_token, enabled, progress=None, prefiles=None):
             # At most one merge per sweep; recompute main on the next sweep.
             if progress is not None:
                 progress["merged"] = True
+                progress["mergedNumber"] = number  # telemetry only
             else:
                 request_followup(enabled)
             return 0
@@ -1248,6 +1278,8 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
         progress = {}
         failures |= sweep(owner, owner_token, True, progress, prefiles)
         if progress.get("merged"):
+            if batch is not None and result == "fallback" and progress.get("mergedNumber"):
+                notice(f"Batch fallback merged #{progress['mergedNumber']}")
             continue  # main changed: recompute queue order immediately
         number = progress.get("busy")
         if not number and not progress.get("retry"):
@@ -1286,6 +1318,8 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
                 if not candidates([fresh]):
                     break
                 outcome = consider(fresh, owner, owner_token, True, None, prefiles)
+                if outcome == "merged" and batch is not None and result == "fallback":
+                    notice(f"Batch fallback merged #{number}")
                 if outcome != "busy":
                     break
             except Exception as error:  # noqa: BLE001 - fail closed on this head, retry in a fresh sweep
