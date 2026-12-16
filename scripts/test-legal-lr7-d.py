@@ -190,6 +190,21 @@ class SourceIdentityRecheckTests(unittest.TestCase):
         self.assertIsNone(source_recheck.registered_instrument(dict(row, title="Guide to Regulation (EU) 2024/2865")))
         self.assertIsNone(source_recheck.registered_instrument(dict(row, status="RELATED_DOCUMENT_FOUND")))
 
+    def test_codex_explicit_numac_and_exact_url_hints(self):
+        from legalfactory import source_recheck
+        row = {"authority":"LEGISLATION","status":"VERIFIED",
+               "url":"https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=false&id=1037457",
+               "title":"Flemish Government decree of 2 September 2022, NUMAC 2022033522, Dutch consolidation"}
+        identity = source_recheck.registered_instrument(row)
+        self.assertEqual(identity, "BE:NUMAC:2022033522")
+        self.assertIsNone(source_recheck.registered_instrument(dict(row, title="Amending act with reference to NUMAC 2022033522")))
+        self.assertIsNone(source_recheck.registered_instrument(dict(row, title=row["title"]+", NUMAC 2022033523")))
+        sources = {"act":{"sha256":"a"*64,"instrumentId":identity,"registeredUrl":row["url"]}}
+        indexed = {"act":"b"*64}
+        self.assertEqual(len(source_recheck.candidate_sources(["NUMAC 2022033522"], {}, sources, indexed)), 1)
+        self.assertEqual(len(source_recheck.candidate_sources(["Official copy ("+row["url"]+")"], {}, sources, indexed)), 1)
+        self.assertFalse(source_recheck.candidate_sources([row["url"]+"0"], {}, sources, indexed))
+
     def test_catalog_requires_matching_archive_registry_and_extracted_index(self):
         import json
         import tempfile
