@@ -8,6 +8,12 @@ on:
       - docs/texts-to-download.md
       - .github/scripts/*acqui*.py
       - .github/workflows/legal-source-acquisition.yml
+  push:
+    branches: [main]
+    paths:
+      - docs/legal-acquisition-*.json
+      - .github/scripts/*acqui*.py
+      - .github/workflows/legal-source-acquisition.yml
   workflow_dispatch:
     inputs:
       dependency_report:
@@ -15,7 +21,7 @@ on:
         required: false
         type: string
   schedule:
-    - cron: '17 6 * * 2'
+    - cron: '17 6 * * *'
 
 permissions:
   contents: read
@@ -47,10 +53,32 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p "$RUNNER_TEMP/acquisition-previous"
-          previous=$(gh run list --workflow legal-source-acquisition.yml --branch main --status success --limit 20 --json databaseId,event --jq '[.[] | select(.event == "schedule" or .event == "workflow_dispatch")][0].databaseId // empty')
+          previous=$(gh run list --workflow legal-source-acquisition.yml --branch main --status success --limit 20 --json databaseId,event --jq '[.[] | select(.event == "schedule" or .event == "workflow_dispatch" or .event == "push")][0].databaseId // empty')
           if [[ "$previous" =~ ^[0-9]+$ ]]; then
             gh run download "$previous" --name legal-acquisition-backlog --dir "$RUNNER_TEMP/acquisition-previous" || echo "Previous metadata unavailable"
           fi
+      - name: Retrieve compact dependency hints
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/acquisition-dependencies"
+          previous=$(gh run list --workflow legal-source-dependencies.yml --branch main --status success --limit 5 --json databaseId --jq '.[0].databaseId // empty')
+          if [[ "$previous" =~ ^[0-9]+$ ]]; then
+            gh run download "$previous" --name legal-acquisition-dependency-hints --dir "$RUNNER_TEMP/acquisition-dependencies" || echo "Dependency hints unavailable"
+          fi
+      - name: Retrieve existing LR7 source coverage
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/acquisition-coverage"
+          previous=$(gh run list --workflow legal-quality.yml --branch main --status success --limit 5 --json databaseId --jq '.[].databaseId' || true)
+          for run in $previous; do
+            if [[ "$run" =~ ^[0-9]+$ ]] && gh run download "$run" --name lr7-source-coverage --dir "$RUNNER_TEMP/acquisition-coverage"; then
+              break
+            fi
+          done
       - name: Reconcile archive and plan
         env:
           DEPENDENCY_REPORT: ${{ inputs.dependency_report }}
@@ -60,6 +88,11 @@ jobs:
           if [[ -n "$DEPENDENCY_REPORT" ]]; then
             [[ "$DEPENDENCY_REPORT" =~ ^docs/legal-knowledge/[a-zA-Z0-9_./-]+\.json$ && "$DEPENDENCY_REPORT" != *..* && -f "$DEPENDENCY_REPORT" && ! -L "$DEPENDENCY_REPORT" ]]
             extra+=(--dependencies "$DEPENDENCY_REPORT")
+          elif [[ -f "$RUNNER_TEMP/acquisition-dependencies/dependency-hints.json" ]]; then
+            extra+=(--dependencies "$RUNNER_TEMP/acquisition-dependencies/dependency-hints.json")
+          fi
+          if [[ -f "$RUNNER_TEMP/acquisition-coverage/legal-source-coverage.json" ]]; then
+            extra+=(--coverage "$RUNNER_TEMP/acquisition-coverage/legal-source-coverage.json")
           fi
           python3 .github/scripts/legal-acquisition-backlog.py --registry "$RUNNER_TEMP/registry.json" --output "$RUNNER_TEMP/acquisition-plan" --previous "$RUNNER_TEMP/acquisition-previous/attempts.json" --limit 20 "${extra[@]}"
       - name: Acquire candidate documents

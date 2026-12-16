@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-86989a7f-7a73-4aee-8919-cb3384c07b4a",
   "kind": "definition",
   "title": "Directive (EU) 2024/2853, what counts as a product (arts. 2(2), 4(1)-(5) and 11(2)): every movable, also when integrated into or interconnected with another movable or an immovable, including electricity, digital manufacturing files, raw materials and software; a digital service integrated or interconnected so that the product cannot perform a function without it is a related service and a component; the manufacturer keeps control while it can supply software updates or upgrades, and cannot escape liability for a later defect caused by software, a related service or missing safety updates under its control; free and open-source software developed or supplied outside a commercial activity is excluded; Civil Code art. 6.42 covers only tangible movables and electricity",
@@ -162,6 +162,7 @@
     "Recitals 14 and 15 explain the open-source exclusion: software supplied for a price or for personal data not used only for security, compatibility or interoperability is supplied in a commercial activity, and a manufacturer integrating free software into a commercial product is liable for it. Whether the Flie project's software is developed or supplied outside a commercial activity, and whether a company that deploys Flie for its own use becomes a manufacturer that puts software into service (art. 4(9) and 4(10)(c)), is not answered here.",
     "For a construction or field-service company: smart installations it fits (for example connected heating controls) may be products with software and related services of their manufacturer; this proposition does not decide who is the manufacturer of such an installation.",
     "For Flie: no behaviour. Flie does not classify products and must not judge whether a product is defective.",
+    "LR5 improvement 2026-12-16: split into lk-826ec3a8-e0fe-406d-979d-d09f1ba28f6a (definitions of art. 4(1)-(5) with the art. 2(2) exclusion) and lk-b3e316a4-09c8-4808-87e6-c026f1d7c4db (art. 11(2) derogation from the later-defect defence, actor any economic operator) after two blind Opus initial reviews (run-lr5-opus-w10-017c-a and -b, package lp-017ce9faa8b3b0a3979222b6) found the record compound; the original text is kept for history and must not be used.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -172,14 +173,13 @@
       "report": "docs/legal-knowledge/research-results/p1-071-075-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-600e2dda-9c52-4d23-9743-554e20fddcca",
-    "propositionSha256": "3e5bd9959b6863552a008db902c3c3d5e978eb21ea42b6cf02affe7b3655a442",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: arts. 2, 4 and 11 and recitals 13 to 19 of Directive (EU) 2024/2853 and Civil Code art. 6.42 were read; after the comparison was completed with electricity (art. 6.42, second paragraph), every claim has a quote that says it. It is qualified as a directive not yet transposed in Belgium and concerns a company that fits products with software or related services; it does not decide whether Flie itself is a product."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Definition record that also stated the art. 11(2) liability rule (derogation from the art. 11(1)(c) defence, applying to any economic operator); two blind Opus initial reviews (run-lr5-opus-w10-017c-a and -b, package lp-017ce9faa8b3b0a3979222b6), 16 December 2026. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-826ec3a8-e0fe-406d-979d-d09f1ba28f6a",
+      "lk-b3e316a4-09c8-4808-87e6-c026f1d7c4db"
+    ]
   }
 }

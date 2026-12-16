@@ -83,14 +83,21 @@ def load_contract(root):
     return schema, domains
 
 
-def index_passages(root):
+def index_passages(root, snapshot_bindings=None):
+    """Keep the existing source lookup; retain exact rows only for requested legacy epoch evidence."""
     out = {}
     for path in sorted((pathlib.Path(root) / "docs/legal-knowledge/generated/passages").glob("*.jsonl")):
         for line in path.read_text(encoding="utf-8").splitlines():
             if line.strip():
-                pid = json.loads(line)["id"]
+                row = json.loads(line)
+                pid = row["id"]
                 require(pid not in out or out[pid] == path.stem, f"ambiguous passage {pid}")
                 out[pid] = path.stem
+                if snapshot_bindings is not None and pid in snapshot_bindings:
+                    require(row.get("source") == path.stem, f"passage source mismatch {pid}")
+                    prior = snapshot_bindings[pid]
+                    require(prior is None or prior == row, f"ambiguous snapshot binding {pid}")
+                    snapshot_bindings[pid] = row
     return out
 
 
@@ -163,7 +170,7 @@ TEMPORAL_KEYS = ("entryIntoForce", "applicationFrom", "applicationUntil", "repea
 INTERVAL_AUTHORITIES = {"LEGISLATION", "CAO", "CASE_LAW"}
 
 
-def compile_intervals(record, registry):
+def compile_intervals(record, registry, snapshot_passages=None):
     evidence = {e["id"]: e for e in record.get("evidence", [])}
     compiled = []
     for interval in (record.get("legalValidity") or {}).get("intervals", []):
@@ -175,11 +182,28 @@ def compile_intervals(record, registry):
         for ref in refs:
             e = evidence.get(ref, {})
             source = (registry or {}).get(e.get("sourceId"), {})
+            # The index deliberately has no publisher version ID for ordinary HTML/PDF
+            # snapshots. Accept that representation only when the exact immutable
+            # indexed row agrees. Snapshot identity is NOT a legal effective date.
+            row = (snapshot_passages or {}).get(e.get("passageId")) or {}
+            snapshot_bound = (
+                e.get("versionId") == "" and row.get("versionId") == ""
+                and bool(e.get("passageId")) and row.get("id") == e["passageId"]
+                and row.get("source") == e.get("sourceId")
+                and row.get("sourceSha256") == e.get("sourceSha256")
+                and row.get("authority") == source.get("authority")
+                and row.get("status") == "VERIFIED"
+                and bool(protocol.SHA.fullmatch(e.get("sourceSha256") or ""))
+            )
             if (not e.get("sourceSha256") or e["sourceSha256"] != source.get("sha256")
                     or source.get("authority") not in INTERVAL_AUTHORITIES
-                    or source.get("status") != "VERIFIED" or not e.get("passageId") or not e.get("versionId")):
+                    or source.get("status") != "VERIFIED" or not e.get("passageId")
+                    or not (e.get("versionId") or snapshot_bound)):
                 supported = False
-            bindings.append({k: e.get(k) for k in ("id", "sourceId", "sourceSha256", "passageId", "versionId")})
+            binding = {k: e.get(k) for k in ("id", "sourceId", "sourceSha256", "passageId", "versionId")}
+            if snapshot_bound:
+                binding["bindingKind"] = "INDEXED_ARCHIVE_SNAPSHOT"
+            bindings.append(binding)
         compiled.append((start, end, interval, supported, bindings))
     return compiled
 
@@ -212,7 +236,7 @@ def interval_projection(compiled, applicable, evaluated):
     return selected, reasons
 
 
-def temporal_validity(assessment, result, raw, as_of, registry=None, interval_cache=None):
+def temporal_validity(assessment, result, raw, as_of, registry=None, interval_cache=None, snapshot_passages=None):
     """Project immutable attestations against the checked-out legal timeline.
 
     Legacy assessments have no independent prospective validity attestation.
@@ -247,10 +271,10 @@ def temporal_validity(assessment, result, raw, as_of, registry=None, interval_ca
         if "intervals" in lv:
             if interval_cache is not None:
                 if pid not in interval_cache:
-                    interval_cache[pid] = compile_intervals(record, registry)
+                    interval_cache[pid] = compile_intervals(record, registry, snapshot_passages)
                 compiled = interval_cache[pid]
             else:
-                compiled = compile_intervals(record, registry)
+                compiled = compile_intervals(record, registry, snapshot_passages)
             selected, interval_reasons = interval_projection(compiled, applicable, evaluated)
             reasons.update(interval_reasons)
             intervals[pid] = selected
@@ -572,14 +596,25 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
     by_pid = collections.defaultdict(list)
     invalid = []
     paths = sorted((root / ASSESSMENTS).glob("*.json"))
-    passages = index_passages(root) if paths else {}
+    # Retain exact indexed rows only for unversioned evidence explicitly cited
+    # by an epoch; legacy records without epochs remain conservative.
+    snapshot_passages = {}
+    if paths:
+        for p in raw.values():
+            refs = {ref for epoch in (p.get("legalValidity") or {}).get("intervals", [])
+                    for ref in epoch["evidenceIds"]}
+            for e in p.get("evidence", []):
+                if e["id"] in refs and e.get("versionId") == "" and e.get("passageId"):
+                    snapshot_passages[e["passageId"]] = None
+    passages = index_passages(root, snapshot_passages) if paths else {}
     interval_cache = {}  # One compilation per proposition per immutable corpus snapshot.
     for path in paths:
         try:
             a = json.loads(path.read_bytes())
             require(path.stem == assessment_id(a), "filename must be content-addressed assessment ID")
             reasons = validate_assessment(a, schema, domains, raw, digests, source_registry, indexed, policies, passages)
-            temporal = temporal_validity(a, indexed[a["resultReference"]], raw, as_of, source_registry, interval_cache)
+            temporal = temporal_validity(a, indexed[a["resultReference"]], raw, as_of, source_registry,
+                                         interval_cache, snapshot_passages)
             reasons = sorted(set(reasons) | set(temporal["reasons"]))
             by_pid[a["propositionId"]].append({"id":path.stem, "assessment":a, "staleReasons":reasons,
                                               "temporalValidity":temporal})
@@ -606,6 +641,8 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
                                     "findingSubcodes":e["assessment"]["findingSubcodes"]} for e in by_pid[pid]]})
         row["sourceBlockerDiagnostics"] = source_blockers.project(
             pid, raw, source_catalog, [e for e in by_pid[pid] if assessment_current(e, as_of)], indexed)
+        row["historicalSourceBlockerObservations"] = source_blockers.historical_project(
+            pid, raw, source_catalog, by_pid[pid], indexed, current_digest=digests[pid], as_of=as_of)
         rows.append(row)
     finding_links = {(e["assessment"]["resultReference"], f["findingId"], f["subcode"], e["assessment"]["propositionId"])
                      for entries in by_pid.values() for e in entries if assessment_current(e, as_of)
@@ -644,6 +681,9 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
                "reviewStatus":dict(collections.Counter(r["reviewStatus"] for r in rows))}
     summary["sourceBlockerCounts"] = source_blockers.counts(rows)
     summary["propositionsWithSourceBlockers"] = sum(bool(r["sourceBlockerDiagnostics"]) for r in rows)
+    summary["historicalSourceBlockerObservationCounts"] = source_blockers.counts(rows, "historicalSourceBlockerObservations")
+    summary["propositionsWithHistoricalSourceBlockerObservations"] = sum(
+        bool(r["historicalSourceBlockerObservations"]) for r in rows)
     return {"schemaVersion":VERSION, "sourceBlockerSchemaVersion":source_blockers.VERSION, "geographicalScope":"BE", "domains":domains,
             "baseCommit":queue.base_commit(root), "asOf":as_of, "policyVersion":policy.current(policies)["policyVersion"],
             "ledgerProvided":ledger is not None, "ledgerAt":ledger_at, "ledgerDigest":queue.sha(ledger) if ledger is not None else None,
@@ -663,6 +703,10 @@ def markdown(report):
     lines += ["", "| Assessment invalidation reason | Count |", "|---|---:|"]
     for reason, count in sorted(s["assessmentInvalidationReasons"].items()):
         lines.append(f"| {reason} | {count} |")
+    lines += ["", "Historical source-blocker observations are leads for independent reassessment, not current blockers or remediation authorization.",
+              "", "| Historical source-blocker observation | Count |", "|---|---:|"]
+    for code, count in sorted(s.get("historicalSourceBlockerObservationCounts", {}).items()):
+        lines.append(f"| {code} | {count} |")
     lines += ["", "| Current adversarial challenge outcome | Count |", "|---|---:|"]
     for outcome, count in sorted(s.get("currentAdversarialChallengeOutcomes", {}).items()):
         lines.append(f"| {outcome} | {count} |")
