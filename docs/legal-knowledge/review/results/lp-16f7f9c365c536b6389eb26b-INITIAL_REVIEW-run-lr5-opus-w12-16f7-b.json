@@ -1,0 +1,615 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-16f7f9c365c536b6389eb26b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-16f7-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "74f2c97199df39a378eddf0b3d4971076a8b95ce",
+  "startedAt": "2026-12-16T07:01:54Z",
+  "completedAt": "2026-12-16T07:03:55Z",
+  "assigned": [
+    "lk-c4701093-8350-4bd0-9747-95b0c5d05876",
+    "lk-c5ab9bf2-05cc-42a4-83d9-42f603672546",
+    "lk-d7902175-56dc-4aeb-ae55-6ae5d501c1bf",
+    "lk-e45f43dc-080a-4a46-acfc-40f416723c85",
+    "lk-e6e17ae8-9482-4c63-80e8-0e61a460d88e",
+    "lk-f1ac4a9e-1955-4501-b2cd-4af16779f706",
+    "lk-f2b2085d-ecde-4e66-bf19-d4a97bd4a8ee",
+    "lk-f2c8a9e3-7d54-4b16-b093-61e7c2d85f4a",
+    "lk-f39acfe4-2022-43de-8c38-4e8d897dccae",
+    "lk-f9011f22-d116-4de8-b33a-c13dc73441ba"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-c4701093-8350-4bd0-9747-95b0c5d05876",
+      "inputSha256": "94b9a90cc1d229484b480abfa9ff14efb5cabaf937afcba51fbb485245be1a32",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Annex 7 point 4.2 limits chapter 4 to the stookafdelingen of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1, which are archived only as images; which heating departments are covered (and art. 1: new buildings and extensions only) is unknown from the archive rather than something merely to verify.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "State in limitations that the covered heating departments depend on point 5.1.2.2 of image-only annexes 2/1, 3/1 and 4/1 (unknown) and that art. 1 limits the annexes to new buildings and extensions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 2/1, 3/1 and 4/1 (image-only; point 5.1.2.2 defining the covered stookafdelingen)"
+      ],
+      "attestation": {
+        "propositionSha256": "94b9a90cc1d229484b480abfa9ff14efb5cabaf937afcba51fbb485245be1a32",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Fire-safety basic standards for new buildings and extensions bind construction projects a Belgian construction company carries out.",
+        "blind": true
+      },
+      "notes": "Annex 7 point 4.5.2.2 (2022 text) checked: two openings top and bottom, each at least 4 dm2, to open air directly or via ducts, for gas-fed boiler rooms of at least 75 kW; 4.9 makes 4.5.2.2 inapplicable to buildings applied for before 1 July 2022. Placement rules left to separate records."
+    },
+    {
+      "propositionId": "lk-c5ab9bf2-05cc-42a4-83d9-42f603672546",
+      "inputSha256": "38313d26196e2cdfddc63fc0482d59e99f51fd1b19cae5584a0be5f2d8576026",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Point 4.6.3.3.1 combines the pneumatic-filling pressure/connection rule and the steel, earthed transport-pipe rule; both sit under 'loading of silos' with one trigger, so acceptable, but the bonding rule is not expressly limited to pneumatic filling.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Optionally split the steel/equipotential-bonding requirement or note that its condition is loading of the silo generally.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Annex 7 point 4.2 limits chapter 4 to the stookafdelingen of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1, which are archived only as images; which heating departments are covered (and art. 1: new buildings and extensions only) is unknown from the archive rather than something merely to verify.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "State in limitations that the covered heating departments depend on point 5.1.2.2 of image-only annexes 2/1, 3/1 and 4/1 (unknown) and that art. 1 limits the annexes to new buildings and extensions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 2/1, 3/1 and 4/1 (image-only; point 5.1.2.2 defining the covered stookafdelingen)",
+        "AREI (electrical installation regulations)"
+      ],
+      "attestation": {
+        "propositionSha256": "38313d26196e2cdfddc63fc0482d59e99f51fd1b19cae5584a0be5f2d8576026",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Fire-safety basic standards for new buildings and extensions bind construction projects a Belgian construction company carries out.",
+        "blind": true
+      },
+      "notes": "Point 4.6.3.3.1 and 4.9 checked; 4.6.3 does not apply to buildings applied for before 1 July 2022. AREI not read."
+    },
+    {
+      "propositionId": "lk-d7902175-56dc-4aeb-ae55-6ae5d501c1bf",
+      "inputSha256": "d24ef7ab256eb51f149149e07847074597010b6619a57579c54fb0aa4b04a5c9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Annex 7 point 4.5.2.2 states a technical specification for the boiler room and names no duty-holder; 'designer or installer' is an inference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Actor: boiler-room installation; duty-holder not stated in the text (designer/installer is an inference).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 2/1, 3/1 and 4/1 (image-only; point 5.1.2.2 defining the covered stookafdelingen)"
+      ],
+      "attestation": {
+        "propositionSha256": "d24ef7ab256eb51f149149e07847074597010b6619a57579c54fb0aa4b04a5c9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Fire-safety basic standards for new buildings and extensions bind construction projects a Belgian construction company carries out.",
+        "blind": true
+      },
+      "notes": "Lighter-than-air branch of 4.5.2.2 checked: both edges strictly less than 30 cm from highest/lowest point; upper duct no downward slope; 4.9 exception correct."
+    },
+    {
+      "propositionId": "lk-e45f43dc-080a-4a46-acfc-40f416723c85",
+      "inputSha256": "9e8f6dd363631d833935be7e51fa25a88116d035c14222aa81a68b28571d511b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 2/1, 3/1 and 4/1 (image-only; point 5.1.2.2 defining the covered stookafdelingen)",
+        "ATEX regulations"
+      ],
+      "attestation": {
+        "propositionSha256": "9e8f6dd363631d833935be7e51fa25a88116d035c14222aa81a68b28571d511b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Fire-safety basic standards for new buildings and extensions bind construction projects a Belgian construction company carries out.",
+        "blind": true
+      },
+      "notes": "Point 4.6.3.2 checked: fire load above 187.5 GJ (exclusive), ATEX category 3 minimum, electrical IP54 minimum, fire-service access; one provision with one trigger; 4.9 makes 4.6.3 inapplicable to pre-1 July 2022 applications. ATEX rules not read."
+    },
+    {
+      "propositionId": "lk-e6e17ae8-9482-4c63-80e8-0e61a460d88e",
+      "inputSha256": "e7328cbdfda71fb8f4c3da75e0ffa65cff056cf78ced0ba5c0a60194e06e5b15",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 2/1, 3/1 and 4/1 (image-only; point 5.1.2.2 defining the covered stookafdelingen)",
+        "standards referenced in point 4.8"
+      ],
+      "attestation": {
+        "propositionSha256": "e7328cbdfda71fb8f4c3da75e0ffa65cff056cf78ced0ba5c0a60194e06e5b15",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Fire-safety basic standards for new buildings and extensions bind construction projects a Belgian construction company carries out.",
+        "blind": true
+      },
+      "notes": "Point 4.8 checked: three alternatives for flue ducts, combustion-air ducts may share the shaft in cases 2 and 3; 4.9 does not list 4.8, so no transitional derogation is omitted. Penetration presumption noted in limitations; standards not archived."
+    },
+    {
+      "propositionId": "lk-f1ac4a9e-1955-4501-b2cd-4af16779f706",
+      "inputSha256": "71dae240c7cc70d9dd5db9153cf0babf903a84c2433fcb480e23ffdf85eb73f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 2/1, 3/1 and 4/1 (image-only; point 5.1.2.2 defining the covered stookafdelingen)"
+      ],
+      "attestation": {
+        "propositionSha256": "71dae240c7cc70d9dd5db9153cf0babf903a84c2433fcb480e23ffdf85eb73f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Fire-safety basic standards for new buildings and extensions bind construction projects a Belgian construction company carries out.",
+        "blind": true
+      },
+      "notes": "Point 4.6.1 list and 4.9 derogation (not applicable to equipment installed before 1 July 2022 in buildings applied for before that date) match the text."
+    },
+    {
+      "propositionId": "lk-f2b2085d-ecde-4e66-bf19-d4a97bd4a8ee",
+      "inputSha256": "78e8f286909e1a17f769e6a740a377eb6a106ea422f593b9dbd85841c40bae6d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Annex 7 point 4.5.2.2 states a technical specification for the boiler room and names no duty-holder; 'designer or installer' is an inference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Actor: boiler-room installation; duty-holder not stated in the text (designer/installer is an inference).",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 2/1, 3/1 and 4/1 (image-only; point 5.1.2.2 defining the covered stookafdelingen)"
+      ],
+      "attestation": {
+        "propositionSha256": "78e8f286909e1a17f769e6a740a377eb6a106ea422f593b9dbd85841c40bae6d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Fire-safety basic standards for new buildings and extensions bind construction projects a Belgian construction company carries out.",
+        "blind": true
+      },
+      "notes": "Heavier-than-air branch of 4.5.2.2 checked: upper edge less than 30 cm from highest point, lower edge level with floor, lower duct no upward slope, adjoining communicating floors not lower; 4.9 exception correct."
+    },
+    {
+      "propositionId": "lk-f2c8a9e3-7d54-4b16-b093-61e7c2d85f4a",
+      "inputSha256": "683ef3c9aec2a95ba6675cd7053f463dcf9b6dfcb56efd9178cbe77a5c1b7dde",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Point 8.3 belongs to annex 6 (industrial buildings, text replaced by the royal decree of 7 December 2016 from 1 April 2017), which under its point 1.2.1 applies only to industrial buildings and extensions whose building application was filed from 15 August 2009, with the exclusions of point 1.2.2 (e.g. single-storey industrial buildings of at most 100 m2, installations not in buildings); art. 1 excludes existing buildings. The record states the duty for any operator of an industrial building with only the fire-brigade request as condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions citing annex 6 points 1.2.1 and 1.2.2: industrial building or extension within annex 6 scope (application from 15 August 2009, current 2017 text), not excluded by point 1.2.2; keep the brigade request as trigger.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "royal decree of 7 December 2016 transitional provisions (not separately archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "683ef3c9aec2a95ba6675cd7053f463dcf9b6dfcb56efd9178cbe77a5c1b7dde",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Fire-safety basic standards for new buildings and extensions bind construction projects a Belgian construction company carries out.",
+        "blind": true
+      },
+      "notes": "Annex 6 point 8.3 wording is correct; scope of annex 6 missing."
+    },
+    {
+      "propositionId": "lk-f39acfe4-2022-43de-8c38-4e8d897dccae",
+      "inputSha256": "775d2d07dad75f1ab7df13df4c744fd9d913104280a0bee2c0b7ba192428894f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Annex 7 point 4.2 limits chapter 4 to the stookafdelingen of point 5.1.2.2 of annexes 2/1, 3/1 and 4/1, which are archived only as images; which heating departments are covered (and art. 1: new buildings and extensions only) is unknown from the archive rather than something merely to verify.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "State in limitations that the covered heating departments depend on point 5.1.2.2 of image-only annexes 2/1, 3/1 and 4/1 (unknown) and that art. 1 limits the annexes to new buildings and extensions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 2/1, 3/1 and 4/1 (image-only; point 5.1.2.2 defining the covered stookafdelingen)",
+        "NBN D 51-006"
+      ],
+      "attestation": {
+        "propositionSha256": "775d2d07dad75f1ab7df13df4c744fd9d913104280a0bee2c0b7ba192428894f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Fire-safety basic standards for new buildings and extensions bind construction projects a Belgian construction company carries out.",
+        "blind": true
+      },
+      "notes": "Point 4.4 and its NBN D 51-006 exception match; 4.9 does not derogate from 4.4. NBN D 51-006 not archived."
+    },
+    {
+      "propositionId": "lk-f9011f22-d116-4de8-b33a-c13dc73441ba",
+      "inputSha256": "15024d23d2ac1066b1d552e693f4358fb48dbd7af2240e9a646e819f3691f37e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The quoted sentence is the definition given inside annex 5/1 point 6.1.3, the optional type solution for high buildings (class E essential facade parts); annex 5/1 gives different definitions in 6.1.2.1 (insulation and the air cavity) and 6.1.2.2.2 (insulation only). The record presents it as a general facade fire barrier definition without its point, building category or type-solution context, and without the 6.4 derogation for applications before 1 July 2022.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit the definition to annex 5/1 point 6.1.3 (high buildings type solution, 2022 text); note the differing definitions in 6.1.2.1 and 6.1.2.2.2, that type solutions are an optional route rather than a duty, and the 6.4 derogation for buildings applied for before 1 July 2022.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-86271f54fa3c25359dce8730",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a8ad2f57d010c53215eb33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["fire-safety-royal-decree-1994 annexes 1, 2/1, 3/1 and 4/1 (image-only)"],
+      "attestation": {
+        "propositionSha256": "15024d23d2ac1066b1d552e693f4358fb48dbd7af2240e9a646e819f3691f37e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Fire-safety basic standards for new buildings and extensions bind construction projects a Belgian construction company carries out.",
+        "blind": true
+      },
+      "notes": "Definition wording correct but context-specific."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.1,
+      "detail": "run once by the orchestrator at 74f2c97199df39a378eddf0b3d4971076a8b95ce for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at 74f2c97199df39a378eddf0b3d4971076a8b95ce for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}
