@@ -4,6 +4,7 @@ import io
 import json
 from pathlib import Path
 import unittest
+import tempfile
 from unittest.mock import patch
 import zipfile
 
@@ -131,6 +132,86 @@ class ReuseTests(unittest.TestCase):
             calls[("pdftotext", "-v")] = b"poppler 24"
             reuse.os.environ["ImageVersion"] = "20261216.2"
             self.assertNotEqual(old["key"], reuse.identity("archive")["key"])
+
+    def test_browser_inputs_include_application_and_test_dependencies(self):
+        suite = "browser-mobile-chromium-shard-1"
+        paths = ["frontend/src/main.ts", "backend/src/worker/index.ts", "contracts/api.yaml",
+                 "database/migrations/0001.sql", "database/seed/demo.sql", "assets/icon.svg",
+                 "tests/e2e/fixtures.ts", "tests/e2e/new.spec.ts", "playwright.config.ts",
+                 "scripts/e2e-server.ts", "scripts/local-d1.ts", "package-lock.json",
+                 ".nvmrc", ".github/workflows/ci.yml", ".github/scripts/install-chromium.sh",
+                 ".github/rulesets/protect-main.json", "new-unknown-config"]
+        original = b"".join(row(path) for path in paths)
+        baseline = reuse.inventory(original, suite)
+        for path in paths:
+            with self.subTest(path=path):
+                self.assertNotEqual(baseline, reuse.inventory(original.replace(row(path), row(path, B)), suite))
+                self.assertNotEqual(baseline, reuse.inventory(original.replace(row(path), b""), suite))
+        excluded = ["legal-sources/a.pdf", "docs/legal-knowledge/a.json",
+                    "scripts/legalfactory/quality.py", "scripts/legal-review.py",
+                    "scripts/test-legal-review.py", "scripts/legal-sources.ts",
+                    ".github/scripts/merge-queue.py", ".github/scripts/test-merge-queue-batch.py"]
+        for path in excluded:
+            with self.subTest(path=path):
+                self.assertEqual(baseline, reuse.inventory(original + row(path, B), suite))
+        self.assertNotEqual(baseline, reuse.inventory(original + row("scripts/new-helper.ts"), suite))
+        with self.assertRaises(ValueError):
+            reuse.inventory(original + row(excluded[0], mode="120000"), suite)
+
+    def test_browser_sparse_closure_must_match_checkout(self):
+        with patch.object(reuse.Path, "exists", return_value=False), \
+                patch.object(reuse.Path, "is_symlink", return_value=False):
+            reuse.verify_browser_sparse(b"H frontend/src/main.ts\0S legal-sources/a.pdf\0")
+            for raw in (b"H legal-sources/a.pdf\0", b"S frontend/src/main.ts\0",
+                        b"H frontend/src/main.ts", b"M frontend/src/main.ts\0"):
+                with self.subTest(raw=raw), self.assertRaises(ValueError):
+                    reuse.verify_browser_sparse(raw)
+        with patch.object(reuse.Path, "exists", return_value=True):
+            with self.assertRaises(ValueError):
+                reuse.verify_browser_sparse(b"S legal-sources/a.pdf\0")
+
+    def test_browser_bundle_hash_changes_with_actual_resources(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for name in ("chromium-1", "chromium_headless_shell-1", "ffmpeg-1"):
+                (root / name).mkdir()
+                (root / name / "binary").write_bytes(b"fixture")
+            original = reuse.browser_bundle_digest(root)
+            (root / "chromium-1/binary").write_bytes(b"changed")
+            self.assertNotEqual(original, reuse.browser_bundle_digest(root))
+            (root / "ffmpeg-1/binary").unlink()
+            (root / "ffmpeg-1").rmdir()
+            with self.assertRaises(ValueError):
+                reuse.browser_bundle_digest(root)
+
+    def test_browser_shards_and_runtime_have_distinct_keys(self):
+        env = {"ImageOS": "ubuntu24", "ImageVersion": "20261216.1",
+               "RUNNER_OS": "Linux", "RUNNER_ARCH": "X64", "GITHUB_SHA": A}
+        calls = {("git", "rev-parse", "HEAD"): A.encode(),
+                 ("git", "rev-parse", "HEAD^{tree}"): B.encode(),
+                 ("git", "status", "--porcelain", "--untracked-files=no"): b"",
+                 ("git", "--version"): b"git 2.50", ("node", "--version"): b"v24.15",
+                 ("npm", "--version"): b"11.21",
+                 ("git", "ls-tree", "-r", "-z", "--full-tree", "HEAD"): row("package-lock.json"),
+                 ("git", "ls-files", "-t", "-z"): b"H package-lock.json\0"}
+        with patch.dict(reuse.os.environ, env, clear=True), \
+                patch.object(reuse, "command", side_effect=lambda *args: calls[args]), \
+                patch.object(reuse, "browser_runtime", return_value={"bundle": "v1"}) as runtime:
+            keys = {reuse.identity(suite)["key"] for suite in reuse.BROWSER_SUITES}
+            self.assertEqual(len(keys), 6)
+            suite = reuse.BROWSER_SUITES[0]
+            key = reuse.identity(suite)["key"]
+            runtime.return_value = {"bundle": "v2"}
+            self.assertNotEqual(key, reuse.identity(suite)["key"])
+            reuse.os.environ["GITHUB_SHA"] = C
+            with self.assertRaises(ValueError):
+                reuse.identity(suite)
+
+    def test_browser_receipt_not_transferable_to_other_shards(self):
+        suite = reuse.BROWSER_SUITES[0]
+        self.assertTrue(reuse.valid(receipt(suite=suite), run(), suite, KEY, B))
+        for other in reuse.BROWSER_SUITES[1:]:
+            self.assertFalse(reuse.valid(receipt(suite=suite), run(), other, KEY, B))
 
     def test_explicit_full_never_reuses(self):
         with patch.dict(reuse.os.environ, {"CI_REUSE_DISABLED": "true"}), \

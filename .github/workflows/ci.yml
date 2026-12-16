@@ -335,6 +335,9 @@ jobs:
     name: Browser tests (${{ matrix.project }}, shard ${{ matrix.shard }}/3)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
     strategy:
       fail-fast: false
       matrix:
@@ -342,6 +345,8 @@ jobs:
         shard: [1, 2, 3]
     env:
       WRANGLER_SEND_METRICS: 'false'
+      BROWSER_SUITE: browser-${{ matrix.project }}-shard-${{ matrix.shard }}
+      CI_REUSE_DISABLED: ${{ inputs.full }}
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -352,6 +357,17 @@ jobs:
             /*
             !/legal-sources/
             !/docs/legal-knowledge/
+            !/.github/scripts/merge-queue.py
+            !/.github/scripts/merge-queue-batch.py
+            !/.github/scripts/test-merge-queue.py
+            !/.github/scripts/test-merge-queue-batch.py
+            !/.github/scripts/queue-cancellation-report.py
+            !/.github/scripts/test-queue-cancellation-report.py
+            !/scripts/legal-sources.ts
+            !/scripts/download-vlarem-original.py
+            !/scripts/legalfactory/
+            !/scripts/legal-*.py
+            !/scripts/test-legal-*.py
           sparse-checkout-cone-mode: false
           filter: blob:none
 
@@ -363,9 +379,6 @@ jobs:
 
       - name: Install the locked dependency tree
         run: python3 .github/scripts/ci-retry.py -- npm ci
-
-      - name: Build frontend for local Worker
-        run: npm run build -w frontend
 
       - name: Find the Playwright version
         id: playwright
@@ -380,8 +393,37 @@ jobs:
       - name: Install Chromium for browser tests
         run: bash .github/scripts/install-chromium.sh
 
+      # Verify actual installed browser and native library inputs before
+      # accepting a receipt. Each matrix shard has its own receipt.
+      - name: Look up trusted browser shard validation receipt
+        id: browser_reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/ci-validation-reuse.py prepare "$BROWSER_SUITE"
+
+      - name: Build frontend for local Worker
+        if: steps.browser_reuse.outputs.hit != 'true'
+        run: npm run build -w frontend
+
       - name: Browser tests
+        if: steps.browser_reuse.outputs.hit != 'true'
         run: npm run e2e -- --project=${{ matrix.project }} --shard=${{ matrix.shard }}/3
+
+      - name: Record fresh browser shard validation
+        if: steps.browser_reuse.outputs.hit != 'true'
+        id: browser_record
+        run: python3 .github/scripts/ci-validation-reuse.py record "$BROWSER_SUITE"
+
+      - name: Publish trusted browser shard validation receipt on main
+        if: success() && steps.browser_record.outputs.publish == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.browser_record.outputs.key }}
+          path: ${{ runner.temp }}/ci-verdict-${{ env.BROWSER_SUITE }}/receipt.json
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
 
       - name: Keep the browser test report
         if: failure()

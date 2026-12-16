@@ -12,9 +12,22 @@ import subprocess
 import sys
 import time
 import zipfile
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 VERSION = 1
-SUITES = ("frontend", "archive")
+BROWSER_SUITES = tuple(f"browser-{project}-shard-{shard}"
+                       for project in ("mobile-chromium", "desktop-chromium")
+                       for shard in (1, 2, 3))
+SUITES = ("frontend", "archive", *BROWSER_SUITES)
+# Match the browser job's explicit sparse checkout. Unknown paths remain included.
+BROWSER_EXACT_EXCLUDES = {
+    ".github/scripts/merge-queue.py", ".github/scripts/merge-queue-batch.py",
+    ".github/scripts/test-merge-queue.py", ".github/scripts/test-merge-queue-batch.py",
+    ".github/scripts/queue-cancellation-report.py", ".github/scripts/test-queue-cancellation-report.py",
+    "scripts/legal-sources.ts", "scripts/download-vlarem-original.py",
+}
+BROWSER_PREFIX_EXCLUDES = ("legal-sources/", "docs/legal-knowledge/", "scripts/legalfactory/")
+BROWSER_LEGAL_SCRIPT = re.compile(r"scripts/(?:test-)?legal-[^/]+\.py")
 SHA = re.compile(r"[0-9a-f]{40}")
 RECORD = re.compile(
     r"docs/legal-knowledge/(?:propositions/lk-[0-9a-f-]+\.json|"
@@ -31,6 +44,75 @@ def canonical(value):
 
 def command(*args):
     return subprocess.check_output(args, stderr=subprocess.STDOUT, timeout=30)
+
+
+def browser_excluded(path):
+    return (path in BROWSER_EXACT_EXCLUDES or path.startswith(BROWSER_PREFIX_EXCLUDES)
+            or BROWSER_LEGAL_SCRIPT.fullmatch(path) is not None)
+
+
+def verify_browser_sparse(raw):
+    """Check that the actual sparse index agrees with the declared omissions."""
+    if not raw or not raw.endswith(b"\0"):
+        raise ValueError("incomplete sparse index")
+    for item in raw[:-1].split(b"\0"):
+        tag, name = item.split(b" ", 1)
+        path = name.decode("utf-8")
+        if tag not in (b"H", b"S") or (tag == b"S") != browser_excluded(path):
+            raise ValueError("browser sparse index differs from dependency closure")
+        if tag == b"S" and (Path(path).exists() or Path(path).is_symlink()):
+            raise ValueError("excluded browser dependency is present in working tree")
+
+
+def browser_bundle_digest(root):
+    """Hash installed Chromium, headless shell and ffmpeg, not a cache key."""
+    root = Path(root)
+    dirs = sorted(p for p in root.iterdir()
+                  if re.fullmatch(r"(?:chromium|chromium_headless_shell|ffmpeg)-[0-9]+", p.name))
+    for prefix in ("chromium-", "chromium_headless_shell-", "ffmpeg-"):
+        if not any(p.name.startswith(prefix) for p in dirs):
+            raise ValueError("incomplete Playwright browser installation")
+    h = hashlib.sha256()
+    count = size = 0
+    for directory in dirs:
+        if directory.is_symlink() or not directory.is_dir():
+            raise ValueError("unsupported browser directory")
+        for path in sorted(directory.rglob("*")):
+            if path.is_symlink():
+                raise ValueError("unsupported browser symlink")
+            if path.is_dir():
+                continue
+            if not path.is_file():
+                raise ValueError("unsupported browser resource")
+            count += 1
+            info = path.stat()
+            size += info.st_size
+            if count > 10000 or size > 2 * 1024**3:
+                raise ValueError("browser installation exceeds verification limit")
+            h.update(canonical([path.relative_to(root).as_posix(), info.st_mode, info.st_size]))
+            with path.open("rb") as f:
+                h.update(hashlib.file_digest(f, "sha256").digest())
+    if not count:
+        raise ValueError("empty browser bundle")
+    return h.hexdigest()
+
+
+def browser_runtime():
+    if os.environ.get("PLAYWRIGHT_BROWSERS_PATH"):
+        raise ValueError("nonstandard Playwright installation")
+    return {
+        "playwright": command("node", "-p", "require('playwright-core/package.json').version").decode().strip(),
+        "browserBundle": browser_bundle_digest(Path.home() / ".cache/ms-playwright"),
+        "systemPackages": hashlib.sha256(command("dpkg-query", "-W")).hexdigest(),
+        "nodeRuntime": command("node", "-p", "JSON.stringify(process.versions)").decode().strip(),
+        "parallelism": command("node", "-p", "require('node:os').availableParallelism()").decode().strip(),
+        "kernel": command("uname", "-sr").decode().strip(),
+        "environment": {k: os.environ.get(k, "") for k in (
+            "E2E_WORKERS", "E2E_PORT", "CHECK_PORT_OFFSET", "E2E_REGRESSION", "E2E_SETTLE_AUDIT",
+            "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD", "PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH",
+            "CI", "TZ", "LANG", "LC_ALL", "NODE_OPTIONS", "WRANGLER_SEND_METRICS",
+            "HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY")},
+    }
 
 
 def inventory(raw, suite):
@@ -50,6 +132,8 @@ def inventory(raw, suite):
         if suite == "frontend" and path.startswith(("legal-sources/", "docs/legal-knowledge/")):
             continue
         if suite == "archive" and RECORD.fullmatch(path):
+            continue
+        if suite in BROWSER_SUITES and browser_excluded(path):
             continue
         entries.append([path, mode, oid])
     if not entries:
@@ -76,6 +160,13 @@ def identity(suite):
     manifest = {"version": VERSION, "suite": suite, "env": env, "tools": tools,
                 "date": datetime.datetime.now(datetime.timezone.utc).date().isoformat(),
                 "inputs": inventory(command("git", "ls-tree", "-r", "-z", "--full-tree", "HEAD"), suite)}
+    if suite in BROWSER_SUITES:
+        if head != os.environ.get("GITHUB_SHA"):
+            raise ValueError("browser checkout differs from the event commit")
+        verify_browser_sparse(command("git", "ls-files", "-t", "-z"))
+        manifest["browserRuntime"] = browser_runtime()
+        # Browser checks use synthetic data and relative/current dates.
+        manifest["belgianDate"] = datetime.datetime.now(ZoneInfo("Europe/Brussels")).date().isoformat()
     return {"head": head, "tree": tree, "key": hashlib.sha256(canonical(manifest)).hexdigest()}
 
 
@@ -161,9 +252,10 @@ def metric(suite, current, previous=None, seconds=0, lookup_seconds=0):
                 lookupSeconds=lookup_seconds,
                 avoidedChecks=(2 if suite == "archive" else 1) if previous else 0,
                 avoidedWorkflowRuns=0,
+                avoidedBrowserShards=int(previous is not None and suite in BROWSER_SUITES),
                 estimatedAvoidedValidationSeconds=max(0, previous["seconds"] - lookup_seconds) if previous else 0,
                 estimatedSavedRunnerSeconds=(max(0, previous["seconds"] - lookup_seconds)
-                                             if previous and suite == "frontend" else None),
+                                             if previous and (suite == "frontend" or suite in BROWSER_SUITES) else None),
                 sourceRun=previous["runId"] if previous else None,
                 sourceTree=previous["tree"] if previous else None)
     line = "CI validation reuse: " + json.dumps(data, sort_keys=True)
@@ -174,7 +266,7 @@ def metric(suite, current, previous=None, seconds=0, lookup_seconds=0):
 
 
 ERRORS = (OSError, ValueError, KeyError, TypeError, AttributeError,
-          zipfile.BadZipFile, subprocess.SubprocessError)
+          zipfile.BadZipFile, subprocess.SubprocessError, ZoneInfoNotFoundError)
 
 
 def prepare(suite):
@@ -190,7 +282,9 @@ def prepare(suite):
         output(hit="false")
         return
     try:
-        previous = lookup(suite, current)
+        # Keep main push browser tests fresh for deployment and continuous verification.
+        main_push = os.environ.get("GITHUB_EVENT_NAME") == "push" and os.environ.get("GITHUB_REF") == "refs/heads/main"
+        previous = None if suite in BROWSER_SUITES and main_push else lookup(suite, current)
     except ERRORS as exc:
         print(f"CI reuse lookup unavailable: {type(exc).__name__}", flush=True)
         previous = None
