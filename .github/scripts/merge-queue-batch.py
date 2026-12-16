@@ -1646,7 +1646,7 @@ def maybe_speculate(q, active, listed, owner, size):
         q.notice(f"Speculative preparation deferred ({type(error).__name__}); ordinary queue continues")
 
 
-def step(q, owner, owner_token, size, reserved=None):
+def step(q, owner, owner_token, size, reserved=None, allow_prepare=True):
     """Reconcile normally, or admit a green group led by a reserved single-PR head.
 
     A reserved attempt is opportunistic: no preparation, source CI dispatch or
@@ -1699,15 +1699,17 @@ def step(q, owner, owner_token, size, reserved=None):
                   required_first=reserved[:2] if reserved is not None else None)
     try:
         if data is None:
-            if reserved is not None:
-                return "fallback"  # do not delay the ready reserved PR for other CI
+            if reserved is not None or not allow_prepare:
+                return "fallback"  # do not delay ordinary work for optional source preparation
             try:
                 preparation = prepare(q, listed, owner, base, size)
             except (_recovery.InfrastructureFailure, urllib.error.URLError, TimeoutError, ConnectionError):
                 q.notice("Group preparation infrastructure unavailable; ordinary queue continues")
                 return "fallback"
             if preparation != "ready":
-                return preparation
+                # Source preparation is optional. Only an admitted integration may
+                # reserve main until its protected checks resolve.
+                return "preparing" if preparation == "busy" else preparation
             if q.main_sha() != base:
                 batch_diagnostic(q, "preparation_fallback", base=base, reason="MAIN_ADVANCED")
                 return "fallback"
