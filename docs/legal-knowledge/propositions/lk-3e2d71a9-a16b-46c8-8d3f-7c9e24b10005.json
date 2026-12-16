@@ -2,7 +2,7 @@
   "schemaVersion": "1.1.0",
   "id": "lk-3e2d71a9-a16b-46c8-8d3f-7c9e24b10005",
   "kind": "obligation",
-  "title": "F-gas laminated board foam removal infeasibility evidence",
+  "title": "F-gas laminated-board foam: documenting technical infeasibility of removal",
   "jurisdiction": "EU",
   "regulatoryIds": ["REG-156e4988-c82a-4661-955d-4c6d0841d0a4"],
   "evidence": [
@@ -25,42 +25,58 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "Dergelijke documentatie wordt gedurende vijf jaar bewaard en, op verzoek, ter beschikking gesteld van de bevoegde autoriteit van de betrokken lidstaat of van de Commissie."
+    },
+    {
+      "id": "e3",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-0510d2333c24008666f55ff0",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Vanaf 1 januari 2025 zorgen eigenaren van gebouwen en aannemers ervoor dat emissies zo veel mogelijk worden vermeden tijdens renovatie-, opknap- of sloopwerkzaamheden die gepaard gaan met de verwijdering van schuimen in gelamineerde platen die zijn aangebracht in holle ruimten of opgebouwde structuren en die in bijlage I en in deel 1 van bijlage II vermelde gefluoreerde broeikasgassen bevatten, door ervoor te zorgen dat die gassen bij het hanteren van de schuimen of de gassen worden vernietigd."
+    },
+    {
+      "id": "e4",
+      "sourceId": "eu-f-gas-regulation-2024-573",
+      "sourceSha256": "810385c00a3053c7440d6306b918d8bc84bdd02c887984782eedca2ccd534964",
+      "passageId": "p-bfdb7b5ee6d9eb4e26422b59",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "“gelamineerde plaat”: een schuimplaat die is bedekt met een dunne laag van een buigzaam materiaal, zoals kunststof."
     }
   ],
   "actor": {
-    "text": "Building owner or contractor",
-    "evidenceIds": ["e1", "e2"]
+    "text": "Building owner or contractor carrying out the works",
+    "evidenceIds": ["e1", "e3"]
   },
   "action": {
-    "text": "Document why removal of specified laminated-board foams is technically infeasible in the particular case and retain documentation for competent authority or Commission on request.",
+    "text": "Draw up documents showing that removal of the foams is technically not feasible in the specific case, keep them for five years and make them available on request to the competent authority of the Member State concerned or to the Commission.",
     "evidenceIds": ["e1", "e2"]
   },
   "conditions": [
     {
-      "text": "Article 8(9) specified foam removal technically infeasible.",
-      "evidenceIds": ["e1", "e2"]
+      "text": "Renovation, refurbishment or demolition works involving removal of foams in laminated boards (foam boards covered with a thin layer of flexible material such as plastic, Art. 3(46)) installed in cavities or built structures and containing F-gases listed in Annex I or Annex II section 1 (Art. 8(9), first subparagraph).",
+      "evidenceIds": ["e3", "e4"]
+    },
+    {
+      "text": "Removal of those foams is technically not feasible in the specific case. Cost alone is not named as a ground; the duty does not cover foam panels under Art. 8(8), which is a separate rule (lk-5bc8d274-a16b-46c8-8d3f-7c9e24b10004).",
+      "evidenceIds": ["e1"]
     }
   ],
   "exceptions": [],
   "timing": [
     {
-      "text": "Five years.",
-      "evidenceIds": ["e1", "e2"]
+      "text": "From 1 January 2025, the start date of the Art. 8(9) first-subparagraph regime to which the documentation duty refers (C1 corrigendum text); documentation kept for five years.",
+      "evidenceIds": ["e1", "e2", "e3"]
     }
   ],
   "quantities": [],
   "limitations": [
     "Check equipment or foam classification, gas annex, role, exemptions, applicable implementing acts and Belgian implementation.",
-    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions."
+    "Draft from archived source. Verify surrounding provisions and current applicability independently. Empty arrays do not assert absence of conditions or exceptions.",
+    "LR5 improvement 2026-12-16: scope of Art. 8(9) first subparagraph (works, laminated-board definition Art. 3(46), location and gas annexes) and the 1 January 2025 start added with evidence; availability on request kept. Review reset because the digest changed."
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-156e4988-c82a-4661-955d-4c6d0841d0a4",
-    "propositionSha256": "46ccc995836eec1333d62112e865e34fb58c758b7d39372584257d75272f49cd",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: Art. 8(8) and (9) of Regulation 2024/573 read; the documentation and five-year retention duty is quoted correctly and binds building owners and contractors on renovation or demolition sites, under the regulation the entry covers."
-  }
+  "review": null
 }

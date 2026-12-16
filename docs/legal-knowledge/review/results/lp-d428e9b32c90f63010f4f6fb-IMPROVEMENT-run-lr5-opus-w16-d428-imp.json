@@ -1,0 +1,505 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d428e9b32c90f63010f4f6fb",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w16-d428-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fee5d97308737e71dee2b73f94e46ba6c7f8a801",
+  "startedAt": "2026-12-16T14:13:12Z",
+  "completedAt": "2026-12-16T14:22:22Z",
+  "assigned": [
+    "lk-0b160003-b110-4e16-8016-000000004a47",
+    "lk-0b160003-b110-4e16-8016-000000004aa5",
+    "lk-68532ae2-f87b-4772-83f3-af4d88051f39",
+    "lk-895cf5b9-aba4-40c2-8637-0856bfe8e188",
+    "lk-a2bb7b4e-175d-4858-8d07-0676d172ad9c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-000000004a47",
+      "inputSha256": "8fe6796bd0b6b520fccaec3a0e30bdd7dbc083b6e6e5dc88c3ed9e03f697c608",
+      "outputSha256": "6569371e560575e605dce871e98b523ce2d9c391afd11ff2433eb40b2c9509cf",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] Actor is merely 'Fund' and action uses an unanchored paragraph 2. Arts. 174sexies §§1–2 and 82bis 2° define a specific recognised legal person under the cooperation agreement of 25 July 2018 and purpose-specific soil-file follow-up under title III chapter VI section VIbis.",
+          "proposedCorrection": "Specify the recognised art. 82bis 2° fund, the §2 processing purpose, and termination of those activities as trigger. Cite §§1–2 and art. 82bis; preserve both maxima and GDPR necessity.",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 174sexies §§ 1-2 (version 1505178) and art. 82bis, 2° (version 1368941): the actor now names the Fund recognised under art. 14 of the cooperation agreement of 25 July 2018, acting as controller for the § 2 purpose (follow-up of soil files under title III, chapter VI, section VIbis), which is a condition; both maxima of § 6 are kept and stated as a ceiling. The cooperation agreement and recognition decision are recorded as unread.",
+          "resolutionEvidence": [
+            "p-30cc16c83841819c2ed605a6",
+            "p-675918744460d75d33485098",
+            "p-b2a64a2f990014f0aa8d22d6",
+            "p-c113b957f6106c2711d243af"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c113b957f6106c2711d243af",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30cc16c83841819c2ed605a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-675918744460d75d33485098",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b2a64a2f990014f0aa8d22d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35e0c9f18434d92eab5b973d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-92824412935616eb4796e5f0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74bd8b37bc203754fa4818fb",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Cooperation agreement of 25 July 2018 (art. 14) and the recognition decision of the Fund (not archived)"
+      ],
+      "notes": "Art. 174sexies read in full with art. 82bis; actor and purpose anchored as the GPT-6.2 review proposed; both Opus reviews had PASSed the retention content, which is unchanged."
+    },
+    {
+      "propositionId": "lk-0b160003-b110-4e16-8016-000000004aa5",
+      "inputSha256": "c5cf2b45cf567c4ae10ff928bad3161c39fb98ccc9e388a3055c20d0dd1ca4b8",
+      "outputSha256": "22d1c5e032c6ed7874df397f5cc6f110b1affe4a34a9cc6475001b8995f48cfb",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f1] Art. 162 §9 has repealed item 1, an explicit enumeration in item 2, the unusual reference to the request under §2 and applications §§3–6 in item 3, and appeals under §7 in item 4. The summary refers to 'listed' documents without specifying them. §2 lists site investigation but §9 item 2 does not explicitly name it.",
+          "proposedCorrection": "Encode exact item 2 categories and items 3–4 or link verified records. Preserve literal §2 cross-reference; do not silently infer site reports are included or proof required for every soil document. Distinguish an imposed fee from enabling power.",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Verified in art. 162 (version 1507022): the action now enumerates § 9, 2° exactly, 3° (request of § 2, applications of §§ 3-6, cross-reference kept literally) and 4° (appeal of § 7), notes 1° as repealed, and states as a condition that a fee must actually be set (§§ 1-7 only empower the Government). The § 2 site-investigation report, absent from § 9, 2°, is recorded as not settled by the text and not inferred.",
+          "resolutionEvidence": [
+            "p-0ee9eca6a4e3e0c6d34032f2",
+            "p-c09dd3ba1121843ccd952a79",
+            "p-b8fefd182c78887cd67abab8"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "[GPT-6.2 chatgpt-p1-016-20261213-1923 f2] Future version 1429136 leaves §9 unchanged but changes §7 to art. 146 only; commencement remains to be determined.",
+          "proposedCorrection": "Compare current/future §§7/9, keep future commencement unknown.",
+          "evidenceIds": ["e3", "e4"],
+          "rootCause": "MISSING_CONTEXT",
+          "resolution": "RESOLVED",
+          "resolutionNote": "Future version 1429136 (placeholder start 3000-01-01) read: § 9 is identical, § 7 refers only to art. 146 and § 8 differs; recorded in limitations with commencement unknown.",
+          "resolutionEvidence": ["p-f4a1265a3c36a63f7de06113", "p-f3ffbb83e245ab87d339219f"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ee9eca6a4e3e0c6d34032f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c09dd3ba1121843ccd952a79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b8fefd182c78887cd67abab8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7923a086af1165197c53afde",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4a1265a3c36a63f7de06113",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3ffbb83e245ab87d339219f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish Government fee decisions under art. 162 (whether and which fees are set; VLAREBO fee rules not restated)"
+      ],
+      "notes": "Art. 162 current and future versions read; § 9 items enumerated, conditional nature made explicit; both Opus reviews had PASSed the content."
+    },
+    {
+      "propositionId": "lk-68532ae2-f87b-4772-83f3-af4d88051f39",
+      "inputSha256": "f36220b53c4bbb52ef95d287e2919476339fd18cabf7dfa8d8d93b0c9a686991",
+      "outputSha256": "1e0aaf377751ea02fd6c0371166762ea2fced8faa0616ffcd848f8025661cdc5",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The record bundles three separately listed infringements with different actors and triggers: the register of the operator of an intermediate storage site (VLAREM II 5.61.2 para. 4), the incoming-soil register of the operator of a filling installation (5.60.3 para. 4), and the immediate reporting of threatened or actual instability (5.60.6), which concerns only chapter 5.60 filling operators. They are independently amendable rows of annex 1 art. 12 and are not one rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into three records (5.61.2 para. 4 storage-site register; 5.60.3 para. 4 filling register; 5.60.6 instability reporting by the filling operator), each citing the annex 1 art. 12 version from 2026-11-03 and the art. 16.6.6 DABM fine range, with successor edges from this composite.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified: the three annex 1, art. 12 rows (version from 3 November 2026, identical to the 2026-04-01 rows) concern different installations (rubric 61 vs rubric 60) and triggers. Split into lk-f24dde27 (5.61.2 § 4), lk-7e571632 (5.60.3 § 4) and lk-0a9adbbc (5.60.6), each with the row, the art. 12 heading, decree art. 5, DABM art. 16.6.6 § 2 (EUR 50-400,000), the chapter scope article (VLAREM II 5.61.1 § 1 / 5.60.1) and a DEPENDS_ON edge to the existing substantive VLAREM II record instead of restating it.",
+          "resolutionEvidence": [
+            "p-8f669aa46c59c63588c9369e",
+            "p-ebe74952adfbc4561d38629c",
+            "p-03288790f59fac47d915894f",
+            "p-77dfa1b9752c21bcd7357a64",
+            "p-f55d437c2e7c034ca9618721",
+            "p-28136c51a8ff752e516df673"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus a f2] The limitation calls the last item of the 5.61.2 para. 4 outgoing section the outgoing quantity, but the archived row reads \"de hoeveelheid aangevoerde uitgegraven bodem\" under afvoer.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote the row literally and note that the wording says aangevoerde under the afvoer heading.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "Verified: row 3° c) reads 'de hoeveelheid aangevoerde uitgegraven bodem' under 'afvoer'. lk-f24dde27 quotes it literally and labels the outgoing-quantity reading as an interpretation; the original carries a correcting limitation.",
+          "resolutionEvidence": ["p-8f669aa46c59c63588c9369e"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record combines three independently amendable annex 1, art. 12 rows with different actors and triggers: the incoming/storage/outgoing register of the operator of an intermediate storage site (VLAREM II 5.61.2 § 4), the incoming soil-materials register of the operator of a filling installation (5.60.3 § 4), and the event-triggered immediate instability report (5.60.6, two sub-duties with a 250 m3 threshold for actual instability). Distinct actor and trigger require separate records.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into (a) 5.61.2 § 4 register (TOP operator), (b) 5.60.3 § 4 register (filling-installation operator) and (c) 5.60.6 instability reporting (threatening instability; actual instability > 250 m3 affecting a final slope or plot boundary), each with the annex 1 art. 12 infringement listing and the art. 16.6.6 DABM fine range; keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same split as Opus a f1; lk-0a9adbbc carries both 5.60.6 sub-duties (threatening instability; actual instability above 250 m³ affecting a final slope or plot boundary) as alternative conditions.",
+          "resolutionEvidence": [
+            "p-8f669aa46c59c63588c9369e",
+            "p-ebe74952adfbc4561d38629c",
+            "p-03288790f59fac47d915894f",
+            "p-77dfa1b9752c21bcd7357a64"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "[Opus b f2] The limitation says the rest of the 5.61.2 § 4 row covers the 'outgoing quantity', but the row (and VLAREM II art. 5.61.2 § 4, 3° c) in the archived consolidation) literally reads 'de hoeveelheid aangevoerde uitgegraven bodem' under 'afvoer'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Quote 3° c) literally and note that the outgoing-quantity reading is an interpretation of an apparent drafting error.",
+          "rootCause": "MISREAD_TEXT",
+          "resolutionNote": "As Opus a f2: quoted literally in lk-f24dde27 with the drafting-error reading marked as interpretation.",
+          "resolutionEvidence": ["p-8f669aa46c59c63588c9369e"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8f669aa46c59c63588c9369e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebe74952adfbc4561d38629c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f55d437c2e7c034ca9618721",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts and corrections (only Codex consolidations archived)"
+      ],
+      "notes": "Split into three atomic successors linked to the existing substantive VLAREM II records (lk-28f3c7d0, lk-501532f6, lk-3b414e0a) and the DABM fine record lk-97ada61c; original kept as history with lifecycle SPLIT, review null and a dated correcting limitation.",
+      "successorIds": [
+        "lk-f24dde27-b2f3-485e-b04c-d259ba9330a4",
+        "lk-7e571632-d8db-4f25-a4cd-6d2e6a3ce1e9",
+        "lk-0a9adbbc-2ba6-4ad4-a32c-88bf3dcf1902"
+      ]
+    },
+    {
+      "propositionId": "lk-895cf5b9-aba4-40c2-8637-0856bfe8e188",
+      "inputSha256": "091efab9a4f65155171306f1d68b476257553e2be63add51dd7658062d112c97",
+      "outputSha256": "13960a72c0ddd53c0f0f35a083c710db2cbf6f54d712a491cef9df33d77a185c",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus a f1] Four infringements from two annex articles (art. 20 Soil Decree list, art. 21 VLAREBO list) with three different actors and triggers are combined: the client of remediation works (VLAREBO art. 103 notice; art. 104 surveyor site description), the operator of a risk installation (Soil Decree art. 122 para. 3) and the transferor of land (art. 101 para. 1). Each is independently amendable and would be modelled separately.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "proposedCorrection": "Split into at least four records (VLAREBO 103 notice by the client; VLAREBO 104 site description at the client's request at least eight days before works; Soil Decree 122 para. 3 closure report by the operator; Soil Decree 101 para. 1 soil certificate by the transferor), each with the annex article and version from 2026-04-01 and the DABM art. 16.6.6 fine range, with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Verified in annex 1, arts. 20 and 21 (version from 1 April 2026) and the underlying Soil Decree arts. 101, 122 and VLAREBO arts. 103, 104: split into lk-dfacdd51 (VLAREBO 103 notice by the client), lk-c60c9d99 (VLAREBO 104 site description), lk-742de5f8 (Soil Decree 122 § 3 closure report, DEPENDS_ON lk-69294932) and lk-da63e59a (Soil Decree 101 § 1 soil certificate, DEPENDS_ON lk-491cdf93), each with decree art. 5 and DABM art. 16.6.6 § 2.",
+          "resolutionEvidence": [
+            "p-fc76ea0e8a62b1feb2ad5083",
+            "p-1afd1036620cb13d9ec93f34",
+            "p-17ee056513ada598990056a9",
+            "p-03288790f59fac47d915894f",
+            "p-77dfa1b9752c21bcd7357a64",
+            "p-31fd4f99d7f488c72d355ecb",
+            "p-c67d27b2fb9eb0cabccc5b20"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "[Opus a f2] For VLAREBO art. 104 the duty is formulated as the sworn surveyor drawing up the description at the client's request; the title does not say whose omission the infringement is.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "In the split record, state that the surveyor acts at the request of the client of the remediation works and leave the responsible person as stated in the text.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "lk-c60c9d99 states that the surveyor acts at the request of the client and that the text does not say whose omission the infringement is.",
+          "resolutionEvidence": ["p-fc76ea0e8a62b1feb2ad5083", "p-c67d27b2fb9eb0cabccc5b20"]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "[Opus b f1] The record bundles four infringement rows from two annex 1 articles (art. 20 Soil Decree, art. 21 VLAREBO) with three different actors and triggers: client of remediation works (VLAREBO arts. 103 and 104), operator closing a risk installation (Soil Decree art. 122 § 3) and transferor of land (art. 101 § 1). Each row is independently amendable.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "proposedCorrection": "Split into one record per duty/actor: (a) VLAREBO art. 103 notice by the client, (b) VLAREBO art. 104 site description before works, (c) Soil Decree art. 122 § 3 closure report within 90 days, (d) Soil Decree art. 101 § 1 soil certificate before a transfer agreement; keep the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Same four-way split as Opus a f1.",
+          "resolutionEvidence": [
+            "p-fc76ea0e8a62b1feb2ad5083",
+            "p-1afd1036620cb13d9ec93f34",
+            "p-17ee056513ada598990056a9",
+            "p-03288790f59fac47d915894f",
+            "p-77dfa1b9752c21bcd7357a64"
+          ]
+        },
+        {
+          "id": "f4",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The annex 1, art. 21 row for VLAREBO art. 104 still says 'beëdigd landmeter', but VLAREBO art. 104 in force (Codex version 1520653, from 2025-01-23) requires a 'landmeter-expert'. The record's 'sworn surveyor' follows the stale listing wording without flagging the difference from the binding substantive rule.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State that the binding VLAREBO art. 104 (from 23 January 2025) requires a landmeter-expert and that the annex row reproduces earlier wording; record as documentation of the textual mismatch.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Verified: VLAREBO art. 104 (Codex version 1520653, from 23 January 2025) names a 'landmeter-expert' and also covers land with expected adverse effect; lk-c60c9d99 cites it as binding and records the annex row's 'beëdigd landmeter' as earlier wording (documentation only); the original carries a correcting limitation.",
+          "resolutionEvidence": ["p-c67d27b2fb9eb0cabccc5b20", "p-fc76ea0e8a62b1feb2ad5083"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fc76ea0e8a62b1feb2ad5083",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1afd1036620cb13d9ec93f34",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17ee056513ada598990056a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-31fd4f99d7f488c72d355ecb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c67d27b2fb9eb0cabccc5b20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f837685556155237967b0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03bcf20b7265bf527b3f20c2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts and corrections; the act amending VLAREBO art. 104 from 23 January 2025 (not read)"
+      ],
+      "notes": "Split into four atomic successors; original kept as history with lifecycle SPLIT, review null and a dated correcting limitation.",
+      "successorIds": [
+        "lk-dfacdd51-f2db-4213-b279-2884d5ea0b6e",
+        "lk-c60c9d99-3f03-4aa0-b3c1-4e8a8c97982f",
+        "lk-742de5f8-6081-48c4-9784-4eb157a7404d",
+        "lk-da63e59a-f230-4c7e-8498-164657e5e625"
+      ]
+    },
+    {
+      "propositionId": "lk-a2bb7b4e-175d-4858-8d07-0676d172ad9c",
+      "inputSha256": "9f74f1c3e96f37a5e33e343b5a55aced858ddbaca204f01b86b0ed88b3a4d4ea",
+      "outputSha256": "c91f2fd50100f9034da920bfdbed318286bd273ac187cd6c4e1b09e07507d157",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus a f1] The competence of Flemish restoration authorities for all art. 16.1.1 para. 1 DABM regulation is placed in conditions, but it is not a condition of the municipal competence; it is a contrast statement about other actors.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move the Flemish-authority statement to limitations or a separate record.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Verified in art. 11 § 1 (version from 2026-04-01): the second paragraph concerns the Flemish restoration authorities designated under the first paragraph and is not a condition of local competence. It is removed from the local record lk-a62ddd89 and stated in its own record lk-8f5d47bc (reviewer b's split, which this choice also satisfies).",
+          "resolutionEvidence": [
+            "p-1febfb56be7418adb21444e9",
+            "p-35b37ef3347d954bf1d65541",
+            "p-f970faef251ef533097bc7bd"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "[Opus b f1] The record defines the competence of local restoration authorities (DABM art. 16.1.3 § 1, 2°-4°, limited by annex 3) but also carries the competence of Flemish restoration authorities (decree art. 11 § 1, second para.) as a 'condition'. That is a different actor and a different rule, not a prerequisite of local competence, and the title states it as a further claim.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e4"],
+          "proposedCorrection": "Remove the Flemish restoration authorities' competence from the conditions and title and, if needed, place it in a separate record citing art. 11 § 1, first and second paras.; keep this record on the local authorities and annex 3, art. 1.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Reviewers disagreed (a: MINOR, move; b: MAJOR, split). Decided from the text: art. 11 § 1 first and second paragraphs (Flemish authorities, all DABM 16.1.1 § 1 regulation) and third paragraph with annex 3 (local authorities of DABM 16.1.3 § 1, 2°-4°) have different actors and scopes, so split into lk-a62ddd89 (local, annex 3) and lk-8f5d47bc (Flemish, with DABM 16.1.3 § 1, 1°).",
+          "resolutionEvidence": [
+            "p-1febfb56be7418adb21444e9",
+            "p-35b37ef3347d954bf1d65541",
+            "p-f970faef251ef533097bc7bd"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus b f2] The claim that Soil Decree art. 138 is the basis of the soil-materials tracing procedure is supported only by art. 139 (e13), and the limitation says art. 138 was not re-read, although art. 138 (Codex version 1540454, from 2026-03-23) is archived and § 1 states it directly.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e13"],
+          "proposedCorrection": "Cite Soil Decree art. 138 § 1 (version 1540454) directly and drop the 'not re-read' caveat.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified: Soil Decree art. 138 § 1 (Codex version 1540454, from 23 March 2026) is archived and states the basis directly; lk-a62ddd89 cites it and drops the 'not re-read' caveat.",
+          "resolutionEvidence": ["p-78c424dada467c41a117b496"]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1febfb56be7418adb21444e9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35b37ef3347d954bf1d65541",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f970faef251ef533097bc7bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78c424dada467c41a117b496",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea1a58badfaa4f98e8fc4c87",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Authentic Belgian Official Gazette texts and corrections (only Codex consolidations archived)"
+      ],
+      "notes": "Split into the local-authority record (annex 3) and the Flemish-authority record; original kept as history with lifecycle SPLIT, review null and a dated correcting limitation.",
+      "successorIds": [
+        "lk-a62ddd89-d818-42b0-be50-198f86f861dd",
+        "lk-8f5d47bc-afaf-4b8e-9f8f-54bf595a4452"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; no error or warning for the assigned records or their successors"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "detail": "exit 0"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w16/stage-imp/run-lr5-opus-w16-d428-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 33
+  }
+}

@@ -1,0 +1,730 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-b72945b5900f23e72b6e526a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w16-b729-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5d53cacf2fbde0de775ac92ea3991a8c1c8b3214",
+  "startedAt": "2026-12-16T14:04:41Z",
+  "completedAt": "2026-12-16T14:07:48Z",
+  "assigned": [
+    "lk-229f4b3e-5c85-4d95-83c0-596c519e4a51",
+    "lk-321b50e7-4590-42b1-a1cf-13bb53df0368",
+    "lk-3cafab6c-90ac-4aef-88d0-c70ead473425",
+    "lk-3d7bce21-cffd-4203-81b5-a11cd4e81e69",
+    "lk-68a804fd-da5e-4a1a-88ae-6ed31cb2199e",
+    "lk-68f85964-85b2-47c2-a1dc-4609a8572c8a",
+    "lk-a39656b6-d500-42d6-a17d-cf01b3edb331",
+    "lk-afa05220-3ab1-4013-8382-6fa8b1e06d93",
+    "lk-d3995bd6-89c7-472d-8cc4-736711bbdc88",
+    "lk-efeee4bf-ced6-49d3-9e9f-38cc3d562ee4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-229f4b3e-5c85-4d95-83c0-596c519e4a51",
+      "inputSha256": "1c032fda639979b95314f7db87fc8bbf9954f0fb7f798892fafbb8928080727b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title reads as if the recognised-company requirement covers all listed works; the second paragraph of art. 6.8.2.1 requires the recognised fire-protection company only for installation, maintenance, repair and decommissioning, not for leak checks or recovery. The action text gets this right.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Title: '...; for installation, maintenance, repair and decommissioning the technician works for a company recognised under VLAREL art. 6, 7°, c); ...'",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Section 6.8.2 is headed 'Niet-ingedeelde stationaire brandbeveiligingsapparatuur' (table of contents, ing. BVR 18 March 2016) within Part 6 (conditions for non-classified installations). The record mentions art. 4.4.8.1 as the parallel rule but does not say plainly that 6.8.2.1 covers only non-classified equipment.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add: 'Art. 6.8.2.1 sits in section 6.8.2 (non-classified stationary fire-protection equipment) of Part 6; classified equipment falls under art. 4.4.8.1.'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-361c3634d533370540abf974",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9c4db29fbf26b73d8432dc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9cfcd2b9dbb68fb6ec57196",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/573 and Commission Implementing Regulation (EU) 2015/2067 (not read for this review: the Flemish cross-references to Regulation (EU) No 517/2014 and 2015/2067 were not checked against them)",
+        "VLAREL art. 6, 2°, e)-f) and 7°, b)-c), arts. 17/1-17/2 (recognition categories not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "1c032fda639979b95314f7db87fc8bbf9954f0fb7f798892fafbb8928080727b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds technicians and companies installing or servicing stationary fire-protection equipment with F-gases or ODS in Flanders, work a construction or building-services company may do.",
+        "blind": true
+      },
+      "notes": "Wording verified against flemish-vlarem-ii-1995 and unchanged in the 2026-12-13 Codex copy; both exceptions and the one-year trainee limit are correct. The 500 W hermetic exclusion of art. 6.8.1.2 concerns refrigeration systems, not fire-protection equipment. Re-read in flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): the cited article is unchanged and still has the same start date, so the open currency limitation can be narrowed."
+    },
+    {
+      "propositionId": "lk-321b50e7-4590-42b1-a1cf-13bb53df0368",
+      "inputSha256": "f5000b194ec161dfa325a58aafe2e21e2ac7df4c41f47a7c6aa730ebdd25357e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 6.8.1.2 (p-9d383e2397d2f6602ebad21a, same wording in flemish-vlarem-ii-1995-codex-2026-12-13) makes art. 5.16.3.3 § 3, 1°-3°, and §§ 4 to 8 apply also to fixed non-classified refrigeration installations and heat pumps using F-gases or ODS (hermetic systems of 500 W or less excluded). The limitation only says non-classified installations 'fall under chapter 6.8', which a reader can take to mean this paragraph does not reach them; most installations a construction or HVAC company services are non-classified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "In the scope limitation, state that art. 6.8.1.2, fourth paragraph, extends this paragraph to fixed non-classified installations with F-gases or ODS (hermetic systems of 500 W or less excluded), citing p-9d383e2397d2f6602ebad21a.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "§ 3, 1° (competent technicians) and 2° (maintenance, examination, leak repair and register) could be amended separately; kept together as one maintenance paragraph with the same operator, which is an acceptable justified non-split, but the justification should be recorded.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Add a note justifying the non-split, or split 1° from 2°-3°."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e16bd475214ec7e16606597",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96c670cf8f08b43a3ea7fe58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da4e59eb4615ddfcd60b4639",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6be92769453c9643f4fb0e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f587e773f780f5c9fe9d66f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3480a381e2960978446f584",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f5000b194ec161dfa325a58aafe2e21e2ac7df4c41f47a7c6aa730ebdd25357e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to operators of classified refrigeration installations and heat pumps and, through art. 6.8.1.2, to fixed non-classified F-gas/ODS installations that building-services contractors install and maintain.",
+        "blind": true
+      },
+      "notes": "Quotes match § 3, 1°-3°; § 3, 4° (airco inspection) correctly left out. Re-read in flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): the cited article is unchanged and still has the same start date, so the open currency limitation can be narrowed."
+    },
+    {
+      "propositionId": "lk-3cafab6c-90ac-4aef-88d0-c70ead473425",
+      "inputSha256": "61812607c602c555b92984d819531a5ccc1cf73c6a6cd66e87b35563cd30e854",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 6.8.1.2 (p-9d383e2397d2f6602ebad21a, same wording in flemish-vlarem-ii-1995-codex-2026-12-13) makes art. 5.16.3.3 § 3, 1°-3°, and §§ 4 to 8 apply also to fixed non-classified refrigeration installations and heat pumps using F-gases or ODS (hermetic systems of 500 W or less excluded). The limitation only says non-classified installations 'fall under chapter 6.8', which a reader can take to mean this paragraph does not reach them; most installations a construction or HVAC company services are non-classified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "In the scope limitation, state that art. 6.8.1.2, fourth paragraph, extends this paragraph to fixed non-classified installations with F-gases or ODS (hermetic systems of 500 W or less excluded), citing p-9d383e2397d2f6602ebad21a.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96c670cf8f08b43a3ea7fe58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da4e59eb4615ddfcd60b4639",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-407d00c046de4acd9048f66a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "61812607c602c555b92984d819531a5ccc1cf73c6a6cd66e87b35563cd30e854",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant when a contractor decommissions or repairs refrigeration installations or heat pumps during renovation or demolition in Flanders.",
+        "blind": true
+      },
+      "notes": "§ 4 quoted exactly; one-month removal and recovery by competent technicians correct. Re-read in flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): the cited article is unchanged and still has the same start date, so the open currency limitation can be narrowed."
+    },
+    {
+      "propositionId": "lk-3d7bce21-cffd-4203-81b5-a11cd4e81e69",
+      "inputSha256": "6dad3452c64540350d7e24cc385c0e3c2a25183ba4b8fdbb6148398e42a1c898",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 6.8.1.2, first paragraph, second sentence (p-9d383e2397d2f6602ebad21a, from 26 November 2022) states that the provisions of this chapter do not apply to hermetically sealed refrigeration systems with an installed motive power of 500 W or less. That exclusion takes such systems out of the art. 6.8.1.1 recognition requirement, but the record lists no such exclusion and its title presents the requirement as covering all stationary installations and heat pumps.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add evidence from p-9d383e2397d2f6602ebad21a ('De bepalingen van dit hoofdstuk zijn niet van toepassing op hermetisch gesloten koelsystemen met een geïnstalleerde drijfkracht van 500 W of minder.') and an exception: 'Chapter 6.8 does not apply to hermetically sealed refrigeration systems with an installed motive power of 500 W or less (art. 6.8.1.2); EU certification rules may still apply.'",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Section 6.8.1 is headed 'Niet-ingedeelde stationaire koelinstallaties en warmtepompen' (Part 6, non-classified installations). The record does not say that it covers only non-classified installations; classified ones fall under art. 5.16.3.3, § 1bis, with the same wording.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in the title or a limitation that art. 6.8.1.1 applies to non-classified installations and that art. 5.16.3.3, § 1bis, is the parallel rule for classified installations.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "The third exception joins two independent exceptions (art. 3(3) of 2015/2067 and manufacturer's sites) in one item.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Give each exception its own item."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-81b6bad31d0cf4cf49f9650f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47b41c6dcc4cef7f7b796aea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/573 and Commission Implementing Regulation (EU) 2015/2067 (not read for this review: the Flemish cross-references to Regulation (EU) No 517/2014 and 2015/2067 were not checked against them)",
+        "VLAREL art. 6, 2°, e)-f) and 7°, b)-c), arts. 17/1-17/2 (recognition categories not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "6dad3452c64540350d7e24cc385c0e3c2a25183ba4b8fdbb6148398e42a1c898",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds HVAC, heat-pump and refrigeration installers working on non-classified stationary installations in Flanders, a common building-services activity.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 6.8.1.1 (unchanged in the 2026-12-13 copy); the trainee limit is two years. Blocking point: the 500 W hermetic chapter exclusion of art. 6.8.1.2 is missing."
+    },
+    {
+      "propositionId": "lk-68a804fd-da5e-4a1a-88ae-6ed31cb2199e",
+      "inputSha256": "0716c0041fca43823573cbb7ec887d6083b2b06744b2cf4c8449c50526da5771",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins two rules with different actors and triggers: (a) the operator of a WEEE treatment installation must adequately remove and treat ODS and high-GWP (>15) gases from equipment (first paragraph), and (b) recovery of F-gases or ODS from stationary refrigeration installations is reserved for recognised certified refrigeration technicians, with four exceptions (third to seventh paragraphs). The actor names only the recovering person while the action also carries the operator's removal duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e7"],
+          "proposedCorrection": "Split into (1) the operator's removal and treatment duty (paragraph 1, with the reference to Regulation (EC) No 1005/2009 for ODS treatment, and possibly the closed degassing rule for insulation of paragraph 2) and (2) the technician-recognition rule for recovery with its four exceptions; keep both within the scope of subsection 5.2.2.5bis (installations for storing and treating WEEE).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Paragraph 1, second sentence (ODS treated under Regulation (EC) No 1005/2009) and paragraph 2 (insulation degassed with a closed system in a licensed installation) are not mentioned and not excluded in a note.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention or explicitly exclude them in the operator-duty successor.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e1bce604a095c9d9da21b6d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16c9e0023593f4500d38f76d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c8b3578ede7a198e7bdfb3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc0441e31a57ebdf7cfb59b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc02c977cf5ad294cfc2ca20",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/573 and Commission Implementing Regulation (EU) 2015/2067 (not read for this review: the Flemish cross-references to Regulation (EU) No 517/2014 and 2015/2067 were not checked against them)",
+        "VLAREL art. 6, 2°, e)-f) and 7°, b)-c), arts. 17/1-17/2 (recognition categories not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "0716c0041fca43823573cbb7ec887d6083b2b06744b2cf4c8449c50526da5771",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The article binds classified installations that store and treat waste electrical and electronic equipment (subsection 5.2.2.5bis), not a construction company's site work.",
+        "blind": true
+      },
+      "notes": "Quotes and exceptions match art. 5.2.2.5bis.2 (version from 1 October 2019, unchanged in the 2026-12-13 copy)."
+    },
+    {
+      "propositionId": "lk-68f85964-85b2-47c2-a1dc-4609a8572c8a",
+      "inputSha256": "00514b6eab804165a44aaa869ae4c03811645b3846b826be3fc64c94510b181b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "§ 6 holds several independently triggered duties with their own deadlines and addressees: the 5 % annual leak-loss cap and its logbook entry after each refill; tracing and sealing a leak within 14 days with refill only after repair and a check, and a new check within a month; decommissioning within 12 months plus notification within 14 days after two consecutive years above 10 %; and the separate notification within 14 days when leak loss exceeds 100 % for installations above 30 kg (put under 'conditions').",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6", "e8"],
+          "proposedCorrection": "Split into (1) leak-loss cap and logbook entry, (2) leak repair within 14 days, refill and follow-up check, (3) decommissioning and notification after two years above 10 % with the derogation and extension, (4) notification above 100 % for installations over 30 kg; each keeps the § 5 scope and exclusion.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "§ 6, third paragraph, also lets the replacement period exceed twelve months for reasons of technical complexity, to be kept as short as possible, with any extension approved by the enforcement division; the record does not mention it.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add the technical-complexity extension to the decommissioning successor.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 6.8.1.2 (p-9d383e2397d2f6602ebad21a, same wording in flemish-vlarem-ii-1995-codex-2026-12-13) makes art. 5.16.3.3 § 3, 1°-3°, and §§ 4 to 8 apply also to fixed non-classified refrigeration installations and heat pumps using F-gases or ODS (hermetic systems of 500 W or less excluded). The limitation only says non-classified installations 'fall under chapter 6.8', which a reader can take to mean this paragraph does not reach them; most installations a construction or HVAC company services are non-classified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "In the scope limitation, state that art. 6.8.1.2, fourth paragraph, extends this paragraph to fixed non-classified installations with F-gases or ODS (hermetic systems of 500 W or less excluded), citing p-9d383e2397d2f6602ebad21a.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da4e59eb4615ddfcd60b4639",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-407d00c046de4acd9048f66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4a8094789e5e467549ffc86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f1af8e59357e6c27df43349",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/573 and Commission Implementing Regulation (EU) 2015/2067 (not read for this review: the Flemish cross-references to Regulation (EU) No 517/2014 and 2015/2067 were not checked against them)"
+      ],
+      "attestation": {
+        "propositionSha256": "00514b6eab804165a44aaa869ae4c03811645b3846b826be3fc64c94510b181b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds operators of classified and, through art. 6.8.1.2, non-classified refrigeration installations and heat pumps above the § 5 thresholds, which construction firms may operate or service.",
+        "blind": true
+      },
+      "notes": "Thresholds, percentages and deadlines match §§ 5-6 exactly. Re-read in flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): the cited article is unchanged and still has the same start date, so the open currency limitation can be narrowed."
+    },
+    {
+      "propositionId": "lk-a39656b6-d500-42d6-a17d-cf01b3edb331",
+      "inputSha256": "d514c48c92da02fc23b43538fcb1224e4d20cfe1eef9b6e0b5e6e24d70ea3b68",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/evidence/0/versionEnd",
+          "explanation": "The cited version of art. 1.1.2 ends on 10 December 2026. The successor versions are archived: flemish-vlarem-ii-art-1-1-2-2026-12-11, flemish-vlarem-ii-art-1-1-2-2026-12-12 and flemish-vlarem-ii-1995-codex-2026-12-13 (art. 1.1.2 from 12 December 2026). In all three, the F-gas definitions block is word for word the same, so the limitation that the later version 'was not read' can be replaced by a confirmed reading.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Re-point the evidence to the 2026-12-13 Codex copy (art. 1.1.2 from 12 December 2026), or add it as further evidence, and update the limitation.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title lists section 4.4.8 and chapters 5.15, 5.16 and 6.8 but leaves out chapter 5.2 (art. 5.2.2.5.2, § 9), which the heading also names.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add chapter 5.2 (art. 5.2.2.5.2, § 9) to the list in the title."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a30d9fa6b37e3d2e557c4bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48da6d7684e6d9148a1ac489",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1d26ed08da7f0a08e7467395",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c182050bb3640efd971fe15b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-228c51de6098f1e0fd848cdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aedfe179f8a73d4d1123c944",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/573 and Commission Implementing Regulation (EU) 2015/2067 (not read for this review: the Flemish cross-references to Regulation (EU) No 517/2014 and 2015/2067 were not checked against them)"
+      ],
+      "attestation": {
+        "propositionSha256": "d514c48c92da02fc23b43538fcb1224e4d20cfe1eef9b6e0b5e6e24d70ea3b68",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The definitions set the scope of the recognised-technician rules that bind HVAC and refrigeration installers in Flanders.",
+        "blind": true
+      },
+      "notes": "Definitions 1° to 6° quoted exactly; leaving out definitions 7° to 10° is acceptable."
+    },
+    {
+      "propositionId": "lk-afa05220-3ab1-4013-8382-6fa8b1e06d93",
+      "inputSha256": "0d250e53b7de48708eaf0f4295c9248faec8fce738ebc694ac40bbf3f94e3939",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 6.8.1.2, second paragraph, sets the same CFC and halon prohibition for fixed non-classified installations, and chapter 6.8 excludes hermetic systems of 500 W or less. The limitation's reference to chapter 6.8 is adequate, but it could cite art. 6.8.1.2 directly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Cite art. 6.8.1.2, second paragraph (lk-14e59202), as the parallel prohibition for non-classified installations.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e42692225315c930593290ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0d250e53b7de48708eaf0f4295c9248faec8fce738ebc694ac40bbf3f94e3939",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to contractors handling refrigeration installations and heat pumps in Flanders; the prohibition binds anyone using or holding CFCs or halons for them.",
+        "blind": true
+      },
+      "notes": "§ 1 quoted exactly, with the 500 W hermetic exception. Re-read in flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): the cited article is unchanged and still has the same start date, so the open currency limitation can be narrowed."
+    },
+    {
+      "propositionId": "lk-d3995bd6-89c7-472d-8cc4-736711bbdc88",
+      "inputSha256": "e28b93b0722db022988858f36c57518b799a444c1b5935b35965cb686aef6b41",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins § 7 (method and recording of a leak-tightness check when a leak is suspected during the EU-mandated checks, done by the technician) with three separate § 8 documentation duties that have different actors: the operator's instruction card (1°), the manager's (beheerder) installation logbook (2°), and the operator's documents (invoices and logbook) kept for the supervising official (3°). These are distinct actors and independently amendable requirements.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e5", "e6", "e8"],
+          "proposedCorrection": "Split into (1) § 7 leak-check method and logbook entry, (2) § 8, 1° instruction card with its contents, (3) § 8, 2° installation logbook with items a)-j), (4) § 8, 3° documents kept for the supervising official; each keeps the § 5 scope and hermetic exclusion.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "§ 8, 1°, requires the instruction card to give the installer's and maintenance service's contacts, the charge in metric units and in tonnes CO2-equivalent for F-gases, refrigerant type, maximum working pressures, and start-up, shutdown and emergency instructions; it also requires use of recycled or reclaimed F-gases to be logged with the name and address of the company that recycled or reclaimed them. None of this content is captured.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Capture the instruction-card contents in the § 8, 1° successor.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "Art. 6.8.1.2 (p-9d383e2397d2f6602ebad21a, same wording in flemish-vlarem-ii-1995-codex-2026-12-13) makes art. 5.16.3.3 § 3, 1°-3°, and §§ 4 to 8 apply also to fixed non-classified refrigeration installations and heat pumps using F-gases or ODS (hermetic systems of 500 W or less excluded). The limitation only says non-classified installations 'fall under chapter 6.8', which a reader can take to mean this paragraph does not reach them; most installations a construction or HVAC company services are non-classified.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11"],
+          "proposedCorrection": "In the scope limitation, state that art. 6.8.1.2, fourth paragraph, extends this paragraph to fixed non-classified installations with F-gases or ODS (hermetic systems of 500 W or less excluded), citing p-9d383e2397d2f6602ebad21a.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4a8094789e5e467549ffc86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f1af8e59357e6c27df43349",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c1ca820e9c3a8c1585974f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f660237f78ba9688a5e91eb8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd93079f4308aeb744242792",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da4e59eb4615ddfcd60b4639",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-407d00c046de4acd9048f66a",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/573 and Commission Implementing Regulation (EU) 2015/2067 (not read for this review: the Flemish cross-references to Regulation (EU) No 517/2014 and 2015/2067 were not checked against them)"
+      ],
+      "attestation": {
+        "propositionSha256": "e28b93b0722db022988858f36c57518b799a444c1b5935b35965cb686aef6b41",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds operators and managers of refrigeration installations and heat pumps above the § 5 thresholds (classified and, through art. 6.8.1.2, non-classified), and the technicians checking them.",
+        "blind": true
+      },
+      "notes": "Quotes match §§ 5, 7 and 8. The trigger of the § 7 method (a suspected leak during the EU checks) is stated correctly. Re-read in flemish-vlarem-ii-1995-codex-2026-12-13 (versions in force on 13 December 2026): the cited article is unchanged and still has the same start date, so the open currency limitation can be narrowed."
+    },
+    {
+      "propositionId": "lk-efeee4bf-ced6-49d3-9e9f-38cc3d562ee4",
+      "inputSha256": "a3fb91a45053b8f440ff75b50e4d7e438d84a5fec3d81d2dbcf52f0d8a124988",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Section 6.8.3 is headed 'Niet-ingedeelde elektrische schakelinrichtingen' (Part 6, non-classified installations); classified switchgear falls under the parallel art. 4.4.8.2. The record does not state that it covers only non-classified switchgear.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation: art. 6.8.3.1 applies to non-classified switchgear; art. 4.4.8.2 is the parallel rule for classified installations.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The e2 quote and the exception stop before the trainee exemption's end condition (it lapses when the person obtains recognition) and the duty to show proof of enrolment on request; the record also does not say whether the exemption is limited to F-gases (here all switchgear in scope contains F-gases).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Extend e2 and the exception: the exemption lapses on recognition, and proof of enrolment is shown to the supervising authority on request.",
+          "rootCause": "EXTRACTION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9c4db29fbf26b73d8432dc2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a9cfcd2b9dbb68fb6ec57196",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d8a44666367ee5cf66ec5cf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/573 and Commission Implementing Regulation (EU) 2015/2067 (not read for this review: the Flemish cross-references to Regulation (EU) No 517/2014 and 2015/2067 were not checked against them)",
+        "VLAREL art. 6, 2°, g), and art. 17/3 (switchgear technician recognition not read in this review)"
+      ],
+      "attestation": {
+        "propositionSha256": "a3fb91a45053b8f440ff75b50e4d7e438d84a5fec3d81d2dbcf52f0d8a124988",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds electrical contractors installing, maintaining or decommissioning switchgear containing F-gases (for example medium-voltage cabins) in Flanders.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 6.8.3.1 (from 5 September 2016, unchanged in the 2026-12-13 Codex copy); the 1 July 2017 transitional exemption is correctly marked historical; the SF6 example is correctly flagged as interpretation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.7,
+      "detail": "run once by the orchestrator at 5d53cacf2fbde0de775ac92ea3991a8c1c8b3214 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.3,
+      "detail": "run once by the orchestrator at 5d53cacf2fbde0de775ac92ea3991a8c1c8b3214 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}
