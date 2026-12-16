@@ -86,7 +86,16 @@ def load_contract(root):
 def index_passages(root, snapshot_bindings=None):
     """Keep the existing source lookup; retain exact rows only for requested legacy epoch evidence."""
     out = {}
-    for path in sorted((pathlib.Path(root) / "docs/legal-knowledge/generated/passages").glob("*.jsonl")):
+    generated = pathlib.Path(root) / "docs/legal-knowledge/generated"
+    sources = {}
+    if snapshot_bindings:
+        # ADR 0057: per-source rows omit source, sourceSha256, authority and status;
+        # readers restore them from sources.jsonl (the file name gives the source).
+        for line in (generated / "sources.jsonl").read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                src = json.loads(line)
+                sources[src["id"]] = src
+    for path in sorted((generated / "passages").glob("*.jsonl")):
         for line in path.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 row = json.loads(line)
@@ -94,7 +103,11 @@ def index_passages(root, snapshot_bindings=None):
                 require(pid not in out or out[pid] == path.stem, f"ambiguous passage {pid}")
                 out[pid] = path.stem
                 if snapshot_bindings is not None and pid in snapshot_bindings:
-                    require(row.get("source") == path.stem, f"passage source mismatch {pid}")
+                    require(row.get("source", path.stem) == path.stem, f"passage source mismatch {pid}")
+                    src = sources.get(path.stem)
+                    require(src is not None, f"passage source not registered {pid}")
+                    row = {**row, "source": path.stem, "sourceSha256": src.get("sha256"),
+                           "authority": src.get("authority"), "status": src.get("status")}
                     prior = snapshot_bindings[pid]
                     require(prior is None or prior == row, f"ambiguous snapshot binding {pid}")
                     snapshot_bindings[pid] = row
