@@ -122,10 +122,12 @@ def dispatch_mode(env, changed=None):
         route_reason("EXPLICIT_FULL" if env.get("CI_FULL", "").lower() == "true" else "DISPATCH_MAIN_OR_NON_BRANCH")
         return "full"
     if not re.fullmatch(r"[0-9a-f]{40}", sha) or git("rev-parse", "HEAD").decode().strip() != sha:
+        route_reason("DISPATCH_HEAD_MISMATCH")
         return "full"
     main = git("rev-parse", "--verify", "origin/main^{commit}").decode().strip()
     base = git("merge-base", main, "HEAD").decode().strip()
     if not re.fullmatch(r"[0-9a-f]{40}", base):
+        route_reason("DISPATCH_BASE_UNVERIFIED")
         return "full"
     if base != main:
         print(f"Branch is behind main; classifying its own changes since merge base {base[:12]}", file=sys.stderr)
@@ -145,10 +147,13 @@ def diff_mode(base, changed=None):
         fields = records[i].split()
         # Symlinks, submodules, executable or other unusual modes require full CI.
         if len(fields) != 5 or fields[0] not in (b":100644", b":000000"):
+            route_reason("UNSUPPORTED_OLD_MODE", path=records[i + 1].decode("utf-8", errors="replace")[:240])
             return "full"
         if fields[1] not in (b"100644", b"000000"):
+            route_reason("UNSUPPORTED_NEW_MODE", path=records[i + 1].decode("utf-8", errors="replace")[:240])
             return "full"
         if fields[4] not in (b"A", b"D", b"M"):
+            route_reason("UNSUPPORTED_DIFF_STATUS")
             return "full"
         path = records[i + 1].decode("utf-8")
         paths.append(path)
@@ -203,8 +208,11 @@ def main():
     line = "CI routing v1: " + json.dumps(data, sort_keys=True, ensure_ascii=True)
     print(line, flush=True)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
-        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
-            summary.write("\n" + line.replace("<", "&lt;").replace(">", "&gt;") + "\n")
+        try:
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                summary.write("\n" + line.replace("<", "&lt;").replace(">", "&gt;") + "\n")
+        except OSError:
+            print("CI routing summary unavailable; log retained", file=sys.stderr)
     print(f"CI mode: {mode}")
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
         output.write(f"mode={mode}\nformat_paths={manifest}\nformat_head={head}\n")

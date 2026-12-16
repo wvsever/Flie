@@ -105,7 +105,7 @@ class BatchTests(unittest.TestCase):
             batch.merge_text(original, [original + "a\n", original + "b\n"])
 
     def test_shared_path_coalescing_is_narrow(self):
-        q = SimpleNamespace()
+        q = SimpleNamespace(notice=Mock())
         changes = [{"path": "docs/texts-to-download.md", "mode": "100644", "type": "blob", "sha": sha}
                    for sha in (A, B)]
         with patch.object(batch, "tree_of", return_value=BASE), \
@@ -116,13 +116,21 @@ class BatchTests(unittest.TestCase):
         with self.assertRaises(batch.Ineligible):
             batch.coalesce_changes(q, BASE, [dict(c, path="docs/legal-sources.md") for c in changes], {})
 
+    def test_diagnostics_distinguish_admission_reasons(self):
+        self.assertEqual(batch.admission_reason(batch.Ineligible("source CI is not green")), "SOURCE_CI_NOT_GREEN")
+        self.assertEqual(batch.admission_reason(batch.Ineligible("source PR paths overlap")), "PATH_OVERLAP")
+        self.assertEqual(batch.admission_reason(batch.Ineligible("unexpected detail")), "OTHER_INELIGIBLE")
+        q = SimpleNamespace(notice=Mock())
+        batch.batch_diagnostic(q, "rejected", pr=42, reason="PATH_OVERLAP")
+        self.assertIn('"reason": "PATH_OVERLAP"', q.notice.call_args.args[0])
+
     def test_path_collisions(self):
         self.assertTrue(batch.paths_overlap("docs/a.md", "docs/a.md"))
         self.assertTrue(batch.paths_overlap("docs/a.md", "docs/a.md/sub.md"))
         self.assertFalse(batch.paths_overlap("docs/a.md", "docs/ab.md"))
 
     def fixture(self, path="docs/a.md", status="modified", behind=1, ref="research/a"):
-        q = SimpleNamespace(ci_state=Mock(return_value="success"), ci_runs=Mock(return_value=[]),
+        q = SimpleNamespace(notice=Mock(), ci_state=Mock(return_value="success"), ci_runs=Mock(return_value=[]),
                             unresolved_threads=Mock(return_value=0), owner_merge_allowed=Mock(return_value=True),
                             pages=Mock(return_value=[]), publication_id=lambda r: r.startswith("legal-factory/"))
         q.api = Mock(return_value={"ahead_by": 1, "behind_by": behind,
@@ -172,7 +180,7 @@ class BatchTests(unittest.TestCase):
 
     def test_missing_group_ci_dispatch_is_bounded(self):
         q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}),
-                            ci_state=Mock(return_value="missing"), sleep=Mock())
+                            ci_state=Mock(return_value="missing"), sleep=Mock(), notice=Mock())
         with self.assertRaises(batch._recovery.InfrastructureFailure):
             batch.group_ci(q, source(), "ci.yml")
         writes = [call for call in q.api.call_args_list if call.args[0] == "POST"]
@@ -356,7 +364,7 @@ class BatchTests(unittest.TestCase):
                             ci_state=Mock(return_value="failed"),
                             latest_run=Mock(return_value={"id": 99, "run_attempt": 1}),
                             run_failure=Mock(return_value=("infrastructure", "runner lost")),
-                            INFRA_RETRIES=2)
+                            INFRA_RETRIES=2, notice=Mock())
         self.assertEqual(batch.group_ci(q, source(), "ci.yml"), "busy")
         q.api.assert_any_call("POST", "/actions/runs/99/rerun-failed-jobs")
         q.api.reset_mock()

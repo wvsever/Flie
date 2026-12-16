@@ -343,6 +343,7 @@ def summarize(prs, timelines, runs, logs, start, end, snapshot=False,
     fallback_candidates, actual_fallbacks, capacities, pending = set(), set(), {}, {}
     workers = []
     batch_events, unique_rejections = collections.Counter(), set()
+    batch_examples = []
     for r in in_window:
         observation = logs.get((r["id"], r.get("run_attempt") or 1))
         if observation is None:
@@ -352,6 +353,8 @@ def summarize(prs, timelines, runs, logs, start, end, snapshot=False,
             kind, reason = event.get("event"), event.get("reason")
             if isinstance(kind, str) and re.fullmatch(r"[a-z_]{1,40}", kind):
                 batch_events[kind] += 1
+                if len(batch_examples) < 100 and kind != "validation":
+                    batch_examples.append(dict(event, runId=r["id"], attempt=r.get("run_attempt") or 1))
             if (kind == "rejected" and type(event.get("pr")) is int and isinstance(reason, str)
                     and re.fullmatch(r"[A-Z0-9_]{1,60}", reason)):
                 unique_rejections.add((event["pr"], str(event.get("head")), str(event.get("base")), reason))
@@ -393,6 +396,7 @@ def summarize(prs, timelines, runs, logs, start, end, snapshot=False,
         "observedFallbackCoverage": len(fallback | inferred_fallback),
         "admissionRejectionObservations": dict(sorted(reasons.items())),
         "batchDiagnosticEvents": dict(sorted(batch_events.items())),
+        "batchDiagnosticExamples": batch_examples,
         "uniqueBatchRejections": dict(collections.Counter(reason for _, _, _, reason in unique_rejections)),
         "admissionRejectionLogSamples": sum((r["id"], r.get("run_attempt") or 1) in logs for r in in_window),
         "unattributedQueuedMerges": sum(kind == "unattributed" for _, _, kind, _ in queued.values()),
@@ -616,7 +620,8 @@ class Collector:
                 jobs, complete = self.pages(f"/actions/runs/{run['id']}/attempts/{attempt}/jobs", "jobs")
                 if not complete:
                     continue
-                sample = {"routing": [], "reuse": []}
+                sample = {"runId": run["id"], "attempt": attempt, "headBranch": run.get("head_branch"),
+                          "headSha": run.get("head_sha"), "routing": [], "reuse": []}
                 for job in jobs:
                     name = job.get("name", "")
                     if job.get("conclusion") == "skipped" or not (name == "Classify changes and check documentation"
@@ -639,6 +644,9 @@ class Collector:
                 if sample["routing"] or sample["reuse"]:
                     samples.append(sample)
             window["ciDiagnostics"] = ci_diagnostics(samples)
+            # Keep bounded identifiers, reason codes and component hashes for investigation.
+            # Compare only observed component fingerprints, not presumed equivalent trees.
+            window["ciDiagnosticSamples"] = samples
             window["validationCacheReuseRate"] = window["ciDiagnostics"]["reuseRate"]
         return {"schemaVersion": 1, "units": "seconds unless otherwise stated",
                 "current": current, "previous": previous,

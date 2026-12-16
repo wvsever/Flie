@@ -218,8 +218,11 @@ def reuse_diagnostic(suite, reason, current=None, **details):
     line = "CI reuse diagnostic v1: " + json.dumps(data, sort_keys=True)
     print(line, flush=True)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
-        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
-            summary.write("\n" + line + "\n")
+        try:
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                summary.write("\n" + line + "\n")
+        except OSError:
+            print("CI reuse summary unavailable; log retained", flush=True)
 
 
 def lookup(suite, current):
