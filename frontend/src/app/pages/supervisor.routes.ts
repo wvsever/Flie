@@ -14,6 +14,12 @@ export const SUPERVISOR_ROUTES: Routes = [
     path: 'sites/:id/diary',
     loadComponent: () => import('./site-diary').then((m) => m.SiteDiary),
   },
+  // Economic unemployment per worker (BC42 Part B, ADR 0064), linked from Hours and the Plan page.
+  {
+    path: 'economic-unemployment',
+    loadComponent: () =>
+      import('./economic-unemployment-days').then((m) => m.EconomicUnemploymentDays),
+  },
   {
     path: 'obligations',
     loadComponent: () => import('./obligations').then((m) => m.Obligations),

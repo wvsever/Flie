@@ -1,0 +1,645 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-afbb985c039f28c8f96ddcf3",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w11-afbb-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f538009c4e301947002cd5370e73286a9f33bfd7",
+  "startedAt": "2026-12-16T06:02:00Z",
+  "completedAt": "2026-12-16T06:04:32Z",
+  "assigned": [
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000a",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000b",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000c",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000d",
+    "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000e",
+    "lk-1ac95ab0-3718-4d58-bb38-5cc458277d23",
+    "lk-1bcf66ef-c71f-4fa9-8a18-e949c67e63a6",
+    "lk-28ae2a09-0bc4-4a68-a529-b91cfe68cf72",
+    "lk-33da59a3-4f82-48a5-b687-7b995771d11a",
+    "lk-52cd32c1-1b78-43c0-883a-25304730da88"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000a",
+      "inputSha256": "11f8f93f7da04432039b17947e43f5165e0bf5469f7e65d5d2811157a3a4f600",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states an unconditional duty for any 'industrial building' with empty conditions. Annex 6 point 1.2.1 limits the annex to industrial buildings to be erected and extensions for which the building application is filed from 15 August 2009, point 1.2.2 excludes single-storey industrial buildings of at most 100 m2, installations outside buildings and certain non-industrial parts, and art. 1 excludes existing buildings. The generic limitation ('confirm permit date, exclusions') does not bound the claim; title and actor suggest blanket applicability (SELF_CONTAINED probe).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: industrial building (annex 1 definition, not archived) or extension that becomes one, building application filed from 15 August 2009 (annex 6 point 1.2.1; art. 1); add exceptions from point 1.2.2; cite the scope passage p-0c0fb7880965a83132f48876/p-fcc659e703cd72986f0939b7 and add a DEPENDS_ON edge to lk-b92c750e-51e4-4a87-b6ca-0e319a720010 (Annex 6 application date and scope) with its digest bound.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "\"Bouwheer\" is the client/principal commissioning the works, not necessarily the building owner; for construction companies the contractor/client distinction matters.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Translate as \"client (bouwheer)\".",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c512336d42681b83131b97",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annex 1 Terminologie (not reproduced in the archived consolidation; definition of industriegebouw, B.St. 26-04-1995 and amendments)",
+        "fire-safety-royal-decree-1994 annex 6 tables 1a-6 (images not reproduced, B.St. 15-07-2009)",
+        "Royal decree of 20 May 2022 amending the basic standards (own entry-into-force and transitional articles not archived separately)"
+      ],
+      "attestation": {
+        "propositionSha256": "11f8f93f7da04432039b17947e43f5165e0bf5469f7e65d5d2811157a3a4f600",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Basic fire-safety design and execution rule for new Belgian buildings that a construction company builds or installs; applicability to a given project depends on annex scope and permit date.",
+        "blind": true
+      },
+      "notes": "Quotes verified in annex 6 point 2; default class C fallback is part of the same determination rule (justified non-split)."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000b",
+      "inputSha256": "16ef343d47ec467640b9b006d9667529aacd969417493bfb6c4f73ad6b0a8352",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states an unconditional duty for any 'industrial building' with empty conditions. Annex 6 point 1.2.1 limits the annex to industrial buildings to be erected and extensions for which the building application is filed from 15 August 2009, point 1.2.2 excludes single-storey industrial buildings of at most 100 m2, installations outside buildings and certain non-industrial parts, and art. 1 excludes existing buildings. The generic limitation ('confirm permit date, exclusions') does not bound the claim; title and actor suggest blanket applicability (SELF_CONTAINED probe).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add conditions: industrial building (annex 1 definition, not archived) or extension that becomes one, building application filed from 15 August 2009 (annex 6 point 1.2.1; art. 1); add exceptions from point 1.2.2; cite the scope passage p-0c0fb7880965a83132f48876/p-fcc659e703cd72986f0939b7 and add a DEPENDS_ON edge to lk-b92c750e-51e4-4a87-b6ca-0e319a720010 (Annex 6 application date and scope) with its digest bound.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor text names the object (building with a general automatic extinguishing system), not a duty-holder; the text is passive and names none. The trigger belongs in conditions and timing intervals in timing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Set actor to \"duty-holder not stated\", move the general automatic extinguishing installation to conditions and the commissioning/annual/six-monthly intervals to timing.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35038b3a021f7d4a09a86547",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba7d4ae9cd7edc03748bf8ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annex 1 Terminologie (not reproduced in the archived consolidation; definition of industriegebouw, B.St. 26-04-1995 and amendments)",
+        "fire-safety-royal-decree-1994 annex 6 tables 1a-6 (images not reproduced, B.St. 15-07-2009)",
+        "Royal decree of 20 May 2022 amending the basic standards (own entry-into-force and transitional articles not archived separately)"
+      ],
+      "attestation": {
+        "propositionSha256": "16ef343d47ec467640b9b006d9667529aacd969417493bfb6c4f73ad6b0a8352",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Basic fire-safety design and execution rule for new Belgian buildings that a construction company builds or installs; applicability to a given project depends on annex scope and permit date.",
+        "blind": true
+      },
+      "notes": "Point 5.4 2 verified: commissioning then yearly, sprinklers six-monthly, accredited body."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000c",
+      "inputSha256": "8152021d6145a28f89c01aebd4ebcf8fb11a48bfbb369b2091dd37cdaa16d5fb",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states an unconditional duty for any 'industrial building' with empty conditions. Annex 6 point 1.2.1 limits the annex to industrial buildings to be erected and extensions for which the building application is filed from 15 August 2009, point 1.2.2 excludes single-storey industrial buildings of at most 100 m2, installations outside buildings and certain non-industrial parts, and art. 1 excludes existing buildings. The generic limitation ('confirm permit date, exclusions') does not bound the claim; title and actor suggest blanket applicability (SELF_CONTAINED probe).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: industrial building (annex 1 definition, not archived) or extension that becomes one, building application filed from 15 August 2009 (annex 6 point 1.2.1; art. 1); add exceptions from point 1.2.2; cite the scope passage p-0c0fb7880965a83132f48876/p-fcc659e703cd72986f0939b7 and add a DEPENDS_ON edge to lk-b92c750e-51e4-4a87-b6ca-0e319a720010 (Annex 6 application date and scope) with its digest bound.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Point 5.5 is passive and names no duty-holder; \"fire safety operator\" is inferred.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Use \"duty-holder not stated (industrial building)\".",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35038b3a021f7d4a09a86547",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ba7d4ae9cd7edc03748bf8ee",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annex 1 Terminologie (not reproduced in the archived consolidation; definition of industriegebouw, B.St. 26-04-1995 and amendments)",
+        "fire-safety-royal-decree-1994 annex 6 tables 1a-6 (images not reproduced, B.St. 15-07-2009)",
+        "Royal decree of 20 May 2022 amending the basic standards (own entry-into-force and transitional articles not archived separately)"
+      ],
+      "attestation": {
+        "propositionSha256": "8152021d6145a28f89c01aebd4ebcf8fb11a48bfbb369b2091dd37cdaa16d5fb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Basic fire-safety design and execution rule for new Belgian buildings that a construction company builds or installs; applicability to a given project depends on annex scope and permit date.",
+        "blind": true
+      },
+      "notes": "Point 5.5 verified; monitoring is the means of the reporting duty ('Daartoe'), justified non-split."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000d",
+      "inputSha256": "6510b180221fec6917926f36f392bc32ef672816a18167fe50a1012279fb56d3",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states an unconditional duty for any 'industrial building' with empty conditions. Annex 6 point 1.2.1 limits the annex to industrial buildings to be erected and extensions for which the building application is filed from 15 August 2009, point 1.2.2 excludes single-storey industrial buildings of at most 100 m2, installations outside buildings and certain non-industrial parts, and art. 1 excludes existing buildings. The generic limitation ('confirm permit date, exclusions') does not bound the claim; title and actor suggest blanket applicability (SELF_CONTAINED probe).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: industrial building (annex 1 definition, not archived) or extension that becomes one, building application filed from 15 August 2009 (annex 6 point 1.2.1; art. 1); add exceptions from point 1.2.2; cite the scope passage p-0c0fb7880965a83132f48876/p-fcc659e703cd72986f0939b7 and add a DEPENDS_ON edge to lk-b92c750e-51e4-4a87-b6ca-0e319a720010 (Annex 6 application date and scope) with its digest bound.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The minimum separation comes from table 4 (image not archived) and is halved for sprinklered facades under point 6.4; the boundary distance is half of that applicable minimum. Actor \"designer\" is inferred.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Reference table 4 as unread and link the point 6.4 record; mark duty-holder as not stated.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba7d4ae9cd7edc03748bf8ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annex 1 Terminologie (not reproduced in the archived consolidation; definition of industriegebouw, B.St. 26-04-1995 and amendments)",
+        "fire-safety-royal-decree-1994 annex 6 tables 1a-6 (images not reproduced, B.St. 15-07-2009)",
+        "Royal decree of 20 May 2022 amending the basic standards (own entry-into-force and transitional articles not archived separately)"
+      ],
+      "attestation": {
+        "propositionSha256": "6510b180221fec6917926f36f392bc32ef672816a18167fe50a1012279fb56d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Basic fire-safety design and execution rule for new Belgian buildings that a construction company builds or installs; applicability to a given project depends on annex scope and permit date.",
+        "blind": true
+      },
+      "notes": "Point 6.2 verified."
+    },
+    {
+      "propositionId": "lk-17b9a2c6-4d85-4be0-a36d-75c30fd8000e",
+      "inputSha256": "90267f7fdf69a126086a4da0e23d2e8e007eaf041a27ec52f4b35420c818a9a5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Two independently amendable rules with different triggers are combined: (1) the table 4 minimum separation is halved for facades of sprinkler-equipped buildings (one building, sprinkler only); (2) no minimum separation is required where the buildings are on the same plot and both have an automatic extinguishing installation (any type).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into two records, each with its own trigger, and link each as EXCEPTION_TO the table 4 separation rule (point 6.1) and, for (1), the boundary rule of point 6.2.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record states an unconditional duty for any 'industrial building' with empty conditions. Annex 6 point 1.2.1 limits the annex to industrial buildings to be erected and extensions for which the building application is filed from 15 August 2009, point 1.2.2 excludes single-storey industrial buildings of at most 100 m2, installations outside buildings and certain non-industrial parts, and art. 1 excludes existing buildings. The generic limitation ('confirm permit date, exclusions') does not bound the claim; title and actor suggest blanket applicability (SELF_CONTAINED probe).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add conditions: industrial building (annex 1 definition, not archived) or extension that becomes one, building application filed from 15 August 2009 (annex 6 point 1.2.1; art. 1); add exceptions from point 1.2.2; cite the scope passage p-0c0fb7880965a83132f48876/p-fcc659e703cd72986f0939b7 and add a DEPENDS_ON edge to lk-b92c750e-51e4-4a87-b6ca-0e319a720010 (Annex 6 application date and scope) with its digest bound.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ba7d4ae9cd7edc03748bf8ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-319a66ef291578190b0e6c61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annex 1 Terminologie (not reproduced in the archived consolidation; definition of industriegebouw, B.St. 26-04-1995 and amendments)",
+        "fire-safety-royal-decree-1994 annex 6 tables 1a-6 (images not reproduced, B.St. 15-07-2009)",
+        "Royal decree of 20 May 2022 amending the basic standards (own entry-into-force and transitional articles not archived separately)"
+      ],
+      "attestation": {
+        "propositionSha256": "90267f7fdf69a126086a4da0e23d2e8e007eaf041a27ec52f4b35420c818a9a5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Basic fire-safety design and execution rule for new Belgian buildings that a construction company builds or installs; applicability to a given project depends on annex scope and permit date.",
+        "blind": true
+      },
+      "notes": "Point 6.4 wording verified; kind exception with no EXCEPTION_TO edge."
+    },
+    {
+      "propositionId": "lk-1ac95ab0-3718-4d58-bb38-5cc458277d23",
+      "inputSha256": "e605f7bc534412c385475c578c42e2170d1dcef7a964597ddb13201190f5afc4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Annex 5/1 point 8.1 and annex 6 point 6.6 only lift the BROOF (t1) roof-covering requirement for green roofs that meet annex 7 point 5; point 5 sets the conditions of that relief rather than a free-standing duty for every green roof. The limitation says so, but kind 'obligation' and the action wording read as an unconditional duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in the condition that the rule applies to a green roof relying on the BROOF (t1) relief of annex 5/1 point 8.1 or annex 6 point 6.6, or move the nuance from limitations into conditions.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annex 1 Terminologie (not reproduced; 'grens van de omliggende vegetatie' and he calculation)",
+        "fire-safety-royal-decree-1994 annex 7 plate 7.6 Groendaken (image not reproduced, B.St. 23-06-2022)",
+        "fire-safety-royal-decree-1994 annexes 2/1, 3/1 and 4/1 (image only, B.St. 23-06-2022; scope of annex 5/1)"
+      ],
+      "attestation": {
+        "propositionSha256": "e605f7bc534412c385475c578c42e2170d1dcef7a964597ddb13201190f5afc4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Basic fire-safety design and execution rule for new Belgian buildings that a construction company builds or installs; applicability to a given project depends on annex scope and permit date.",
+        "blind": true
+      },
+      "notes": "Point 5.8 and scope 5.2 verified (inserted by KB 2022-05-20, in force 1 July 2022); relief nuance bounded in limitations."
+    },
+    {
+      "propositionId": "lk-1bcf66ef-c71f-4fa9-8a18-e949c67e63a6",
+      "inputSha256": "9cf20c58ae4c9745d07c0a952ef149e902e84ecf42b36575f811df831048252f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The industrial-building maximum substrate thickness of 10 cm (point 5.3, fourth paragraph) has a different trigger (industrial building) and is not subject to the BROOF (t1) alternative that covers the first two paragraphs; it is an independently amendable rule combined with the 3 cm minimum and 20% organic limit.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split the industrial 10 cm maximum into its own record; keep the 3 cm minimum and 20% organic limit with the BROOF (t1) CEN/TS 1187 alternative as exception.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Annex 5/1 point 8.1 and annex 6 point 6.6 only lift the BROOF (t1) roof-covering requirement for green roofs that meet annex 7 point 5; point 5 sets the conditions of that relief rather than a free-standing duty for every green roof. The limitation says so, but kind 'obligation' and the action wording read as an unconditional duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in the condition that the rule applies to a green roof relying on the BROOF (t1) relief of annex 5/1 point 8.1 or annex 6 point 6.6, or move the nuance from limitations into conditions.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annex 1 Terminologie (not reproduced; 'grens van de omliggende vegetatie' and he calculation)",
+        "fire-safety-royal-decree-1994 annex 7 plate 7.6 Groendaken (image not reproduced, B.St. 23-06-2022)",
+        "fire-safety-royal-decree-1994 annexes 2/1, 3/1 and 4/1 (image only, B.St. 23-06-2022; scope of annex 5/1)"
+      ],
+      "attestation": {
+        "propositionSha256": "9cf20c58ae4c9745d07c0a952ef149e902e84ecf42b36575f811df831048252f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Basic fire-safety design and execution rule for new Belgian buildings that a construction company builds or installs; applicability to a given project depends on annex scope and permit date.",
+        "blind": true
+      },
+      "notes": "Point 5.3 quotes and boundaries (<=10 cm, max 20% by mass) verified; the reading that the BROOF alternative does not waive the industrial maximum is correct."
+    },
+    {
+      "propositionId": "lk-28ae2a09-0bc4-4a68-a529-b91cfe68cf72",
+      "inputSha256": "b51fb4f5442cef96dddf41de0a7b25436fa7794f7cfaf97c523cfe782e9a7cf7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The chapter scope (stookafdelingen referred to in point 5.1.2.2 of annexes 2/1, 3/1 and 4/1, so not annex 6 industrial buildings) and the pellet-silo trigger of point 4.6.3.3 are cited (e4) but conditions are empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add conditions: pellet silo in a fuel storage room of a stookafdeling within the scope of annex 7 point 4.2; note that annexes 2/1, 3/1, 4/1 point 5.1.2.2 is not readable in the archive.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 2/1, 3/1 and 4/1 (image only, B.St. 23-06-2022; point 5.1.2.2 defining the covered stookafdelingen not readable)",
+        "Royal decree of 20 May 2022 amending the basic standards (own entry-into-force and transitional articles not archived separately)"
+      ],
+      "attestation": {
+        "propositionSha256": "b51fb4f5442cef96dddf41de0a7b25436fa7794f7cfaf97c523cfe782e9a7cf7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Basic fire-safety design and execution rule for new Belgian buildings that a construction company builds or installs; applicability to a given project depends on annex scope and permit date.",
+        "blind": true
+      },
+      "notes": "Points 4.6.3.3.2 (alternative OR) and 4.9 transitional exclusion for applications before 1 July 2022 verified."
+    },
+    {
+      "propositionId": "lk-33da59a3-4f82-48a5-b687-7b995771d11a",
+      "inputSha256": "dc14bb0c2dde0d9b68d38998954f835ab7b9d8481d96301767220b5058097c0d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Conditions omit the chapter scope of point 4.2 (stookafdelingen referred to in point 5.1.2.2 of annexes 2/1, 3/1 and 4/1), although e5 is cited.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add the point 4.2 scope to conditions.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 2/1, 3/1 and 4/1 (image only, B.St. 23-06-2022; point 5.1.2.2 defining the covered stookafdelingen not readable)",
+        "Royal decree of 20 May 2022 amending the basic standards (own entry-into-force and transitional articles not archived separately)"
+      ],
+      "attestation": {
+        "propositionSha256": "dc14bb0c2dde0d9b68d38998954f835ab7b9d8481d96301767220b5058097c0d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Basic fire-safety design and execution rule for new Belgian buildings that a construction company builds or installs; applicability to a given project depends on annex scope and permit date.",
+        "blind": true
+      },
+      "notes": "Point 4.7 and 4.9 verified; water and drainage pipes permitted; other lines prohibited."
+    },
+    {
+      "propositionId": "lk-52cd32c1-1b78-43c0-883a-25304730da88",
+      "inputSha256": "389112f2c3d5807d9fab7705abf7add263e22c55265c7a7ba3829a4b7df0dc58",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Point 5.6 names no duty-holder; \"designer or installer\" is inferred.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Use \"duty-holder not stated\".",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Annex 5/1 point 8.1 and annex 6 point 6.6 only lift the BROOF (t1) roof-covering requirement for green roofs that meet annex 7 point 5; point 5 sets the conditions of that relief rather than a free-standing duty for every green roof. The limitation says so, but kind 'obligation' and the action wording read as an unconditional duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State in the condition that the rule applies to a green roof relying on the BROOF (t1) relief of annex 5/1 point 8.1 or annex 6 point 6.6, or move the nuance from limitations into conditions.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annex 1 Terminologie (not reproduced; 'grens van de omliggende vegetatie' and he calculation)",
+        "fire-safety-royal-decree-1994 annex 7 plate 7.6 Groendaken (image not reproduced, B.St. 23-06-2022)",
+        "fire-safety-royal-decree-1994 annexes 2/1, 3/1 and 4/1 (image only, B.St. 23-06-2022; scope of annex 5/1)"
+      ],
+      "attestation": {
+        "propositionSha256": "389112f2c3d5807d9fab7705abf7add263e22c55265c7a7ba3829a4b7df0dc58",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Basic fire-safety design and execution rule for new Belgian buildings that a construction company builds or installs; applicability to a given project depends on annex scope and permit date.",
+        "blind": true
+      },
+      "notes": "Point 5.6 verified; he and vegetation limit depend on annex 1 (not archived), bounded in limitations."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.0,
+      "detail": "run once by the orchestrator at f538009c4e301947002cd5370e73286a9f33bfd7 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at f538009c4e301947002cd5370e73286a9f33bfd7 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

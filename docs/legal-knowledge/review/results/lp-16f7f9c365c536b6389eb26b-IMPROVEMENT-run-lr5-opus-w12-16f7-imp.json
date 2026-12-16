@@ -1,0 +1,205 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-16f7f9c365c536b6389eb26b",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-16f7-imp",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c9d6ecd569395b2ac4697ad9a3f857b67d3e5915",
+  "startedAt": "2026-12-16T07:10:27Z",
+  "completedAt": "2026-12-16T07:15:03Z",
+  "assigned": [
+    "lk-f2c8a9e3-7d54-4b16-b093-61e7c2d85f4a",
+    "lk-f9011f22-d116-4de8-b33a-c13dc73441ba"
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; warnings only for unrelated records"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w12/stage-imp/run-lr5-opus-w12-16f7-imp",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "items": [
+    {
+      "propositionId": "lk-f2c8a9e3-7d54-4b16-b093-61e7c2d85f4a",
+      "inputSha256": "683ef3c9aec2a95ba6675cd7053f463dcf9b6dfcb56efd9178cbe77a5c1b7dde",
+      "outputSha256": "a10b069308aa570fd41052646cad0c67954371c163234c31c9f3cb3c2ec63244",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f1] Point 8.3 is in annex 6, which under its point 1.2.1 applies only to industrial buildings, extensions and certain non-industrial rooms whose building application was filed from 15 August 2009, and under 1.2.2 excludes single-storey industrial buildings of at most 100 m2, installations outside buildings, larger non-industrial parts and rooms of point 0.2.1(3) of annexes 2-4/1. The record states the operator's duty with only the fire-brigade request as condition, so it reads as applying to any industrial building.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: industrial building within annex 6 point 1.2.1 (building application from 15 August 2009) and not excluded by point 1.2.2; cite those points (passages in annex 6 section 1.2). Note art. 1 (no application to existing buildings).",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived annex 6: conditions now state annex 6 point 1.2.1 (new industrial buildings and extensions, building applications from 15 August 2009, qualifying non-industrial rooms) and royal decree art. 1 (no existing buildings); exceptions list the point 1.2.2 exclusions (annexes 2 to 4/1 unknown, image-only); timing states the 2017 replacement (RD 7 December 2016 art. 91, from 1 April 2017).",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "[Opus b f1] Point 8.3 belongs to annex 6 (industrial buildings, text replaced by the royal decree of 7 December 2016 from 1 April 2017), which under its point 1.2.1 applies only to industrial buildings and extensions whose building application was filed from 15 August 2009, with the exclusions of point 1.2.2 (e.g. single-storey industrial buildings of at most 100 m2, installations not in buildings); art. 1 excludes existing buildings. The record states the duty for any operator of an industrial building with only the fire-brigade request as condition.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions citing annex 6 points 1.2.1 and 1.2.2: industrial building or extension within annex 6 scope (application from 15 August 2009, current 2017 text), not excluded by point 1.2.2; keep the brigade request as trigger.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Verified in the archived annex 6: conditions now state annex 6 point 1.2.1 (new industrial buildings and extensions, building applications from 15 August 2009, qualifying non-industrial rooms) and royal decree art. 1 (no existing buildings); exceptions list the point 1.2.2 exclusions (annexes 2 to 4/1 unknown, image-only); timing states the 2017 replacement (RD 7 December 2016 art. 91, from 1 April 2017).",
+          "resolutionEvidence": [
+            "e2",
+            "e3",
+            "e4",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14",
+            "e15"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e99e147582f9239107ca3408",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 1, 2/1, 3/1 and 4/1 (archived only as images)"
+      ],
+      "notes": "Both blind reviews' SCOPE MAJOR findings resolved; quotations checked against the archived passages."
+    },
+    {
+      "propositionId": "lk-f9011f22-d116-4de8-b33a-c13dc73441ba",
+      "inputSha256": "15024d23d2ac1066b1d552e693f4358fb48dbd7af2240e9a646e819f3691f37e",
+      "outputSha256": "2a029bda7899517ab28c3cc7eed72021066e6981c070b0bf8b37b9475fc85a13",
+      "digestVersion": "2",
+      "changeKind": "SUBSTANTIVE",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] The cited definition is part of type solution 6.1.3 for high buildings in annex 5/1 point 6.1 (an optional route allowing class E essential facade components), not a general definition. Annex 5/1 defines the screen differently for mid-rise type solutions: 6.1.2.1 interrupts insulation and the air cavity, 6.1.2.2.2 interrupts only the insulation. Under 6.4, points 6.1-6.3 do not apply to facades of buildings with applications before 1 July 2022 that meet its conditions. Stating it as the general purpose of a facade fire barrier overgeneralises.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Scope the definition to type solution 6.1.3 (high buildings) of annex 5/1, note the different wording in 6.1.2.1 and 6.1.2.2.2, that a type solution is an optional means of compliance and not a duty, and the 6.4 derogation for applications before 1 July 2022.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified in archived annex 5/1: the definition is now limited to point 6.1.3 (type solution for high buildings), the differing wording of 6.1.2.1 (insulation and the air cavity) and 6.1.2.2.2 (insulation only) is stated, the type solution is stated as an optional route to class E rather than a duty, and conditions/exceptions add annex 5/1 point 1, art. 1, the point 6.2 test exception and the point 6.4 derogation for applications before 1 July 2022; timing gives RD 20 May 2022 art. 27, from 1 July 2022.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The quoted sentence is the definition given inside annex 5/1 point 6.1.3, the optional type solution for high buildings (class E essential facade parts); annex 5/1 gives different definitions in 6.1.2.1 (insulation and the air cavity) and 6.1.2.2.2 (insulation only). The record presents it as a general facade fire barrier definition without its point, building category or type-solution context, and without the 6.4 derogation for applications before 1 July 2022.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit the definition to annex 5/1 point 6.1.3 (high buildings type solution, 2022 text); note the differing definitions in 6.1.2.1 and 6.1.2.2.2, that type solutions are an optional route rather than a duty, and the 6.4 derogation for buildings applied for before 1 July 2022.",
+          "rootCause": "OVERGENERALISED",
+          "resolutionNote": "Verified in archived annex 5/1: the definition is now limited to point 6.1.3 (type solution for high buildings), the differing wording of 6.1.2.1 (insulation and the air cavity) and 6.1.2.2.2 (insulation only) is stated, the type solution is stated as an optional route to class E rather than a duty, and conditions/exceptions add annex 5/1 point 1, art. 1, the point 6.2 test exception and the point 6.4 derogation for applications before 1 July 2022; timing gives RD 20 May 2022 art. 27, from 1 July 2022.",
+          "resolutionEvidence": [
+            "e1",
+            "e2",
+            "e3",
+            "e5",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "e10",
+            "e11",
+            "e12",
+            "e13",
+            "e14"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-86271f54fa3c25359dce8730",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9a8ad2f57d010c53215eb33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4a78e8f2a68352b36815597f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "fire-safety-royal-decree-1994 annexes 1, 2/1, 3/1 and 4/1 (archived only as images)"
+      ],
+      "notes": "Both blind reviews' SCOPE MAJOR findings resolved; quotations checked against the archived passages."
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

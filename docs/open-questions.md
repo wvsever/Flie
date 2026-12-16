@@ -41,3 +41,4 @@
 | [Q-7813be60-b184-4102-a7b6-1ee366c79831](open-questions-details.md#q-7813be60-b184-4102-a7b6-1ee366c79831) | ASR scenario 2: annual-reassessment-only employer obligation |
 | [Q-ab4dd00a-7b9c-4192-98c2-1c5323720b8a](open-questions-details.md#q-ab4dd00a-7b9c-4192-98c2-1c5323720b8a) | Temporary-unemployment application: inclusive 36 calendar months |
 | [Q-cb3e216f-f556-4e91-9120-307dd97427e9](open-questions-details.md#q-cb3e216f-f556-4e91-9120-307dd97427e9) | ASR scenario 2: ordinary versus exceptional dossier receipt |
+| [Q-815241d0-7ca9-43fa-af7e-952bc450058d](open-questions-details.md#q-815241d0-7ca9-43fa-af7e-952bc450058d) | Economic unemployment in PC 124: which days count as the four working days of notice |

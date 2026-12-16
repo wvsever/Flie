@@ -47,6 +47,14 @@ def run(root, manifest, expected_head, command=subprocess.run):
                      capture_output=True, text=True).stdout.strip()
     if actual != expected_head:
         raise ValueError("Formatting checkout differs from classified tree")
+    if manifest == "ALL":
+        # Oversized, verified legal changes still require full formatting.
+        # Never interpret an absent or malformed manifest as an empty list.
+        print("Large legal change: checking repository-wide formatting", flush=True)
+        command(["python3", str(root / ".github/scripts/ci-retry.py"), "--", "npm", "ci"],
+                cwd=root, check=True)
+        command(["npm", "run", "format:check"], cwd=root, check=True)
+        return
     paths = paths_from_manifest(manifest, root)
     print(f"Changed-file formatting candidates: {len(paths)}", flush=True)
     if not paths:

@@ -78,6 +78,10 @@ class BatchTests(unittest.TestCase):
             self.assertFalse(batch.supported_paths([path]), path)
         record = "docs/legal-knowledge/review/results/x.json"
         self.assertTrue(batch.supported_paths([record]))
+        acquisition = "docs/legal-acquisition-2026-12-16.json"
+        self.assertTrue(batch.supported_paths([acquisition, "docs/texts-to-download.md"]))
+        self.assertTrue(batch.supported_paths([record, "docs/legal-knowledge/review/lr7-c-acceptance-2026-12-16-0630z.json"]))
+        self.assertFalse(batch.supported_paths([acquisition, "frontend/src/a.ts"]))
         self.assertFalse(batch.supported_paths(["scripts/legalfactory/quality.py", record]))
         self.assertFalse(batch.supported_paths(["frontend/src/a.ts", record]))
 
@@ -105,7 +109,7 @@ class BatchTests(unittest.TestCase):
             batch.merge_text(original, [original + "a\n", original + "b\n"])
 
     def test_shared_path_coalescing_is_narrow(self):
-        q = SimpleNamespace()
+        q = SimpleNamespace(notice=Mock())
         changes = [{"path": "docs/texts-to-download.md", "mode": "100644", "type": "blob", "sha": sha}
                    for sha in (A, B)]
         with patch.object(batch, "tree_of", return_value=BASE), \
@@ -116,13 +120,21 @@ class BatchTests(unittest.TestCase):
         with self.assertRaises(batch.Ineligible):
             batch.coalesce_changes(q, BASE, [dict(c, path="docs/legal-sources.md") for c in changes], {})
 
+    def test_diagnostics_distinguish_admission_reasons(self):
+        self.assertEqual(batch.admission_reason(batch.Ineligible("source CI is not green")), "SOURCE_CI_NOT_GREEN")
+        self.assertEqual(batch.admission_reason(batch.Ineligible("source PR paths overlap")), "PATH_OVERLAP")
+        self.assertEqual(batch.admission_reason(batch.Ineligible("unexpected detail")), "OTHER_INELIGIBLE")
+        q = SimpleNamespace(notice=Mock())
+        batch.batch_diagnostic(q, "rejected", pr=42, reason="PATH_OVERLAP")
+        self.assertIn('"reason": "PATH_OVERLAP"', q.notice.call_args.args[0])
+
     def test_path_collisions(self):
         self.assertTrue(batch.paths_overlap("docs/a.md", "docs/a.md"))
         self.assertTrue(batch.paths_overlap("docs/a.md", "docs/a.md/sub.md"))
         self.assertFalse(batch.paths_overlap("docs/a.md", "docs/ab.md"))
 
     def fixture(self, path="docs/a.md", status="modified", behind=1, ref="research/a"):
-        q = SimpleNamespace(ci_state=Mock(return_value="success"), ci_runs=Mock(return_value=[]),
+        q = SimpleNamespace(notice=Mock(), ci_state=Mock(return_value="success"), ci_runs=Mock(return_value=[]),
                             unresolved_threads=Mock(return_value=0), owner_merge_allowed=Mock(return_value=True),
                             pages=Mock(return_value=[]), publication_id=lambda r: r.startswith("legal-factory/"))
         q.api = Mock(return_value={"ahead_by": 1, "behind_by": behind,
@@ -172,7 +184,7 @@ class BatchTests(unittest.TestCase):
 
     def test_missing_group_ci_dispatch_is_bounded(self):
         q = SimpleNamespace(api=Mock(return_value={"workflow_runs": []}),
-                            ci_state=Mock(return_value="missing"), sleep=Mock())
+                            ci_state=Mock(return_value="missing"), sleep=Mock(), notice=Mock())
         with self.assertRaises(batch._recovery.InfrastructureFailure):
             batch.group_ci(q, source(), "ci.yml")
         writes = [call for call in q.api.call_args_list if call.args[0] == "POST"]
@@ -250,6 +262,8 @@ class BatchTests(unittest.TestCase):
         q = SimpleNamespace(main_sha=lambda: BASE, api=api, publication_id=lambda ref: ref.startswith("legal-factory/"))
         self.assertEqual(batch.prepare(q, prs, "owner", BASE, 4), "busy")
         self.assertEqual([c.args[1]["number"] for c in ci.call_args_list], [1, 2])
+        ci.return_value = "success"
+        self.assertEqual(batch.prepare(q, prs, "owner", BASE, 4), "ready")
 
     def test_adaptive_file_budget_keeps_small_batches_and_hard_cap(self):
         self.assertTrue(batch.within_file_budget(7, 28, 4))
@@ -356,7 +370,7 @@ class BatchTests(unittest.TestCase):
                             ci_state=Mock(return_value="failed"),
                             latest_run=Mock(return_value={"id": 99, "run_attempt": 1}),
                             run_failure=Mock(return_value=("infrastructure", "runner lost")),
-                            INFRA_RETRIES=2)
+                            INFRA_RETRIES=2, notice=Mock())
         self.assertEqual(batch.group_ci(q, source(), "ci.yml"), "busy")
         q.api.assert_any_call("POST", "/actions/runs/99/rerun-failed-jobs")
         q.api.reset_mock()
@@ -393,6 +407,19 @@ class BatchTests(unittest.TestCase):
         self.assertFalse(batch.workload_admits(docs, docs[0], 100, 80))
         self.assertEqual(pack(docs), pack(docs))
 
+    def test_large_legal_batches_keep_reduced_ci_and_bounded_cost(self):
+        def profile(number):
+            pr = dict(source(number, format(number, "040x")), additions=8000, deletions=0)
+            changes = [{"path": f"docs/legal-knowledge/review/assessments/qa-{number * 1000 + i:064x}.json"}
+                       for i in range(80)]
+            return batch.workload_profile(pr, changes)
+        profiles = [profile(i) for i in range(1, 5)]
+        self.assertTrue(all(p["mode"] == "legal" for p in profiles))
+        self.assertEqual(batch.workload_estimate(profiles)[0], "legal")
+        self.assertTrue(batch.workload_admits(profiles[:1], profiles[1], 100, 400))
+        self.assertFalse(batch.workload_admits(profiles[:3], profiles[3], 100, 300))
+        self.assertGreater(batch.workload_estimate(profiles)[1], batch.workload_estimate(profiles[:1])[1])
+
     def test_workload_uses_exact_head_successful_timing_and_conservative_defaults(self):
         pr = dict(source(), additions=100, deletions=10)
         changes = [{"path": "docs/a.md"}]
@@ -404,7 +431,44 @@ class BatchTests(unittest.TestCase):
         unknown = batch.workload_profile(source(), changes)
         zero = batch.workload_profile(dict(source(), additions=0, deletions=0), changes)
         self.assertGreater(unknown["marginal"], zero["marginal"])
-        self.assertFalse(batch.workload_admits([zero], batch.workload_profile(pr, changes, [run]), 100, 100))
+        self.assertTrue(batch.workload_admits([zero], batch.workload_profile(pr, changes, [run]), 100, 100))
+        self.assertEqual(batch.workload_estimate([zero, batch.workload_profile(pr, changes, [run])]),
+                         batch.workload_estimate([zero, batch.workload_profile(pr, changes)]))
+
+    def test_heterogeneous_batch_compares_equivalent_independent_work(self):
+        small = {"paths": ["docs/legal-knowledge/review/runs/small.jsonl"], "mode": "legal",
+                 "marginal": 40, "observed": 0}
+        large = {"paths": ["docs/legal-knowledge/review/runs/large.jsonl"], "mode": "legal",
+                 "marginal": 464, "observed": 0}
+        self.assertTrue(batch.workload_admits([small], large, 63, 10000))
+        self.assertFalse(batch.workload_admits([small], large, 50, 10000))
+        self.assertFalse(batch.workload_admits([small], large, 100, 1))
+
+    def test_source_mergeability_unknown_requires_exact_proof_not_metadata(self):
+        q = SimpleNamespace(candidates=lambda p: p, same_repo=lambda p: True,
+                            owner_authored=lambda p, owner: True, labels=lambda p: set())
+        pr = dict(source(), mergeable=None)
+        self.assertTrue(batch.eligible(q, pr, "owner"))
+        self.assertFalse(batch.eligible(q, dict(pr, mergeable=False), "owner"))
+        self.assertIn("SOURCE_CONFLICT", batch.eligibility_failures(q, dict(pr, mergeable=False), "owner"))
+        self.assertFalse(batch.eligible(q, source(), "owner"))
+        q.owner_authored = lambda p, owner: False
+        self.assertIn("NOT_OWNER_AUTHORED", batch.eligibility_failures(q, pr, "owner"))
+
+    def test_green_preparation_reenters_exact_final_admission(self):
+        prs = [source(1, A), source(2, B)]
+        q = SimpleNamespace(pages=Mock(return_value=prs), main_sha=lambda: BASE, notice=Mock())
+        data = batch.manifest(BASE, [[1, A], [2, B]])
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "choose", side_effect=[None, data]) as choose, \
+                patch.object(batch, "prepare", return_value="ready"), \
+                patch.object(batch, "untried_prefix", return_value=data), \
+                patch.object(batch, "record_deferrals", return_value=True), \
+                patch.object(batch._recovery, "blocker", return_value=False), \
+                patch.object(batch, "start", return_value="busy") as start:
+            self.assertEqual(batch.step(q, "owner", "token", 4), "busy")
+        self.assertEqual(choose.call_count, 2)
+        start.assert_called_once_with(q, data, "owner")
 
     def test_workload_capacity_is_bounded_and_missing_is_conservative(self):
         q = SimpleNamespace(api=Mock(side_effect=[{"total_count": 2}, {"total_count": 2}]))

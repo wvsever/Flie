@@ -102,6 +102,9 @@ jobs:
         run: |
           python3 .github/scripts/acquire-legal-sources.py "$RUNNER_TEMP/legal-source-candidates" "$RUNNER_TEMP/acquisition-plan/batch.json"
           python3 .github/scripts/legal-acquisition-attempts.py "$RUNNER_TEMP/acquisition-previous/attempts.json" "$RUNNER_TEMP/acquisition-plan/batch.json" "$RUNNER_TEMP/legal-source-candidates/acquisition-report.json" "$RUNNER_TEMP/acquisition-plan/attempts.json"
+      - name: Publish outstanding independent source review handoff
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: python3 .github/scripts/legal-acquisition-review-queue.py "$RUNNER_TEMP/acquisition-plan/backlog.json" "$RUNNER_TEMP/acquisition-plan/attempts.json" "$RUNNER_TEMP/acquisition-plan/review-queue.json"
       - name: Keep candidate documents
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

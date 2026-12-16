@@ -123,6 +123,7 @@ const en = {
   'error.invalid': 'Please check the highlighted value.',
   'nav.plan': 'Plan',
   'nav.customers': 'Customers',
+  'nav.invoices': 'Invoices',
 } as const;
 
 export type CoreKey = keyof typeof en;

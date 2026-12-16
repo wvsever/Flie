@@ -1,0 +1,755 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d83b5fb90ab5750287f1cab9",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-d83b-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "74f2c97199df39a378eddf0b3d4971076a8b95ce",
+  "startedAt": "2026-12-16T07:01:52Z",
+  "completedAt": "2026-12-16T07:06:07Z",
+  "assigned": [
+    "lk-2661e5c8-284c-4221-b5c9-821a9f479f04",
+    "lk-4f9e9e77-ed06-4b7b-91c6-f600c7b2609e",
+    "lk-5836ab96-944c-4f00-8da7-069544cccaee",
+    "lk-63e7d908-4aab-472d-a92b-fd156b86a1a9",
+    "lk-7775bc63-3f0b-4634-85dd-cd4c66f39246",
+    "lk-ad14ddab-ac00-4ff3-af9f-a121fc88fd63",
+    "lk-c7cd0d76-b5c0-45ad-b238-59490300ef4a",
+    "lk-cceced12-5043-4f13-8c67-58632b23ab63",
+    "lk-d2df6b36-f254-49c8-910c-e4cbe8dfa882",
+    "lk-f0c4e8d9-b254-4b95-8dc0-064b0dfbaa80"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2661e5c8-284c-4221-b5c9-821a9f479f04",
+      "inputSha256": "3f4fe82ea9497a916c95e9e212052046c7800ec8bf28245c2678caa9964bd7c5",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "Every evidence item is the Vlaanderen.be guidance page (flemish-chain-liability-page), yet the record states a legal threshold as a rule. The binding route is archived: decree of 7 December 2018 art. 79/3, 1° (Codex version from 16 October 2026: works of art. 30bis, § 1, 1° 'die onderworpen zijn aan de aangifte, vermeld in artikel 30bis, §7', subject to § 9), art. 79/3, 3° with programme-act-2022-12-26 art. 22, 2° for cleaning, Act of 27 June 1969 art. 30bis, § 9 and royal-decree-2007-12-27 art. 31 (EUR 30,000 excl. VAT without a subcontractor; EUR 5,000 excl. VAT with one single subcontractor). Guidance must not lead; the limitations analyse the law but the operative claim and evidence still rest on the page.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Rebase the actor, action and quantities on the binding passages p-d2d85550f04da41c7c3c66ad (art. 79/3), p-2846003fe10ab52a8ea7e457 (royal decree 27 December 2007 art. 31), the art. 30bis, § 9 passage of social-security-act-1969 and p-c5fc14d2c5c093cce4712085 (programme act 2022 art. 22, 2°); keep the page only as corroborating guidance. Phrase the rule as: works below those amounts are not a risk activity under art. 79/3, so the due-diligence condition of art. 12/4, § 1, second paragraph, 2° does not apply; the written declaration (2° 1°) remains.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Timing is empty and the limitation says the commencement of the decree of 4 September 2026 was not found. The archived Codex data give the amended art. 79/3 (and every article of the amending decree) a start date of 16 October 2026; from 1 January 2026 until then art. 79/3, 1° (inserted by the decree of 24 October 2025, art. 5, in force 1 January 2026 under its art. 6) covered all art. 30bis, § 1, 1° works without any amount threshold. The record presents the thresholds as timeless, which misstates the legal position for appointments between 1 January and 15 October 2026 (including after the announced end of the tolerance period on 1 July 2026).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add timing: the threshold exclusion applies from 16 October 2026 (Codex start date of the decree of 4 September 2026, Gazette publication not read); from 1 January 2026 to 15 October 2026 all works of art. 30bis, § 1, 1° were a risk sector regardless of amount. Treat the date as publisher metadata until the Gazette is read.",
+          "rootCause": "STALE_NOTE"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The parcel-delivery tachograph exclusion (art. 79/3, 4°) is a different risk activity and an independently amendable rule; it is not an exception to the construction/cleaning amount thresholds, and is irrelevant to construction.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Drop the tachograph item from this record (it is covered by the amendment record of 4 September 2026) and keep this record to the construction/cleaning thresholds.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f4",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "Art. 30bis, § 9, third paragraph excludes from the amount limits the works of § 1, 1°, b) (other works subject to prior notice under the Act of 4 August 1996); those stay declarable, and so a risk activity, regardless of amount. The thresholds also depend on whether the contractor uses no subcontractor or exactly one, measured on the total amount of works entrusted to that contractor (royal decree art. 31).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add that the amount limits do not apply to art. 30bis, § 1, 1°, b) works and that the amount is the total excl. VAT of the works entrusted to the contractor.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a238f423b0536478a5aa5230",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef676b2ea64de4f81607ef58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f76486c71fe7b3b3a3dc66e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-433c767615bfc25c251aabfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d585e418e35e2c84c2c4023e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7d5f3c68138073aadf9aa48",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication of the Flemish government decree of 4 September 2026 (only the Codex consolidation with start date 16 October 2026 was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "3f4fe82ea9497a916c95e9e212052046c7800ec8bf28245c2678caa9964bd7c5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Flemish chain-liability regime (Act of 30 April 1999 art. 12/4 Flemish version, decree of 7 December 2018 arts. 79/1-79/3) covers principals and contractors whose direct (sub)contractor performs construction works of art. 30bis, § 1, 1° of the Act of 27 June 1969 in the Flemish Region, so it applies to Belgian construction companies working there.",
+        "blind": true
+      },
+      "notes": "Content matches the binding texts from 16 October 2026 (art. 79/3 Codex version, royal decree 2007 art. 31, programme act 2022 art. 22, 2°), but evidence is guidance-only and the period before 16 October 2026 is not reflected."
+    },
+    {
+      "propositionId": "lk-4f9e9e77-ed06-4b7b-91c6-f600c7b2609e",
+      "inputSha256": "086475b18576665b32cd2f01a330fc34f424cf1b14eff29034346c54d387f058",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The obligation is evidenced only by the guidance page and a news item, although the binding text is archived: Act of 30 April 1999 art. 12/4_VLAAMS_GEWEST, § 1 (version noted in force 1 January 2026: principal, contractor or intermediate contractor is not punished if it holds the written declaration and, where the direct (sub)contractor belongs to a risk sector, applied due diligence) and decree of 7 December 2018 arts. 79/1-79/3. The record's 'exception' that due diligence is 'not mandatory but strongly recommended' is the page's wording; in law due diligence is a condition for escaping the § 1 sanction, not a free-standing duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e7", "e8"],
+          "proposedCorrection": "Lead with foreign-workers-act-1999 p-8c702c801b37e52b62548619 / p-17de30dafa592b7fe1c5fd10 (art. 12/4, § 1, second paragraph, 1° and 2°) and decree 2018 art. 79/3 (p-d2d85550f04da41c7c3c66ad); state the consequence as non-punishment under art. 12/4, § 1 (criminal or administrative sanction), keep the page as corroboration only, and move the 'not mandatory' statement to a guidance note.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 12/4, § 1 (version from 1 January 2026) does not apply to a natural-person principal contracting exclusively for private purposes (punished only on proven prior knowledge, § 3); the actor text does not say so. The thresholds in the second exception only exist in law from 16 October 2026 (art. 79/3, 1° as amended by the decree of 4 September 2026) and the royal decree setting them (royal-decree-2007-12-27 art. 31) is archived, contrary to the record's statement that it was not read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Exclude the private natural-person principal in the actor; date the threshold exclusion from 16 October 2026 and cite royal decree 2007 art. 31.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f76486c71fe7b3b3a3dc66e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a238f423b0536478a5aa5230",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ef676b2ea64de4f81607ef58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8048b88b1fe9b1be568ec636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1348218fa7fa61b9042e0b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bcaf61a978761fee51a94d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-433c767615bfc25c251aabfd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d585e418e35e2c84c2c4023e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7d5f3c68138073aadf9aa48",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f96f22644bdd902bb6d1be4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5daacee392cb0136b01ba6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-417a0569b52892b1dab493fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99a7a43b7f2312bb13699388",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish decrees of 27 June 2025 and 19 June 2026 amending art. 12/4 of the Act of 30 April 1999 (not archived; read only through the Justel consolidation of foreign-workers-act-1999)"
+      ],
+      "attestation": {
+        "propositionSha256": "086475b18576665b32cd2f01a330fc34f424cf1b14eff29034346c54d387f058",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Flemish chain-liability regime (Act of 30 April 1999 art. 12/4 Flemish version, decree of 7 December 2018 arts. 79/1-79/3) covers principals and contractors whose direct (sub)contractor performs construction works of art. 30bis, § 1, 1° of the Act of 27 June 1969 in the Flemish Region, so it applies to Belgian construction companies working there.",
+        "blind": true
+      },
+      "notes": "Substance agrees with art. 12/4, § 1 as consolidated, but the record is guidance-led and frames due diligence with the page's modality."
+    },
+    {
+      "propositionId": "lk-5836ab96-944c-4f00-8da7-069544cccaee",
+      "inputSha256": "c1346e252671740aed9a6c125d708d3c64bcaf814311590db40e96e3b49f4173",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title states as a legal duty ('must be reported') that missing, clearly forged or invalid documents be reported, with identification via itsme/eID, access-manager rights, RSZ registration and a PDF route for foreign firms. All evidence is the guidance page and a news item. The binding texts (decree 2018 art. 79/2, second paragraph; Act art. 12/4, § 1, sixth paragraph) only require reporting through the electronic desk when the requested data are still missing after the request (Act: when the direct (sub)contractor does not respond), as part of meeting the due-diligence condition; forged or invalid documents and the identification and PDF procedures have no archived legal basis.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Restate as a guidance record: the legal rule is covered by art. 79/2 (separate record); keep the forged/invalid-document reporting, itsme/eID, user rights, social-service-provider and PDF procedure as the administration's practical instructions, not law, and drop 'must' from the title.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "In the Act the report is a step to satisfy the due-diligence condition for non-punishment (art. 12/4, § 1, sixth paragraph 'Om te voldoen aan de voorwaarde'), not a standalone obligation; the record does not convey this.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that reporting is part of meeting the due-diligence condition of art. 12/4, § 1, second paragraph, 2°.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8048b88b1fe9b1be568ec636",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5daacee392cb0136b01ba6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1348218fa7fa61b9042e0b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f96f22644bdd902bb6d1be4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f490490bb2da9a05d175ca11",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-417a0569b52892b1dab493fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-99a7a43b7f2312bb13699388",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish decrees of 27 June 2025 and 19 June 2026 amending art. 12/4 of the Act of 30 April 1999 (not archived; read only through the Justel consolidation of foreign-workers-act-1999)"
+      ],
+      "attestation": {
+        "propositionSha256": "c1346e252671740aed9a6c125d708d3c64bcaf814311590db40e96e3b49f4173",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Flemish chain-liability regime (Act of 30 April 1999 art. 12/4 Flemish version, decree of 7 December 2018 arts. 79/1-79/3) covers principals and contractors whose direct (sub)contractor performs construction works of art. 30bis, § 1, 1° of the Act of 27 June 1969 in the Flemish Region, so it applies to Belgian construction companies working there.",
+        "blind": true
+      },
+      "notes": "Procedural details are guidance only; the binding reporting rule sits in art. 79/2 and art. 12/4, § 1, sixth paragraph."
+    },
+    {
+      "propositionId": "lk-63e7d908-4aab-472d-a92b-fd156b86a1a9",
+      "inputSha256": "960d093b6fb56b1f884680b0f99e6e7601056d3746cc62ad7600476493f9a514",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record is typed and titled as an unconditional obligation. Art. 79/2 implements art. 79/1, which opens 'Om aan te tonen dat de voorwaarde, vermeld in artikel 12/4, §1, tweede lid, 2°, van de wet van 30 april 1999, is vervuld', and art. 12/4, § 1 makes due diligence a condition for not being punished when a direct (sub)contractor commits an infringement, applying only where that (sub)contractor belongs to a risk sector and not to a natural-person principal for exclusively private purposes. Read alone, the record implies a breach whenever data are not requested, which the binding texts do not establish.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Change kind/phrasing to the steps that satisfy the due-diligence condition of art. 12/4, § 1, second paragraph, 2° (request, check, keep available, report via the electronic desk when still missing); add the risk-sector limit (art. 79/1, art. 79/3) and the private natural-person principal exclusion, citing foreign-workers-act-1999 art. 12/4 Flemish version.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Assistance by a social service provider or approved social secretariat is a permission, not an exception, and under the fourth paragraph covers only the first-paragraph tasks (request, check, keep available), not the report.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move to conditions/notes as a permission limited to the first-paragraph tasks.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-72f712f823b504f7509df339",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ff8ba31df6de1d43363d572",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93b5afb094bb53ead2422728",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24c93b949bf46e1220630434",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-ee3570c683f925fa933305e7",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-4f291f190a193d62d74858cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df35b6ce57769d8b2c0785d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51bf827e066fae7a8796759e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish decrees of 27 June 2025 and 19 June 2026 amending art. 12/4 of the Act of 30 April 1999 (not archived; read only through the Justel consolidation of foreign-workers-act-1999)"
+      ],
+      "attestation": {
+        "propositionSha256": "960d093b6fb56b1f884680b0f99e6e7601056d3746cc62ad7600476493f9a514",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Flemish chain-liability regime (Act of 30 April 1999 art. 12/4 Flemish version, decree of 7 December 2018 arts. 79/1-79/3) covers principals and contractors whose direct (sub)contractor performs construction works of art. 30bis, § 1, 1° of the Act of 27 June 1969 in the Flemish Region, so it applies to Belgian construction companies working there.",
+        "blind": true
+      },
+      "notes": "Quotes and the 1 January 2026 start are accurate; the issue is the missing condition framing from art. 79/1 and art. 12/4."
+    },
+    {
+      "propositionId": "lk-7775bc63-3f0b-4634-85dd-cd4c66f39246",
+      "inputSha256": "26eb5fcac8df9dd02845599d89c181c8f0fff8225a0ae24b1e3d607ab85870cf",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The 'condition' is the preamble's motivation, not operative text; 'inclusief de schoonmaaksector' is not in art. 2, which amends only points 1° and 4° (cleaning is narrowed through art. 79/3, 3° and programme-act 2022 art. 22, 2°, which already refers to the § 7 declaration).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Move the motivation to a note labelled as preamble and add how cleaning is reached via art. 79/3, 3°.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3bf9b0d4b847b8a67d89ca2b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c799f37a2e86833777f1ccb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9947f33c55b16efd6543dbf0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb433e28e1afc5f13f6b8593",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette publication of the Flemish government decree of 4 September 2026 (only the Codex consolidation with start date 16 October 2026 was read)"
+      ],
+      "attestation": {
+        "propositionSha256": "26eb5fcac8df9dd02845599d89c181c8f0fff8225a0ae24b1e3d607ab85870cf",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Flemish chain-liability regime (Act of 30 April 1999 art. 12/4 Flemish version, decree of 7 December 2018 arts. 79/1-79/3) covers principals and contractors whose direct (sub)contractor performs construction works of art. 30bis, § 1, 1° of the Act of 27 June 1969 in the Flemish Region, so it applies to Belgian construction companies working there.",
+        "blind": true
+      },
+      "notes": "Amendment text and the Codex start date of 16 October 2026 verified against the archived decree and the consolidated art. 79/3; the decree has no own commencement article."
+    },
+    {
+      "propositionId": "lk-ad14ddab-ac00-4ff3-af9f-a121fc88fd63",
+      "inputSha256": "a6f9e5ecdbf02730f63d64892869fa2e856120db02f62c08c09507165066d68b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The extension to the principal and the risk-sector limitation are made in law by the decree of 27 June 2025 amending art. 12/4 of the Act (as the preamble quoted in e5 says); this government decree implements them in art. 79/1 (art. 3, p-4f291f190a193d62d74858cf) and art. 79/3. 'Professional' is preamble wording; the Act excludes the natural-person principal acting for exclusively private purposes. The conditions list non-conditions (biennial evaluation, description of other changes).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Cite p-4f291f190a193d62d74858cf for the principal and risk-sector wording in art. 79/1, attribute the underlying change to the decree of 27 June 2025, and move the evaluation and description items to notes.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-df35b6ce57769d8b2c0785d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93b5afb094bb53ead2422728",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24e2c76e5a7c6a910761d0bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ff8ba31df6de1d43363d572",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51bf827e066fae7a8796759e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish decrees of 27 June 2025 and 19 June 2026 amending art. 12/4 of the Act of 30 April 1999 (not archived; read only through the Justel consolidation of foreign-workers-act-1999)"
+      ],
+      "attestation": {
+        "propositionSha256": "a6f9e5ecdbf02730f63d64892869fa2e856120db02f62c08c09507165066d68b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Flemish chain-liability regime (Act of 30 April 1999 art. 12/4 Flemish version, decree of 7 December 2018 arts. 79/1-79/3) covers principals and contractors whose direct (sub)contractor performs construction works of art. 30bis, § 1, 1° of the Act of 27 June 1969 in the Flemish Region, so it applies to Belgian construction companies working there.",
+        "blind": true
+      },
+      "notes": "Inserted art. 79/3 wording and 1 January 2026 commencement (art. 6) verified; later narrowing from 16 October 2026 correctly noted."
+    },
+    {
+      "propositionId": "lk-c7cd0d76-b5c0-45ad-b238-59490300ef4a",
+      "inputSha256": "12f628e6095232be9103576733455575f74bd3bbc429c6b88ccc8881566ea23f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/evidence",
+          "explanation": "The exception is evidenced only by the guidance page although art. 12/4_VLAAMS_GEWEST of the Act is archived and states the rule: § 1 (direct (sub)contractor: punished unless written declaration and, in risk sectors, due diligence; still punished on proven prior knowledge), § 2 (indirect subcontractor: only on proven prior knowledge) and, in the version noted in force 1 January 2026, § 3 for the natural-person principal acting for exclusively private purposes. The page's 'aansprakelijk' is in law criminal punishment (or administrative fine), not civil liability.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Rebase on foreign-workers-act-1999 p-ac4635f9c9cf11d58d29efa7, p-8c702c801b37e52b62548619 and p-17de30dafa592b7fe1c5fd10; phrase the consequence as punishability under art. 12/4 and keep the page as corroborating guidance.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record combines three independently amendable rules (§ 1 direct, § 2 indirect, § 3 private natural-person principal).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Keep this record to the indirect-link knowledge rule (§ 2) and the private-principal rule as a separate record, linking to the § 1 record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9bcaf61a978761fee51a94d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37f8b49758cc49080abc85b9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f76486c71fe7b3b3a3dc66e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-343c942157cccce7dcb8b0ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish decrees of 27 June 2025 and 19 June 2026 amending art. 12/4 of the Act of 30 April 1999 (not archived; read only through the Justel consolidation of foreign-workers-act-1999)"
+      ],
+      "attestation": {
+        "propositionSha256": "12f628e6095232be9103576733455575f74bd3bbc429c6b88ccc8881566ea23f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Flemish chain-liability regime (Act of 30 April 1999 art. 12/4 Flemish version, decree of 7 December 2018 arts. 79/1-79/3) covers principals and contractors whose direct (sub)contractor performs construction works of art. 30bis, § 1, 1° of the Act of 27 June 1969 in the Flemish Region, so it applies to Belgian construction companies working there.",
+        "blind": true
+      },
+      "notes": "Substance matches art. 12/4, §§ 1-3; the defect is guidance leading and the civil-liability wording."
+    },
+    {
+      "propositionId": "lk-cceced12-5043-4f13-8c67-58632b23ab63",
+      "inputSha256": "06f2d68d328962c36f5eaa7971ea650da2f899e8607c1a3fed6ec20d240f71cd",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "A 'deadline' record whose title and timing state, from a departmental news item alone, that a tolerance period ended on 1 July 2026 'after which sanctions can be imposed'. No archived legal text provides a tolerance period; legally the rules apply from 1 January 2026 (decree of 26 April 2024 art. 2 as amended by the decree of 20 December 2024; Act art. 12/4 version noted in force 1 January 2026), so sanctions were legally possible from then and the 1 July 2026 date is an announced enforcement policy only. The sector list in the actor is also the news item's summary rather than art. 79/3.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Reframe as an enforcement-policy note: legal commencement 1 January 2026 evidenced by p-94695c74fea9c5629d42f6c6 and p-84d487f67eab8f1fb546a962; the department announced it would tolerate non-compliance until 1 July 2026 (guidance, not law, no legal effect on liability); never use the tolerance end as a legal deadline. Take the sector list from art. 79/3.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-417a0569b52892b1dab493fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1348218fa7fa61b9042e0b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-99a7a43b7f2312bb13699388",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-941ec891cf6f6f2b3df6a34b",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish decrees of 27 June 2025 and 19 June 2026 amending art. 12/4 of the Act of 30 April 1999 (not archived; read only through the Justel consolidation of foreign-workers-act-1999)"
+      ],
+      "attestation": {
+        "propositionSha256": "06f2d68d328962c36f5eaa7971ea650da2f899e8607c1a3fed6ec20d240f71cd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Flemish chain-liability regime (Act of 30 April 1999 art. 12/4 Flemish version, decree of 7 December 2018 arts. 79/1-79/3) covers principals and contractors whose direct (sub)contractor performs construction works of art. 30bis, § 1, 1° of the Act of 27 June 1969 in the Flemish Region, so it applies to Belgian construction companies working there.",
+        "blind": true
+      },
+      "notes": "The 1 January 2026 date is confirmed by binding texts; the tolerance period has no legal basis in the archive."
+    },
+    {
+      "propositionId": "lk-d2df6b36-f254-49c8-910c-e4cbe8dfa882",
+      "inputSha256": "88109c432c6eaf3c4ea1549715704330762754798703e3e6671b644af4e86bf3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "'Replaced ... before that date arrived' is inaccurate: the decree of 20 December 2024 was published in the Gazette on 10 January 2025 (Codex BSDatum) with a stated commencement of 31 December 2024, i.e. retroactively after 1 January 2025. The 'exception' item is a note on Justel's stale annotation, not a legal exception. On 1 January 2026 the 2023 wording of art. 12/4 was itself amended the same day by the decree of 27 June 2025 (principal added, risk-sector limit), which the record does not mention.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9", "e10", "e5"],
+          "proposedCorrection": "Say the postponement was adopted 20 December 2024, published 10 January 2025 and given effect from 31 December 2024 (retroactive; position for 1-9 January 2025 not settled); move the Justel point to limitations; note that the version applying from 1 January 2026 is the one amended by the decree of 27 June 2025.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-94695c74fea9c5629d42f6c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4850a00d0dfa9caa77eaaab2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-466ae65c68eba9c12bcd3c72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfcdc5f09b1e6b0f24f24440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9bd465e8d6ac9df0f73e5c74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cff6e523b84a916ed8bdb3dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e17a667ea6a931b334f1d51f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-8095ef04504b79054e1ff000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-386eb0535ffd1a70e846ea91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7cced9f068becbbf3c6c634d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-548b2ce54fac4d2c47aa8152",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79f0f7668a59f1d4c16af349",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3650ac01364fd62518bbbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4cb7e19a25de7e73d296a709",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f55da3ffd7c936379c4113ff",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish decrees of 27 June 2025 and 19 June 2026 amending art. 12/4 of the Act of 30 April 1999 (not archived; read only through the Justel consolidation of foreign-workers-act-1999)"
+      ],
+      "attestation": {
+        "propositionSha256": "88109c432c6eaf3c4ea1549715704330762754798703e3e6671b644af4e86bf3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Flemish chain-liability regime (Act of 30 April 1999 art. 12/4 Flemish version, decree of 7 December 2018 arts. 79/1-79/3) covers principals and contractors whose direct (sub)contractor performs construction works of art. 30bis, § 1, 1° of the Act of 27 June 1969 in the Flemish Region, so it applies to Belgian construction companies working there.",
+        "blind": true
+      },
+      "notes": "Commencement 1 January 2026 verified in the decree of 20 December 2024 (art. 1-2, Codex) and the Codex art. 2 of the decree of 26 April 2024."
+    },
+    {
+      "propositionId": "lk-f0c4e8d9-b254-4b95-8dc0-064b0dfbaa80",
+      "inputSha256": "4bb602960ed016b1393d86d94c88dbabad6aab87e83998f32aea6a8e5b4585cc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cff6e523b84a916ed8bdb3dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-996932aeb8594ca30626d756",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94695c74fea9c5629d42f6c6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e17a667ea6a931b334f1d51f",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4bb602960ed016b1393d86d94c88dbabad6aab87e83998f32aea6a8e5b4585cc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The Flemish chain-liability regime (Act of 30 April 1999 art. 12/4 Flemish version, decree of 7 December 2018 arts. 79/1-79/3) covers principals and contractors whose direct (sub)contractor performs construction works of art. 30bis, § 1, 1° of the Act of 27 June 1969 in the Flemish Region, so it applies to Belgian construction companies working there.",
+        "blind": true
+      },
+      "notes": "Historical 2024 wording of arts. 79/1-79/2 accurately summarised (data lists, passport carve-out, application check) and correctly flagged as superseded the same day it took effect."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.1,
+      "detail": "run once by the orchestrator at 74f2c97199df39a378eddf0b3d4971076a8b95ce for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at 74f2c97199df39a378eddf0b3d4971076a8b95ce for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}
