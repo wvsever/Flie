@@ -12714,7 +12714,8 @@ const SOURCES: readonly LegalSource[] = [
   },
   {
     id: 'eu-fgas-label-format-polish-correction-2025-1870',
-    title: 'Commission Implementing Regulation (EU) 2025/1870, Dutch Official Journal original, Polish-language correction',
+    title:
+      'Commission Implementing Regulation (EU) 2025/1870, Dutch Official Journal original, Polish-language correction',
     url: 'https://publications.europa.eu/resource/cellar/437bad95-91cc-11f0-97c8-01aa75ed71a1.0018.03/DOC_1',
     how: 'fetch',
     authority: 'LEGISLATION',
