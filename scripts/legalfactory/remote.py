@@ -476,8 +476,12 @@ class Executor:
     def claim_view(self, led, package_id, session):
         for claim in led.load()["claims"]:
             if claim["packageId"] == package_id and claim["session"] == session and claim["state"] in claims.ACTIVE:
-                return {k: claim.get(k) for k in ("packageId", "session", "role", "state", "fence", "expiresAt",
+                view = {k: claim.get(k) for k in ("packageId", "session", "role", "state", "fence", "expiresAt",
                                                   "attempt", "members")}
+                if "findingTargets" in claim:
+                    view["findingTargets"] = claim["findingTargets"]
+                    view["findingTargetsSha256"] = queue.sha(claim["findingTargets"])
+                return view
         return None
 
     def staged_results(self):
@@ -698,8 +702,9 @@ def op_claim(ex, request, given):
                                                 claim_now.date().isoformat(), led.load(), claim_now)
         except ValueError as error:
             raise Refusal("FAILED", "REMEDIATION_PLAN_REFUSED", str(error)) from None
-        if recheck["counts"]["RECHECK"]:
-            raise Refusal("CONFLICT", "REMEDIATION_HANDOFF_CHANGED", "replan the rejected records",
+        if (recheck["counts"]["RECHECK"] or
+                package.get("findingTargets") != improvement.finding_targets(recheck["items"])):
+            raise Refusal("CONFLICT", "REMEDIATION_HANDOFF_CHANGED", "replan the rejected records and finding scope",
                           {"items": recheck["items"]})
     base = ex.snapshot(False)["baseCommit"]
     revision = led.retrying(lambda: led.claim(package, request["sessionId"], p["role"], p.get("ttl", 3600), None, base))
@@ -1455,6 +1460,10 @@ def op_submit_result(ex, request, given):
     elif p.get("assessments"):
         raise invalid("assessments describe a review; an IMPROVEMENT result carries none")
     if phase not in REVIEW_PHASES:
+        try:
+            improvement.validate_claim_mapping(result, claim)
+        except ValueError as error:
+            raise Refusal("INVALID", "FINDING_MAPPING_INVALID", str(error)) from None
         corrections = p.get("propositions") or {}
         changed = {i["propositionId"]: i["outputSha256"] for i in result["items"]
                    if i["outputSha256"] != i["inputSha256"]}
