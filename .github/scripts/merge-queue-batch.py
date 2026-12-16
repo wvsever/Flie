@@ -36,6 +36,11 @@ TEXT_MAX_BYTES = 1024 * 1024
 TEXT_MAX_LINES = 4000
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 MARKER = "Flie merge group v1\n"
+SPEC_PREFIX = "merge-queue/speculation/"
+SPEC_MARKER = "Flie speculative batch v1\n"
+# One successor per active group, at most two additional source-CI starts.
+SPEC_CI_STARTS = 2
+_speculation_attempt = None
 
 _spec = importlib.util.spec_from_file_location("ci_scope", Path(__file__).with_name("ci-scope.py"))
 _scope = importlib.util.module_from_spec(_spec)
@@ -606,6 +611,10 @@ def start(q, data, owner):
     tree = expected_tree(q, data, owner)
     if q.main_sha() != data["base"]:
         return "fallback"
+    if equivalent_speculation(q, data, tree):
+        q.notice("Speculative successor tree confirmed exactly; fresh combined-head CI remains mandatory")
+    if q.main_sha() != data["base"]:
+        return "fallback"
     ref = f"refs/heads/{name}"
     try:
         head = q.api("GET", f"/git/ref/heads/{name}")["object"]["sha"]
@@ -877,6 +886,210 @@ def prepare(q, listed, owner, base, size):
     return "busy" if waiting else "fallback"
 
 
+def speculation_ref(predecessor_head):
+    require(isinstance(predecessor_head, str) and SHA.fullmatch(predecessor_head), "invalid predecessor head")
+    return SPEC_PREFIX + predecessor_head
+
+
+def rules_digest(q):
+    """Fingerprint the live protection requirements; never treat it as merge permission."""
+    rules = q.api("GET", "/rules/branches/main")
+    require(q.protection_ok(rules) and q.separate_review_rule(rules), "queue protection changed")
+    canonical = sorted(json.dumps(rule, sort_keys=True, separators=(",", ":")) for rule in rules)
+    return hashlib.sha256("\n".join(canonical).encode()).hexdigest()
+
+
+def speculation_message(record):
+    return SPEC_MARKER + json.dumps(record, sort_keys=True, separators=(",", ":"))
+
+
+def read_speculation(q, predecessor_head):
+    """A single immutable ref is the durable attempt marker, even across worker restarts."""
+    try:
+        sha = q.api("GET", f"/git/ref/heads/{speculation_ref(predecessor_head)}")["object"]["sha"]
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return None
+        raise
+    commit = q.api("GET", f"/git/commits/{sha}")
+    require(isinstance(commit.get("message"), str) and commit["message"].startswith(SPEC_MARKER),
+            "invalid speculative commit message")
+    try:
+        record = json.loads(commit["message"][len(SPEC_MARKER):])
+        require(set(record) == {"predecessor", "predecessorBase", "baseTree", "rules", "batch"},
+                "invalid speculative record fields")
+        require(type(record["predecessor"]) is int and record["predecessor"] > 0
+                and all(isinstance(record[k], str) and SHA.fullmatch(record[k])
+                        for k in ("predecessorBase", "baseTree"))
+                and re.fullmatch(r"[a-f0-9]{64}", record["rules"]), "invalid speculative bindings")
+        data = manifest(record["batch"]["base"], record["batch"]["members"])
+        require(record["batch"] == data and data["base"] == predecessor_head
+                and commit["message"] == speculation_message(record), "invalid speculative batch")
+        require([p["sha"] for p in commit["parents"]] == [predecessor_head] + [m[1] for m in data["members"]]
+                and SHA.fullmatch(commit["tree"]["sha"]), "invalid speculative parents/tree")
+    except (ValueError, KeyError, TypeError) as error:
+        raise Ineligible("invalid speculative record") from error
+    return record, commit["tree"]["sha"]
+
+
+def speculative_candidates(q, listed, owner, predecessor, predecessor_head, size):
+    """A conservative ordered prefix; no speculative deferrals or Factory writes."""
+    reserved = {n for n, _ in predecessor["members"]}
+    queued = q.in_flight_first(q.candidates([p for p in listed if p["number"] not in reserved]))
+    cache, selected, changes = {}, [], []
+    for item in queued[:LOOKAHEAD]:
+        pr = q.api("GET", f"/pulls/{item['number']}")
+        # Factory sync depends on actual main. Do not prepare it on a predicted base,
+        # nor skip an earlier Factory member to speculate on a later candidate.
+        if q.publication_id(pr["head"]["ref"]):
+            break
+        try:
+            additions = member_changes(q, pr, owner, predecessor_head, cache, preparing=True)
+            require(within_file_budget(len(selected), len(changes), len(additions), file_limit(q)),
+                    "speculative group exceeds adaptive file budget")
+            require(supported_paths([c["path"] for c in changes + additions]),
+                    "speculative group contains incompatible paths")
+            coalesce_changes(q, predecessor_head, changes + additions, cache)
+        except (Ineligible, urllib.error.HTTPError):
+            break
+        selected.append(pr)
+        changes.extend(additions)
+        if len(selected) == size:
+            break
+    if len(selected) < 2:
+        return None
+    return (manifest(predecessor_head, [[p["number"], p["head"]["sha"]] for p in selected]),
+            selected, coalesce_changes(q, predecessor_head, changes, cache))
+
+
+def speculative_source_ci(q, source):
+    """Start at most one run for the exact source head; never retry red CI."""
+    sha, ref = source["head"]["sha"], source["head"]["ref"]
+    runs = q.ci_runs(sha)
+    state = q.ci_state(runs, sha, ref)
+    if state == "missing":
+        # Reuse the normal bounded dispatch/visibility path. It reads the live
+        # run list again before dispatching and never cancels an existing run.
+        group_ci(q, source, "ci.yml")
+        return True
+    if state != "held":
+        return False
+    pull = max((run for run in q.relevant_runs(runs, sha, ref)
+                if run["event"] == "pull_request"),
+               key=lambda run: (run["created_at"], run["id"]), default=None)
+    if pull is None or pull.get("conclusion") != "action_required":
+        return False
+    q.api("POST", f"/actions/runs/{pull['id']}/approve")
+    return True
+
+
+def prepare_speculation(q, active, listed, owner, size):
+    """Prepare a predicted successor while the current group waits for CI.
+
+    A speculative ref is not a PR, a queue admission, a Factory fence or a
+    required check. No candidate code executes in this privileged worker.
+    The immutable ref is written before any optional source-CI starts; if the
+    worker crashes after it, ordinary preparation recovers unfinished checks.
+    """
+    predecessor = parse(active)
+    head = active["head"]["sha"]
+    if q.main_sha() != predecessor["base"]:
+        return
+    if read_speculation(q, head) is not None:
+        return  # never start more speculative CI on recovery
+    predicted_root = tree_of(q, head, {})
+    require(commit_matches(q, head, predecessor, predicted_root), "predecessor commit changed")
+    require(expected_tree(q, predecessor, owner) == predicted_root, "predecessor tree differs from plan")
+    prepared = speculative_candidates(q, listed, owner, predecessor, head, size)
+    if prepared is None:
+        return
+    data, sources, changes = prepared
+    rules = rules_digest(q)
+    tree = verified_tree(q, predicted_root, changes)
+    # Re-read predecessor and source identities before the durable write.
+    fresh = q.api("GET", f"/pulls/{active['number']}")
+    if (q.main_sha() != predecessor["base"] or not group_pr(fresh, q)
+            or fresh["state"] != "open" or fresh["draft"] or fresh["base"]["ref"] != "main"
+            or fresh["head"]["sha"] != head or parse(fresh) != predecessor):
+        return
+    for number, sha in data["members"]:
+        source = q.api("GET", f"/pulls/{number}")
+        if (not eligible(q, source, owner) or source["head"]["sha"] != sha
+                or q.publication_id(source["head"]["ref"])):
+            return
+    if rules_digest(q) != rules or q.main_sha() != predecessor["base"]:
+        return
+    record = {"predecessor": active["number"], "predecessorBase": predecessor["base"],
+              "baseTree": predicted_root, "rules": rules, "batch": data}
+    commit = q.api("POST", "/git/commits", {
+        "message": speculation_message(record), "tree": tree,
+        "parents": [head] + [m[1] for m in data["members"]]})["sha"]
+    q.api("POST", "/git/refs", {"ref": "refs/heads/" + speculation_ref(head), "sha": commit})
+    # No combined-tree CI is launched on the prediction: GitHub's merge API
+    # creates a different actual main commit, so its status cannot satisfy
+    # the subsequent integration head's strict required check.
+    q.notice(f"Speculative successor prepared for group #{active['number']}: "
+             f"{len(sources)} source heads, predicted tree {tree[:12]}")
+    started = 0
+    for source in sources:
+        if (started >= SPEC_CI_STARTS or q.main_sha() != predecessor["base"]
+                or rules_digest(q) != rules):
+            break
+        fresh = q.api("GET", f"/pulls/{source['number']}")
+        sha, ref = source["head"]["sha"], source["head"]["ref"]
+        if (not eligible(q, fresh, owner) or fresh["head"]["sha"] != sha
+                or fresh["head"]["ref"] != ref or q.publication_id(ref)
+                or q.unresolved_threads(fresh["number"])
+                or not q.owner_merge_allowed(fresh, owner, list(q.pages(f"/pulls/{fresh['number']}/reviews")))):
+            continue
+        if speculative_source_ci(q, fresh):
+            started += 1
+    q.notice(f"Speculative source CI starts: {started}; no speculative combined CI or Factory sync")
+
+
+def equivalent_speculation(q, data, exact_tree):
+    """Recognize the same prediction after the predecessor's protected merge.
+
+    The caller has freshly checked all source heads, reviews, CI and changes
+    using expected_tree(). Even a matching prediction never replaces required
+    CI on the newly constructed integration head or authorizes a merge.
+    """
+    try:
+        actual = q.api("GET", f"/git/commits/{data['base']}")
+        parents = [p["sha"] for p in actual["parents"]]
+        if len(parents) != 2:
+            return False
+        recovered = read_speculation(q, parents[1])
+        if recovered is None:
+            return False
+        record, tree = recovered
+        if (record["predecessorBase"] != parents[0]
+                or record["baseTree"] != actual["tree"]["sha"]
+                or tree != exact_tree or record["batch"]["members"] != data["members"]
+                or record["rules"] != rules_digest(q)):
+            return False
+        prior = q.api("GET", f"/pulls/{record['predecessor']}")
+        return (group_pr(prior, q) and prior["state"] == "closed" and prior.get("merged") is True
+                and prior.get("merge_commit_sha") == data["base"]
+                and prior["head"]["sha"] == parents[1] and parse(prior)["base"] == parents[0]
+                and tree_of(q, parents[1], {}) == record["baseTree"])
+    except Exception:  # noqa: BLE001 - optional equivalence lookup cannot hold ordinary admission
+        return False
+
+
+def maybe_speculate(q, active, listed, owner, size):
+    """Best-effort lookahead cannot hold, abandon or overtake the current group."""
+    global _speculation_attempt
+    head = active["head"]["sha"]
+    if _speculation_attempt == head:
+        return
+    _speculation_attempt = head  # even a transient error cannot create a hot retry loop
+    try:
+        prepare_speculation(q, active, listed, owner, size)
+    except Exception as error:  # noqa: BLE001 - optional work must not block protected merging
+        q.notice(f"Speculative preparation deferred ({type(error).__name__}); ordinary queue continues")
+
+
 def step(q, owner, owner_token, size):
     if size < 2 or not owner_token:
         return "fallback"
@@ -895,7 +1108,10 @@ def step(q, owner, owner_token, size):
     if active:
         pr = q.api("GET", f"/pulls/{active[0]['number']}")
         try:
-            return reconcile_group(q, pr, owner, owner_token)
+            outcome = reconcile_group(q, pr, owner, owner_token)
+            if outcome == "busy":
+                maybe_speculate(q, pr, listed, owner, size)
+            return outcome
         except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
             reason = _recovery.diagnostic(q.notice, "RECONCILE_GROUP", error)
             # Do not keep an integration PR hostage indefinitely after transient
