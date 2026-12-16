@@ -7,8 +7,10 @@ import json
 import pathlib
 import re
 import urllib.parse
+import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
 MANIFESTS = ("docs/legal-acquisition-2026-12-07.json", "docs/legal-acquisition-retry-2026-12-07.json")
 LANG = {"eng": "en", "nld": "nl", "fra": "fr", "deu": "de"}
 MATERIAL = {"AMENDMENT", "AMENDS", "REPEAL", "REPEALS", "COMMENCEMENT", "IMPLEMENTS",
@@ -76,9 +78,50 @@ def archive_state(root, row, indexed, reviewed):
     return "ARCHIVED_INDEXED_REVIEW_REFERENCED"
 
 
-def load_assessments(root):
+def instrument_keys(row):
+    """Explicit identifiers for impact hints, never manifestation equivalence."""
+    key = identity(row)
+    if key[0] == "EU":
+        celex = key[2]
+        return {("CELEX", "3" + celex[1:9])} if celex.startswith("0") else {("CELEX", celex)}
+    if key[0] == "BE":
+        return {("NUMAC", key[2].upper())}
+    return {("NUMAC", x.upper()) for x in re.findall(
+        r"\bNUMAC\s*[:=]?\s*(\d{4}[A-Za-z0-9]\d{5})\b", row.get("title", ""), re.I)}
+
+
+def label_keys(label):
+    keys = {("NUMAC", x.upper()) for x in re.findall(
+        r"\bNUMAC\s*[:=]?\s*(\d{4}[A-Za-z0-9]\d{5})\b", label, re.I)}
+    keys |= {("CELEX", x.upper()) for x in re.findall(r"\bCELEX\s*[:=]?\s*(3\d{4}[RLD]\d{4})\b", label, re.I)}
+    for kind, year, number in re.findall(
+            r"\b(Regulation|Directive|Decision|Verordening|Richtlijn|Règlement)\s*\((?:EU|UE)\)\s*(\d{4})/(\d{1,4})\b",
+            label, re.I):
+        letter = {"regulation":"R", "verordening":"R", "règlement":"R", "directive":"L",
+                  "richtlijn":"L", "decision":"D"}[kind.casefold()]
+        keys.add(("CELEX", f"3{year}{letter}{int(number):04d}"))
+    return keys
+
+
+def match_labels(labels, candidates):
+    """Map exact IDs/instrument identifiers to review-only leads, including distinct manifestations."""
+    out = set()
+    for label in labels:
+        keys = label_keys(label)
+        for row in candidates:
+            sid = row["id"]
+            if (keys & instrument_keys(row) or
+                    re.search(r"(?<![A-Za-z0-9_-])" + re.escape(sid) + r"(?![A-Za-z0-9_-])", label)):
+                out.add(sid)
+    return out
+
+
+def load_assessments(root, candidates=(), impact=None):
     # Historical reviews are leads, not proof of present applicability or review validity.
+    from legalfactory import priority
     reviewed, findings, unresolved = set(), collections.defaultdict(set), []
+    impact = impact if impact is not None else collections.defaultdict(dict)
+    props = {}
     for path in sorted((root / "docs/legal-knowledge/review/assessments").glob("*.json")):
         a = json.loads(path.read_text())
         pid = a["propositionId"]
@@ -87,10 +130,26 @@ def load_assessments(root):
                 reviewed.add((sid, digest))
             elif a.get("productRelevance", {}).get("construction", {}).get("value") in {"DIRECT", "CONDITIONAL"}:
                 findings[sid].add(pid)
+        labels = set()
         for dimension, item in a.get("dimensions", {}).items():
             for lead in item.get("missingSources", []):
+                labels.add(lead)
                 unresolved.append({"propositionId": pid, "dimension": dimension, "lead": lead,
                                    "assessment": path.name})
+        # Rank historical attestations separately from current legal validity.
+        relevance = a.get("productRelevance", {}).get("construction", {})
+        labels.update(relevance.get("missingSources", []))
+        matched = match_labels(labels, candidates)
+        matched.update(sid for sid, digest in a.get("sourceDigests", {}).items() if not digest)
+        if matched and re.fullmatch(r"lk-[a-f0-9-]+", pid):
+            if pid not in props:
+                prop = root / "docs/legal-knowledge/propositions" / (pid + ".json")
+                props[pid] = priority.priority_of(json.loads(prop.read_text()))[0] if prop.is_file() else "UNKNOWN"
+            for sid in matched:
+                entry = impact.setdefault(sid, {}).setdefault(pid, {"priority": props[pid], "historicalConstructionLead": False})
+                if relevance.get("value") in {"DIRECT", "CONDITIONAL"}:
+                    entry["historicalConstructionLead"] = True
+                    findings[sid].add(pid)
     return reviewed, findings, unresolved
 
 
@@ -123,7 +182,8 @@ def failure_state(previous, key, day):
     return None
 
 
-def build(root, registry, candidates, indexed, reviewed, findings, critical, previous, day, limit):
+def build(root, registry, candidates, indexed, reviewed, findings, critical, previous, day, limit, impact=None):
+    impact = impact or {}
     groups = collections.defaultdict(list)
     by_id = collections.defaultdict(list)
     for row in registry:
@@ -148,6 +208,18 @@ def build(root, registry, candidates, indexed, reviewed, findings, critical, pre
         locations = sorted({r["url"] for r in rows if r.get("url")})
         matched_ids = set(ids) | {r["id"] for r in matches}
         blocked = set().union(*(findings.get(i, set()) for i in matched_ids))
+        historical = {}
+        for sid in matched_ids:
+            for pid, entry in impact.get(sid, {}).items():
+                current = historical.setdefault(pid, dict(entry))
+                current["historicalConstructionLead"] |= entry["historicalConstructionLead"]
+        high = {pid for pid, entry in historical.items() if entry["historicalConstructionLead"]
+                and entry["priority"] in {"P0", "P1"}}
+        # A reused ID with different manifestation is not safe for automatic
+        # replacement or repeated downloads. A reviewer can assign a distinct ID.
+        other_manifestations = [(r["id"], archive_state(root, r, indexed, reviewed))
+                                for sid in ids for r in by_id[sid] if identity(r) != key]
+        other_manifestations = [x for x in other_manifestations if x[1] not in {"ARCHIVE_MISSING", "ARCHIVE_INVALID"}]
         fetches = [r for r in rows if r.get("mode") == "fetch" and r.get("authority") == "LEGISLATION"
                    and r.get("url", "").startswith("https://") and
                    "/mopdf/" not in r["url"].lower()]
@@ -160,6 +232,8 @@ def build(root, registry, candidates, indexed, reviewed, findings, critical, pre
             status = valid[0][1]
         elif any(s[1] == "ARCHIVE_INVALID" for s in states):
             status = "ARCHIVE_INVALID"
+        elif other_manifestations:
+            status = "ARCHIVED_DIFFERENT_MANIFESTATION_REVIEW"
         elif waiting:
             status = "REGISTRY_WAIT_OR_RESTRICTED"
         elif any(r.get("mode") == "manual" for r in rows):
@@ -172,9 +246,14 @@ def build(root, registry, candidates, indexed, reviewed, findings, critical, pre
         report.append({"key": key_hash, "identity": list(key), "sourceIds": ids, "locations": locations,
                        "archiveMatches": [{"id": s[0], "state": s[1]} for s in states],
                        "constructionFindingCount": len(blocked), "propositionIds": sorted(blocked),
+                       "historicalP0P1ConstructionLeadCount": len(high),
+                       "historicalP0P1ConstructionLeadIds": sorted(high),
+                       "historicalAffectedPropositionIds": sorted(historical),
+                       "otherManifestations": [{"id": sid, "state": state} for sid, state in other_manifestations],
                        "criticalDependency": bool(set(ids) & critical), "status": status,
                        "candidates": alternatives or fetches})
-    report.sort(key=lambda r: (-r["constructionFindingCount"], -r["criticalDependency"], r["key"]))
+    report.sort(key=lambda r: (-r["historicalP0P1ConstructionLeadCount"], -r["constructionFindingCount"],
+                               -len(r["historicalAffectedPropositionIds"]), -r["criticalDependency"], r["key"]))
     selected, used = [], set()
     for row in report:
         if row["status"] != "READY_FOR_CANDIDATE_FETCH" or len(selected) >= limit:
@@ -207,12 +286,13 @@ def main():
     candidates += [dict(r, mode="manual") for r in registry if not r.get("sha256")]
     indexed = {r["id"]: r for line in (ROOT / "docs/legal-knowledge/generated/sources.jsonl").read_text().splitlines()
                if line.strip() for r in [json.loads(line)]}
-    reviewed, findings, assessment_leads = load_assessments(ROOT)
+    impact = {}
+    reviewed, findings, assessment_leads = load_assessments(ROOT, candidates, impact)
     unresolved, critical = load_dependencies(args.dependencies, findings)
     # Explicit, structured manifest references are ranking hints, never legal conclusions.
     critical |= {s["id"] for s in candidates if re.search(r"\bamend(?:ment|ing|s)?\b|\brepeal\b|\bcommencement\b|\bimplementing\b|\btransitional\b", s.get("title", ""), re.I)}
     previous = json.loads(args.previous.read_text()) if args.previous and args.previous.exists() else {}
-    rows, selected = build(ROOT, registry, candidates, indexed, reviewed, findings, critical, previous, args.day, args.limit)
+    rows, selected = build(ROOT, registry, candidates, indexed, reviewed, findings, critical, previous, args.day, args.limit, impact)
     # Markdown is authoritative for its owner checklist; preserve unresolved prose without guessing identities.
     checklist = [{"line": n, "text": line[6:]} for n, line in enumerate(
         (ROOT / "docs/texts-to-download.md").read_text().splitlines(), 1) if line.startswith("- [ ] ")]
@@ -228,7 +308,7 @@ def main():
                           "counts":dict(collections.Counter(r["status"] for r in rows)),
                           "unresolvedChecklist":checklist, "assessmentLeads":assessment_leads,
                           "unresolvedDependencies":unresolved,
-                          "priorityBasis":"historical assessment leads; not current readiness"})
+                          "priorityBasis":"historical P0/P1 construction leads, construction lead count, distinct historical propositions, dependency hints; not current readiness"})
     write("batch.json", {"status":"ACQUISITION_CANDIDATES_ONLY", "sources":selected})
 
 
