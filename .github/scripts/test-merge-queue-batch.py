@@ -93,6 +93,19 @@ class BatchTests(unittest.TestCase):
             q.main_sha.assert_not_called()
             q.api.assert_not_called()
 
+    def test_optional_preparation_can_yield_without_disabling_group_admission(self):
+        prs = [source(1, A), source(2, B)]
+        q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,
+                            labels=lambda p: set(), main_sha=lambda: BASE, notice=Mock())
+        with patch.object(batch, "group_pr", return_value=False), \
+                patch.object(batch, "choose", return_value=None) as choose, \
+                patch.object(batch, "prepare", return_value="busy") as prepare:
+            self.assertEqual(batch.step(q, "owner", "token", 4), "preparing")
+            prepare.assert_called_once()
+            self.assertEqual(batch.step(q, "owner", "token", 4, allow_prepare=False), "fallback")
+            prepare.assert_called_once()
+            self.assertEqual(choose.call_count, 2)
+
     def test_reserved_attempt_never_prepares_or_uses_a_different_base(self):
         prs = [source(1, A), source(2, B)]
         q = SimpleNamespace(pages=Mock(return_value=prs), candidates=lambda p: p,
