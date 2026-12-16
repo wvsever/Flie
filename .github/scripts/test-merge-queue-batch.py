@@ -2,7 +2,13 @@
 import base64
 import datetime
 import importlib.util
+import io
+import urllib.error
 import json
+import os
+import subprocess
+import tempfile
+import time
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
@@ -60,10 +66,20 @@ class BatchTests(unittest.TestCase):
     def test_code_admission_is_narrow_and_cannot_change_ci_policy(self):
         self.assertTrue(batch.supported_paths(["frontend/src/app/a.ts", "docs/a.md"]))
         self.assertTrue(batch.supported_paths(["backend/src/a.ts"]))
-        for path in (".github/workflows/ci.yml", "scripts/legalfactory/remote.py",
-                     "frontend/src/app/a.spec.ts", "backend/src/tests/a.ts",
-                     "package.json", "docs/legal-knowledge/generated/a.json"):
+        self.assertTrue(batch.supported_paths(["scripts/legalfactory/source_recheck.py",
+                                               "scripts/test-legal-lr7-d.py"]))
+        self.assertTrue(batch.supported_paths(["scripts/legalfactory/quality.py",
+                                               "docs/legal-knowledge/review/notes.md"]))
+        self.assertTrue(batch.supported_paths(["frontend/src/app/a.spec.ts", "backend/src/tests/a.ts"]))
+        for path in (".github/workflows/ci.yml", ".github/scripts/ci-scope.py",
+                     "scripts/legalfactory/remote.py", "scripts/e2e-server.ts",
+                     "scripts/legalfactory/policy.py", "package.json",
+                     "docs/legal-knowledge/generated/a.json"):
             self.assertFalse(batch.supported_paths([path]), path)
+        record = "docs/legal-knowledge/review/results/x.json"
+        self.assertTrue(batch.supported_paths([record]))
+        self.assertFalse(batch.supported_paths(["scripts/legalfactory/quality.py", record]))
+        self.assertFalse(batch.supported_paths(["frontend/src/a.ts", record]))
 
     def test_manifest_binds_order_base_and_heads(self):
         data = batch.manifest(BASE, [[1, A], [2, B]])
@@ -237,8 +253,40 @@ class BatchTests(unittest.TestCase):
     def test_adaptive_file_budget_keeps_small_batches_and_hard_cap(self):
         self.assertTrue(batch.within_file_budget(7, 28, 4))
         self.assertTrue(batch.within_file_budget(1, 35, 40))
-        self.assertFalse(batch.within_file_budget(2, 35, 10))
-        self.assertFalse(batch.within_file_budget(1, 80, 21))
+        self.assertTrue(batch.within_file_budget(1, 260, 40))
+        self.assertFalse(batch.within_file_budget(1, 260, 41))
+        self.assertTrue(batch.within_file_budget(2, 90, 30))
+        self.assertFalse(batch.within_file_budget(2, 90, 31))
+
+    @patch.object(batch, "member_changes")
+    def test_code_and_legal_record_cannot_form_group(self, changes):
+        prs = [source(1, A), source(2, B)]
+        q = SimpleNamespace(labels=lambda p: set(), candidates=lambda p: p,
+                            in_flight_first=lambda p: p, notice=Mock(), pages=lambda path: [])
+        q.api = lambda method, path: prs[int(path.split("/")[-1]) - 1]
+        changes.side_effect = [
+            [{"path": "scripts/legalfactory/quality.py"}],
+            [{"path": "docs/legal-knowledge/review/results/x.json"}]]
+        self.assertIsNone(batch.choose(q, prs, "owner", BASE, 4))
+        changes.side_effect = [
+            [{"path": "scripts/legalfactory/quality.py"}],
+            [{"path": "docs/legal-knowledge/review/results/x.json"}]]
+        with self.assertRaises(batch.Ineligible):
+            batch.combined_changes(q, batch.manifest(BASE, [[1, A], [2, B]]), "owner")
+
+    def test_group_write_reports_operation_without_raw_body(self):
+        error = urllib.error.HTTPError(
+            "https://api.github.com/repos/x/y/pulls", 403, "Forbidden",
+            {"x-github-request-id": "ABCD:1234"}, io.BytesIO(
+                b'{"message":"GitHub Actions is not permitted to create or approve pull requests.","secret":"never-log"}'))
+        q = SimpleNamespace(api=Mock(side_effect=error), notice=Mock())
+        with self.assertRaises(urllib.error.HTTPError):
+            batch.group_write(q, "POST", "/pulls", {}, "CREATE_PR")
+        message = q.notice.call_args.args[0]
+        self.assertIn("operation=CREATE_PR", message)
+        self.assertIn("reason=ACTIONS_PR_CREATION_DISABLED", message)
+        self.assertIn("request_id=ABCD:1234", message)
+        self.assertNotIn("never-log", message)
 
     @patch.object(batch, "prior_groups")
     def test_failed_group_halves_durably_then_falls_back_to_single(self, prior):
@@ -292,6 +340,99 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(batch.step(q, "owner", "", 4), "fallback")
         self.assertEqual(batch.step(q, "owner", "app", 1), "fallback")
         q.pages.assert_not_called()
+
+
+class LocalGitTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.repo = Path(self.temp.name)
+        self.git("init", "--initial-branch=main")
+        self.git("config", "user.name", "Queue test")
+        self.git("config", "user.email", "queue@example.invalid")
+        self.git("config", "uploadpack.allowFilter", "true")
+        self.git("config", "uploadpack.allowAnySHA1InWant", "true")
+        (self.repo / "original.md").write_text("original\n")
+        self.base = self.commit("base")
+        self.store = batch._git.GitStore(self.repo.as_uri(), max_files=2000)
+        self.addCleanup(self.store.close)
+
+    def git(self, *args):
+        return subprocess.check_output(["git", "-C", str(self.repo), *args],
+                                       stderr=subprocess.DEVNULL).decode().strip()
+
+    def commit(self, message):
+        self.git("add", "-A")
+        self.git("commit", "-m", message)
+        return self.git("rev-parse", "HEAD")
+
+    def test_large_comparison_exact_tree_and_warm_cache(self):
+        folder = self.repo / "docs" / "legal-knowledge" / "review" / "results"
+        folder.mkdir(parents=True)
+        for i in range(1200):
+            (folder / f"result-{i:04d}.json").write_text(f'{{"record":{i}}}\n')
+        head = self.commit("large publication")
+        start = time.monotonic()
+        result = self.store.compare(self.base, head)
+        cold_ms = (time.monotonic() - start) * 1000
+        self.assertEqual(len(result["files"]), 1200)
+        self.assertEqual(result["merge_base_commit"]["sha"], self.base)
+        self.assertEqual(result["ahead_by"], 1)
+        self.assertEqual(result["behind_by"], 0)
+        fetches = self.store.fetches
+        start = time.monotonic()
+        self.assertEqual(self.store.compare(self.base, head), result)
+        warm_ms = (time.monotonic() - start) * 1000
+        self.assertEqual(self.store.fetches, fetches)
+        changes = [{"path": f["filename"], "sha": f["sha"], "mode": "100644", "type": "blob"}
+                   for f in result["files"]]
+        root = self.store.tree(self.base)
+        tree = self.store.combined_tree(root, changes)
+        self.assertEqual(tree, self.git("rev-parse", head + "^{tree}"))
+        self.assertTrue(batch.within_file_budget(1, 1200, 100, self.store.max_files))
+        self.assertFalse(batch.within_file_budget(1, 1200, 801, self.store.max_files))
+        with patch.object(batch, "local_store", return_value=self.store):
+            q = SimpleNamespace(api=Mock(return_value={"sha": tree}))
+            self.assertEqual(batch.verified_tree(q, root, changes), tree)
+            q.api.return_value = {"sha": BASE}
+            with self.assertRaises(batch.Ineligible):
+                batch.verified_tree(q, root, changes)
+        self.store.max_files = 100
+        with self.assertRaises(batch._git.GitUnavailable):
+            self.store.diff(self.base, head)
+        # Compare cold and warm local latency; the real API benchmark is separate.
+        print(f"Git fixture benchmark files=1200 cold_ms={cold_ms:.2f} warm_ms={warm_ms:.2f}")
+
+    def test_rename_delete_mode_and_symlink_inventory(self):
+        self.git("mv", "original.md", "renamed.md")
+        (self.repo / "executable.md").write_text("x\n")
+        (self.repo / "executable.md").chmod(0o755)
+        (self.repo / "symlink.md").symlink_to("renamed.md")
+        head = self.commit("unusual changes")
+        by_path = {f["filename"]: f for f in self.store.compare(self.base, head)["files"]}
+        self.assertEqual(by_path["original.md"]["status"], "removed")
+        self.assertEqual(by_path["renamed.md"]["status"], "added")
+        self.assertEqual(by_path["executable.md"]["mode"], "100755")
+        self.assertEqual(by_path["symlink.md"]["mode"], "120000")
+
+    def test_divergence_and_missing_object_fail_closed(self):
+        (self.repo / "a.md").write_text("a\n")
+        head = self.commit("source")
+        self.git("checkout", "--detach", self.base)
+        (self.repo / "b.md").write_text("b\n")
+        current = self.commit("integration base")
+        result = self.store.compare(current, head)
+        self.assertEqual((result["ahead_by"], result["behind_by"]), (1, 1))
+        self.assertEqual(result["merge_base_commit"]["sha"], self.base)
+        self.assertEqual([f["filename"] for f in result["files"]], ["a.md"])
+        with self.assertRaises(batch._git.GitUnavailable):
+            self.store.compare(current, "f" * 40)
+
+    def test_ancestor_directory_collision_rejected(self):
+        changes = [{"path": "docs/a", "sha": A}, {"path": "docs/a-other", "sha": B},
+                   {"path": "docs/a/child", "sha": OLD}]
+        with self.assertRaises(batch.Ineligible):
+            batch.coalesce_changes(SimpleNamespace(), BASE, changes, {})
 
 
 if __name__ == "__main__":
