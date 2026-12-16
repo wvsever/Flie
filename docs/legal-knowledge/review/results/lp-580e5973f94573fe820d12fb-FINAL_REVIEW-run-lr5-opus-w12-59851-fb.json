@@ -1,0 +1,613 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-580e5973f94573fe820d12fb",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w12-59851-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "963384f322ef052c0b8872c9173ffa41a8906323",
+  "startedAt": "2026-12-16T07:30:22Z",
+  "completedAt": "2026-12-16T07:33:03Z",
+  "assigned": [
+    "lk-09e45f38-5ec7-4b2d-b7a2-6bb945fb2a10",
+    "lk-1ddc0cd9-d696-4bd4-b3ba-6458fbbfa85b",
+    "lk-472e2697-875e-4015-afe5-a27164a09392",
+    "lk-6d247d70-5872-4de5-958e-22991fd638b1",
+    "lk-7959c139-ace3-49e7-80ce-75cb6fb02493",
+    "lk-c35ebaea-e1b8-4954-a31c-7c654b9d42db",
+    "lk-d6b6010a-422d-4f36-955d-f1161b076b32",
+    "lk-e1d19b0a-c3f0-4941-b6ff-72203ff2d402",
+    "lk-ed1c9b85-b13e-49f1-bfdc-9b9409afd755",
+    "lk-f9011f22-d116-4de8-b33a-c13dc73441bc",
+    "lk-f9d8ee39-e608-4512-9bfe-f4fab9f8ee22"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-09e45f38-5ec7-4b2d-b7a2-6bb945fb2a10",
+      "inputSha256": "41a4b82ebed215bb7238743e93f627d87d21252f6045375a08b975bae26470f0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8a32ba4b89e327101300a253",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f04b6fa963e2b9ea466e9cbf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f924bced091e0bb5ced1ae54",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "41a4b82ebed215bb7238743e93f627d87d21252f6045375a08b975bae26470f0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Posting Act in force (Justel consolidation to 11 July 2022); PC 124 is listed in art. 2, 5°, so it can reach a construction company doing cross-border third-party haulage with posted drivers.",
+        "blind": true
+      },
+      "notes": "Art. 2, 5° quoted and translated correctly (five joint committees incl. construction, third-party transport only, King may adapt list after NAR advice); amendment markers 2020 and 2022 correct; archive currency limit disclosed."
+    },
+    {
+      "propositionId": "lk-1ddc0cd9-d696-4bd4-b3ba-6458fbbfa85b",
+      "inputSha256": "9026fd8c95c7782801c5c38d3c6ba1589495a5638bbb8762ca7e4d7d5f1f0c81",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The second condition (inspectors may ask the state of establishment for assistance through IMI when an EU/UK employer does not supply the documents in time or has no IMI account) is a power of the inspectors, not a condition of the employer's duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Move it to limitations as context, or type it as an inspectors' power, so the conditions hold only the employer's duty modalities."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-03860e821d471c882af66ff6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f924bced091e0bb5ced1ae54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f04b6fa963e2b9ea466e9cbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d82efe54064af5d9954df742",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a32ba4b89e327101300a253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4c8bf998245631c246f1b98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c695a281b5785ca6d174432",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c5e94840b80d75c43a75686",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0dce7d590b38522112e11886",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-09e45f38-5ec7-4b2d-b7a2-6bb945fb2a10": "41a4b82ebed215bb7238743e93f627d87d21252f6045375a08b975bae26470f0"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9026fd8c95c7782801c5c38d3c6ba1589495a5638bbb8762ca7e4d7d5f1f0c81",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Posting Act in force (Justel consolidation to 11 July 2022); PC 124 is listed in art. 2, 5°, so it can reach a construction company doing cross-border third-party haulage with posted drivers.",
+        "blind": true
+      },
+      "notes": "Art. 7/1/1 § 2 correctly stated: after posting, on express request, within eight weeks, four document sets, via IMI or by post/e-mail for non-EU/non-UK employers; art. 4 exclusions and art. 7/1 § 6 interplay correct."
+    },
+    {
+      "propositionId": "lk-472e2697-875e-4015-afe5-a27164a09392",
+      "inputSha256": "3d4bcdf6e984baa6b9188b22f31094d2a8700c0cdf939fff760d0e1596b83704",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dcc9521eb663f0e4faabe453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c02e87bf7fdb50ac0f5d82e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2669377900c86bada6f13b69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3d4bcdf6e984baa6b9188b22f31094d2a8700c0cdf939fff760d0e1596b83704",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Act of 20 March 1991 and RD of 26 September 1991 on contractor recognition, relevant to construction companies tendering for public works; regional implementing rules unknown and disclosed.",
+        "blind": true
+      },
+      "notes": "RD art. 14 § 2 criteria quoted verbatim; no amendment marker on art. 14 (RD consolidation to 26 April 2024: amendments only to arts. 2, 3, 10, 11). Permission framing, scope of Act art. 3 and the Gewestregering/Minister authority issue disclosed as unknown."
+    },
+    {
+      "propositionId": "lk-6d247d70-5872-4de5-958e-22991fd638b1",
+      "inputSha256": "6ca1bfad43b2b0acdb10f12159a770c41b708e9e422a6aa3dd20320a18f9181a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8de2139ba5a4db14f4cfe70c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92598d9f750e21c66ac1dd3e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02c2829138fa8c110a85be7c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6ca1bfad43b2b0acdb10f12159a770c41b708e9e422a6aa3dd20320a18f9181a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Act of 20 March 1991 and RD of 26 September 1991 on contractor recognition, relevant to construction companies tendering for public works; regional implementing rules unknown and disclosed.",
+        "blind": true
+      },
+      "notes": "Act art. 10, second paragraph verified verbatim: 20 months, renewable twice by 20 months at the request of the person concerned; second paragraph carries no amendment marker; currency limit (consolidation to 6 October 2017) disclosed."
+    },
+    {
+      "propositionId": "lk-7959c139-ace3-49e7-80ce-75cb6fb02493",
+      "inputSha256": "7713f6eea4b2951f1d62153a73b50db47ba928554e4c8698dfff448fa4fc868b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 4 was replaced (bracket marker [1 ... ]1, W 2022-06-19/01 art. 7), not inserted; an earlier art. 4 existed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Say 'Art. 4 was replaced in this wording by the Act of 19 June 2022, in force 11 July 2022'.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d82efe54064af5d9954df742",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f924bced091e0bb5ced1ae54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0dce7d590b38522112e11886",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-09e45f38-5ec7-4b2d-b7a2-6bb945fb2a10": "41a4b82ebed215bb7238743e93f627d87d21252f6045375a08b975bae26470f0"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7713f6eea4b2951f1d62153a73b50db47ba928554e4c8698dfff448fa4fc868b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Posting Act exclusion in force since 11 July 2022; low relevance to construction companies, stated as such.",
+        "blind": true
+      },
+      "notes": "Art. 4, 6° three passenger-transport cases correctly rendered; Regulation 1073/2009 condition attached to the third case only, as in the text."
+    },
+    {
+      "propositionId": "lk-c35ebaea-e1b8-4954-a31c-7c654b9d42db",
+      "inputSha256": "eab4ce7d6eea720dd9168d8d3c1b66508783db5d102579ef3394e8e6cc10ccfd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The archived Walloon R.T. Gaz (AGW of 12 July 2007, walloon-gas-distribution-technical-regulation-2007), to which the ORES connection regulation says it is wholly subject, is binding regulation: art. 52 requires connection works to meet applicable 'normes, règlements et prescriptions' and art. 61 § 1 makes the URD provide a space for metering, its extent and location set in concertation. The record says no binding text was identified without mentioning it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add that the R.T. Gaz arts. 52 and 61 were read: they oblige the user to provide a suitable metering space but do not themselves make sheet G-04 or its fire-resistance values binding; whether the 2007 R.T. Gaz is still the version in force was not verified.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0074ca14a0f1fada6ebdc238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-326ac67e985281f9b39e2c44",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bee87e466dc14756a786af95",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "eab4ce7d6eea720dd9168d8d3c1b66508783db5d102579ef3394e8e6cc10ccfd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Operator technical sheet for ORES gas connections in Wallonia, correctly framed as a non-legal connection requirement relevant to builders of multi-dwelling buildings.",
+        "blind": true
+      },
+      "notes": "Quotes verified; correctly typed as TECHNICAL_SPEC/reference with unknown binding force; existing-building cabinet alternative correctly stated."
+    },
+    {
+      "propositionId": "lk-d6b6010a-422d-4f36-955d-f1161b076b32",
+      "inputSha256": "3d7aaf04960a9c6fec07c43f88ca5af142377a9fb2a6092e02e364d590825ca1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dcc9521eb663f0e4faabe453",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c02e87bf7fdb50ac0f5d82e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2669377900c86bada6f13b69",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3d7aaf04960a9c6fec07c43f88ca5af142377a9fb2a6092e02e364d590825ca1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Act of 20 March 1991 and RD of 26 September 1991 on contractor recognition, relevant to construction companies tendering for public works; regional implementing rules unknown and disclosed.",
+        "blind": true
+      },
+      "notes": "RD art. 14 § 3 quoted verbatim; issuing authority conflict (Minister in RD vs Gewestregering in Act) disclosed as unknown."
+    },
+    {
+      "propositionId": "lk-e1d19b0a-c3f0-4941-b6ff-72203ff2d402",
+      "inputSha256": "14067323293c23e5c1db2104a51599e498193d32ef91013d6353c07e8ff66ac3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action combines the choice of location, grouping near the road at ground floor or first basement, provision by the developer with plan approval, and the separate 25 m rule (meters in a shelter at the property boundary). The 25 m branch is a distinct alternative with its own trigger.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e8"],
+          "proposedCorrection": "Consider splitting the 25 m shelter rule into its own reference record, or state it as a condition/exception of the location rule.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "R.T. Gaz (AGW 12 July 2007) art. 61 § 1, archived, is the binding basis for the user's duty to provide a metering space whose extent and location are set in concertation with the DSO; it is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Cite R.T. Gaz art. 61 § 1 as the binding context, noting it does not make G-04's specific location rules binding; currency of the 2007 R.T. Gaz not verified.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0074ca14a0f1fada6ebdc238",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-326ac67e985281f9b39e2c44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75e02ef4f67aebdffa52bfd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afcd98fd8fa896f903c85aaa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bcd8d65d2502851fda8cc17d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e71fdaee0dc722a1a8afc69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7e627905c13a74907da494c3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "14067323293c23e5c1db2104a51599e498193d32ef91013d6353c07e8ff66ac3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Operator technical sheet for ORES gas connections in Wallonia, correctly framed as a non-legal connection requirement relevant to builders of multi-dwelling buildings.",
+        "blind": true
+      },
+      "notes": "Quotes verified; non-legal force correctly stated."
+    },
+    {
+      "propositionId": "lk-ed1c9b85-b13e-49f1-bfdc-9b9409afd755",
+      "inputSha256": "5b26e1e989b064d5eaefb47e41fe2500ed23eb8544faad8f3ca2cfac52077a3e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Art. 4 was replaced, not inserted, by the Act of 19 June 2022 (marker [1 ... ]1, art. 7).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Say 'replaced in this wording'.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d82efe54064af5d9954df742",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a32ba4b89e327101300a253",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f924bced091e0bb5ced1ae54",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0dce7d590b38522112e11886",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f04b6fa963e2b9ea466e9cbf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-09e45f38-5ec7-4b2d-b7a2-6bb945fb2a10": "41a4b82ebed215bb7238743e93f627d87d21252f6045375a08b975bae26470f0"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5b26e1e989b064d5eaefb47e41fe2500ed23eb8544faad8f3ca2cfac52077a3e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Posting Act in force (Justel consolidation to 11 July 2022); PC 124 is listed in art. 2, 5°, so it can reach a construction company doing cross-border third-party haulage with posted drivers.",
+        "blind": true
+      },
+      "notes": "Art. 4, 2° and the art. 2, 6° definition correctly stated; 2° carries no smart-tachograph limitation, correctly omitted."
+    },
+    {
+      "propositionId": "lk-f9011f22-d116-4de8-b33a-c13dc73441bc",
+      "inputSha256": "05309bbcd7c0f4a59f91e8d760d7a8cfca6d6aa7b7300da1dd4494dad0e4cdad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Point 1.2 (scope) was replaced by the RD of 7 December 2016 (marker [1 ... ]1, art. 91, in force 1 April 2017); the third scope category (non-industrial parts up to 500 m2 per compartment) did not exist for applications filed between 15 August 2009 and 1 April 2017, yet the condition states it as applying from 15 August 2009.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State that the third scope category comes from the 2017 version and that the scope for earlier applications follows the pre-2017 annex version (not archived as such, transitional rule unread).",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-27d6753db17f3229c5b9ca96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c0fb7880965a83132f48876",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa76fb3c5407806ed6242a6d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d49c680e04eff7146a085b71",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f0982cac7c39b2b9cf0c5204",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcc659e703cd72986f0939b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c512336d42681b83131b97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-611a2d01d1699e8ef3873114",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "05309bbcd7c0f4a59f91e8d760d7a8cfca6d6aa7b7300da1dd4494dad0e4cdad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Basic fire-safety standards Annex 6 apply to new industrial buildings and extensions designed and built by construction companies; scope, exclusions and art. 1-2 rules are stated.",
+        "blind": true
+      },
+      "notes": "Point 7.3 verified verbatim, unmarked in the consolidation to 23 June 2022; Annex 6 scope 1.2.1/1.2.2, RD arts. 1-2, Annex 1 br as unknown (image) all correct. Transitional rules of the 2016 and 2022 amending decrees disclosed as unread."
+    },
+    {
+      "propositionId": "lk-f9d8ee39-e608-4512-9bfe-f4fab9f8ee22",
+      "inputSha256": "a365fe0f97585c03eff2855afbc6470bbf39f6db39b182278135153cdd0436ac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception says the Act 'and so this duty' does not apply, but art. 7/3 is an exemption, not a duty; for excluded drivers the exemption itself is unavailable, as the limitations correctly say.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Reword to 'the whole Act, and so this exemption, does not apply ...'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f249017e6f302403c854b228",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f924bced091e0bb5ced1ae54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f04b6fa963e2b9ea466e9cbf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d82efe54064af5d9954df742",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8a32ba4b89e327101300a253",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c695a281b5785ca6d174432",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a16b264f5dc946b5dc2e8a82",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-963fa7e66d09dced1b8bf5f7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0dce7d590b38522112e11886",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-09e45f38-5ec7-4b2d-b7a2-6bb945fb2a10": "41a4b82ebed215bb7238743e93f627d87d21252f6045375a08b975bae26470f0"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a365fe0f97585c03eff2855afbc6470bbf39f6db39b182278135153cdd0436ac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Federal Posting Act in force (Justel consolidation to 11 July 2022); PC 124 is listed in art. 2, 5°, so it can reach a construction company doing cross-border third-party haulage with posted drivers.",
+        "blind": true
+      },
+      "notes": "Art. 7/3 verified verbatim; Programme Act 1989 Title II ch. IV section 2 heading ('Toezicht op de prestaties van de deeltijdse werknemers') confirmed in the archive; art. 8 last paragraph interplay correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.2,
+      "detail": "run once by the orchestrator at 963384f322ef052c0b8872c9173ffa41a8906323 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at 963384f322ef052c0b8872c9173ffa41a8906323 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

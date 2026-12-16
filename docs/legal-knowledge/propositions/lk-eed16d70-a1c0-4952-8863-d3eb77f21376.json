@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "1.2.0",
+  "id": "lk-eed16d70-a1c0-4952-8863-d3eb77f21376",
+  "kind": "prohibition",
+  "title": "RVA leaflet E21 (guidance): days on which the worker normally does not work (e.g. Saturday as the normal inactivity day) are not declared as temporary-unemployment days; binding related rule: no benefit for working days on which, by custom, no work is done (royal decree of 25 November 1991, art. 55, 1°)",
+  "jurisdiction": "BE",
+  "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
+  "evidence": [
+    {
+      "id": "e1",
+      "sourceId": "rva-infoblad-e21-construction-economic",
+      "sourceSha256": "23d57823be74b63700322bec99299854c908ee0e8170541bf1ee9d5fb318d3bf",
+      "passageId": "p-629c0ca711e62f962f1efa17",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "dagen waarop de arbeider normaal niet werkt (bv. zaterdag als dat de normale inactiviteitsdag is);"
+    },
+    {
+      "id": "e2",
+      "sourceId": "unemployment-royal-decree-1991",
+      "sourceSha256": "6e06067d1ea41d00f58e705d775a8c8729f28fc4b3c7b1a08c8b382cb5ee6f01",
+      "passageId": "p-24a64b2365912b40aca3efb1",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "voor de werkdagen waarop gewoonlijk niet gewerkt wordt ingevolge de gebruiken in de sector, de streek, de plaats of de onderneming, zolang de werknemer door een arbeidsovereenkomst verbonden blijft."
+    }
+  ],
+  "actor": {
+    "text": "Construction employer placing manual workers in temporary unemployment for economic reasons (RVA guidance).",
+    "evidenceIds": ["e1"]
+  },
+  "action": {
+    "text": "RVA guidance (leaflet E21, INSTRUCTION, not law): may not declare as temporary-unemployment days the days on which the worker normally does not work (for example Saturday where that is the normal inactivity day).",
+    "evidenceIds": ["e1"]
+  },
+  "conditions": [
+    {
+      "text": "Binding related rule (benefit side): no benefit is granted for working days on which, by custom of the sector, region, place or undertaking, no work is normally done, as long as the worker remains bound by an employment contract (art. 55, 1°, of the royal decree of 25 November 1991).",
+      "evidenceIds": ["e2"]
+    }
+  ],
+  "exceptions": [],
+  "timing": [],
+  "quantities": [],
+  "limitations": [
+    "No binding text was located that forbids the employer, as such, to declare these days; the prohibition is stated by the leaflet only. Art. 55 of the royal decree of 25 November 1991 (unemployment-royal-decree-1991, Justel consolidation updated to 14 October 2026) was read; the rest of art. 55, 1° (termination of the contract limited to such days) and the ministerial decree of 26 November 1991 were not analysed for this record.",
+    "RVA/ONEM employer leaflet E21 on temporary unemployment for economic reasons in construction (rva-infoblad-e21-construction-economic, archived update of 18 March 2025) is administrative guidance (INSTRUCTION), not law; later versions were not verified.",
+    "LR5 improvement 2026-12-16: split from the compound record lk-11ed7d68-ff3b-4b48-9219-54200676283f, which two blind Opus initial reviews (run-lr5-opus-w14-2098-a and -b, package lp-209801bc84507e1f2521203b) found bundled independently amendable rules with different legal bases; this record holds one of them. Quotations re-checked against the archived texts; the original keeps its text and history. This record: normal inactivity days (guidance-led; binding benefit rule as context).",
+    "Research proposition, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+  ],
+  "relationships": [
+    {
+      "type": "SPLIT_FROM",
+      "target": "lk-11ed7d68-ff3b-4b48-9219-54200676283f",
+      "evidenceIds": ["e1"],
+      "note": "Atomic successor: days the worker normally does not work are not temporary-unemployment days (RVA guidance)."
+    }
+  ],
+  "review": null
+}

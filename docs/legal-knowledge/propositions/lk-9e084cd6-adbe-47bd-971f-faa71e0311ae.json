@@ -4,8 +4,8 @@
   "kind": "financial",
   "title": "Royal decree of 3 May 1999 (economic unemployment): \"normal wage\" under art. 51, § 7, third and fourth paragraphs, Employment Contracts Act — 7 days full, then capped",
   "actor": {
-    "text": "Employer that owes the \"normal wage\" under art. 51, § 7, third and fourth paragraphs, of the Employment Contracts Act (manual workers' contract suspended for lack of work for economic reasons).",
-    "evidenceIds": ["e1", "e4"]
+    "text": "Employer of a manual worker whose contract is suspended for lack of work for economic reasons (art. 51 of the Employment Contracts Act) and that owes the \"normal wage\" as a sanction under art. 51, § 7, third paragraph (it did not make, or made late, the monthly first-day communication to the RVA of § 3quater) or fourth paragraph (it also failed the notice formalities). Not a wage owed on every economic-unemployment day.",
+    "evidenceIds": ["e1", "e4", "e9", "e10", "e12"]
   },
   "action": {
     "text": "For those paragraphs, \"normal wage\" means: for seven days from the first day of actual suspension under art. 51, the art. 56 normal wage; thereafter, for the days of actual suspension, the art. 56 normal wage capped at the unemployment-benefit wage ceiling.",
@@ -15,18 +15,30 @@
     {
       "text": "Only for days of actual suspension under art. 51 of the Act of 3 July 1978.",
       "evidenceIds": ["e2", "e3"]
+    },
+    {
+      "text": "Trigger (art. 51, § 7, third paragraph): the employer did not comply with § 3quater, i.e. did not communicate immediately and electronically to the RVA the first day of actual suspension in each calendar month; the Act then makes the normal wage owed for the days actually suspended, and leaves its definition to the King (this decree, art. 1).",
+      "evidenceIds": ["e9", "e10", "e1"]
+    },
+    {
+      "text": "Late compliance: if the employer makes the § 3quater communication late, the obligation to pay the wage covers only the period before the communication (art. 51, § 7, third paragraph; the fourth paragraph has the same limit).",
+      "evidenceIds": ["e11"]
     }
   ],
   "exceptions": [
     {
-      "text": "Context, art. 2 (outside the package): an employer that does not comply with art. 51, § 7, first and third paragraphs, owes a different scale: the normal wage for seven days, again the normal wage for the next seven days of actual suspension, and only then the capped wage.",
-      "evidenceIds": ["e7", "e8"]
+      "text": "No § 3quater communication (and so no sanction for its absence) is required for a worker for whom a communication under art. 49, § 2, first paragraph, or art. 50, third paragraph, was already made in that calendar month.",
+      "evidenceIds": ["e14"]
+    },
+    {
+      "text": "Combined failure (art. 51, § 7, fourth paragraph): an employer that failed both the notice formalities of §§ 1, 2 and 5 (first paragraph) and § 3quater (third paragraph) owes seven days of normal wage and, afterwards, a normal wage whose amount the King sets. Art. 2 of this decree sets that scale: art. 56 normal wage for seven days, again for the next seven days of actual suspension, and only then capped at the unemployment-benefit wage ceiling. Art. 1 also names the fourth paragraph; reading art. 2 as the specific scale for the combined failure is ours.",
+      "evidenceIds": ["e12", "e13", "e7", "e8"]
     }
   ],
   "timing": [
     {
-      "text": "In force on 1 October 1999 (art. 3); the preamble cites art. 51, § 7, third and fourth paragraphs, inserted by the Act of 26 March 1999, and the urgency of informing employers and workers.",
-      "evidenceIds": ["e4", "e5", "e6"]
+      "text": "In force on 1 October 1999 (art. 3); the preamble cites art. 51, § 7, third and fourth paragraphs, inserted by the Act of 26 March 1999, and the urgency of informing employers and workers. The consolidated Act gives those paragraphs an entry into force of 1 January 1999.",
+      "evidenceIds": ["e4", "e5", "e6", "e15"]
     }
   ],
   "quantities": [
@@ -37,8 +49,9 @@
   ],
   "limitations": [
     "Research package rq-2fe8b20383e7285dc34b192cae0a27f9; archived Justel text of the royal decree of 3 May 1999 (NUMAC 1999012341, Gazette 23 June 1999), a generally binding royal decree. Arts. 2 and 3 (e6-e8) are context passages outside the package.",
-    "The quotes stop before the section sign rendered as U+FFFD (\"51, � 7\"). Art. 1 refers to art. 51, § 7, third and fourth paragraphs; art. 2 to art. 51, § 7, first and third paragraphs, per the full text. What those paragraphs of the Act now say (they have been amended several times since 1999) was not verified, nor how arts. 1 and 2 of this decree relate to each other in practice.",
-    "For PC 124 construction workers a sector-specific economic unemployment regime exists (royal decree of 30 July 2010); its interaction with this decree was not verified. Flie computes no pay; no executable rule. Empty collections do not imply absence."
+    "The quotes stop before the section sign rendered as U+FFFD (\"51, � 7\"). Art. 51, § 3quater and § 7 were read in the archived consolidated Act of 3 July 1978 (employment-contracts-act-1978): the sanction paragraphs still carry the 1999 wording and still refer to the King's definition of normal wage. Art. 77/4, § 6, third and fourth paragraphs, applies the normal wage as determined by the King for art. 51, § 7, third paragraph, to white-collar employees (record lk-e723b887). The archived Justel text of this decree lists no amendments. The day and window of the § 3quater communication are set by the royal decree of 14 November 2011, art. 1ter (record lk-3b38bf97).",
+    "The PC 124 royal decree of 30 July 2010 (archived as pc124-economic-unemployment-royal-decree-2010) implements art. 51, § 1 (notice, durations, notice contents) and contains no normal-wage rule, so it does not displace art. 51, § 7 or this decree for construction manual workers. The current amount of the unemployment-benefit wage ceiling is not archived (unknown). Flie computes no pay; no executable rule. Empty collections do not imply absence.",
+    "LR5 improvement 2026-12-16: two blind Opus reviews (run-lr5-opus-w14-2980-a and -b) found the trigger missing and the Act wrongly marked as unread. The actor now states the art. 51, § 7, third and fourth paragraph triggers, conditions add the § 3quater duty and the late-communication limit, an exception adds the same-month exemption, and art. 2 is placed as the scale for the combined failure (e9 to e15 from the archived Act); the 'not verified' and PC 124 limitations were replaced."
   ],
   "jurisdiction": "BE",
   "regulatoryIds": ["REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd"],
@@ -122,18 +135,79 @@
       "versionStart": "",
       "versionEnd": "",
       "quote": "- in de daaropvolgende periode van zeven dagen, voor de dagen tijdens welke de uitvoering van de overeenkomst krachtens artikel 51 van de wet van 3 juli 1978 werkelijk geschorst is, het normaal loon in de zin van artikel 56 van dezelfde wet te betalen;"
+    },
+    {
+      "id": "e9",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-1b253d1764db47c90e70bbce",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever die zich niet gedraagt naar de bepalingen van � 3quater is verplicht aan de werkman zijn normaal loon te betalen voor de dagen tijdens welke de uitvoering van de overeenkomst krachtens dit artikel werkelijk geschorst is."
+    },
+    {
+      "id": "e10",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-d3080e58279770367262458f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever is verplicht de eerste dag van de werkelijke schorsing van de uitvoering van de overeenkomst, krachtens dit artikel, in elke kalendermaand onmiddellijk op elektronische wijze mee te delen aan de Rijksdienst voor Arbeidsvoorziening."
+    },
+    {
+      "id": "e11",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-1b253d1764db47c90e70bbce",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "Leeft de werkgever de in � 3quater bedoelde verplichtingen laattijdig na, dan geldt de verplichting om het loon te betalen enkel gedurende de periode voorafgaand aan de mededeling."
+    },
+    {
+      "id": "e12",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-1b253d1764db47c90e70bbce",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever die zich niet gedraagt naar de in het eerste en het derde lid bedoelde bepalingen, is gehouden aan de werkman zijn normaal loon te betalen tijdens een periode van zeven dagen vanaf de eerste dag van de werkelijke schorsing van de uitvoering van de overeenkomst; hij is tevens gehouden aan de werkman, in de daaropvolgende periode, voor de dagen tijdens welke de uitvoering van de overeenkomst krachtens dit artikel werkelijk geschorst is, een normaal loon te betalen waarvan de Koning het bedrag bepaalt."
+    },
+    {
+      "id": "e13",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-d3080e58279770367262458f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever die zich niet gedraagt naar de bepalingen van �� 1, 2 en 5 betreffende de formaliteiten van kennisgeving, is gehouden aan de werkman zijn normaal loon te betalen tijdens een periode van zeven dagen vanaf de eerste dag van de werkelijke schorsing van de uitvoering van de overeenkomst."
+    },
+    {
+      "id": "e14",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-d3080e58279770367262458f",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "De werkgever wordt van deze mededeling vrijgesteld indien gedurende de kalendermaand voor de betrokken werknemer reeds mededeling werd gedaan met toepassing [3 van artikel 49, � 2, eerste lid, of]3 van artikel 50, derde lid."
+    },
+    {
+      "id": "e15",
+      "sourceId": "employment-contracts-act-1978",
+      "sourceSha256": "9190020e3b9528204d6be8492c0032f1753d095482012d27518ac5cb325a1df4",
+      "passageId": "p-1b253d1764db47c90e70bbce",
+      "versionId": "",
+      "versionStart": "",
+      "versionEnd": "",
+      "quote": "<W 1999-03-26/30, art. 125, 042; Inwerkingtreding : 01-01-1999>"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
-    "propositionSha256": "a4c88106ce9daa8e997406479231057d92a8c66de4d1394b5f8a9961691ef31f",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the 1999 royal decree on normal wage supports the claims, and the Employment Contracts Act still gives the King power to define normal wage in the consolidated text."
-  },
+  "review": null,
   "secondOpinions": [
     {
       "reviewer": "Fable",

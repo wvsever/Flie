@@ -5,12 +5,20 @@
 #
 # Every output is computed once and handed to the steps that use it. Change-aware routing
 # (.github/scripts/legal-change-scope.py) skips only work whose inputs did not change: compatibility tests and
-# determinism repeats run when the factory's code or contracts change, on main and on manual runs; a proposition
-# correction, new research or review results run the full-corpus pipeline once; Markdown-only changes run nothing.
+# determinism repeats run when the factory's code or contracts change, on manual and nightly runs, or when
+# the comparison cannot be verified. Data-only PRs, verified main pushes and exact integration-group dispatches
+# run the full-corpus pipeline once; Markdown-only PRs run nothing.
 # The protocol, guard and factory tests are not repeated here: required CI (ci.yml, legal_index) runs them.
 name: LR7 legal quality pipeline
 on:
   workflow_dispatch:
+    inputs:
+      full:
+        description: Run comprehensive LR7 checks and determinism repeats
+        type: boolean
+        default: false
+  schedule:
+    - cron: '17 3 * * *'
   pull_request:
     paths:
       - 'scripts/legalfactory/**'
@@ -77,6 +85,8 @@ jobs:
 
       - name: Classify changes
         id: scope
+        env:
+          LR7_FULL: ${{ inputs.full }}
         run: |
           python3 .github/scripts/test-legal-change-scope.py
           python3 .github/scripts/legal-change-scope.py
@@ -174,6 +184,7 @@ jobs:
           if [ "$REPEAT" = true ]; then diff -r "$RUNNER_TEMP/lr7-d" "$RUNNER_TEMP/lr7-d-repeat"; fi
           git diff --exit-code
           cat "$RUNNER_TEMP/lr7-d/reconciliation.md" >> "$GITHUB_STEP_SUMMARY"
+          python3 -c 'import json,sys; print(json.dumps(json.load(open(sys.argv[1]))["summary"], sort_keys=True))' "$RUNNER_TEMP/lr7-d/reconciliation.json"
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         if: steps.scope.outputs.reconcile == 'true'
@@ -197,6 +208,20 @@ jobs:
           retention-days: 30
           if-no-files-found: error
 
+      - name: LR7 source-triggered reassessment discovery
+        if: steps.scope.outputs.reconcile == 'true'
+        run: |
+          python3 scripts/legal-factory.py source-rechecks --projection "$RUNNER_TEMP/lr7-d-quality/quality-projection.json" --inventory "$RUNNER_TEMP/lr7-a/rejection-inventory.json" --output "$RUNNER_TEMP/lr7-source-rechecks" >> "$GITHUB_STEP_SUMMARY"
+          git diff --exit-code
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.scope.outputs.reconcile == 'true'
+        with:
+          name: lr7-source-rechecks
+          path: ${{ runner.temp }}/lr7-source-rechecks/source-rechecks.json
+          retention-days: 30
+          if-no-files-found: error
+
       - name: LR7-E retrieval modes at the commit date
         if: steps.scope.outputs.reconcile == 'true'
         env:
@@ -211,6 +236,8 @@ jobs:
             python3 scripts/legal-factory.py retrieve --as-of "$asof" --counts | diff "$RUNNER_TEMP/lr7-e-counts.json" -
           fi
           git diff --exit-code
+          cp "$RUNNER_TEMP/lr7-e-counts.json" "$RUNNER_TEMP/lr7-d/retrieval-counts.json"
+          cat "$RUNNER_TEMP/lr7-e-counts.json"
           { echo '### LR7-E retrieval modes'; echo '```json'; cat "$RUNNER_TEMP/lr7-e-counts.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       # Cached extractions of other extraction code are never read again; drop them so this cache does not keep

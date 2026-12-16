@@ -1,0 +1,1104 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-69d232e80dfc18815a74132e",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w15-g3-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "fe1b1b2829d369661ea83462c0c9133aa683d83e",
+  "startedAt": "2026-12-16T13:13:28Z",
+  "completedAt": "2026-12-16T13:17:10Z",
+  "assigned": [
+    "lk-0c2f9c18-30b8-4e37-929f-721b520527cf",
+    "lk-82b067c1-a315-410e-8251-29fd9f09288d",
+    "lk-dbbc5a2e-2c53-44a9-894d-827a16e2d914",
+    "lk-df01222d-dd0b-40c9-8163-5b6ec12276a2",
+    "lk-ed72e3c0-17ba-4287-8ffe-4640003633c3",
+    "lk-f207f060-2b46-465a-9788-31e15d8cdb49",
+    "lk-f47d23e3-6f21-4ad6-b562-13a704e65e4d",
+    "lk-08b87e97-1139-4707-9ede-712c2b710ef2",
+    "lk-3691f42e-f556-40b2-a0a9-1c94070b1e29",
+    "lk-985397d7-adcd-46e0-9be8-75e76514e407"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0c2f9c18-30b8-4e37-929f-721b520527cf",
+      "inputSha256": "d71ee5ca8d528fdaf4075c6626b60682a63a978c41de2fb89841725ba3f7fe52",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The product note says a temporary-unemployment day without a confirmed communication should not be presented as validly suspended; for force majeure (art. 26) the record itself says no communication duty was found in binding text, so the note is broader than the rules it summarises.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Limit the product note to suspensions under arts. 49, 50 and 51 of the Act of 3 July 1978.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-176c5ce6ad8e789febd0358c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b1e199092d29a1b4b1fdea4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba19dab183b29b6ad449355b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d9eda2380390bbf5bbf14fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be670a9a4bfd16086a6af7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14098c14dd502a9c0e98ccc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00f7f97073566f20f03da580",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93573d772f2e6fac88e0339b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d71ee5ca8d528fdaf4075c6626b60682a63a978c41de2fb89841725ba3f7fe52",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Temporary-unemployment communication duties of arts. 49-51 apply to construction employers of manual workers.",
+        "blind": true
+      },
+      "notes": "Reference record; portal page labelled guidance, Act arts. 49, 50 and 51 § 7 lead and were checked in the archived consolidation (amended to 2026); pointers to the per-regime records are accurate."
+    },
+    {
+      "propositionId": "lk-82b067c1-a315-410e-8251-29fd9f09288d",
+      "inputSha256": "27689002178ce8b7875ff905aa613a90072b21e6592e1bc3981f62f5da3e3ebc",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "The recovery summary merges art. 15, §§ 2 and 3 of the PC 124 agreement: for card holders ('rechthebbende') Constructiv recovers only the first 24 days once a threshold is exceeded (§ 2), while the full recovery up to the 60th day and the EUR 15 / EUR 30 surcharges for economic unemployment apply to workers not covered by § 2 (§ 3).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e30", "e32", "e33"],
+          "proposedCorrection": "Distinguish art. 15, § 2 (card holders: first 24 days) from § 3 (other workers: all days up to the 60th, with the surcharges), or leave the detail to lk-829a947b.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-77a5d4c15cc277916d26ea88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a11205bdfa64dbc42859f72",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-21128e7e785526e33b96000b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-082e6dc951e2d2aeb52b2e28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eca1716041c4fb19970a9bd4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b10fc13a6f64d1d363ca44e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d3080e58279770367262458f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b253d1764db47c90e70bbce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1480a7883b2375ca735b67a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9fbb45708a37779d4e2f3352",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd059509e72943d64bc8bb43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc6f20bdce0ba7469bbdaf17",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ddc45b91d0859e2734a95fd5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-64839e5c2bc0c718cd0ff6dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07f0e0b3e3757836f9cc3007",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bcad87965378cd70d1d1d41e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab474cfd3cc8fbfc187a0722",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2278a1d7feb7f14b6f3e023d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d3e6c0d481ab798eb129a96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14ee0df5c90e16f0410052f6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8fafc9570489895d4a059535",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66ddfb44c7d0cad29350e9a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22fe59e43e635d93bfd91e50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e63ae39aa7295325930e6aa1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3ca05d5aa8a8962789d71f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577d811dd337a771f8867700",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bdd4ed71d11f396d4bbc92d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f9801d9ef90a1d85a94b6e4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "27689002178ce8b7875ff905aa613a90072b21e6592e1bc3981f62f5da3e3ebc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The art. 51 § 8 and art. 29 supplements and the PC 124 agreement apply to construction manual workers.",
+        "blind": true
+      },
+      "notes": "Reference record; arts. 29, 51 § 8 and 131 of the Act, the PC 124 agreement of 5 February 2026 (arts. 13-15, 18) and art. 32 of the Act of 5 December 1968 checked; binding date deferred to lk-829a947b, which states 12 November 2025 at the earliest."
+    },
+    {
+      "propositionId": "lk-dbbc5a2e-2c53-44a9-894d-827a16e2d914",
+      "inputSha256": "e1c8638679cd46b57f4796e080e88962a5e26fe6797215ea00cf7106a70294d3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f237b016298533304eb7da0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bbc12c9ece54411245580b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e721d0825f0d40eb5c39339c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-978e3d816d463d9cf1d44d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e59aa0dc51ba6fe1a6eb107",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea64002ce3dbdeb872d0ea4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5c5ba8ee2a9bbbcb6ce78fee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dec282236dca0338731f468",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c90f0a7251eb8a0667d7b9e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-147cecd417acee435f0b4966",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3db7d8eed270a7e58add3e50",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6dd8f89616dde5f0cd240422",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8017c77f2483911a8692eea9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-42714a041a551cf6a4d2ad9b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe342e0329a748a4c6f16781",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84d1dd5a1ed0dfc0fe0f572e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fafe2f78a23b33d5b92142d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d7a28815f6213382ef475ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-295a6f0470d923c044599f68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e1c8638679cd46b57f4796e080e88962a5e26fe6797215ea00cf7106a70294d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers on temporary unemployment must use the eC3.2.",
+        "blind": true
+      },
+      "notes": "Reference record of RVA E74/T71 access steps, labelled guidance; art. 71ter §§ 1 and 4 (consolidation current to 2026) and art. 6 of the royal decree of 9 July 2024 checked."
+    },
+    {
+      "propositionId": "lk-df01222d-dd0b-40c9-8163-5b6ec12276a2",
+      "inputSha256": "75a72579456b71968a6b15c6bbb2aee5edcc1ced5fad1622affd87f96be9c48f",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "True duplicate: the normative rule (PC 124 worker must always meet the art. 71 control-card duties whether or not the contract is suspended, and as a temporarily unemployed claimant through the electronic application under art. 71ter, § 4) is the same rule, from the same passages, as active record lk-8e536d0f-d8af-4fc5-967d-33b0eea3cd9f (near-identical title) and is also stated in lk-d314cbe7 and lk-d5c114f0; the action itself concedes this. Keeping a second kind 'obligation' record for one rule creates two owners that can drift.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14", "e15"],
+          "proposedCorrection": "Merge into lk-8e536d0f (adding the labelled T71/E74 guidance points and the PC 327 and transitional notes there), or rebuild this record as kind 'reference' stating no rule of its own and pointing to lk-8e536d0f for the decree rule.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 71, fourth and fifth paragraphs refer to the 'applicable' duties (word 'toepasselijke' inserted from 1 January 2025); under the third paragraph items 1° and 5° do not apply to an e-card user.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14"],
+          "proposedCorrection": "Say 'the applicable control-card duties' and note that items 1° and 5° do not apply to an e-card user.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8625440c6301607d1d0c64ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cd5947e6f01650e5ff5693a",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-978e3d816d463d9cf1d44d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c89d8c44b76954da957ad4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0e3a6e073025ba1f164f7af0",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-ffb745676d583b83988d0c75",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f237b016298533304eb7da0e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4bbc12c9ece54411245580b3",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-e721d0825f0d40eb5c39339c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db713606aad2a9c6e4dcf3ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf28b6890aed4fea64569d2c",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-5b5b95d729b3eac4e2cb0416",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bc0ab1a17e0a83c65aa94582",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2f1e064e42830a43ce243e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87c7db0c17cf41ba5492a5b3",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-f661ed3f874831db8177a53d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84d1dd5a1ed0dfc0fe0f572e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-1fafe2f78a23b33d5b92142d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-295a6f0470d923c044599f68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f02a2257cbb6323fe11f64db",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decision under art. 7, § 4 of the royal decree of 9 July 2024 (extension of the paper-card transition), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "75a72579456b71968a6b15c6bbb2aee5edcc1ced5fad1622affd87f96be9c48f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 workers are the direct subject of art. 71, fifth paragraph.",
+        "blind": true
+      },
+      "notes": "Legally correct and guidance well labelled, but a duplicate of the active decree-led record lk-8e536d0f."
+    },
+    {
+      "propositionId": "lk-ed72e3c0-17ba-4287-8ffe-4640003633c3",
+      "inputSha256": "49335d75e4e810f7169f6557e2fdfef4fab9f1da5c9ee4e7583d9654958ea521",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "Art. 92, § 5 extends only the term of § 2, first paragraph (two months) or § 3; it does not extend the six-month strike term or the three-year term, which derogate from the first paragraph. The record's 'the term' after listing those terms is ambiguous. Art. 92, § 4 (permanent impossibility) is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14"],
+          "proposedCorrection": "State that the one-month extension applies to the two-month term of § 2, first paragraph (and § 3), and mention § 4 as context.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5cf60ef4f2ddbcda23b67295",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a3d3f651e9cf1d40bd62d8a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-498ce041f338fe5296ad8de3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-05c6a2eb389e35a2ba2bd8c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d35827c6b2e802af8e9836b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6ed0c296d6a5a500b35e7ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a48fb51e73bd2e797c703259",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4433ffbb6664d45953b28a42",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ef66dabc9e8818e18945b72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a184e0c63e53578afa298e08",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-deff2d08edc2fe25eacb98e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2cc518a98e6765f13913147",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Former wording of art. 92, § 2 paragraph repealed by art. 206 of the Act of 18 July 2025 (not shown in the consolidation)"
+      ],
+      "attestation": {
+        "propositionSha256": "49335d75e4e810f7169f6557e2fdfef4fab9f1da5c9ee4e7583d9654958ea521",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Payment-institution deadline for construction workers' temporary-unemployment benefit applications; context for the employer.",
+        "blind": true
+      },
+      "notes": "Art. 92 §§ 1, 2, 5 and art. 87 of the ministerial decree of 26 November 1991 checked in the consolidation (to 2026); E29/T79 kept as guidance; the repealed paragraph is properly left unknown. No active duplicate (lk-5c3def68 is a legacy REJECTED record)."
+    },
+    {
+      "propositionId": "lk-f207f060-2b46-465a-9788-31e15d8cdb49",
+      "inputSha256": "9017a4dfa41f4d2b7e437eff91e1fab68706017a18b410023a737660dc3ac44e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The archived royal decree of 25 November 1991 does contain binding text on recovering benefits wrongly granted because the contract was not validly suspended under the Act of 3 July 1978: art. 169, last paragraph, excludes recovery (from the worker) when the employer is bankrupt or closed, the Closure Fund does not pay and other workers were normally paid; arts. 169-170 make recovery a matter of the director against the unemployed person. The record says no archived text was read; this context belongs beside the guidance on employer repayment.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e6"],
+          "proposedCorrection": "Add art. 169, first and last paragraphs, and art. 170 of the royal decree as context: the decree's default recovery is from the worker with a non-recovery case after an invalid suspension; the employer-repayment method rests on a text not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-158fb7fe3b415fe337d30236",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-104bd539ef6d24f38d7d4ef6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-589474678eb682f97c5f41f3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4dbb4eea20586f59023f1f6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15646291b41d4a0fc3a6de8c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59f30736457c4763b6ec06b2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bee40374eae31705453c6eef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ea5fb3808ad512fe6d6ee5b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-69c96aa6378c10ec3c0517a3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Binding instrument introducing the employer's repayment of gross benefits after a non-valid suspension (from 1 July 2022), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "9017a4dfa41f4d2b7e437eff91e1fab68706017a18b410023a737660dc3ac44e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers using economic or strike-related temporary unemployment.",
+        "blind": true
+      },
+      "notes": "Guidance-only record, clearly labelled (title, authorityType INSTRUCTION, limitations); quotations match both RVA pages. The binding source of the employer repayment from 1 July 2022 is not archived and is correctly left unknown."
+    },
+    {
+      "propositionId": "lk-f47d23e3-6f21-4ad6-b562-13a704e65e4d",
+      "inputSha256": "f19197bcbc95c5ec996369ce95ce902aba9f6de4d11ffa265da29139f2a04d04",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "E74's 'from the first effective unemployment day of each month in which the worker is placed on temporary unemployment' does not fit construction, where art. 71, fifth paragraph requires the duties always; the record could point to lk-8e536d0f for PC 124 workers. Also, recording work before it starts is a binding duty (art. 71, first paragraph, 4°), not only guidance.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Add a pointer that for PC 124 workers the card is completed from the first day of the month (art. 71, fifth paragraph; lk-8e536d0f), and cite art. 71, 4° for the 'Werk' entry.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e721d0825f0d40eb5c39339c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-001420276765516297a54309",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f83bbd8a6c9617fb9df4ec4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-540f28978f40d473df150ae8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-221e6275612d7c3de7ea4c07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-730bad239d409ecdf62d129c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7fff34d26eb5140d5e38815",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16cb00f1eea1f6e30f0b2d88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c6baf4016fbd6eb449cc000",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-375385b05e317f4b351f0904",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ee79c9930714bcdd50b08ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0df7c6eec26e0db214d29c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-31835cbcb544683f8042683f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84d1dd5a1ed0dfc0fe0f572e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-23a1eafc9d2c02dcd0e8482a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1fafe2f78a23b33d5b92142d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f19197bcbc95c5ec996369ce95ce902aba9f6de4d11ffa265da29139f2a04d04",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction workers on temporary unemployment complete the eC3.2.",
+        "blind": true
+      },
+      "notes": "Calendar codes correctly labelled as RVA guidance; art. 71ter § 2 (applied by § 4) leads on the confirmation date and the E74 difference is recorded under the existing open question."
+    },
+    {
+      "propositionId": "lk-08b87e97-1139-4707-9ede-712c2b710ef2",
+      "inputSha256": "be8168a3956275701a5f0b75c10b9264316852b6591403c48293ebf2bdec3c73",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "True duplicate of active lk-f51fb8cb-46f0-4f20-ba4f-22104c9002f2 (the DEPENDS_ON target): that record already states the art. 114, § 6 rates with ceiling C, both exceptions (income-guarantee allowance divided by 26; apprentice amount of art. 124 without art. 115) and that the amounts are the same whatever the family situation. This record's only addition, that § 6 is not graded by family category or duration unlike § 3, is a reading of the same paragraph. Two records now own art. 114, §§ 6 and 7.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e6", "e8"],
+          "proposedCorrection": "Keep one owner for art. 114, §§ 6 and 7: either merge this record's § 3 comparison into lk-f51fb8cb, or remove the § 6/§ 7 rule and exceptions from lk-f51fb8cb (leaving it the art. 115 minimums and amounts) and keep this record as the atomic rate record.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-305e02c08e7859900753da55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03dbadce8be447883e897db5",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-a6693f2deeef8759c1b2279f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc1579940108b1871925fa79",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a42cb8f40f594f94bb255e67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77a5d4c15cc277916d26ea88",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-0a11205bdfa64dbc42859f72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d75d86872dc8a23300fe5ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00019d76a3ae26aff251f2b4",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-7518340920dceadfa8762f88",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-f51fb8cb-46f0-4f20-ba4f-22104c9002f2": "dd4190a1dda6cd2bb8637f427ed2247235cd617129a2f4958801c00def78ff04"
+      },
+      "unreadSources": ["Wording of art. 114 before 1 March 2026 (not in the consolidation)"],
+      "attestation": {
+        "propositionSha256": "be8168a3956275701a5f0b75c10b9264316852b6591403c48293ebf2bdec3c73",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Benefit rate for construction workers on temporary unemployment (bad weather and economic reasons at 60%).",
+        "blind": true
+      },
+      "notes": "Content checked against art. 114 §§ 3, 6, 7 (wording from 1 March 2026) and is correct; disposition is MERGE because the same rule and exceptions are owned by lk-f51fb8cb. Dependency digest verified."
+    },
+    {
+      "propositionId": "lk-3691f42e-f556-40b2-a0a9-1c94070b1e29",
+      "inputSha256": "f8b6924882d8e2ccd3d24cf07ad15ecf0fa6129c959ea1c6d62ce59325240041",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The E21 statements on replacement cards (employer) and non-compensable crossed-out days (director's discretion) are a second actor and consequence beside the worker's historical card duties.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Optionally move the crossings-out guidance to its own historical guidance record or a limitation.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-09a5ac69824980da71a847e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f19f75b0b9a7b0f32915d0ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd831696a1c73c66baea3c4e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-317e39eb9ea6fd7012be9267",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-879fd3386b558db11de6aacb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-df07fb666ec144eed12e56c5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-19e5256b50b51aca19071ddd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-17888de10873ab030c9676ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ad687790dbb8a4d023c4379e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-512bd9c3e22b6cf653a665d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fbdb363ed063f879cc3272ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61292c06fad2226bc6f4697f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a207500da48dcebe32b0579d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ad82bdd618fcca0120e2e2fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce4dbde25e4ffa6388fe6d64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-65314ef2051f38a3b72de3a2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f02a2257cbb6323fe11f64db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-295a6f0470d923c044599f68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4e098df50599688f92a6bead",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-812fe9f7a409deebd81e398c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e36fd19f5dd32cc86834555",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d48b25fa138422896be386c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d2f1e064e42830a43ce243e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87c7db0c17cf41ba5492a5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f661ed3f874831db8177a53d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decision under art. 7, § 4 of the royal decree of 9 July 2024, not archived",
+        "Former wording of arts. 83 to 86bis of the ministerial decree of 26 November 1991"
+      ],
+      "attestation": {
+        "propositionSha256": "f8b6924882d8e2ccd3d24cf07ad15ecf0fa6129c959ea1c6d62ce59325240041",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "PC 124 workers were the subject of the paper C3.2A-bouw card regime.",
+        "blind": true
+      },
+      "notes": "Historical record correctly bounded to before 1 January 2025 (or the art. 7 transition, ending 31 December 2025 at the latest); art. 71 and the royal and ministerial decrees of 9 July 2024 lead; construction is not within the art. 6 exclusion. Not a duplicate of the current-rule records."
+    },
+    {
+      "propositionId": "lk-985397d7-adcd-46e0-9be8-75e76514e407",
+      "inputSha256": "89ef48384ec2630b0a7769076973b19227512b16d67c675b6d4f7439c84af428",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "True duplicate: the record's binding rule (art. 118, § 3: the average daily wage taken at the start of temporary unemployment is kept and revised on an application under art. 133, § 1, 4°) and its exception (art. 118, § 3, third paragraph, 45+ resumption) are stated in active lk-f51fb8cb-46f0-4f20-ba4f-22104c9002f2 (condition 1 and exception 2), as the record's own last limitation concedes; the ceiling C, the T66 EUR 3,571.18 cap and the RVA daily table are also in lk-f51fb8cb. Two records own one rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e13", "e14", "e21", "e22", "e23", "e24"],
+          "proposedCorrection": "Keep a single owner for art. 118, § 3: remove the art. 118, § 3 condition and exception from lk-f51fb8cb (which then keeps the rates and minimums) and keep this record, or fold this record's art. 133, § 1, 4° triggers and T66 comparison into lk-f51fb8cb and retire it with a MERGED_INTO edge.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The art. 114, § 7 apprentice amount concerns the benefit rate, not the wage basis of art. 118, § 3, and is already in lk-08b87e97 and lk-f51fb8cb.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e29"],
+          "proposedCorrection": "Drop the art. 114, § 7 exception here and point to the rate record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d0fca17e46a8bd6893b0ead5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a42cb8f40f594f94bb255e67",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-77a5d4c15cc277916d26ea88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-305e02c08e7859900753da55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03dbadce8be447883e897db5",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-a6693f2deeef8759c1b2279f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-88b90f2f5689cc6d2c018766",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7806dc2c2ce4e8daa6f9909",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-48425f3c91e5634f2631bb8e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-57916093eae115780a5115b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-812e7d89a3f267fa8b08755e",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-cdc7f3fe174462c882a20fe2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-109c529bb8b4abe95b4dc4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4119770423d9dea987d8737e",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-52a91765ccd37ac7ec2641ff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d75d86872dc8a23300fe5ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00019d76a3ae26aff251f2b4",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-7518340920dceadfa8762f88",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4d16087473c60ef80c6e9091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96f2fd1f660ca49c6a139648",
+          "outcome": "DUPLICATE"
+        },
+        {
+          "passageId": "p-524144880a6043c368bc9a6a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc1579940108b1871925fa79",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "89ef48384ec2630b0a7769076973b19227512b16d67c675b6d4f7439c84af428",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Benefit basis for construction workers on temporary unemployment.",
+        "blind": true
+      },
+      "notes": "Art. 118 § 3, art. 133 § 1 4° and art. 111 checked and correctly reproduced; T66 differences properly labelled. Disposition MERGE because lk-f51fb8cb already owns the same rule and exception."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.7,
+      "detail": "run once by the orchestrator at fe1b1b2829d369661ea83462c0c9133aa683d83e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.9,
+      "detail": "run once by the orchestrator at fe1b1b2829d369661ea83462c0c9133aa683d83e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

@@ -143,8 +143,15 @@ export interface Engagement {
   /** Recorded by a person for the dossier (BC4, ADR 0031). */
   readonly postingStatus: PostingStatus;
   readonly postingNote: string | null;
+  /**
+   * Manual or not (BC29, ADR 0050 amendment); 'unknown' until an administrator records it. Only
+   * on what administrators read.
+   */
+  readonly workerCategory?: WorkerCategory;
   readonly version: number;
 }
+
+export type WorkerCategory = 'manual' | 'other' | 'unknown';
 
 export type PostingStatus = 'unknown' | 'domestic' | 'posted' | 'exempt';
 export type DossierKind =
@@ -483,6 +490,10 @@ export interface WorkOrder {
   readonly version: number;
   readonly createdAt: string;
   readonly updatedAt: string;
+  /** Marked as mechanical ground works by the office (BC27, ADR 0066). */
+  readonly groundWorks?: boolean;
+  /** Findings of unexpected cables or pipes nobody is recorded as told about yet. */
+  readonly groundFindingsOpen?: number;
 }
 
 export interface WorkOrderOutcome {
@@ -1345,4 +1356,155 @@ export interface ReceivedCrewMessage {
   readonly sentAt: string;
   readonly confirmedAt: string | null;
   readonly confirmedLanguage: string | null;
+}
+
+/** Invoices and credit notes to customers (B3, ADR 0068). Money in cents, quantities in thousandths. */
+export type InvoiceKind = 'invoice' | 'credit-note';
+export type InvoiceState = 'draft' | 'issued';
+export type InvoiceLineKind = 'labour' | 'material' | 'fixed' | 'progress' | 'other' | 'credit';
+
+export interface Invoice {
+  readonly id: string;
+  readonly kind: InvoiceKind;
+  readonly projectId: string;
+  readonly creditsInvoiceId: string | null;
+  readonly billToName: string;
+  readonly billToAddress: string;
+  readonly billToVatNumber: string | null;
+  readonly customerReference: string | null;
+  readonly note: string | null;
+  readonly paymentTermDays: number | null;
+  readonly state: InvoiceState;
+  readonly number: string | null;
+  readonly issuedOn: string | null;
+  readonly dueOn: string | null;
+  readonly issuedAt: string | null;
+  readonly netCents: number | null;
+  readonly taxCents: number | null;
+  readonly grossCents: number | null;
+  readonly sellerName: string | null;
+  readonly sellerAddress: string | null;
+  readonly sellerVatNumber: string | null;
+  readonly sellerBankAccount: string | null;
+  /** The last day Flie keeps it as the company's invoice archive; null on a draft or when off. */
+  readonly archiveUntil: string | null;
+  readonly version: number;
+  readonly createdAt: string;
+  readonly updatedAt: string;
+}
+
+export interface InvoiceSummary extends Invoice {
+  readonly projectLabel: string;
+  readonly creditsInvoiceNumber: string | null;
+  readonly lineCount: number;
+}
+
+export interface InvoiceLine {
+  readonly id: string;
+  readonly invoiceId: string;
+  readonly position: number;
+  readonly kind: InvoiceLineKind;
+  readonly description: string;
+  readonly quantityThousandths: number;
+  readonly unit: string;
+  readonly unitPriceCents: number;
+  readonly netCents: number;
+  readonly taxCodeId: string | null;
+  readonly taxLabel: string;
+  readonly taxRateBasisPoints: number;
+  readonly taxNote: string | null;
+  readonly sourceKind: 'approved-week' | 'material-booking' | 'work-order' | 'progress' | null;
+  readonly sourceId: string | null;
+  readonly sourceKey: string | null;
+  readonly sourceQuantity: number | null;
+  readonly sourceRevision: number | null;
+  readonly creditsLineId: string | null;
+  readonly releasedByLineId: string | null;
+  readonly creditedBy: {
+    readonly invoiceId: string;
+    readonly number: string | null;
+    readonly state: InvoiceState;
+  } | null;
+}
+
+export interface InvoiceDetail {
+  readonly invoice: Invoice;
+  readonly lines: readonly InvoiceLine[];
+  readonly project: {
+    readonly id: string;
+    readonly label: string;
+    readonly contractValueCents: number | null;
+    readonly previousProgressCents: number;
+  };
+  readonly credited: { readonly invoice: Invoice; readonly lines: readonly InvoiceLine[] } | null;
+  readonly creditNotes: readonly {
+    readonly id: string;
+    readonly number: string | null;
+    readonly state: InvoiceState;
+  }[];
+  /** For a progress claim: the project's earlier issued claims and their credit notes. */
+  readonly earlierDocuments: readonly {
+    readonly id: string;
+    readonly kind: InvoiceKind;
+    readonly number: string;
+    readonly issuedOn: string;
+  }[];
+}
+
+export interface InvoiceTaxCode {
+  readonly id: string;
+  readonly label: string;
+  readonly rateBasisPoints: number;
+  readonly invoiceNote: string | null;
+  readonly active: boolean;
+  readonly version: number;
+}
+
+export interface InvoiceSettings {
+  readonly sellerName: string;
+  readonly sellerAddress: string;
+  readonly sellerVatNumber: string | null;
+  readonly sellerBankAccount: string | null;
+  readonly version: number;
+}
+
+export interface InvoiceOverview {
+  readonly invoices: readonly InvoiceSummary[];
+  readonly taxCodes: readonly InvoiceTaxCode[];
+  readonly settings: InvoiceSettings | null;
+}
+
+export interface BillableSources {
+  readonly project: {
+    readonly id: string;
+    readonly label: string;
+    readonly contractValueCents: number | null;
+  };
+  readonly weeks: readonly {
+    readonly workerId: string;
+    readonly workerName: string;
+    readonly weekStart: string;
+    readonly approvedMinutes: number;
+    readonly billedMinutes: number;
+  }[];
+  readonly materials: readonly {
+    readonly id: string;
+    readonly workOrderId: string;
+    readonly workOrderTitle: string;
+    readonly item: string;
+    readonly quantityThousandths: number;
+    readonly unit: string;
+    readonly bookedAt: string;
+    readonly reversed: boolean;
+    readonly billedOn: string | null;
+  }[];
+  readonly workOrders: readonly {
+    readonly id: string;
+    readonly title: string;
+    readonly plannedOn: string;
+    readonly state: string;
+    readonly signedVersion: number | null;
+    readonly billedOn: string | null;
+  }[];
+  readonly progressClaimedCents: number;
 }

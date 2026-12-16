@@ -1,0 +1,623 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-41e47743ede97b41b0fdd216",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w11-41e4-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "f538009c4e301947002cd5370e73286a9f33bfd7",
+  "startedAt": "2026-12-16T06:02:01Z",
+  "completedAt": "2026-12-16T06:04:40Z",
+  "assigned": [
+    "lk-98bdb417-219e-4e16-a98c-53cfbd27000c",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd27000d",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd27000e",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd27000f",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd270010",
+    "lk-98bdb417-219e-4e16-a98c-53cfbd270011",
+    "lk-9d842d55-f914-4555-907d-9084fca6c153",
+    "lk-9ec43d67-7a8b-4d21-a6b8-f1e29503c47d",
+    "lk-a8662c98-97d2-48bc-8ab6-8a5e47b79bbd",
+    "lk-a91cd289-a844-4cfb-85a8-39cdb55c2160"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd27000c",
+      "inputSha256": "03194788d400a7140cbe88a7e720a2744365a37505b4ab243742f547696f6960",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 7 point 3.2 limits chapter 3 to the parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1 (low, medium-high and high buildings; not industrial buildings under annex 6, not existing buildings under art. 1). The record states no condition, so title and actor read as applying to every parking. Chapter 3 was inserted on 1 July 2022 (KB 20 May 2022 art. 51) with no transitional clause in annex 7; which annex version governs a building depends on the building application date and on the unarchived amending decree and annex texts, so applicability by date must stay unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing annex 7 point 3.2 (parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1, quoted from the archived text) and a limitation that annexes 2/1-4/1 and the 2022 amending decree's transitional rules are not archived, so the building-application-date applicability of the 2022 parking chapter is unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/quantities",
+          "explanation": "Threshold record with empty quantities; the 3.3.6 eligibility limits of the ventilation-opening type (subcompartment <=1250 m2 above ground or <=7 m deep, d >= 0.6 D, parking total <=60 000 m2) are only implied by the actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Record 5 m2 (inclusive minimum, after deducting obstructions) and 1 m (inclusive minimum smallest dimension) as quantities and reference the 3.3.6 type eligibility as a condition or dependency.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c908d86969acde3ab2424a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd457bd8be7f722ea44c74fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50da9d75fd857cc05738c05e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 2/1, 3/1 and 4/1 as replaced by the royal decree of 20 May 2022 (published only as images in the archived consolidation; points 5.1.2.2, 5.2.4, 4.4 and 6.8.5.3 not readable)",
+        "Royal decree of 20 May 2022 amending the 7 July 1994 decree (own transitional and entry-into-force provisions; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "03194788d400a7140cbe88a7e720a2744365a37505b4ab243742f547696f6960",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Construction-relevant parking design threshold, but chapter scope and date applicability are not stated and depend on unarchived annexes.",
+        "blind": true
+      },
+      "notes": "Values and quotes match annex 7 point 3.3.6.1."
+    },
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd27000d",
+      "inputSha256": "08aa0caa07b9c8308d46938926a81f888d71ec6664f9fdb5d74cfac5208497a0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 7 point 3.2 limits chapter 3 to the parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1 (low, medium-high and high buildings; not industrial buildings under annex 6, not existing buildings under art. 1). The record states no condition, so title and actor read as applying to every parking. Chapter 3 was inserted on 1 July 2022 (KB 20 May 2022 art. 51) with no transitional clause in annex 7; which annex version governs a building depends on the building application date and on the unarchived amending decree and annex texts, so applicability by date must stay unknown. The derogated point 6.8.5.3 of annexes 2/1-4/1 is itself not archived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing annex 7 point 3.2 (parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1, quoted from the archived text) and a limitation that annexes 2/1-4/1 and the 2022 amending decree's transitional rules are not archived, so the building-application-date applicability of the 2022 parking chapter is unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Kind 'exception' without an EXCEPTION_TO link or a named target; the derogated hose-reel requirement (point 6.8.5.3 of annexes 2/1-4/1) is unarchived.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name the derogated provision explicitly and mark the target unresolved because the annex text is not archived.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bd457bd8be7f722ea44c74fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50da9d75fd857cc05738c05e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f34daf29b79eeea15044877",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 2/1, 3/1 and 4/1 as replaced by the royal decree of 20 May 2022 (published only as images in the archived consolidation; points 5.1.2.2, 5.2.4, 4.4 and 6.8.5.3 not readable)",
+        "Royal decree of 20 May 2022 amending the 7 July 1994 decree (own transitional and entry-into-force provisions; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "08aa0caa07b9c8308d46938926a81f888d71ec6664f9fdb5d74cfac5208497a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Derogation is accurately quoted, but its scope depends on annex 7 point 3.2 and unarchived annexes 2/1-4/1.",
+        "blind": true
+      },
+      "notes": "Wording of annex 7 point 3.4 correctly reproduced, including that wall hydrant requirements remain."
+    },
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd27000e",
+      "inputSha256": "befe1cca6a51e6d751af44016ab3cbc444cac666e22246acb8c4c437aea92845",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Combines two independently amendable requirements of point 3.6.2: the size limit of a parking box (at most two parking spaces) and the duty to provide two ventilation openings with their dimensions and connection. They have different triggers and consequences.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) parking box limited to at most two parking spaces and (b) two ventilation openings (top >=500 cm2 and >=15 cm high; bottom >=200 cm2) connecting directly to a circulation route, noting the permitted anti-burglary grille; link successors.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 7 point 3.2 limits chapter 3 to the parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1 (low, medium-high and high buildings; not industrial buildings under annex 6, not existing buildings under art. 1). The record states no condition, so title and actor read as applying to every parking. Chapter 3 was inserted on 1 July 2022 (KB 20 May 2022 art. 51) with no transitional clause in annex 7; which annex version governs a building depends on the building application date and on the unarchived amending decree and annex texts, so applicability by date must stay unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing annex 7 point 3.2 (parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1, quoted from the archived text) and a limitation that annexes 2/1-4/1 and the 2022 amending decree's transitional rules are not archived, so the building-application-date applicability of the 2022 parking chapter is unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-50da9d75fd857cc05738c05e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f34daf29b79eeea15044877",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cc0fa5eed8ce0646df3db43c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 2/1, 3/1 and 4/1 as replaced by the royal decree of 20 May 2022 (published only as images in the archived consolidation; points 5.1.2.2, 5.2.4, 4.4 and 6.8.5.3 not readable)",
+        "Royal decree of 20 May 2022 amending the 7 July 1994 decree (own transitional and entry-into-force provisions; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "befe1cca6a51e6d751af44016ab3cbc444cac666e22246acb8c4c437aea92845",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Construction-relevant, but chapter scope and date applicability depend on unarchived annexes.",
+        "blind": true
+      },
+      "notes": "Figures match annex 7 point 3.6.2."
+    },
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd27000f",
+      "inputSha256": "7eb2190587ef83add9a4e1925ebb11e8fb252c2d09196ccfdb7baf3292e7be05",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 7 point 3.2 limits chapter 3 to the parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1 (low, medium-high and high buildings; not industrial buildings under annex 6, not existing buildings under art. 1). The record states no condition, so title and actor read as applying to every parking. Chapter 3 was inserted on 1 July 2022 (KB 20 May 2022 art. 51) with no transitional clause in annex 7; which annex version governs a building depends on the building application date and on the unarchived amending decree and annex texts, so applicability by date must stay unknown. The limitation mentions point 3.2 but no condition states it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing annex 7 point 3.2 (parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1, quoted from the archived text) and a limitation that annexes 2/1-4/1 and the 2022 amending decree's transitional rules are not archived, so the building-application-date applicability of the 2022 parking chapter is unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2f34daf29b79eeea15044877",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc0fa5eed8ce0646df3db43c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b95eb3db7ca40a567fe7f07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 2/1, 3/1 and 4/1 as replaced by the royal decree of 20 May 2022 (published only as images in the archived consolidation; points 5.1.2.2, 5.2.4, 4.4 and 6.8.5.3 not readable)",
+        "Royal decree of 20 May 2022 amending the 7 July 1994 decree (own transitional and entry-into-force provisions; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7eb2190587ef83add9a4e1925ebb11e8fb252c2d09196ccfdb7baf3292e7be05",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Construction-relevant evacuation rule; scope and date applicability depend on unarchived annexes.",
+        "blind": true
+      },
+      "notes": "Two-exit rule and the cumulative single-exit derogation of 3.7.3 are correctly read."
+    },
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd270010",
+      "inputSha256": "add9eee563d8fe9f362e5057260ae78252522a8a872a4ac0d75bc0d3bac499af",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 7 point 3.2 limits chapter 3 to the parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1 (low, medium-high and high buildings; not industrial buildings under annex 6, not existing buildings under art. 1). The record states no condition, so title and actor read as applying to every parking. Chapter 3 was inserted on 1 July 2022 (KB 20 May 2022 art. 51) with no transitional clause in annex 7; which annex version governs a building depends on the building application date and on the unarchived amending decree and annex texts, so applicability by date must stay unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing annex 7 point 3.2 (parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1, quoted from the archived text) and a limitation that annexes 2/1-4/1 and the 2022 amending decree's transitional rules are not archived, so the building-application-date applicability of the 2022 parking chapter is unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cc0fa5eed8ce0646df3db43c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b95eb3db7ca40a567fe7f07",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 2/1, 3/1 and 4/1 as replaced by the royal decree of 20 May 2022 (published only as images in the archived consolidation; points 5.1.2.2, 5.2.4, 4.4 and 6.8.5.3 not readable)",
+        "Royal decree of 20 May 2022 amending the 7 July 1994 decree (own transitional and entry-into-force provisions; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "add9eee563d8fe9f362e5057260ae78252522a8a872a4ac0d75bc0d3bac499af",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Construction-relevant width threshold; scope and date applicability depend on unarchived annexes.",
+        "blind": true
+      },
+      "notes": "0.80 m and 0.60 m minimums match annex 7 point 3.7.5."
+    },
+    {
+      "propositionId": "lk-98bdb417-219e-4e16-a98c-53cfbd270011",
+      "inputSha256": "b1ceda3703396bd7c08ff6edd81d34d76ae1a38a6a0c8b28cc797f4be3df812b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Annex 7 point 3.2 limits chapter 3 to the parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1 (low, medium-high and high buildings; not industrial buildings under annex 6, not existing buildings under art. 1). The record states no condition, so title and actor read as applying to every parking. Chapter 3 was inserted on 1 July 2022 (KB 20 May 2022 art. 51) with no transitional clause in annex 7; which annex version governs a building depends on the building application date and on the unarchived amending decree and annex texts, so applicability by date must stay unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a condition citing annex 7 point 3.2 (parkings referred to in point 5.2.4 of annexes 2/1, 3/1 and 4/1, quoted from the archived text) and a limitation that annexes 2/1-4/1 and the 2022 amending decree's transitional rules are not archived, so the building-application-date applicability of the 2022 parking chapter is unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b95eb3db7ca40a567fe7f07",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 2/1, 3/1 and 4/1 as replaced by the royal decree of 20 May 2022 (published only as images in the archived consolidation; points 5.1.2.2, 5.2.4, 4.4 and 6.8.5.3 not readable)",
+        "Royal decree of 20 May 2022 amending the 7 July 1994 decree (own transitional and entry-into-force provisions; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b1ceda3703396bd7c08ff6edd81d34d76ae1a38a6a0c8b28cc797f4be3df812b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Construction-relevant; scope and date applicability depend on unarchived annexes.",
+        "blind": true
+      },
+      "notes": "Three alternative routes and direct access correctly read from 3.8.1.2."
+    },
+    {
+      "propositionId": "lk-9d842d55-f914-4555-907d-9084fca6c153",
+      "inputSha256": "421332ecf1117b2ce35e3ab2be944d6f8ec2853dd87690c2b61a2f629aa41ba2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "Point 4.5.2.3 applies only to boiler rooms with combustion appliances of cumulative input >= 75 kW (heading 4.5) supplied with gaseous fuel (4.5.2), within the heating departments referred to in point 5.1.2.2 of annexes 2/1-4/1 (4.2). These prerequisites appear only in a limitation and a vague actor ('Covered gas boiler room'); title and conditions read as applying to any boiler room with motorised dampers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: gas-fuelled boiler room; cumulative combustion input >= 75 kW (inclusive); heating department referred to in point 5.1.2.2 of annexes 2/1, 3/1 and 4/1 (chapter 4.2), citing the archived passages; note that annexes 2/1-4/1 are not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78eef66e950c559626319777",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 2/1, 3/1 and 4/1 as replaced by the royal decree of 20 May 2022 (published only as images in the archived consolidation; points 5.1.2.2, 5.2.4, 4.4 and 6.8.5.3 not readable)",
+        "Royal decree of 20 May 2022 amending the 7 July 1994 decree (own transitional and entry-into-force provisions; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "421332ecf1117b2ce35e3ab2be944d6f8ec2853dd87690c2b61a2f629aa41ba2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Relevant to HVAC installers, but threshold and scope prerequisites are missing from the operative conditions.",
+        "blind": true
+      },
+      "notes": "Triggers and the 4.9 transitional derogation are correctly quoted."
+    },
+    {
+      "propositionId": "lk-9ec43d67-7a8b-4d21-a6b8-f1e29503c47d",
+      "inputSha256": "0558bb0ec143029a7448a73b1313bb31fcb0bbda44a4c111ea3157526c2a4bae",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The exception refers to 'existing buildings as defined in the decree' without the definition in the same article: high and medium-high buildings with building application before 26 May 1995, low buildings before 1 January 1998.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Quote and state the two application-date cut-offs of art. 1.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Actor names buildings, not a party; art. 1-2 assign no duty-holder.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the article assigns no duty-holder; the provision defines the material scope.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Which annex version (pre-2012, 2012, 2017, 2022) applies depends on the building application date set by amending decrees that are not archived; annex 6 has its own scope from 15 August 2009; art. 2 second paragraph lets a building meet a later version instead.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation naming these points and the unarchived amending decrees.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-926f7104e483401b3cace260",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf0feb19503e93013f112731",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82402def7f88840bbc03af64",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 2/1, 3/1 and 4/1 as replaced by the royal decree of 20 May 2022 (published only as images in the archived consolidation; points 5.1.2.2, 5.2.4, 4.4 and 6.8.5.3 not readable)",
+        "Royal decree of 20 May 2022 amending the 7 July 1994 decree (own transitional and entry-into-force provisions; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "0558bb0ec143029a7448a73b1313bb31fcb0bbda44a4c111ea3157526c2a4bae",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Art. 1 scope is correctly stated for new buildings and extensions; project-level annex applicability depends on unarchived texts.",
+        "blind": true
+      },
+      "notes": "Art. 1 (version of 4 April 2003) is still the consolidated text; claim is faithful."
+    },
+    {
+      "propositionId": "lk-a8662c98-97d2-48bc-8ab6-8a5e47b79bbd",
+      "inputSha256": "a384dfcdff706abb4d579d3dbd3b583e81937d5fda503d8dbaf461fa8676aa86",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "Annex 5/1 point 8.1 and annex 6 point 6.6 require a BROOF(t1) roof covering and only exempt green roofs that comply with annex 7 point 5. Chapter 5 is therefore the compliance route for a green roof relying on that exemption, not a free-standing obligation for every green roof; a green roof whose covering meets BROOF(t1) is not shown to need these vegetation limits.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Reframe the condition: applies where a green roof relies on the exemption from the BROOF(t1) requirement in annex 5/1 point 8.1 or annex 6 point 6.6 (cite both archived sentences); keep the compartment-boundary vegetation rule as the consequence.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "'he' and the vegetation limit are defined in annex 1 terminology, which is not archived; evidence e2/e3 (40 m compartment length) is a separate rule used only as context.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e5"],
+          "proposedCorrection": "Explain 'he' as the reference height term of annex 1 and record annex 1 as unread; mark the 40 m compartment rule as context.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-91b384087c9ead6fedf813f5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 2/1, 3/1 and 4/1 as replaced by the royal decree of 20 May 2022 (published only as images in the archived consolidation; points 5.1.2.2, 5.2.4, 4.4 and 6.8.5.3 not readable)",
+        "Royal decree of 20 May 2022 amending the 7 July 1994 decree (own transitional and entry-into-force provisions; not archived)",
+        "Annex 1 (terminology) as amended in 2012, 2017 and 2022 (not reproduced in the archived consolidation)"
+      ],
+      "attestation": {
+        "propositionSha256": "a384dfcdff706abb4d579d3dbd3b583e81937d5fda503d8dbaf461fa8676aa86",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Relevant to roofing contractors, but the trigger is the BROOF exemption and the calculation is in an unarchived annex.",
+        "blind": true
+      },
+      "notes": "Quotes match annex 7 points 5.2 and 5.4."
+    },
+    {
+      "propositionId": "lk-a91cd289-a844-4cfb-85a8-39cdb55c2160",
+      "inputSha256": "4223c55bd5b6f2b20838b372281d522b27f99f4455feea04ee13c045bdc31e1a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The scope reference (point 5.1.2.2 of annexes 2/1-4/1) is not archived, so which installations are heating departments cannot be checked; chapter 4 does not cover industrial buildings under annex 6.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that annexes 2/1-4/1 are not archived and that annex 6 buildings are outside chapter 4.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b9dca0cac0892553208bed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3263ada213a4e01118f846d1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b875e301a928e0600cc0a97",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9132d78cf8069fe6fb3f442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8ae280be87ceb59a7c68ba7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-097bcd5d7ec882c4a7d2202b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ef6aee48e5bf3bcc7717fc2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes 2/1, 3/1 and 4/1 as replaced by the royal decree of 20 May 2022 (published only as images in the archived consolidation; points 5.1.2.2, 5.2.4, 4.4 and 6.8.5.3 not readable)",
+        "Royal decree of 20 May 2022 amending the 7 July 1994 decree (own transitional and entry-into-force provisions; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "4223c55bd5b6f2b20838b372281d522b27f99f4455feea04ee13c045bdc31e1a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Prohibition, scope condition and 4.9 transitional exception are correctly recorded; the referenced annex point is unarchived.",
+        "blind": true
+      },
+      "notes": "Prohibition and transition match annex 7 points 4.2, 4.3 and 4.9."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 16.0,
+      "detail": "run once by the orchestrator at f538009c4e301947002cd5370e73286a9f33bfd7 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at f538009c4e301947002cd5370e73286a9f33bfd7 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}

@@ -21,6 +21,8 @@ describe('WorkingTimeNotes (BC22)', () => {
     current: object[],
     before: object[] | 'not-found',
     arrangements: object[] = [],
+    workRules: object[] = [],
+    categories: object | null = null,
   ): Promise<HTMLElement> {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting()],
@@ -39,6 +41,11 @@ describe('WorkingTimeNotes (BC22)', () => {
       previous.flush({ error: 'not-found' }, { status: 404, statusText: 'Not Found' });
     else previous.flush({ entries: before, voided: [] });
     http.expectOne('/api/v1/working-time/arrangements').flush({ arrangements });
+    http.expectOne('/api/v1/working-time/work-rules').flush({ workRules });
+    const read = http.expectOne('/api/v1/worker-categories');
+    if (categories === null)
+      read.flush({ error: 'forbidden' }, { status: 403, statusText: 'Forbidden' });
+    else read.flush(categories);
     await settle(fixture);
     await settle(fixture);
     return fixture.nativeElement as HTMLElement;
@@ -117,11 +124,78 @@ describe('WorkingTimeNotes (BC22)', () => {
     );
   });
 
+  it('takes the normal weekly hours of the work rules as the company week (BC41)', async () => {
+    // Monday to Thursday 07:00–16:30 with a 30-minute break: 36 hours, above a 34-hour week.
+    const days = ['04', '05', '06', '07'].flatMap((day) => [
+      entry('start', `2027-01-${day}T06:00:00Z`),
+      entry('break', `2027-01-${day}T11:00:00Z`),
+      entry('resume', `2027-01-${day}T11:30:00Z`),
+      entry('stop', `2027-01-${day}T15:30:00Z`),
+    ]);
+    const root = await render(
+      days,
+      [],
+      [],
+      [
+        {
+          id: crypto.randomUUID(),
+          startsOn: '2026-06-01',
+          hours: {
+            days: [1, 2, 3, 4, 5],
+            windowStart: '06:00',
+            windowEnd: '19:00',
+            minDailyMinutes: null,
+            maxDailyMinutes: null,
+            normalWeeklyMinutes: 34 * 60,
+            maxWeeklyMinutes: null,
+          },
+          reference: null,
+        },
+      ],
+    );
+    const kinds = [...root.querySelectorAll('[data-note]')].map((li) =>
+      li.getAttribute('data-note'),
+    );
+    expect(kinds).toContain('company-week');
+  });
+
   it('says there is nothing to note for an ordinary week', async () => {
     const root = await render(
       [entry('start', '2027-01-05T07:00:00Z'), entry('stop', '2027-01-05T11:00:00Z')],
       [],
     );
     expect(root.textContent).toContain('No notes for this week.');
+  });
+
+  // BC29, ADR 0050 amendment (item 178): the Saturday note of royal decree no. 213 is for PC 124
+  // manual workers.
+  describe('the PC 124 Saturday note per worker', () => {
+    const saturday = [
+      entry('start', '2027-01-09T06:00:00Z'),
+      entry('stop', '2027-01-09T10:00:00Z'),
+    ];
+    const categories = (workerCategory: string, committee: string | null) => ({
+      engagements: [{ workerId: 'w-robin', startsOn: '2026-01-05', endsOn: null, workerCategory }],
+      manualCommittee: [{ committee, startsOn: '2026-01-01' }],
+    });
+
+    it('shows it plainly for a manual worker of a company on 124', async () => {
+      const root = await render(saturday, [], [], [], categories('manual', '124'));
+      expect(root.textContent).toContain('royal decree no. 213, art. 7 § 2');
+      expect(root.textContent).not.toContain('If this worker is under PC 124');
+    });
+
+    it('adds "if this worker is under PC 124" while either value is unknown', async () => {
+      const root = await render(saturday, [], [], [], categories('unknown', '124'));
+      expect(root.textContent).toContain('royal decree no. 213, art. 7 § 2');
+      expect(root.textContent).toContain('If this worker is under PC 124');
+    });
+
+    it('gives other staff the general next step instead', async () => {
+      const root = await render(saturday, [], [], [], categories('other', '124'));
+      expect(root.querySelector('[data-note="saturday"]')).not.toBeNull();
+      expect(root.textContent).not.toContain('royal decree no. 213, art. 7 § 2');
+      expect(root.textContent).toContain('Check whether a derogation applies');
+    });
   });
 });

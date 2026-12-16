@@ -109,6 +109,21 @@ class GuardTest(unittest.TestCase):
         self.assertEqual(self.rules(self.check()),["a"])
         self.assertEqual(len(self.check()),1)  # only base history is immutable against base
 
+    def test_temporal_attestation_history_is_append_only(self):
+        folder = pathlib.Path("docs/legal-knowledge/review/temporal-attestations")
+        (self.root / folder).mkdir(parents=True)
+        self.write(folder / "ta-old.json", {"synthetic": "history"})
+        self.base(record(1))
+        self.write(folder / "ta-new.json", {"synthetic": "new"})
+        self.commit()
+        self.assertEqual(self.check(), [])
+        self.write(folder / "ta-old.json", {"synthetic": "rewritten"})
+        self.commit()
+        self.assertEqual(self.rules(self.check()), ["a"])
+        (self.root / folder / "ta-old.json").unlink()
+        self.commit()
+        self.assertEqual(self.rules(self.check()), ["a"])
+
     def test_trial_results_are_immutable_but_never_authorize_proposition_changes(self):
         d0 = digest(record(1))
         d1 = digest(record(1, "edited"))

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-ea62d999-2c8d-4467-9ac4-79a4b6fcd11d",
   "kind": "financial",
   "title": "RVA T66 guidance: temporary-unemployment allowance of 60% of the (capped) wage from 1 January 2024, 65% for force majeure, whatever the family situation, with 26.75% withholding tax",
@@ -176,7 +176,8 @@
     "Source type: RVA/ONEM worker information sheet T66 on the amount of the temporary-unemployment allowance, with the wage ceiling indexed on 1 September 2026; administrative guidance, not legislation.",
     "9 December 2026, archived texts: the percentages were read in art. 114, § 6 of the royal decree of 25 November 1991 (saved consolidated text). The 26.75% withholding is now read in annex III to the royal decree implementing the Income Tax Code 1992 (saved as withholding-scales-annex-iii-income-2026, the version for income paid from 1 January 2026; nr. 79.2.2) and cited; the versions for earlier income years were not read. The date of 1 January 2024 for the 60% and 65% rates comes from the guidance; the amending decree and its commencement are not identified in a saved text.",
     "For Flie: no calculation; shown only to explain why construction workers on temporary unemployment receive employer and fund supplements.",
-    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
+    "Research proposition reviewed by Opus against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule.",
+    "LR5 improvement 2026-12-16 (findings run-lr5-opus-w15-85c3-a f1/f2, -b f1/f2/f3): split into lk-08b87e97-1139-4707-9ede-712c2b710ef2 (benefit rates of art. 114, § 6, with the § 6 third-paragraph and § 7 exceptions omitted here and the 1 March 2026 version date) and lk-be3ba36f-dcb8-43ab-b2a8-a08c344dcea6 (withholding tax under annex III, no. 79.2.2). This record keeps its historical wording and is no longer maintained; its 'all forms of temporary unemployment' wording did not state the income-guarantee and apprentice exceptions."
   ],
   "secondOpinions": [
     {
@@ -192,14 +193,13 @@
       "report": "docs/legal-knowledge/research-results/p1-046-050-followup.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-9275e5e6-e8a5-4d49-9016-a2778f4aa1dd",
-    "propositionSha256": "afa57caeffc090c5c363ecb6b94d077be584a81925b6c42ee6b615117e7aab63",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: the benefit rates and the withholding rate match article 114 and annex III; the start date comes from guidance only."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining the benefit-rate rule of the unemployment royal decree (art. 114, § 6) with the withholding-tax rule of annex III to the royal decree implementing the Income Tax Code 1992 (no. 79.2.2); different instruments, actors and amendment cycles. Blind review run-lr5-opus-w15-85c3-b found SPLIT; review -a found the omitted art. 114, §§ 6-7 exceptions, now stated in the rate successor. Original meaning and history kept.",
+    "successorIds": [
+      "lk-08b87e97-1139-4707-9ede-712c2b710ef2",
+      "lk-be3ba36f-dcb8-43ab-b2a8-a08c344dcea6"
+    ]
   }
 }
