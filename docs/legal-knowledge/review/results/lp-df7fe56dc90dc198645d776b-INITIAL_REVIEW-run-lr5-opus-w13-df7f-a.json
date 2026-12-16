@@ -1,0 +1,736 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-df7fe56dc90dc198645d776b",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-df7f-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "66a19eca92b914ab1ee63d58d58d8ed14a59900a",
+  "startedAt": "2026-12-16T08:14:44Z",
+  "completedAt": "2026-12-16T08:17:34Z",
+  "assigned": [
+    "lk-09695e3d-577d-4202-abe7-f8eab2559607",
+    "lk-14e72688-266a-47f4-b127-7fffcce29fb2",
+    "lk-50e9b568-8562-4504-98b6-404548468cab",
+    "lk-757e2ca5-bd6a-4c0c-a228-4eec1f89d570",
+    "lk-7c7f1efd-1e66-497b-a94e-923ab02cf187",
+    "lk-7cefa671-f189-4ecf-8a5a-80f3b3461a59",
+    "lk-89ebde17-7ce6-4715-8725-7c7fadb50c44",
+    "lk-ba6ce528-898f-464f-9596-ec8a8c87ef41",
+    "lk-c9abec78-fad5-4339-a7fd-a30c30c47662",
+    "lk-caac5b82-d939-4477-ad5a-7b805e347ec7"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-09695e3d-577d-4202-abe7-f8eab2559607",
+      "inputSha256": "3b6d077800d10d94fd3d44969d57726c6c7662a6d197309f911e084a8d382f41",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "For point (c) (EEA, Swiss and other agreements) art. 96(1) keeps Regulation 574/72 in force only 'so long as those agreements are not amended as a result of this Regulation'; the record generalises the 'not repealed or amended' condition of points (a) and (b) to all instruments.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "State the two conditions separately: (a) and (b) as long as those regulations are not repealed or amended; (c) as long as the agreements are not amended as a result of Regulation 987/2009.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-028f40dfd592b6be383566e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03652d63c24e17e44ded7747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-622834784ce283d907f058a7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3b6d077800d10d94fd3d44969d57726c6c7662a6d197309f911e084a8d382f41",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU social security coordination regulation directly applicable in Belgium to employers, including construction companies posting or employing cross-border workers.",
+        "blind": true
+      },
+      "notes": "Art. 96 and the 2026/2359 amendment (point 51, applying from 1 Nov 2026 under new art. 97 point 1(p)) verified; dates correct. Historical, low construction relevance."
+    },
+    {
+      "propositionId": "lk-14e72688-266a-47f4-b127-7fffcce29fb2",
+      "inputSha256": "c9a1d19fae09d73e4083597c73c84455c7014bd6d0f7f11e031601db9fc37d3c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/1/text",
+          "explanation": "Art. 19(2) of Regulation 987/2009 was replaced, and art. 19(3) added, by Regulation (EU) 2026/2359 with application from 1 November 2026 (new art. 97, second paragraph, point 1(d)): the attestation is now issued in standardised form and the institution must carry out a thorough assessment of the facts. The context condition quotes the 2009 wording and the limitation calls the 2018 consolidation the current wording without this caveat.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Cite art. 19(2) as replaced from 1 November 2026 (Regulation 2026/2359, art. 2 point 13) and mention new art. 19(3); the substance of art. 15(1) itself is unchanged until 2 November 2028.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4a66efc6ac14c225e90bf9d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-369a29ecf9bc817f1de5c816",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03652d63c24e17e44ded7747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee6bec69bc0253d4e5cd211f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-20014a498a4962589e7f25e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-968fa0415d14dd04dbba8acd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-622834784ce283d907f058a7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c9a1d19fae09d73e4083597c73c84455c7014bd6d0f7f11e031601db9fc37d3c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU social security coordination regulation directly applicable in Belgium to employers, including construction companies posting or employing cross-border workers.",
+        "blind": true
+      },
+      "notes": "Current art. 15(1) (as amended by 465/2012) and the replacement applying from 2 Nov 2028 (point 2(c)) verified against the archived texts."
+    },
+    {
+      "propositionId": "lk-50e9b568-8562-4504-98b6-404548468cab",
+      "inputSha256": "b214775c1338af5b101a86cc6c1b8941048bb2bf43a2d8f369c28575d70e077b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-20014a498a4962589e7f25e8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-90abbf34dd3c5f1a6c20b91b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aac24e367b61ba4b0413c7fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-968fa0415d14dd04dbba8acd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cce669a6300a6e803cb5b3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-622834784ce283d907f058a7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b214775c1338af5b101a86cc6c1b8941048bb2bf43a2d8f369c28575d70e077b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU social security coordination regulation directly applicable in Belgium to employers, including construction companies posting or employing cross-border workers.",
+        "blind": true
+      },
+      "notes": "Replaced art. 15 (art. 2 point 11), business-trip definition (point 6, applying from 1 Nov 2026) and Annex 6 (Annex II point 3) verified; application from 2 Nov 2028 under new art. 97 points 2(c) and 2(v) correct and not stated as current law. Directly relevant to construction postings."
+    },
+    {
+      "propositionId": "lk-757e2ca5-bd6a-4c0c-a228-4eec1f89d570",
+      "inputSha256": "ef929e63a99421eb7a0cb4ef5bdf88ab8dd2efdfb9f45190c66d14c7590eeca9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/1/text",
+          "explanation": "The future art. 14(1 bis) ends with 'In specific circumstances a derogation may be granted under art. 16(1) of the basic Regulation'; the summary of the rule applying from 2 November 2028 omits it.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e13"],
+          "proposedCorrection": "Add that art. 14(1 bis) allows a derogation under art. 16(1) of Regulation 883/2004 in specific circumstances.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36d2b74a6f81793c8514ba77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa0b61fbb52c8888be5777f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03652d63c24e17e44ded7747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e858080c59d2258d79be2c2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0058c39a454565d0ed93ac6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-622834784ce283d907f058a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3777ca83369a0e86a1515a9e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ef929e63a99421eb7a0cb4ef5bdf88ab8dd2efdfb9f45190c66d14c7590eeca9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU social security coordination regulation directly applicable in Belgium to employers, including construction companies posting or employing cross-border workers.",
+        "blind": true
+      },
+      "notes": "Art. 14(1)-(2) identical in 2009 text and 2018 consolidation; future art. 14(1), (1 bis) (point 2(b)) and art. 87 ter(4) transitional rule for art. 12 verified."
+    },
+    {
+      "propositionId": "lk-7c7f1efd-1e66-497b-a94e-923ab02cf187",
+      "inputSha256": "066700b223afd4b1631f6c79429ae1b531b70dded534fa36e947768bd340ddf1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record combines three independently amendable principles from three articles (art. 4 equal treatment, art. 5 assimilation of benefits, income, facts and events, art. 6 aggregation of periods) plus unemployment-specific rules from art. 61 and art. 66 and the art. 61 replacement applying from 2 November 2028. Each has its own trigger and consequence, and later amendments (art. 60 bis, art. 61) touch only the aggregation rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into separate propositions for art. 4 (equal treatment), art. 5 (assimilation) and art. 6 (aggregation, with the art. 61/66 limits and the art. 60 bis/61 changes from 2 November 2028 as conditions/timing of the aggregation record only).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0/text",
+          "explanation": "Current art. 61(2) excepts only the cases of art. 65(5)(a); 'frontier workers and others' is a paraphrase not in the text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Quote the exception as 'except in the cases referred to in art. 65(5)(a)'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c240dfd46170fda3830a8e61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb0820a190bcc265e9200fe1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a50cf297494e61178b0e8cff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53660ddec1f167ee7169e9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b23b03f23fab5ba94763f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0bf645590964f373032c640",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c5c3c371febfc1f4adbe4da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26430a3d7fca4f4ed8277019",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "066700b223afd4b1631f6c79429ae1b531b70dded534fa36e947768bd340ddf1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU social security coordination regulation directly applicable in Belgium to employers, including construction companies posting or employing cross-border workers.",
+        "blind": true
+      },
+      "notes": "Arts. 4-6 are not amended by Regulation 2026/2359 (checked the amending list); content correct but compound."
+    },
+    {
+      "propositionId": "lk-7cefa671-f189-4ecf-8a5a-80f3b3461a59",
+      "inputSha256": "c22f5a5740f36f1a5d5a1bffe32682c00f34679b1431df822e6e73e14bbd61bd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/timing/1/text",
+          "explanation": "The record describes only the replacement of art. 14(10) applying from 2 November 2028; the current art. 14(10) (institutions take account of the expected situation in the following twelve calendar months when applying paragraphs 8 and 9) directly governs how the 25% indication is assessed and is omitted. Also art. 14(5 ter), second sentence (art. 16 applies to all cases under that article) is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16"],
+          "proposedCorrection": "Add as a condition the current art. 14(10) (expected situation in the next twelve calendar months, consolidation of 1 January 2018) and the second sentence of art. 14(5 ter).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36d2b74a6f81793c8514ba77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ac6661fe02f41f701c7f4d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03652d63c24e17e44ded7747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b97a8d0a93e89297d428f9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-881451f6aa8810f620fa97f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0058c39a454565d0ed93ac6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-622834784ce283d907f058a7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "c22f5a5740f36f1a5d5a1bffe32682c00f34679b1431df822e6e73e14bbd61bd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU social security coordination regulation directly applicable in Belgium to employers, including construction companies posting or employing cross-border workers.",
+        "blind": true
+      },
+      "notes": "Art. 14(5), (5 ter), (7), (8) checked in the 2018 consolidation; future art. 14(10) (point 2(b)) correct."
+    },
+    {
+      "propositionId": "lk-89ebde17-7ce6-4715-8725-7c7fadb50c44",
+      "inputSha256": "3041a70acfcf74161fe4ea9a81e488def70b586ba4cb8c0466802d7f9018a2e6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action/text",
+          "explanation": "The record bundles independent rules from different articles: art. 87(1)-(2) (no rights before the date of application, earlier periods counted), art. 87(8) (ten-year transition for persons switched from Regulation 1408/71), art. 87 bis(1) (ten-year transition after Regulation 465/2012), art. 90 (repeal of Regulation 1408/71 with survival for listed instruments) and the new art. 87 ter inserted by Regulation 2026/2359. They have different actors, triggers and dates, and have been amended separately (87 bis(2) deleted, 87 ter added).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e14", "e15"],
+          "proposedCorrection": "Split into: (1) art. 87(1)-(2) temporal rules; (2) art. 87(8) and art. 87 bis(1) historical transitional periods (both ended, derived dates marked as derived); (3) art. 90 repeal of 1408/71; leave art. 87 ter to the record on Regulation 2026/2359 application dates.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69966260bb26725fd303a380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7ea572abd5b675cd7f9026d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b23b03f23fab5ba94763f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3777ca83369a0e86a1515a9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26430a3d7fca4f4ed8277019",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "3041a70acfcf74161fe4ea9a81e488def70b586ba4cb8c0466802d7f9018a2e6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU social security coordination regulation directly applicable in Belgium to employers, including construction companies posting or employing cross-border workers.",
+        "blind": true
+      },
+      "notes": "Quotes and dates verified against 883/2004 (2019 consolidation) and Regulation 2026/2359; historical, no current construction behaviour."
+    },
+    {
+      "propositionId": "lk-ba6ce528-898f-464f-9596-ec8a8c87ef41",
+      "inputSha256": "bb315719115be78840dcf0fbe7e7739bce5d3181c629c5a1e2d9771411eb38ad",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1/text",
+          "explanation": "The Luxembourg derogation is stated only for Regulation 883/2004 (arts. 65, 65 bis and 86); the new art. 97 of Regulation 987/2009 has a parallel derogation keeping arts. 56 and 70 and Annex 5 in their pre-1 November 2026 version until 2 November 2031 (extendable to 2033). Also art. 86 of 883/2004 and art. 65 bis are deleted, so 'apply' means their deletion takes effect.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e31", "e32"],
+          "proposedCorrection": "Add the parallel 987/2009 Luxembourg derogation and phrase the art. 86 / art. 65 bis entries as deletions taking effect.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b23b03f23fab5ba94763f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03652d63c24e17e44ded7747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26430a3d7fca4f4ed8277019",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2eb02f6b388e4ea12619a20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4c5c3c371febfc1f4adbe4da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-622834784ce283d907f058a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0058c39a454565d0ed93ac6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cce669a6300a6e803cb5b3b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f17fb27d00c7c6026c919ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3777ca83369a0e86a1515a9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e23a302db7edf9755ea9d8bc",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bb315719115be78840dcf0fbe7e7739bce5d3181c629c5a1e2d9771411eb38ad",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU social security coordination regulation directly applicable in Belgium to employers, including construction companies posting or employing cross-border workers.",
+        "blind": true
+      },
+      "notes": "New art. 91 of 883/2004, new art. 97 of 987/2009, art. 87 ter and art. 3 verified; dates (published 27.10.2026, in force 1.11.2026, posting/A1 changes from 2.11.2028, art. 64 from 1.1.2027) correct."
+    },
+    {
+      "propositionId": "lk-c9abec78-fad5-4339-a7fd-a30c30c47662",
+      "inputSha256": "96df62a8a6a3859ddd252b3d9848b223b4a88b02b1f19497238b9b6109867b61",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record joins the general rule of art. 11, the posting rule of art. 12 and the agreements of art. 16; art. 12 and 16 are derogations from art. 11 so the record is acceptable, but the posting rule would be easier to maintain as its own record given the separate art. 12 replacement from 2 November 2028.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e6"],
+          "proposedCorrection": "Optionally split art. 12 (posting) into its own proposition and keep art. 11 with art. 16 as exception.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The Flie note says a Belgian company posting its own workers abroad for up to 24 months 'keeps them under Belgian social security' without the other cumulative conditions (employer normally carries out substantial activities in Belgium, not replacing another posted person, art. 14 of Regulation 987/2009 for recruited workers).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Add 'if the conditions of art. 12 and art. 14 of Regulation 987/2009 are met' to the Flie note.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-104fc250d549b287976c612f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d235efb2c29ecafcf0715d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53660ddec1f167ee7169e9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b23b03f23fab5ba94763f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05c42a6d7b67f3a66b58ab11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2eb02f6b388e4ea12619a20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26430a3d7fca4f4ed8277019",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3777ca83369a0e86a1515a9e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "96df62a8a6a3859ddd252b3d9848b223b4a88b02b1f19497238b9b6109867b61",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU social security coordination regulation directly applicable in Belgium to employers, including construction companies posting or employing cross-border workers.",
+        "blind": true
+      },
+      "notes": "Arts. 11, 12 (465/2012 wording) and 16 verified; replaced art. 12 and 11(2) from 2 Nov 2028 and art. 87 ter(4) correctly dated."
+    },
+    {
+      "propositionId": "lk-caac5b82-d939-4477-ad5a-7b805e347ec7",
+      "inputSha256": "cf3b8c06c27f35ee51307374819a350d68bc858214807bf8d62311734c82f7cd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c63741b394c1e1a7504945bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03652d63c24e17e44ded7747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b9eb206359161fa68cb909a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68e1067af267b77359006e45",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-622834784ce283d907f058a7",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cf3b8c06c27f35ee51307374819a350d68bc858214807bf8d62311734c82f7cd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "EU social security coordination regulation directly applicable in Belgium to employers, including construction companies posting or employing cross-border workers.",
+        "blind": true
+      },
+      "notes": "Art. 16 identical in 2009 text and 2018 consolidation; replacement of paras 1-3 and 5 applying from 2 Nov 2028 (point 2(d)) verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.7,
+      "detail": "run once by the orchestrator at 66a19eca92b914ab1ee63d58d58d8ed14a59900a for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "run once by the orchestrator at 66a19eca92b914ab1ee63d58d58d8ed14a59900a for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 34
+  }
+}

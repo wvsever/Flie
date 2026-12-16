@@ -1,0 +1,683 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2b2fcfec7f1c47262fb11c40",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w13-df7a-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "aa4389abf7e6adf7f1cc5ddf0bcf44bd4c7c5610",
+  "startedAt": "2026-12-16T08:50:27Z",
+  "completedAt": "2026-12-16T08:52:45Z",
+  "assigned": [
+    "lk-0c983594-9785-4a56-a9bb-6df8d6bef4f3",
+    "lk-2964e1e8-a35f-450e-ae5a-4809805ffd6c",
+    "lk-3be04ade-be44-4fed-add2-46c495e60a8f",
+    "lk-4cde203f-8dfb-4480-91a9-aa3bdc5c3279",
+    "lk-986c69ac-3c83-4957-8216-c064250dc5c7",
+    "lk-cc2ba0c5-ad52-4e65-9c86-e5fdda5b137b",
+    "lk-dd1f2f65-d412-4ad0-8724-09af4005a2e5",
+    "lk-ebad491e-7dbe-44f6-a6c5-5e1332613565"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0c983594-9785-4a56-a9bb-6df8d6bef4f3",
+      "inputSha256": "b8cd92a78be74d943ebb46c1fd9a148b29199f41a1622a8300024a532ca289d5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The condition states art. 14(1) of Regulation 987/2009 in its current wording (already subject to the sending State's legislation immediately before starting work). Regulation (EU) 2026/2359 replaces art. 14(1) from 2 November 2028 (new art. 97, second paragraph, point 2(b)): the person must have been subject to that legislation for at least three months immediately before. The timing claims mention art. 14(1 bis) but not this change; the record does not state the new wording as current, so this is a completeness point only.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e22", "e23"],
+          "proposedCorrection": "Add to the second timing claim that from 2 November 2028 art. 14(1) of Regulation 987/2009 requires prior subjection for at least three months immediately before the start of the work (Regulation (EU) 2026/2359, art. 2, point 10(a)), or point to lk-9e807063 for it.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Exceptions is empty. Art. 16(1) of Regulation 883/2004 lets Member States agree exceptions to arts. 11 to 15, which in practice extends postings beyond 24 months; the record mentions art. 16(1) only as a derogation from the future art. 14(1 bis). The art. 16 rule is stated in lk-30a0dc9d and the limitation says empty arrays are not proof of no exceptions, so this is not material.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add an exception claim or limitation: Member States may by common agreement provide exceptions to art. 12 under art. 16(1) of Regulation 883/2004 (lk-30a0dc9d-e08f-4e64-9afb-04400b85aea5).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The personal-scope condition reproduces only art. 2(1). Third-country nationals legally resident in a Member State are covered through Regulation (EU) No 1231/2010, which is not archived; a construction company posting non-EU workers could read the condition as excluding them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add a limitation that the extension to third-country nationals by Regulation (EU) No 1231/2010 (and its Danish and UK exceptions) is not archived and stays unknown here.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa0b61fbb52c8888be5777f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-104fc250d549b287976c612f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36d2b74a6f81793c8514ba77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47420abef75c7c4b302d1bed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-929d2bd098fc7acfa2684f06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f880cffeacdecf33a0ece6be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07113991e8f55ed504360849",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26430a3d7fca4f4ed8277019",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53660ddec1f167ee7169e9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b23b03f23fab5ba94763f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05c42a6d7b67f3a66b58ab11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2eb02f6b388e4ea12619a20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e858080c59d2258d79be2c2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0058c39a454565d0ed93ac6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-622834784ce283d907f058a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3777ca83369a0e86a1515a9e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3be04ade-be44-4fed-add2-46c495e60a8f": "397737b1786ae26771d69f472eb6a6814a2b1951caac3269b1e933166e6e32aa"
+      },
+      "unreadSources": [
+        "Regulation (EU) No 1231/2010 (extension of Regulations 883/2004 and 987/2009 to third-country nationals legally resident in the EU): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "b8cd92a78be74d943ebb46c1fd9a148b29199f41a1622a8300024a532ca289d5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applicability to a Belgian construction company checked against the archived EU regulation text, directly applicable in Belgium, and the application dates in Regulation (EU) 2026/2359.",
+        "blind": true
+      },
+      "notes": "Verified art. 12(1) (2019 consolidation, M3 wording), art. 14(1)-(2) of 987/2009, the new art. 91 point 2(e) (art. 12 from 2 November 2028), art. 97 point 2(b) (art. 14(1), (1 bis)), art. 87 ter(4) last two sentences and point 1(f) (from 1 November 2026), and art. 3 of Regulation 2026/2359 (published 27.10.2026, in force 1.11.2026). Nothing amended is stated as current."
+    },
+    {
+      "propositionId": "lk-2964e1e8-a35f-450e-ae5a-4809805ffd6c",
+      "inputSha256": "9dd8c8e2af519e5392d25aa17fa23f50d32b8b8b53cbe0cc18630c63ebbc9ab9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-aa0b61fbb52c8888be5777f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-104fc250d549b287976c612f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36d2b74a6f81793c8514ba77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47420abef75c7c4b302d1bed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-929d2bd098fc7acfa2684f06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f880cffeacdecf33a0ece6be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07113991e8f55ed504360849",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26430a3d7fca4f4ed8277019",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53660ddec1f167ee7169e9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b23b03f23fab5ba94763f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05c42a6d7b67f3a66b58ab11",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c2eb02f6b388e4ea12619a20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e858080c59d2258d79be2c2c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0058c39a454565d0ed93ac6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-622834784ce283d907f058a7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3777ca83369a0e86a1515a9e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3be04ade-be44-4fed-add2-46c495e60a8f": "397737b1786ae26771d69f472eb6a6814a2b1951caac3269b1e933166e6e32aa"
+      },
+      "unreadSources": [
+        "Regulation (EU) No 1231/2010 (extension of Regulations 883/2004 and 987/2009 to third-country nationals legally resident in the EU): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "9dd8c8e2af519e5392d25aa17fa23f50d32b8b8b53cbe0cc18630c63ebbc9ab9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applicability to a Belgian construction company checked against the archived EU regulation text, directly applicable in Belgium, and the application dates in Regulation (EU) 2026/2359.",
+        "blind": true
+      },
+      "notes": "Verified art. 12(2), art. 14(3)-(4) of 987/2009 (unchanged in the 2018 consolidation), new art. 12(2)-(3) from 2 November 2028, new art. 14(1 bis) and (3) of 987/2009 from 2 November 2028 (art. 97 point 2(b)) and the art. 87 ter(4) carve-out for art. 12."
+    },
+    {
+      "propositionId": "lk-3be04ade-be44-4fed-add2-46c495e60a8f",
+      "inputSha256": "397737b1786ae26771d69f472eb6a6814a2b1951caac3269b1e933166e6e32aa",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-104fc250d549b287976c612f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47420abef75c7c4b302d1bed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-929d2bd098fc7acfa2684f06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f880cffeacdecf33a0ece6be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07113991e8f55ed504360849",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26430a3d7fca4f4ed8277019",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53660ddec1f167ee7169e9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b23b03f23fab5ba94763f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7478eac879f9585eb29ffa0d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3777ca83369a0e86a1515a9e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) No 1231/2010 (extension of Regulations 883/2004 and 987/2009 to third-country nationals legally resident in the EU): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "397737b1786ae26771d69f472eb6a6814a2b1951caac3269b1e933166e6e32aa",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applicability to a Belgian construction company checked against the archived EU regulation text, directly applicable in Belgium, and the application dates in Regulation (EU) 2026/2359.",
+        "blind": true
+      },
+      "notes": "Verified art. 11(1) and (3)(a); Regulation 2026/2359 point 13 amends only art. 11(2) (from 2 November 2028) and art. 11(5) (from 1 November 2026); art. 87 ter(4) transitional period correctly stated with its carve-out for art. 12. Art. 11(1) and 11(3)(a) combined in one record is justified: art. 11(3)(a) is the Title II determination that art. 11(1) refers to."
+    },
+    {
+      "propositionId": "lk-4cde203f-8dfb-4480-91a9-aa3bdc5c3279",
+      "inputSha256": "ed7b29ac82dfd2e04961d6fb9675fcda13464f638b9d2c00f721dac47faa48d0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d7ea572abd5b675cd7f9026d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53660ddec1f167ee7169e9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b23b03f23fab5ba94763f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ed7b29ac82dfd2e04961d6fb9675fcda13464f638b9d2c00f721dac47faa48d0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applicability to a Belgian construction company checked against the archived EU regulation text, directly applicable in Belgium, and the application dates in Regulation (EU) 2026/2359.",
+        "blind": true
+      },
+      "notes": "Verified art. 90(1) with the different end condition of point (c). Regulation 2026/2359 does not amend art. 90 of Regulation 883/2004 (checked against its art. 1; it amends art. 96 of 987/2009 only). Survival status of the listed instruments correctly left unknown."
+    },
+    {
+      "propositionId": "lk-986c69ac-3c83-4957-8216-c064250dc5c7",
+      "inputSha256": "2d2f9dfba0b444d69596118a2787b8a8ff85c121ddfa63942c5b6590009e5ed6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-36d2b74a6f81793c8514ba77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b97a8d0a93e89297d428f9f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47420abef75c7c4b302d1bed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa0b61fbb52c8888be5777f8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03652d63c24e17e44ded7747",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0058c39a454565d0ed93ac6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05c42a6d7b67f3a66b58ab11",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-0c983594-9785-4a56-a9bb-6df8d6bef4f3": "b8cd92a78be74d943ebb46c1fd9a148b29199f41a1622a8300024a532ca289d5"
+      },
+      "unreadSources": [
+        "Administrative Commission Decision A2 (guidance, not binding law; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2d2f9dfba0b444d69596118a2787b8a8ff85c121ddfa63942c5b6590009e5ed6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applicability to a Belgian construction company checked against the archived EU regulation text, directly applicable in Belgium, and the application dates in Regulation (EU) 2026/2359.",
+        "blind": true
+      },
+      "notes": "Verified art. 14(2) of 987/2009 in the 2009 text and the 2018 consolidation (identical, three sentences). Regulation 2026/2359 replaces art. 14(1), (3), (5 bis), (10), inserts (1 bis) and (12), not (2); the new art. 12(1) keeps the defined words. Decision A2 correctly flagged as unread guidance."
+    },
+    {
+      "propositionId": "lk-cc2ba0c5-ad52-4e65-9c86-e5fdda5b137b",
+      "inputSha256": "87b143b40981ed5a064520cdb5e47f2f0f7444eaeee859c74a28db9c566c845a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4ceef6b7cb9300d6b2e45deb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47420abef75c7c4b302d1bed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-929d2bd098fc7acfa2684f06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f880cffeacdecf33a0ece6be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07113991e8f55ed504360849",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26430a3d7fca4f4ed8277019",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53660ddec1f167ee7169e9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b23b03f23fab5ba94763f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Recitals of Regulation 883/2004 on the limits of assimilation (declared unread in the record)"
+      ],
+      "attestation": {
+        "propositionSha256": "87b143b40981ed5a064520cdb5e47f2f0f7444eaeee859c74a28db9c566c845a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applicability to a Belgian construction company checked against the archived EU regulation text, directly applicable in Belgium, and the application dates in Regulation (EU) 2026/2359.",
+        "blind": true
+      },
+      "notes": "Verified art. 5(a) and (b) wording and the 'unless otherwise provided' reservation; art. 5 is not amended by Regulation 2026/2359 (its art. 2 amends art. 5 of 987/2009, not of 883/2004). The recital limits on assimilation are declared unread."
+    },
+    {
+      "propositionId": "lk-dd1f2f65-d412-4ad0-8724-09af4005a2e5",
+      "inputSha256": "c333e395f21b9b18cb075512d0bc1cc1a28814d9ad7040c9f619b6117ef865f2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c240dfd46170fda3830a8e61",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47420abef75c7c4b302d1bed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-929d2bd098fc7acfa2684f06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f880cffeacdecf33a0ece6be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07113991e8f55ed504360849",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26430a3d7fca4f4ed8277019",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53660ddec1f167ee7169e9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b23b03f23fab5ba94763f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) No 1231/2010 (extension of Regulations 883/2004 and 987/2009 to third-country nationals legally resident in the EU): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "c333e395f21b9b18cb075512d0bc1cc1a28814d9ad7040c9f619b6117ef865f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applicability to a Belgian construction company checked against the archived EU regulation text, directly applicable in Belgium, and the application dates in Regulation (EU) 2026/2359.",
+        "blind": true
+      },
+      "notes": "Verified art. 4 wording; not amended by Regulation 2026/2359. Single rule."
+    },
+    {
+      "propositionId": "lk-ebad491e-7dbe-44f6-a6c5-5e1332613565",
+      "inputSha256": "6f5142240dac8032968acb8809ce1121d428b2895dcc7907615ebfc560a0f2ac",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins two transitional rules in two articles with distinct triggers, start dates, request procedures and amendment histories: art. 87(8) (change of applicable legislation on 1 May 2010 relative to Regulation 1408/71; request to the competent institution of the State whose legislation applies, three-month window) and art. 87 bis(1) (change caused by Regulation 465/2012; request to the institution designated by the State of residence, 29 September 2012 cut-off). Art. 87 bis is independently amended by Regulation 2026/2359 (para. 2 deleted from 1 November 2026) while art. 87 is not. The record is itself a split successor and gives no justification for keeping the two together.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e22"],
+          "proposedCorrection": "Split into one record for art. 87(8) (evidence e1-e4) and one for art. 87 bis(1) (evidence e5-e9, with the timing claim on the deletion of art. 87 bis(2)); keep this record as SPLIT with SPLIT_FROM edges from both successors.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-69966260bb26725fd303a380",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff869b55c86cbeb816e5eeac",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47420abef75c7c4b302d1bed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-929d2bd098fc7acfa2684f06",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f880cffeacdecf33a0ece6be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-07113991e8f55ed504360849",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26430a3d7fca4f4ed8277019",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-53660ddec1f167ee7169e9b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b578b7262175ca22893f0d3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b23b03f23fab5ba94763f678",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3eba7a516d8ad24555e2dd47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f30b80ea110fc729dcc4e466",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3777ca83369a0e86a1515a9e",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "6f5142240dac8032968acb8809ce1121d428b2895dcc7907615ebfc560a0f2ac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applicability to a Belgian construction company checked against the archived EU regulation text, directly applicable in Belgium, and the application dates in Regulation (EU) 2026/2359.",
+        "blind": true
+      },
+      "notes": "Text, request procedures, the derived end dates (declared as derived) and the deletion of art. 87 bis(2) from 1 November 2026 (new art. 91 point 1(e)) were verified as correct; the only open point is atomicity."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.2,
+      "detail": "run once by the orchestrator at aa4389abf7e6adf7f1cc5ddf0bcf44bd4c7c5610 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.2,
+      "detail": "run once by the orchestrator at aa4389abf7e6adf7f1cc5ddf0bcf44bd4c7c5610 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}
