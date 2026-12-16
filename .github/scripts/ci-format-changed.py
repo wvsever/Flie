@@ -53,7 +53,14 @@ def run(root, manifest, expected_head, command=subprocess.run):
         return
     package = json.loads((root / "package.json").read_text(encoding="utf-8"))
     lock = json.loads((root / "package-lock.json").read_text(encoding="utf-8"))
-    package, lock = locked_prettier(package, lock)
+    try:
+        package, lock = locked_prettier(package, lock)
+    except (ValueError, KeyError, TypeError, AttributeError):
+        print("Unsupported standalone Prettier lock; running full formatting check", flush=True)
+        command(["python3", str(root / ".github/scripts/ci-retry.py"), "--", "npm", "ci"],
+                cwd=root, check=True)
+        command(["npm", "run", "format:check"], cwd=root, check=True)
+        return
     with tempfile.TemporaryDirectory(prefix="flie-prettier-") as directory:
         target = Path(directory)
         (target / "package.json").write_text(json.dumps(package), encoding="utf-8")
