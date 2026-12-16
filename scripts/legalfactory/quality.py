@@ -606,6 +606,8 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
                                     "findingSubcodes":e["assessment"]["findingSubcodes"]} for e in by_pid[pid]]})
         row["sourceBlockerDiagnostics"] = source_blockers.project(
             pid, raw, source_catalog, [e for e in by_pid[pid] if assessment_current(e, as_of)], indexed)
+        row["historicalSourceBlockerObservations"] = source_blockers.historical_project(
+            pid, raw, source_catalog, by_pid[pid], indexed, current_digest=digests[pid], as_of=as_of)
         rows.append(row)
     finding_links = {(e["assessment"]["resultReference"], f["findingId"], f["subcode"], e["assessment"]["propositionId"])
                      for entries in by_pid.values() for e in entries if assessment_current(e, as_of)
@@ -644,6 +646,9 @@ def build(root, as_of, ledger=None, ledger_at=None, evidence_cache=None):
                "reviewStatus":dict(collections.Counter(r["reviewStatus"] for r in rows))}
     summary["sourceBlockerCounts"] = source_blockers.counts(rows)
     summary["propositionsWithSourceBlockers"] = sum(bool(r["sourceBlockerDiagnostics"]) for r in rows)
+    summary["historicalSourceBlockerObservationCounts"] = source_blockers.counts(rows, "historicalSourceBlockerObservations")
+    summary["propositionsWithHistoricalSourceBlockerObservations"] = sum(
+        bool(r["historicalSourceBlockerObservations"]) for r in rows)
     return {"schemaVersion":VERSION, "sourceBlockerSchemaVersion":source_blockers.VERSION, "geographicalScope":"BE", "domains":domains,
             "baseCommit":queue.base_commit(root), "asOf":as_of, "policyVersion":policy.current(policies)["policyVersion"],
             "ledgerProvided":ledger is not None, "ledgerAt":ledger_at, "ledgerDigest":queue.sha(ledger) if ledger is not None else None,
@@ -663,6 +668,10 @@ def markdown(report):
     lines += ["", "| Assessment invalidation reason | Count |", "|---|---:|"]
     for reason, count in sorted(s["assessmentInvalidationReasons"].items()):
         lines.append(f"| {reason} | {count} |")
+    lines += ["", "Historical source-blocker observations are leads for independent reassessment, not current blockers or remediation authorization.",
+              "", "| Historical source-blocker observation | Count |", "|---|---:|"]
+    for code, count in sorted(s.get("historicalSourceBlockerObservationCounts", {}).items()):
+        lines.append(f"| {code} | {count} |")
     lines += ["", "| Current adversarial challenge outcome | Count |", "|---|---:|"]
     for outcome, count in sorted(s.get("currentAdversarialChallengeOutcomes", {}).items()):
         lines.append(f"| {outcome} | {count} |")
