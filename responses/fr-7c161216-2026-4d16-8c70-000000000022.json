@@ -1,0 +1,415 @@
+{
+ "errors": [],
+ "execution": {
+  "completedAt": "2026-12-16T06:30:14Z",
+  "executorCommit": "9c54e3cb32ef166e8663c124218b1b1bc3963cf0",
+  "requestCommit": "3119ff3858668276c7ec21f3a15cf6e37f32ab69",
+  "runAttempt": "1",
+  "runId": "49735209925",
+  "startedAt": "2026-12-16T06:30:12Z",
+  "workflow": "Legal factory requests"
+ },
+ "files": [],
+ "operation": "validate.proposition",
+ "requestId": "fr-7c161216-2026-4d16-8c70-000000000022",
+ "requestSha256": "9249675a6ef35497d8988763d1bd95736865d34bf24afe163ea42959e8e426cf",
+ "result": {
+  "allValid": true,
+  "binding": {
+   "bindingSha256": "c03198501be3223646055ea86b58c9ec656e7a97c79d17d0640ada8a2d55a179",
+   "digestVersion": "2",
+   "executorCommit": "9c54e3cb32ef166e8663c124218b1b1bc3963cf0",
+   "mainCommit": "9c54e3cb32ef166e8663c124218b1b1bc3963cf0",
+   "propositionDigests": {
+    "lk-0233dfbc-d6b1-4976-99bf-80a6c300e51b": "544fa5eca3cd3d07784bec5b08ebfad3bc7631c9def708c5cd9762fd05f7c980",
+    "lk-738f76c4-b502-4347-bb4b-97fb92416140": "cf6170a469142662defcf13a96975b142b4781c96e25a3194af4edc44350e74e",
+    "lk-7abe16ad-12d3-4320-8957-8c57b8fde550": "941cff8787c4f53fd856d01328fb4e5c63639d406b7cbc522bbb8ee0a642766d",
+    "lk-7b78e4c8-993a-43ce-ab81-306a5f8158ea": "91b30f17028246e480af26a3e54cf8770ad8fd2f2a5126e71947632b4f6270bd",
+    "lk-89fd86ba-7db0-45dc-901f-e6a6d189e857": "3a7a7c328c602ea2d9b247b5e3b19161752ecffc6e0bf6bf93a41a2c86938c45",
+    "lk-a30cfe96-08d6-4b57-97de-5f3bfb5c0c02": "df436fabee5f28087948a1b19d7edbe5c15716557eba7b867a1d2c32b8a2308e",
+    "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb": "bbb89cef20525728f4439ab17c324321690ec406914124fc84c4201af50c39e0",
+    "lk-b62565af-c28c-4a48-b851-2e046f0a3d83": "da2878df2e3e295a6c4765cadb857c25f63bfb04267623c8a93d7a77c3a24b29",
+    "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d": "fd0c0ab2cf27c2ee29db9dcfd14d68cdc5991d7bbc76425802b963e06731f47b",
+    "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db": "14296e84e44dc99739aeb16f0d3ae6edb81bad2b67010c18494f8f41d97dfcc1"
+   },
+   "sourcesDigest": "78a1350d8353c9e93e6394ea52fce362046f2ea0ac4a1c61b605e50b65910bc8",
+   "subject": {
+    "checks": [
+     "schema",
+     "evidence",
+     "graph"
+    ],
+    "kind": "main"
+   },
+   "validatorFingerprint": "070a4161de216b3d3598f73bdff40fe1b0a80e6f15f1c3bc96a6353bd0e9146c"
+  },
+  "diagnostics": [
+   {
+    "action": "compare the binding's digests with what you read",
+    "check": "binding",
+    "code": "BASE_COMMIT_NOT_MAIN",
+    "message": "the request was written against 5c8efe090a85; main is 9c54e3cb32ef",
+    "severity": "INFO"
+   }
+  ],
+  "note": "deterministic checks of schema, archived evidence, graph and history with this repository's code at the executor commit; not a legal review, and no substitute for required CI",
+  "propositions": [
+   {
+    "currentDigest": "cf6170a469142662defcf13a96975b142b4781c96e25a3194af4edc44350e74e",
+    "diagnostics": [],
+    "digest": "cf6170a469142662defcf13a96975b142b4781c96e25a3194af4edc44350e74e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-01fb4e9221323c1c0ea5c5c8",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-189afc8ccc76624d88bdc10b",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1c7f16d32d3806bef7ad35ec",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-bfdb6a02625dc0f8e2a21399",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-aae736c5d95667989f3d3104",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-d988675a2a09a95dca765643",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-738f76c4-b502-4347-bb4b-97fb92416140",
+    "valid": true
+   },
+   {
+    "currentDigest": "91b30f17028246e480af26a3e54cf8770ad8fd2f2a5126e71947632b4f6270bd",
+    "diagnostics": [],
+    "digest": "91b30f17028246e480af26a3e54cf8770ad8fd2f2a5126e71947632b4f6270bd",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-36eec66f7039f2e84b3645d6",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-36eec66f7039f2e84b3645d6",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-36eec66f7039f2e84b3645d6",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-36eec66f7039f2e84b3645d6",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-7b78e4c8-993a-43ce-ab81-306a5f8158ea",
+    "valid": true
+   },
+   {
+    "currentDigest": "3a7a7c328c602ea2d9b247b5e3b19161752ecffc6e0bf6bf93a41a2c86938c45",
+    "diagnostics": [],
+    "digest": "3a7a7c328c602ea2d9b247b5e3b19161752ecffc6e0bf6bf93a41a2c86938c45",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-847566d99cea4f6023123711",
+      "sourceId": "social-security-act-1969",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-c50b6145b1048f05bb01948d",
+      "sourceId": "social-security-act-1969",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-89fd86ba-7db0-45dc-901f-e6a6d189e857",
+    "valid": true
+   },
+   {
+    "currentDigest": "df436fabee5f28087948a1b19d7edbe5c15716557eba7b867a1d2c32b8a2308e",
+    "diagnostics": [],
+    "digest": "df436fabee5f28087948a1b19d7edbe5c15716557eba7b867a1d2c32b8a2308e",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-2b9f5b42008d2435eb0ce256",
+      "sourceId": "cao-deposit-notice-2023-12-15",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-a30cfe96-08d6-4b57-97de-5f3bfb5c0c02",
+    "valid": true
+   },
+   {
+    "currentDigest": "bbb89cef20525728f4439ab17c324321690ec406914124fc84c4201af50c39e0",
+    "diagnostics": [],
+    "digest": "bbb89cef20525728f4439ab17c324321690ec406914124fc84c4201af50c39e0",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-dcae1563bd84283be0609ac2",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-dcae1563bd84283be0609ac2",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-dcae1563bd84283be0609ac2",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-dcae1563bd84283be0609ac2",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-dcae1563bd84283be0609ac2",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-a5852833-3e19-4d0c-a0b1-ef41055c94cb",
+    "valid": true
+   },
+   {
+    "currentDigest": "da2878df2e3e295a6c4765cadb857c25f63bfb04267623c8a93d7a77c3a24b29",
+    "diagnostics": [],
+    "digest": "da2878df2e3e295a6c4765cadb857c25f63bfb04267623c8a93d7a77c3a24b29",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-1c4f02a717c577e3790389c5",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-1c4f02a717c577e3790389c5",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-1c4f02a717c577e3790389c5",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-1c4f02a717c577e3790389c5",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-1c4f02a717c577e3790389c5",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-1c4f02a717c577e3790389c5",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-b62565af-c28c-4a48-b851-2e046f0a3d83",
+    "valid": true
+   },
+   {
+    "currentDigest": "fd0c0ab2cf27c2ee29db9dcfd14d68cdc5991d7bbc76425802b963e06731f47b",
+    "diagnostics": [],
+    "digest": "fd0c0ab2cf27c2ee29db9dcfd14d68cdc5991d7bbc76425802b963e06731f47b",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-f551df350a6a89b7f3ed3d9a",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-f551df350a6a89b7f3ed3d9a",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-f551df350a6a89b7f3ed3d9a",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-f551df350a6a89b7f3ed3d9a",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-c25a0abb-bd45-4468-bd17-3a4f936ce93d",
+    "valid": true
+   },
+   {
+    "currentDigest": "14296e84e44dc99739aeb16f0d3ae6edb81bad2b67010c18494f8f41d97dfcc1",
+    "diagnostics": [],
+    "digest": "14296e84e44dc99739aeb16f0d3ae6edb81bad2b67010c18494f8f41d97dfcc1",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-8ab81a58ecbbef32588927c8",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-8ab81a58ecbbef32588927c8",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-8ab81a58ecbbef32588927c8",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-8ab81a58ecbbef32588927c8",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e5",
+      "passageId": "p-8ab81a58ecbbef32588927c8",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e6",
+      "passageId": "p-8ab81a58ecbbef32588927c8",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e7",
+      "passageId": "p-8ab81a58ecbbef32588927c8",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-c75d68a8-10fe-4a24-a585-b6a33eb1a7db",
+    "valid": true
+   },
+   {
+    "currentDigest": "544fa5eca3cd3d07784bec5b08ebfad3bc7631c9def708c5cd9762fd05f7c980",
+    "diagnostics": [],
+    "digest": "544fa5eca3cd3d07784bec5b08ebfad3bc7631c9def708c5cd9762fd05f7c980",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-436105e921b38c5a30d79880",
+      "sourceId": "labour-act-1971",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-0233dfbc-d6b1-4976-99bf-80a6c300e51b",
+    "valid": true
+   },
+   {
+    "currentDigest": "941cff8787c4f53fd856d01328fb4e5c63639d406b7cbc522bbb8ee0a642766d",
+    "diagnostics": [],
+    "digest": "941cff8787c4f53fd856d01328fb4e5c63639d406b7cbc522bbb8ee0a642766d",
+    "evidence": [
+     {
+      "evidenceId": "e1",
+      "passageId": "p-b4b412cdf72881d38420fedd",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e2",
+      "passageId": "p-b4b412cdf72881d38420fedd",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e3",
+      "passageId": "p-b4b412cdf72881d38420fedd",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     },
+     {
+      "evidenceId": "e4",
+      "passageId": "p-b4b412cdf72881d38420fedd",
+      "sourceId": "royal-decree-2007-12-27-gazette",
+      "valid": true
+     }
+    ],
+    "evidenceCache": "HIT",
+    "propositionId": "lk-7abe16ad-12d3-4320-8957-8c57b8fde550",
+    "valid": true
+   }
+  ],
+  "summary": {
+   "byCode": {
+    "BASE_COMMIT_NOT_MAIN": 1
+   },
+   "bySeverity": {
+    "ERROR": 0,
+    "INFO": 1,
+    "WARNING": 0
+   },
+   "invalid": 0,
+   "records": 10,
+   "valid": 10
+  }
+ },
+ "schemaVersion": "1.0.0",
+ "sessionId": "chatgpt-lr7c-more-20261216",
+ "status": "OK"
+}
