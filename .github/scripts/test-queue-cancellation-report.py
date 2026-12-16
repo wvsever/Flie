@@ -122,11 +122,13 @@ class PerformanceTest(unittest.TestCase):
                   "  BATCH_SIZE: 4\n"
                   "##[notice]#1: not batching (source CI is not green)\n"
                   "##[notice]#1: batch fairness fence; ordinary queue gets its turn\n"
-                  "##[notice]Created merge group #3 with 2 source PRs\n")
+                  "##[notice]Created merge group #3 with 2 source PRs\n"
+                  "##[notice]Batch fallback merged #1\n")
         parsed = perf.parse_log(sample)
         self.assertEqual(parsed["rejections"], [(1, "source-ci")])
         self.assertEqual(parsed["fallbacks"], [1])
         self.assertEqual(parsed["created"], {3: 4})
+        self.assertEqual(parsed["actualFallbacks"], [1])
         self.assertEqual(len(perf.unique_runs([dict(run(1), run_attempt=1),
                                                dict(run(1), run_attempt=2), dict(run(1), run_attempt=2)])), 2)
 

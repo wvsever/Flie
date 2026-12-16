@@ -50,7 +50,10 @@ def summarize(runs, jobs_by_run):
                        and j.get("conclusion") != "skipped"]
             seconds = sum(max(0, (stamp(j["completed_at"]) - stamp(j["started_at"])).total_seconds())
                           for j in started)
-            if any(j.get("started_at") and not j.get("completed_at") and j.get("conclusion") != "skipped" for j in jobs):
+            if any(j.get("conclusion") != "skipped" and
+                   ((j.get("started_at") and not j.get("completed_at")) or
+                    (j.get("conclusion") in {"success", "failure", "timed_out"} and not j.get("started_at")))
+                   for j in jobs):
                 reason, seconds = "JOB_TIMING_INCOMPLETE", None
             elif not started:
                 reason = "NO_JOB_STARTED"

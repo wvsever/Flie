@@ -188,6 +188,10 @@ def graphql(query, variables):
     with telemetry_urlopen(request, timeout=30) as response:
         answer = json.loads(response.read())
     if answer.get("errors") or not answer.get("data"):
+        global TELEMETRY_RATE_LIMIT_FAILURES
+        if any(isinstance(error, dict) and error.get("type") == "RATE_LIMITED"
+               for error in answer.get("errors") or []):
+            TELEMETRY_RATE_LIMIT_FAILURES += 1
         raise RuntimeError(f"GraphQL query failed: {answer.get('errors')}")
     return answer["data"]
 
@@ -1139,6 +1143,7 @@ def sweep(owner, owner_token, enabled, progress=None, prefiles=None):
             # At most one merge per sweep; recompute main on the next sweep.
             if progress is not None:
                 progress["merged"] = True
+                progress["mergedNumber"] = number  # telemetry only
             else:
                 request_followup(enabled)
             return 0
@@ -1247,6 +1252,8 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
         progress = {}
         failures |= sweep(owner, owner_token, True, progress, prefiles)
         if progress.get("merged"):
+            if batch is not None and result == "fallback" and progress.get("mergedNumber"):
+                notice(f"Batch fallback merged #{progress['mergedNumber']}")
             continue  # main changed: recompute queue order immediately
         number = progress.get("busy")
         if not number and not progress.get("retry"):
@@ -1285,6 +1292,8 @@ def reconcile(owner, owner_token, budget_seconds=RECONCILE_SECONDS):
                 if not candidates([fresh]):
                     break
                 outcome = consider(fresh, owner, owner_token, True, None, prefiles)
+                if outcome == "merged" and batch is not None and result == "fallback":
+                    notice(f"Batch fallback merged #{number}")
                 if outcome != "busy":
                     break
             except Exception as error:  # noqa: BLE001 - fail closed on this head, retry in a fresh sweep

@@ -160,7 +160,7 @@ def unique_runs(runs):
 
 def parse_log(log):
     """Only parse known queue notices from the reconcile step, never arbitrary log text."""
-    result = {"rejections": [], "fallbacks": [], "created": {}, "factoryPending": {},
+    result = {"rejections": [], "fallbacks": [], "actualFallbacks": [], "created": {}, "factoryPending": {},
               "factoryIds": set(), "worker": None, "reconcileStarted": False}
     active = False
     capacity = None
@@ -174,7 +174,7 @@ def parse_log(log):
             break
         match = re.search(r"\bBATCH_SIZE:\s*(\d+)\s*$", line)
         if match:
-            capacity = int(match[1])
+            capacity = max(1, min(8, int(match[1])))
         if "##[notice]" not in line:
             continue
         message = line.split("##[notice]", 1)[1].strip()
@@ -195,6 +195,9 @@ def parse_log(log):
         match = re.fullmatch(r"#(\d+): batch fairness fence; ordinary queue gets its turn", message)
         if match:
             result["fallbacks"].append(int(match[1]))
+        match = re.fullmatch(r"Batch fallback merged #(\d+)", message)
+        if match:
+            result["actualFallbacks"].append(int(match[1]))
         match = re.fullmatch(r"Created merge group #(\d+) with (\d+) source PRs", message)
         if match:
             result["created"][int(match[1])] = capacity
@@ -211,6 +214,9 @@ def parse_log(log):
                     result["worker"] = obj
             except ValueError:
                 pass
+    worker = result["worker"]
+    if worker and type(worker.get("batchSize")) is int:
+        result["created"] = {n: worker["batchSize"] for n in result["created"]}
     return result
 
 
@@ -289,7 +295,7 @@ def summarize(prs, timelines, runs, logs, start, end, snapshot=False,
     combined_ci = distribution(validation(p["merged_at"], (p.get("head") or {}).get("sha"), branch(p))
                                for p, _ in groups)
     reasons = collections.Counter()
-    fallback_candidates, capacities, pending = set(), {}, {}
+    fallback_candidates, actual_fallbacks, capacities, pending = set(), set(), {}, {}
     workers = []
     for r in in_window:
         observation = logs.get((r["id"], r.get("run_attempt") or 1))
@@ -297,6 +303,7 @@ def summarize(prs, timelines, runs, logs, start, end, snapshot=False,
             continue
         reasons.update(reason for _, reason in observation["rejections"])
         fallback_candidates.update(observation["fallbacks"])
+        actual_fallbacks.update(observation.get("actualFallbacks", []))
         capacities.update(observation["created"])
         for rid, duration in observation["factoryPending"].items():
             pending[rid] = max(pending.get(rid, 0), duration)
@@ -309,7 +316,8 @@ def summarize(prs, timelines, runs, logs, start, end, snapshot=False,
     utilized = [(len(m), capacities[p["number"]]) for p, m in groups
                 if isinstance(capacities.get(p["number"]), int) and capacities[p["number"]] >= len(m)]
     singles = {n for n, (_, _, kind, _) in queued.items() if kind == "direct"}
-    fallback = singles & fallback_candidates
+    fallback = singles & actual_fallbacks
+    inferred_fallback = singles & fallback_candidates
     phases = {"sourceValidation": source_ci, "combinedValidation": combined_ci,
               "actionsScheduling": scheduling, "queueWorkerStartDelay": worker_scheduling,
               "factorySynchronization": factory_duration}
@@ -326,8 +334,12 @@ def summarize(prs, timelines, runs, logs, start, end, snapshot=False,
         "batchUtilization": ratio(sum(a for a, _ in utilized), sum(b for _, b in utilized)),
         "batchUtilizationSamples": len(utilized), "individualQueuedMerges": len(singles),
         "individualMergeShare": ratio(len(singles), len(singles) + len(groups)),
-        "confirmedFairnessFallbacks": len(fallback), "observedFairnessFallbackShare": ratio(len(fallback), len(singles)),
+        "confirmedBatchFallbackMerges": len(fallback),
+        "confirmedBatchFallbackShareOfSingleMerges": ratio(len(fallback), len(singles)),
+        "inferredFairnessFallbackMerges": len(inferred_fallback - fallback),
+        "observedFallbackCoverage": len(fallback | inferred_fallback),
         "admissionRejectionObservations": dict(sorted(reasons.items())),
+        "admissionRejectionLogSamples": sum((r["id"], r.get("run_attempt") or 1) in logs for r in in_window),
         "unattributedQueuedMerges": sum(kind == "unattributed" for _, _, kind, _ in queued.values()),
         "queueDepth": len(open_queue) if snapshot else None, "oldestQueuedAgeSeconds": age["max"] if age else None,
         "queueAgeSamples": age["samples"] if age else None, "queueLatencySeconds": queue_latency,
@@ -550,7 +562,7 @@ class Collector:
                     "Throughput is confirmed queue membership or verified merged integration manifest; missing histories undercount.",
                     "PR merge time is authoritative; batch attribution also verifies same-repository bot identity and exact Git ancestry. Failed groups and duplicate workflow attempts do not create throughput.",
                     "Admission counts are observations (including repeated polls), not unique rejected PRs.",
-                    "Fairness fallback is a conservative observed subset; ordinary single merges are reported separately.",
+                    "Confirmed batch fallback uses post-success worker notices; older fairness-fence notices are a distinct inferred subset. Ordinary single merges are reported separately.",
                     "Validation duration uses successful exact-head CI run start to last update, a wall-clock proxy; not runner minutes.",
                     "Scheduling excludes reruns because their original creation timestamp is not their attempt enqueue time.",
                     "Factory duration uses digest-bound stored request creation and response completion; pending age remains a lower bound. Only observed request IDs are sampled.",
@@ -572,12 +584,18 @@ def markdown(report):
         ("All repository integrated source PRs", "repositoryIntegratedSourcePRs"),
         ("Successful integration PRs", "successfulIntegrationPRs"),
         ("Successful multi-merge batches", "successfulMultiMergeBatches"),
-        ("Batch utilization (fraction)", "batchUtilization"), ("Individual queue merges", "individualQueuedMerges"),
-        ("Observed fairness fallbacks", "confirmedFairnessFallbacks"), ("Queue depth", "queueDepth"),
+        ("Batch utilization (fraction)", "batchUtilization"), ("Batch utilization samples", "batchUtilizationSamples"),
+        ("Individual queue merges", "individualQueuedMerges"), ("Individual merge share", "individualMergeShare"),
+        ("Confirmed batch fallback merges", "confirmedBatchFallbackMerges"),
+        ("Confirmed fallback share of singles", "confirmedBatchFallbackShareOfSingleMerges"),
+        ("Inferred historical fairness fallbacks", "inferredFairnessFallbackMerges"), ("Queue depth", "queueDepth"),
         ("Oldest queued age (s)", "oldestQueuedAgeSeconds"), ("Queue worker API calls (sampled)", "queueWorkerApiCalls"),
         ("Rate-limit failures (sampled)", "queueWorkerRateLimitFailures"),
         ("Completed Factory responses", "factoryResponsesObserved"),
         ("Successful Factory synchronizations", "factorySuccessfulSynchronizations"),
+        ("Speculative validation success rate", "speculativeValidationSuccessRate"),
+        ("Speculative validation invalidation rate", "speculativeValidationInvalidationRate"),
+        ("Validation cache reuse rate", "validationCacheReuseRate"),
         ("Dominant measured phase", "dominantMeasuredPhase")]:
         lines.append(f"| {title} | {fmt(a[field])} | {fmt(b[field])} |")
     for title, field in [("Batch size", "actualBatchSize"), ("Queue latency (s)", "queueLatencySeconds"),
