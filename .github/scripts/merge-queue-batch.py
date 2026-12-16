@@ -88,9 +88,7 @@ def observed_ci_seconds(runs, head):
 def workload_profile(pr, changes, runs=()):
     paths = [change["path"] for change in changes]
     mode = _scope.classify(paths)
-    # Mirror the CI manifest's escalation; classification alone underestimates
-    # large legal publications whose changed-path output cannot fit.
-    mode, _ = _scope.format_manifest(mode, paths)
+    # Oversized legal manifests require full formatting, not full application CI.
     propositions = sum(bool(_scope.PROPOSITION.fullmatch(path)) for path in paths)
     records = sum(bool(_scope.LEGAL_RECORD.fullmatch(path)) for path in paths)
     archive = sum(path.startswith(("docs/legal-sources/", "docs/legal-knowledge/sources/"))
@@ -105,6 +103,12 @@ def workload_profile(pr, changes, runs=()):
     tree = len(paths) + len({path.rpartition("/")[0] for path in paths})
     marginal = (8 + tree + 2 * propositions + 2 * records + evidence_proxy
                 + archive * 12 + (lines + 49) // 50)
+    if mode == "legal":
+        # Corpus validation has a shared scan/setup cost. Per-file Git work
+        # and changed lines are proxies, not literal seconds per evidence line.
+        # Keep positive, monotonic marginal costs and the hard file limit.
+        marginal = (8 + (tree + 3) // 4 + propositions + records
+                    + (evidence_proxy + 9) // 10 + archive * 12 + (lines + 499) // 500)
     if mode == "full":
         marginal += 90 + 12 * code + (lines + 9) // 10
     return {"paths": paths, "mode": mode, "marginal": marginal,
@@ -132,7 +136,7 @@ def workload_capacity(q):
 def workload_estimate(profiles):
     paths = [path for profile in profiles for path in profile["paths"]]
     mode = _scope.classify(paths)
-    mode, _ = _scope.format_manifest(mode, paths)
+    _, manifest = _scope.format_manifest(mode, paths)
     # Same-directory writes and shared paths add a conflict/rework proxy.
     # Exact overlap validation remains mandatory and independent of this estimate.
     risk = 0
@@ -142,6 +146,9 @@ def workload_estimate(profiles):
         risk += 3 * len(previous & directories)
         previous.update(directories)
     setup = max(WORKLOAD_SETUP[mode], *(profile["observed"] for profile in profiles))
+    # Full repository formatting is shared by the batch, not charged per PR.
+    if manifest == "ALL":
+        setup += 120
     return mode, setup + sum(profile["marginal"] for profile in profiles) + risk
 
 
@@ -316,13 +323,48 @@ def supported_paths(names):
                         for path in names)
     return not (executable and legal_records)
 
+def batch_diagnostic(q, event, **details):
+    q.notice("Queue batch diagnostic v1: " + json.dumps(dict(event=event, **details),
+                                                         sort_keys=True, ensure_ascii=True))
+
+
+def admission_reason(error):
+    if isinstance(error, urllib.error.HTTPError):
+        return "HTTP_" + str(error.code)
+    codes = {"source PR is not eligible": "SOURCE_INELIGIBLE",
+             "source CI is not green": "SOURCE_CI_NOT_GREEN",
+             "source has unresolved conversations": "UNRESOLVED_REVIEW",
+             "source has outstanding changes requested": "CHANGES_REQUESTED",
+             "source is already included": "ALREADY_INCLUDED",
+             "Factory publication needs fenced synchronization": "FACTORY_SYNC_REQUIRED",
+             "source exceeds hard file cap": "FILE_CAP",
+             "incomplete comparison diff": "INCOMPLETE_DIFF",
+             "source contains unsupported code, unknown paths or duplicate paths": "UNSUPPORTED_PATHS",
+             "rename, removal or unusual change": "UNSUPPORTED_CHANGE",
+             "main has independently changed this path": "BASE_PATH_CHANGED",
+             "group exceeds adaptive workload budget or reduces predicted throughput": "WORKLOAD_BUDGET",
+             "combined group mixes code with legal records or unsupported paths": "MIXED_GROUP",
+             "source PR directory paths overlap": "DIRECTORY_OVERLAP",
+             "source PR paths overlap": "PATH_OVERLAP",
+             "main advanced": "MAIN_ADVANCED",
+             "combined CI failed": "COMBINED_CI_FAILED",
+             "combined LR7 reconciliation failed": "COMBINED_LR7_FAILED",
+             "combined required check is not green": "REQUIRED_CHECK_NOT_GREEN",
+             "source membership or head changed": "SOURCE_CHANGED",
+             "source eligibility, CI or review changed": "SOURCE_CHANGED"}
+    return codes.get(str(error), "OTHER_INELIGIBLE")
+
+
 def member_changes(q, pr, owner, base, cache, preparing=False):
     require(eligible(q, pr, owner), "source PR is not eligible")
     number, head, ref = pr["number"], pr["head"]["sha"], pr["head"]["ref"]
     # Preparation only selects likely-compatible PRs. Final admission never uses this exception.
     if not preparing:
         runs = q.ci_runs(head)
-        require(q.ci_state(runs, head, ref) == "success", "source CI is not green")
+        state = q.ci_state(runs, head, ref)
+        if state != "success":
+            batch_diagnostic(q, "source_ci", pr=number, head=head, state=state)
+        require(state == "success", "source CI is not green")
         cache[("workload-ci", head)] = runs
     require(not q.unresolved_threads(number), "source has unresolved conversations")
     require(q.owner_merge_allowed(pr, owner, list(q.pages(f"/pulls/{number}/reviews"))),
@@ -336,8 +378,12 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
     require(0 < pr["changed_files"] <= file_limit(q), "source exceeds hard file cap")
     require(len(changed) == pr["changed_files"], "incomplete comparison diff")
     names = [f["filename"] for f in changed]
-    require(len(set(names)) == len(names) and supported_paths(names),
-            "source contains unsupported code, unknown paths or duplicate paths")
+    if len(set(names)) != len(names) or not supported_paths(names):
+        unsupported = [p for p in names if not supported_paths([p])]
+        batch_diagnostic(q, "path_policy", pr=number, head=head, changedCount=len(names),
+                         unsupportedCount=len(unsupported), unsupportedPaths=[p[:240] for p in unsupported[:20]],
+                         duplicateCount=len(names) - len(set(names)), mixed=not unsupported and not supported_paths(names))
+        raise Ineligible("source contains unsupported code, unknown paths or duplicate paths")
     ancestor = comparison["merge_base_commit"]["sha"]
     roots = [tree_of(q, sha, cache) for sha in (ancestor, base, head)]
     result = []
@@ -346,6 +392,8 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
         require(file["status"] in ("added", "modified") and not file.get("previous_filename"),
                 "rename, removal or unusual change")
         before, current, after = [entry(q, root, path, cache) for root in roots]
+        if before != current:
+            batch_diagnostic(q, "base_path_changed", pr=number, head=head, base=base, path=path[:240])
         require(before == current, "main has independently changed this path")
         require(after is not None and after[:2] == ("100644", "blob") and after[2] == file["sha"],
                 "source is not the expected regular file")
@@ -429,6 +477,8 @@ def coalesce_changes(q, base, changes, cache):
         if len(group) == 1:
             result.append(group[0])
             continue
+        if path not in SHARED_TEXT:
+            batch_diagnostic(q, "overlap", base=base, path=path[:240], count=len(group))
         require(path in SHARED_TEXT, "source PR paths overlap")
         ancestor = entry(q, tree_of(q, base, cache), path, cache)
         require(ancestor is not None and ancestor[:2] == ("100644", "blob"),
@@ -478,6 +528,7 @@ def group_pr(pr, q):
 
 def close(q, pr, why):
     q.notice(f"Merge group #{pr['number']} abandoned: {why}; source PRs stay queued")
+    batch_diagnostic(q, "abandoned", group=pr["number"], reason=admission_reason(Ineligible(why)))
     q.api("PATCH", f"/pulls/{pr['number']}", {"state": "closed"})
     return "fallback"
 
@@ -522,13 +573,24 @@ def scan(q, listed, owner, base, size, preparing=False):
         try:
             additions = member_changes(q, pr, owner, base, cache, preparing=preparing)
             profile = workload_profile(pr, additions, cache.get(("workload-ci", pr["head"]["sha"]), ()))
-            require(workload_admits(profiles, profile, pressure, file_limit(q)),
-                    "group exceeds adaptive workload budget or reduces predicted throughput")
+            hard_limit = file_limit(q)
+            if not workload_admits(profiles, profile, pressure, hard_limit):
+                mode, cost = workload_estimate(profiles + [profile])
+                batch_diagnostic(q, "workload_rejection", pr=pr["number"], base=base,
+                                 mode=mode, estimatedSeconds=cost, pressure=pressure,
+                                 budgetSeconds=WORKLOAD_LIMIT[mode] * pressure // 100,
+                                 fileCount=sum(len(p["paths"]) for p in profiles + [profile]),
+                                 fileCap=hard_limit, previousEstimate=workload_estimate(profiles)[1] if profiles else 0,
+                                 marginal=profile["marginal"], observedSeconds=profile["observed"])
+                raise Ineligible("group exceeds adaptive workload budget or reduces predicted throughput")
             require(supported_paths([c["path"] for c in changes + additions]),
                     "combined group mixes code with legal records or unsupported paths")
             coalesce_changes(q, base, changes + additions, cache)
         except (Ineligible, urllib.error.HTTPError) as error:
             q.notice(f"#{pr['number']}: not batching ({error})")
+            batch_diagnostic(q, "rejected", pr=pr["number"], head=pr["head"]["sha"], base=base,
+                             preparing=preparing, reason=admission_reason(error),
+                             selected=[p["number"] for p in selected])
             if not may_defer(q, pr, skipped):
                 q.notice(f"#{pr['number']}: batch fairness fence; ordinary queue gets its turn")
                 break
@@ -544,6 +606,10 @@ def scan(q, listed, owner, base, size, preparing=False):
     q.notice(f"Batch admission: predicted_seconds={estimate} capacity_percent={pressure} "
              f"candidates={len(queued)} selected={len(selected)} "
              f"deferred={len(committed_skips)} files={len(changes)} preparing={preparing}")
+    batch_diagnostic(q, "scan", base=base, preparing=preparing, capacity=size,
+                     candidates=len(queued), selected=[p["number"] for p in selected],
+                     deferred=[p["number"] for p in committed_skips], estimatedSeconds=estimate,
+                     fileCount=len(changes), pressure=pressure)
     return selected, committed_skips
 
 
@@ -636,6 +702,8 @@ def start(q, data, owner):
         "head": name, "base": "main", "body": body(data), "draft": False}, "CREATE_PR")
     require(group_pr(pr, q) and pr["head"]["sha"] == head, "group PR creation mismatch")
     q.notice(f"Created merge group #{pr['number']} with {len(data['members'])} source PRs")
+    batch_diagnostic(q, "created", group=pr["number"], base=data["base"], head=head, tree=tree,
+                     members=[n for n, _ in data["members"]])
     return "busy"
 
 
@@ -643,6 +711,7 @@ def group_ci(q, pr, workflow):
     head, ref = pr["head"]["sha"], pr["head"]["ref"]
     runs = q.api("GET", f"/actions/workflows/{workflow}/runs?head_sha={head}&per_page=100")["workflow_runs"]
     state = q.ci_state(runs, head, ref)
+    batch_diagnostic(q, "validation", pr=pr["number"], head=head, workflow=workflow, state=state)
     if state == "held":
         for run in q.relevant_runs(runs, head, ref):
             if run["event"] == "pull_request" and run["conclusion"] == "action_required":
@@ -783,6 +852,8 @@ def reconcile_group(q, pr, owner, owner_token):
             raise Ineligible(f"GitHub refused group merge ({error.code})") from error
         require(result.get("merged") is True, "GitHub refused combined merge")
         q.notice(f"Merged group #{fresh['number']}: " + ", ".join(f"#{n}" for n, _ in data["members"]))
+        batch_diagnostic(q, "merged", group=fresh["number"], base=data["base"], head=head, tree=tree,
+                         members=[n for n, _ in data["members"]])
         return "merged"
     except _recovery.InfrastructureFailure as error:
         return close(q, pr, f"infrastructure: {error}")
