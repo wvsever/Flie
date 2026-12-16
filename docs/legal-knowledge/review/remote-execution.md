@@ -55,7 +55,7 @@ Use `currentUnansweredIds`, `unansweredByLane`, `unansweredOver15Minutes` and `o
 | `checks.precheck` | none | The EVIDENCE and GRAPH check entries reviewers copy into results |
 | `checks.duplicates` / `checks.impact` / `checks.stale` | `threshold` / IDs, `sourceIds`, `drift` / `priorities` | Advisory duplicates / records to review again / stale reviews and changed sources |
 | `publish.prepare` | **`submissionRequestIds`**, `record`, `report`, `title` | Branch, commit, check outputs, compare URL and pull-request title and body |
-| `publish.sync` | **`publicationRequestId`** | Merge of the latest main, regenerated navigation index, checks |
+| `publish.sync` | **`publicationRequestId`**, `expectedHead` and `expectedBase` (optional pair) | Merge of the latest main, regenerated navigation index, checks; atomic response and fast-forward publication update |
 | `metrics.report` | `asOf`, `coverage` | Summary; `metrics.json`, `metrics.md`, `coverage-report.json`, `coverage-report.md` |
 | `executor.report` | `hours` (1–168), `sampleLimit` (1–200) | Durable queue depth, response status/throughput and sampled latency; `executor-report.json` |
 | `quality.report` | **`asOf`**, `validateEvidence` (default true) | LR7-B summary; `quality-projection.json`, `quality-baseline.md` |
@@ -67,7 +67,7 @@ Status values: `OK`; `INVALID` (schema, allowlist or parameter); `NOT_FOUND`; `C
 
 ## Integrity rules
 
-- **Idempotency and serialisation.** Runs never overlap, and a response is written once. Ledger transitions store the requestId, so a claim, renewal, release or completion whose response was lost is answered from the ledger (`replayed: true`, or the STALE outcome it recorded) instead of being repeated; a requestId another session recorded is refused (`REQUEST_ID_REUSED`). A publication whose response was lost is answered from its branch. A staged result name is also a write-once marker, so two submissions of one result name cannot both be staged.
+- **Idempotency and serialisation.** Runs never overlap, and a response is written once. Ledger transitions store the requestId, so a claim, renewal, release or completion whose response was lost is answered from the ledger (`replayed: true`, or the STALE outcome it recorded) instead of being repeated; a requestId another session recorded is refused (`REQUEST_ID_REUSED`). Publication preparation and synchronization atomically store the response and the publication ref update. A legacy prepare whose response was lost is answered from its branch. A sync pins both commits, checks the exact old head with a lease, and may only fast-forward it. An interrupted sync before the atomic push leaves both refs unchanged; retry the same request ID. If another operation moves the head or main, a bound sync refuses the stale binding rather than overwriting it. A staged result name is also a write-once marker, so two submissions of one result name cannot both be staged.
 - **Fencing and leases.** Submissions need the live claim's fence, the right role and an unexpired lease. A re-claim gets a new fence, so an old holder is refused.
 - **Pinned digests.** Every item's `inputSha256` must equal both the claimed digest and the current main digest. Publication checks again against the latest main, so a session that read an older revision cannot overwrite a newer one; guard rule (c) checks the same in CI.
 - **Separation of duties.** A reviewer may not review a digest it wrote (`protocol.writers` over main and staged results). The readiness gate (`protocol.evaluate`) and the review policy are unchanged; a GPT-6.2 or Sonnet review counts only where policy 2.1.0 says so.
@@ -171,3 +171,10 @@ Claims, submissions and publication have not yet been run on GitHub itself.
 ### Isolated publication writer (15 December 2026)
 
 The global claim/submission group is unchanged; publication work uses a separate writer group. Publication-only pushes do not wait for claim workers. Explicit pending request dependencies across request branches are checked against the durable response store; only read prerequisites on the same branch can be pulled into the claim writer. Independent reads stay in branch-local workers. Both writer groups sweep current request branches, and scheduled recovery every 15 minutes covers interrupted runs and older request-branch workflow definitions. Sync request branches with main before relying on immediate publication routing. See [measured baseline](executor-performance-2026-12-15.md) for limitations and benchmark status. Publication validation remains serialized within its own lane, and required CI and merge queue safeguards remain unchanged.
+
+
+### Claim-attempt reporting (independent LR7 audit, 16 December 2026)
+
+`claims.status` and `metrics.report` retain the legacy raw attempt counters. Their claim summaries additionally expose `attemptProjection`: latest and earlier fenced attempts grouped by identical package, role, session and member ID/digest bindings. Different reviewer sessions and changed digests remain distinct. Earlier attempts are retained unchanged; latest states are not a dispatch queue, evidence of live leases or proof of acceptance. In particular QUEUED means a released or expired attempt, not a currently eligible task. Use live claim status and current-digest planning for operational decisions.
+
+Read-only audit of ledger revision 398: 304 attempts, 215 distinct bindings, 89 earlier attempts (89 QUEUED). Latest states: BLOCKED=1, CLAIMED=5, COMPLETE=52, QUEUED=157. This is a snapshot observation, not permission to reclaim or discard any entry. No claim writes or review policy changes are involved.

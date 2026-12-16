@@ -387,14 +387,14 @@ class Executor:
         files[response_path(request_id)] = dumps(response)
         try:
             if self.pending_publication and response["status"] == "OK":
-                branch, commit, base = self.pending_publication
+                branch, commit, base, expected_head = self.pending_publication
 
                 def recheck_main():
                     if remote_branch_tip(self, self.main_ref) != base:
                         raise claims.LedgerError("main advanced before atomic publication; retry original request")
 
                 self.store.write(files, f"respond {request_id} OK", publication=(branch, commit),
-                                 before_push=recheck_main)
+                                 before_push=recheck_main, publication_expected_head=expected_head)
             else:
                 self.store.write(files, f"respond {request_id} {response['status']}")
         except AlreadyExists as clash:
@@ -1680,7 +1680,7 @@ def op_publish_prepare(ex, request, given):
         if remote_branch_tip(ex, ex.main_ref) != main_commit:
             raise claims.LedgerError("main advanced during publication checks; retry the same request")
         commit = commit_publication(ex, wt, message, changed)
-        ex.pending_publication = (branch, commit, main_commit)
+        ex.pending_publication = (branch, commit, main_commit, "")
     body = (f"Remote factory publication {request['requestId']} on main {main_commit[:12]}.\n\n"
             + "\n".join(f"- `{name}` (submission {rid})" for rid, name, _, _ in staged)
             + "\n\nDeterministic checks run by the executor: "
@@ -1717,17 +1717,18 @@ def op_publish_sync(ex, request, given):
                   or request["baseCommit"] != p["expectedBase"]):
         raise invalid("expectedHead and expectedBase must be supplied together and match the request base")
     branch = PUBLISH_PREFIX + p["publicationRequestId"]
-    if not remote_branch_tip(ex, branch):
+    head = remote_branch_tip(ex, branch)
+    if not head:
         raise Refusal("NOT_FOUND", "BRANCH_NOT_FOUND", f"{branch} does not exist")
-    ex.git("fetch", "--quiet", "--no-tags", ex.remote, f"+refs/heads/{ex.main_ref}:refs/remotes/{ex.remote}/"
-                                                       f"{ex.main_ref}", f"+refs/heads/{branch}:refs/remotes/{ex.remote}/"
-                                                                         f"{branch}")
-    base_ref = f"{ex.remote}/{ex.main_ref}"
-    actual_base = ex.git("rev-parse", base_ref)
+    actual_base = remote_branch_tip(ex, ex.main_ref)
+    if actual_base is None:
+        raise claims.LedgerError("main not available for publication sync")
+    # Pin both objects rather than shared remote-tracking refs.
+    ex.git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", ex.remote, actual_base, head)
     base_ref = actual_base
     if bound and actual_base != p["expectedBase"]:
         raise Refusal("STALE", "SYNC_BASE_CHANGED", "main no longer matches the batch base; nothing was pushed")
-    with Worktree(ex, f"{ex.remote}/{branch}") as wt:
+    with Worktree(ex, head) as wt:
         before = ex.git("rev-parse", "HEAD", cwd=wt)
         if bound and before != p["expectedHead"]:
             raise Refusal("STALE", "SYNC_HEAD_CHANGED", "publication head no longer matches; nothing was pushed")
@@ -1767,10 +1768,9 @@ def op_publish_sync(ex, request, given):
                 raise Refusal("STALE", "SYNC_HEAD_CHANGED", "publication advanced during batch sync; nothing was pushed")
             if not bound and remote_branch_tip(ex, ex.main_ref) != actual_base:
                 raise claims.LedgerError("main advanced during publication sync; retry the same request")
-            pushed = subprocess.run(["git", "push", "--quiet", ex.remote, f"HEAD:refs/heads/{branch}"], cwd=wt,
-                                    capture_output=True, env=git_env())
-            if pushed.returncode:
-                raise Refusal("CONFLICT", "BRANCH_CHANGED", f"{branch} changed during the sync; request it again")
+            # Commit the validated fast-forward and its immutable response together.
+            # A crash before answer() cannot leave a moved head with no response.
+            ex.pending_publication = (branch, after, actual_base, before)
     return {"branch": branch, "before": before, "after": after, "baseCommit": actual_base,
             "merged": after != before, "checks": checks}, {}
 
