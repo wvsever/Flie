@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-12408587-962e-4ca1-8bf1-39f9f5f39d2d",
   "kind": "obligation",
   "title": "VLAREMA arts. 6.1.5.3 (version from 1 July 2024), 6.1.5.4 (from 8 April 2024) and 6.1.5.5 (from 27 August 2021): a digital identification form is signed by the collector or the producer making its own arrangements with an advanced or qualified electronic signature under Regulation (EU) 910/2014 and by the recipient with at least a simple signature with reliability data such as geolocation; transport data are completed before departure and frozen from then on, with every later addition logged and signed; the forms and change logs are kept for five years by the companies concerned and can be shown to inspectors on screen and as a document",
@@ -108,7 +108,8 @@
     "Archived Codex Vlaanderen open-data consolidation of VLAREMA (flemish-vlarema-2012, SHA-256 b36642e6…ab20b5a); arts. 6.1.5.3 and 6.1.5.4 are shown in versions from 1 July 2024 and 8 April 2024, art. 6.1.5.5 from 27 August 2021. Later amendments were not verified.",
     "Retention of five years is a waste-law duty of the companies; Flie's own retention rules (REG-5a30188b) would need to keep attachments at least that long if the company chooses to store copies in Flie.",
     "For Flie: Flie does not create or sign digital identification forms; it must not alter a stored copy and must keep it unchanged for the company's retention period.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-15: split into six atomic successors, each with a SPLIT_FROM edge, the original's regulatory links and the scope, exclusions and 2023 date of art. 6.1.1.2 § 1 and art. 6.1.1: lk-6aa3b715-dfd3-43b4-843c-97fb8e3cef27 (collector or self-arranging producer signs with an advanced or qualified signature, art. 6.1.5.3, 1°), lk-c33b3566-d78f-4923-ba8b-22f1e7038126 (recipient's simple signature with reliability data, 1°/1), lk-2b89ecb3-7e88-45dd-be44-ab6fd959f89f (terms of use on responsibility for data, 2°), lk-20873a46-e37e-47e9-8193-9adfda06c73a (five-year retention by the companies concerned and copies to another system, 6°), lk-693087cd-9cf4-4c45-a6da-8dba4439501d (transport data frozen at departure, art. 6.1.5.5) and lk-631aae84-9f77-44aa-ad6a-ddbb58b25d4d (inspection access and display, art. 6.1.5.4). The successors state that these are conditions for OVAM approval of a system (onderafdeling 6.1.5), not a direct duty of the producer. This record keeps its text, evidence and history otherwise; read the successors for the current rules."
   ],
   "secondOpinions": [
     {
@@ -118,14 +119,17 @@
       "report": "docs/legal-knowledge/research-results/p1-116-120-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "8cf8c21ccbc261086ac50912cba7ce2f968fc5469c682fe446f284c87ebca1a6",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: VLAREMA arts. 6.1.5.3, 6.1.5.4 and 6.1.5.5 were read in full and the quotes match. They bind a waste producer that makes its own arrangements and uses digital identification forms, including five-year retention by the companies concerned."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining approval conditions of VLAREMA arts. 6.1.5.3 to 6.1.5.5 with different actors (system and its manager, signers, recipient, the companies concerned) and recasting them as a direct duty of the collector or producer; LR5 reviews (ATOMICITY and ACTOR, MAJOR). Original text and evidence kept.",
+    "successorIds": [
+      "lk-6aa3b715-dfd3-43b4-843c-97fb8e3cef27",
+      "lk-c33b3566-d78f-4923-ba8b-22f1e7038126",
+      "lk-2b89ecb3-7e88-45dd-be44-ab6fd959f89f",
+      "lk-20873a46-e37e-47e9-8193-9adfda06c73a",
+      "lk-693087cd-9cf4-4c45-a6da-8dba4439501d",
+      "lk-631aae84-9f77-44aa-ad6a-ddbb58b25d4d"
+    ]
   }
 }

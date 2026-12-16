@@ -1,0 +1,933 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-6e155d4907329519fe5ae692",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-r2c-fin-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "de05ca52be6badbf2585168e01e6c49138df1978",
+  "startedAt": "2026-12-15T23:44:33Z",
+  "completedAt": "2026-12-15T23:46:24Z",
+  "assigned": [
+    "lk-effb53c3-be6d-4cf9-8b60-f2adf872e029",
+    "lk-248e436c-62af-413f-951b-9d93ac05ef40",
+    "lk-2c7c762d-bb23-4f66-bad4-284f64ad022f",
+    "lk-adccbd4f-5343-4c40-8df8-b63d7e2ce3ce",
+    "lk-7b1e83f6-aa78-43ab-a70b-b8c88a3b69e9",
+    "lk-9981e677-e7f0-4971-8ebd-c498a60a5f2e",
+    "lk-7381d4ce-1ab0-45fe-bfd9-8874f7191aac",
+    "lk-c71244b4-84f3-418c-a0e9-118b689d62fa",
+    "lk-28af8089-bdf3-4a80-a27f-c9f1979eec37",
+    "lk-a3f4fb5b-32bd-448f-86f7-f94c21a0d509",
+    "lk-5922e3ca-ad90-4aac-85d6-ea461c85e977",
+    "lk-cbc28159-8717-4265-b489-8955ec17220d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-effb53c3-be6d-4cf9-8b60-f2adf872e029",
+      "inputSha256": "6f31527b4b4569a4ebca45072073ee352fbf066ce248ed78a6cf2078eb1a612a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title lists only part of the 10 m3 limits (it omits the packed-volume limits for paper, wood and green waste, the textile, film and PMD limits); the quantities array is complete. Not material because the title says 'at most' and the quantities carry the full list.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Optionally add 'and the other limits listed in quantities' to the title."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-46b672e302a16e7e2c2770cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-02e9ea97f5d2d17760d511ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-924f69bc071cf068795c0e01",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0228b9e3e01162c7381e1ca2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d392e55afefc577de29198d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10b72ef9e354bb6d80be1779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f74ac3fa10fe68fa7a898b7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-926a3ee84e32955fd3f9e56c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7385820d021f903d5d89085b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2bb47cb7147d59dea3836b96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c6da8c91f95933fd5e8979b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-30676c7506b7b276b6797f7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a304bfa8860d8b819899652",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a703fb544549d68b3ca06928",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-706f1c7dd0963abfbdf2aafe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "flemish-materials-decree-2011 art. 10 (cost charging for municipal collection, cited in the art. 5.5.1.1 exclusion)"
+      ],
+      "attestation": {
+        "propositionSha256": "6f31527b4b4569a4ebca45072073ee352fbf066ce248ed78a6cf2078eb1a612a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Binds waste collectors and processors of business residual waste; relevant to a construction company only indirectly as producer whose residual waste (rubble, plasterboard, insulation) is checked.",
+        "blind": true
+      },
+      "notes": "Limits, counting rules, section 5.5 exclusions, subsection 5.5.4 scope, art. 5.5.3.7 routes and art. 5.5.6.1 default verified against archived VLAREMA versions; 2027 version flagged in limitations."
+    },
+    {
+      "propositionId": "lk-248e436c-62af-413f-951b-9d93ac05ef40",
+      "inputSha256": "c193f0a876c64b6e6bc3cdacf11e84c516827344ea02e1d09f41d76a6bc46a0e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The two readings of art. 4.5.1.1 § 2 are recorded under D-047877e9, but the limitations state that no open-question register entry was made; the governance rule asks for the conflict to be recorded once in the open-question register.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e9"],
+          "proposedCorrection": "Record the construction-works reading in the open-question register and link its ID from this exception."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be11cca0d7a6db65f2079379",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbe9584ff3924bf4dd5e585c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-915dd7f3d986d40fde72edae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaa2ce0c302c741a4ec390a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09551c0421e96ed133027ca0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b91530af477835aa355d543a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4a738f4a0c32c6646e41b2e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d416e57c6fb490d3907595e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12b7ee8841ef85945cd4f3bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36ab80914d25af064a88eda1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f21fe0699a1505330706ad70",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b4a152f70eb71fc613b22634",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3dbeac4de19d4fc5100f938e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-61267683ac68e45bf6c59b04",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d3751ae1c4e7764225ac315",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07565033fc984c268c7f7072",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b061f507b0a41faca9eaf0c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d9444f521eefa692a5278f7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-45297ed4abecc1046b30513c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbcb8e61ce7c94326655e4fd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-541a8de9aa48dc2363a2edc8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3528d15b-a00e-4345-9908-3b3cf410626b": "d3df0f8f8c71a7218765e2d589d6a57c87e7594a92576e382bcd034376591498"
+      },
+      "unreadSources": [
+        "VLAREM II annexes 4.5.1, 4.5.5, 4.5.6 and 2.2.2 (not read by the proposition; stated as unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "c193f0a876c64b6e6bc3cdacf11e84c516827344ea02e1d09f41d76a6bc46a0e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Mobile site transformers of 100 kVA or more on building sites (art. 6.13.1.1, 1°) are construction-specific; the open construction-works reading is preserved for the company to decide.",
+        "blind": true
+      },
+      "notes": "Art. 6.13.1.4, 4.5.1.1 and 4.5.5.1 verified in flemish-vlarem-ii-1995 and unchanged in the 2026-12-13 Codex copy; both readings of the construction-works exclusion kept open."
+    },
+    {
+      "propositionId": "lk-2c7c762d-bb23-4f66-bad4-284f64ad022f",
+      "inputSha256": "7cc880ad3ca9919b75a1fcacc5fd6e33a6fc10ce138ac7d4b1dc72c81b8f9363",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dc719c6bfb40c75903eb283e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9736552cc34ff0af1e12946b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3321800c21df08a9860a0152",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45df23815e2ad8b4fc5a0050",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bbafd93063866bf37a58586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3907a264618b643191ed40f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-329b06dbff83aec5966ce0bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cdd80be9a58f8f4dc226cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e012a4dc4b62d959ec8faaf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c9c0ada545d8e0344a64f72",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ceb006e840b8c29a7e7fe96",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c0339db5043f14de81a1a4f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-831591eb-6f3d-4ff7-a21b-da9c95de48c7": "6bc568f09f6132ca304fc2625dbfb35ff917df729a186e8e2114948dd3283f58",
+        "lk-a12c5c98-b242-47b9-a639-ba164c465ab6": "aa6289d42a6b5e402e5353167cc66d0ed636c6ccc1ad04aaa4f4264de8ac3730"
+      },
+      "unreadSources": [
+        "Royal decree of 9 July 1986 on PCBs and PCTs (not archived)",
+        "VLAREMA art. 5.2.8.7 § 2 (not read by the proposition; stated as unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "7cc880ad3ca9919b75a1fcacc5fd6e33a6fc10ce138ac7d4b1dc72c81b8f9363",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a company operating a classified rubric 12 transformer at its own premises; mobile site transformers are outside rubric 12.2.",
+        "blind": true
+      },
+      "notes": "Art. 5.12.0.2 § 1, 1° and § 2 quotes match; VLAREMA art. 5.2.8.5 § 2 deadline of 31 December 2025 correctly stated with post-deadline status left unknown."
+    },
+    {
+      "propositionId": "lk-adccbd4f-5343-4c40-8df8-b63d7e2ce3ce",
+      "inputSha256": "793aa49749721a142663b59533dddee682b4231f6b49d15cc2a3c1079dcabb22",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dc719c6bfb40c75903eb283e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9736552cc34ff0af1e12946b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3321800c21df08a9860a0152",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45df23815e2ad8b4fc5a0050",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bbafd93063866bf37a58586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3907a264618b643191ed40f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-329b06dbff83aec5966ce0bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cdd80be9a58f8f4dc226cf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-831591eb-6f3d-4ff7-a21b-da9c95de48c7": "6bc568f09f6132ca304fc2625dbfb35ff917df729a186e8e2114948dd3283f58"
+      },
+      "unreadSources": ["Royal decree of 9 July 1986 on PCBs and PCTs (not archived)"],
+      "attestation": {
+        "propositionSha256": "793aa49749721a142663b59533dddee682b4231f6b49d15cc2a3c1079dcabb22",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a company operating a classified rubric 12 transformer or shunt reactor; mobile site transformers are excluded from rubric 12.2.",
+        "blind": true
+      },
+      "notes": "Art. 5.12.0.2 § 1, 2° verified; scope and site exclusion correct."
+    },
+    {
+      "propositionId": "lk-7b1e83f6-aa78-43ab-a70b-b8c88a3b69e9",
+      "inputSha256": "2c24b430847a8a02e7b3ae0424a0758689e373288d2966f3714aa552c0a6dae8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dc719c6bfb40c75903eb283e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9736552cc34ff0af1e12946b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3321800c21df08a9860a0152",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45df23815e2ad8b4fc5a0050",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bbafd93063866bf37a58586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3907a264618b643191ed40f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-329b06dbff83aec5966ce0bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cdd80be9a58f8f4dc226cf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-831591eb-6f3d-4ff7-a21b-da9c95de48c7": "6bc568f09f6132ca304fc2625dbfb35ff917df729a186e8e2114948dd3283f58"
+      },
+      "unreadSources": ["Royal decree of 9 July 1986 on PCBs and PCTs (not archived)"],
+      "attestation": {
+        "propositionSha256": "2c24b430847a8a02e7b3ae0424a0758689e373288d2966f3714aa552c0a6dae8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a company operating a classified rubric 12 transformer in a room; open-air and metal-cabinet exception stated.",
+        "blind": true
+      },
+      "notes": "Art. 5.12.0.2 § 1, 3° with its exception verified; note that only transformers, not shunt reactors, are named is correct."
+    },
+    {
+      "propositionId": "lk-9981e677-e7f0-4971-8ebd-c498a60a5f2e",
+      "inputSha256": "c684734cf2f9b8b001aaa7ade68bf17387917ad9d6fbd4a0f0fdee3a6078ef80",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dc719c6bfb40c75903eb283e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9736552cc34ff0af1e12946b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3321800c21df08a9860a0152",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45df23815e2ad8b4fc5a0050",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bbafd93063866bf37a58586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3907a264618b643191ed40f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-329b06dbff83aec5966ce0bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cdd80be9a58f8f4dc226cf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-831591eb-6f3d-4ff7-a21b-da9c95de48c7": "6bc568f09f6132ca304fc2625dbfb35ff917df729a186e8e2114948dd3283f58"
+      },
+      "unreadSources": ["Royal decree of 9 July 1986 on PCBs and PCTs (not archived)"],
+      "attestation": {
+        "propositionSha256": "c684734cf2f9b8b001aaa7ade68bf17387917ad9d6fbd4a0f0fdee3a6078ef80",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a company operating a classified rubric 12 transformer or shunt reactor; transition for existing transformers stated.",
+        "blind": true
+      },
+      "notes": "Art. 5.12.0.2 § 1, 4° and its transition for existing transformers verified."
+    },
+    {
+      "propositionId": "lk-7381d4ce-1ab0-45fe-bfd9-8874f7191aac",
+      "inputSha256": "e89e79f12396e1a0214d7acafc71de93f4da6cf04e3d85b3db8d1eb423aa3360",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-057439a9494883b3b4b750ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe78480dc4a2bd4933e81a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1634b1c944b114de6e20a7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2891c03bb3f592263ca93097",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-753a0f5c3cc660c4dd19e5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba93d4597bab6d768083e3e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58d00983b70148a53179f1fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40254d6378318b79cb429433",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ec796e74e46ce39361fe3e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bd7bdf29d1cde1758af8fe6b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ee5bea83819e35782dc601c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3fb8fc3fac2e6b16d7f650af",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Royal decree of 21 October 1968 on LPG stores (force in Flanders disputed; open question Q-1b9e957f kept)"
+      ],
+      "attestation": {
+        "propositionSha256": "e89e79f12396e1a0214d7acafc71de93f4da6cf04e3d85b3db8d1eb423aa3360",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors operating fixed gas tanks (e.g. propane) at depots or sites, and workers near such tanks.",
+        "blind": true
+      },
+      "notes": "Art. 5.17.3.3.14 § 1 first subparagraph, scope art. 5.17.3.3.1, existing-store rule art. 5.17.3.3.17 and LPG zone gap verified."
+    },
+    {
+      "propositionId": "lk-c71244b4-84f3-418c-a0e9-118b689d62fa",
+      "inputSha256": "a54cfbfa374cb57bc40584425a5bb76a8d7377769543780eb7031b07f06615c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-057439a9494883b3b4b750ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aebfeaa35e2e35ad48ad398b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb132bcccdcf5aa0f9698a4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fe78480dc4a2bd4933e81a44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5e6c12d37dc06a8a44cb0ee7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5aaf83faa9b0096411424869",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1634b1c944b114de6e20a7b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2891c03bb3f592263ca93097",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-753a0f5c3cc660c4dd19e5b3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ba93d4597bab6d768083e3e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58d00983b70148a53179f1fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40254d6378318b79cb429433",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ec796e74e46ce39361fe3e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation prescribing the pictograms (not identified; form stated as unknown)"
+      ],
+      "attestation": {
+        "propositionSha256": "a54cfbfa374cb57bc40584425a5bb76a8d7377769543780eb7031b07f06615c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors operating fixed gas tanks at depots or sites.",
+        "blind": true
+      },
+      "notes": "Second subparagraph signage rule verified; passive actor reading marked as inference."
+    },
+    {
+      "propositionId": "lk-28af8089-bdf3-4a80-a27f-c9f1979eec37",
+      "inputSha256": "a2f513051a2aa7c999945ceedb5fdfbe6951031cd32a460a54e34424fcf7d0f4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-be01e6a2ede72a0d4baa74ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1685ef233b4e3e608b882ca5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8232dc4efda64077fc58d1a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfc4130cb203197cba5e1a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829637951309e1486bd5123c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d92cf4cf1a938383b68242d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3193c092592ebe43b3c7d295",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-223ee0b029f8dfad11e7e4e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b72ef9e354bb6d80be1779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88f45a9bab34a643ea16d2b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1873238f2a3be0f8dcba01e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c01ffbc7ada3ea6561c2732f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0f89f1c3f20b87b56179c08",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial standard procedure (art. 6.1.5.7) and technical specifications (art. 6.1.5.8), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "a2f513051a2aa7c999945ceedb5fdfbe6951031cd32a460a54e34424fcf7d0f4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Binds approved digital identification form systems, not the construction company; the record says so.",
+        "blind": true
+      },
+      "notes": "Art. 6.1.5.4 paragraphs 1 to 4 verified; fifth and last paragraphs correctly left to other records."
+    },
+    {
+      "propositionId": "lk-a3f4fb5b-32bd-448f-86f7-f94c21a0d509",
+      "inputSha256": "c58248db61f9f1eebe6bca360e10d029e6689053a9d9df5a48a7e1d4a7f6c914",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-be01e6a2ede72a0d4baa74ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1685ef233b4e3e608b882ca5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8232dc4efda64077fc58d1a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3dfc4130cb203197cba5e1a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bde5aea1c8e6ae8b253fd14c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829637951309e1486bd5123c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5d92cf4cf1a938383b68242d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3193c092592ebe43b3c7d295",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-223ee0b029f8dfad11e7e4e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-882e66e082e820c47e4f227a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10b72ef9e354bb6d80be1779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-88f45a9bab34a643ea16d2b1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1873238f2a3be0f8dcba01e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c01ffbc7ada3ea6561c2732f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e0f89f1c3f20b87b56179c08",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial standard procedure (art. 6.1.5.7) and technical specifications (art. 6.1.5.8), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "c58248db61f9f1eebe6bca360e10d029e6689053a9d9df5a48a7e1d4a7f6c914",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Binds approved digital identification form systems, not the construction company; the record says so.",
+        "blind": true
+      },
+      "notes": "Art. 6.1.5.4 last paragraph verified; passive actor noted."
+    },
+    {
+      "propositionId": "lk-5922e3ca-ad90-4aac-85d6-ea461c85e977",
+      "inputSha256": "1e89fa5104627d3796efb43bddc9369c881dacef6d391b5cc315e85adda10f37",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record joins two rules with distinct actors in two independently amendable articles: art. 5.4.10, first paragraph, 4° (a natural person's declaration on honour as a condition for the personal certificate) and art. 5.4.12, first paragraph, 2° (a direct ban on a process-certified company using its certificate). Under the LR5 ATOMICITY probe a distinct actor gets its own record, and the record gives no reason for not splitting; the legal mechanism also differs (certification condition versus direct prohibition).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into two successors: one for art. 5.4.10, first paragraph, 4° (personally certified expert, including the art. 5.4.11 internal adviser) and one for art. 5.4.12, first paragraph, 2° (process-certified company), each keeping the certification-regulation method condition (e5 or e6) and the existing limitations, with SPLIT_FROM edges to this record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ef92222e81c66dde8a3cb40c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b6f514bf2fce0615750911",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6afa4bd3bca577e25da6973",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab23f3720ed7fbccbb7b3ed6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dbce54e3799565cab9483f55",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial certification regulation (certificatiereglement) with the presumed incompatibilities, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "1e89fa5104627d3796efb43bddc9369c881dacef6d391b5cc315e85adda10f37",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to renovation and demolition contractors whose client or works relate to an asbestos inventory; binds the certified experts and companies, not the contractor.",
+        "blind": true
+      },
+      "notes": "Content of both provisions verified and correct; the record joins two actors from two articles."
+    },
+    {
+      "propositionId": "lk-cbc28159-8717-4265-b489-8955ec17220d",
+      "inputSha256": "0f103c47a238e6311bcded6a5550beea502d9cf751a87173043a9afa68fa8170",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-ef92222e81c66dde8a3cb40c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b6f514bf2fce0615750911",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6afa4bd3bca577e25da6973",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab23f3720ed7fbccbb7b3ed6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial certification regulation (certificatiereglement), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "0f103c47a238e6311bcded6a5550beea502d9cf751a87173043a9afa68fa8170",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant to renovation and demolition contractors that use inventory experts or an internal prevention adviser for their own premises.",
+        "blind": true
+      },
+      "notes": "Art. 5.4.10 third paragraph and art. 5.4.11 verified; treating art. 5.4.11 as an alternative route is marked as interpretation."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.7,
+      "detail": "run once by the orchestrator at de05ca52be6badbf2585168e01e6c49138df1978 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.7,
+      "detail": "run once by the orchestrator at de05ca52be6badbf2585168e01e6c49138df1978 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

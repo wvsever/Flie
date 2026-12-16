@@ -1,0 +1,154 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ce5a7a8929c641c302bfbeca",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-4a7d1-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "a398f3a9cafbd58ca0d1f10c78db7e7b6bc39c4d",
+  "startedAt": "2026-12-15T23:25:29Z",
+  "completedAt": "2026-12-15T23:32:19Z",
+  "assigned": ["lk-6ac83660-4e1f-4f35-834a-38d2bdd2313e"],
+  "items": [
+    {
+      "propositionId": "lk-6ac83660-4e1f-4f35-834a-38d2bdd2313e",
+      "inputSha256": "687f584de5f51ad1ac1249856ffede3df9d53e63c7c994249c649fbb95522f9c",
+      "outputSha256": "7500e220772f09cde21d54347a7271180acecb27030c47a2d1f5b39a30c592e4",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus a f1] Art. 5.2.1.9 § 4 lists separately numbered measures with different consequences and triggers: 2° a yearly and pre-commissioning check of fire-fighting organisation and equipment by the operator, appointee or delegate with register entries; 3° installation of fire or smoke detection following the fire service's instructions; 4° posting written instructions for staff. The points are independently amendable, as the archive shows points 1° and 5° of the same list removed on their own. Only 2° has timing and a register duty, yet the record's timing and register conditions read as applying to the whole. One record joins three rules.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into three successors (§ 4, 2° check and register; § 4, 3° detection equipment; § 4, 4° posted instructions), each repeating the shared § 4 chapeau exceptions (only non-combustible waste processed; permit provides otherwise), the § 5 'without prejudice' clause and the chapter 5.2 scope and art. 5.2.1.1 § 6 exclusion; keep this record as the SPLIT parent with successor edges.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against art. 5.2.1.9 § 4 (version from 23 February 2017): points 2°, 3° and 4° are separately numbered measures with different triggers (only 2° has the yearly and pre-commissioning timing and the register entry), and points 1° and 5° are shown as '...'. Split into lk-47e5ea40-9c1a-4609-80fb-1281de1f4e9a (§ 4, 2°), lk-eebe6bc1-e4b9-4da2-bcc3-87bb2b6c55bf (§ 4, 3°) and lk-afb7e214-8c9f-4016-8123-02315d157e76 (§ 4, 4°); each repeats the § 4 lead-in exceptions (only non-combustible waste; permit provides otherwise), the § 5 reservation, the chapter 5.2 scope (art. 5.2.1.1 § 1) with the § 2 Materials Decree reservation and the § 6 exclusion, and notes the historic landfill transitional rule of art. 5.2.4.0.3. The original is SPLIT with successorIds; successors carry SPLIT_FROM.",
+          "resolutionEvidence": [
+            "p-a60b7afd97798665a4aeacf0",
+            "p-577faf214a349a9bf2fde6ea",
+            "p-d57f2bcad2753e59ab08f457",
+            "p-5df3a91da09e0d979d427f31",
+            "p-d528e190d755558ad425ff30"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "[Opus a f2] Conditions 1 to 3 restate the duties themselves (who checks, detection installed, instructions posted) rather than prerequisites.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2", "e3", "e4"],
+          "proposedCorrection": "Move duty content into each successor's action; keep only scope and prerequisites in conditions.",
+          "rootCause": "OTHER",
+          "resolutionNote": "Each successor keeps only the rubric 2 scope and the § 5 reservation as conditions; the duty content (check and register entry, detection, posted instructions) is in each successor's action and timing.",
+          "resolutionEvidence": [
+            "p-a60b7afd97798665a4aeacf0",
+            "p-577faf214a349a9bf2fde6ea",
+            "p-d57f2bcad2753e59ab08f457",
+            "p-5df3a91da09e0d979d427f31",
+            "p-d528e190d755558ad425ff30"
+          ]
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "[Opus b f1] The record joins three independently amendable consequences of art. 5.2.1.9 § 4: point 2° (yearly and pre-commissioning check of fire-fighting organisation and equipment, with register entry), point 3° (installation of fire or smoke detection per fire-service instructions, a one-off installation duty) and point 4° (posting written instructions for staff). They have different triggers and timing, and the numbered points are amended separately: points 1° and 5° of the same paragraph are already shown as '...' while 2° to 4° remain. The record gives no justification for not splitting, and it files the three duties themselves as 'conditions'. This is the same compound defect that caused the split of lk-804f0903.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into three successor records (§ 4, 2°; § 4, 3°; § 4, 4°), each carrying the shared § 4 lead-in exceptions (only non-combustible waste processed; permit provides otherwise), the § 5 'without prejudice' clause and the art. 5.2.1.1 scope; keep this record as SPLIT with successor edges; move the duty texts out of 'conditions'.",
+          "rootCause": "COMPOUND",
+          "resolutionNote": "Confirmed against art. 5.2.1.9 § 4 (version from 23 February 2017): points 2°, 3° and 4° are separately numbered measures with different triggers (only 2° has the yearly and pre-commissioning timing and the register entry), and points 1° and 5° are shown as '...'. Split into lk-47e5ea40-9c1a-4609-80fb-1281de1f4e9a (§ 4, 2°), lk-eebe6bc1-e4b9-4da2-bcc3-87bb2b6c55bf (§ 4, 3°) and lk-afb7e214-8c9f-4016-8123-02315d157e76 (§ 4, 4°); each repeats the § 4 lead-in exceptions (only non-combustible waste; permit provides otherwise), the § 5 reservation, the chapter 5.2 scope (art. 5.2.1.1 § 1) with the § 2 Materials Decree reservation and the § 6 exclusion, and notes the historic landfill transitional rule of art. 5.2.4.0.3. The original is SPLIT with successorIds; successors carry SPLIT_FROM.",
+          "resolutionEvidence": [
+            "p-a60b7afd97798665a4aeacf0",
+            "p-577faf214a349a9bf2fde6ea",
+            "p-d57f2bcad2753e59ab08f457",
+            "p-5df3a91da09e0d979d427f31",
+            "p-d528e190d755558ad425ff30"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf6af4ebc5f132792b7206dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a60b7afd97798665a4aeacf0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d528e190d755558ad425ff30",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35ade0d11276f3da02893ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57f2bcad2753e59ab08f457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6f6c27e7fe7fd740188e995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5df3a91da09e0d979d427f31",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-829ca3649e674234ee115dee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c33914167b289b78da34e19a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette decrees behind the Codex Vlaanderen consolidated versions of VLAREM II (force rests on the archived consolidation)"
+      ],
+      "notes": "LR5 improvement 2026-12-15: split into lk-47e5ea40-9c1a-4609-80fb-1281de1f4e9a (§ 4, 2° yearly check and register entry), lk-eebe6bc1-e4b9-4da2-bcc3-87bb2b6c55bf (§ 4, 3° detection equipment) and lk-afb7e214-8c9f-4016-8123-02315d157e76 (§ 4, 4° posted staff instructions).",
+      "successorIds": [
+        "lk-47e5ea40-9c1a-4609-80fb-1281de1f4e9a",
+        "lk-eebe6bc1-e4b9-4da2-bcc3-87bb2b6c55bf",
+        "lk-afb7e214-8c9f-4016-8123-02315d157e76"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py validate --results /tmp/w6/stage-fix/run-lr5-opus-w6-4a7d1-fix",
+      "result": "PASS",
+      "kind": "SCHEMA"
+    }
+  ],
+  "effort": {
+    "toolCalls": 16
+  }
+}

@@ -1,0 +1,770 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-fefa4d3c4e7a22bc06083d37",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-fefa-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c6044fd28b0e668e020e26e9e3969b6067f3ee46",
+  "startedAt": "2026-12-15T22:44:19Z",
+  "completedAt": "2026-12-15T22:49:13Z",
+  "assigned": [
+    "lk-1dd3ba16-2e28-4179-b41f-d13a10535a2a",
+    "lk-32c76dd9-1bb5-4aad-a715-42663af570fe",
+    "lk-4eee22a4-ec53-4c68-9161-a2cb0b29f035",
+    "lk-507778ca-42e4-4900-b1de-a0cce6384acb",
+    "lk-5a15df81-77e4-4258-b70d-6a43778176b4",
+    "lk-77255c5e-829a-4584-860d-03ed29af54b1",
+    "lk-7a1e42a3-1564-4ff3-90da-949e99797935",
+    "lk-b7e51807-37d5-4cee-aa1a-cb377db4cd8a",
+    "lk-c1f884f1-5e1b-4319-b7e3-1ab50d1cda02",
+    "lk-e5b75822-e7e5-4040-942f-1c93e5c5bc73"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-1dd3ba16-2e28-4179-b41f-d13a10535a2a",
+      "inputSha256": "4459a6acd5421c5ef8b6d2f4f8db6b3814477da51fab0dbe23c506dabbff4578",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The record presents the § 2 premium amounts as what the VMSW grants but omits the general conditions that govern every art. 5.51 premium in the same instrument. Art. 5.49 (version 1550864, from 10 October 2026, passage p-429e2602aec6ba7f0bd51c67) limits the premiums to the available budget and requires that the dwelling holds at least an EPC label C (or EPC-bouw label A) after the works, shown by a valid EPC within one year (not for § 2, 23° and 27°). For a renovation of more than 25 % of the envelope and more than 2,000 m² it also requires a demolition follow-up plan, 70 % recycling of non-hazardous waste and an overheating-indicator check. Art. 5.51 § 4 (passage p-3d6b0d509f8696a2e42d3185) bars cumulation of § 1 and § 2 premiums and caps cumulation with other subsidies at the invoiced cost excluding VAT. It also makes all § 1 and § 2 premiums conditional on financing the remaining investment with a market loan under art. 5.44 § 2 of at least twice the premiums. Without these, the record overstates eligibility.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions (or linked dependency records) for art. 5.49 (budget limit; label C or EPC-bouw A after the works, proven within one year; the large-renovation conditions) and art. 5.51 § 4 (no cumulation of § 1 and § 2; cap at the invoiced cost excluding VAT; market-loan condition of at least twice the premiums), citing passages p-429e2602aec6ba7f0bd51c67 and p-3d6b0d509f8696a2e42d3185.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The label B/A increases of § 2, second paragraph apply to all premiums of § 2, 1° to 27°, as the record's own limitation says. They form a distinct, independently amendable rule with their own exception (rebuild, dismantling, deep energy renovation) and EPC conditions. Bundling them with the envelope premiums 1° to 8° mixes two scopes.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Move the label B/A increases into their own record covering § 2, 1° to 27°, or explain the non-split."
+        },
+        {
+          "id": "f3",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "The window airtightness increase also requires measurement under the quality framework for airtightness measurements, annex 6 of the ministerial decree of 28 December 2018 (same paragraph, passage p-2f86b5523aa86580114ad792). The record leaves this out.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add the measurement-method requirement to the airtightness condition."
+        },
+        {
+          "id": "f4",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation dates the Besluit Vlaamse Codex Wonen van 2021 to 16 July 2021. The archived Codex metadata gives a decree of the Flemish Government of 11 September 2020, published 8 December 2020 (numac 2020016229), in force 1 January 2021.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace '16 July 2021' with '11 September 2020 (Belgian Official Gazette 8 December 2020)'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-36a969a9d0d51b1050f922bf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d637a185824b0143cf0c75f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6633d980500b69e86fff6b70",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f86b5523aa86580114ad792",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-823ddf49734d75f2c08a4e9f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "flemish-energy-ministerial-decision (annex 6 airtightness quality framework, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "4459a6acd5421c5ef8b6d2f4f8db6b3814477da51fab0dbe23c506dabbff4578",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish VMSW premium for social housing companies; a construction company is concerned only as the contractor that carries out, invoices and documents the works.",
+        "blind": true
+      },
+      "notes": "Amounts, asbestos and airtightness increases and label increases checked against art. 5.51 version 1550866 (no future version archived). The general conditions of art. 5.49 and art. 5.51 § 4 are missing."
+    },
+    {
+      "propositionId": "lk-32c76dd9-1bb5-4aad-a715-42663af570fe",
+      "inputSha256": "8b0c0b8af419b89f12b42bc2569f62737e6a2128762ba626b1ffc85ed9bdea7b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record turns the information sheet's unconditional wording into an 'obligation' that the asbestos remover must supply the 30bis declaration number. The binding ministerial decree of 25 February 2026 (mvp-technical-ministerial-decree-2026, art. 3, 7°, c) and art. 6, 7°, f), in force 1 March 2026) is archived. It requires the 30bis declaration number only where art. 30bis of the Act of 27 June 1969 requires a declaration of the asbestos removal works. Otherwise it requires the date of notification of the asbestos removal to the FPS Employment under the Code on well-being at work. These data are required contents of the premium file as a whole (application form, signed contractor certificate, invoices and other evidence), not a free-standing legal duty of the contractor. The archived binding text was available but not used, so the guidance leads instead of the law.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Rebase the claim on the ministerial decree of 25 February 2026, art. 3, 7°, c) 1)-2) (and art. 6, 7°, f)): the premium file must contain the 30bis declaration number if a 30bis declaration is required, otherwise the FPS Employment notification date. Keep the information sheet only as guidance context, change kind to a premium-file documentation requirement, and state the alternative.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title combines the premium-file 30bis item with the footnote reminder of general asbestos safety and notification duties. The reminder points to other (welfare and regional) rules and is a separate claim.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e8"],
+          "proposedCorrection": "Drop the safety-duty reminder from the title or keep it only as a limitation pointing to the binding asbestos rules."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-80f5a5893488f50f5bd450a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2357d544a5344ba4f15db658",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3152aadb08aa2a25ed353ea0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9cfea8d849d31da31e8a450b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d43f853bcb9d9c7fe0c44c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-617bd647639864e56b3e205a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "wellbeing-at-work-code-2017 (asbestos notification duties referred to by the sheet, not read)"
+      ],
+      "attestation": {
+        "propositionSha256": "8b0c0b8af419b89f12b42bc2569f62737e6a2128762ba626b1ffc85ed9bdea7b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Roofing contractors that remove asbestos and issue Mijn VerbouwPremie certificates are Belgian construction companies working in Flanders.",
+        "blind": true
+      },
+      "notes": "Information sheet quotes are accurate. The binding 2026 ministerial decree qualifies the 30bis requirement and offers the FPS notification-date alternative."
+    },
+    {
+      "propositionId": "lk-4eee22a4-ec53-4c68-9161-a2cb0b29f035",
+      "inputSha256": "d58442dab061b2d4cfda598cafbd5e8149c4e341e50881e6d24944ced22848ed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The decree is dated 16 July 2021 in the limitation. The archived Codex metadata gives a decree of 11 September 2020 (Belgian Official Gazette 8 December 2020).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Correct the date to 11 September 2020."
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The ministerial decree of 20 May 2022 is archived (flemish-energy-premiums-ministerial-decree-2022-05-20 and its last version), so it is not unknown, only unread. The general conditions of art. 5.49 (label C after the works; the overheating-indicator check for large § 2 renovations) also bear on the technical eligibility of the same premiums and could be linked.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Say the 2022 decree is archived but not compared, and link the art. 5.49 conditions as related context."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3d6b0d509f8696a2e42d3185",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0f3a6052d2fa7de8b3f4ac99",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-50586b24aecd4a95a3122414",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d58442dab061b2d4cfda598cafbd5e8149c4e341e50881e6d24944ced22848ed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Technical minimums that a contractor's insulation, glazing and heating works must meet for a social housing company's VMSW premium in Flanders.",
+        "blind": true
+      },
+      "notes": "All quoted thresholds match art. 5.52 version 1550867 (from 10 October 2026). Permit-requiring and non-permit routes are correctly distinguished."
+    },
+    {
+      "propositionId": "lk-507778ca-42e4-4900-b1de-a0cce6384acb",
+      "inputSha256": "5c820c91d8bbe7d34f9f35c2b63d63c429e2565baae620140364e0063edb6aa5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/conditions/4",
+          "explanation": "Art. 3 of the archived ministerial decree of 15 April 2024 (flemish-energy-premiums-amendment-ministerial-decree-2024-04-15) repealed art. 2, 7°, c), 7) of the 2022 decree, which required proof of existing solar collectors or PV or the solar-map report. Justel gives 3 May 2024 for entry into force; art. 8 defers only arts. 1, 2, 5 and 6 to 1 January 2025. The archived last version of the 2022 decree no longer contains the item. The record nevertheless states it as part of the historical rule for every application before 1 July 2025. Its limitation calls it a difference with the 2025 text, which is wrong for applications from 3 May 2024.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7", "e9"],
+          "proposedCorrection": "Limit the solar-proof requirement to applications governed by the 2022 text before the repeal (in force 3 May 2024 per Justel; verify), cite the 15 April 2024 amendment and the last-version text, and correct the 'differences with the 2025 text' limitation.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins art. 2, 6° (glazing: Ug under NBN EN 673, veranda exclusion, dated photo) and art. 2, 7° (asbestos removal). These are independent requirements for different works and contractors. The glazing part is only summarised as 'glazing rules as in 2025', so the record is not self-contained.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into a historical glazing record (art. 2, 6°) and a historical asbestos-removal record (art. 2, 7°), each with the validity window of applications before 1 July 2025 and the 2024 amendment.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7b0c95757707b118b55623ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-691ce4e670ac16b0c322dd9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cd29037bd9872a7456e34f8e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-efa8fc3f740963e37855b6c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ddc9049ae83ece9391952850",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5c820c91d8bbe7d34f9f35c2b63d63c429e2565baae620140364e0063edb6aa5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Historical Flemish energy-premium file requirements that glazing and roofing contractors had to document for client applications filed before 1 July 2025.",
+        "blind": true
+      },
+      "notes": "Repeal by art. 6 and the transitional rule of art. 7 of the decree of 26 June 2025 are confirmed. The 2022 amendment of 29 June 2022 does not touch art. 2, 6°-7°."
+    },
+    {
+      "propositionId": "lk-5a15df81-77e4-4258-b70d-6a43778176b4",
+      "inputSha256": "ac206f3a8d8f71af5bc1d367f6961b0ab6c43a56b65476a99b76fc5d4dcbfd20",
+      "digestVersion": "2",
+      "disposition": "SUPERSEDE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The title, quantities and timing state the 2022 inserted wording (cap 50 %, activation requests 1 January 2022 to 31 March 2023, payment request by 31 March 2025, 30bis date or FPS notification date) without a validity window. The operative provision is Energiebesluit art. 6.4.1/5/2 § 3, archived in its version of 1 January to 31 December 2026 and kept in the version from 1 January 2027. It caps the premium at 100 %, allows activation requests until 31 December 2029 with a quote or order and an invoice of at most two years before the activation request, PV registration by 30 September 2031 and payment by 31 December 2031, and asks for the 30bis declaration number. The limitation reports this, but the record's own claims describe no identifiable period of application. The record cites the amending decree rather than the operative article.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e6"],
+          "proposedCorrection": "Create a successor record on Energiebesluit art. 6.4.1/5/2 § 3 (version 1536374 from 1 January 2026, and the version from 1 January 2027) with the current cap, periods and certificate items. Keep this record only as the historical 2022 wording, mark its period of application as unknown and put that in the title.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The premium is granted by the electricity distribution system operator to the investor in the removal and disposal. The actor field names only the investor and the contractor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Name the distribution system operator as the granting body."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8486f8462bd69beb9967c27f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6ce5dd2390983c235d4ca200",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1a60af34109104b553abeeed",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-edceb24f1bbd94dae9296874",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ac206f3a8d8f71af5bc1d367f6961b0ab6c43a56b65476a99b76fc5d4dcbfd20",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Asbestos roof removal with PV on non-residential buildings in Flanders is construction work whose contractor issues the certificates.",
+        "blind": true
+      },
+      "notes": "Fable's limitation on the current Energiebesluit text was verified and is accurate. The issue is that the record's operative claims are the superseded 2022 wording."
+    },
+    {
+      "propositionId": "lk-77255c5e-829a-4584-860d-03ed29af54b1",
+      "inputSha256": "9207cce5cca8c1b3803ed9e7414aa32b8c4eedc434de4fbcf629e6092e5902c2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The binding ministerial decree of 25 February 2026 (mvp-technical-ministerial-decree-2026, art. 3, 1°, a), f), g) and h), in force 1 March 2026) is archived. It confirms the form's rules: existing and finishing layers do not count, attic-floor insulation only for an unheated attic, a vapour barrier on the inside for pitched roofs, and the certificate declarations. The record says the technical decrees were not read and relies on the form and the category page.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e5", "e6"],
+          "proposedCorrection": "Cite the 2026 ministerial decree art. 3, 1° as the binding source for these conditions and keep the form and the category page as supporting evidence."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ced43d9ce297f92c3da6053",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4cff94df0f62584029a25609",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b5aad74b4d1c7bb198e3617",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43826425363d9ccf5f5b46c5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2887d39472fc224c5b5d72f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e02d1a0f5740a50f7612801",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aa7706679fe0ae2b58f54583",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65a60e0973410a639326d24c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7597aa0108832a4098af37b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0081df00d3264b4290db9f3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-96846635d3e98f1e61effbaf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9207cce5cca8c1b3803ed9e7414aa32b8c4eedc434de4fbcf629e6092e5902c2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Roofing and insulation contractors complete and sign this Mijn VerbouwPremie certificate for their clients in Flanders.",
+        "blind": true
+      },
+      "notes": "The form quotes are accurate and the record is clearly labelled as a form, not law. Its content agrees with the binding 2026 decree."
+    },
+    {
+      "propositionId": "lk-7a1e42a3-1564-4ff3-90da-949e99797935",
+      "inputSha256": "16ea42729b77f2ce7cd7c43d73dda0639cd1c83c3c37e08f49ac4eea01108c5d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 2 § 1 is a permission listing who may practise the architect profession. Art. 2 § 4 is a prohibition on practising without the compulsory insurance. They differ in modality and actor scope (§ 4 covers 'niemand', including the legal persons of § 2) and were amended separately (§ 4 by the Acts of 31 May 2017 and 9 May 2019). The action field covers only § 4 while the conditions list § 1, so the record mixes two rules.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Split into (a) art. 2 § 1, the categories of natural persons who may practise, and (b) art. 2 § 4, no one (natural or legal person) may practise without insurance under the 2017 ten-year liability act and the 2019 professional liability act, in force in its present wording from 1 July 2019.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor 'persons who practise the architect profession' and the § 1 list omit the legal persons allowed under § 2 (wording from 22 June 2024). The § 4 insurance duty also reaches them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Mention that § 4 also covers legal persons practising under § 2."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5b40e1967740c43e7ac9787f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7778f8fe16f386697a37e368",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ab9dc17ed161902501003b33",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7dc524ad72e237ef25b30b1c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "16ea42729b77f2ce7cd7c43d73dda0639cd1c83c3c37e08f49ac4eea01108c5d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies work with architects whose right to practise and insurance cover condition permitted building works in Belgium.",
+        "blind": true
+      },
+      "notes": "Quotes and amendment footnotes match the archived Justel text. The blank date in § 4 is correctly flagged."
+    },
+    {
+      "propositionId": "lk-b7e51807-37d5-4cee-aa1a-cb377db4cd8a",
+      "inputSha256": "117e23c90761c7fcda17196644fb11ec8c77c8906f0268b842764bdcd8c955a1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1459c0367d2506cff31218ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9bce90d1d83e76fdcab6ad29",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-935d6ecb506116c88a83fd09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-70e6b034a182ec8b5277bc78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb91f6ed55f4cdc5f47e27bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8570c1348485bbb5715fb9ec",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "117e23c90761c7fcda17196644fb11ec8c77c8906f0268b842764bdcd8c955a1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The combination rules decide whether a contractor's accessory roof, facade, joinery and foundation works count for the Flemish renovation allowance its clients apply for.",
+        "blind": true
+      },
+      "notes": "Art. 5.189 § 3 version 1535853 (from 1 January 2026) is the only archived version. All four combination rules and the evident '§ 1' drafting slip are correctly stated."
+    },
+    {
+      "propositionId": "lk-c1f884f1-5e1b-4319-b7e3-1ab50d1cda02",
+      "inputSha256": "4f641a591442de6c7b6921d7834d3a22d98b0b250b6dafa9572eae01afd3a18c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The repeal by art. 7 and the transitional rule of art. 8 of the ministerial decree of 25 February 2026 (applications before 1 March 2026 only) are correctly recorded in a limitation. The title still presents the 2025 rule without that window. The 2026 rule now asks for the 30bis declaration number where a 30bis declaration is required, otherwise the FPS notification date.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Add '(historical: applications from 1 July 2025 to 28 February 2026)' to the title."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-37878ed823efdd760310a14c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0cbd2f9ada39bae404b3a39",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33fd99c215c92a09ee43d368",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d745bfdae347ea85bedc3c90",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4f641a591442de6c7b6921d7834d3a22d98b0b250b6dafa9572eae01afd3a18c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Roofing contractors removing asbestos had to supply these data for client energy-premium applications in Flanders during the decree's window.",
+        "blind": true
+      },
+      "notes": "Quotes match art. 2, 7° of the decree of 26 June 2025 (in force 1 July 2025, art. 8). The repeal and transitional dates were verified in the 2026 decree, arts. 7-9."
+    },
+    {
+      "propositionId": "lk-e5b75822-e7e5-4040-942f-1c93e5c5bc73",
+      "inputSha256": "25d7ee770d40f736fb217bbaa68b4b23182db6cbb07043603108555730f54be0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/limitations/1",
+          "explanation": "The record says a contractor is the beneficiary, and thus bound to constitute the guarantee, only if it holds the site authorisation itself. The archived Walloon decree of 16 July 2015 approving the technical regulation on exemptions (walloon-site-coordination-exemptions-decree-2015-07-16-fr, art. 5) provides otherwise. Persons exempted from the prior site authorisation under its art. 4 (urgent interventions, final judicial decisions, European Commission notices, and works of limited size or type subject only to information) are nonetheless considered authorisation beneficiaries for art. 29 of the decree, among others. That extends the guarantee duty to them, which matters for the 'as soon as possible if urgent' branch.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e22"],
+          "proposedCorrection": "Add that, under art. 5 of the exemptions technical regulation of 20 March 2015 (approved 16 July 2015), persons exempt from the prior authorisation under its art. 4 are treated as beneficiaries for art. 29. Correct the limitation accordingly.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The archived exemptions regulation covers arts. 10, 12 and 19 of the decree, not the art. 29 § 2 list. Whether an art. 29 § 2 exemption list has been adopted remains unknown and should be said. The release rule of art. 16 of the regulation (and art. 38bis of the decree: handing over the attestations of arts. 35 and 38 entails release) and the global-guarantee alternative (arts. 13 § 3 and 14 § 2) are not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e11", "e24"],
+          "proposedCorrection": "State that the art. 29 § 2 exemption list was not found in the archive, and add the art. 16 / art. 38bis release rule and the global-guarantee alternative as context."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-29b7790595598ee3f96d4574",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd571fe52d5c5f6d690638b7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2b813fd5b9b3d9befe825903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8e88edc5c7610ac4c9c0897",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7ca90971e458985a90e40bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-269b0977e8ee3fe20ae366da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce6111fb78ffe2f0f65f3c0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77820d8495111190ac66684c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b91bdcdd744c87fab167c66b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-55ca4c63df286185d5aa2895",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07ea8aef7f68f6c4f6e0f9f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00cdacee434c2922e4c704be",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-79af082e491e321ae334be26",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14d94cf26798ba71a02731fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f6139dd790f359fa7d47cfd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b1f74bf98c2b0089274eb18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb978c2e47064ac253163d52",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f37b8afe4cb32f7085145de3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2bc894f3cfd2e49679c40cce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af73e24a693b5eb3329ab0d6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f06103c571171dc37819845",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-77ec579d288518a9bd90474a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98faba5fa9e37dac0ba1290f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-194f38ed58888df65fdba1fa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9ebfdd854912efccdaada2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a63abf4eb48dedac3c1ec60a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-287b1870deec34dc12ea2c8e",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-596ddc6366f88d14d01a0f81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6567be951cbce0935e99ad27",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-08b6695fe3efa09dc8be5851",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24f20a5f29e08c79c934745e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdb9f325422c55b5d2967860",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "25d7ee770d40f736fb217bbaa68b4b23182db6cbb07043603108555730f54be0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors carrying out works under, on or above Walloon roads or watercourses must constitute this per-site guarantee when they are (or are treated as) authorisation beneficiaries.",
+        "blind": true
+      },
+      "notes": "Amount, deadline, the five proof documents and the release procedure match the French Wallex text and the three-language gazette. Decree art. 29 was verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.3,
+      "detail": "run once by the orchestrator at c6044fd28b0e668e020e26e9e3969b6067f3ee46 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.8,
+      "detail": "run once by the orchestrator at c6044fd28b0e668e020e26e9e3969b6067f3ee46 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 52
+  }
+}

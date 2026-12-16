@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-e18bbe8f-3139-486c-87ef-d8a9a42c1ff2",
   "kind": "obligation",
   "title": "VLAREM II arts. 5.6.1.2.5 §§ 3, 5, 6 and 8 and 5.17.4.2.5 §§ 3, 5-7 and 9 (underground tanks placed in a pit, versions from 1 January 2025): the pit is built according to annex 5.17.6, its walls do not touch party walls, it serves no other purpose and only the pipes of its tanks pass through it, a free space of at least 50 cm surrounds a tank of more than 2,000 l, a pit for group 1 dangerous liquids is filled unless the permit says otherwise (at least 30 cm between tank and wall), and a prefabricated concrete cylinder with a single-walled metal tank is allowed only for heating fuel up to 5,300 l built to an accepted prototype",
@@ -160,7 +160,8 @@
     "Archived Codex Vlaanderen consolidation of VLAREM II (SHA-256 1acee144…); arts. 5.6.1.2.5 and 5.17.4.2.5 are shown in the version 'vanaf 2025-01-01', the only version of these provisions in the archived text. Whether that version is still in force on 9 December 2026, and any later amendment, was not verified.",
     "Chapter 5.6 covers classified storage of flammable liquids (rubric 6.4) and section 5.17.4 classified stores of dangerous liquids (rubric 17, groups 1-3 defined in art. 1.1.2); which regime applies to a given depot tank depends on its classification and CLP labelling (see lk-0790c314-d81f-4c19-b221-5fb807f4d6c4) and was not verified; the environmental permit may set other or additional conditions.",
     "Annex 5.17.6 (construction of the pit) was not read. Paragraphs 1 and 4 (identification plate; facilities at the lowest point of the pit to detect and remove leaked liquid or water, p-11da2751c659d1575dd4e89d, p-8841802ee237c48a06bbc856, p-1ce30c8210fef96fa74e0b67, p-1ed75e5ee943caa77491675e) were read as context and not quoted.",
-    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist."
+    "Research proposition only, not legal advice and not an executable rule; empty arrays do not establish that no other conditions, exceptions or deadlines exist.",
+    "LR5 improvement 2026-12-15: split into lk-00644a0d-4d82-4941-a9f3-4796cd90a2e7 (art. 5.6.1.2.5, rubric 6.4) and lk-0b77502a-857e-4527-bca9-97f3298afdb3 (art. 5.17.4.2.5, rubric 17) after two blind Opus initial reviews (run-lr5-opus-w6-3275-a and -b) found the existing-tank exceptions of arts. 5.6.1.2.11 and 5.17.4.2.11 missing and the record compound across two regimes; annex 5.17.6, which this record called unread, is archived and its point 7 (equivalent code of good practice) is in the successors. This record is kept unchanged otherwise as history."
   ],
   "secondOpinions": [
     {
@@ -170,14 +171,13 @@
       "report": "docs/legal-knowledge/research-results/p1-091-095-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Opus",
-    "reviewedOn": "2026-12-10",
-    "registerId": "REG-21d350fa-36ce-433c-9ee8-9e67afa27362",
-    "propositionSha256": "b823529f7cc06464795971ad11a939ad5341b653583e96a45b75672575821962",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Opus against the saved texts: VLAREM II arts. 5.6.1.2.5 and 5.17.4.2.5 (version from 1 January 2025) were read and support the pit construction, use, free space, filling and prefab rules as quoted. It applies to a company placing or operating a classified underground tank in a pit in Flanders."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining two independently amendable articles of two regimes (art. 5.6.1.2.5, rubric 6.4, and art. 5.17.4.2.5, rubric 17) with different existing-tank exceptions; two blind Opus initial reviews (run-lr5-opus-w6-3275-a and -b, 15 December 2026) found the exceptions missing. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-00644a0d-4d82-4941-a9f3-4796cd90a2e7",
+      "lk-0b77502a-857e-4527-bca9-97f3298afdb3"
+    ]
   }
 }

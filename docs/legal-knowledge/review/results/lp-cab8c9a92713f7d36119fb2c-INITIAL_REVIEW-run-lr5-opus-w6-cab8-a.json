@@ -1,0 +1,857 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-cab8c9a92713f7d36119fb2c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w6-cab8-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "c6044fd28b0e668e020e26e9e3969b6067f3ee46",
+  "startedAt": "2026-12-15T22:44:18Z",
+  "completedAt": "2026-12-15T22:47:05Z",
+  "assigned": [
+    "lk-120df18c-37da-4568-8a69-ca33f7962ca9",
+    "lk-143e0c48-1a25-49c4-92e3-b5d1f48dad00",
+    "lk-1464aa10-68ab-4407-8952-221fb8885297",
+    "lk-1bfe0267-d76a-4f32-a836-84054f5bf2e1",
+    "lk-1c56c10c-1a84-4bcf-b455-712f2840d74d",
+    "lk-2198d7e2-fefb-47b6-977f-76acdd5f55b9",
+    "lk-252b781d-e992-47f0-a5d8-201f9ad1a263",
+    "lk-272079a2-7018-435d-83d3-c07b83c3affe",
+    "lk-33fb6d9b-5702-47c1-9a1e-2b8533b3b4b9",
+    "lk-3a3c004a-b05d-4661-81bb-0c73395f029a"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-120df18c-37da-4568-8a69-ca33f7962ca9",
+      "inputSha256": "76387a6e0ec1d042d15034f6b9c735a10340fe844126652e253576fa57a572d7",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins four independently amendable rules of art. 5.2.1.8 with different triggers and consequences: § 1 registered-letter notification ten days before start; § 1 ban on using a new installation before the authority's inspection (with the inspector's power to postpone); § 2 civil-liability insurance; § 3 keeping permits, work plan, register and measurement results and handing the registers to OVAM at the end of operation.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into at least four successors (start notification; no use before inspection, with the inspector's power to postpone; liability insurance; document keeping and register hand-over to OVAM), each with the rubric 2 scope and art. 5.2.1.1 § 6 exclusion, and keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Art. 5.2.1.1 § 6 (same scope article, version from 4 October 2014, read in the context bundle) states that section 5.2.1, which contains art. 5.2.1.8, does not apply to installations of rubrics 2.2.2 h), 2.3.2 f) and 2.3.3 b). Rubric 2.2.2 h) (annex 1, version from 3 November 2026) is the class 3 treatment of waste from one specific building, demolition or road works site, reused at least 50% on site, operating no longer than one year and on or next to the site - the typical mobile crusher on a construction site. The record omits this exclusion and instead says it was not established whether a site crusher is classified, which overstates the reach of the obligations for the construction scenario Flie cares about.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add the art. 5.2.1.1 § 6 exclusion (passage p-5df3a91da09e0d979d427f31) and the rubric 2.2.2 h) wording as an exception, and replace the 'not established' limitation with the reading that an on-site crusher meeting 2.2.2 h) is class 3 and outside section 5.2.1.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The inspector's power to postpone the start is an authority power, not a condition of the operator's duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move it to limitations or to the successor on use before inspection as an authority power."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9779e79e83c4c2b503636ee1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eb67bfe8b0386b47b4a2c57d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac30620cb234643a5700ce14",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b395f0fd83c866e1c5777d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b70820741ca5e660a7fa0f68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35ade0d11276f3da02893ce9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-577faf214a349a9bf2fde6ea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d57f2bcad2753e59ab08f457",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-516a3862efc1c268a557b9e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2f3a8665f4e0fdefa9d18311",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-450bcef7eaa7ec2123293f4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d7e58c62cdddecebd16b2acf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Amending decree behind the version of VLAREM II art. 5.2.1.1 from 4 October 2014 (not archived)",
+        "Decree of 11 September 2026 amending VLAREM II annex 1 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "76387a6e0ec1d042d15034f6b9c735a10340fe844126652e253576fa57a572d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only if it operates a rubric 2 waste installation not excluded by the rubric 2 title exceptions or art. 5.2.1.1 § 6.",
+        "blind": true
+      },
+      "notes": "Compound of §§ 1-3 and missing the § 6 exclusion of section 5.2.1 for on-site construction crushers (rubric 2.2.2 h)."
+    },
+    {
+      "propositionId": "lk-143e0c48-1a25-49c4-92e3-b5d1f48dad00",
+      "inputSha256": "780d8dc6adf644af0f04931bff18b51cedb52b3e1bf1009158c0756c11217c42",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Four separately amendable prohibitions of art. 5.38.0.3 §§ 1-4 are joined, with different scopes and addressees: §§ 1, 3 and 4 concern rooms where explosives are stored and bind the operator's room design and storage, while § 2 (smoking and open-flame or spark work) also covers rooms where explosives are prepared, handled or processed and binds anyone working there, as the record's own limitation notes. The actor field mixes both.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into successors: heating appliances (§ 1); smoking and hot-work ban in storage, preparation, handling and processing rooms (§ 2, addressed to anyone working there and the operator); flammable pipes (§ 3); storage of other GHS01/GHS02 products (§ 4). Keep this record as SPLIT.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "'Flammable pipes' misdescribes § 3, which bans pipes carrying flammable gases of category 1 or flammable liquids of categories 1 to 3 in the room and its walls, ceiling and floor; 'other flammable products' should be other easily combustible materials or products with GHS01 or GHS02.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4"],
+          "proposedCorrection": "Use the precise CLP categories and pictograms in the title."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b2a4070f280e8cbac16ed84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f2c53b2bd5e63a355cdf2ec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7e81a1f32572d4a67eeb4ca",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c1e867213a6a4b2897152894",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f4479e4d1bd332b9c636c2ea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db3f60af493a6444c6573ef5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "780d8dc6adf644af0f04931bff18b51cedb52b3e1bf1009158c0756c11217c42",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant only where a construction company operates a classified rubric 38 explosives store or works in such rooms; scope article 5.38.0.1 read.",
+        "blind": true
+      },
+      "notes": "Four prohibitions with different room scopes and addressees joined."
+    },
+    {
+      "propositionId": "lk-1464aa10-68ab-4407-8952-221fb8885297",
+      "inputSha256": "4236970fad3d9778afd5ad4d2551601c2ca675ebe873af09eb66ae76d8523f3b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Three independently amendable rules are joined: § 7 ban on unrelated manufacturing or handling in stores and separation-distance zones; § 8 first sentence, storage only in the designated store; § 8 second sentence, empty contaminated portable containers kept in a reserved, marked place (a positive obligation filed under kind 'prohibition'). They differ in object, condition and modality.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into three successors (handling ban in stores and zones; storage only in the designated store; empty contaminated containers in a reserved marked place, kind obligation), keeping this record as SPLIT.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 5.6.1.1.4 § 6 (context passage p-f1328fb63b2f550b740cbe3b) disapplies the separation distances, unless the permit says otherwise, for laboratories, stores below the rubric 6.4.1 lower limit and stores of at most 5000 l in packaging of at most 30 l; for such stores the § 7 zones bounded by separation distances do not arise, though the ban in the store itself remains. Relevant to small contractor depots.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Note the § 6 effect on the zone part of the § 7 ban in the successor record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f1328fb63b2f550b740cbe3b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-510ca9060287ff28d3f6c841",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c562769709e03d36e1ee5c1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b0bd9ce08a897a0098c7b03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4236970fad3d9778afd5ad4d2551601c2ca675ebe873af09eb66ae76d8523f3b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies where a construction company operates a rubric 6.4 store of flammable liquids (scope art. 5.6.1.1.1 read).",
+        "blind": true
+      },
+      "notes": "Three rules joined; § 6 effect on zones not noted (minor)."
+    },
+    {
+      "propositionId": "lk-1bfe0267-d76a-4f32-a836-84054f5bf2e1",
+      "inputSha256": "bec74245f271fdbe0ae293c98cc6be551c35d8fe2e4a9f59889c17f6e593aabb",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record merges two articles of different sections with different scopes (art. 5.6.1.3.4, rubric 6.4 flammable liquids; art. 5.17.4.3.4, rubric 17 dangerous liquids) whose wording differs materially: the leak-detection check is unconditional in 5.6.1.3.4 but 'in voorkomend geval' in 5.17.4.3.4, and the recognised fuel-oil technician route covers flammable liquids for heating in one and group 2 dangerous liquids for heating in the other. It also joins the pre-placement check, the pre-use check and the separate duty to show the permit or notification (stored as a 'condition'). Either article can be amended independently.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e7", "e8", "e9", "e10"],
+          "proposedCorrection": "Split per article (5.6.1.3.4 and 5.17.4.3.4), each carrying its own scope article (5.6.1.1.1; 5.17.4.1.1), its own item list and expert route; record the operator's duty to give access to the permit or notification as a separate obligation or clearly as a distinct action. Keep this record as SPLIT.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3354a2dfe06f314e9676a50d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab2bf27b160356dc1da3af6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f44e99f616855a43b4e4b5c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1a9578bb24cdca5cb7a4eb6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-86de77c570fa47688dc2326d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-58ad85b3ac3610b519ef8cfa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0a95d3cce81cec2c4b4dc4a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d170a26c2397de0ee00c57f9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cf76d19a3fef321c6c4375d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b30bef1f81f2714c4bf3fd8f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1021c5afddf735c2b3b08030",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68dbc574365c1f8526a3cffe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bec74245f271fdbe0ae293c98cc6be551c35d8fe2e4a9f59889c17f6e593aabb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies where a construction company installs a classified above-ground fixed tank at its depot; scope articles 5.6.1.1.1 and 5.17.4.1.1 read.",
+        "blind": true
+      },
+      "notes": "Two articles with different scopes and wording merged."
+    },
+    {
+      "propositionId": "lk-1c56c10c-1a84-4bcf-b455-712f2840d74d",
+      "inputSha256": "d8f633280e6ed68be7eb7005c1885bb41116f342042e28498c77614f558ab750",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins at least four independently amendable rules of art. 5.6.1.1.5 with different places, actors and exceptions: § 2, 1° hot-work ban in storage rooms with its maintenance/repair exception and written instruction; § 2, 2° smoking ban with its signage duty and company-entrance exception; § 3, 1° ban on smoking, fire and combustible storage within the AREI-zoned places around tanks, pumps, pipes, dispensers and unloading place; § 3, 2° ban on spark-producing shoes or clothing in non-public places; plus the § 4 pictogram duty. The hot-work rule (the one the record's Flie note relies on) has its own trigger and exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into successors: hot-work ban with written-instruction exception (§ 2, 1°); smoking ban and signage with entrance exception (§ 2, 2°); zoned-area ban (§ 3, 1°) with § 4 pictograms; clothing ban (§ 3, 2°). Keep this record as SPLIT.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-eaf762d50b8054626a1a598c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-12d5ea81176ccf5cd56f1719",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-baa7246814e9a438595fa3b9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-33c317f45e02e0d6680a9861",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ecb222233da7a18ecb015523",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-deeabd71f8da32adc8be24fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4a2fc2b0a87252a938eb9ad4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9fb10f1e3e08219f3e41c81",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3635f90ffdd36990cb507b64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9bf651e42ad60929745d4da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c91c23bcbc4e1b8c95d727cb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6349bf9bb4aa7fb25ab0519",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9055f4e3e0f69fb42ba29a5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-432deb3289d9f7977a22b3e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7b65af48da4eb66b8d6bf2f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0fe76b5c0553a5cfea86c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-979e99f35465cf5f126c90a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fa0e166a226a0e54c523dab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-58d80095f69d3ade95b76b0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-318b775b2aa503d04fa0bc85",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d8f633280e6ed68be7eb7005c1885bb41116f342042e28498c77614f558ab750",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to rubric 6.4 stores of flammable liquids that a construction company operates or works in; scope art. 5.6.1.1.1 and rubric 6.4 read.",
+        "blind": true
+      },
+      "notes": "Hot-work, smoking, zoned-area and clothing bans joined."
+    },
+    {
+      "propositionId": "lk-2198d7e2-fefb-47b6-977f-76acdd5f55b9",
+      "inputSha256": "bb65ddee6b317efc24fc35ecd21421676c4e54986c39481064c93a63bcbd7bec",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/kind",
+          "explanation": "The record is typed 'definition' but joins the scope article 6.13.1.1 with four separate obligations (6.13.1.2 wellbeing code and AREI; 6.13.1.3 code of good practice; 6.13.1.4 section 4.5.5; 6.13.1.5 heat-producing installations in GHS02 storage rooms, which has its own trigger and a 100 °C limit). Each article is independently amendable and the obligations are not definitions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Keep a scope/definition record for art. 6.13.1.1 only and create obligation successors for arts. 6.13.1.2-6.13.1.5 linked to it; keep this record as SPLIT.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "Part 6 of VLAREM II is headed 'Milieuvoorwaarden voor niet-ingedeelde inrichtingen'; the title should say the chapter concerns non-classified installations so that a reader does not apply it to a rubric 12 installation.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Name Part 6 (non-classified installations) in the title or scope condition."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eaa2ce0c302c741a4ec390a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-be11cca0d7a6db65f2079379",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbe9584ff3924bf4dd5e585c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-915dd7f3d986d40fde72edae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8aebb31d879d55fb1eab2bea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bb65ddee6b317efc24fc35ecd21421676c4e54986c39481064c93a63bcbd7bec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Mobile site transformers of 100 kVA or more on building, demolition or road works and charging installations above 10 kW are directly relevant to construction companies.",
+        "blind": true
+      },
+      "notes": "Scope plus four obligations joined under kind definition."
+    },
+    {
+      "propositionId": "lk-252b781d-e992-47f0-a5d8-201f9ad1a263",
+      "inputSha256": "de5e7531bc60df39983e993d020a738a246c0c8217d721e1c7bcff5cb2ad6d05",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins the grouping rule (5.17.2.1 § 2), five separate storage requirements of 5.17.2.2 §§ 1-5 (sun and 50 °C, location, floor, segregation of reacting aerosols with an alternative, access), the separation-distance rule of 5.17.2.4 with annex 5.17.1 table A, the transitional rule of 5.17.2.5 and the rubric 17.1.1 classification thresholds. These have different triggers, exceptions and amendment histories (5.17.2.4 from 23 February 2017; others from 1 June 2015).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e6", "e7", "e8", "e10", "e12", "e13", "e15", "e17", "e20"],
+          "proposedCorrection": "Split into successors at least for: aerosol groups (definition); temperature and sun; location ban; floor requirements (including that they also apply within the 5.17.2.4 safety-distance zone); segregation with alternative; access; separation distances with table A and the 5.17.2.5 transition. Keep the rubric 17.1.1 thresholds as a separate threshold record or a linked dependency. Keep this record as SPLIT.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 5.17.2.2 § 3 last sentence ('Deze voorschriften gelden eveneens binnen de zone afgebakend door de veiligheidsafstanden, vermeld in artikel 5.17.2.4') is omitted from the floor condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e9"],
+          "proposedCorrection": "Add the extension of the floor requirements to the safety-distance zone."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ee8aba5c441d8fc671e6bfe0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1642a97111fc44b1195a540",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cae31b858a531cfc312ddef3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a977df353f32fb392cca35ec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-382c93e630ff33f217c011c0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-858ab27ae51e32ebd65304e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d19fa59be023eef7ca92174",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb7fd8af0417ac58b3a1bc5a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f644a2b520c8a7bb52c4c12",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a98b71a80a05bbbdf036b7f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2042a097737732c06c73415",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-09e0b96e0388221e54efb36e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2463ac3168a47ab8a3d703d1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b983a99f96f889cdfc0c4065",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f336528adab68e8ff9f9ef8a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1e6cc5cbfe733793b75a4e3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-613f2109681f85d9a4a0f22a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d7bb7622496979dfc4c63119",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-691f6a9b1154ac250f77b9fa",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3e01938b5fe3a1c359a0a06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-10fad79515353d4647bd3442",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1da3ef29fe149a95025b832b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-628a88590184136c92f453f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-eebc543041c06a7aaa448dce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "de5e7531bc60df39983e993d020a738a246c0c8217d721e1c7bcff5cb2ad6d05",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies where a construction company keeps a classified aerosol store of 300 l net content or more (rubric 17.1.1 read).",
+        "blind": true
+      },
+      "notes": "Grouping, five storage rules, distances, transition and thresholds joined."
+    },
+    {
+      "propositionId": "lk-272079a2-7018-435d-83d3-c07b83c3affe",
+      "inputSha256": "20e6dc288445735e86c3f0a4aad0d3747d6f6fb16313a30c25b2e6ff9c395ad1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins three independently amendable rules of art. 6.4.0.1: § 2 which asbestos applications may be removed by oneself and that others may be removed only by specialised companies (stored as an 'exception' although it is a reservation to specialised companies); § 3 precautions, no minors present and P3 mask during self-removal; § 4 separate storage from other demolition waste, which applies to the asbestos applications generally and not only to self-removal.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into successors: self-removal permission and reservation of other applications to specialised companies (§ 2); precautions during self-removal (§ 3); separate storage of asbestos applications (§ 4). Keep this record as SPLIT.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Art. 6.4.0.1 sits in Part 6 'Milieuvoorwaarden voor niet-ingedeelde inrichtingen'; the title and actor do not say so, while the limitation points to art. 4.7.0.1 for classified installations. The neighbouring § 5 ban on high-speed tools, high-pressure cleaners and compressors is also not referenced.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "State the Part 6 scope in the title or a condition and reference § 5 (or its record) as related."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8ea3a6976d956aa61866630c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-753e7c0528b92092bdd12c7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85cdfed268a1e836b8e40f53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f84dab34b15f00cb59817e5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cd4d0620b084098af773fd9c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Belgian Official Gazette text of the decree giving VLAREM II art. 6.4.0.1 its version from 5 September 2016 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "20e6dc288445735e86c3f0a4aad0d3747d6f6fb16313a30c25b2e6ff9c395ad1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Asbestos removal during demolition and renovation is core construction work; the federal well-being rules for employers apply alongside and are noted as not compared.",
+        "blind": true
+      },
+      "notes": "Who may remove, precautions and separate storage joined."
+    },
+    {
+      "propositionId": "lk-33fb6d9b-5702-47c1-9a1e-2b8533b3b4b9",
+      "inputSha256": "13fc7304d7d23df9fc75074c3b14a4d075fc026f37a5cfb733d327dae5b3f8d1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Point 6° g) (the operator determines the capacity and layout of the collection system and takes further protective measures, taking annex 5.17.7 into account) is part of the same 6° but is not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Add 6° g) to the conditions."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8a16eb178b88f5a202741afe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b334ae5b20e77d351934b0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-77878aa4724510438b539c7d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ef71edd6efdaf71a703d209",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6d0405dc37baf452d0f5039f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bed215324516fc36b4f4ceb3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aacda7fe0e35fb1c8d864038",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "13fc7304d7d23df9fc75074c3b14a4d075fc026f37a5cfb733d327dae5b3f8d1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies where a construction company's depot has a classified rubric 17 store of dangerous liquids with a tanker standing place or dispenser; scope art. 5.17.4.1.1 read.",
+        "blind": true
+      },
+      "notes": "Single point 6° with its own derogations and transition; non-split justified because all sub-letters share actor, trigger and the same exceptions."
+    },
+    {
+      "propositionId": "lk-3a3c004a-b05d-4661-81bb-0c73395f029a",
+      "inputSha256": "8269a9a126e1224372975a7a5dcc31af87bb7cc34b8186a93674b039e6592da3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8500c178114b0084da7cbfeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e17c5e617a4b56cb2cc30fa5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-01938f4f90145db42b517a21",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8269a9a126e1224372975a7a5dcc31af87bb7cc34b8186a93674b039e6592da3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or landscaping worker who holds a phytolicence for professional use is the addressee; the duty binds the holder, not the employer.",
+        "blind": true
+      },
+      "notes": "Atomic successor; quote and data list match art. 34 §§ 2 and 7; the starting point of the 20 days is correctly left open."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 10.3,
+      "detail": "run once by the orchestrator at c6044fd28b0e668e020e26e9e3969b6067f3ee46 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 2.8,
+      "detail": "run once by the orchestrator at c6044fd28b0e668e020e26e9e3969b6067f3ee46 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}
