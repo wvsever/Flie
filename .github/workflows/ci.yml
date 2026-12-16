@@ -62,6 +62,8 @@ jobs:
         run: python3 .github/scripts/test-ci-infra.py
       - name: Test publication CI dispatch
         run: python3 .github/scripts/test-dispatch-publication-ci.py
+      - name: Test validation receipt trust and invalidation
+        run: python3 .github/scripts/test-ci-validation-reuse.py
       - name: Test merge queue policy
         run: |
           python3 .github/scripts/test-merge-queue.py
@@ -226,6 +228,9 @@ jobs:
     name: Angular unit tests
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
     env:
       WRANGLER_SEND_METRICS: 'false'
     steps:
@@ -247,11 +252,37 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
+      - name: Look up trusted frontend validation receipt
+        id: frontend_reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_REUSE_DISABLED: ${{ inputs.full }}
+        run: python3 .github/scripts/ci-validation-reuse.py prepare frontend
+
       - name: Install the locked dependency tree
+        if: steps.frontend_reuse.outputs.hit != 'true'
         run: python3 .github/scripts/ci-retry.py -- npm ci
 
       - name: Angular unit tests
+        if: steps.frontend_reuse.outputs.hit != 'true'
         run: npm run test -w frontend
+
+      - name: Record fresh frontend validation
+        if: steps.frontend_reuse.outputs.hit != 'true'
+        id: frontend_record
+        env:
+          CI_REUSE_DISABLED: ${{ inputs.full }}
+        run: python3 .github/scripts/ci-validation-reuse.py record frontend
+      - name: Publish trusted frontend validation receipt on main
+        if: success() && steps.frontend_record.outputs.publish == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.frontend_record.outputs.key }}
+          path: ${{ runner.temp }}/ci-verdict-frontend/receipt.json
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
 
   operations:
     needs: scope
@@ -413,6 +444,9 @@ jobs:
     name: Legal knowledge index
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -523,16 +557,43 @@ jobs:
       - name: Test the DOCX property cleaner
         run: python3 scripts/test-legal-docx-clean.py
 
+      - name: Look up trusted archive validation receipt
+        id: archive_reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_REUSE_DISABLED: ${{ inputs.full }}
+        run: python3 .github/scripts/ci-validation-reuse.py prepare archive
+
       - name: Validate archive and isolated Factory fixtures in parallel
-        # The remote, ledger and validation fixtures use temporary Git repositories and do not write to the
-        # checked-out corpus. Overlap one fixture lane with the three existing archive checks.
-        # run-parallel preserves every command's exit status and prints each lane's elapsed time.
+        id: archive_record
+        # Only the deterministic archive scans may be reused. Evidence,
+        # temporal predicates, history and Factory fixtures always run.
+        env:
+          ARCHIVE_REUSE: ${{ steps.archive_reuse.outputs.hit }}
+          CI_REUSE_DISABLED: ${{ inputs.full }}
         run: |
-          bash .github/scripts/run-parallel.sh \
-            'Evidence::python3 scripts/legal-review.py check --validation-cache .cache/legal-review/passes.json' \
-            'Navigation index::python3 scripts/legal-index.py --check' \
-            'Archived-source personal data::python3 scripts/legal-personal-data.py --check' \
+          set -euo pipefail
+          checks=(
+            'Evidence::python3 scripts/legal-review.py check --validation-cache .cache/legal-review/passes.json'
             'Factory fixtures::failed=0; for script in scripts/test-legal-factory-ledger.py scripts/test-legal-factory-remote.py scripts/test-legal-factory-validation.py .github/scripts/test-legal-change-scope.py; do echo "=== $script ==="; python3 "$script" || failed=1; done; exit "$failed"'
+          )
+          if [[ "$ARCHIVE_REUSE" != true ]]; then
+            checks+=(
+              'Archive scans::python3 .github/scripts/ci-validation-reuse.py begin archive && python3 scripts/legal-index.py --check && python3 scripts/legal-personal-data.py --check && python3 .github/scripts/ci-validation-reuse.py record archive'
+            )
+          fi
+          bash .github/scripts/run-parallel.sh "${checks[@]}"
+
+      - name: Publish trusted archive validation receipt on main
+        if: success() && steps.archive_record.outputs.publish == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.archive_record.outputs.key }}
+          path: ${{ runner.temp }}/ci-verdict-archive/receipt.json
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
 
       # The checks above read every archived source and mark the extracted sources they used; drop the rest before
       # the cache is saved, so entries for replaced sources or older extraction code do not accumulate. pdftotext

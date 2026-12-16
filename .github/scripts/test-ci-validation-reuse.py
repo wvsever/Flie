@@ -1,0 +1,123 @@
+"""Network-free regressions for CI receipt trust and invalidation."""
+import importlib.util
+import io
+import json
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+import zipfile
+
+spec = importlib.util.spec_from_file_location("reuse", Path(__file__).with_name("ci-validation-reuse.py"))
+reuse = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(reuse)
+
+A, B, C = "a" * 40, "b" * 40, "c" * 40
+KEY = "d" * 64
+REPO = "wvsever/Flie"
+
+
+def row(path, oid=A, mode="100644", kind="blob"):
+    return f"{mode} {kind} {oid}\t{path}\0".encode()
+
+
+def run(**changes):
+    return dict({"id": 123, "event": "push", "head_branch": "main",
+                 "status": "completed", "conclusion": "success",
+                 "path": ".github/workflows/ci.yml", "head_sha": A,
+                 "head_repository": {"full_name": REPO},
+                 "repository": {"full_name": REPO}, "run_attempt": 2}, **changes)
+
+
+def receipt(**changes):
+    return dict({"version": reuse.VERSION, "suite": "archive", "key": KEY,
+                 "result": "success", "head": A, "tree": B, "runId": 123,
+                 "attempt": 2, "seconds": 20}, **changes)
+
+
+def archive(data, name="receipt.json"):
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as file:
+        file.writestr(name, json.dumps(data))
+    return buf.getvalue()
+
+
+class ReuseTests(unittest.TestCase):
+    def test_selective_invalidation(self):
+        prop = "docs/legal-knowledge/propositions/lk-123.json"
+        assessment = "docs/legal-knowledge/review/assessments/qa-" + "a" * 64 + ".json"
+        base = row("scripts/legal-index.py") + row("legal-sources/a.pdf") + row("package-lock.json")
+        old = reuse.inventory(base + row(prop) + row(assessment), "archive")
+        self.assertEqual(old, reuse.inventory(base + row(prop, B) + row(assessment, C), "archive"))
+        for path in ("legal-sources/a.pdf", "scripts/legal-index.py", "package-lock.json",
+                     ".github/workflows/ci.yml", "docs/legal-knowledge/generated/sources.jsonl",
+                     "docs/legal-knowledge/new-policy.json"):
+            self.assertNotEqual(old, reuse.inventory(base.replace(row(path), b"") + row(path, B)
+                                                    + row(prop), "archive"), path)
+
+    def test_frontend_sparse_closure_and_mode(self):
+        base = row("frontend/src/a.ts") + row("package-lock.json")
+        self.assertEqual(reuse.inventory(base, "frontend"),
+                         reuse.inventory(base + row("legal-sources/a.pdf")
+                                         + row("docs/legal-knowledge/a.json"), "frontend"))
+        self.assertNotEqual(reuse.inventory(base, "frontend"),
+                            reuse.inventory(base.replace(row("frontend/src/a.ts"),
+                                                         row("frontend/src/a.ts", mode="100755")), "frontend"))
+        self.assertNotEqual(reuse.inventory(base, "frontend"),
+                            reuse.inventory(base + row("new-config.json"), "frontend"))
+
+    def test_invalid_inventory(self):
+        for raw in (b"", row("a")[:-1], row("a") + row("a"),
+                    row("a", mode="120000"), row("a", mode="160000", kind="commit"),
+                    row("a", oid="bad")):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                reuse.inventory(raw, "archive")
+
+    def test_trust_boundary(self):
+        self.assertTrue(reuse.trusted(run(), REPO, 123))
+        for change in ({"event": "pull_request"}, {"event": "workflow_dispatch"},
+                       {"head_branch": "other"}, {"conclusion": "failure"},
+                       {"status": "in_progress"}, {"path": ".github/workflows/other.yml"},
+                       {"head_repository": {"full_name": "fork/Flie"}},
+                       {"repository": {"full_name": "fork/Flie"}}, {"id": 124}):
+            self.assertFalse(reuse.trusted(run(**change), REPO, 123), change)
+
+    def test_receipt_identity(self):
+        self.assertTrue(reuse.valid(receipt(), run(), "archive", KEY, B))
+        for change in ({"result": "failure"}, {"key": "e" * 64}, {"tree": C},
+                       {"head": C}, {"attempt": 1}, {"runId": 124}, {"version": 999},
+                       {"suite": "frontend"}, {"seconds": -1}, {"seconds": True}):
+            self.assertFalse(reuse.valid(receipt(**change), run(), "archive", KEY, B), change)
+
+    def test_zip_limits(self):
+        self.assertEqual(reuse.decode(archive(receipt())), receipt())
+        for data in (archive(receipt(), "../receipt.json"), b"x" * (reuse.LIMIT + 1),
+                     archive({"x": "a" * (reuse.LIMIT + 1)})):
+            with self.assertRaises(ValueError):
+                reuse.decode(data)
+
+    def test_lookup_rejects_untrusted_producer_and_accepts_main(self):
+        name = reuse.artifact_name("archive", {"key": KEY})
+        listing = {"artifacts": [
+            {"id": 1, "name": name, "size_in_bytes": 100, "workflow_run": {"id": 124}},
+            {"id": 2, "name": name, "size_in_bytes": 100, "workflow_run": {"id": 123}}]}
+        responses = {
+            f"actions/artifacts?name={name}&per_page=10": listing,
+            "actions/runs/124": run(id=124, event="pull_request"),
+            "actions/runs/123": run(), "actions/artifacts/2/zip": archive(receipt()),
+            f"git/commits/{A}": {"sha": A, "tree": {"sha": B}}}
+        with patch.dict(reuse.os.environ, {"GITHUB_REPOSITORY": REPO}), \
+                patch.object(reuse, "gh", side_effect=lambda path, **kw: responses[path]):
+            self.assertEqual(reuse.lookup("archive", {"key": KEY}), receipt())
+            responses["actions/runs/123"] = run(conclusion="failure")
+            self.assertIsNone(reuse.lookup("archive", {"key": KEY}))
+
+    def test_explicit_full_never_reuses(self):
+        with patch.dict(reuse.os.environ, {"CI_REUSE_DISABLED": "true"}), \
+                patch.object(reuse, "command") as command:
+            with self.assertRaises(ValueError):
+                reuse.identity("archive")
+            command.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()
