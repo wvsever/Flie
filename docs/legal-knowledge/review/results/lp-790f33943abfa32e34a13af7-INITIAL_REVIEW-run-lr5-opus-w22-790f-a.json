@@ -1,0 +1,703 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-790f33943abfa32e34a13af7",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-790f-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5d84d38d441471dbc064fabdbb5ee28de4b513ef",
+  "startedAt": "2026-12-16T23:11:55Z",
+  "completedAt": "2026-12-16T23:14:09Z",
+  "assigned": [
+    "lk-000628d5-763d-41a7-a4ab-a026d4e5f6a7",
+    "lk-0080b41b-efcd-4abf-8aee-7cfc59376363",
+    "lk-00c8c986-1e5c-49fa-ad48-8979d4e5f6a7",
+    "lk-04af815b-567f-45e4-ae48-a01bc3d4e5f6",
+    "lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e",
+    "lk-8048817a-c9b4-48ef-9994-c50111bec685",
+    "lk-bff6e9cc-5066-4ff8-b42b-7573220947cd",
+    "lk-c3ff1747-3904-4137-9f02-09acd500b88f",
+    "lk-d33d491d-5d84-4b7d-b8f6-a04470e36413",
+    "lk-ffd6353d-e799-4525-a826-e03746455450"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-000628d5-763d-41a7-a4ab-a026d4e5f6a7",
+      "inputSha256": "d00665a71c7587fa7257fbd4070406ba5ed94a78fe7354367b7df0f65b10d79f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record joins two independently amendable duties of art. 8.8.1, § 2 (version 1407452): (a) keeping a qualification procedure with optional training and compulsory theoretical and practical examinations (first paragraph) and (b) guaranteeing quality through desk and on-site controls with the 10% random-sample minimum and the 90% annual coverage target (second and third paragraphs). They have different triggers and quantities and the same paragraph contains further separate duties (half of on-site controls on reported flow rates, unpredictability of controls, database, impartiality).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (1) qualification procedure (e1) and (2) control regime with the 10% minimum per control type and the 90% targeted-coverage rule (e2, e3); keep the composite as SPLIT with successor edges and note the remaining § 2 duties as separate records or explicit coverage gaps.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "'Training component is optional' is part of the minimum content of the qualification procedure (facultatieve opleiding), not an exception to the duty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move to the action or conditions of the qualification-procedure record; leave exceptions empty.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "§ 1 limits the requirements to an organiser of a quality framework for airtightness tests or ventilation reports as laid down by the minister and states them as minimum conditions; recognition and suspension follow art. 8.8.2. Conditions are empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the § 1 scope condition (passage p-ea8d953ecc00d92e328f10f2) and a reference to art. 8.8.2 recognition/suspension.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ea8d953ecc00d92e328f10f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-000628d5763d81a744aba026",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6510ac1d79bfd4a053b6b23",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d00665a71c7587fa7257fbd4070406ba5ed94a78fe7354367b7df0f65b10d79f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 8.8.1 binds organisers of a ministerially defined airtightness/ventilation-reporting quality framework, not a construction company as such.",
+        "blind": true
+      },
+      "notes": "Text verified against Codex version 1407452 (from 2020-11-07, no end, no future version). Quotes and quantities correct; record is compound."
+    },
+    {
+      "propositionId": "lk-0080b41b-efcd-4abf-8aee-7cfc59376363",
+      "inputSha256": "d6b18bbe3ca6c7a83d2796abeb3a6992cc75905d736eee0fd5edefdae0c6936d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "'Startdatum' of a project is a defined support-scheme concept (Energy Decree 2009 / art. 6.1.2 principle decisions) and not the commissioning date; the record does not say so.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Note that the project start date is the start date as defined in the Energy Decree, not the commissioning or invoice date."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1de5fa48c4eec2ea16d5d680",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73e8e46e11c177dc7d3e54b6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f3d583ce448324f4baff332",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "d6b18bbe3ca6c7a83d2796abeb3a6992cc75905d736eee0fd5edefdae0c6936d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company could be the certificate beneficiary of a green-certificate installation in Flanders; the restriction then applies to its dossiers.",
+        "blind": true
+      },
+      "notes": "Art. 6.1.2, § 5 version 1482776 (from 2023-09-07, no end, no future version) verified; enabling basis in Energy Decree 2009 art. 7.1.1 and definition 1.1.3, 93°/1 present in archive."
+    },
+    {
+      "propositionId": "lk-00c8c986-1e5c-49fa-ad48-8979d4e5f6a7",
+      "inputSha256": "8e4a8ff067bb0cdbdbaf684b221fa9f85c206aff18ae25b1514f0fe8de9f9c18",
+      "digestVersion": "2",
+      "disposition": "INCOMPLETE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Timing is empty and the record says only 'historical scheme'. Art. 7.14.1, § 1, third paragraph (version 1465047) states the premium is granted up to and including 31 March 2023, within the yearly budget; § 4 requires the full application within nine months of commissioning (fifteen months for 2021 installations). Without these dates the § 6 extension to private-distribution-network investors reads as open.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing: premium granted until 31 March 2023 for installations commissioned 2021 to 31 March 2023, application within nine months of commissioning (fifteen for 2021), within budget; cite § 1 third paragraph and § 4 of art. 7.14.1.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "VEKA is the granting authority and the investor the beneficiary; the substantive conditions applied mutatis mutandis include the § 1 natural-person and owner/lessee-of-a-decentralised-production-installation conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State VEKA as actor and the investor as beneficiary, and list the § 1 to § 3 substantive conditions that apply mutatis mutandis."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4b8ac99435bf3180f9c0d1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00c8c9861e5cd9fa2d488979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c21b3189328d1713448b03a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8e4a8ff067bb0cdbdbaf684b221fa9f85c206aff18ae25b1514f0fe8de9f9c18",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Closed battery premium for natural-person investors; it no longer grants rights to a construction company.",
+        "blind": true
+      },
+      "notes": "Whole art. 7.14.1 read (only version, from 2023-02-06). Quote correct; scheme closed 31 March 2023."
+    },
+    {
+      "propositionId": "lk-04af815b-567f-45e4-ae48-a01bc3d4e5f6",
+      "inputSha256": "0aae64838f8b935e53e4de2e610af7efa1ac48743aaa93ca904134555a2c2d03",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-76ef5d20c98565943a15292d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-04af815b567f45e46e48a01b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-741e8971c18f0ddc6742e10d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0aae64838f8b935e53e4de2e610af7efa1ac48743aaa93ca904134555a2c2d03",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company employing or being a recognised type A/D energy expert must meet the annual training condition to keep the recognition.",
+        "blind": true
+      },
+      "notes": "Art. 8.1.1/2 version 1431004 (from 2025-01-01, no end) verified; separate art. 8.1.1/3 five-yearly exam (version 1545989 from 2026-07-20) confirmed and correctly kept out. Derogation correctly stated as ministerial power."
+    },
+    {
+      "propositionId": "lk-51506d46-fece-4f3c-9ec8-78c3a4c5107e",
+      "inputSha256": "80165f31e689a1090f49a3453458eac85f504ec14d680065ebf9343e55fb4f1b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The note on arts. 17 and 18 of the decree of 29 May 2026 describes the amendment that produced this version; it is not an exception to the final-invoice rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e7"],
+          "proposedCorrection": "Move the amendment note to limitations."
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "The § 5/1 derogation for art. 6.4.1/1/6 is spent: that premium covers only invoices dated 1 July 2022 to 30 June 2024 and could be requested up to 24 months after the invoice date, so no new application can use it from 1 January 2027.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add that the § 5/1 derogation concerns invoices of 1 July 2022 to 30 June 2024 and is historical by the date this version applies."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e750025e269678049f07e8e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4008760a7613849a8f92e98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7369de9097f82bead196f68d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cb907779d5159db7e3920032",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cefacaada930cd3bad7bd654",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0360603777c6b42f29da643f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "80165f31e689a1090f49a3453458eac85f504ec14d680065ebf9343e55fb4f1b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies issue the final invoices on which Flemish energy premium applications by investors depend.",
+        "blind": true
+      },
+      "notes": "Compared current version 1527401 (to 2026-12-31) and future version 1545978 of art. 6.4.1/6: only § 5 first sentence changed, as stated. Arts. 17, 18, 66 and 69 of the amending decree verified in the archived HTML."
+    },
+    {
+      "propositionId": "lk-8048817a-c9b4-48ef-9994-c50111bec685",
+      "inputSha256": "0afabe6984e07d5d0b270d626af41eaf7c611a9f7ab8113c3b4f754df1a48256",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 66 transitional rule concerns applications under art. 6.4.1/5/2 and does not touch the five-year rule for arts. 6.4.1/1 and 6.4.1/5, whose wording is unchanged; it is not an exception to this rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the art. 66 note to limitations as version context."
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "'Same category of works' is shaped by § 3 first and second paragraphs (items 2°, 3° and 4° of arts. 6.4.1/1 and 6.4.1/5 are one category).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the § 3 category grouping as a condition or a linked definition."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-062ea6898ae290ef6a331717",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca73309b2420e30882c78401",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4008760a7613849a8f92e98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0afabe6984e07d5d0b270d626af41eaf7c611a9f7ab8113c3b4f754df1a48256",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Restricts repeat premiums for investors who commission energy-saving works from construction companies.",
+        "blind": true
+      },
+      "notes": "Version text identical to current version 1527401 § 3; verified."
+    },
+    {
+      "propositionId": "lk-bff6e9cc-5066-4ff8-b42b-7573220947cd",
+      "inputSha256": "891a91a6f5a666162f2a6ceb5f5df9d682d740878924d1ce48624931d33a2eca",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 66 transitional rule concerns applications under art. 6.4.1/5/2 and does not affect the ten-year rule for arts. 6.4.1/1/1 and 6.4.1/5/1, whose wording is unchanged.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the art. 66 note to limitations as version context."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-062ea6898ae290ef6a331717",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ca73309b2420e30882c78401",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4008760a7613849a8f92e98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "891a91a6f5a666162f2a6ceb5f5df9d682d740878924d1ce48624931d33a2eca",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Restricts repeat premiums for investors who commission energy-saving works from construction companies.",
+        "blind": true
+      },
+      "notes": "Version text identical to current version 1527401 § 3 fourth paragraph; verified."
+    },
+    {
+      "propositionId": "lk-c3ff1747-3904-4137-9f02-09acd500b88f",
+      "inputSha256": "b92d0bf4a5e12b3b39ed41672fffdca6bef6b7fc386d27feb461c66a3c5b8a36",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 66 transitional rule concerns art. 6.4.1/5/2 applications, which are not among the four premiums this 24-month rule names; it is not an exception to this rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the art. 66 note to limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-548792c22869b91fb5037903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e750025e269678049f07e8e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4008760a7613849a8f92e98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "b92d0bf4a5e12b3b39ed41672fffdca6bef6b7fc386d27feb461c66a3c5b8a36",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Invoice dating by the contractor determines whether the investor's premium can be paid.",
+        "blind": true
+      },
+      "notes": "§ 5 second sentence unchanged between versions 1527401 and 1545978; verified. Rule is a payment condition ('kunnen alleen worden uitbetaald'), correctly framed."
+    },
+    {
+      "propositionId": "lk-d33d491d-5d84-4b7d-b8f6-a04470e36413",
+      "inputSha256": "bf61752151b7210c31e4762aea8539ca34c1b6462bf8150d23a7f06012b2a9be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 66 transitional rule does not affect § 6, whose wording is unchanged and which does not list art. 6.4.1/5/2.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the art. 66 note to limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-340f1787b5a6bce02506ad24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e750025e269678049f07e8e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db54228601a030646c1d5822",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4008760a7613849a8f92e98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "bf61752151b7210c31e4762aea8539ca34c1b6462bf8150d23a7f06012b2a9be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant when a construction company works for a Flemish housing company that cannot claim these premiums for its art. 4.40 dwellings.",
+        "blind": true
+      },
+      "notes": "§ 6 identical in current and future versions; verified."
+    },
+    {
+      "propositionId": "lk-ffd6353d-e799-4525-a826-e03746455450",
+      "inputSha256": "10f3cadb49b0da55378d1774d47898f4d3ecb1ca08b5c73413c6808378610d24",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 66 transitional rule is not an exception to § 7, whose wording is unchanged.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Move the art. 66 note to limitations."
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The bar applies only to a 'similar premium under this subsection'; the action text omits 'similar'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Say the invoices cannot be used for a similar premium under the same subsection."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e750025e269678049f07e8e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-db54228601a030646c1d5822",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-10eb82579f033fdb77ad00d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-46045bb50572ae134e67d5df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af3bdf0dcf39ffa497ece9d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-737d3511083b71c08399e922",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4008760a7613849a8f92e98",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1ba85ef08a11d2f6708239f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4c1b17f3920475d6ff06b0f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "10f3cadb49b0da55378d1774d47898f4d3ecb1ca08b5c73413c6808378610d24",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Affects whether contractor invoices already used before 1 July 2025 can support a new premium application.",
+        "blind": true
+      },
+      "notes": "§ 7 identical in current and future versions; verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.1,
+      "detail": "run once by the orchestrator at 5d84d38d441471dbc064fabdbb5ee28de4b513ef for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at 5d84d38d441471dbc064fabdbb5ee28de4b513ef for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

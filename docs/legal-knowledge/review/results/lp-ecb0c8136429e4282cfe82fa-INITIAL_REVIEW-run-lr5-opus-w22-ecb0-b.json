@@ -1,0 +1,840 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ecb0c8136429e4282cfe82fa",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w22-ecb0-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "5d84d38d441471dbc064fabdbb5ee28de4b513ef",
+  "startedAt": "2026-12-16T23:11:55Z",
+  "completedAt": "2026-12-16T23:15:42Z",
+  "assigned": [
+    "lk-105bb45a-d794-40d5-a5e7-11ee37edaa3d",
+    "lk-331b0af5-e153-4feb-981b-27a79009c904",
+    "lk-38d3f58d-f5b8-46bd-8d5a-fdfe3f02dbbd",
+    "lk-52700450-92a7-4988-a02d-52a21845f344",
+    "lk-6fc575bc-4dd4-40a6-a0f5-3886b473d1be",
+    "lk-74e7d3a0-6aef-4e8f-baf3-ff2ad00f11f6",
+    "lk-7a0621fc-f21b-4e7d-9d3a-2c5f1bb106db",
+    "lk-814dee65-b6ba-42ef-afc8-16c5488f0e1b",
+    "lk-8afd79c2-3721-4722-a196-a724ec9d573d",
+    "lk-8b3dc49e-d8e9-4854-bd0e-5cb076d51b8d"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-105bb45a-d794-40d5-a5e7-11ee37edaa3d",
+      "inputSha256": "5f699f4dead04477a9a3be66ed8f1b313c15e652de590271f46ca3974c3f295b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 3.7.1 para. 3 is an independent duty with its own trigger (failure of treatment equipment for any cause, or exceedance of emission or immission standards for any other reason), not a condition of the para. 1 accidental-emission duty; it applies even without an accidental emission. Bundling it (and the para. 2 warning of the wastewater-plant manager) with para. 1 joins distinct triggers and independently amendable consequences in one record and misstates the Boolean structure.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e6", "e7"],
+          "proposedCorrection": "Split into (a) para. 1 accidental-emission measures (notify supervisor, warn third parties with the civil-protection carve-out, limit consequences), (b) para. 2 immediate warning of the wastewater-treatment-plant manager when the emission may damage the plant, and (c) para. 3 notification of the supervisor on treatment-equipment failure or standard exceedance; keep successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "From 3 November 2026 the 'exploitant' and 'inrichting/activiteit' of title III are those of art. 5.1.1 (classified installations), as the limitations say; the actor text should carry that restriction itself so the record is self-contained.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Actor: 'The operator of a classified installation or activity (art. 3.1.2 with art. 5.1.1, 4 deg, from 3 November 2026).'",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bef67f765328ea72deb69094",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-75bea68e0a08b728192adfdf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41354d12aecdcba457e65092",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd15651d40ec1c8d66fc3812",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a217f717cd38d49ff5e5343e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a3bec8c63a8aa104b49e42ec",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "5f699f4dead04477a9a3be66ed8f1b313c15e652de590271f46ca3974c3f295b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a classified installation or activity in Flanders (e.g. site equipment listed in the classification list) is an 'exploitant' under art. 3.1.2, 5 deg read with art. 5.1.1, 4 deg from 3 November 2026.",
+        "blind": true
+      },
+      "notes": "Text of art. 3.7.1 (version from 23 Feb 2017, no end date, not touched by the decree of 10 July 2026) verified. Quotes correct. Compound of three paragraphs with distinct triggers: SPLIT."
+    },
+    {
+      "propositionId": "lk-331b0af5-e153-4feb-981b-27a79009c904",
+      "inputSha256": "4ae2681168ed3da5b48835de634cb7e379cb432a24af9e88cc6979e8189832ef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The archived Codex shows 'ART. 2.2.8. (vanaf 2026-12-11)' with content '...', i.e. the article is repealed (emptied) from 11 December 2026, not given 'a new version'. Title says 'replacing art. 2.2.8', which is consistent; the timing text is not.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Timing: 'Art. 9.2.1 applies from 11 December 2026; art. 2.2.8 is shown as repealed ('...') from that date (its previous version ran until 10 December 2026).'",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9095d8253c34e62c4af7afc6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec5cdcd0879c053c42d62abb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3b57ac1f77ff500201bafa40",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-3a49a2d9e5741f0b96f72a60",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-962389b581952e79fff3a6cf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38040630e4c3320c10889f11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c5fa2d4f2314a2431a290322",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-43ffda9e49109558b53fef89",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6829d39e0ca6ea184be2d68",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree inserting title IX (13 May 2026 per limitation) - authentic Gazette text not archived; Codex heading date relied on"
+      ],
+      "attestation": {
+        "propositionSha256": "4ae2681168ed3da5b48835de634cb7e379cb432a24af9e88cc6979e8189832ef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies in Flanders from 11 December 2026 to operators of classified installations that the Government's scheme treats as significant sources, which can include a construction company's classified site equipment.",
+        "blind": true
+      },
+      "notes": "Art. 9.2.1 (future version archived 9 Dec, in force 11 Dec 2026, i.e. current at review date) verified, including definitions art. 9.1.1 para. 2, 6 deg and scope art. 9.1.2. Single duty; information-phase sentence is contrast only. Art. 9.4.1 (civil liability for breach) not needed for this record."
+    },
+    {
+      "propositionId": "lk-38d3f58d-f5b8-46bd-8d5a-fdfe3f02dbbd",
+      "inputSha256": "9b885fea679e86b974c3f2767261de0c3245b8c78e586eca8e8dfd09fbe3db0e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title also gives the appeal right to 'persons who asked for measures' (art. 15.7.1 para. 1, first subparagraph, persons of art. 15.6.1 against a decision under art. 15.6.3), but actor and action model only the operator; either drop that phrase from the title or model it explicitly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Title: limit to operators, or add the art. 15.6.1 persons as a separate actor with the passage quoted.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Art. 15.8.3ter is a duty of the competent authority (notify decisions with grounds, remedies and time limits), not a condition on the operator's appeal; it belongs in limitations or as context.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a0ca81cfe98d959c4a8dcd96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6f5ef3a4b9c782fd2d1845c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a8562037781dd2c7c0c6789e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-922036dfe35f46af8f97bb36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4cde6c4c71d83b2fdf9f8e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1afc936370779d8f2e209e59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8d24b28ebef38c4fcafbc92",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43e57d92d9ce74bc4adc3995",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-21f1457274b3076a7e0e856c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03159f73fc19fc7ee5546173",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "9b885fea679e86b974c3f2767261de0c3245b8c78e586eca8e8dfd09fbe3db0e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company carrying out a professional activity is an 'exploitant' under art. 15.1.1, 17 deg and can be the addressee of preventive or remedial decisions under title XV.",
+        "blind": true
+      },
+      "notes": "Art. 15.7.1 (version from 30 Apr 2007, no later version or future version in the archive) verified; 30-day inadmissibility term, 14-day admissibility ruling, 90-day decision and deemed rejection, non-suspensive effect all correct. Title XV scope (art. 15.1.2, 15.1.6) checked."
+    },
+    {
+      "propositionId": "lk-52700450-92a7-4988-a02d-52a21845f344",
+      "inputSha256": "ce1d08b7ab2aeac30b2effb76dbd57d3d901143926ae63b812fc252b62651cac",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The record (kind 'definition') combines definitions of temporary and of mobile/movable installations (art. 5.1.1, 10 deg and 11 deg), the Government's designation power in the classification list (art. 5.2.1 para. 2) and the operative permit/notification requirement for first/second- and third-class classified installations (art. 5.2.1 para. 6). The permit/notification requirement is a separate obligation with its own actor and consequence and is independently amendable; it must not live in a definition record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into (a) definition of temporary installations and activities (art. 5.1.1, 11 deg), (b) definition of mobile or movable installations (art. 5.1.1, 10 deg) if needed, and (c) obligation: operating or changing a first- or second-class classified installation requires an environmental permit and a third-class one a notification (art. 5.2.1 para. 6, with para. 3-5 for class assignment); keep successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The amending decree of 10 July 2026 (archived as flemish-dabm-amendment-decree-2026-07-10, art. 20) replaced only art. 5.1.1, 13 deg; 11 deg was not changed by it, so the 'earlier version not checked' limitation can be narrowed.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-be03bb96565b3f776998d094",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-a3b8677900575155d26288ba",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b310363f8e6cd87ad77ae885",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-d60612676836646d7070e158",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84e5359dabbc4990780a137a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6a099354249c1d25f63e3842",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-726c8a726f96d8ab662d07fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3ba4554a7fab5e107f0d3313",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-291f56bf02cf85c506305669",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-abbc33b81a3039a84007e011",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d7d2265382e386e5e1f5221",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM II classification list designations of temporary/mobile rubrics (annex 1) - not read for this record"
+      ],
+      "attestation": {
+        "propositionSha256": "ce1d08b7ab2aeac30b2effb76dbd57d3d901143926ae63b812fc252b62651cac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The temporary-installation definition expressly covers installations linked to a construction site (bouwwerf), and the permit/notification duty applies to construction companies operating classified installations in Flanders.",
+        "blind": true
+      },
+      "notes": "Quotes and versions verified (art. 5.1.1 from 3 Nov 2026; art. 5.2.1 from 23 Feb 2017, no later version). Definition + permit obligation in one record: SPLIT."
+    },
+    {
+      "propositionId": "lk-6fc575bc-4dd4-40a6-a0f5-3886b473d1be",
+      "inputSha256": "c88dffe7b2b4835cd84b61c68ab6013c2d7c964f36b1a02acaeb17a62c344df1",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Art. 3.2.1 (duty to appoint a coordinator), art. 3.2.4 (operator does what is needed for the coordinator to perform the task) and art. 3.2.5 (coordinator may suffer no disadvantage for the task) are three separate articles with distinct consequences; the decree of 10 July 2026 amended them by separate provisions (arts. 5, 8 and 9), showing they are independently amendable. One record should carry one rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e6", "e7"],
+          "proposedCorrection": "Split into (a) appointment duty (art. 3.2.1, with paras. 1-3 as alternative triggers and the Government exemption power; para. 4 employee/external), (b) operator support duty (art. 3.2.4), (c) protection against disadvantage (art. 3.2.5, which since 3 November 2026 covers external coordinators too, the employee restriction and second subparagraph having been repealed); keep successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/3",
+          "explanation": "The limitation says the amending decree of 10 July 2026 and its entry-into-force clause were not archived. It is archived (legal-sources/flemish-dabm-amendment-decree-2026-07-10.html, Justel): art. 23 lets the Government set the date, at the latest 1 January 2027, and the Justel record states entry into force on 3 November 2026, matching the Codex heading.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace with: 'Amending decree of 10 July 2026 (Gazette 13 August 2026), arts. 5-11; art. 23: entry into force on a date set by the Government, at the latest 1 January 2027; Justel gives 3 November 2026.'",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6a702f06902d2b58e7f37fa6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-499ac9397219a75b8466f424",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9009d272fb4fd9b48083387",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-673d574fc6a45ed59149b7e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8396367cbb4965c960513e53",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f75a1dcf9d75403cb114c4e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-41c7498fd8f9f15c46b534e6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2aeab44d362956af6b767e0a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-723e563840c82edfcbc68c3e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-56aa42b25869311391ff474b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5660294d95f21fc58fe34cb4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c88dffe7b2b4835cd84b61c68ab6013c2d7c964f36b1a02acaeb17a62c344df1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a first-class classified installation (or a designated second-class one) in Flanders must appoint an environmental coordinator.",
+        "blind": true
+      },
+      "notes": "Texts of arts. 3.2.1-3.2.5 (from 3 Nov 2026) verified against the Codex and the archived amending decree. Compound of three articles: SPLIT."
+    },
+    {
+      "propositionId": "lk-74e7d3a0-6aef-4e8f-baf3-ff2ad00f11f6",
+      "inputSha256": "af994373c1c8f134104ff9a12f851271dbfef87abdd2b39efa0f11de72ed8095",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Three separate offences in three articles are combined: protected species and their nests/resting/breeding places (art. 16.6.3ter), significant damage to protected habitats inside a definitively designated special protection area plus non-compliance with art. 25 para. 3, 2 deg of the Nature Conservation Decree (art. 16.6.3quater), and removal of a wooded area with change of use (art. 16.6.3quinquies). Each has its own material element and is independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e7"],
+          "proposedCorrection": "Split into one prohibition/offence record per article (16.6.3ter, 16.6.3quater, 16.6.3quinquies), each with the intentional and negligent penalty ranges; keep successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "The sanction picture is incomplete in the same section of the binding text: art. 16.6.5 (version from 1 April 2026) provides that the offences of this section that are prosecuted administratively are sanctioned with an alternative administrative fine of EUR 50 to 2,000,000. The record states only the criminal ranges and so materially understates the financial exposure and the enforcement route.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add (in each split record) that under art. 16.6.5 an administratively prosecuted offence of this section carries an alternative administrative fine of EUR 50 to 2,000,000 (procedure in the Kaderdecreet Vlaamse Handhaving); cite the art. 16.6.5 passage.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 16.6.3ter, 1 deg also covers possession and appropriation ('in bezit heeft ... of zich toe-eigent') and eggs, parts and derived products; the action text omits possession.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-310b6b5506feeefdaa265982",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-97417583151a27219344547c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-102d255d77c45089769cc6e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d059c3ee5c305f964402c1ff",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-93ad8555336ac0ef889b6e32",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-204f9c963b228cb7009ace00",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2937b15b29773974deedcfc4",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "unreadSources": [
+        "Nature Conservation Decree of 21 October 1997 and Forest Decree of 13 June 1990 (species, habitat and forest definitions) - not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "af994373c1c8f134104ff9a12f851271dbfef87abdd2b39efa0f11de72ed8095",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Site clearance, earthworks and tree felling by construction companies in Flanders can fall under these nature and forest offences.",
+        "blind": true
+      },
+      "notes": "Articles verified in force in versions from 12 Jul 2018, no later or future versions in the archived Codex. Penalties follow title XVI (not Criminal Code art. 78). Compound of three offences and missing art. 16.6.5 alternative administrative fine."
+    },
+    {
+      "propositionId": "lk-7a0621fc-f21b-4e7d-9d3a-2c5f1bb106db",
+      "inputSha256": "de53129ccdd88bab26dcf1d66b9742821b956796cb663c3613a2fb6ac4d32fc6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Three distinct rules are combined: the emission offence (art. 16.6.2), the waste offence (art. 16.6.3) and the criminal court's mandatory clean-up order and possible cost repayment for abandoned waste (art. 16.6.4, a different actor and consequence, version from 2012). Each is independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e5", "e6"],
+          "proposedCorrection": "Split into (a) emission offence art. 16.6.2 (with the para. 2 municipal-sanction derogation and EUR 43.75 default fine), (b) waste offence art. 16.6.3 (with its para. 2 municipal-sanction derogation), (c) court clean-up order art. 16.6.4; keep successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities",
+          "explanation": "Art. 16.6.5 (version from 1 April 2026), in the same section, provides that these offences, when prosecuted administratively, carry an alternative administrative fine of EUR 50 to 2,000,000. The record gives only the criminal ranges (and the art. 16.6.6 note that they cannot be inbreuken), so the financial exposure and enforcement route are materially incomplete.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Add the art. 16.6.5 alternative administrative fine (EUR 50 to 2,000,000) for administratively prosecuted emission and waste offences, citing the art. 16.6.5 passage.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The EUR 43.75 default fine is in art. 16.6.2 para. 2 only; art. 16.6.3 para. 2 allows municipal sanctions for small waste nuisance without a default fine. The exception text says 'emission-type', which is right, but should cite both paragraphs and state the difference explicitly.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9295eb383e02ba79cbfd7613",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-065ee08b19c7a23df7637018",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-daf1097ce8b543e91d5e7451",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-02d59f5e8d7291bcbd58ad9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b6696bfc95224bb78290dae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22c0d7744f0220cf24670c7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1c76ea1b0ac74d54af99a94",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-cf803f33ae3eb3366939f265",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f1f5568b52a926ba5233d06",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-86e1c847afb4b2e13937c2aa",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "de53129ccdd88bab26dcf1d66b9742821b956796cb663c3613a2fb6ac4d32fc6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Emissions (dust, noise, discharges) and waste handling on Flemish construction sites fall within these offences when they breach an environmental rule.",
+        "blind": true
+      },
+      "notes": "Arts. 16.6.2-16.6.3 (12 Jul 2018) and 16.6.4 (1 Jun 2012) verified in force; art. 16.6.6 para. 1, 1 deg-2 deg confirms emission/waste conduct cannot be an inbreuk. Compound plus missing art. 16.6.5."
+    },
+    {
+      "propositionId": "lk-814dee65-b6ba-42ef-afc8-16c5488f0e1b",
+      "inputSha256": "d1be3c81bcb515feaf025111274d97151eb351bb8b623b004d7d81d27bb76be0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Four independent defences (third-party causation art. 15.5.3; compulsory public order art. 15.5.4; permit defence art. 15.5.5; state-of-knowledge defence art. 15.5.6), each with its own conditions and scope (15.5.3/15.5.4 all measures; 15.5.5/15.5.6 remedial measures only and require absence of fault), plus a separate procedural rule (art. 15.5.1: reasoned claim by registered letter within 90 days on pain of forfeiture; 60-day decision; Minafonds limit; prior recovery from the third party) are combined in one record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into one exception record per defence (15.5.3, 15.5.4, 15.5.5, 15.5.6), each with the soil-damage exclusion (art. 15.5.2), and one deadline record for the art. 15.5.1 reimbursement claim (90 days, registered letter, forfeiture; 60-day decision; Minafonds limit; para. 4 first recourse against the third party); keep successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The permit defence (art. 15.5.5, 2 deg) applies only to a permit granted under rules implementing the Community measures listed in annex IV, as applied on the date of the emission; the title and action say only 'its permit'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State the annex IV restriction in the permit-defence record.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1643808945070f14d1a93f48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dd44dcca16973d502c7c6472",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59bb6696e5096f51df3497eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9079e25b415a787c174b1592",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ea4cd6ded2ea994efaff6efb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1b8e17f261b2201c1aced839",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-848391baee0d4e4cfa2c5c05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-064f25c6cef279d54dd0aae8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1669313298e3d3c4c3588036",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2fcbfc48407c538132180441",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f5e6b5156f425cb875d2eef1",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "d1be3c81bcb515feaf025111274d97151eb351bb8b623b004d7d81d27bb76be0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company is an 'exploitant' of a professional activity under art. 15.1.1, 17 deg and can invoke these cost defences for measures taken under title XV.",
+        "blind": true
+      },
+      "notes": "Arts. 15.5.1-15.5.6 (30 Apr 2007, no later versions; art. 15.11.1 from 1 May 2027 only adds reporting) and title XV scope verified. Compound: SPLIT."
+    },
+    {
+      "propositionId": "lk-8afd79c2-3721-4722-a196-a724ec9d573d",
+      "inputSha256": "aced826207d057c0305b7dc51ac0ce0cc1005c6c744e4db5c99757e0d2bfce8f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The record does not say who may impose the measures; under Kaderdecreet Vlaamse Handhaving art. 63, para. 1 these are supervisors (toezichthouders) and repair bodies (herstelinstanties), subject to the proportionality rule of para. 3. Adding that would make the record self-contained.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e741039a1f63c29dcdcc0749",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e3e5e6dcfd1712c26cac941f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa5175b73b6c9213fbba1de6",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "aced826207d057c0305b7dc51ac0ce0cc1005c6c744e4db5c99757e0d2bfce8f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Title XVI enforcement, including security measures, applies to construction companies in Flanders subject to the environmental rules listed in art. 16.1.1.",
+        "blind": true
+      },
+      "notes": "Art. 16.1.4, first subparagraph (from 1 Apr 2026, no later version) verified; KVH art. 63 read in the archived Codex copy. The second subparagraph (armed supervisors) is rightly not part of this record."
+    },
+    {
+      "propositionId": "lk-8b3dc49e-d8e9-4854-bd0e-5cb076d51b8d",
+      "inputSha256": "c2fb9f725524414b995651e5aced48332986f0aa58d9000012c9a7b21490d396",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action adds the art. 6.3.1 enforcement right ('anyone bound may claim enforcement in kind or by equivalent'), a different actor and consequence not mentioned in the title; either drop it or move it to its own record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 6.1.2 (an agreement cannot replace legislation or deviate from it in a less strict sense) is a limit on the content of agreements, not an exception to the members' being bound; better placed in conditions or limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2c8785fde196dba4f47142bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-71f7f6df70b2203e6550cf65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ed60f5b80ec685665f1dbf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cadcb4ef24060d0919d3c5c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-63926f6b8b0224cd970744d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0af5e0be8fdb9e0bc281699",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a70f3660003d05e0d625ff5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfaeb37f8537af256ae14861",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-805b790b2ffef5b48bc3904c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7950317de3b2456da592c15c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef0d34c90e1997abca39df62",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-944d153f18540b5d0f6089fb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-826e0833971cdbe1a7bf5392",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7bf2b35b462e17c915591770",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "attestation": {
+        "propositionSha256": "c2fb9f725524414b995651e5aced48332986f0aa58d9000012c9a7b21490d396",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that is a member of a federation party to a Flemish environmental policy agreement is bound by it as the agreement provides.",
+        "blind": true
+      },
+      "notes": "Title VI (arts. 6.1.1-6.3.2, from 1 Jan 2013, no later versions) verified. Core rule (binding effect on members, automatic binding of later joiners, no escape by leaving) is correct and single."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 13.1,
+      "detail": "run once by the orchestrator at 5d84d38d441471dbc064fabdbb5ee28de4b513ef for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at 5d84d38d441471dbc064fabdbb5ee28de4b513ef for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}
