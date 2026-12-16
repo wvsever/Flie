@@ -132,6 +132,9 @@ const ADVICE_LABEL: Readonly<Record<ChoiceAdvice, MessageKey>> = {
         </p>
         <h1>{{ i18n.t('economic.title') }}</h1>
         <p class="muted">{{ i18n.t('economic.intro') }}</p>
+        <p class="small">
+          <a routerLink="/economic-unemployment">{{ i18n.t('plan.economicDaysLink') }}</a>
+        </p>
       </header>
 
       <section class="card" aria-labelledby="economic-plan-heading">

@@ -57,6 +57,13 @@ async function fixture(): Promise<void> {
     env.DB.prepare(
       "INSERT INTO absences (id, worker_id, absence_date, starts_at, ends_at, reason, created_by, created_at) VALUES (?, ?, '2026-06-03', '13:00', '15:00', 'Doctor (demo)', ?, ?)",
     ).bind(crypto.randomUUID(), ROBIN, DEMO.admin, at),
+    // An economic-unemployment notice naming Robin (BC42 Part B, ADR 0064).
+    env.DB.prepare(
+      "INSERT INTO economic_unemployment_notices (id, kind, first_day, last_day, form, worksite_id, notice_date, rva_number, rva_date, created_at, updated_at) VALUES ('0e0e0e0e-1111-4222-8333-444455556666', 'full', '2026-06-08', '2026-06-12', 'posting_site', ?, '2026-06-02', 'SYNTH-RVA-0001', '2026-06-08', ?, ?)",
+    ).bind(HARBOUR, at, at),
+    env.DB.prepare(
+      "INSERT INTO economic_unemployment_notice_workers (notice_id, worker_id) VALUES ('0e0e0e0e-1111-4222-8333-444455556666', ?)",
+    ).bind(ROBIN),
     env.DB.prepare(
       "INSERT INTO working_time_arrangements (id, kind, worker_id, starts_on, created_at) VALUES (?, 'overtime-agreement', ?, '2026-01-01', ?)",
     ).bind(crypto.randomUUID(), ROBIN, at),
@@ -265,6 +272,7 @@ describe('personal data export', () => {
         'crewMessagesReceived',
         'crewMessagesSent',
         'dossierDocuments',
+        'economicUnemploymentNotices',
         'engagements',
         'invoicedTime',
         'lendingNotes',

@@ -294,6 +294,10 @@ export const pagesNl: PageMessages = {
   'plan.catchUpRestLink': 'Inhaalrust voor zondags- en feestdagwerk',
   'plan.catchUpRest': 'Inhaalrustdag (telt als rust gegeven voor zondags- of feestdagwerk)',
   'plan.catchUpRestShort': 'Inhaalrust',
+  'plan.economic': 'Geen werk, economische redenen (economische werkloosheid PC 124)',
+  'plan.economicShort': 'Economisch',
+  'plan.economicDaysLink': 'Economische werkloosheid per arbeider',
+  'timesheets.economicDaysLink': 'Economische werkloosheid per arbeider',
   'catchUp.back': 'Planning',
   'catchUp.title': 'Inhaalrust',
   'catchUp.intro':
@@ -3795,6 +3799,97 @@ export const pagesNl: PageMessages = {
     'De telling die je onderneming toepast: haar eigen waarde, vastgelegd op {when} door {name}, niet gevalideerd door Flie.',
   'economic.companyCountAdvice':
     'De telling die je onderneming toepast: haar eigen waarde, vastgelegd op {when} door {name} op advies van haar {advice}, niet gevalideerd door Flie.',
+  'econDays.title': 'Economische werkloosheid per arbeider (PC 124)',
+  'econDays.intro':
+    'Plan dagen “geen werk, economische redenen” voor een arbeider en zie per arbeider de periodes tegenover hun grenzen, de in Flie geplande dagen per dienstjaar en de checklist voor de maandelijkse melding aan de RVA. Alleen advies: niets wordt geweigerd. Arbeiders zien op hun planning alleen “geen werk”. Flie stuurt niets naar de RVA.',
+  'econDays.noticeHelper': 'Kennisgevingsdagen en af te drukken kennisgeving',
+  'econDays.yearNav': 'Dienstjaar',
+  'econDays.previousYear': 'Vorig dienstjaar',
+  'econDays.nextYear': 'Volgend dienstjaar',
+  'econDays.serviceYear': 'Dienstjaar {from} – {to}',
+  'econDays.markTitle': 'Dagen zonder werk plannen',
+  'econDays.worker': 'Arbeider',
+  'econDays.chooseWorker': 'Kies een arbeider',
+  'econDays.from': 'Eerste dag',
+  'econDays.to': 'Laatste dag',
+  'econDays.weekdays': 'Weekdagen zonder werk',
+  'econDays.daysOffSkipped':
+    'Feestdagen en al geplande dagen worden overgeslagen. Een dag met een geplande shift wordt geweigerd tot de shift verplaatst is.',
+  'econDays.toPlan': 'Te plannen dagen: {count}',
+  'econDays.mark': 'Plannen als geen werk, economische redenen',
+  'econDays.tooMany': 'Hoogstens {count} dagen tegelijk.',
+  'econDays.marked': '{count} dagen gepland.',
+  'econDays.markedSome': '{count} dagen gepland, {failed} niet: {reason}',
+  'econDays.removed': 'Dag verwijderd.',
+  'econDays.removeDay': '{date} verwijderen voor {name}',
+  'econDays.countsTitle': 'Tellingen per arbeider',
+  'econDays.countLabel':
+    'Dagen gepland in Flie; Constructiv telt alle werkgevers en aanvaarde vorstperiodes.',
+  'econDays.statutoryOnly':
+    'Hier tellen alleen de wettelijke feestdagen als vrije dagen; de bedrijfskalender is voor beheerders.',
+  'econDays.leftOut':
+    '{count} werknemers die het bedrijf niet als arbeiders onder PC 124 registreert, zijn weggelaten.',
+  'econDays.ifManual':
+    'Als deze werknemer een arbeider onder PC 124 is: het bedrijf heeft niet geregistreerd of dat zo is, of zijn paritair comité voor arbeiders.',
+  'econDays.yearCount': '{days} economische dagen gepland in Flie in het dienstjaar {from} – {to}.',
+  'econDays.band.within': 'Binnen de 24 dagen (overeenkomst 199120/CO/124).',
+  'econDays.band.above-24':
+    'Boven 24 dagen: Constructiv vordert de vergoedingen terug van de werkgever (overeenkomst 199120/CO/124, art. 12 en 15).',
+  'econDays.band.from-36': 'Vanaf dag 36: plus €15 per dag (overeenkomst 199120/CO/124).',
+  'econDays.band.from-45':
+    'Vanaf dag 45: plus €30 per dag, tot dag 60 (overeenkomst 199120/CO/124).',
+  'econDays.band.above-60': 'Boven 60 dagen: wat na dag 60 geldt, is hier niet uitgewerkt.',
+  'econDays.periodLine':
+    '{first} – {last}: {count} dagen in {weeks} opeenvolgende weken, {days} kalenderdagen',
+  'econDays.period.full':
+    'Volledige schorsing: hoogstens vier weken, geteld als 28 kalenderdagen (koninklijk besluit van 30 juli 2010, art. 3; infoblad E21).',
+  'econDays.dayList': 'Geplande dagen ({count})',
+  'econDays.none': 'Geen economische dagen gepland in dit dienstjaar.',
+  'econDays.rvaTitle': 'Maandelijkse melding aan de RVA: checklist',
+  'econDays.rvaIntro':
+    'Per arbeider en maand wat Flie heeft voor de vier gegevens van art. 1ter (koninklijk besluit van 14 november 2011). U stuurt de melding zelf of via uw sociaal secretariaat; Flie stuurt niets en weet niet of ze ontvangen is.',
+  'econDays.rvaMonth': '{name}, {month}',
+  'econDays.notInFlie': 'niet in Flie',
+  'econDays.rvaWorker': 'De arbeider: {name}.',
+  'econDays.inszAdminsOnly':
+    'Rijksregisternummer (INSZ): alleen beheerders zien of het geregistreerd is.',
+  'econDays.inszMissing': 'Rijksregisternummer (INSZ): niet geregistreerd in Flie.',
+  'econDays.inszRecorded':
+    'Rijksregisternummer (INSZ): geregistreerd, eindigt op …{last4}; Flie toont het nooit volledig.',
+  'econDays.rvaFirstDay':
+    'Eerste dag zonder werk die maand: {first}; stuur ze die dag of uiterlijk {next} (telling van infoblad E21).',
+  'econDays.noSite': 'geen werf toegewezen die dag in Flie; typ het adres in de toepassing.',
+  'econDays.rvaNumber': 'Uniek mededelingsnummer van de RVA, getypt door het kantoor: {number}.',
+  'econDays.rvaNumberMissing': 'Uniek mededelingsnummer van de RVA: niet getypt.',
+  'econDays.rvaFieldsUnknown':
+    'De eigen velden van de RVA-toepassing: onbekend. Flie kent ze niet en vult er geen in.',
+  'econDays.noticesTitle': 'Kennisgevingen zoals het kantoor ze vermeldt',
+  'econDays.noticesIntro':
+    'Wat het kantoor vermeldt: de soort, de periode, de vorm, de arbeiders, de dag waarop het zegt de kennisgeving te hebben gedaan en het nummer van de RVA. Flie beweert nooit dat een kennisgeving gedaan of een melding ontvangen is. Beheerders registreren ze.',
+  'econDays.noNotices': 'Geen kennisgeving geregistreerd in dit dienstjaar.',
+  'econDays.form.posting-site': 'Aanplakking op een werf',
+  'econDays.form.posting-company': 'Aanplakking voor het bedrijf',
+  'econDays.form.letter': 'Brief per arbeider',
+  'econDays.noticeDateStated': 'Kennisgeving gedaan op {date}, volgens het kantoor.',
+  'econDays.noticeDateMissing': 'Dag van kennisgeving niet vermeld.',
+  'econDays.rvaStated': 'RVA-nummer {number} van {date}, zoals getypt.',
+  'econDays.correct': 'Verbeteren',
+  'econDays.removeNotice': 'Verwijderen',
+  'econDays.recordTitle': 'Een kennisgeving registreren',
+  'econDays.correctTitle': 'De kennisgeving verbeteren',
+  'econDays.form': 'Vorm',
+  'econDays.site': 'Werf',
+  'econDays.chooseSite': 'Kies een werf',
+  'econDays.noticeWorkers': 'Betrokken arbeiders',
+  'econDays.noticeDate': 'Dag van de kennisgeving (volgens het kantoor)',
+  'econDays.rvaNumberField': 'Uniek mededelingsnummer van de RVA',
+  'econDays.rvaDateField': 'Datum van het RVA-nummer',
+  'econDays.statedOnly': 'Typ wat het kantoor vermeldt. Flie controleert het niet bij de RVA.',
+  'econDays.saveNotice': 'Kennisgeving registreren',
+  'econDays.saveCorrection': 'Verbetering opslaan',
+  'econDays.cancel': 'Annuleren',
+  'econDays.noticeSaved': 'Kennisgeving opgeslagen.',
+  'econDays.noticeRemoved': 'Kennisgeving verwijderd.',
   'choices.economic.title': 'Economische werkloosheid: welke dagen tellen voor de kennisgeving',
   'choices.economic.question':
     'Welke telling van de vier werkdagen past je onderneming toe op de kennisgeving van een volledige schorsing?',

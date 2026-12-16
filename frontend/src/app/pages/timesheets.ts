@@ -244,6 +244,9 @@ import { arrangementsWithWorkRules } from '../shared/work-rules';
             <a routerLink="/yearly-hours">{{ i18n.t('timesheets.yearlyLink') }}</a>
           </p>
         }
+        <p class="small">
+          <a routerLink="/economic-unemployment">{{ i18n.t('timesheets.economicDaysLink') }}</a>
+        </p>
       </header>
 
       <div class="sheet-toolbar">

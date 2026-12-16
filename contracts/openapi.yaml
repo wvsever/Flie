@@ -2028,6 +2028,200 @@ paths:
                         startsOn: { $ref: '#/components/schemas/LocalDate' }
         '401': { $ref: '#/components/responses/Problem' }
         '403': { $ref: '#/components/responses/Problem' }
+  /economic-unemployment:
+    get:
+      operationId: readEconomicUnemployment
+      summary: Economic-unemployment days and notices, with what the counts and the RVA checklist read (BC42 Part B).
+      description: >-
+        Administrators read everything in the range; a supervisor reads the workers with an assignment at a site they
+        supervise today, their days on which such an assignment covers the day, and the notices whose site and workers
+        are all theirs; workers get 403. At most 500 days (422 otherwise). The counts, the limits and the RVA checklist
+        are worked out in the browser; the INSZ is never part of this answer.
+      parameters:
+        - {
+            name: from,
+            in: query,
+            required: true,
+            schema: { $ref: '#/components/schemas/LocalDate' },
+          }
+        - {
+            name: to,
+            in: query,
+            required: true,
+            schema: { $ref: '#/components/schemas/LocalDate' },
+          }
+      responses:
+        '200':
+          description: The range's days, notices, workers, engagements, assignments and site addresses.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [from, to, workers, engagements, assignments, worksites, days, notices]
+                properties:
+                  from: { $ref: '#/components/schemas/LocalDate' }
+                  to: { $ref: '#/components/schemas/LocalDate' }
+                  workers:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, displayName]
+                      properties:
+                        id: { type: string, format: uuid }
+                        displayName: { type: string }
+                  engagements:
+                    type: array
+                    items:
+                      type: object
+                      required: [workerId, employerId, employerName, startsOn, endsOn]
+                      properties:
+                        workerId: { type: string, format: uuid }
+                        employerId: { type: string, format: uuid }
+                        employerName: { type: string }
+                        startsOn: { $ref: '#/components/schemas/LocalDate' }
+                        endsOn:
+                          { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+                  assignments:
+                    type: array
+                    items:
+                      type: object
+                      required: [workerId, worksiteId, startsOn, endsOn]
+                      properties:
+                        workerId: { type: string, format: uuid }
+                        worksiteId: { type: string, format: uuid }
+                        startsOn: { $ref: '#/components/schemas/LocalDate' }
+                        endsOn:
+                          { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+                  worksites:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, label, address]
+                      properties:
+                        id: { type: string, format: uuid }
+                        label: { type: string }
+                        address: { type: string }
+                  days:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, workerId, date, startsAt, endsAt, reason]
+                      properties:
+                        id: { type: string, format: uuid }
+                        workerId: { type: string, format: uuid }
+                        date: { $ref: '#/components/schemas/LocalDate' }
+                        startsAt: { type: string }
+                        endsAt: { type: string }
+                        reason: { type: string }
+                  notices: { type: array, items: { $ref: '#/components/schemas/EconomicNotice' } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /economic-unemployment/days:
+    post:
+      operationId: addEconomicDay
+      summary: Plans a whole day of "no work, economic reasons" for a worker (BC42 Part B).
+      description: >-
+        Administrators for anyone; a supervisor for a worker with an assignment covering that day at a site they
+        supervise today (another worker is 422 unknown); workers 403. Stored as a planned absence of kind
+        economic-unemployment from 00:00 to 23:59 with an audit event. A repeat with the same fields answers 200 with
+        the stored day; the same id with other fields is 409 mutation-reused; a planned shift that day is 409
+        overlapping-shift. The worker's own screens do not change.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, workerId, date]
+              properties:
+                id: { type: string, format: uuid }
+                workerId: { type: string, format: uuid }
+                date: { $ref: '#/components/schemas/LocalDate' }
+                reason: { type: string, maxLength: 200 }
+      responses:
+        '200': { description: A replay; the stored day. }
+        '201': { description: Planned. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /economic-unemployment/days/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    delete:
+      operationId: removeEconomicDay
+      summary: Removes a day of economic unemployment (BC42 Part B).
+      description: >-
+        Any other absence, or a day of a worker outside a supervisor's sites, is 404. Audited as absence.delete.
+      responses:
+        '200': { description: Removed. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /economic-unemployment/notices:
+    post:
+      operationId: createEconomicNotice
+      summary: Records an economic-unemployment notice as the office states it (BC42 Part B).
+      description: >-
+        Administrators only. The browser chooses the id: a repeat answers 200 with the stored notice; the same id with
+        other fields is 409 mutation-reused. Unknown or erased workers and unknown sites are 422. The audit event
+        economic-notice.create is written in the same batch and names the kind, period, form and how many workers.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/EconomicNoticeInput'
+                - type: object
+                  required: [id]
+                  properties:
+                    id: { type: string, format: uuid }
+      responses:
+        '200': { description: A replay; the stored notice. }
+        '201': { description: Recorded. }
+        '401': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /economic-unemployment/notices/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    put:
+      operationId: correctEconomicNotice
+      summary: Corrects a notice against the version read (BC42 Part B).
+      description: >-
+        Administrators only; 409 stale-version when it changed meanwhile, and a repeat of the same correction answers
+        the stored notice. Audited as economic-notice.correct.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/EconomicNoticeInput'
+                - type: object
+                  required: [version]
+                  properties:
+                    version: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: The notice as stored.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EconomicNotice' }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+    delete:
+      operationId: removeEconomicNotice
+      summary: Removes a notice, with the audit event economic-notice.remove written first (BC42 Part B).
+      responses:
+        '200': { description: Removed. }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
   /projects/{id}/visits:
     parameters:
       - $ref: '#/components/parameters/Id'
@@ -5212,6 +5406,8 @@ paths:
                 catchUpRest:
                   type: boolean
                   description: Marks the absence as a catch-up rest day for the working-time ledger (BC22, ADR 0044); it changes no payroll kind. Part of the replay comparison.
+                kind:
+                  $ref: '#/components/schemas/AbsenceKind'
       responses:
         '201': { description: Recorded, or a replay. }
         '403': { $ref: '#/components/responses/Problem' }
@@ -9393,6 +9589,61 @@ components:
         catchUpRest:
           type: boolean
           description: Marked by an administrator as a catch-up rest day (BC22, ADR 0044); false for days of a request.
+        kind:
+          $ref: '#/components/schemas/AbsenceKind'
+    AbsenceKind:
+      type: string
+      description: >-
+        economic-unemployment is a day of "no work, economic reasons" (BC42 Part B, ADR 0064); other is any other planned
+        absence. Defaults to other. Part of the replay comparison; cannot be combined with catchUpRest.
+      enum: [other, economic-unemployment]
+    EconomicNotice:
+      type: object
+      description: >-
+        An economic-unemployment notice as the office states it (BC42 Part B, ADR 0064). Flie never claims a notice was
+        given or an RVA message received; the RVA number is typed by the office and never checked.
+      required:
+        [
+          id,
+          kind,
+          firstDay,
+          lastDay,
+          form,
+          worksiteId,
+          workerIds,
+          noticeDate,
+          rvaNumber,
+          rvaDate,
+          version,
+        ]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [full, partial] }
+        firstDay: { $ref: '#/components/schemas/LocalDate' }
+        lastDay: { $ref: '#/components/schemas/LocalDate' }
+        form: { type: string, enum: [posting-site, posting-company, letter] }
+        worksiteId:
+          { type: [string, 'null'], format: uuid, description: Only for a posting at a site. }
+        workerIds:
+          { type: array, minItems: 1, maxItems: 200, items: { type: string, format: uuid } }
+        noticeDate: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        rvaNumber: { type: [string, 'null'], maxLength: 40 }
+        rvaDate: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        version: { type: integer }
+    EconomicNoticeInput:
+      type: object
+      required: [kind, firstDay, lastDay, form, workerIds]
+      properties:
+        kind: { type: string, enum: [full, partial] }
+        firstDay: { $ref: '#/components/schemas/LocalDate' }
+        lastDay: { $ref: '#/components/schemas/LocalDate' }
+        form: { type: string, enum: [posting-site, posting-company, letter] }
+        worksiteId: { type: [string, 'null'], format: uuid }
+        workerIds:
+          { type: array, minItems: 1, maxItems: 200, items: { type: string, format: uuid } }
+        noticeDate: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
+        rvaNumber: { type: [string, 'null'], maxLength: 40 }
+        rvaDate: { oneOf: [{ $ref: '#/components/schemas/LocalDate' }, { type: 'null' }] }
     AbsenceCategory:
       type: string
       description: A fixed list with no free text. Sickness is not a category (ADR 0024).

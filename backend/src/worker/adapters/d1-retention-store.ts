@@ -137,6 +137,8 @@ const WORKER_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM vehicle_assignments t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM vehicle_trips t WHERE t.worker_id = w.id)
   OR EXISTS (SELECT 1 FROM crew_message_recipients t WHERE t.worker_id = w.id)
+  -- Economic-unemployment notices (BC42 Part B) go under plan retention first.
+  OR EXISTS (SELECT 1 FROM economic_unemployment_notice_workers t WHERE t.worker_id = w.id)
   -- Agency invoice lines (BC15) go with the worker's time under time-record retention.
   OR EXISTS (SELECT 1 FROM agency_invoice_lines t WHERE t.worker_id = w.id))`;
 const SITE_REFERENCED = `(
@@ -157,6 +159,8 @@ const SITE_REFERENCED = `(
   OR EXISTS (SELECT 1 FROM crew_messages t WHERE t.worksite_id = s.id)
   -- Site diary entries (BC7) go under plan retention first; a later one keeps the site.
   OR EXISTS (SELECT 1 FROM site_diary_entries t WHERE t.worksite_id = s.id)
+  -- Economic-unemployment notices posted at the site (BC42 Part B) likewise.
+  OR EXISTS (SELECT 1 FROM economic_unemployment_notices t WHERE t.worksite_id = s.id)
   -- Snags (BC19) go under work-order retention once accepted; an unaccepted one keeps the site.
   OR EXISTS (SELECT 1 FROM snags t WHERE t.worksite_id = s.id)
   -- Read-only snag links (BC19) go within weeks of the archive (deleteSpentSnagLinks).
@@ -862,6 +866,10 @@ export class D1RetentionStore implements RetentionStore {
     const messages = (date: string, max: string): string =>
       `SELECT id FROM crew_messages WHERE message_date < ${date} ORDER BY message_date, id LIMIT ${max}`;
     const messageLimit = Math.max(1, Math.floor(limit / 4));
+    // Economic-unemployment notices (BC42 Part B, ADR 0064) go with the plan once their last day
+    // is before the cutoff, with their workers and audit events.
+    const notices = (date: string, max: string): string =>
+      `SELECT id FROM economic_unemployment_notices WHERE last_day < ${date} ORDER BY last_day, id LIMIT ${max}`;
     const diaries = (date: string, max: string): string =>
       `SELECT id FROM site_diary_entries WHERE diary_date < ${date} ORDER BY diary_date, id LIMIT ${max}`;
     const revisions = (iso: string, max: string, kept: string): string =>
@@ -933,6 +941,20 @@ export class D1RetentionStore implements RetentionStore {
       this.db
         .prepare(`DELETE FROM site_diary_entries WHERE id IN (${diaries('?1', '?2')})`)
         .bind(beforeDate, limit),
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'economic-notice'
+             AND resource_id IN (${notices('?1', '?2')})`,
+        )
+        .bind(beforeDate, limit),
+      this.db
+        .prepare(
+          `DELETE FROM economic_unemployment_notice_workers WHERE notice_id IN (${notices('?1', '?2')})`,
+        )
+        .bind(beforeDate, limit),
+      this.db
+        .prepare(`DELETE FROM economic_unemployment_notices WHERE id IN (${notices('?1', '?2')})`)
+        .bind(beforeDate, limit),
     ]);
     const [auditEvents, deletedShifts, deletedAbsences, deletedRevisions, requestAudit] =
       results.map(changes);
@@ -943,8 +965,13 @@ export class D1RetentionStore implements RetentionStore {
       absenceRequests: changes(results[7]),
       crewMessages: changes(results[11]),
       siteDiaryEntries: changes(results[13]),
+      economicNotices: changes(results[16]),
       auditEvents:
-        (auditEvents ?? 0) + (requestAudit ?? 0) + changes(results[8]) + changes(results[12]),
+        (auditEvents ?? 0) +
+        (requestAudit ?? 0) +
+        changes(results[8]) +
+        changes(results[12]) +
+        changes(results[14]),
     };
   }
 

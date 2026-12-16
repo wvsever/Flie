@@ -167,6 +167,8 @@ import * as workRulesHours from '../application/work-rules-hours';
 import { D1WorkRulesHoursStore } from './adapters/d1-work-rules-hours-store';
 import * as jointCommittees from '../application/joint-committees';
 import * as workerCategories from '../application/worker-categories';
+import * as economicUnemployment from '../application/economic-unemployment';
+import { D1EconomicNoticeStore } from './adapters/d1-economic-notice-store';
 import { D1JointCommitteeStore } from './adapters/d1-joint-committee-store';
 import {
   emailSignature,
@@ -1743,6 +1745,46 @@ const WORK_RULES_HOURS_HANDLERS = {
   ),
 } satisfies Partial<Record<RouteId, Handler>>;
 
+/** Economic unemployment on the plan, per worker (BC42 Part B, ADR 0064). */
+function economicDeps(c: Context): economicUnemployment.EconomicUnemploymentDeps {
+  return { ...c.sites, notices: new D1EconomicNoticeStore(c.env.DB) };
+}
+
+const ECONOMIC_UNEMPLOYMENT_HANDLERS = {
+  'economicUnemployment.get': siteRead(
+    (c) =>
+      economicUnemployment.readEconomicUnemployment(
+        economicDeps(c),
+        c.actor,
+        c.url.searchParams.get('from'),
+        c.url.searchParams.get('to'),
+      ),
+    (value) => value,
+  ),
+  'economicUnemployment.days.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await economicUnemployment.addEconomicDay(economicDeps(c), c.actor, body);
+      // A replay answers 200 with the stored day, so a retried request is safe.
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'economicUnemployment.day.delete': siteRead(
+    (c) => economicUnemployment.removeEconomicDay(economicDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+  'economicUnemployment.notices.create': (c) =>
+    withJson(c, async (body) => {
+      const result = await economicUnemployment.createNotice(economicDeps(c), c.actor, body);
+      return respond(c, result, (value) => value, result.ok && result.value.replayed ? 200 : 201);
+    }),
+  'economicUnemployment.notice.update': siteMutation((c, b) =>
+    economicUnemployment.correctNotice(economicDeps(c), c.actor, id(c), b),
+  ),
+  'economicUnemployment.notice.delete': siteRead(
+    (c) => economicUnemployment.removeNotice(economicDeps(c), c.actor, id(c)),
+    (value) => value,
+  ),
+} satisfies Partial<Record<RouteId, Handler>>;
+
 /** The joint committee per staff group, from a date (BC29, ADR 0050). */
 function jointCommitteeDeps(c: Context): jointCommittees.JointCommitteeDeps {
   return { committees: new D1JointCommitteeStore(c.env.DB), clock: c.sites.clock };
@@ -1767,6 +1809,7 @@ const JOINT_COMMITTEE_HANDLERS = {
   'engagement.workerCategory.set': siteMutation((c, b) =>
     sites.setWorkerCategory(c.sites, c.actor, id(c), b),
   ),
+  ...ECONOMIC_UNEMPLOYMENT_HANDLERS,
   'workerCategories.list': siteRead(
     (c) =>
       workerCategories.listWorkerCategories(

@@ -286,6 +286,8 @@ export interface DemoText {
   readonly paperSheet: string;
   /** The reason of a planned catch-up rest day (BC22). */
   readonly catchUpRest: string;
+  /** The reason on the planned days of economic unemployment (BC42 Part B). */
+  readonly economicReason: string;
   /** Saturday work entered from the week sheet, and where the agreements are kept (BC22). */
   readonly saturdaySheet: string;
   readonly saturdayAgreementKept: string;
@@ -505,6 +507,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     paperSheet: 'Ingevoerd van het papieren weekblad van de onderaannemer.',
     catchUpRest: 'Inhaalrust voor de zondag van de dakherstelling',
+    economicReason: 'Geen materiaal geleverd: werf Leuven stilgelegd',
     saturdaySheet: 'Zaterdagvoormiddag, ingevoerd van het weekblad.',
     saturdayAgreementKept: 'Getekend exemplaar in de werfkeet in Gent',
     workRulesKept: 'Arbeidsreglement op kantoor en in elke werfkeet',
@@ -702,6 +705,7 @@ export const TEXT: Record<DemoLanguage, DemoText> = {
     },
     paperSheet: 'Encodé depuis la feuille de semaine papier du sous-traitant.',
     catchUpRest: 'Repos compensatoire pour le dimanche de la réparation du toit',
+    economicReason: 'Matériaux non livrés : chantier de Louvain à l’arrêt',
     saturdaySheet: 'Samedi matin, encodé depuis la feuille de semaine.',
     saturdayAgreementKept: 'Exemplaire signé dans la baraque de chantier à Gand',
     workRulesKept: 'Règlement de travail au bureau et dans chaque baraque de chantier',

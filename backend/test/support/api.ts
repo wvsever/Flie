@@ -39,6 +39,8 @@ export async function resetDatabase(): Promise<void> {
       'crew_message_versions',
       'crew_messages',
       'site_diary_entries',
+      'economic_unemployment_notice_workers',
+      'economic_unemployment_notices',
       'expense_receipt_rejections',
       'expense_receipts',
       'shared_photos',

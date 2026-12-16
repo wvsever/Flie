@@ -64,6 +64,12 @@ export type RouteId =
   | 'engagement.posting.set'
   | 'engagement.workerCategory.set'
   | 'workerCategories.list'
+  | 'economicUnemployment.get'
+  | 'economicUnemployment.days.create'
+  | 'economicUnemployment.day.delete'
+  | 'economicUnemployment.notices.create'
+  | 'economicUnemployment.notice.update'
+  | 'economicUnemployment.notice.delete'
   | 'safety.get'
   | 'safetyQualifications.create'
   | 'safetyQualification.update'
@@ -381,6 +387,27 @@ const ROUTES: readonly RouteDefinition[] = [
     methods: { PUT: 'engagement.workerCategory.set' },
   },
   { path: '/worker-categories', methods: { GET: 'workerCategories.list' } },
+  // Economic unemployment on the plan, per worker (BC42 Part B, ADR 0064).
+  { path: '/economic-unemployment', methods: { GET: 'economicUnemployment.get' } },
+  {
+    path: '/economic-unemployment/days',
+    methods: { POST: 'economicUnemployment.days.create' },
+  },
+  {
+    path: '/economic-unemployment/days/:id',
+    methods: { DELETE: 'economicUnemployment.day.delete' },
+  },
+  {
+    path: '/economic-unemployment/notices',
+    methods: { POST: 'economicUnemployment.notices.create' },
+  },
+  {
+    path: '/economic-unemployment/notices/:id',
+    methods: {
+      PUT: 'economicUnemployment.notice.update',
+      DELETE: 'economicUnemployment.notice.delete',
+    },
+  },
   { path: '/dossier', methods: { GET: 'dossier.get' } },
   { path: '/dossier-documents', methods: { POST: 'dossierDocuments.create' } },
   { path: '/dossier-documents/:id', methods: { PATCH: 'dossierDocument.update' } },

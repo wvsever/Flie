@@ -1453,6 +1453,56 @@ async function jointCommittee(): Promise<void> {
   await mark('sup1', 'other');
 }
 
+/** The first Monday of the economic unemployment shown in the demo: in three weeks (BC42). */
+const economicMonday = addDays(thisMonday, 21);
+/** A synthetic RVA unique communication number, typed by the office (BC42 Part B). */
+const ECONOMIC_RVA_NUMBER = 'DEMO-RVA-2026-0001';
+
+/**
+ * Economic unemployment on the plan (BC42 Part B, ADR 0064): material for the Leuven site does not
+ * come, so the office plans a full week without work for one worker in three weeks and two days a
+ * week for two weeks for another, and records the notices as it states them: a letter with the
+ * RVA's number for the full week, a posting at the site for the partial work without a number yet.
+ * Nothing is sent anywhere.
+ */
+async function economicUnemployment(): Promise<number> {
+  const plan = async (key: PersonKey, dates: readonly string[]): Promise<void> => {
+    for (const date of dates)
+      await api('sup2', 'POST', '/economic-unemployment/days', {
+        id: randomUUID(),
+        workerId: workerOf(key),
+        date,
+        reason: text.economicReason,
+      });
+  };
+  const full = [0, 1, 2, 3, 4].map((day) => addDays(economicMonday, day));
+  const partial = [0, 1, 7, 8].map((day) => addDays(economicMonday, day));
+  await plan('e6', full);
+  await plan('e7', partial);
+  await api('admin', 'POST', '/economic-unemployment/notices', {
+    id: randomUUID(),
+    kind: 'full',
+    firstDay: full[0],
+    lastDay: full.at(-1),
+    form: 'letter',
+    workerIds: [workerOf('e6')],
+    noticeDate: today,
+    rvaNumber: ECONOMIC_RVA_NUMBER,
+    rvaDate: today,
+  });
+  await api('admin', 'POST', '/economic-unemployment/notices', {
+    id: randomUUID(),
+    kind: 'partial',
+    firstDay: partial[0],
+    lastDay: partial.at(-1),
+    form: 'posting-site',
+    worksiteId: siteIds.leuven,
+    workerIds: [workerOf('e7')],
+    noticeDate: today,
+  });
+  return full.length + partial.length;
+}
+
 /** Next week's Saturday, planned outside the hours the work rules state (BC41). */
 const workRulesSaturday = addDays(thisMonday, 12);
 
@@ -3536,6 +3586,12 @@ const DATE_COLUMNS = new Set([
   // Invoices (B3): the issue and due dates. The number keeps the year it was given in.
   'issued_on',
   'due_on',
+  // Economic unemployment notices (BC42 Part B, ADR 0064): the period, the notice day and the
+  // RVA number's date as the office states them.
+  'first_day',
+  'last_day',
+  'notice_date',
+  'rva_date',
 ]);
 /** Columns that hold dates inside other values, and how to move them. */
 const JSON_DATES: Record<string, 'plan' | 'audit' | 'week-suffix'> = {
@@ -3731,6 +3787,7 @@ async function main(): Promise<void> {
     await catchUpRest();
     await workingTimeArrangements();
     await jointCommittee();
+    const economicDays = await economicUnemployment();
     await workRulesHours();
     const trips = await vehicles();
     const zones = await lowEmissionZone();
@@ -3924,6 +3981,21 @@ async function main(): Promise<void> {
       categoryOf('sup1') === 'other' &&
       categoryOf('r1') === 'unknown';
 
+    // Economic unemployment (BC42 Part B): the days on the plan and both notices, one with the RVA
+    // number; the supervisor of the site reads them.
+    const economic = await api<{
+      days: { workerId: string }[];
+      notices: { form: string; rvaNumber: string | null }[];
+    }>(
+      'sup2',
+      'GET',
+      `/economic-unemployment?from=${economicMonday}&to=${addDays(economicMonday, 13)}`,
+    );
+    const economicShown =
+      economic.days.length === economicDays &&
+      economic.notices.length === 2 &&
+      economic.notices.some((n) => n.form === 'letter' && n.rvaNumber === ECONOMIC_RVA_NUMBER);
+
     // The work rules' hours: a framework in force and next Saturday planned outside it (BC41).
     const workRules = await api<{ workRules: { hours: { days: number[] } | null }[] }>(
       'admin',
@@ -3940,6 +4012,10 @@ async function main(): Promise<void> {
       saturdayPlan.shifts.some((s) => s.workerId === workerOf(SATURDAY_WORK.key));
 
     const checks: [string, boolean][] = [
+      [
+        'economic unemployment: a full week and partial work planned at Leuven, two notices, one with the RVA number',
+        economicShown,
+      ],
       [
         'work rules hours: Monday to Friday recorded, next Saturday planned outside them',
         workRulesNote,

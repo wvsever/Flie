@@ -299,6 +299,10 @@ export const pagesFr: PageMessages = {
   'plan.catchUpRest':
     'Jour de repos compensatoire (compte comme repos accordé pour le travail du dimanche ou d’un jour férié)',
   'plan.catchUpRestShort': 'Repos compensatoire',
+  'plan.economic': 'Pas de travail, raisons économiques (chômage économique CP 124)',
+  'plan.economicShort': 'Économique',
+  'plan.economicDaysLink': 'Chômage économique par ouvrier',
+  'timesheets.economicDaysLink': 'Chômage économique par ouvrier',
   'catchUp.back': 'Planning',
   'catchUp.title': 'Repos compensatoire',
   'catchUp.intro':
@@ -3834,6 +3838,100 @@ export const pagesFr: PageMessages = {
     'Le calcul appliqué par votre entreprise : sa propre valeur, enregistrée le {when} par {name}, non validée par Flie.',
   'economic.companyCountAdvice':
     'Le calcul appliqué par votre entreprise : sa propre valeur, enregistrée le {when} par {name} sur l’avis de son {advice}, non validée par Flie.',
+  'econDays.title': 'Chômage économique par ouvrier (CP 124)',
+  'econDays.intro':
+    'Planifiez des jours « pas de travail, raisons économiques » pour un ouvrier et voyez, par ouvrier, les périodes face à leurs limites, les jours planifiés dans Flie par exercice de service et la liste de contrôle de la communication mensuelle à l’ONEM. Conseil seulement : rien n’est refusé. Les ouvriers ne voient que « pas de travail » sur leur planning. Flie n’envoie rien à l’ONEM.',
+  'econDays.noticeHelper': 'Jours de notification et notification imprimable',
+  'econDays.yearNav': 'Exercice de service',
+  'econDays.previousYear': 'Exercice précédent',
+  'econDays.nextYear': 'Exercice suivant',
+  'econDays.serviceYear': 'Exercice de service {from} – {to}',
+  'econDays.markTitle': 'Planifier des jours sans travail',
+  'econDays.worker': 'Ouvrier',
+  'econDays.chooseWorker': 'Choisissez un ouvrier',
+  'econDays.from': 'Premier jour',
+  'econDays.to': 'Dernier jour',
+  'econDays.weekdays': 'Jours de la semaine sans travail',
+  'econDays.daysOffSkipped':
+    'Les jours fériés et les jours déjà planifiés sont ignorés. Un jour avec un horaire planifié est refusé tant que l’horaire n’est pas déplacé.',
+  'econDays.toPlan': 'Jours à planifier : {count}',
+  'econDays.mark': 'Planifier comme pas de travail, raisons économiques',
+  'econDays.tooMany': 'Au maximum {count} jours à la fois.',
+  'econDays.marked': '{count} jours planifiés.',
+  'econDays.markedSome': '{count} jours planifiés, {failed} non : {reason}',
+  'econDays.removed': 'Jour supprimé.',
+  'econDays.removeDay': 'Supprimer le {date} pour {name}',
+  'econDays.countsTitle': 'Décomptes par ouvrier',
+  'econDays.countLabel':
+    'Jours planifiés dans Flie ; Constructiv compte tous les employeurs et les périodes de gel acceptées.',
+  'econDays.statutoryOnly':
+    'Seuls les jours fériés légaux comptent ici comme jours de repos ; le calendrier de l’entreprise est réservé aux administrateurs.',
+  'econDays.leftOut':
+    '{count} travailleurs que l’entreprise n’enregistre pas comme ouvriers de la CP 124 sont omis.',
+  'econDays.ifManual':
+    'Si ce travailleur est un ouvrier de la CP 124 : l’entreprise n’a pas enregistré s’il l’est, ou sa commission paritaire des ouvriers.',
+  'econDays.yearCount':
+    '{days} jours économiques planifiés dans Flie pendant l’exercice {from} – {to}.',
+  'econDays.band.within': 'Dans les 24 jours (convention 199120/CO/124).',
+  'econDays.band.above-24':
+    'Au-delà de 24 jours : Constructiv récupère les indemnités auprès de l’employeur (convention 199120/CO/124, art. 12 et 15).',
+  'econDays.band.from-36': 'À partir du jour 36 : plus 15 € par jour (convention 199120/CO/124).',
+  'econDays.band.from-45':
+    'À partir du jour 45 : plus 30 € par jour, jusqu’au jour 60 (convention 199120/CO/124).',
+  'econDays.band.above-60':
+    'Au-delà de 60 jours : ce qui s’applique après le jour 60 n’est pas calculé ici.',
+  'econDays.periodLine':
+    '{first} – {last} : {count} jours sur {weeks} semaines consécutives, {days} jours calendrier',
+  'econDays.period.full':
+    'Suspension complète : quatre semaines au plus, comptées comme 28 jours calendrier (arrêté royal du 30 juillet 2010, art. 3 ; feuille info E21).',
+  'econDays.dayList': 'Jours planifiés ({count})',
+  'econDays.none': 'Aucun jour économique planifié pendant cet exercice.',
+  'econDays.rvaTitle': 'Communication mensuelle à l’ONEM : liste de contrôle',
+  'econDays.rvaIntro':
+    'Pour chaque ouvrier et chaque mois, ce que Flie détient pour les quatre éléments de l’art. 1ter (arrêté royal du 14 novembre 2011). Vous envoyez la communication vous-même ou par votre secrétariat social ; Flie n’envoie rien et ne sait pas si elle a été reçue.',
+  'econDays.rvaMonth': '{name}, {month}',
+  'econDays.notInFlie': 'pas dans Flie',
+  'econDays.rvaWorker': 'L’ouvrier : {name}.',
+  'econDays.inszAdminsOnly':
+    'Numéro national (NISS) : seuls les administrateurs voient s’il est enregistré.',
+  'econDays.inszMissing': 'Numéro national (NISS) : non enregistré dans Flie.',
+  'econDays.inszRecorded':
+    'Numéro national (NISS) : enregistré, se terminant par …{last4} ; Flie ne l’affiche jamais en entier.',
+  'econDays.rvaFirstDay':
+    'Premier jour sans travail ce mois-là : {first} ; envoyez-la ce jour-là ou au plus tard le {next} (décompte de la feuille info E21).',
+  'econDays.noSite':
+    'aucun chantier attribué ce jour-là dans Flie ; tapez l’adresse dans l’application.',
+  'econDays.rvaNumber': 'Numéro unique de communication de l’ONEM tapé par le bureau : {number}.',
+  'econDays.rvaNumberMissing': 'Numéro unique de communication de l’ONEM : non tapé.',
+  'econDays.rvaFieldsUnknown':
+    'Les champs propres de l’application de l’ONEM : inconnus. Flie ne les connaît pas et n’en remplit aucun.',
+  'econDays.noticesTitle': 'Notifications telles que le bureau les déclare',
+  'econDays.noticesIntro':
+    'Ce que le bureau déclare : le type, la période, la forme, les ouvriers, le jour où il dit avoir notifié et le numéro de l’ONEM. Flie n’affirme jamais qu’une notification a été faite ou une communication reçue. Les administrateurs les enregistrent.',
+  'econDays.noNotices': 'Aucune notification enregistrée pendant cet exercice.',
+  'econDays.form.posting-site': 'Affichage sur un chantier',
+  'econDays.form.posting-company': 'Affichage pour l’entreprise',
+  'econDays.form.letter': 'Lettre par ouvrier',
+  'econDays.noticeDateStated': 'Notification faite le {date}, selon le bureau.',
+  'econDays.noticeDateMissing': 'Jour de notification non déclaré.',
+  'econDays.rvaStated': 'Numéro ONEM {number} du {date}, tel que tapé.',
+  'econDays.correct': 'Corriger',
+  'econDays.removeNotice': 'Supprimer',
+  'econDays.recordTitle': 'Enregistrer une notification',
+  'econDays.correctTitle': 'Corriger la notification',
+  'econDays.form': 'Forme',
+  'econDays.site': 'Chantier',
+  'econDays.chooseSite': 'Choisissez un chantier',
+  'econDays.noticeWorkers': 'Ouvriers concernés',
+  'econDays.noticeDate': 'Jour de la notification (selon le bureau)',
+  'econDays.rvaNumberField': 'Numéro unique de communication de l’ONEM',
+  'econDays.rvaDateField': 'Date du numéro ONEM',
+  'econDays.statedOnly': 'Tapez ce que le bureau déclare. Flie ne le vérifie pas auprès de l’ONEM.',
+  'econDays.saveNotice': 'Enregistrer la notification',
+  'econDays.saveCorrection': 'Enregistrer la correction',
+  'econDays.cancel': 'Annuler',
+  'econDays.noticeSaved': 'Notification enregistrée.',
+  'econDays.noticeRemoved': 'Notification supprimée.',
   'choices.economic.title': 'Chômage économique : quels jours comptent pour l’avertissement',
   'choices.economic.question':
     'Quel calcul des quatre jours ouvrables votre entreprise applique-t-elle à l’avertissement d’une suspension complète ?',

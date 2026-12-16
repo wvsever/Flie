@@ -232,8 +232,28 @@ const SECTIONS: readonly {
   {
     name: 'absences',
     by: 'worker',
-    sql: `SELECT id, absence_date AS date, starts_at AS startsAt, ends_at AS endsAt, reason
+    // The kind says a day of "no work, economic reasons" (BC42 Part B, ADR 0064).
+    sql: `SELECT id, absence_date AS date, starts_at AS startsAt, ends_at AS endsAt, reason,
+            CASE kind WHEN 'economic_unemployment' THEN 'economic-unemployment' ELSE 'other' END AS kind
           FROM absences WHERE worker_id = ?1 ORDER BY absence_date, starts_at`,
+  },
+  {
+    // Economic-unemployment notices naming them, as the office stated them (BC42 Part B, ADR
+    // 0064): the period, the form, the site, the notice day and the RVA number with its date.
+    // How many others the notice names, never who.
+    name: 'economicUnemploymentNotices',
+    by: 'worker',
+    sql: `SELECT n.id, n.kind, n.first_day AS firstDay, n.last_day AS lastDay,
+            CASE n.form WHEN 'posting_site' THEN 'posting-site' WHEN 'posting_company' THEN 'posting-company'
+              ELSE 'letter' END AS form,
+            s.label AS worksite, n.notice_date AS noticeDate, n.rva_number AS rvaNumber,
+            n.rva_date AS rvaDate,
+            (SELECT count(*) - 1 FROM economic_unemployment_notice_workers o WHERE o.notice_id = n.id)
+              AS otherWorkers
+          FROM economic_unemployment_notice_workers w
+          JOIN economic_unemployment_notices n ON n.id = w.notice_id
+          LEFT JOIN worksites s ON s.id = n.worksite_id
+          WHERE w.worker_id = ?1 ORDER BY n.first_day, n.id`,
   },
   {
     // Their voluntary overtime and Saturday agreements (BC22, ADR 0044 amendment).
@@ -783,6 +803,27 @@ export class D1PrivacyStore implements PrivacyStore, ErasureStore {
            WHERE coordinator_worker_id = ?1 OR coordinator_user_id = ?2`,
         )
         .bind(w, u, at),
+      // Economic-unemployment notices (BC42 Part B, ADR 0064): they are unlinked; a letter that
+      // named only them goes, with its audit events. A posting stays as the company's record.
+      this.db
+        .prepare(
+          `DELETE FROM audit_events WHERE resource_type = 'economic-notice' AND resource_id IN (
+             SELECT n.id FROM economic_unemployment_notices n WHERE n.form = 'letter'
+               AND EXISTS (SELECT 1 FROM economic_unemployment_notice_workers w
+                 WHERE w.notice_id = n.id AND w.worker_id = ?1)
+               AND NOT EXISTS (SELECT 1 FROM economic_unemployment_notice_workers w
+                 WHERE w.notice_id = n.id AND w.worker_id <> ?1))`,
+        )
+        .bind(w),
+      this.db
+        .prepare('DELETE FROM economic_unemployment_notice_workers WHERE worker_id = ?1')
+        .bind(w),
+      this.db
+        .prepare(
+          `DELETE FROM economic_unemployment_notices WHERE form = 'letter' AND NOT EXISTS (
+             SELECT 1 FROM economic_unemployment_notice_workers w WHERE w.notice_id = id)`,
+        )
+        .bind(),
       // Manual or not (BC29, ADR 0050 amendment): the engagement stays until ended-record
       // retention removes it, without what the company recorded about the worker.
       this.db
