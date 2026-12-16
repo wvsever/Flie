@@ -258,7 +258,7 @@ class GitStore:
                 sha = oid(change["sha"])
             else:
                 content = change["content"].encode("utf-8")
-                sha = hashlib.sha1(f"blob {len(content)}\\0".encode() + content).hexdigest()
+                sha = hashlib.sha1(f"blob {len(content)}\0".encode() + content).hexdigest()
             expected[path] = sha
         # Cache only exact local computations, never mutable merge permission.
         # The caller still independently materializes the tree via GitHub.

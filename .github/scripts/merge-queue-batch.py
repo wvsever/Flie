@@ -464,11 +464,11 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
     require(not q.unresolved_threads(number), "source has unresolved conversations")
     require(q.owner_merge_allowed(pr, owner, list(q.pages(f"/pulls/{number}/reviews"))),
             "source has outstanding changes requested")
-    result, _ = exact_member_inventory(q, base, head, comparison, cache, has_props)
+    result, _ = exact_member_inventory(q, base, head, comparison, cache, has_props, number)
     return result
 
 
-def exact_member_inventory(q, base, head, comparison, cache, has_props):
+def exact_member_inventory(q, base, head, comparison, cache, has_props, number):
     changed = comparison.get("files", [])
     ancestor = comparison["merge_base_commit"]["sha"]
     roots = [tree_of(q, sha, cache) for sha in (ancestor, base, head)]
@@ -575,7 +575,7 @@ def navigation_conflict_changes(q, pr, base, cache):
             and REGISTER not in names and bool(set(names) & NAV_PATHS)
             and any(_scope.PROPOSITION.fullmatch(p) for p in names),
             "navigation recovery requires proposition and generated navigation changes")
-    result, overlap = exact_member_inventory(q, base, head, comparison, cache, True)
+    result, overlap = exact_member_inventory(q, base, head, comparison, cache, True, pr["number"])
     require(overlap, "no verified generated navigation overlap")
     return result
 
