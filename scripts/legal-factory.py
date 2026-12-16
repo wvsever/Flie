@@ -4,6 +4,7 @@
 Thin command line over scripts/legalfactory/. No model calls and no network."""
 import argparse
 import json
+import os
 import pathlib
 import sys
 import time
@@ -401,7 +402,10 @@ def main(argv=None):
     s.add_argument("--output", required=True, help="directory outside the repository")
     def cmd_quality_assessment(args):
         from legalfactory import quality
-        return quality.run(ROOT, args.output, args.as_of, args.ledger, args.ledger_at, args.validate_evidence)
+        # The LR7 CI job requests counts only on its evidence-validated projection.
+        include_counts = args.validate_evidence and os.environ.get("LR7_CI_RETRIEVAL_COUNTS") == "true"
+        return quality.run(ROOT, args.output, args.as_of, args.ledger, args.ledger_at, args.validate_evidence,
+                           retrieval_counts=include_counts)
 
     s = add("quality-assessment", cmd_quality_assessment, help="LR7-B read-only assessment quality projection")
     s.add_argument("--output", required=True, help="directory outside the repository")
