@@ -1,0 +1,893 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-0d77897d31fc26dc446cf73b",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w19-g3-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8",
+  "startedAt": "2026-12-16T18:27:57Z",
+  "completedAt": "2026-12-16T18:32:20Z",
+  "assigned": [
+    "lk-7dd97d76-f1f8-4b9c-a011-489dba4a243c",
+    "lk-7e571632-d8db-4f25-a4cd-6d2e6a3ce1e9",
+    "lk-7fdbc851-d4a2-404a-93de-04e67e1184a9",
+    "lk-8a600daa-36c3-4f97-9be4-e180f6b4565d",
+    "lk-90f0dda3-905c-4ef8-b819-af9953f85f5c",
+    "lk-95e03745-0c58-414b-b8a6-e524e0963574",
+    "lk-982a98e0-9e67-41e7-97ea-13d5cb518db0",
+    "lk-c9cfd6bf-5183-4246-9ecf-eecba72072f4",
+    "lk-dbc794ce-892f-4161-85cc-04ae8c833f57",
+    "lk-dc60ac27-6716-4fae-a0a0-56a4bf749f45",
+    "lk-dddd6e0b-0229-4550-b9a4-4a9eab49c802",
+    "lk-f96e99c2-af3c-4b0f-9f93-6bd0df5479a4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-7dd97d76-f1f8-4b9c-a011-489dba4a243c",
+      "inputSha256": "2a238cca83b64ba37c48d5b5d8b74b90835b345e4e40ffea7662b76675eded66",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c291e6e0fa839e4a512a9b43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcd344d321691957008896b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5e98eef7c06a9d9ab5010b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cf8286c6f6643e76f6267d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb322968c4e242d4c43e1da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-295fd8943f03fcd11670796f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f"
+      },
+      "unreadSources": [
+        "OVAM and soil management organisation procedures and forms (guidance, not used)"
+      ],
+      "attestation": {
+        "propositionSha256": "2a238cca83b64ba37c48d5b5d8b74b90835b345e4e40ffea7662b76675eded66",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies executing earthworks whose soil goes to an intermediate storage site, soil-cleaning centre or sediment facility fall under art. 190, § 2.",
+        "blind": true
+      },
+      "notes": "Art. 190 version 1356563 (from 2019-04-01) verified in the archived VLAREBO JSON; seven data items, passive actor and art. 159/173 scope correct. Future Codex versions (from 2026-12-06, decree of 16 October 2026) touch arts. 62, 135, 137, 140, 155, 157/1-2, 211, 212 only. No duplicate ACTIVE record of art. 190, § 2, first paragraph. Dependency lk-3b97731e digest bound."
+    },
+    {
+      "propositionId": "lk-7e571632-d8db-4f25-a4cd-6d2e6a3ce1e9",
+      "inputSha256": "196099659c0c2a03358aa884ae15cda6e63735c82fcf7ee42c7232ba90c2a667",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation says VLAREM II art. 5.60.1 has no start date, so from when the scope wording applies is unknown. The archived article carries the annotation '(ing. B.V.R. 31 mei 2002, art. 4, I: 29 juni 2002)': it was inserted by the decree of 31 May 2002, in force on 29 June 2002. Only the Codex version header is empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "State that art. 5.60.1 was inserted by the Flemish Government decree of 31 May 2002 (art. 4), in force on 29 June 2002, according to the consolidated annotation; the Codex version header has no date.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ffbbea7a86eed6579fcb7ceb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f669aa46c59c63588c9369e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3ccc12d753f14c7c432aef10",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fbd49334d5f470d2e608348d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebe74952adfbc4561d38629c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c1992596fd3afdf4ef136c4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9b814a6366796b4627e7fb4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-03288790f59fac47d915894f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85cf009726543395cffa4a18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e928c9f19b3a897496966bce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77dfa1b9752c21bcd7357a64",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e4a4d481b0eb47d8cf9f8d15",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6480546b3323e0e3525f091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfc476515043af462dff1c4d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-783027f4-8a6a-4c86-9020-33f16ea58c08": "14acf16d3e582dbe03e4e0e30118dfe4d00d37ddd9075d26375b5061172f6330",
+        "lk-97ada61c-8b3d-46bc-92f9-edfe7a853afb": "bd90b3ee3a26861ef98c48629276e9d20727f846723fafffdc1ebac56a328efa"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "196099659c0c2a03358aa884ae15cda6e63735c82fcf7ee42c7232ba90c2a667",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Relevant only to a construction company that operates a rubric 60 pit-filling installation, as the record states.",
+        "blind": true
+      },
+      "notes": "Annex 1 art. 12 (vanaf 2026-11-03) row 5.60.3, § 4 verified in the archived Omgevingshandhavingsbesluit; matches VLAREM II art. 5.60.3, § 4 (version from 2019-04-01, unchanged in the 2026-12-13 Codex text). DABM art. 16.6.6, § 2 fine EUR 50-400,000 (from 2026-04-01) correct; the DABM route, not Criminal Code art. 78, applies. Dependency digests bound; no duplicate annex-row record."
+    },
+    {
+      "propositionId": "lk-7fdbc851-d4a2-404a-93de-04e67e1184a9",
+      "inputSha256": "4d11240aa4a61d874bacfa2099987cb1a4e7bd9d605bbee3c495c69b38b9fe37",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The title 'VLAREBO: non-recoverable dredging sediment soil use' names no article. The ACTIVE record lk-7a945a4e-caac-492a-8705-bd404c149137 states the parallel art. 168, § 4 rule for structural use and shape-retaining products, so the bare title is ambiguous. That is not a duplicate: it is a different article and a different use.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Retitle as 'VLAREBO art. 161, § 3: dredging and clearance sediment not recoverable for use as soil may be removed under the Materials Decree'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-bec5af8153da5412d4e43dc7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2cbe065bf1affb44895dc88f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-219013ce0d38d0a56b7e895d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-190e473b2c77fe39c29bc926",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cf8286c6f6643e76f6267d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial code of good practice on cleanability and valorisation of dredging sediment (VLAREBO art. 161, § 4, third paragraph): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "4d11240aa4a61d874bacfa2099987cb1a4e7bd9d605bbee3c495c69b38b9fe37",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Dredging and clearance works by construction or hydraulic-engineering contractors in Flanders produce such sediment.",
+        "blind": true
+      },
+      "notes": "Art. 161 version 1356532 (from 2019-04-01, only version, no future version) verified, including § 4, third paragraph; the derogation, the BBT condition and the art. 159 scope are correct."
+    },
+    {
+      "propositionId": "lk-8a600daa-36c3-4f97-9be4-e180f6b4565d",
+      "inputSha256": "3d35efa3772ae134a27736399c18fa041a451a16c013ab83dda470e8948610b6",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-295fd8943f03fcd11670796f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c291e6e0fa839e4a512a9b43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcd344d321691957008896b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5e98eef7c06a9d9ab5010b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7b5d8f93331c28ffc46611f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cf8286c6f6643e76f6267d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb322968c4e242d4c43e1da",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f",
+        "lk-7dd97d76-f1f8-4b9c-a011-489dba4a243c": "2a238cca83b64ba37c48d5b5d8b74b90835b345e4e40ffea7662b76675eded66"
+      },
+      "unreadSources": [
+        "OVAM and soil management organisation procedures and forms (guidance, not used)"
+      ],
+      "attestation": {
+        "propositionSha256": "3d35efa3772ae134a27736399c18fa041a451a16c013ab83dda470e8948610b6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies whose excavated soil is only assessed after the works in a storage site or cleaning centre fall under art. 173/1, § 1, first paragraph.",
+        "blind": true
+      },
+      "notes": "Art. 173/1 version 1356545 verified: § 1, first paragraph refers to the art. 190, § 2, first paragraph procedure; § 2 (vehicles under 3.5 t) derogates from § 1 as a whole; § 3 allows a mutual-agreement form. The list of articles amended by the 16 October 2026 decree omits arts. 211-212 (its arts. 28-29), which does not affect this record. Dependency digests bound; no duplicate."
+    },
+    {
+      "propositionId": "lk-90f0dda3-905c-4ef8-b819-af9953f85f5c",
+      "inputSha256": "ddf5aac9a95bf81e0050917a7cbb1cc48934b2598c02bda7e66852efc14a3123",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-eeeabbe6dafc466a262bbee6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d343ab115e6fd7dbf38a67b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fc367ee86cefd5d6ad7dd205",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81a5676c58d5407c79e14f09",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e24bb05df6e631048bfbff36",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9ea72b40db9c4c1c18c93460",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-045c5f5572680210762615d0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e70de2eca711eb88111f819",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a36ebf905007965a674c6c84",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9175105219c316908978b0f4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cf8286c6f6643e76f6267d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial code of good practice for temporary bank deposit for dewatering (VLAREBO art. 201, § 4): not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "ddf5aac9a95bf81e0050917a7cbb1cc48934b2598c02bda7e66852efc14a3123",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors carrying out dredging or clearing works with a temporary bank deposit are construction-sector actors.",
+        "blind": true
+      },
+      "notes": "Art. 201 version 1356640 and art. 201/3 version 1356649 (both from 2019-04-01, no later or future version) verified: 120 days after the end of the works under art. 201, § 5; 60 days after the end of emergency clearing under art. 201/3, § 3. Passive wording is reflected. No duplicate."
+    },
+    {
+      "propositionId": "lk-95e03745-0c58-414b-b8a6-e524e0963574",
+      "inputSha256": "0a4a7d8648c64462aee4aac9e42efe6f2738d344c1a0601bea292be4160a296a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-295fd8943f03fcd11670796f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1dcc6a7498e57c4cd9aaf0db",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-25f01f101b82cc522e5f68f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-063c3a200428a00c97dc32d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b7b5d8f93331c28ffc46611f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d72bfa64d923795dc21819e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3e00eb355a6fcd537cf0338",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cf8286c6f6643e76f6267d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb322968c4e242d4c43e1da",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f"
+      },
+      "unreadSources": [
+        "OVAM and soil management organisation reporting tools (guidance, not used)"
+      ],
+      "attestation": {
+        "propositionSha256": "0a4a7d8648c64462aee4aac9e42efe6f2738d344c1a0601bea292be4160a296a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The works contractor (art. 158, 10°) is typically a construction company moving soil without a technical report.",
+        "blind": true
+      },
+      "notes": "Art. 173/1, § 1, second paragraph and art. 200 version 1520657 (from 2025-01-23) verified: report by the works contractor before the transport starts, six data items, and a quantity report after the works; § 2 and § 3 are correctly stated. The pre-transport and post-works reports form one art. 200 procedure with the same actor and trigger, which is acceptable. Dependency digest bound; no duplicate."
+    },
+    {
+      "propositionId": "lk-982a98e0-9e67-41e7-97ea-13d5cb518db0",
+      "inputSha256": "2652ddcb98117f6439b08ffacccde1a5a87478813a26dd22797fba171feb1d5f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-2249a762209b3a705ad642a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c49f36e814072935a3a1a723",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-813f313a26c8c4eaf6bb7ba3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b6e341ccf1ce13227159a0d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1c4ae7e49f97483b568cafa2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-805781e70a875e078c999b03",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Decree of 22 February 1995 on soil remediation, art. 30, § 2, and the former Soil Decree art. 19, § 3 text: not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "2652ddcb98117f6439b08ffacccde1a5a87478813a26dd22797fba171feb1d5f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Spent transitional provision: Soil Decree art. 19, § 3 is shown repealed in the version in force since 1 January 2015, so it has no current operative effect for a construction company.",
+        "blind": true
+      },
+      "notes": "VLAREBO art. 227 (version 1106284, from 2008-06-01, open-ended) and Soil Decree art. 19 (version 1248587, from 2015-01-01, '§ 3. ...', no future version) verified. The record correctly marks the provision as spent and keeps the repeal date and act unknown. No duplicate."
+    },
+    {
+      "propositionId": "lk-c9cfd6bf-5183-4246-9ecf-eecba72072f4",
+      "inputSha256": "d43123ed8015eb477cbf38c47d0b7a6993dc63982a758b2e16df2bc03f89135c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/1",
+          "explanation": "The second exception says it is not stated in the passages read whether the §§ 2-4 consequences follow when the art. 32 or 32bis conditions are not met. For art. 32bis, the bundle context passage p-c5322080fa5d3738ea359a1d (art. 32bis, § 7) itself attaches an open-ended contract with the user, the workers' right to end it without notice, and joint and several liability to a making-available in breach of art. 32bis. It does so by its own text, not through art. 31.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12"],
+          "proposedCorrection": "Note that art. 32bis, § 7 provides its own equivalent consequences for breaches of art. 32bis (cite p-c5322080fa5d3738ea359a1d); keep the art. 32 point as unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-acc7202f65e79283de2c099b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8f81190847ad6cfd750ffd4d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-598b965f8dfca25343727884",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85756fcbde62f72ba8d52384",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5322080fa5d3738ea359a1d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1d21b017-2a31-4da8-ab1b-e2b30f4eb7c0": "ee9c9e508e02176a76eb025c098f68a096e614a3a52f23a465bfed0b61c17c5f"
+      },
+      "unreadSources": [
+        "Implementing royal decrees and NAR collective agreements under arts. 31-32 of the Act of 24 July 1987 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "d43123ed8015eb477cbf38c47d0b7a6993dc63982a758b2e16df2bc03f89135c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies that lend or receive workers in subcontracting chains are directly concerned by art. 31.",
+        "blind": true
+      },
+      "notes": "Art. 31, §§ 1-4 verified in the archived Justel text (consolidated to 1 June 2026). Keeping §§ 2-4 together is explained (one trigger; § 4 attaches to the § 3 contract), which is acceptable. The 2013 carve-outs and the refusal-of-copy rule are correct. Dependency lk-1d21b017 digest bound; no duplicate ACTIVE record of §§ 2-4."
+    },
+    {
+      "propositionId": "lk-dbc794ce-892f-4161-85cc-04ae8c833f57",
+      "inputSha256": "1b35d08566731966471743e2600089052f1fbb764278815cd9c2d4aa4f6b613e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-c291e6e0fa839e4a512a9b43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcd344d321691957008896b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e5e98eef7c06a9d9ab5010b8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cf8286c6f6643e76f6267d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1b35d08566731966471743e2600089052f1fbb764278815cd9c2d4aa4f6b613e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only where it operates an intermediate storage site, soil-cleaning centre or sediment facility; the actor is stated precisely.",
+        "blind": true
+      },
+      "notes": "Art. 190, § 2, second paragraph (version 1356563) verified; the actor is the receiving facility; no deadline or content is set and the record leaves both unknown. No duplicate."
+    },
+    {
+      "propositionId": "lk-dc60ac27-6716-4fae-a0a0-56a4bf749f45",
+      "inputSha256": "7bced2a07bf6ecabb77c267dd92bf273abef5b0f473b82029b187f0e7b12f4f0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-48c01337e07fd6fc22e13b6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8aa9def2dcd80669b66cd5f3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-295fd8943f03fcd11670796f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dcf381ee159f8c2e0a5c57d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ce9a0cd053a5a723b2a4cfb2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d72bfa64d923795dc21819e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e3e00eb355a6fcd537cf0338",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f80ce151c8ea2359416d4352",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-66cf8286c6f6643e76f6267d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6fb322968c4e242d4c43e1da",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3b97731e-7026-40a6-a1c5-6492fec690fe": "6d0a655178e2a8690a6b57a26f2bf366e45353c93632fab4fff6de02d06a477f"
+      },
+      "unreadSources": ["Any model declaration of the client (guidance, not archived)"],
+      "attestation": {
+        "propositionSha256": "7bced2a07bf6ecabb77c267dd92bf273abef5b0f473b82029b187f0e7b12f4f0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The works contractor that moves soil without a technical report is typically a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 173/1, § 1, second paragraph, second sentence verified; § 2 lifts only the transport report, which is correctly reasoned; unknowns about form and timing are kept. Dependency digest bound; no duplicate."
+    },
+    {
+      "propositionId": "lk-dddd6e0b-0229-4550-b9a4-4a9eab49c802",
+      "inputSha256": "fa42805fc8c60b90b114851027490aab91709498792909a6b6f8f5b8805c72a1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5effa6e734fa5c29ae711643",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1821d77703706ca86a182768",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1ea0384af18cd8360f326108",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f63bd577f538984da202973d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b626b711710a1c2f2d0d2670",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ebcc86185fdf1645bbd7ddd7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54af684b8b726a4b28a82c59",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2283e975524e2307e200a4a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-feb3ba863fa5dda3151d40d2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a219d4181e6e7494907924a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0106a7dc2c31f62a0b3d9246",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8858110aa775d2c61cb167d5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ec8dff3b18adb7a8e4c803ab",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2844a3f9a986b4692d4b41ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-686e0d4654cc8d01c4c7e3dc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8b3d3ff67afd7f8765687dd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3f6f20f1d4d1cabc6038cdb5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4898a6b9595ce88a1bdb7642",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0eddaaf67c2a9466f937f0ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-82ec12e6-02c4-4fa3-9109-c4fef915a7e7": "75670ce9a52f23b3d8800cd9e01038c7583d437af124eae7b497222f9848d1c6",
+        "lk-c9ff8169-3b29-4874-bd8d-1ceee0d67c42": "816ed985cf18fb0260b9d7b3889de3276c59b8b22953f3045c87d9871dc24623",
+        "lk-d6e95897-1f31-42c3-99bd-bbf5ae561dfe": "abe1cc02079a530b319ec89c1ba508d2eb5dd1c72b7d2dd5173fcb886b26156d",
+        "lk-e0ee7ef8-7827-41a5-baa3-666cf6022180": "84023200e531010ec93ef69c3075c0df93b806a871d65742e6c4ec45e82acd69"
+      },
+      "unreadSources": [
+        "RVA form and instructions for art. 77/4 communications; applicable sector collective agreement or company plan (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "fa42805fc8c60b90b114851027490aab91709498792909a6b6f8f5b8805c72a1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction employers with white-collar employees in an undertaking in difficulty may use art. 77/4.",
+        "blind": true
+      },
+      "notes": "Arts. 77/1-77/5, 77/7 and 30quinquies verified in the archived Act of 3 July 1978. The seven-day notice, contents 1°-4°, the individual-notice alternative, the same-day RVA communication, the § 4 repeat and the § 2 works-council communication are correct. Keeping § 2 here is explained (same actor, trigger and day), which is acceptable. § 1/1 and § 6 are in their own records. All four dependency digests are bound and current; no duplicate."
+    },
+    {
+      "propositionId": "lk-f96e99c2-af3c-4b0f-9f93-6bd0df5479a4",
+      "inputSha256": "7fba8b4140242c5ad6abee6ca785b83230f315442fad437c030c3ba9aa1af3b8",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. 81, second paragraph contains a distinct obligation of a different actor with its own deadline: the association of co-owners must inform the owners and users within ten days of receiving OVAM's notice. The record bundles it with OVAM's fourteen-day notification duty (actor 'OVAM, affected owners/users and where applicable association of co-owners'; timing joins 14, 30 and 10 days). The record gives no reason for not splitting. Under the LR5 ATOMICITY probe, a distinct actor gets its own record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Keep this record for OVAM's art. 81, first paragraph duty (14 days; contents 1°-2° including the 30-day objection window), with the co-ownership derogation (OVAM notifies only the association) and the art. 82 exception as exceptions. Create a successor record for the association of co-owners' duty to inform owners and users within ten days of receipt (art. 81, second paragraph, second sentence).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The action is OVAM's notification, but the actor lists OVAM, owners/users and the association together. The title 'VLAREBO: remediation project notice and objections' names no article and no actor.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Actor: OVAM. Title: 'VLAREBO art. 81, first paragraph and art. 82: OVAM notifies owners and users of land needed for remediation works within fourteen days of an admissible and complete soil remediation project; objections within thirty days'.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-626b95a9c550efcb30e39df0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ca687835df7a3441098758f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9824cc2f66aeabcc6d595d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-de52515231a2a62347fb428d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d25cd3f70b4dbbe9a3fa3f21",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3bb27925108229a86fb609af",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "7fba8b4140242c5ad6abee6ca785b83230f315442fad437c030c3ba9aa1af3b8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company can be the owner or user of land on which works for the further remediation are needed, and so be notified and object.",
+        "blind": true
+      },
+      "notes": "Arts. 81 (version 1520651, from 2025-01-23) and 82 (version 1106139, from 2008-06-01) verified, with no future version and no amendment by the decree of 16 October 2026. The content is correct; the only blocking point is atomicity (the association of co-owners' separate ten-day duty). No duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19.9,
+      "detail": "run once by the orchestrator at 75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.2,
+      "detail": "run once by the orchestrator at 75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 62
+  }
+}

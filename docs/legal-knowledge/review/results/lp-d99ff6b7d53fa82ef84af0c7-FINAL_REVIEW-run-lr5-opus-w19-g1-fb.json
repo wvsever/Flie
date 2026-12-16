@@ -1,0 +1,521 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d99ff6b7d53fa82ef84af0c7",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w19-g1-fb",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d0ebc64415ee917913bf5cafa38dfb2a0a76d987",
+  "startedAt": "2026-12-16T18:27:57Z",
+  "completedAt": "2026-12-16T18:30:41Z",
+  "assigned": [
+    "lk-81011fb1-884b-4f10-8937-0013f95c5ac8",
+    "lk-81b07b52-33ee-41e1-b31c-ad6246415d89",
+    "lk-8787ca72-6e5b-46a3-928e-f9467b5b474e",
+    "lk-87b478c4-8d8a-4821-bb54-b398eaaa42bd",
+    "lk-88716755-3149-41ac-a093-3d06318d9cfb",
+    "lk-8c5ae707-74cb-48f1-8681-eab8a2ae8b64",
+    "lk-8e6e16e6-d1a0-4b73-834f-d776835a5935",
+    "lk-a1e0bca8-f378-47fe-a9e9-0a519f1cb29f",
+    "lk-a50cfbe9-bb05-44e7-a46c-43dd60c8d645"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-81011fb1-884b-4f10-8937-0013f95c5ac8",
+      "inputSha256": "187bbd40e6f5aa2992d53c76b32c5a2bd0339a7ab37895b0384531a698194a1b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing restates only the Annex I legend. The operative schedule is in VLAREBO art. 61 (category B: first investigation deadlines by start of operation, then every ten years; version 1310285 from 23 February 2017) and art. 62 (category A: first deadlines, then every twenty years; archived version 1310286 ended 5 December 2026 after the decree of 16 October 2026, art. 22, which only replaced the VLAREM I 'VLAREBO' column reference by column 8), and art. 64 § 1 exempts a transfer from a new exploratory investigation in listed cases (e.g. report under one year old where a risk installation remains). The legend is binding and attributed, so this does not block.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add a limitation pointing to VLAREBO arts. 61/62 for the operative periodic schedule and art. 64 for transfer exemptions (as twin records lk-8c5ae707 and lk-8e6e16e6 already do), with the current art. 62 version stated as not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b6f54b4f5555349ba6bdca58",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2)-(4) import its rubric explanations, remarks and exceptions; not archived)",
+        "DABM classification list column 8 (post-31 May 2015 risk-installation list; not read)",
+        "VLAREBO art. 62 version in force from 5 December 2026 (archived Codex JSON holds only version 1310286 ending 2026-12-05)"
+      ],
+      "attestation": {
+        "propositionSha256": "187bbd40e6f5aa2992d53c76b32c5a2bd0339a7ab37895b0384531a698194a1b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company transferring, acquiring or operating Flemish land where this pre-1 June 2015 risk installation was operated meets the Soil Decree risk-land investigation duties that this Annex I category triggers.",
+        "blind": true
+      },
+      "notes": "Row verified in consolidated Annex I version 1356683 (from 2019-04-01, open) and the matching Codex fragment: rubric 20.1.4.3 -> B; legend, footnotes (1)-(4) and art. 21 version 1494946 (from 2024-02-12, open, no later version; the decree of 16 October 2026 does not amend art. 21 or Annex I) match the record. No duplicate ACTIVE record found for this row."
+    },
+    {
+      "propositionId": "lk-81b07b52-33ee-41e1-b31c-ad6246415d89",
+      "inputSha256": "52800673af8cd2b9d2af4d19472459defe3a780d624c637ffc1bb47ed10f31f2",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "True duplicate: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000139 (navigation P2: PROPOSED, ACTIVE) states the same VLAREBO Annex I row (historical rubric 43.4, category A, consolidated Annex I version 1356683) with no SUPERSEDES/DUPLICATE edge between them. Two active records for one annex row double-count the rule and can drift apart. This record is the more complete one (art. 21 first-paragraph split, the five art. 21 second-paragraph exclusions, footnote (4) import as UNKNOWN, legend timing).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "MERGE: keep lk-81b07b52-33ee-41e1-b31c-ad6246415d89; retire lk-7016b71a-2f4a-42a2-af92-000000000139 as a duplicate (historical state recorded, successor edge to lk-81b07b52-33ee-41e1-b31c-ad6246415d89), carrying over any non-duplicated claim (its quantity phrasing) only if verified against the row text.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing restates only the Annex I legend. The operative schedule is in VLAREBO art. 61 (category B: first investigation deadlines by start of operation, then every ten years; version 1310285 from 23 February 2017) and art. 62 (category A: first deadlines, then every twenty years; archived version 1310286 ended 5 December 2026 after the decree of 16 October 2026, art. 22, which only replaced the VLAREM I 'VLAREBO' column reference by column 8), and art. 64 § 1 exempts a transfer from a new exploratory investigation in listed cases (e.g. report under one year old where a risk installation remains). The legend is binding and attributed, so this does not block.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add a limitation pointing to VLAREBO arts. 61/62 for the operative periodic schedule and art. 64 for transfer exemptions (as twin records lk-8c5ae707 and lk-8e6e16e6 already do), with the current art. 62 version stated as not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7f621760f385383ec722e5c9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2)-(4) import its rubric explanations, remarks and exceptions; not archived)",
+        "DABM classification list column 8 (post-31 May 2015 risk-installation list; not read)",
+        "VLAREBO art. 62 version in force from 5 December 2026 (archived Codex JSON holds only version 1310286 ending 2026-12-05)"
+      ],
+      "attestation": {
+        "propositionSha256": "52800673af8cd2b9d2af4d19472459defe3a780d624c637ffc1bb47ed10f31f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company transferring, acquiring or operating Flemish land where this pre-1 June 2015 risk installation was operated meets the Soil Decree risk-land investigation duties that this Annex I category triggers.",
+        "blind": true
+      },
+      "notes": "Row verified in consolidated Annex I version 1356683 (from 2019-04-01, open) and the matching Codex fragment: rubric 43.4 -> A; legend, footnotes (1)-(4) and art. 21 version 1494946 (from 2024-02-12, open, no later version; the decree of 16 October 2026 does not amend art. 21 or Annex I) match the record. Blocking only on the duplicate lk-7016b71a-2f4a-42a2-af92-000000000139."
+    },
+    {
+      "propositionId": "lk-8787ca72-6e5b-46a3-928e-f9467b5b474e",
+      "inputSha256": "def30909546652712f80ee392c9fe0fe4ace4eed0b1914f3a2186c90407c3cb8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing restates only the Annex I legend. The operative schedule is in VLAREBO art. 61 (category B: first investigation deadlines by start of operation, then every ten years; version 1310285 from 23 February 2017) and art. 62 (category A: first deadlines, then every twenty years; archived version 1310286 ended 5 December 2026 after the decree of 16 October 2026, art. 22, which only replaced the VLAREM I 'VLAREBO' column reference by column 8), and art. 64 § 1 exempts a transfer from a new exploratory investigation in listed cases (e.g. report under one year old where a risk installation remains). The legend is binding and attributed, so this does not block.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add a limitation pointing to VLAREBO arts. 61/62 for the operative periodic schedule and art. 64 for transfer exemptions (as twin records lk-8c5ae707 and lk-8e6e16e6 already do), with the current art. 62 version stated as not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-01a9e18589a3176ed5a71227",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2)-(4) import its rubric explanations, remarks and exceptions; not archived)",
+        "DABM classification list column 8 (post-31 May 2015 risk-installation list; not read)",
+        "VLAREBO art. 62 version in force from 5 December 2026 (archived Codex JSON holds only version 1310286 ending 2026-12-05)"
+      ],
+      "attestation": {
+        "propositionSha256": "def30909546652712f80ee392c9fe0fe4ace4eed0b1914f3a2186c90407c3cb8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company transferring, acquiring or operating Flemish land where this pre-1 June 2015 risk installation was operated meets the Soil Decree risk-land investigation duties that this Annex I category triggers.",
+        "blind": true
+      },
+      "notes": "Row verified in consolidated Annex I version 1356683 (from 2019-04-01, open) and the matching Codex fragment: rubric 27.1. -> O; legend, footnotes (1)-(4) and art. 21 version 1494946 (from 2024-02-12, open, no later version; the decree of 16 October 2026 does not amend art. 21 or Annex I) match the record. No duplicate ACTIVE record found for this row."
+    },
+    {
+      "propositionId": "lk-87b478c4-8d8a-4821-bb54-b398eaaa42bd",
+      "inputSha256": "c39f88e2d8c8eb76555080ec54b5bf174af4153c744a7668ac17570adfb18da9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-75a3705da6fb6336f7edd42d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2)-(4) import its rubric explanations, remarks and exceptions; not archived)",
+        "DABM classification list column 8 (post-31 May 2015 risk-installation list; not read)",
+        "VLAREBO art. 62 version in force from 5 December 2026 (archived Codex JSON holds only version 1310286 ending 2026-12-05)"
+      ],
+      "attestation": {
+        "propositionSha256": "c39f88e2d8c8eb76555080ec54b5bf174af4153c744a7668ac17570adfb18da9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company transferring, acquiring or operating Flemish land where this pre-1 June 2015 risk installation was operated meets the Soil Decree risk-land investigation duties that this Annex I category triggers.",
+        "blind": true
+      },
+      "notes": "Row verified in consolidated Annex I version 1356683 (from 2019-04-01, open) and the matching Codex fragment: rubric 2.3.9. -> A; legend, footnotes (1)-(4) and art. 21 version 1494946 (from 2024-02-12, open, no later version; the decree of 16 October 2026 does not amend art. 21 or Annex I) match the record. No duplicate ACTIVE record found for this row."
+    },
+    {
+      "propositionId": "lk-88716755-3149-41ac-a093-3d06318d9cfb",
+      "inputSha256": "7ef1448971a730dd84e3cc193ee73d509459c3fe85743a41baf8ef72015a8ad8",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "True duplicate: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000146 (navigation P2: PROPOSED, ACTIVE) states the same VLAREBO Annex I row (historical rubric 4.2, category B, consolidated Annex I version 1356683) with no SUPERSEDES/DUPLICATE edge between them. Two active records for one annex row double-count the rule and can drift apart. This record is the more complete one (art. 21 first-paragraph split, the five art. 21 second-paragraph exclusions, footnote (4) import as UNKNOWN, legend timing).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "MERGE: keep lk-88716755-3149-41ac-a093-3d06318d9cfb; retire lk-7016b71a-2f4a-42a2-af92-000000000146 as a duplicate (historical state recorded, successor edge to lk-88716755-3149-41ac-a093-3d06318d9cfb), carrying over any non-duplicated claim (its quantity phrasing) only if verified against the row text.",
+          "rootCause": "OTHER"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing restates only the Annex I legend. The operative schedule is in VLAREBO art. 61 (category B: first investigation deadlines by start of operation, then every ten years; version 1310285 from 23 February 2017) and art. 62 (category A: first deadlines, then every twenty years; archived version 1310286 ended 5 December 2026 after the decree of 16 October 2026, art. 22, which only replaced the VLAREM I 'VLAREBO' column reference by column 8), and art. 64 § 1 exempts a transfer from a new exploratory investigation in listed cases (e.g. report under one year old where a risk installation remains). The legend is binding and attributed, so this does not block.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add a limitation pointing to VLAREBO arts. 61/62 for the operative periodic schedule and art. 64 for transfer exemptions (as twin records lk-8c5ae707 and lk-8e6e16e6 already do), with the current art. 62 version stated as not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d94f80cf0710c7d5819ef11b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2)-(4) import its rubric explanations, remarks and exceptions; not archived)",
+        "DABM classification list column 8 (post-31 May 2015 risk-installation list; not read)",
+        "VLAREBO art. 62 version in force from 5 December 2026 (archived Codex JSON holds only version 1310286 ending 2026-12-05)"
+      ],
+      "attestation": {
+        "propositionSha256": "7ef1448971a730dd84e3cc193ee73d509459c3fe85743a41baf8ef72015a8ad8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company transferring, acquiring or operating Flemish land where this pre-1 June 2015 risk installation was operated meets the Soil Decree risk-land investigation duties that this Annex I category triggers.",
+        "blind": true
+      },
+      "notes": "Row verified in consolidated Annex I version 1356683 (from 2019-04-01, open) and the matching Codex fragment: rubric 4.2 -> B; legend, footnotes (1)-(4) and art. 21 version 1494946 (from 2024-02-12, open, no later version; the decree of 16 October 2026 does not amend art. 21 or Annex I) match the record. Blocking only on the duplicate lk-7016b71a-2f4a-42a2-af92-000000000146."
+    },
+    {
+      "propositionId": "lk-8c5ae707-74cb-48f1-8681-eab8a2ae8b64",
+      "inputSha256": "81875182e5a29ec28d114fa51e24a99f5715a8411fad5a7ef046fcd896fbdf45",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-667a627ee408a6e85ee980a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2)-(4) import its rubric explanations, remarks and exceptions; not archived)",
+        "DABM classification list column 8 (post-31 May 2015 risk-installation list; not read)",
+        "VLAREBO art. 62 version in force from 5 December 2026 (archived Codex JSON holds only version 1310286 ending 2026-12-05)"
+      ],
+      "attestation": {
+        "propositionSha256": "81875182e5a29ec28d114fa51e24a99f5715a8411fad5a7ef046fcd896fbdf45",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company transferring, acquiring or operating Flemish land where this pre-1 June 2015 risk installation was operated meets the Soil Decree risk-land investigation duties that this Annex I category triggers.",
+        "blind": true
+      },
+      "notes": "Row verified in consolidated Annex I version 1356683 (from 2019-04-01, open) and the matching Codex fragment: rubric 17.2.1. -> B; legend, footnotes (1)-(4) and art. 21 version 1494946 (from 2024-02-12, open, no later version; the decree of 16 October 2026 does not amend art. 21 or Annex I) match the record. No duplicate ACTIVE record found for this row. Footnotes cited from Codex fragment 1540429; same text as in 1356683. Rubric text truncated ('[...]') in the source itself, stated as unknown."
+    },
+    {
+      "propositionId": "lk-8e6e16e6-d1a0-4b73-834f-d776835a5935",
+      "inputSha256": "012d0a888a532350fdf952c91bb445d2ed0073b5015ea3e65895d0aef63fef23",
+      "digestVersion": "2",
+      "disposition": "MERGE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MAJOR",
+          "path": "/",
+          "explanation": "True duplicate: ACTIVE record lk-7016b71a-2f4a-42a2-af92-000000000152 (navigation P2: PROPOSED, ACTIVE) states the same VLAREBO Annex I row (historical rubric 4.6., category B, consolidated Annex I version 1356683) with no SUPERSEDES/DUPLICATE edge between them. Two active records for one annex row double-count the rule and can drift apart. This record is the more complete one (art. 21 first-paragraph split, the five art. 21 second-paragraph exclusions, footnote (4) import as UNKNOWN, legend timing).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "MERGE: keep lk-8e6e16e6-d1a0-4b73-834f-d776835a5935; retire lk-7016b71a-2f4a-42a2-af92-000000000152 as a duplicate (historical state recorded, successor edge to lk-8e6e16e6-d1a0-4b73-834f-d776835a5935), carrying over any non-duplicated claim (its quantity phrasing) only if verified against the row text.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fe1280d007e83e5ce2779b9e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b62adab5e717eb82d53e244",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2)-(4) import its rubric explanations, remarks and exceptions; not archived)",
+        "DABM classification list column 8 (post-31 May 2015 risk-installation list; not read)",
+        "VLAREBO art. 62 version in force from 5 December 2026 (archived Codex JSON holds only version 1310286 ending 2026-12-05)"
+      ],
+      "attestation": {
+        "propositionSha256": "012d0a888a532350fdf952c91bb445d2ed0073b5015ea3e65895d0aef63fef23",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company transferring, acquiring or operating Flemish land where this pre-1 June 2015 risk installation was operated meets the Soil Decree risk-land investigation duties that this Annex I category triggers.",
+        "blind": true
+      },
+      "notes": "Row verified in consolidated Annex I version 1356683 (from 2019-04-01, open) and the matching Codex fragment: rubric 4.6. -> B; legend, footnotes (1)-(4) and art. 21 version 1494946 (from 2024-02-12, open, no later version; the decree of 16 October 2026 does not amend art. 21 or Annex I) match the record. Blocking only on the duplicate lk-7016b71a-2f4a-42a2-af92-000000000152."
+    },
+    {
+      "propositionId": "lk-a1e0bca8-f378-47fe-a9e9-0a519f1cb29f",
+      "inputSha256": "ce1daa32b39de0e2a17f56f70096308e81cfca1d12820913fafe86b3c1cf87e0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing restates only the Annex I legend. The operative schedule is in VLAREBO art. 61 (category B: first investigation deadlines by start of operation, then every ten years; version 1310285 from 23 February 2017) and art. 62 (category A: first deadlines, then every twenty years; archived version 1310286 ended 5 December 2026 after the decree of 16 October 2026, art. 22, which only replaced the VLAREM I 'VLAREBO' column reference by column 8), and art. 64 § 1 exempts a transfer from a new exploratory investigation in listed cases (e.g. report under one year old where a risk installation remains). The legend is binding and attributed, so this does not block.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add a limitation pointing to VLAREBO arts. 61/62 for the operative periodic schedule and art. 64 for transfer exemptions (as twin records lk-8c5ae707 and lk-8e6e16e6 already do), with the current art. 62 version stated as not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7bc8552186f976ebb4474bf3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650": "15c3de28e0bffd5d7b439cbb59092ec4687362d9b06a4ccb221bc3d93a2c3c83"
+      },
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2)-(4) import its rubric explanations, remarks and exceptions; not archived)",
+        "DABM classification list column 8 (post-31 May 2015 risk-installation list; not read)",
+        "VLAREBO art. 62 version in force from 5 December 2026 (archived Codex JSON holds only version 1310286 ending 2026-12-05)"
+      ],
+      "attestation": {
+        "propositionSha256": "ce1daa32b39de0e2a17f56f70096308e81cfca1d12820913fafe86b3c1cf87e0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company transferring, acquiring or operating Flemish land where this pre-1 June 2015 risk installation was operated meets the Soil Decree risk-land investigation duties that this Annex I category triggers.",
+        "blind": true
+      },
+      "notes": "Row verified in consolidated Annex I version 1356683 (from 2019-04-01, open) and the matching Codex fragment: rubric 29.2.2. -> B; legend, footnotes (1)-(4) and art. 21 version 1494946 (from 2024-02-12, open, no later version; the decree of 16 October 2026 does not amend art. 21 or Annex I) match the record. DEPENDS_ON lk-5ad870ce digest recomputed with the review module and matches the bundle."
+    },
+    {
+      "propositionId": "lk-a50cfbe9-bb05-44e7-a46c-43dd60c8d645",
+      "inputSha256": "b0dd7fa687fd50560d682131de0d48aa408b819960d6ed349a7e69ac9dded135",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "The timing restates only the Annex I legend. The operative schedule is in VLAREBO art. 61 (category B: first investigation deadlines by start of operation, then every ten years; version 1310285 from 23 February 2017) and art. 62 (category A: first deadlines, then every twenty years; archived version 1310286 ended 5 December 2026 after the decree of 16 October 2026, art. 22, which only replaced the VLAREM I 'VLAREBO' column reference by column 8), and art. 64 § 1 exempts a transfer from a new exploratory investigation in listed cases (e.g. report under one year old where a risk installation remains). The legend is binding and attributed, so this does not block.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Add a limitation pointing to VLAREBO arts. 61/62 for the operative periodic schedule and art. 64 for transfer exemptions (as twin records lk-8c5ae707 and lk-8e6e16e6 already do), with the current art. 62 version stated as not archived.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cf622d7d058916cb5ee273a9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb728d0ab4e198c709a5925f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-403138232dbe0e5bd7f90790",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b564b7b32e629bfb1133cd69",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-5ad870ce-8a2c-4fe2-ae17-16438461e650": "15c3de28e0bffd5d7b439cbb59092ec4687362d9b06a4ccb221bc3d93a2c3c83"
+      },
+      "unreadSources": [
+        "VLAREM I Annex 1 classification list as in force on 31 May 2015 (Annex I footnotes (2)-(4) import its rubric explanations, remarks and exceptions; not archived)",
+        "DABM classification list column 8 (post-31 May 2015 risk-installation list; not read)",
+        "VLAREBO art. 62 version in force from 5 December 2026 (archived Codex JSON holds only version 1310286 ending 2026-12-05)"
+      ],
+      "attestation": {
+        "propositionSha256": "b0dd7fa687fd50560d682131de0d48aa408b819960d6ed349a7e69ac9dded135",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company transferring, acquiring or operating Flemish land where this pre-1 June 2015 risk installation was operated meets the Soil Decree risk-land investigation duties that this Annex I category triggers.",
+        "blind": true
+      },
+      "notes": "Row verified in consolidated Annex I version 1356683 (from 2019-04-01, open) and the matching Codex fragment: rubric 5.2. -> B; legend, footnotes (1)-(4) and art. 21 version 1494946 (from 2024-02-12, open, no later version; the decree of 16 October 2026 does not amend art. 21 or Annex I) match the record. DEPENDS_ON lk-5ad870ce digest recomputed with the review module and matches the bundle."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19.9,
+      "detail": "run once by the orchestrator at 75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.2,
+      "detail": "run once by the orchestrator at 75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}

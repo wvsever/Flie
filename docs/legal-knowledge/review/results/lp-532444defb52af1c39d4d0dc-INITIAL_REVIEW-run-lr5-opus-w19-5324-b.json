@@ -1,0 +1,823 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-532444defb52af1c39d4d0dc",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w19-5324-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8",
+  "startedAt": "2026-12-16T17:41:54Z",
+  "completedAt": "2026-12-16T17:46:14Z",
+  "assigned": [
+    "lk-501532f6-85d9-4289-85fd-06bbff45140b",
+    "lk-6305034e-fb96-4463-b7ee-8eb6f5ce0925",
+    "lk-720dbea7-a8b0-4693-ab57-e1c5ea2475a9",
+    "lk-7ff1d554-63a9-4102-b638-1c6bc8d601cf",
+    "lk-9d72aac0-a6fe-42ca-a490-4f6dc43bb162",
+    "lk-9ffdf5b3-62d5-40f0-901c-02e4a0e7cce2",
+    "lk-a1d625f3-79d0-4e34-b239-901e1475357e",
+    "lk-c9826de5-f288-4254-b297-c9a715f62071",
+    "lk-e7fcf27f-a4bb-49b1-8081-b2f591bc40cd",
+    "lk-f68e7c65-897a-44e8-bf24-25ed338deaf6"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-501532f6-85d9-4289-85fd-06bbff45140b",
+      "inputSha256": "3594a95585c7fcc40c31cb4f14b7fd6b68c653b4de0e97b773adf20fcc8d73b9",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines two independently amendable duties of art. 5.60.3: the acceptance conditions and arrival conformity check of § 2 (which the permit cannot set aside) and the supply register of § 4 (which applies 'tenzij het anders bepaald is in de omgevingsvergunning'). They differ in consequence and in derogation regime, so one record cannot carry a single exception set.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Split into (a) art. 5.60.3 § 2: rubric 60 installation accepts only non-contaminated soil materials per art. 5.60.2, in compliance with VLAREBO title III chapter XIII, with known origin and established composition, checking conformity on arrival (sampling where relevant), no permit derogation; and (b) art. 5.60.3 § 4: supply register with the five items unless the permit provides otherwise. Retain the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says art. 5.60.2 is 'not proposed here', but art. 5.60.2 (version from 26 November 2022) is the subject of lk-a1d625f3-79d0-4e34-b239-901e1475357e.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Refer to lk-a1d625f3-79d0-4e34-b239-901e1475357e (or its successors) and add a DEPENDS_ON edge for the definition of non-contaminated soil materials.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3a6d192b84dcdb5e83ea6b86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59ce9ca44525dc3de2016390",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d06f68e6f91a5127c2d98cd6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c3aced08615a1cc32c86673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c4c3a4e6ec867ac8165b6d9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-40fd7f22e6fbe3512eccd0e8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b493723d3a4f33914d905eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a242b52e44507a68f0a8900b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6480546b3323e0e3525f091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfc476515043af462dff1c4d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic publication of the VLAREM II amending decrees (only the Codex Vlaanderen consolidations were read)",
+        "VLAREBO title III chapter XIII provisions referred to in art. 5.60.3 § 2, 2° (structure checked only)"
+      ],
+      "attestation": {
+        "propositionSha256": "3594a95585c7fcc40c31cb4f14b7fd6b68c653b4de0e97b773adf20fcc8d73b9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction or earthworks company may operate, or deliver to, the classified installation concerned, so the VLAREM II rule is applicable to it as operator or supplier.",
+        "blind": true
+      },
+      "notes": "Art. 5.60.3 wording (from 1 April 2019) identical in the 13 December 2026 Codex copy; content correct, but compound."
+    },
+    {
+      "propositionId": "lk-6305034e-fb96-4463-b7ee-8eb6f5ce0925",
+      "inputSha256": "2b31d78122cbf452db95b44a67d100c8e658938fc9e61c19c30ad8d8d3db6152",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Three independently amendable classification rules for different installations are joined: rubric 6.4 (stores of flammable liquids, by capacity, with the residential exception), rubric 6.5 (fuel dispensing installations, by number of hoses) and the remark in the rubric 17 heading that liquid fuels without GHS02 go to rubric 6.4 instead of 17.3. A contractor may have one without the other; each has its own trigger and class.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into a rubric 6.4 threshold record (with the residential exception and the rubric 17 GHS02 routing as a condition or linked record) and a rubric 6.5 threshold record. Retain the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The VLAREBO marks A* and B* are reported correctly, but under VLAREBO art. 21 (version from 12 February 2024) the classification-list column designates risk installations only where operation began after 31 May 2015; earlier installations follow VLAREBO annex I. The record makes no soil-investigation claim, so this is only a pointer.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5"],
+          "proposedCorrection": "Add a limitation that the VLAREBO column applies under VLAREBO art. 21 only to installations whose operation started after 31 May 2015.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9e6f5f0d0737485fcb5bdd6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ab5c9999bcfb83604d2c17bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-475c7bf15ca2c448428309a1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8a3f2bbbb5eb8d9759824ae6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-44e9973dcf21be4c7b1a2020",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38541cd67662003d455be2d0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-87c546f5f657a7bfbdd5f52d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0bf3607738fe4984153fafef",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22135b35a1b520c65918ddbf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic publication of the VLAREM II amending decrees (only the Codex Vlaanderen consolidations were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "2b31d78122cbf452db95b44a67d100c8e658938fc9e61c19c30ad8d8d3db6152",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction or earthworks company may operate, or deliver to, the classified installation concerned, so the VLAREM II rule is applicable to it as operator or supplier.",
+        "blind": true
+      },
+      "notes": "Rows verified against the per-rubric JSON flemish-vlarem-ii-annex-1-rubrics-4-7-2026-11-03 (spans intact) and the GHS02 remark in the rubric 17 heading; unchanged in the 13 December 2026 Codex copy."
+    },
+    {
+      "propositionId": "lk-720dbea7-a8b0-4693-ab57-e1c5ea2475a9",
+      "inputSha256": "739f7e9feb2bc59431f0f1dbe3f69514dd1ab5a46938deae89303137faf34fa7",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Art. 5.61.2 § 1 (acceptance only with known origin and established composition, per VLAREBO title III chapter XIII section IV; no permit derogation) and § 2 (calibrated weighbridge with automatic registration and entry only over the working weighbridge, unless the permit or VLAREM II provides otherwise) are separate, independently amendable duties with different derogation regimes.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into an acceptance record (§ 1) and a weighbridge record (§ 2, with its permit/VLAREM II exception). Retain the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The limitation 'Each provision yields to a different rule in the environmental permit' is wrong for § 1: only § 2 (and § 3) carry the 'tenzij anders bepaald in de omgevingsvergunning' reservation; the acceptance condition of § 1 has none.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "State that only the weighbridge duty (§ 2) yields to the permit or VLAREM II; the acceptance condition (§ 1) does not.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c4c3a4e6ec867ac8165b6d9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f55d437c2e7c034ca9618721",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85f270c0bb172700c3389b8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-634158af578cbcebdf4d139b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e34e35e36fab786bdbe3d08f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e75c9b3a7d2fea8074c69f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f01e6967e8f867c828a14ee3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic publication of the VLAREM II amending decrees (only the Codex Vlaanderen consolidations were read)",
+        "VLAREBO title III chapter XIII section IV (acceptance rules; structure checked only)",
+        "Act of 16 June 1970 on units, standards and measuring instruments (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "739f7e9feb2bc59431f0f1dbe3f69514dd1ab5a46938deae89303137faf34fa7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction or earthworks company may operate, or deliver to, the classified installation concerned, so the VLAREM II rule is applicable to it as operator or supplier.",
+        "blind": true
+      },
+      "notes": "Art. 5.61.2 (from 1 October 2019) identical in the 13 December 2026 Codex copy; rubric 61 covers only the intermediate storage site (61.1 aquaculture row is a Codex artefact)."
+    },
+    {
+      "propositionId": "lk-7ff1d554-63a9-4102-b638-1c6bc8d601cf",
+      "inputSha256": "cfe6c05b0946104811c3b1272002c8adeff2e5cc88a0158e8070cbc72b226a84",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Three articles with different triggers are combined: acceptance conditions on each supply (art. 5.63.2.4, no permit derogation), the register of supply, storage and removal (art. 5.63.2.5, unless the permit provides otherwise) and keeping register and measurement results available for the whole operating period plus handing the registers to OVAM when operation ends (art. 5.63.5.9 second paragraph, triggered by cessation). Each is independently amendable.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e6"],
+          "proposedCorrection": "Split into acceptance (5.63.2.4), register content (5.63.2.5) and retention/hand-over at cessation (5.63.5.9, second paragraph). Retain the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-992ee1b4cda37b5432635bd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2b427a9bf85ba4b754856032",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-733c102a70f4b1750de11b3f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b6838985307d53a02042e21b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81c09816dfbb9ebefd7a1aef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7604d07165a50c7f9c530382",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-091cd523ca3b95d62702fb50",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d0ce192390f3e28c51f5a75d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a3791d8623506bd09fb51611",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d9219476c01d28dba2884b22",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3b0d39011865907aed60ac5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f2955f6e9808199007d67f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c60aaf3b2fd71ce3a2b100e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic publication of the VLAREM II amending decrees (only the Codex Vlaanderen consolidations were read)",
+        "VLAREBO title III chapter XIII section IV (structure checked only)"
+      ],
+      "attestation": {
+        "propositionSha256": "cfe6c05b0946104811c3b1272002c8adeff2e5cc88a0158e8070cbc72b226a84",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction or earthworks company may operate, or deliver to, the classified installation concerned, so the VLAREM II rule is applicable to it as operator or supplier.",
+        "blind": true
+      },
+      "notes": "Chapter 5.63 articles (from 1 April 2019) identical in the 13 December 2026 Codex copy; content accurate."
+    },
+    {
+      "propositionId": "lk-9d72aac0-a6fe-42ca-a490-4f6dc43bb162",
+      "inputSha256": "21570850abd74065cefa0c1f7bb428217ccba855ffe96a14b3dfc8984983792b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Two prohibitions from two chapters bind two different actors (the operator of a rubric 61 intermediate storage site under art. 5.61.4 and the operator of a rubric 63 spoil storage and dewatering installation under art. 5.63.5.2). They are independently amendable; one record with an 'or' actor and an 'or' condition is not atomic.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e4", "e5"],
+          "proposedCorrection": "Split into one prohibition record per article and chapter, each with its own scope article (5.61.1 § 1 and 5.63.1.1). Retain the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-85f270c0bb172700c3389b8d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3b0d39011865907aed60ac5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f2955f6e9808199007d67f4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-05035ba20d5f3d780bacf3c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1004deaeefa816ccda1115d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c769a6de78f6bb3fcec50797",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1b493723d3a4f33914d905eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a242b52e44507a68f0a8900b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d0ce192390f3e28c51f5a75d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4c3a4e6ec867ac8165b6d9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f55d437c2e7c034ca9618721",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c60aaf3b2fd71ce3a2b100e8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic publication of the VLAREM II amending decrees (only the Codex Vlaanderen consolidations were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "21570850abd74065cefa0c1f7bb428217ccba855ffe96a14b3dfc8984983792b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction or earthworks company may operate, or deliver to, the classified installation concerned, so the VLAREM II rule is applicable to it as operator or supplier.",
+        "blind": true
+      },
+      "notes": "Both articles (from 1 April 2019) unchanged on 13 December 2026; wording correctly limited to mixing 'to dilute contamination'."
+    },
+    {
+      "propositionId": "lk-9ffdf5b3-62d5-40f0-901c-02e4a0e7cce2",
+      "inputSha256": "27a225642777ee006d8f59759025945c9ba9825224aa5c681f9e958e575407a7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-539f358dd18ee0700c8eaf40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b077416676500f4ad1f5524",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aba7d88ceab04915097f661e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic publication of the VLAREM II amending decrees (only the Codex Vlaanderen consolidations were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "27a225642777ee006d8f59759025945c9ba9825224aa5c681f9e958e575407a7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction or earthworks company may operate, or deliver to, the classified installation concerned, so the VLAREM II rule is applicable to it as operator or supplier.",
+        "blind": true
+      },
+      "notes": "Rubric 61.2 rows, classes and the rubric 61 heading text verified against the per-rubric JSON (spans intact) and the 13 December 2026 Codex copy; 61.1 anomaly correctly bounded."
+    },
+    {
+      "propositionId": "lk-a1d625f3-79d0-4e34-b239-901e1475357e",
+      "inputSha256": "fca0e341b242052f54988cbcbb077734622e8131a75bc007098c274cd719668e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The record joins duties of two actors with different triggers: the rubric 60 operator's filling-material conditions (physical and chemical composition, spade-firm soil in the dry, permit deviation and standstill top layer) and the client's (bouwheer) duty to supply, for each filling, a soil remediation expert's study under the standard procedure. Distinct actors must have their own records.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5", "e6", "e7"],
+          "proposedCorrection": "Split into (a) filling-material conditions for the operator with the permit deviation, stricter values and 150 cm/2 m top-layer exception; (b) the bouwheer's per-filling study (keep the open question whether it is tied to the deviation clause). Leave the rubric 60 classification threshold to the rubric 60 records. Retain the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3c70bc5d0260b18722a80c34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-81b6bad31d0cf4cf49f9650f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47b41c6dcc4cef7f7b796aea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6480546b3323e0e3525f091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfc476515043af462dff1c4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9691dbddea79ed479596f1e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ed608898a619ca194c9ecd1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee0280d08b9e5c6b36bd2608",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic publication of the VLAREM II amending decrees (only the Codex Vlaanderen consolidations were read)",
+        "VLAREBO art. 162 and annexes IV and V (not re-read)",
+        "OVAM standard procedure for the soil remediation expert's study (guidance)"
+      ],
+      "attestation": {
+        "propositionSha256": "fca0e341b242052f54988cbcbb077734622e8131a75bc007098c274cd719668e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction or earthworks company may operate, or deliver to, the classified installation concerned, so the VLAREM II rule is applicable to it as operator or supplier.",
+        "blind": true
+      },
+      "notes": "Art. 5.60.2 (from 26 November 2022) identical in the 13 December 2026 Codex copy; content accurate and the 'only'/study-scope uncertainties are disclosed."
+    },
+    {
+      "propositionId": "lk-c9826de5-f288-4254-b297-c9a715f62071",
+      "inputSha256": "b36795870a3f9abeb0f056abb14c53ea6bf698003ce98d0d57a76aabb7e99237",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "Labelled a definition, the record joins the VLAREM II art. 1.3.1.1 § 1 definitions of water and air laboratories, the § 1 prohibition on sampling and analysis without recognition, the separate § 3 definition of an environmental expert in the discipline waste or soil, and the transitional recognition mapping of VLAREL art. 103 §§ 5-7 (another instrument, a one-time 2011 transition). These are independently amendable rules with different actors and modalities.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10", "e11"],
+          "proposedCorrection": "Split into: (a) definition of water/air laboratory (§ 1) with the prohibition as a separate prohibition record (actor: whoever samples or analyses; scope limited to the recognitions listed in the second subparagraph); (b) definition of environmental expert in the discipline waste or soil (§ 3); (c) VLAREL art. 103 §§ 5-7 transitional mapping as a historical record. Retain the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-fbde868f384bd1aa340a49c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9560cc6c4357d024c490cfce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37ed6edf26a1bee103b19837",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fa8179b1028bdebef5ca8ad2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6801b64f63f57aeeec3b6f4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f78e4e5daf5e90c13987527",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f3d05c51717b1f9bfe77818",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-50b825ed4a911447f9135521",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f92b5cdf415e47aba6a0218",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b024633a541c1fd9497f19c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9da35cc98254fd7af4cc4ef6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f7303587a0275ae8a3cf6602",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-740f522dd82d6aab540b7dca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-954b418dc41d212db7f2c850",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic publication of the VLAREM II amending decrees (only the Codex Vlaanderen consolidations were read)",
+        "VLAREL annexes 3 and 4 (recognition conditions; not re-read)"
+      ],
+      "attestation": {
+        "propositionSha256": "b36795870a3f9abeb0f056abb14c53ea6bf698003ce98d0d57a76aabb7e99237",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Applies to a construction company only indirectly, when it hires laboratories or experts for sampling required by its own VLAREM conditions; the duty rests on the laboratory or expert.",
+        "blind": true
+      },
+      "notes": "VLAREM II art. 1.3.1.1 (from 1 April 2019) identical on 13 December 2026; VLAREL art. 103 (from 30 September 2017) as quoted."
+    },
+    {
+      "propositionId": "lk-e7fcf27f-a4bb-49b1-8081-b2f591bc40cd",
+      "inputSha256": "9cd6470749557ff22416b9efb5fe0301499e889050263fb0585110a54499c9c0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record combines the dry-filling conditions of art. 5.60.5 first paragraph, the separate pond-filling regime of the second paragraph (spraying and dry earthmoving, each with its own slope, compaction, planting and berm/safety-zone rules) and the rubric 60 classification scope and exclusions (waste under rubric 2, functional raising above ground level, refilling of exposed basements), which are classification rules already carried by other records. Distinct triggers and independently amendable consequences.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e4", "e6", "e7", "e8", "e9"],
+          "proposedCorrection": "Split into a dry-filling record and a pond-filling record (or one per filling method), each with the permit reservation, and link to the rubric 60 classification record instead of restating its exclusions. Retain the composite as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/1",
+          "explanation": "The safety zone 'at least the pond depth below the berm, minimum ten metres' as quoted is the spraying rule (second paragraph, 1° f). For dry earthmoving onto an underwater berm (2° c) the berm width is set by the breach profile of art. 1.1.2 and then increased by a safety zone of the same minimum; the quantity text does not say which method it covers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "State that e8 applies to filling by spraying from an existing underwater berm and add the dry-earthmoving berm rule of 2° c separately.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f6480546b3323e0e3525f091",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-28136c51a8ff752e516df673",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dfc476515043af462dff1c4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-539f358dd18ee0700c8eaf40",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b077416676500f4ad1f5524",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aba7d88ceab04915097f661e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-828d7ad8ea2c749d7bd6f9c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e4e8467aea254ac8e24cf2f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f4ac3bfd3860f038edeae7ea",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic publication of the VLAREM II amending decrees (only the Codex Vlaanderen consolidations were read)"
+      ],
+      "attestation": {
+        "propositionSha256": "9cd6470749557ff22416b9efb5fe0301499e889050263fb0585110a54499c9c0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction or earthworks company may operate, or deliver to, the classified installation concerned, so the VLAREM II rule is applicable to it as operator or supplier.",
+        "blind": true
+      },
+      "notes": "Art. 5.60.5 (from 23 February 2017) identical in the 13 December 2026 Codex copy."
+    },
+    {
+      "propositionId": "lk-f68e7c65-897a-44e8-bf24-25ed338deaf6",
+      "inputSha256": "1f6cb6c7a5255103bccd7247f54055467e1c06f3337030863603e819f5d38d96",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record presents the column 7 'VLAREBO' letters as designating the installations for which the Soil Decree and VLAREBO require an exploratory soil investigation, without the reference date VLAREBO itself sets. Under VLAREBO art. 21 (version from 12 February 2024, archived flemish-vlarebo-2007) the list of risk installations is: 1° VLAREBO annex I ('Categorie' column) for risk installations whose operation began before 1 June 2015; 2° the classification-list VLAREBO column only for those whose operation began after 31 May 2015; 3° PFAS fire-fighting exercises. Art. 21 also excludes temporary installations, mobile or movable installations, functional paving with waste on existing soil, installations closed before 11 February 1946 and installations within soil remediation works. For a contractor's yard fuel store or waste area operated since before June 2015 the column does not decide the regime, and mobile crushers or temporary site installations are not risk installations at all. The limitation 'the column only designates which installations are risk installations and the frequency' therefore overstates the column.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e5"],
+          "proposedCorrection": "Add VLAREBO art. 21 as evidence and condition: the column letters determine the risk-installation category only for installations whose operation started after 31 May 2015; older installations follow VLAREBO annex I (version from 6 December 2026); list the art. 21 exclusions (temporary, mobile/movable installations, etc.); note that VLAREBO art. 21 still refers to 'kolom 8', renumbered column 7 by the decree of 1 October 2026. Keep the trigger rules themselves (Soil Decree arts. 29, 30bis, 31, 33bis and the bankruptcy article) as linked records rather than restating them.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "Letter S (art. 33bis Soil Decree, IED installations, one-time investigation at set moments) is a different regime from the O/A/B/A*/B* transfer, closure, bankruptcy and periodic regime; it could stand as its own definition record.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Consider moving letter S to its own record linked to Soil Decree art. 33bis.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-798f11a8784aabc0e5ac34fc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4bee0f9e7e53cc4cea14e48",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-37b7a3974f7eb33e52dd0c1d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fb9d2ac2e18bdd79802a42e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-32a956e5f9a96d92793b5555",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-313e72fbca6825a3a6c88a65",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Belgian Official Gazette authentic publication of the VLAREM II amending decrees (only the Codex Vlaanderen consolidations were read)",
+        "Decree of 25 May 2012 art. 17 (IED transposition; not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "1f6cb6c7a5255103bccd7247f54055467e1c06f3337030863603e819f5d38d96",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Flemish construction or earthworks company may operate, or deliver to, the classified installation concerned, so the VLAREM II rule is applicable to it as operator or supplier.",
+        "blind": true
+      },
+      "notes": "Legend text verified; unchanged in the 13 December 2026 Codex copy. VLAREBO annex I has a version from 6 December 2026."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 19.9,
+      "detail": "run once by the orchestrator at 75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 7.2,
+      "detail": "run once by the orchestrator at 75f2b3ce61ae43a7d4caf007c59ccc0a7bbf67a8 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 50
+  }
+}
