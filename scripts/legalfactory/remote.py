@@ -2001,7 +2001,7 @@ def op_publish_sync(ex, request, given):
                                                                 f"may not change (first: {foreign[0]}); nothing was run",
                           {"paths": foreign[:50]})
         temporal_paths = [path for path in ex.git("diff", "--name-only", "--no-renames", "-z", base_ref, "HEAD",
-                                                   cwd=wt).split("\\0")
+                                                   cwd=wt).split("\0")
                           if path.startswith(temporal_attestation.DIRECTORY + "/")]
         check_temporal_publication(ex, wt, temporal_paths, p["publicationRequestId"])
         steps = [run_check(ex, wt, "navigation index (regenerate)", "legal-factory.py", "navindex")]
