@@ -158,6 +158,50 @@ def unique_runs(runs):
     return list({(r["id"], r.get("run_attempt") or 1): r for r in runs}.values())
 
 
+def diagnostic_records(log, marker, limit=500):
+    """Read bounded structured records, never arbitrary raw log messages."""
+    records = []
+    for line in log.splitlines():
+        if marker not in line:
+            continue
+        try:
+            raw = line.split(marker, 1)[1].strip()
+            if len(raw) > 16000:
+                continue
+            data = json.loads(raw)
+            if isinstance(data, dict):
+                records.append(data)
+                if len(records) >= limit:
+                    break
+        except (ValueError, TypeError):
+            continue
+    return records
+
+
+def ci_diagnostics(samples):
+    routes, reuse = collections.Counter(), collections.Counter()
+    browser = collections.Counter()
+    for record in samples:
+        for data in record.get("routing", []):
+            reason = data.get("reason")
+            if isinstance(reason, str) and re.fullmatch(r"[A-Z_]{1,60}", reason):
+                routes[reason] += 1
+        for data in record.get("reuse", []):
+            reason, suite = data.get("reason"), data.get("suite")
+            if reason == "RECEIPT_READY":
+                continue
+            if not isinstance(reason, str) or not re.fullmatch(r"[A-Z_]{1,60}", reason):
+                continue
+            reuse[reason] += 1
+            if isinstance(suite, str) and re.fullmatch(r"browser-(?:mobile|desktop)-chromium-shard-[123]", suite):
+                browser[reason] += 1
+    # Deliberate fresh-main and explicit full runs are not cache lookup attempts.
+    attempts = ("HIT", "NO_EXACT_KEY", "NO_TRUSTED_RECEIPT", "LOOKUP_ERROR")
+    return {"sampledRuns": len(samples), "routingReasons": dict(routes), "reuseReasons": dict(reuse),
+            "browserReuseReasons": dict(browser), "reuseRate": ratio(reuse["HIT"], sum(reuse[k] for k in attempts)),
+            "browserReuseRate": ratio(browser["HIT"], sum(browser[k] for k in attempts))}
+
+
 def parse_log(log):
     """Only parse known queue notices from the reconcile step, never arbitrary log text."""
     result = {"rejections": [], "fallbacks": [], "actualFallbacks": [], "created": {}, "factoryPending": {},
@@ -214,6 +258,7 @@ def parse_log(log):
                     result["worker"] = obj
             except ValueError:
                 pass
+    result["batchDiagnostics"] = diagnostic_records(log, "Queue batch diagnostic v1: ")
     worker = result["worker"]
     if worker and type(worker.get("batchSize")) is int:
         result["created"] = {n: worker["batchSize"] for n in result["created"]}
@@ -297,11 +342,19 @@ def summarize(prs, timelines, runs, logs, start, end, snapshot=False,
     reasons = collections.Counter()
     fallback_candidates, actual_fallbacks, capacities, pending = set(), set(), {}, {}
     workers = []
+    batch_events, unique_rejections = collections.Counter(), set()
     for r in in_window:
         observation = logs.get((r["id"], r.get("run_attempt") or 1))
         if observation is None:
             continue
         reasons.update(reason for _, reason in observation["rejections"])
+        for event in observation.get("batchDiagnostics", []):
+            kind, reason = event.get("event"), event.get("reason")
+            if isinstance(kind, str) and re.fullmatch(r"[a-z_]{1,40}", kind):
+                batch_events[kind] += 1
+            if (kind == "rejected" and type(event.get("pr")) is int and isinstance(reason, str)
+                    and re.fullmatch(r"[A-Z0-9_]{1,60}", reason)):
+                unique_rejections.add((event["pr"], str(event.get("head")), str(event.get("base")), reason))
         fallback_candidates.update(observation["fallbacks"])
         actual_fallbacks.update(observation.get("actualFallbacks", []))
         capacities.update(observation["created"])
@@ -339,6 +392,8 @@ def summarize(prs, timelines, runs, logs, start, end, snapshot=False,
         "inferredFairnessFallbackMerges": len(inferred_fallback - fallback),
         "observedFallbackCoverage": len(fallback | inferred_fallback),
         "admissionRejectionObservations": dict(sorted(reasons.items())),
+        "batchDiagnosticEvents": dict(sorted(batch_events.items())),
+        "uniqueBatchRejections": dict(collections.Counter(reason for _, _, _, reason in unique_rejections)),
         "admissionRejectionLogSamples": sum((r["id"], r.get("run_attempt") or 1) in logs for r in in_window),
         "unattributedQueuedMerges": sum(kind == "unattributed" for _, _, kind, _ in queued.values()),
         "queueDepth": len(open_queue) if snapshot else None, "oldestQueuedAgeSeconds": age["max"] if age else None,
@@ -548,6 +603,43 @@ class Collector:
                              verified, factory_records, worker_jobs)
         current["cancellations"] = cancellation_reports[1]
         previous["cancellations"] = cancellation_reports[0]
+        # Bound diagnostics to six completed CI attempts per window.
+        for window, lo, hi in [(current, start, now), (previous, before, start)]:
+            ci_runs = sorted((r for r in runs if r.get("name") == "CI" and r.get("status") == "completed"
+                              and attempt_start(r) and lo <= attempt_start(r) < hi),
+                             key=attempt_start, reverse=True)
+            samples = []
+            if len(ci_runs) > 6:
+                self.gaps.append("ci-diagnostic-sample-limit")
+            for run in ci_runs[:6]:
+                attempt = run.get("run_attempt") or 1
+                jobs, complete = self.pages(f"/actions/runs/{run['id']}/attempts/{attempt}/jobs", "jobs")
+                if not complete:
+                    continue
+                sample = {"routing": [], "reuse": []}
+                for job in jobs:
+                    name = job.get("name", "")
+                    if job.get("conclusion") == "skipped" or not (name == "Classify changes and check documentation"
+                            or name.startswith("Browser tests (") or name in ("Angular unit tests", "Legal knowledge index")):
+                        continue
+                    if self.rate_limited or time.monotonic() >= self.deadline:
+                        self.gaps.append("ci-diagnostic-budget-exhausted")
+                        break
+                    try:
+                        self.calls += 1
+                        result = subprocess.run(["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/jobs/{job['id']}/logs"],
+                                                capture_output=True, timeout=30, check=True)
+                        if len(result.stdout) > 8 * 1024 * 1024:
+                            raise ValueError("log too large")
+                        log = result.stdout.decode("utf-8", errors="replace")
+                        sample["routing"].extend(diagnostic_records(log, "CI routing v1: ", 1))
+                        sample["reuse"].extend(diagnostic_records(log, "CI reuse diagnostic v1: ", 20))
+                    except (OSError, ValueError, subprocess.SubprocessError):
+                        self.gaps.append("ci-diagnostic-log-unavailable")
+                if sample["routing"] or sample["reuse"]:
+                    samples.append(sample)
+            window["ciDiagnostics"] = ci_diagnostics(samples)
+            window["validationCacheReuseRate"] = window["ciDiagnostics"]["reuseRate"]
         return {"schemaVersion": 1, "units": "seconds unless otherwise stated",
                 "current": current, "previous": previous,
                 "coverage": {"closedPRInventoryComplete": closed_complete, "openPRInventoryComplete": open_complete,
@@ -618,6 +710,11 @@ def markdown(report):
     lines += ["", "### Admission rejection observations", "", "| Reason | Current | Previous |", "| --- | ---: | ---: |"]
     for reason in sorted(set(a["admissionRejectionObservations"]) | set(b["admissionRejectionObservations"])):
         lines.append(f"| {reason} | {a['admissionRejectionObservations'].get(reason, 0)} | {b['admissionRejectionObservations'].get(reason, 0)} |")
+    lines += ["", "### Structured diagnostics (bounded observed samples)", ""]
+    for label, window in (("Current", a), ("Previous", b)):
+        lines += [f"- {label} unique admission rejections: " + json.dumps(window.get("uniqueBatchRejections", {}), sort_keys=True),
+                  f"- {label} batch lifecycle events: " + json.dumps(window.get("batchDiagnosticEvents", {}), sort_keys=True),
+                  f"- {label} CI routing and reuse: " + json.dumps(window.get("ciDiagnostics", {}), sort_keys=True)]
     lines += ["", "### Coverage and interpretation", "",
               f"Configured current batch size: {fmt(report['configuredCapacity']['currentBatchSize'])}; theoretical throughput: unknown.",
               "", "Coverage: " + json.dumps(report["coverage"], sort_keys=True), ""]

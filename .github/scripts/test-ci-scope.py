@@ -117,6 +117,20 @@ class ScopeTests(unittest.TestCase):
             self.assertEqual(scope.classify(["README.md", path]), "full")
         self.assertEqual(scope.classify([]), "full")
 
+    def test_routing_diagnostic_names_full_paths_and_tested_base(self):
+        scope.ROUTING.clear()
+        raw = (b":100644 100644 abc def M\0docs/example.md\0"
+               b":100644 100644 abc def M\0frontend/app.ts\0")
+        with patch.object(scope, "git", return_value=raw):
+            self.assertEqual(scope.diff_mode("base"), "full")
+        data = scope.routing_diagnostic("full", "pull_request", "head", "[]")
+        self.assertEqual(data["reason"], "FULL_PATHS")
+        self.assertEqual(data["fullPaths"], ["frontend/app.ts"])
+        self.assertEqual(data["changedCount"], 2)
+        self.assertEqual(data["browserShardsSelected"], 6)
+        self.assertEqual(data["comparisonBase"], "base")
+        scope.ROUTING.clear()
+
     def test_raw_diff(self):
         event = {"pull_request": {"base": {"sha": "base"}, "head": {"sha": "head"}}}
         for raw, expected in (
