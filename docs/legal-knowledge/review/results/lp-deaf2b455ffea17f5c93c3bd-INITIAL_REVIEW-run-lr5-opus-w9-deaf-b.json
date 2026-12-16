@@ -1,0 +1,499 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-deaf2b455ffea17f5c93c3bd",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w9-deaf-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82",
+  "startedAt": "2026-12-16T02:13:46Z",
+  "completedAt": "2026-12-16T02:15:51Z",
+  "assigned": [
+    "lk-cf0ee4c4-5eb7-48d7-9d71-6b57e780589b",
+    "lk-d301834d-c711-4cd7-884a-a63e6df79f18",
+    "lk-d3d8e35e-0b0b-4590-b93b-d21561e227d4",
+    "lk-d747d269-9367-4188-8f29-99c8dc0c33c0",
+    "lk-e5d650be-9a9f-45b7-9e90-d5fd922fe508",
+    "lk-f4092829-3cf6-408b-adc7-21b44f5d01ef",
+    "lk-f41eb78a-5ec3-4f2c-aae6-a713d7959f04",
+    "lk-f55c6a9c-a14c-47ac-a9a2-c2915f840ba0",
+    "lk-f55c731a-e42e-4109-94c9-a8f76d824cb5",
+    "lk-f55fc324-e960-438a-96dc-a22cc6045f67"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-cf0ee4c4-5eb7-48d7-9d71-6b57e780589b",
+      "inputSha256": "5e5afeaafc2e2b37f7fc2ce6d176dc3cc8811b41a8c82f0f6397be89d0a61d1b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Article 50 quotes are exact. The archived Justel header gives publication in the Belgian Official Gazette on 23 September 2026 and entry into force 1 September 2027; the record does not state the resulting dates (general 1 September 2027; articles 6, 8, 11, 14 and 15 on 3 October 2026, the tenth day after publication), and its limitation calls the whole Act future although the early articles are already in force.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add the archived publication date and the computed dates 1 September 2027 and 3 October 2026, and limit the 'future' wording to the general commencement.",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9b050d20d4c883a5b70e6267",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a1b1b703e0b194d9db44abbe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5b6ea5b8f1133c3afcd8e3f1",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "5e5afeaafc2e2b37f7fc2ce6d176dc3cc8811b41a8c82f0f6397be89d0a61d1b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 of the Civil Code (Act of 22 July 2026, general entry into force 1 September 2027) governs contracts a Belgian construction company concludes as contractor, buyer, seller, lessee or mandator.",
+        "blind": true
+      },
+      "notes": "Correct reading of art. 50 Act of 22 July 2026; art. 49 transition flagged in limitations. Consolidated Justel Book 7 (civil-code-book-7-2026) compared: the cited article is identical; the only later amendments (Acts of 27 August 2026 and 19 October 2026) touch article 7.2.5 only."
+    },
+    {
+      "propositionId": "lk-d301834d-c711-4cd7-884a-a63e6df79f18",
+      "inputSha256": "a0e17360a62b4eb9faffc8673e8c3ab6a59099adcdf3dc0686d53baeb3943c6f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Combines art. 7.4.57 §2 last sentence (art. 7.4.18 notification rule excluded for stability defects) and §4 (other defects stay under arts. 7.4.15-7.4.19); both express one scoping distinction, so a non-split is justified, but scope (art. 7.4.55) and the extension of §§1-3 to construction sales by art. 7.2.2 §3 could be noted.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Optionally cite art. 7.4.55 scope and art. 7.2.2 §3 in limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc726d5a521de62433b65c05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-089691fc0aea0c77499c8133",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d1d01b94987a46500031575",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a0e17360a62b4eb9faffc8673e8c3ab6a59099adcdf3dc0686d53baeb3943c6f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 of the Civil Code (Act of 22 July 2026, general entry into force 1 September 2027) governs contracts a Belgian construction company concludes as contractor, buyer, seller, lessee or mandator.",
+        "blind": true
+      },
+      "notes": "Quotes exact; §2 last sentence and §4 read correctly within the art. 7.4.55 scope. Consolidated Justel Book 7 (civil-code-book-7-2026) compared: the cited article is identical; the only later amendments (Acts of 27 August 2026 and 19 October 2026) touch article 7.2.5 only."
+    },
+    {
+      "propositionId": "lk-d3d8e35e-0b0b-4590-b93b-d21561e227d4",
+      "inputSha256": "4f82147ebcd0832829b4742a266d45f63319d6782ec88f5411eaf185214e84b8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Art. 7.4.25 is a risk-allocation rule rather than a definition; the digital-service extension and its personal-data carve-out in §2 are only in limitations. 'Delivery' per art. 7.4.20 presupposes completion of the assignment; for construction, acceptance/oplevering (art. 7.4.56) is a different moment, which the limitation correctly warns about.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Consider kind 'rule'/'obligation' and reference art. 7.4.20 for the delivery concept."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-54efeba1c354007236433ed4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f8c0ac7c835b8fe5d1f15c81",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47b84cda4dbc4f9457ad6ac2",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "4f82147ebcd0832829b4742a266d45f63319d6782ec88f5411eaf185214e84b8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 of the Civil Code (Act of 22 July 2026, general entry into force 1 September 2027) governs contracts a Belgian construction company concludes as contractor, buyer, seller, lessee or mandator.",
+        "blind": true
+      },
+      "notes": "Art. 7.4.25 §1 and §2 consumer shipment rule and carrier sub-exception correctly stated. Consolidated Justel Book 7 (civil-code-book-7-2026) compared: the cited article is identical; the only later amendments (Acts of 27 August 2026 and 19 October 2026) touch article 7.2.5 only."
+    },
+    {
+      "propositionId": "lk-d747d269-9367-4188-8f29-99c8dc0c33c0",
+      "inputSha256": "982508500ae0c381c69f0b083bc037ba93cf88f3241d4a5f5a87610d5d0efa1a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The multi-unit arrangement (third subparagraph of §2) is not an exception to the cost obligation but an alternative way of satisfying the documentation duty of the second subparagraph (statement of costs plus inspection without travel); also §2 is mandatory in favour of the tenant (e4), which could be placed in limitations or conditions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Rephrase the multi-unit item as an alternative means of compliance with the documentation duty."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-00287c2f0a90f40f5fbb8765",
+          "outcome": "NO_RELEVANT_CLAIM"
+        },
+        {
+          "passageId": "p-75b24971ea3317c65b08bd7c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e0f0bbcb1297717cc1afad2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "982508500ae0c381c69f0b083bc037ba93cf88f3241d4a5f5a87610d5d0efa1a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 of the Civil Code (Act of 22 July 2026, general entry into force 1 September 2027) governs contracts a Belgian construction company concludes as contractor, buyer, seller, lessee or mandator.",
+        "blind": true
+      },
+      "notes": "Art. 7.3.19 §2 quoted exactly; actual-expense and documentation duties form one mandatory paragraph. Consolidated Justel Book 7 (civil-code-book-7-2026) compared: the cited article is identical; the only later amendments (Acts of 27 August 2026 and 19 October 2026) touch article 7.2.5 only."
+    },
+    {
+      "propositionId": "lk-e5d650be-9a9f-45b7-9e90-d5fd922fe508",
+      "inputSha256": "eb37f553ae67b7aa5a2df9033133ab78b47acae1fcb48ba3247a9da34d48ba54",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The title is the tenant's reimbursement right for urgent expenditure (art. 7.3.9 second subparagraph), but the action also states the separate general cost allocation (first subparagraph: lessor bears delivery, maintenance and repair costs to keep the property conform). These have different triggers and consequences.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Split into (a) lessor bears delivery/maintenance/repair costs to keep conformity and (b) lessor reimburses urgent conformity expenditure the tenant had to make when the lessor's intervention could not be awaited.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "The exceptions array is empty, yet art. 7.3.6 §2 (same subsection) keeps the obligations of arts. 7.3.22 (cleaning and small maintenance) and 7.3.23 (small repairs and repairs due to misuse or lack of maintenance) with the tenant; the cost allocation stated as unconditional is therefore overbroad. Reimbursement is also limited to expenditure that is 'ten laste van de verhuurder'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the art. 7.3.6 §2 / 7.3.22 / 7.3.23 tenant obligations as exceptions (with evidence from those passages) and the condition that the expense is the lessor's charge and so urgent the lessor could not be awaited; note Book 7 is suppletive (art. 7.1.1).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3d57cb1c216d421d06028d03",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-75f6ff7c5791c4a92ebbd83f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8ca536d761931cb9c9577cd0",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "eb37f553ae67b7aa5a2df9033133ab78b47acae1fcb48ba3247a9da34d48ba54",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 of the Civil Code (Act of 22 July 2026, general entry into force 1 September 2027) governs contracts a Belgian construction company concludes as contractor, buyer, seller, lessee or mandator.",
+        "blind": true
+      },
+      "notes": "Art. 7.3.9 quoted exactly; compound and missing tenant-repair carve-out. Consolidated Justel Book 7 (civil-code-book-7-2026) compared: the cited article is identical; the only later amendments (Acts of 27 August 2026 and 19 October 2026) touch article 7.2.5 only."
+    },
+    {
+      "propositionId": "lk-f4092829-3cf6-408b-adc7-21b44f5d01ef",
+      "inputSha256": "812909902d11aeef1b1ea1a6f64a5f6e4242776f942a6ba2739e53a697a42ed6",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "One record bundles four independently amendable rules with different actors: mandator's termination at will (7.4.39 §1 first subparagraph), mandator's revocation of representation authority in a mixed contract (§1 second subparagraph), no lost-profit compensation in a remunerated mandate by derogation from art. 7.4.32 (§2), and mandatary's termination at will (art. 7.4.40). The kind 'exception' fits only §2.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Split into separate records for 7.4.39 §1 first subparagraph, §1 second subparagraph, §2 (as exception to art. 7.4.32 second subparagraph, with EXCEPTION_TO edge) and 7.4.40; mention art. 7.4.41 (mandatary continues matters that cannot be postponed) as linked context.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-302388bdbb80e6ebdec1771e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-839b7366dd48da7deb5cfdf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f5ecdc5b68a414fef17878d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5f51761d66138ac6b899f33d",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "812909902d11aeef1b1ea1a6f64a5f6e4242776f942a6ba2739e53a697a42ed6",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 of the Civil Code (Act of 22 July 2026, general entry into force 1 September 2027) governs contracts a Belgian construction company concludes as contractor, buyer, seller, lessee or mandator.",
+        "blind": true
+      },
+      "notes": "Wording correct (arts. 7.4.39, 7.4.40, checked against 7.4.32 and 7.4.41), but compound. Consolidated Justel Book 7 (civil-code-book-7-2026) compared: the cited article is identical; the only later amendments (Acts of 27 August 2026 and 19 October 2026) touch article 7.2.5 only."
+    },
+    {
+      "propositionId": "lk-f41eb78a-5ec3-4f2c-aae6-a713d7959f04",
+      "inputSha256": "8a461a5d1bade7a7304421594888b25f2f525227b6204f555fecefb0011ff88c",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "Combines two obligations with different triggers: the mandatory joint entry report within one month of delivery, attached and registered (art. 7.3.27 §1), and the addendum after significant changes that is owed only if a party requests it (§2). The §2 request condition sits in the action while conditions is empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split §1 and §2 into separate records; put 'significant changes made after the entry report' and 'a party requests it' in conditions of the §2 record; keep §4 (justice of the peace, 15-day petition) and §5 mandatory nature as linked context.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-884f2560176e243203f16322",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2428c937f3174accab52c117",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d3ffba8af63fa28942e4842a",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8a461a5d1bade7a7304421594888b25f2f525227b6204f555fecefb0011ff88c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 of the Civil Code (Act of 22 July 2026, general entry into force 1 September 2027) governs contracts a Belgian construction company concludes as contractor, buyer, seller, lessee or mandator.",
+        "blind": true
+      },
+      "notes": "Quotes exact against art. 7.3.27; compound of §1 and §2. Consolidated Justel Book 7 (civil-code-book-7-2026) compared: the cited article is identical; the only later amendments (Acts of 27 August 2026 and 19 October 2026) touch article 7.2.5 only."
+    },
+    {
+      "propositionId": "lk-f55c6a9c-a14c-47ac-a9a2-c2915f840ba0",
+      "inputSha256": "f5dd2d2c47a462538ddc8a0a75254c58efebecea1c3ce818a1af9038301da8ce",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Art. 7.2.19 §2 is a risk-transfer rule rather than a definition; content is otherwise correct, including the carrier derogation and the mandatory character.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Consider kind 'rule'."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1e23454aa567fc727f7e18d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-36a1672eb2d62337576c515b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93ee1e9a67fe12177245ac23",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f5dd2d2c47a462538ddc8a0a75254c58efebecea1c3ce818a1af9038301da8ce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 of the Civil Code (Act of 22 July 2026, general entry into force 1 September 2027) governs contracts a Belgian construction company concludes as contractor, buyer, seller, lessee or mandator.",
+        "blind": true
+      },
+      "notes": "Art. 7.2.19 §2 correctly stated; digital-content cases flagged in limitations. Consolidated Justel Book 7 (civil-code-book-7-2026) compared: the cited article is identical; the only later amendments (Acts of 27 August 2026 and 19 October 2026) touch article 7.2.5 only."
+    },
+    {
+      "propositionId": "lk-f55c731a-e42e-4109-94c9-a8f76d824cb5",
+      "inputSha256": "fab38c384d87e761e143aae86e31acfd9323733b13941efa6e88e37d458e7594",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d9a4fd07ad5bb25f733d1a68",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1828c98c081b0c5167746da2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6f7e9b60c62cd93d9307a9e0",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "fab38c384d87e761e143aae86e31acfd9323733b13941efa6e88e37d458e7594",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 of the Civil Code (Act of 22 July 2026, general entry into force 1 September 2027) governs contracts a Belgian construction company concludes as contractor, buyer, seller, lessee or mandator.",
+        "blind": true
+      },
+      "notes": "Art. 7.4.3 rebuttable presumption correctly stated. Consolidated Justel Book 7 (civil-code-book-7-2026) compared: the cited article is identical; the only later amendments (Acts of 27 August 2026 and 19 October 2026) touch article 7.2.5 only."
+    },
+    {
+      "propositionId": "lk-f55fc324-e960-438a-96dc-a22cc6045f67",
+      "inputSha256": "61c9b8f31300f03a1a6b0f18f509ae245fb2864bb0f2f4e9e9e54990d98f2bf5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The text says the contract 'is' a service contract when either alternative condition is met (niettemin is het een dienstencontract wanneer 1° ... of 2° ...); 'can instead qualify' softens a mandatory requalification.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3"],
+          "proposedCorrection": "Replace 'can instead qualify' with 'is' and make the OR between 1° and 2° explicit.",
+          "rootCause": "MISREAD_TEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5f6d388fc964aef626430d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-177829e6c9f65c831e94cea7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cbfe06e3e846334c00eb986",
+          "outcome": "NO_RELEVANT_CLAIM"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "61c9b8f31300f03a1a6b0f18f509ae245fb2864bb0f2f4e9e9e54990d98f2bf5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 of the Civil Code (Act of 22 July 2026, general entry into force 1 September 2027) governs contracts a Belgian construction company concludes as contractor, buyer, seller, lessee or mandator.",
+        "blind": true
+      },
+      "notes": "Art. 7.2.2 §1 correctly stated; §2 override referenced in limitations. Consolidated Justel Book 7 (civil-code-book-7-2026) compared: the cited article is identical; the only later amendments (Acts of 27 August 2026 and 19 October 2026) touch article 7.2.5 only."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.1,
+      "detail": "run once by the orchestrator at ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 17
+  }
+}

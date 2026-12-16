@@ -1,0 +1,618 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-9ae33530616fa4a69898429a",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w9-9ae3-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82",
+  "startedAt": "2026-12-16T02:13:50Z",
+  "completedAt": "2026-12-16T02:16:44Z",
+  "assigned": [
+    "lk-039e11d8-561d-4d4a-9bce-75c298cb312f",
+    "lk-0a62b2bf-2bf0-46eb-ac97-31151188cd76",
+    "lk-156a515b-746e-4fd9-8be5-4cb2c589720b",
+    "lk-16c4a987-5270-4fab-9b7c-ac2ec14e8f88",
+    "lk-34df206e-03fe-46a5-a774-3825e0055d61",
+    "lk-495c081d-b365-446a-a6dc-56202c62b98a",
+    "lk-84bb6072-3bca-4d6e-ab85-2b163eb4f891",
+    "lk-8fb6b26b-d925-47ec-baad-2273ef287a16",
+    "lk-96d2302b-1924-4272-ae8c-9ff5e1b12873",
+    "lk-e57aa5bf-b911-4d10-96ae-aa91f5fc2c22"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-039e11d8-561d-4d4a-9bce-75c298cb312f",
+      "inputSha256": "f16d6583cda7a34a90f928c2096a9935d40ad12268634809e87f844d7e149f5a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. VIII.1 makes compliance mandatory only where a statutory, regulatory or contractual provision imposes it; the example 'a contract or specification that refers to an NBN or EN standard' goes slightly further, since a mere reference does not necessarily impose compliance. Art. VIII.2 (public authorities may make a standard mandatory) is the regulatory route.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Say 'for example a contract term that requires compliance with a named NBN or EN standard'.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9d10be99b53e41ff53a7152e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f1df6a0a04fa197d28726208",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-184c695eafc28881d9907384",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f16d6583cda7a34a90f928c2096a9935d40ad12268634809e87f844d7e149f5a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies apply NBN/EN standards that contracts and regulations often make binding.",
+        "blind": true
+      },
+      "notes": "Art. VIII.1 read with VIII.2 and the Book VIII heading; no amendment marks on VIII.1. Archived Dutch Justel consolidated Code of Economic Law (economic-law-code-2013) read in the original HTML around the cited article; Book 7 Act of 22 July 2026 (civil-code-book-7-act-2026) checked for amendments to the ELC."
+    },
+    {
+      "propositionId": "lk-0a62b2bf-2bf0-46eb-ac97-31151188cd76",
+      "inputSha256": "4cf3e9a40ef3a3e14a175ba62932d29fadc543830f345a1b080de106b907228e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The scope exclusions of art. VI.91/1 (financial services, public contracts unless extended by royal decree) and the § 3 extension to certain co-owners' associations apply to this article but are only in the limitations; the exceptions array is empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Move the art. VI.91/1 exclusions into exceptions with evidence from p-6d8df4f7a057398820f3eded, as in the companion record on arts. VI.91/1-VI.91/4.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-33928fffd760cb8a5204a764",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f6a9eae3ff6fcaf681a8230a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-681bf3454a2014e4680937cc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 4 April 2019 amending the Code of Economic Law (B2B unfair terms), transitional provision"
+      ],
+      "attestation": {
+        "propositionSha256": "4cf3e9a40ef3a3e14a175ba62932d29fadc543830f345a1b080de106b907228e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Main contractors and subcontractors conclude B2B contracts with penalty, risk and liability clauses.",
+        "blind": true
+      },
+      "notes": "Art. VI.91/5 1°, 2°, 3°, 6°, 7° and 8° quoted correctly; 4° and 5° omitted but the action says 'including'. Transitional rule of the Act of 4 April 2019 is not archived and stays unknown, as the record says. Archived Dutch Justel consolidated Code of Economic Law (economic-law-code-2013) read in the original HTML around the cited article; Book 7 Act of 22 July 2026 (civil-code-book-7-act-2026) checked for amendments to the ELC."
+    },
+    {
+      "propositionId": "lk-156a515b-746e-4fd9-8be5-4cb2c589720b",
+      "inputSha256": "23455f7ad7f483ca180daffe6404b922c5aa35d022c2c1db2e3be73f80a548d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations/1",
+          "explanation": "The archived Book 7 Act of 22 July 2026 (published 23 September 2026), art. 27, replaces the old Civil Code reference in art. VI.45 § 1 12° by arts. 7.2.38 to 7.2.69 of the Civil Code, in force on the first day of the twelfth month after publication (art. 50). The record does not claim item 12's content, so this is only a pending-amendment note.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the limitations that art. VI.45 § 1 12° will refer to Civil Code arts. 7.2.38-7.2.69 when the Book 7 Act enters into force (Act of 22 July 2026, arts. 27 and 50).",
+          "rootCause": "STALE_NOTE"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-d7075bb4c2744bd5b5d01845",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5e31d9180c5f305c5825fb75",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9794f1b7686cf48995297390",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b486450fa2c0652d6ea10fd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0b5f32578c84bcbf56762c5b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Commission Implementing Regulation (EU) 2025/1960 (harmonised notice), not needed for the claims made"
+      ],
+      "attestation": {
+        "propositionSha256": "23455f7ad7f483ca180daffe6404b922c5aa35d022c2c1db2e3be73f80a548d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction firms conclude quotes with private homeowners at a distance.",
+        "blind": true
+      },
+      "notes": "Art. VI.45 §§ 1-6 and VI.44/2-VI.44/4 scope read; information list, integral-part rule, model instructions, cost consequence and burden of proof match. Archived Dutch Justel consolidated Code of Economic Law (economic-law-code-2013) read in the original HTML around the cited article; Book 7 Act of 22 July 2026 (civil-code-book-7-act-2026) checked for amendments to the ELC."
+    },
+    {
+      "propositionId": "lk-16c4a987-5270-4fab-9b7c-ac2ec14e8f88",
+      "inputSha256": "a580b8fefd0900b56956fbaf33834dffda0ba9f82a5fc74ff7cb42e2bf37b198",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "Criminal Code Book I (Act of 29 February 2024, in force 1 September 2026; archived criminal-code-book-1-introduction-act-2024-02-29) art. 78 § 1 reads a penalty in a special law that is not described as a Criminal Code level 1-8 penalty according to its maximum; a maximum fine above EUR 25 is read as a level-1 penalty, and the minimum and maximum fine amounts set in the special law are multiplied by 8 for facts after its entry into force (opdeciemen of the Act of 5 March 1952 only for earlier facts). The ELC 'sanction levels' of art. XV.70 are the Code's own scale of fines, not the Criminal Code levels of art. 36, and the archived harmonisation acts of 3 and 30 March 2026 do not adapt art. XV.70. The record states the nominal XV.70 amounts as the fine and leaves the multiplier as an unchecked opdeciemen point, so the amount it gives for current facts is stale and about one eighth of the applicable range.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Replace the quantity by: for facts from 1 September 2026, Criminal Code Book I art. 78 § 1, 9° and second paragraph: read as a level-1 penalty, fine EUR 208 to EUR 80,000 (26 and 10,000 multiplied by 8); for earlier facts EUR 26 to 10,000 increased by the opdeciemen in force at the time; whether the turnover-percentage maximum is also multiplied is not stated and stays unknown. Cite art. 78 as evidence and drop the 'opdeciemen not checked' limitation.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e266a52a4b3d1b2bbf3ec61b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1e56f34efb6f6a7d0712dd74",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bc1ca7e20f616f0e229e9bbb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-da731f6f2779a552d2467c27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60e437bbe9db01a9118aaf24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bab0aa799dbf90193488db04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71dcf1325456ea3fb3f61659",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a580b8fefd0900b56956fbaf33834dffda0ba9f82a5fc74ff7cb42e2bf37b198",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction firms contracting with consumers or businesses are subject to Book VI and its penalties.",
+        "blind": true
+      },
+      "notes": "Penalty references in art. XV.83 (8°, 9°, 10°/2, 12°/1, 13°, 16°) match the archived text. The amount is stale after 1 September 2026 under Criminal Code Book I art. 78. Archived Dutch Justel consolidated Code of Economic Law (economic-law-code-2013) read in the original HTML around the cited article; Book 7 Act of 22 July 2026 (civil-code-book-7-act-2026) checked for amendments to the ELC."
+    },
+    {
+      "propositionId": "lk-34df206e-03fe-46a5-a774-3825e0055d61",
+      "inputSha256": "57c16e160d667e67e8025028d7d061fe8299956722d8dc13883ee2cdbcaa29a0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "Criminal Code Book I (Act of 29 February 2024, in force 1 September 2026; archived criminal-code-book-1-introduction-act-2024-02-29) art. 78 § 1 reads a penalty in a special law that is not described as a Criminal Code level 1-8 penalty according to its maximum; a maximum fine above EUR 25 is read as a level-1 penalty (the XV.70 level-3 sanction is a fine only), and the minimum and maximum fine amounts set in the special law are multiplied by 8 for facts after its entry into force (opdeciemen of the Act of 5 March 1952 only for earlier facts). The ELC 'sanction levels' of art. XV.70 are the Code's own scale of fines, not the Criminal Code levels of art. 36, and the archived harmonisation acts of 3 and 30 March 2026 do not adapt art. XV.70. The record states the nominal XV.70 amounts as the fine and leaves the multiplier as an unchecked opdeciemen point, so the amount it gives for current facts is stale and about one eighth of the applicable range.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Replace the quantity by: for facts from 1 September 2026, Criminal Code Book I art. 78 § 1, 9° and second paragraph: read as a level-1 penalty, fine EUR 208 to EUR 200,000 (26 and 25,000 multiplied by 8); for earlier facts EUR 26 to 25,000 increased by the opdeciemen in force at the time; whether the turnover-percentage maximum is also multiplied is not stated and stays unknown. Cite art. 78 as evidence and drop the 'opdeciemen not checked' limitation.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-da731f6f2779a552d2467c27",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9aa71b45078ca770e08397ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d67c526ef7f6d5230d56ce18",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60e437bbe9db01a9118aaf24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bab0aa799dbf90193488db04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-71dcf1325456ea3fb3f61659",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "57c16e160d667e67e8025028d7d061fe8299956722d8dc13883ee2cdbcaa29a0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction firms are bound by Book VI market-practice rules.",
+        "blind": true
+      },
+      "notes": "Art. XV.84 wording and exclusions (XV.85, XV.85/1, XV.86, XV.126, VI.104) match. The amount is stale after 1 September 2026 under Criminal Code Book I art. 78. Archived Dutch Justel consolidated Code of Economic Law (economic-law-code-2013) read in the original HTML around the cited article; Book 7 Act of 22 July 2026 (civil-code-book-7-act-2026) checked for amendments to the ELC."
+    },
+    {
+      "propositionId": "lk-495c081d-b365-446a-a6dc-56202c62b98a",
+      "inputSha256": "1c98196dc57f0930666d408915e099b0c7c7ca62c4d2e3b704704e88004c4fa9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "Art. VI.53 is referenced only globally. For construction the relevant exclusions are 1° (services fully performed after express prior consent and acknowledgement), 3° (goods made to the consumer's specifications) and 8° (urgent repairs or maintenance requested by the consumer, with the extra-services rule). Unlike art. VI.73 14° for off-premises contracts, art. VI.53 has no exclusion for construction of new buildings.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "Name VI.53 1°, 3° and 8° in the exception and note that the new-buildings exclusion exists only for off-premises contracts (art. VI.73 14°).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-048ca0d4969ab32f1fcc952e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c0466a7265e2ca8d1f77e705",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb8a661d11754190c25e82f2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f586e6a94b2489e48c57bbc6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1c98196dc57f0930666d408915e099b0c7c7ca62c4d2e3b704704e88004c4fa9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Distance-concluded works and supply contracts with private customers are common.",
+        "blind": true
+      },
+      "notes": "Arts. VI.47 and VI.48 match the archived text, no amendments after 2014; VI.49 and VI.53 read as context. Archived Dutch Justel consolidated Code of Economic Law (economic-law-code-2013) read in the original HTML around the cited article; Book 7 Act of 22 July 2026 (civil-code-book-7-act-2026) checked for amendments to the ELC."
+    },
+    {
+      "propositionId": "lk-84bb6072-3bca-4d6e-ab85-2b163eb4f891",
+      "inputSha256": "918771da14db367fb46e400ff23753574aeeb239ab30d27faf50bea6ea901eea",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e0835eda27c306e9750c28c2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-91942ed99eb83887d2f38389",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2db3473d45141bba673a6c93",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": ["CMR Convention", "Act of 15 July 2013 on road haulage"],
+      "attestation": {
+        "propositionSha256": "918771da14db367fb46e400ff23753574aeeb239ab30d27faf50bea6ea901eea",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction firms have materials and equipment carried and may claim against carriers.",
+        "blind": true
+      },
+      "notes": "Art. X.49 matches the archived text, read with Title 4 (arts. X.41-X.50); the Book 7 Act of 22 July 2026 does not amend it. CMR and road-haulage interplay correctly left open. Archived Dutch Justel consolidated Code of Economic Law (economic-law-code-2013) read in the original HTML around the cited article; Book 7 Act of 22 July 2026 (civil-code-book-7-act-2026) checked for amendments to the ELC."
+    },
+    {
+      "propositionId": "lk-8fb6b26b-d925-47ec-baad-2273ef287a16",
+      "inputSha256": "f0945a48080d42a005ce4a67903a7bf77ab2ab04bee499b494a11d1def1c176f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0866e8bde94bee302c133a4b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e01c144b663840dae0fe59ff",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dac090bb612c628e4e235156",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "f0945a48080d42a005ce4a67903a7bf77ab2ab04bee499b494a11d1def1c176f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction firms with private clients may run a complaints service.",
+        "blind": true
+      },
+      "notes": "Art. XVI.2 matches the archived text with the 2015 amendment; XVI.1 and XVI.3 read as context. Archived Dutch Justel consolidated Code of Economic Law (economic-law-code-2013) read in the original HTML around the cited article; Book 7 Act of 22 July 2026 (civil-code-book-7-act-2026) checked for amendments to the ELC."
+    },
+    {
+      "propositionId": "lk-96d2302b-1924-4272-ae8c-9ff5e1b12873",
+      "inputSha256": "5a4f64e23b82fcc86d9bcd9cfcd2c4817354d33446590f28f2fc4798d7c594d3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record joins the general clause (VI.91/3), the blacklist (VI.91/4), the sanction (VI.91/6) and the scope (VI.91/1). These form one coherent rule on B2B unfair terms with one actor and consequence, so no split is needed; the § 3 extension to co-owners' associations with more than 25% professional lots is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Optionally add the art. VI.91/1 § 3 extension to the scope text.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6d8df4f7a057398820f3eded",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-33928fffd760cb8a5204a764",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f6a9eae3ff6fcaf681a8230a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-973bc229c44a534bfe2858a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-681bf3454a2014e4680937cc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 4 April 2019 amending the Code of Economic Law (B2B unfair terms), transitional provision"
+      ],
+      "attestation": {
+        "propositionSha256": "5a4f64e23b82fcc86d9bcd9cfcd2c4817354d33446590f28f2fc4798d7c594d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Main contractors use standard subcontracting and supply terms between enterprises.",
+        "blind": true
+      },
+      "notes": "Arts. VI.91/1-VI.91/4 and VI.91/6 match the archived text; transitional rule of the Act of 4 April 2019 is not archived and stays unknown, as stated. Archived Dutch Justel consolidated Code of Economic Law (economic-law-code-2013) read in the original HTML around the cited article; Book 7 Act of 22 July 2026 (civil-code-book-7-act-2026) checked for amendments to the ELC."
+    },
+    {
+      "propositionId": "lk-e57aa5bf-b911-4d10-96ae-aa91f5fc2c22",
+      "inputSha256": "b27be7c11a6ac0c50d1b927e1f4bff7bd894228b7c10f3819f93bcc38847d8b7",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles at least six independently amendable rules with different actors and instruments: euro-only consignment and the securities derogation (art. 1), data and documents set by the Minister for consignment and release (arts. 2-3), identification numbers by the filer (art. 2 second paragraph), the interest rate and its monthly calculation with floor and cap (arts. 4, 4/1), the repeal and entry into force (art. 6, header), and the compulsory electronic application under the Act of 11 July 2018, art. 6. Arts. 4 and 4/1 were already amended separately in 2023 and 2026, which shows they change independently.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e8", "e9", "e12", "e15", "e19"],
+          "proposedCorrection": "Split into: (a) euro-only consignment with the securities derogation (art. 1); (b) Minister sets consignment and release documents, filer gives national register and KBO numbers (arts. 2-3); (c) interest rate (arts. 4, 4/1, 4/2) with the art. 4 second-paragraph 0% derogation; keep the electronic application in the existing Act record (lk-1c7ae15d-e5a6-4496-aa20-e9f6078ea29a) and the repeal/entry into force as timing of each.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/quantities/0",
+          "explanation": "The title states without qualification that consignments earn interest equal to the one-year OLO yield, but art. 4 second paragraph (in force 1 March 2026) sets 0% for dormant assets and assets of vanished holders, and art. 4/1 applies only to the first paragraph. The derogation is only listed in the limitations as 'not claimed', so the interest claim is overgeneralised.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e12", "e14"],
+          "proposedCorrection": "In the interest record, add the art. 4 second-paragraph 0% derogation as an exception with evidence from p-48a8638af7cf1bd43fe11dc4, and state that the rate set under art. 4/1 applies to the month after the calculation (art. 4/2).",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/conditions/3",
+          "explanation": "The compulsory electronic application under Act art. 6 is subject to art. 7 § 1, third paragraph (persons established abroad may be exempted if they show they lack the means).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e20"],
+          "proposedCorrection": "Mention the art. 7 § 1 exemption or leave the e-application to the Act record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aa9e0b3ea3f0898df2b6c815",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1bb40b1a7d871f741e636fa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd67ca4c9a72d6ff4e30691c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49c18066566be682ed57f20d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-48a8638af7cf1bd43fe11dc4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f2cf2dc336c958f84a96386",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46464f0d5f9b41e30bbbe4af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ea84f22d0cb5477dac872a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c4166b83ce4600911a58fec2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ae0c2d947c3946666ff26deb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0be1452dfaa329f9d3d0c29",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-20522f99cb9a08f432a5e6e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ce6faf3e7b18a755a08e4163",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59f397fe2d28eb307d5f80a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07dac3f1964645482a9d41d5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82a372d51fa58778b9163b59",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-af677fd2f0d4e39082b1f885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d93a43e4e645f3ac39608c1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff2e0daa43fa2535efeb9725",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Ministerial decree setting the consignment and release data and documents (arts. 2-3 of the royal decree of 4 May 2020)"
+      ],
+      "attestation": {
+        "propositionSha256": "b27be7c11a6ac0c50d1b927e1f4bff7bd894228b7c10f3819f93bcc38847d8b7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors lodge Breyne and public-procurement securities with the Deposit and Consignment Office.",
+        "blind": true
+      },
+      "notes": "Royal decree of 4 May 2020 read in full (arts. 1-7, header, preamble, amendment list) and Act of 11 July 2018 arts. 5-7. Wording matches; the problems are compound structure and the unqualified interest claim. Ministerial decree under arts. 2-3 not archived."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.1,
+      "detail": "run once by the orchestrator at ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 26
+  }
+}

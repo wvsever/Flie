@@ -1,0 +1,1009 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d69a70e48d7c0e5971ebb463",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w9-d69a-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82",
+  "startedAt": "2026-12-16T02:13:46Z",
+  "completedAt": "2026-12-16T02:17:40Z",
+  "assigned": [
+    "lk-0825683e-1d02-4eb3-a2b6-fff9a9ebe0b0",
+    "lk-1b98cbb2-ca12-4162-acda-0f14be0f3169",
+    "lk-1c7ae15d-e5a6-4496-aa20-e9f6078ea29a",
+    "lk-56ea8a0e-9c28-4456-9e0b-bbd03b207404",
+    "lk-64e32f38-fad2-4c0d-b2af-5f8da725b59a",
+    "lk-c8263887-57f2-4f81-82ee-6de2a588b3b2",
+    "lk-f1c7b67a-1867-4826-a0ee-1caa1d406800",
+    "lk-f6b794cf-a866-45b7-9353-66b28c87f1ad",
+    "lk-fac24a10-fd84-4bfc-83cb-12d07c9df8b1",
+    "lk-fd674bb9-3e6e-43c9-a247-6f9a05231a54"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-0825683e-1d02-4eb3-a2b6-fff9a9ebe0b0",
+      "inputSha256": "b6b08ca2ba396660c4358cc622345a31dbf8a03022dbb1534a038d4303cabcd5",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record bundles independently amendable rules with different triggers: the recognition threshold (RD art. 2, last amended 2000), the class ceilings per contract (art. 3 §2, amended 2024), the cap on total simultaneous works at award with the joint-venture share rule (art. 3 §3), the required class matching the bid (art. 3 §4) and lower-class coverage (art. 3 §5).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e4", "e6", "e9", "e12", "e13"],
+          "proposedCorrection": "Split into (a) the recognition threshold of art. 2, (b) the class ceilings and required class (art. 3 §§1-2, 4-5) and (c) the simultaneous-works cap of art. 3 §3 including the joint-venture share rule; keep this record as SPLIT with successor edges.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/0",
+          "explanation": "The condition says recognition is required above EUR 75,000/50,000, but art. 3 of the Act of 20 March 1991 (the provision art. 2 of the decree implements) lets a contractor alternatively prove it meets the conditions (art. 3, 2°, with the Regional Government decision of art. 6), treats registration on an official list of another member state as recognition (art. 5), lets temporary associations rely on one member's recognition and gives two members of the same class the next higher class (art. 11), and allows derogations for subsidised works (art. 21). Exceptions is empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "State that above the threshold the contractor must be recognised or have proved the conditions (Act art. 3), and add the art. 5, art. 11 and art. 21 qualifications as exceptions or as linked records; state that the threshold is the estimated value of the contract (Act art. 3) while the class follows the bid amount to be approved (RD art. 3 §4).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor names only public works contracts; under art. 2 of the Act the regime also covers works concessions, defence and security contracts and works subsidised for at least 25% by public bodies.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the art. 2 scope in the actor or a condition."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-331f03d8dcb6e68a068f26e2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00afadbcf2d9573eaca4c209",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1988f30e799199b367448bff",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2199aa6097834e650b951ec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c00951969349a16f17e7f6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36b57e2f94c4abc5d1212219",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-328b055768ac116ca7d63218",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85ea68078574425bbafe21d2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amendments to the royal decree of 26 September 1991 after 26 April 2024 and regional implementing rules (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b6b08ca2ba396660c4358cc622345a31dbf8a03022dbb1534a038d4303cabcd5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies bidding for public works or works subsidised by at least 25% need recognition above the royal-decree threshold (Act of 20 March 1991, arts. 2-3).",
+        "blind": true
+      },
+      "notes": "Amounts in arts. 2-3 match the archived text (2024 amendment for class amounts). Compound record and the art. 3 alternative route of the Act is missing."
+    },
+    {
+      "propositionId": "lk-1b98cbb2-ca12-4162-acda-0f14be0f3169",
+      "inputSha256": "fc648c1b01ff0ce6816e60eabee140ae474403afb71786785ece8d021be299f2",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record covers the permission and minimum deposit (art. 1), place and type of deposit (art. 2), the top-up duty of the depositor (art. 3), the deed procedure (arts. 4-5), the scope exclusion (art. 7) and, from a different instrument and contract type, the Breyne royal decree art. 3 list of forms. These have different actors (contractor, Minister, Office, Breyne seller or contractor) and triggers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e9", "e10", "e12"],
+          "proposedCorrection": "Split into: permission and deposit conditions (arts. 1-2, 7); top-up duty (art. 3); assignment by deed (arts. 4-5); and keep the Breyne art. 3 forms in a separate Breyne record that links here.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/timing/0",
+          "explanation": "The claims state the 1937 regime in the present tense ('may ... lodge ... in public funds'). Binding text in force, the royal decree of 4 May 2020, art. 1 (archived), says the Office accepts only amounts in euro and accepts securities only for consignments in securities imposed by law and for joint securities; a voluntary global deposit in public funds is not among them, and art. 30 of the Act of 11 July 2018 keeps orders under royal decree no. 150 only in so far as they do not conflict with the Act. The record raises this only in limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e20", "e21"],
+          "proposedCorrection": "Bring the royal decree of 4 May 2020, art. 1, into the claims as a timing or condition item and frame the 1937 rules as historical with current applicability UNKNOWN; do not present the global security as a currently available option.",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f3",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "The minimum of 500,000 francs has no euro conversion; art. 6 management fee and quarterly statement are not claimed.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Keep the franc amount but state that no euro conversion was verified."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8b8036ab7b68bba8070ad1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78828b49887d5a6ae1fe3779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89b0b75e0ddd2891abf04dc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebb96ac5c5359e1571309500",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-826ae96ab9d25aa5cd41b4b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3c0a266343abd6afa6d9b822",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-168b4b9c288fab35914b8126",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-526c7daf9678e161ce01c732",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f819cf696e0ff283be2e6c38",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-724a1bf60705991c46c92fdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-262cbfc2fab9e81edf76a41a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-06cedb3442666e61e1f6fd53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e1dd38d35ed66edd614b3662",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f7debcc4314a2cdfe777b171",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a57efface76bf43c406567c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5357f5f273f1ed150a3a9e2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-13fcade8acad9fdee905eee0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9457acfa69adee083032e723",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffca22e0c15409f9dae53e02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d063a65b31413a55334accb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b1feb04a2e069a7a8e00d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db899ad4c36b827fe0646db1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19397f7c7aa60d6ee3720b73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1d14c5532c4f22a0ea69cfc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree no. 257 of 12 March 1936 (management fee; not archived)",
+        "Ministerial decree setting documents and data for consignments under the royal decree of 4 May 2020 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "fc648c1b01ff0ce6816e60eabee140ae474403afb71786785ece8d021be299f2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "The decree concerns securities of contractors of public works, and the Breyne royal decree names it as a form of the Breyne security lodged by building contractors.",
+        "blind": true
+      },
+      "notes": "Quotes and the arts. 26/30/31 timing are correct. Omnibus summary of a whole decree joined with a Breyne rule; current force doubtful against the royal decree of 4 May 2020, art. 1."
+    },
+    {
+      "propositionId": "lk-1c7ae15d-e5a6-4496-aa20-e9f6078ea29a",
+      "inputSha256": "67d4245c58ea1276750c0fc4439f6a3bc567fd3e997cddc9b2505cf42b93851d",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "A definition record also carries an obligation of legal persons and professionals (art. 6, compulsory electronic application), the Office's refusal grounds (art. 11), the receipt as title (art. 12) and transitional and commencement rules (arts. 26, 30, 31). Different actors and independently amendable provisions; art. 6 is announced as amended by the Act of 5 July 2022.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6", "e8", "e9", "e11"],
+          "proposedCorrection": "Keep the definition and the Office's exclusive role (arts. 2-4) here; move the electronic-application duty (arts. 6-7), the refusal grounds and receipt (arts. 11-12) and the commencement and art. 30 transition to separate records.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "The claim that use of the electronic application is compulsory for legal persons omits art. 7 §1, third paragraph: natural and legal persons established abroad are exempted on authorisation when they show they lack the means (and natural persons without means file on paper). The exception is only mentioned in limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add the art. 7 §1 exemptions to the exceptions of the electronic-application claim.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The Justel header notes arts. 6-9 are amended by the Act of 5 July 2022, arts. 47-49 (in force 1 January 2025), but the consolidated text shows no marks; the amending act is not archived. The limitation says so, but the title states art. 6 as current.",
+          "resolution": "OPEN",
+          "missingSource": "Act of 5 July 2022, arts. 47-49",
+          "proposedCorrection": "Mark the art. 6 claim as limited to the archived wording until the amending act is read."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-901eff2d04ef0ab75e43371b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b6b5902ac6a23ffc8b49a1e6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1eab5f609f98d9523fed48d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7024cb37cdfd8330dec47007",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af677fd2f0d4e39082b1f885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d93a43e4e645f3ac39608c1a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ff2e0daa43fa2535efeb9725",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3261628e25949354857b6a51",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cba5e85b551af5b254506f79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b9e30be990166559ed58b217",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a03325d508cc6fceff94fbeb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9457acfa69adee083032e723",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffca22e0c15409f9dae53e02",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0d063a65b31413a55334accb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4b1feb04a2e069a7a8e00d1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-db899ad4c36b827fe0646db1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-19397f7c7aa60d6ee3720b73",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b1d14c5532c4f22a0ea69cfc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Act of 5 July 2022, arts. 47-49 amending arts. 6-9 of the Act of 11 July 2018 (not archived)",
+        "Implementing royal decrees on access to the electronic application and data per type of consignment"
+      ],
+      "attestation": {
+        "propositionSha256": "67d4245c58ea1276750c0fc4439f6a3bc567fd3e997cddc9b2505cf42b93851d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies lodge securities (public procurement, Breyne) with the Deposit and Consignment Office and as legal persons fall under its electronic-application duty.",
+        "blind": true
+      },
+      "notes": "Definition, organisation, electronic-application obligation, refusal grounds, receipt and entry into force in one record; quotes match."
+    },
+    {
+      "propositionId": "lk-56ea8a0e-9c28-4456-9e0b-bbd03b207404",
+      "inputSha256": "d4b9722b56d33db389ee2c7d2fb242674ce697069425f44bac02f46f298c5f85",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "Two distinct procedures with different actors and triggers are joined: the contractor's application for recognition and the certificate (Act art. 8, RD art. 6), and the client's prior request to the Regional Government before concluding a contract with a non-recognised contractor relying on proof or a foreign list (Act art. 6).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e4", "e5", "e6"],
+          "proposedCorrection": "Split into the recognition application and certificate record (contractor) and the art. 6 prior decision record (client and contracting authority), each with its own hearing rule.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Timing is empty although RD art. 6 §4 gives the applicant one month after receiving a negative advice to ask the Commission for review by registered letter; the hearing right is placed under exceptions although it is a procedural safeguard, not an exception.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add the one-month review period of RD art. 6 §4 to timing and move the hearing right to conditions or a separate procedural claim."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-508af4e2c83fa81282679c38",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5ac96d144eae27292c05ad57",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92598d9f750e21c66ac1dd3e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ff36f887d2defd40a114bf1",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8718c8b43b843c70c353a305",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b0475991d20727321c4f6f28",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c57399be7bde42f5907c3027",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-be7e6fcff6f04f3d601b5f2f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amendments to the Act of 20 March 1991 after 6 October 2017 and regional implementing rules (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "d4b9722b56d33db389ee2c7d2fb242674ce697069425f44bac02f46f298c5f85",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies that bid for public works apply for recognition, and clients of non-recognised bidders use the art. 6 procedure.",
+        "blind": true
+      },
+      "notes": "Quotes match arts. 6 and 8 and RD art. 6. Two actors and procedures combined."
+    },
+    {
+      "propositionId": "lk-64e32f38-fad2-4c0d-b2af-5f8da725b59a",
+      "inputSha256": "58d883f25553396ff77d3eb6aa8a118c38cb19274853b21e00718575063b11f7",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins the Office's return to the entitled person (arts. 19, 21, 24), the optional release of procurement and Breyne securities to the depositor after long periods with the proceedings reservation (art. 19/1 and transitional art. 27/), and forfeiture to the Treasury after thirty years (art. 22). These are separate triggers and consequences, amended by different acts (2021, 2026).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e7", "e9"],
+          "proposedCorrection": "Split into return to the entitled person (arts. 19, 21, 24), release of securities to the depositor (arts. 19/1, 27/) and forfeiture (art. 22 with its exceptions and art. 28).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/conditions/1",
+          "explanation": "Art. 21/1 (inserted 2019) lets the Office, without formality, use any consigned amount it must return to pay undisputed debts of the entitled person collected by FPS Finance or the National Social Security Office. This directly qualifies the return claim for contractors with tax or social debts and is not mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Add art. 21/1 as an exception to the return claim (limited to the undisputed part of the debt).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "Art. 22 exceptions (5 and 10 years), the suspension while the law prevents a valid request, and art. 28 (immediate forfeiture of amounts of at most EUR 20 without movement for 5 years) are not stated.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the art. 22 exceptions and art. 28 in the forfeiture successor."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-38afac79ec8a188cade12ffb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-43cf1e312056793a53e03131",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86cf8d643e4f223bf2038f88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-afc1715419f378e768aa0903",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8df5c90c1bcb7e0fbaf4020e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f377ba21c83c4194b241162",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c38fd3d4fe4531ea05577dc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f7a70198843e869c90738a6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d1d15eddbf319389730bf564",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdac8e45feadb4a34cddc9d8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e72ecb5950a39a9f53c4f974",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffca22e0c15409f9dae53e02",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d063a65b31413a55334accb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b00bce8af92556fc6b7f1845",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 14 January 2013 on general execution rules of public procurement (not read for this record)",
+        "Ministerial decree on documents required for release (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "58d883f25553396ff77d3eb6aa8a118c38cb19274853b21e00718575063b11f7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies recover public procurement and Breyne securities lodged with the Office under these provisions.",
+        "blind": true
+      },
+      "notes": "Art. 19/1 periods, art. 27/ transition and art. 22 as amended 2026 are quoted correctly. Compound record; art. 21/1 set-off omitted."
+    },
+    {
+      "propositionId": "lk-c8263887-57f2-4f81-82ee-6de2a588b3b2",
+      "inputSha256": "93c3ff608c83a3d426524118f6fd16bcbd15d00b819fb87858713f58a8f8e2b0",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins a Breyne rule (forms of the Breyne security, RD 21 October 1971 art. 3, seller or contractor in housing) with the joint-security regime of the RD of 14 March 2002 for public procurement contractors (surety eligibility, EUR 20,000 deposit, per-award undertaking, call on default) and the repeal of the 1926 decree. The record itself says the link between the two was not established.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e11", "e13", "e15"],
+          "proposedCorrection": "Split into (a) the Breyne forms of security, stating that the 1926 decree it names was repealed on 29 March 2002 and that acceptance of each form today is unknown, and (b) the 2002 joint-security regime (arts. 1, 3-4, 6, 9, with arts. 5, 7, 8 and 10 limits).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/exceptions/0",
+          "explanation": "The call on the surety after a contractor's default (art. 9) is a consequence, not an exception, and its reference to the 1996 general execution rules is outdated.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Move art. 9 to the action or a consequence claim and keep the outdated cross-reference in limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b8b8036ab7b68bba8070ad1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-78828b49887d5a6ae1fe3779",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89b0b75e0ddd2891abf04dc4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4f376e94d5239dd457059afd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ef8ce040df985a7060421d6d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c8e494c869d9c91fe726559",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-01637a2b30c60dc778baac26",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3198623a7ae13cdbbff6063d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-26570580fdbecdf0af63e93d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-747a9dd608183576f50a618c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8af1f61bccd5bea68dadc107",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e6331694083f2f92cea3389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-645638aa4e242d27c042e07b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-472b41e649e609aa57cd8c92",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-230beb85fad1130a631a35db",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b68dc8b9b851f542a4fc6a73",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d5bdd4a8955d07901b1803d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b33917e6e07e6641c1e626c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-977ac84e1ee46370d7203109",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca4863d060c49935bae111e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2d85dc4d879009a1ceb5ca67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6eb000c89af3f31160151af7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c12a4760b670d8cbb3d5e9fd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Royal decree of 14 January 2013 on general execution rules of public procurement (replacing the 1996 rules cited in art. 9)"
+      ],
+      "attestation": {
+        "propositionSha256": "93c3ff608c83a3d426524118f6fd16bcbd15d00b819fb87858713f58a8f8e2b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies lodge Breyne and public procurement securities and may use joint sureties under the 2002 decree.",
+        "blind": true
+      },
+      "notes": "Quotes match the 2002 decree and Breyne RD art. 3. Two instruments and several rules in one record."
+    },
+    {
+      "propositionId": "lk-f1c7b67a-1867-4826-a0ee-1caa1d406800",
+      "inputSha256": "9bc2c50ecae3e6769c4588b26f769be5eb81a73d34472bac51b63b8ed24d5362",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The contractor's notification duty (art. 17), the revision regime carried out on the initiative of the Regional Government or the Commission (art. 18) and the sanctions and suspension after sixty days (art. 19 §§1-2) are separate rules with different actors and triggers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4", "e9", "e10"],
+          "proposedCorrection": "Keep the art. 17 notification duty with its art. 19 §1, 2°, c) consequence here; move the art. 18 revision regime (including §2 general revision and §4 optional revision) and the art. 19 §2 suspension to separate records.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "'Undergo individual revision' is phrased as a contractor action, but art. 18 §3 revisions are carried out by or on the initiative of the Regional Government or the Commission; the sanction claim is put under quantities.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Name the authority as actor for revision and move the sanction to a consequence or condition claim."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e8b179822e4c58f3ee699c53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35eec8f38204b4f4c7daaa4b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8b1d2bd779466d385ff8a88",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-67fa96584fcc4d0d570a0340",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa4f6fa2964eeafbefa50fe0",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amendments to the Act of 20 March 1991 after 6 October 2017 and regional implementing rules (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "9bc2c50ecae3e6769c4588b26f769be5eb81a73d34472bac51b63b8ed24d5362",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Recognised Belgian construction contractors carry the art. 17 notification duty and are subject to revision.",
+        "blind": true
+      },
+      "notes": "Quotes match arts. 17-19. Notification duty, revision regime and sanctions combined; revision is not a contractor duty."
+    },
+    {
+      "propositionId": "lk-f6b794cf-a866-45b7-9353-66b28c87f1ad",
+      "inputSha256": "54cbceac51397ad619dccec2d2338893257ba6eca4895917fc1fddee0b20bf5f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Book 7 enters into force on 1 September 2027 (Act of 22 July 2026, art. 50; published 23 September 2026) and applies only to legal acts and facts after that date (art. 49). Timing is empty and the title and action state the rule as a current obligation; the commencement is only in limitations. Until then and for earlier contracts the archived old Civil Code art. 1649ter §7 carries a substantially equivalent rule.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add timing: applies to contracts concluded from 1 September 2027 (arts. 49-50); link or note old Civil Code art. 1649ter §7 for contracts before that date.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor is circular ('in the scope of article 7.2.42'). Art. 7.2.39 limits the section to consumer sales of consumer goods, pets and digital products (including goods to be manufactured) during the warranty periods of art. 7.2.50; works contracts are not named.",
+          "resolution": "OPEN",
+          "proposedCorrection": "State the art. 7.2.39 scope as a condition."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c828c2b1535ab4194a1e0fea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da7fc77a3b434ca983db4573",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cb9be3cbb3472dff2c998ac4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "54cbceac51397ad619dccec2d2338893257ba6eca4895917fc1fddee0b20bf5f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_CHECKED",
+        "applicabilityBasis": "Whether a construction company's contracts fall within the consumer sales section (art. 7.2.39, including goods to be manufactured) was not determined.",
+        "blind": true
+      },
+      "notes": "Wording matches art. 7.2.42 §3 in the Act and consolidated Book 7. Same rule today in old Civil Code art. 1649ter §7."
+    },
+    {
+      "propositionId": "lk-fac24a10-fd84-4bfc-83cb-12d07c9df8b1",
+      "inputSha256": "03225f39081d15c3062990f9365538bc983fa598c10341c3771ab55dc1db1105",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MAJOR",
+          "path": "/timing",
+          "explanation": "Book 7 enters into force on 1 September 2027 (Act of 22 July 2026, art. 50) and applies only to legal acts and facts after that date (art. 49); timing is empty and the record does not state either date, only a generic instruction to check commencement. A settlement concluded today is governed by the old Civil Code.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add timing: applies to settlements concluded from 1 September 2027 (Act of 22 July 2026, arts. 49-50).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "MODALITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 7.7.13 is a rule on the legal effect of a settlement (it cannot be annulled for error of law or by notification), not a prohibition addressed to the parties.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Rephrase the action as the legal consequence and consider kind other than prohibition."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3635a8aa6de4969170f090ab",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e7256d8f351ad417f7d25859",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4500c3a2c4dc928fe15e3a43",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "03225f39081d15c3062990f9365538bc983fa598c10341c3771ab55dc1db1105",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies settle disputes with clients, subcontractors and workers by settlement agreements governed by Book 7 from its entry into force.",
+        "blind": true
+      },
+      "notes": "Wording matches art. 7.7.13 in the Act and consolidated Book 7."
+    },
+    {
+      "propositionId": "lk-fd674bb9-3e6e-43c9-a247-6f9a05231a54",
+      "inputSha256": "4e9f8a377e7af69dcace9ffb2879826eb3fd6601fd411fcd1eaa6d4262baee38",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title says recognition requires all seven conditions of art. 4 §1, but art. 8 §2 grants recognition in the lowest class on proof of art. 4 §1, 1°-4° and 7° only (not technical or financial capacity), art. 4 §3 allows exemptions of public-law persons and art. 10 provides provisional recognition for activities carried out for less than five years.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e7"],
+          "proposedCorrection": "Say that recognition in general requires the art. 4 §1 conditions, except the lowest class (art. 8 §2: 1°-4° and 7°), and note art. 4 §3 and art. 10.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Cross-referenced exceptions to the art. 3 requirement are missing: registration on an official list of another member state counts as recognition (art. 5); a contract with a non-recognised contractor relying on proof may only be concluded after a Regional Government decision at the client's request (art. 6); temporary associations need only one recognised member and two members of the same class qualify for the next class (art. 11); derogations for works subsidised at least 25% (art. 21). The only listed exception (below-threshold duties) is a separate obligation, not an exception.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e5", "e6"],
+          "proposedCorrection": "Add arts. 5, 6, 11 and 21 as exceptions or linked records, and move the below-threshold requirement to a condition or its own record.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f3",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record also restates the recognition conditions of art. 4 §1, which govern obtaining recognition rather than performing a contract; a separate record would be cleaner.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Consider moving the art. 4 §1 conditions to their own record."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0553a9cc573c3bfb6a5e253c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ff164d8074d62e4acf13a10a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-666577e63d7e449bc4c99199",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a571be4ebc1a08e312fe59a7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-74dae1394d56495c60025c54",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f464f2ad8c2e51198b321e2a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9848e371f8f60d5de4451a24",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2199aa6097834e650b951ec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3c00951969349a16f17e7f6b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36b57e2f94c4abc5d1212219",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Amendments to the Act of 20 March 1991 after 6 October 2017 and regional implementing rules (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "4e9f8a377e7af69dcace9ffb2879826eb3fd6601fd411fcd1eaa6d4262baee38",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction companies performing public works or concessions within art. 2 of the Act must be recognised or prove the conditions above the threshold.",
+        "blind": true
+      },
+      "notes": "Art. 3 alternatives and art. 4 §1 conditions quoted correctly; the 'all seven conditions' statement and missing exceptions need correction."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.1,
+      "detail": "run once by the orchestrator at ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}

@@ -1,0 +1,465 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-e48ef5f7be6fc3268bebefcd",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w9-e48e-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82",
+  "startedAt": "2026-12-16T02:13:46Z",
+  "completedAt": "2026-12-16T02:15:32Z",
+  "assigned": [
+    "lk-96596f77-cab3-4f66-918a-24cd6e878d7d",
+    "lk-9c5651c0-bf66-477b-8b48-c118ba14b9be",
+    "lk-9d4086ee-0c64-492a-bce1-93bc9b313072",
+    "lk-9d771bca-737b-4488-a038-4612b1d13d34",
+    "lk-a28b4d5a-006d-434e-ab09-86e4a0f27966",
+    "lk-a4977b38-06b9-4aa3-8db7-9c2c9548a0d4",
+    "lk-a665119a-eb45-4fd8-86c7-b68edb0c9549",
+    "lk-a8b6402d-7fb7-43ce-b0fc-dd814429fb2f",
+    "lk-ab3dc56e-61f3-4f34-959e-00bbac23554c",
+    "lk-acb32f43-b7ac-4794-8e92-a2475ab1a0aa"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-96596f77-cab3-4f66-918a-24cd6e878d7d",
+      "inputSha256": "22c6d31a5ad2802880796630b0f49663542bafb80ab67dfc3bf43b8e87cb5420",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/0/text",
+          "explanation": "Art. 7.2.44 para. 2 second subparagraph is triggered by the consumer not installing within a reasonable time and requires that the undertaking informed the consumer of availability and consequences; the text says nothing about the notice being 'timely' and the exception text omits the reasonable-time trigger.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e7"],
+          "proposedCorrection": "Reword: 'Where the consumer does not install supplied updates within a reasonable time, the undertaking is not liable for a defect resulting solely from that non-installation, provided it informed the consumer of the availability of the update and the consequences of not installing it, and the non- or incorrect installation was not due to shortcomings in the installation instructions supplied.'",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Scope rests on art. 7.2.39 (B2C sale of consumer goods / supply of digital product) and art. 7.2.40 exclusions, and art. 7.2.41 makes the section mandatory in favour of the consumer; the record names 7.2.40 only as a to-check item and does not state the mandatory status.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that the section applies under art. 7.2.39 to undertaking-to-consumer contracts, with the art. 7.2.40 exclusions for digital products, and is mandatory in favour of the consumer (art. 7.2.41).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb9be3cbb3472dff2c998ac4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-183a071167ff456aafeff449",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4081275645d80e1c3931ac91",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "civil-code-book-7 Belgian Official Gazette authentic publication (only the Justel text is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "22c6d31a5ad2802880796630b0f49663542bafb80ab67dfc3bf43b8e87cb5420",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 governs contracts a Belgian construction company concludes; the rule applies by its own terms from 1 September 2027 (Act art. 50) subject to the art. 49 transition, and the record bounds that.",
+        "blind": true
+      },
+      "notes": "Justified non-split: para. 1 (latest version) and para. 2 (updates) are cumulative conformity requirements of one article with the same actor and consequence (non-conformity). Negative scenario: B2B supply of a smart device to a company client is outside art. 7.2.39. Consolidated Book 7 text identical to the Act."
+    },
+    {
+      "propositionId": "lk-9c5651c0-bf66-477b-8b48-c118ba14b9be",
+      "inputSha256": "a03b6301e60167be9d3c9a25d69aa85e7416f0eccf553e1865191e0cf68b5cdd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 7.2.2 para. 2 requires the undertaking to be 'tegen een prijs in geld'; the record has no conditions and the action does not state the money-price element or that both building/conversion/demolition and transfer of ownership or real use right of the land/volume are cumulative.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add conditions: (1) undertaking against a price in money; (2) cumulative commitment to build, convert or demolish an immovable structure or an important part of it AND to transfer ownership or a real use right over the land or volume concerned.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5f6d388fc964aef626430d9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-177829e6c9f65c831e94cea7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7cbfe06e3e846334c00eb986",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "civil-code-book-7 Belgian Official Gazette authentic publication (only the Justel text is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "a03b6301e60167be9d3c9a25d69aa85e7416f0eccf553e1865191e0cf68b5cdd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 governs contracts a Belgian construction company concludes; the rule applies by its own terms from 1 September 2027 (Act art. 50) subject to the art. 49 transition, and the record bounds that.",
+        "blind": true
+      },
+      "notes": "Classification correct: para. 2 derogates from para. 1 second subparagraph. Para. 3 (art. 7.4.57 paras. 1-3 still apply) is correctly kept as a limitation. Negative scenario: a contractor building on the client's own land without transferring land rights is not caught by para. 2. Consolidated text identical."
+    },
+    {
+      "propositionId": "lk-9d4086ee-0c64-492a-bce1-93bc9b313072",
+      "inputSha256": "58fc2c8cfde574f1935218b4cf3d9829fd224f4b1855644e5fafa8e397577b8c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "The actor 'parties drafting contracts under article 7.4.57' does not name the scope: art. 7.4.55 (contracts for building, conversion or demolition of an immovable structure or an important part, and related intellectual services) and art. 7.2.2 para. 3 (also when the contract is classified as a sale). Commencement 1 September 2027 (Act art. 50) and art. 49 transition are left as 'verify'.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "State scope via art. 7.4.55 and art. 7.2.2 para. 3, and state entry into force 1 September 2027 with the art. 49 transitional rule (earlier contracts stay under the previous rules unless the parties agree otherwise).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-dc726d5a521de62433b65c05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-089691fc0aea0c77499c8133",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4d1d01b94987a46500031575",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-445062ffc3c241e10f29c820",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "civil-code-book-7 Belgian Official Gazette authentic publication (only the Justel text is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "58fc2c8cfde574f1935218b4cf3d9829fd224f4b1855644e5fafa8e397577b8c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 governs contracts a Belgian construction company concludes; the rule applies by its own terms from 1 September 2027 (Act art. 50) subject to the art. 49 transition, and the record bounds that.",
+        "blind": true
+      },
+      "notes": "Nullity is absolute (para. 3) and covers only para. 1 stability defects; para. 4 leaves other defects to arts. 7.4.15-7.4.19 where limitation clauses remain possible under art. 7.1.1. Consolidated text identical."
+    },
+    {
+      "propositionId": "lk-9d771bca-737b-4488-a038-4612b1d13d34",
+      "inputSha256": "cef199bd8285ff9e98b7a72ebf57db99fbaf362cf258e77c1bf8ca2f055578d0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8e7767971ca860eaa75f01be",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d650147ca612649f87474b0a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a3533433baab0ee5b8417ee",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "civil-code-book-7 Belgian Official Gazette authentic publication (only the Justel text is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "cef199bd8285ff9e98b7a72ebf57db99fbaf362cf258e77c1bf8ca2f055578d0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 governs contracts a Belgian construction company concludes; the rule applies by its own terms from 1 September 2027 (Act art. 50) subject to the art. 49 transition, and the record bounds that.",
+        "blind": true
+      },
+      "notes": "Correct reading of art. 7.2.47; scope art. 7.2.38-7.2.39 (movable tangible consumer goods, B2C), mandatory per art. 7.2.41. Second exception entry is really a modifier, not a derogation, but harmless. Negative scenario: a defect in immovable construction works is not a consumer good. Consolidated text identical."
+    },
+    {
+      "propositionId": "lk-a28b4d5a-006d-434e-ab09-86e4a0f27966",
+      "inputSha256": "e00666f38b452f970c300e7309297033cf2ab87c6400ae804cce7723a9b9d4ec",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6dfbe139200a36c7843d142f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4def72af1db264ee2cc5aad7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-038a1aa9b588d05efe7bf7c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "civil-code-book-7 Belgian Official Gazette authentic publication (only the Justel text is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e00666f38b452f970c300e7309297033cf2ab87c6400ae804cce7723a9b9d4ec",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 governs contracts a Belgian construction company concludes; the rule applies by its own terms from 1 September 2027 (Act art. 50) subject to the art. 49 transition, and the record bounds that.",
+        "blind": true
+      },
+      "notes": "Correct reading of art. 7.4.16; art. 5.225 (archived Book 5) defines attributability by fault or by law/juridical act. Common services rule; suppletive per art. 7.1.1. Negative scenario: stability defects still need the art. 7.4.57 conditions. Consolidated text identical."
+    },
+    {
+      "propositionId": "lk-a4977b38-06b9-4aa3-8db7-9c2c9548a0d4",
+      "inputSha256": "7e1a99d8b22132063b808c61e13761d1668241e3608cf2961e5c095273c10b0b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "'corresponding rule applies to subtenants and permitted occupants' could be read as making the subtenants themselves liable; art. 7.3.25 third subparagraph makes the tenant liable for damage caused by subtenants or persons present with his consent, unless he proves it is not attributable to them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Reword: 'The tenant is also liable for damage caused by subtenants or persons present with his consent, unless he proves it is not attributable to those persons.'",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-04f6c4d7bdb08f208e1dfbb7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-14ef7b23fa1b691013a5aa79",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-884f2560176e243203f16322",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "civil-code-book-7 Belgian Official Gazette authentic publication (only the Justel text is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "7e1a99d8b22132063b808c61e13761d1668241e3608cf2961e5c095273c10b0b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 governs contracts a Belgian construction company concludes; the rule applies by its own terms from 1 September 2027 (Act art. 50) subject to the art. 49 transition, and the record bounds that.",
+        "blind": true
+      },
+      "notes": "Correct; art. 7.3.26 (condition reports) is context. Special lease regimes (regional residential lease decrees, commercial lease law) are not archived and remain unknown, as the limitation says. Consolidated text identical."
+    },
+    {
+      "propositionId": "lk-a665119a-eb45-4fd8-86c7-b68edb0c9549",
+      "inputSha256": "3d8540a07b9eccc1dce2c30bddc0b05cc1f321c2e71a5bef4350e43d32cbee44",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8e0f0bbcb1297717cc1afad2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29a3256a833df122e4f0245d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f61b321a3611268274d15da7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "civil-code-book-7 Belgian Official Gazette authentic publication (only the Justel text is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "3d8540a07b9eccc1dce2c30bddc0b05cc1f321c2e71a5bef4350e43d32cbee44",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 governs contracts a Belgian construction company concludes; the rule applies by its own terms from 1 September 2027 (Act art. 50) subject to the art. 49 transition, and the record bounds that.",
+        "blind": true
+      },
+      "notes": "Correct reading of art. 7.3.21 para. 2. Negative scenario: non-removable alterations or works not conforming to the destination need prior consent. Special lease regimes not archived. Consolidated text identical."
+    },
+    {
+      "propositionId": "lk-a8b6402d-7fb7-43ce-b0fc-dd814429fb2f",
+      "inputSha256": "b20fa47a616d63fad64562058bd9e0b0b4493c896a7e7f71605f576c6156e298",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-de21ae5a6127e9c4adda3908",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-38eb8c07c6340eeb959c845b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4ef221d7fa5d0584697d7bb8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "civil-code-book-7 Belgian Official Gazette authentic publication (only the Justel text is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b20fa47a616d63fad64562058bd9e0b0b4493c896a7e7f71605f576c6156e298",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 governs contracts a Belgian construction company concludes; the rule applies by its own terms from 1 September 2027 (Act art. 50) subject to the art. 49 transition, and the record bounds that.",
+        "blind": true
+      },
+      "notes": "Correct reading of art. 7.2.12: ten-year public-order maximum, longer clauses reduced. Low construction relevance but correct. Consolidated text identical."
+    },
+    {
+      "propositionId": "lk-ab3dc56e-61f3-4f34-959e-00bbac23554c",
+      "inputSha256": "48073b21ddd6461202bf2633113521938b17250f25c677e76975b90d17339098",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/kind",
+          "explanation": "Kind 'definition' does not fit: apart from para. 1 the record states a presumption and liability and direct-action rules. Non-split is justified because the branches (authorised vs unauthorised substitution) are one rule of one article.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Change kind to a liability/rule kind (e.g. obligation) or retitle; keep as one record.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a26caba63ac8eab90ee72f47",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb843b9262b79bcff78307e1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a41b11d217275d2866a204c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "civil-code-book-7 Belgian Official Gazette authentic publication (only the Justel text is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "48073b21ddd6461202bf2633113521938b17250f25c677e76975b90d17339098",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 governs contracts a Belgian construction company concludes; the rule applies by its own terms from 1 September 2027 (Act art. 50) subject to the art. 49 transition, and the record bounds that.",
+        "blind": true
+      },
+      "notes": "Correct reading of art. 7.4.35 paras. 2-4; mandate is a service contract mainly for juridical acts (art. 7.4.2), so ordinary construction subcontracting is not caught, as the limitation says. Consolidated text identical."
+    },
+    {
+      "propositionId": "lk-acb32f43-b7ac-4794-8e92-a2475ab1a0aa",
+      "inputSha256": "610ee178c00be861d3aa40a2404abd6905977a8ddd1127bcd5bfc6b6b9f88527",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0ec8da12895d9d47f4cbf242",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9ab62a1860494ee6c56f1592",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-54efeba1c354007236433ed4",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "civil-code-book-7 Belgian Official Gazette authentic publication (only the Justel text is archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "610ee178c00be861d3aa40a2404abd6905977a8ddd1127bcd5bfc6b6b9f88527",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Book 7 governs contracts a Belgian construction company concludes; the rule applies by its own terms from 1 September 2027 (Act art. 50) subject to the art. 49 transition, and the record bounds that.",
+        "blind": true
+      },
+      "notes": "Correct reading of art. 7.4.23 (alternative grounds, OR). Relevant to contractors holding client goods or keys. Suppletive per art. 7.1.1. Consolidated text identical."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.1,
+      "detail": "run once by the orchestrator at ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.5,
+      "detail": "run once by the orchestrator at ffdcbfba28d0c9475ae6a0fd7e2fd7c300b0dc82 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 24
+  }
+}
