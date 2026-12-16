@@ -1,0 +1,503 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8aabdf49b53481d5791803dd",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w17-8aab-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "54ba1fb8540020549be7c212be58b4f8b5452775",
+  "startedAt": "2026-12-16T15:23:38Z",
+  "completedAt": "2026-12-16T15:25:48Z",
+  "assigned": [
+    "lk-93375dd9-98cd-4a92-bb03-07c9949b12ba",
+    "lk-95361508-c4d5-4fef-b39f-4655f36c9f81",
+    "lk-9609c0b7-a12c-4506-ab67-a2801deaeb8c",
+    "lk-9f4c4d5c-54a0-4959-84b5-420f9347efc6",
+    "lk-a2ee6cd9-ef90-4c89-b081-101da5d701d1",
+    "lk-a5f67aec-a297-4b74-adc9-d6d73a2b6e79",
+    "lk-a6a7c726-645c-43cf-9634-cce1de659fbb",
+    "lk-a9bf7ebf-34f8-4aa7-882b-53c5e3e63098",
+    "lk-aeef87c6-9105-4fc2-badc-16385da2126c",
+    "lk-b374a34a-3ba2-4bf5-a129-8ead02d482bb"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-93375dd9-98cd-4a92-bb03-07c9949b12ba",
+      "inputSha256": "ff8b200699547f50b4f8cdae5394a27a7c3ecd808fad6bc07e127210e8410b90",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 30bis last paragraph: where there is no association of co-owners, the investigation is carried out at the initiative and cost of the co-owners. The actor omits this fallback.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add the fallback actor (the co-owners, absent an association) with a quote of the last paragraph.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7c94da8cc001eb7a90ac2eec",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6b82063272e8429464dca946",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1cc6f670adecf049a59f2ce5",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ff8b200699547f50b4f8cdae5394a27a7c3ecd808fad6bc07e127210e8410b90",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty rests on an association of co-owners (or co-owners) and its 31 December 2014 deadline has passed; a construction company is not the actor in that capacity.",
+        "blind": true
+      },
+      "notes": "Art. 30bis version 1451111 (2022-07-18) is the only and current version; no future version archived. Quotes verbatim. Historical deadline correctly marked."
+    },
+    {
+      "propositionId": "lk-95361508-c4d5-4fef-b39f-4655f36c9f81",
+      "inputSha256": "8145e00eaec5cd3d4d7c658fae8c8a659766866cd3d547b5480b26e69840eda7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The 'competent authority' is OVAM in the Art. 75 cases (municipal land, first-class installation, land under descriptive investigation or remediation) and otherwise the mayor; the record does not say who it is.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the condition or limitations that the competent authority is determined by Art. 75 (OVAM or the mayor).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e95a4a25319ada1890b16299",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e0a77223d209270043cc2432",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b6421d5d19ae8d5e916cc4c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a7970108f56a8bf428849ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fc73c9266de8d92c73dd1553",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c870695c216e9a8f05b3be6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8145e00eaec5cd3d4d7c658fae8c8a659766866cd3d547b5480b26e69840eda7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a permit-or-notification-bound activity on, or using, land where a soil damage incident occurs is the Art. 80 responsible person.",
+        "blind": true
+      },
+      "notes": "Arts. 76 (1248621), 80 (1256774) and 4 (1329939) are current; no future versions. 180-day outer limit, 'onverwijld', cascade operator/user/owner and Art. 4 §1 counting correctly read. Arts. 77-79, 81 checked as context; enforcement via DABM Title XVI (Art. 172), no fine claimed."
+    },
+    {
+      "propositionId": "lk-9609c0b7-a12c-4506-ab67-a2801deaeb8c",
+      "inputSha256": "312ed122f334f29b970ef81e0364a28cc652d5b6bde75357d91ef1ad0bb46e89",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action summarises the remaining obligations only as 'remaining statutory obligations'; Art. 102bis §1 also requires an inventory of risk land sent to OVAM within one year of the merger, descriptive investigation/remediation within OVAM-set terms, and §2 extends the regime to transfers between OCMWs of the merged municipalities.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3"],
+          "proposedCorrection": "Name the one-year inventory duty and the §2 OCMW extension in limitations (or as separate linked records); keep the three-year exploratory-investigation deadline.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a31db5d01b7746f20ac2ad78",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Flemish Local Government Decree of 22 December 2017, part 2 title 8 (merger procedure) not read"
+      ],
+      "attestation": {
+        "propositionSha256": "312ed122f334f29b970ef81e0364a28cc652d5b6bde75357d91ef1ad0bb46e89",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The exception and its follow-up duties concern only risk land transferred to a new municipality (or OCMW) in a statutory municipal merger, not a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 102bis version 1510478 (2024-07-20) current; no future version. Exception and its compensating duty kept together is acceptable as one regime for one actor."
+    },
+    {
+      "propositionId": "lk-9f4c4d5c-54a0-4959-84b5-420f9347efc6",
+      "inputSha256": "30ff2fdbf8821601a881e1baefac123f4b47b2e69dd4abdabd4e2173d90378d9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The empowerment has been used: VLAREBO Art. 145 (transfer of an Art. 105/110 exemption to the acquirer on three cumulative conditions) and Art. 146 (lapse of a transferred exemption) implement Art. 107. The record does not point to them.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation or reference to VLAREBO Arts. 145-146 as implementing measures (separate records), without stating their content here as decree law.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-aefb6bd43d8fda833c42ed90",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-657fedf252e783660f96e75e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca3d0aa2bc6ff3dc3c984d42",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "30ff2fdbf8821601a881e1baefac123f4b47b2e69dd4abdabd4e2173d90378d9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "An empowerment of the Flemish Government; it creates no duty for a construction company by itself.",
+        "blind": true
+      },
+      "notes": "Art. 107 version 1124467 (2009-02-14) current; no future version. Modality 'kan' correctly rendered as may."
+    },
+    {
+      "propositionId": "lk-a2ee6cd9-ef90-4c89-b081-101da5d701d1",
+      "inputSha256": "ff9f49a6f19f69fd30a10773b2e76cbdcce823dfb5335176b6cce602284a2c7f",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Soil Decree Art. 57 version 1505128 (start 2026-12-06, archived under future versions though its date has passed) applies Art. 47bis §§1-3 (first to fifth paragraph) to the limited remediation project, where a decision requiring a project-MER makes that project inadmissible (not incomplete). The record is correct for the full remediation project but should say the limited project differs.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a limitation that for a limited remediation project Art. 57 (from 6 December 2026) applies, with inadmissibility as the consequence; and that the applicant is affected, OVAM is the actor.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3e1e67f8a595e9e6ed4652cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f94e5b10442cf446831f0690",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c755b3cabfb0f7fb15bca131",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ff9f49a6f19f69fd30a10773b2e76cbdcce823dfb5335176b6cce602284a2c7f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company commissioning a soil remediation project on its land or project site is affected by the screening decision and its incompleteness consequence.",
+        "blind": true
+      },
+      "notes": "Art. 47bis version 1535204 (2025-12-01) current. 'ter beschikking gesteld van het publiek' read as made available to the public; reasons requirements (paras 2-3) are context."
+    },
+    {
+      "propositionId": "lk-a5f67aec-a297-4b74-adc9-d6d73a2b6e79",
+      "inputSha256": "7938c97c1a9a8e851203df1c18879c77b8e19329f2380f175ff3c9fe0767b9bb",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8881315440d742f4bfe95c7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6a9228aef82a386affbb111",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b8e210b7f4525e4e4c4908b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [
+        "Cooperation agreement of 25 July 2018 (tank stations and heating-oil tanks), title III, not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "7938c97c1a9a8e851203df1c18879c77b8e19329f2380f175ff3c9fe0767b9bb",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company transferring risk land with heating-oil tank contamination accepted by the Fund is relieved of Arts. 104-115 for that contamination only.",
+        "blind": true
+      },
+      "notes": "Art. 82undecies version 1368950 (2019-04-07) current; future placeholder versions of Arts. 108, 112, 115 (start 3000-01-01) stay unknown and do not change this. Exception limited to Arts. 104-115; Art. 102 exploratory investigation still applies, consistent with the record."
+    },
+    {
+      "propositionId": "lk-a6a7c726-645c-43cf-9634-cce1de659fbb",
+      "inputSha256": "1ce3448306ecb88aaed5bd5cf90118ca1effa5d0e0f5151d9308815a057d5d4f",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EVIDENCE",
+          "severity": "MAJOR",
+          "path": "/action",
+          "explanation": "The action's operative claim, that OVAM may exempt the transfer of risk land forming part of a site from the investigation duty in Arts. 29, 30 and 102 §1, is in the second paragraph of Art. 145, which no evidence item quotes. The only quote (e1) is the first paragraph on non-suspension, so the exception the title and kind describe is unsupported by cited evidence.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add e2 quoting 'Voor de overdracht van de risicogronden die van de site deel uitmaken, kan de OVAM vrijstelling verlenen van de onderzoeksplicht, vermeld in artikel 29, 30 en 102, § 1.' and bind the action to it.",
+          "rootCause": "EXTRACTION"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The record joins two independent rules: the site chapter has no suspensive effect unless OVAM decides otherwise (para 1), and OVAM's discretionary exemption power for transfers of site risk land (para 2).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Limit the record to the exemption power (para 2) and move the non-suspension rule to limitations or a separate record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-292473e84b99ea6b00d6bbdc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d6126be75542f236d9435a1b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8e87edcaca29d0bd705325a2",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "1ce3448306ecb88aaed5bd5cf90118ca1effa5d0e0f5151d9308815a057d5d4f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company transferring risk land inside an OVAM-designated site may receive this discretionary exemption.",
+        "blind": true
+      },
+      "notes": "Art. 145 version 1248672 (2015-01-01) current. Exemption is discretionary ('kan'), not automatic; neighbouring Art. 144 ends 2999-12-31 with a placeholder future version (3000-01-01) that stays unknown."
+    },
+    {
+      "propositionId": "lk-a9bf7ebf-34f8-4aa7-882b-53c5e3e63098",
+      "inputSha256": "566cf0db59671ebbb9e866c2489e4036108b5228291671a24f804f8f5bc90571",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-7e9c803f27d5726fe378b9f5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b3e0cb660bbb4244bdd9bebc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86b8a28778da001d4911a19b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "566cf0db59671ebbb9e866c2489e4036108b5228291671a24f804f8f5bc90571",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A discretionary power of OVAM; a construction company is affected only indirectly as owner of land remediated ex officio.",
+        "blind": true
+      },
+      "notes": "Art. 157 version 1505153 (2024-06-22) current; no future version. Action reflects the first sentence accurately; partial-exemption, prior summons of the causer, extra-cost pre-financing and lapse of exemptions on non-compliance with an Art. 171 order are further rules in the same article not asserted here."
+    },
+    {
+      "propositionId": "lk-aeef87c6-9105-4fc2-badc-16385da2126c",
+      "inputSha256": "757bc0044a7a21ba2044475b1d1d0d07380c9bfa0eb0f6c6b18f6f51a77254be",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "Art. 47bis §1 is a conflict rule (Soil Decree provisions govern instead of DABM Art. 4.3.6); it does not impose anything on the person preparing the project. Also Art. 57 (version from 6 December 2026) applies §1 correspondingly to limited remediation projects.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Describe the actor as the soil remediation project procedure (OVAM/project initiator) and note the Art. 57 extension to limited projects in limitations.",
+          "rootCause": "OTHER"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9609ae75e2d9cce960765652",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-671db25c4b4906867304aacf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3e1e67f8a595e9e6ed4652cf",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "757bc0044a7a21ba2044475b1d1d0d07380c9bfa0eb0f6c6b18f6f51a77254be",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company commissioning a remediation project including screening-bound activities follows the Soil Decree screening procedure.",
+        "blind": true
+      },
+      "notes": "Art. 47bis version 1535204 current; DABM Arts. 4.3.3 and 4.3.6 cited but not re-verified for this record."
+    },
+    {
+      "propositionId": "lk-b374a34a-3ba2-4bf5-a129-8ead02d482bb",
+      "inputSha256": "50a95f3a219e9ece137318178fae17f0bc879f69f89f4c91b6a2da928eb170d7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-b01a9a10a624bb0e26a21a06",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3e1411dcfa159f0f3fa3787e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4fdadd023277946bea214c77",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {},
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "50a95f3a219e9ece137318178fae17f0bc879f69f89f4c91b6a2da928eb170d7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company carrying out soil remediation works must do so under the conditions OVAM sets in the conformity certificate.",
+        "blind": true
+      },
+      "notes": "Art. 52 version 1319824 (2017-07-07) current; no future version. Derogation correctly bounded (individual case, reasoned request, both conditions cumulative). Art. 59 correspondence noted, not asserted."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 14.0,
+      "detail": "run once by the orchestrator at 54ba1fb8540020549be7c212be58b4f8b5452775 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at 54ba1fb8540020549be7c212be58b4f8b5452775 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 22
+  }
+}

@@ -1,0 +1,559 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-8653bd880ca116a79cc3203c",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w17-8653-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "54ba1fb8540020549be7c212be58b4f8b5452775",
+  "startedAt": "2026-12-16T15:23:37Z",
+  "completedAt": "2026-12-16T15:26:06Z",
+  "assigned": [
+    "lk-6475a303-f2db-416e-9f2a-b31601655d25",
+    "lk-68560b7a-ee04-474c-8c26-c877d10d2a05",
+    "lk-69294932-5eaf-4ad2-b546-d8161edcc3d7",
+    "lk-69ea22ff-f212-41b0-9474-57b4fab7af36",
+    "lk-70c000e7-6727-4f6f-968e-948fd56dbe03",
+    "lk-72091937-3ef4-45f1-9fcf-0bc16e583df8",
+    "lk-788cd132-6f44-4478-8b49-37ef823d5212",
+    "lk-8603465a-f175-4e81-b8b9-2d50b11ccd7e",
+    "lk-8835da77-d01d-4815-9d40-46e43d64647e",
+    "lk-8bd6d559-2c0d-40f6-97e2-606ca919ac78"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-6475a303-f2db-416e-9f2a-b31601655d25",
+      "inputSha256": "e11b13d40a25881f0823b6adbd3195571da4b4c3c167b883b8a4b6c24dbaf431",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The condition uses 'transfer' without noting that art. 2, 18° defines transfer of land and its second paragraph excludes contributions to marital property, utility lines, certain building-only rights and expropriation; current art. 2 (version 2024-06-22) read.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add to the condition or a limitation that 'transfer' means a transfer within art. 2, 18° Soil Decree, excluding the cases listed in its second paragraph.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions/2",
+          "explanation": "Art. 102bis §1 lets risk land be transferred in a municipal merger without prior compliance with arts. 102-115 and puts the follow-up obligations (exploratory study within three years, inventory within one year) on the new municipality; §2 extends this to OCMW transfers. 'May defer' is acceptable but the actor (new municipality) and §2 are not stated.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Reword: in a municipal merger under art. 102bis (and OCMW transfers under §2) risk land may be transferred without prior compliance with arts. 102-115; the new municipality then carries out the obligations within the periods of art. 102bis."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6b82063272e8429464dca946",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cc6f670adecf049a59f2ce5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-92dd74a43c0e9dfe587778da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cfc966c107c479403edefab8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b456f89019a75ff3a172411b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-743fb1bd6d5a1f144d8aee4c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a31db5d01b7746f20ac2ad78",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "e11b13d40a25881f0823b6adbd3195571da4b4c3c167b883b8a4b6c24dbaf431",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction or development company transferring Flemish risk land is the transferor bound by art. 102 with art. 29/30.",
+        "blind": true
+      },
+      "notes": "Art. 102 (version 1451112, in force since 2022-07-18, no later or future version archived) and art. 102bis (2024-07-20) read whole; art. 29, 30, 31 §1/§3/§4 and VLAREBO art. 64 checked. Claims entailed by the text."
+    },
+    {
+      "propositionId": "lk-68560b7a-ee04-474c-8c26-c877d10d2a05",
+      "inputSha256": "9a093c006b67943326bcfa5b83301a18ba37b5d71a6a6a979a737985d1ec0da2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MAJOR",
+          "path": "/conditions",
+          "explanation": "The deadline only applies under the prerequisites of art. 31 §1, 1°: risk land on which, according to the land information register, no exploratory soil investigation has yet been carried out, with one or more risk installations marked 'O' in VLAREBO Annex 1 that are (still) operated and whose operation started before 29 October 1995. Conditions are empty and the action only refers to 'category identified in paragraph 1(1)', so the record cannot be applied without the unquoted §1.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Quote art. 31 §1, 1° as evidence and add conditions: (1) no exploratory soil investigation recorded in the land information register; (2) one or more VLAREBO Annex 1 'O' risk installations currently operated on the land; (3) operation started before 29 October 1995 (all cumulative).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "Art. 31 §1, last paragraph, makes the soil remediation expert who led the investigation submit the report to OVAM; the operator bears initiative and cost. The action implies the operator submits.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that the operator has the investigation carried out at its initiative and cost and that the soil remediation expert submits the report to OVAM before 31 January 2027.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f3",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "A future version of art. 31 (id 1429116, start 3000-01-01, date to be set by the Flemish Government) is archived; §2, 1° is unchanged but the commencement is unknown.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that a future art. 31 version with unknown commencement is archived and keeps the same deadline."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ec9643f4e6c5838931d3e99",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebd4450c8c76bf131a38bf47",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bb2dea57996875406ae9a152",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "9a093c006b67943326bcfa5b83301a18ba37b5d71a6a6a979a737985d1ec0da2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company operating a VLAREBO Annex 1 O-category risk installation started before 29 October 1995 is the operator bound by art. 31 §1, 1° and §2, 1°.",
+        "blind": true
+      },
+      "notes": "Current art. 31 version 1329949 (2018-02-12) read whole; deadline 'vóór 31 januari 2027' correctly stated."
+    },
+    {
+      "propositionId": "lk-69294932-5eaf-4ad2-b546-d8161edcc3d7",
+      "inputSha256": "35b8938dc1b481d8c5cdd35e5c545ad58a592357868a775d5c9c29691dbcdf8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The delegation for digital procedures is implemented in VLAREBO art. 12/1 (version 2019-04-01): the minister determines which notifications may be digital. The ministerial decree is not archived. The condition attributes it only to the Flemish Government under decree art. 4 §2.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Cite VLAREBO art. 12/1 and state that the ministerial rules on digital notification are not archived and remain unknown.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "A future art. 122 version (id 1429130, start 3000-01-01, date to be set) repeals §6 (appeal); commencement unknown, current text unchanged for §1-§3.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Mention the archived future version with unknown commencement."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e033ae280449003aa490cc21",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-00f837685556155237967b0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aeb9447882a808f53b660a05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4fdadd023277946bea214c77",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d02055c93e3680c213b808b5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fee08f0fb91634344777a0e5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be3b495b3658523159c337e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a237270a7b9f6297d0ff84d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3bee78df6ed9bf8b52ad72cb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-987cf6eaa684f45738283d65",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a37bd0d900424041353bf417",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0d1572ded0d328df61e44ef8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decree under VLAREBO art. 12/1 on digital notifications (not archived)",
+        "Ministerial model closure notification form under VLAREBO art. 151 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "35b8938dc1b481d8c5cdd35e5c545ad58a592357868a775d5c9c29691dbcdf8d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company that operates and closes a risk installation (e.g. a fuel storage at its yard) is the operator bound by art. 122.",
+        "blind": true
+      },
+      "notes": "Art. 122 (1319827), art. 4 (1329939), VLAREBO art. 151 (2019-04-01) and 152 read; 90-day period, report-by-notification-date and form requirements correctly stated."
+    },
+    {
+      "propositionId": "lk-69ea22ff-f212-41b0-9474-57b4fab7af36",
+      "inputSha256": "cc63ea75d161ebc804880bff040b12d765b7e1e9e7705dc1bd27e0ec55b14549",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "'Person assessing remediation regime' is not a legal actor; the provision is a scope rule for waterbed remediation (Title III ch. XII). The excepted items are the implementing rules adopted under arts. 48, 51, 58 §2 and 66 (project content/notification, conformity, notification of works), not those articles themselves.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Reword the actor as the person liable for or carrying out waterbed remediation and clarify that the exception covers the implementing rules adopted under those articles."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-11c05d700f7ac597955bb054",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-872cf3769468a34dd4deb6a1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-826913472e6f9978d714cb7c",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "cc63ea75d161ebc804880bff040b12d765b7e1e9e7705dc1bd27e0ec55b14549",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors carrying out waterbed remediation works in the five-metre bank strip are affected by the procedural regime art. 135 selects.",
+        "blind": true
+      },
+      "notes": "Art. 135 (1248664, 2016-02-01) read; arts. 48, 51, 58, 66 checked. No later or future version of art. 135."
+    },
+    {
+      "propositionId": "lk-70c000e7-6727-4f6f-968e-948fd56dbe03",
+      "inputSha256": "0a52be02a0df3fa2ae36b792a793666997cb79922ca3835cb3fe48e5f9706b2a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f2ea9e77462a2832e051d214",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a972ab9258959726d2fe08a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e032c4aef3e1b9ef8840276a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "0a52be02a0df3fa2ae36b792a793666997cb79922ca3835cb3fe48e5f9706b2a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 168 enables subsidies for administrative authorities only; it creates no duty or entitlement for a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 168 (1083148, 2008-06-01) read whole; accurate enabling provision. Implementing subsidy rules not assessed."
+    },
+    {
+      "propositionId": "lk-72091937-3ef4-45f1-9fcf-0bc16e583df8",
+      "inputSha256": "24fa1127a257a4ec8cb4549f5b231061b8071672b39b21c3d8472e67b30362a2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Art. 102 §1, second paragraph, provides that if no exploratory study is required under art. 30 for the transfer of a private part, arts. 104-115 also do not apply to that transfer. The limitation 'other ... transfer ... duties are not waived by this provision' may be read as if arts. 104-115 still apply.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add that, under art. 102 §1 second paragraph, arts. 104-115 do not apply when art. 30 requires no exploratory study (the soil certificate duty of art. 101 remains).",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1525021332a20f911ba28f64",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c94da8cc001eb7a90ac2eec",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6b82063272e8429464dca946",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5cade6f85b76336e5eb0d9e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7070783f5b21753df632941f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3f2d99b657b6a45f74ca1c09",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "24fa1127a257a4ec8cb4549f5b231061b8071672b39b21c3d8472e67b30362a2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction/development company selling apartments or private units in co-ownership on risk land is the transferor under art. 30.",
+        "blind": true
+      },
+      "notes": "Art. 30 (1451110, 2022-07-18) and VLAREBO art. 64 (1520649, 2025-01-23) read; alternatives and overrides correctly stated."
+    },
+    {
+      "propositionId": "lk-788cd132-6f44-4478-8b49-37ef823d5212",
+      "inputSha256": "dfc9b56772c629b2d07feb45eeef4848181ebdba7fd3f301e7a26ebbbaf5a1ff",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "Art. 110 §2 (same version) is a derogation from §1: the transferor remains obliged if OVAM demonstrates that a legal predecessor caused the contamination or that it arose while a predecessor operated, used or owned the land. It is only alluded to in the action text; the exceptions array is empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add §2 as an exception with its own evidence quote."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-a31db5d01b7746f20ac2ad78",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d96ad39b76af3009d5e3c281",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-406a0ecbb067e42a2119058e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "dfc9b56772c629b2d07feb45eeef4848181ebdba7fd3f301e7a26ebbbaf5a1ff",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company transferring risk land with serious historical contamination can rely on art. 110 §1, 1°.",
+        "blind": true
+      },
+      "notes": "Art. 110 (1510479, 2024-07-20) and art. 109 read; §3 admissibility deadline concerns only grounds 2° and 3°."
+    },
+    {
+      "propositionId": "lk-8603465a-f175-4e81-b8b9-2d50b11ccd7e",
+      "inputSha256": "87d8678f52b72edeee7087ee6b6cfcf55024a7999dc3191c24fa59faa7a1ec4b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Future versions of arts. 153, 154 and 155 that repeal them ('...') are archived with start 3000-01-01 (date to be set by the Flemish Government); commencement unknown, so the current text applies. Art. 153 also excludes cases governed by arts. 146-152.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add a limitation that an archived future repeal of arts. 153-155 has an unknown commencement and that art. 153 excludes the appeals regulated by arts. 146-152; note art. 4 §1 for when the 30-day period starts."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f5d0c1bcb437888ef9852571",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e354834b6aef262b42c395a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4b3e197738f65128461ebd22",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "87d8678f52b72edeee7087ee6b6cfcf55024a7999dc3191c24fa59faa7a1ec4b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company affected by an appealable OVAM decision is an interested party who may appeal under art. 153-154.",
+        "blind": true
+      },
+      "notes": "Art. 154 (1548629, 2026-08-20) and arts. 153, 155, 4 read; 30 days, registered letter or delivery against receipt, decision copy on pain of inadmissibility correctly stated."
+    },
+    {
+      "propositionId": "lk-8835da77-d01d-4815-9d40-46e43d64647e",
+      "inputSha256": "66432d57b9d30d26be8cca8e8f0bf701da716f3dde31eaf7c8f49cf1ac48d675",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-047f3d9906679d60bc8da3a8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94513e3a5fa0211579cf3471",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b01a9a10a624bb0e26a21a06",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "66432d57b9d30d26be8cca8e8f0bf701da716f3dde31eaf7c8f49cf1ac48d675",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "The duty rests on the expropriating public authority, not on a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 119 (1315784, 2018-01-01) first paragraph read in context; the remaining paragraphs are separate legal effects. Expropriation is excluded from 'transfer' by art. 2, 18°."
+    },
+    {
+      "propositionId": "lk-8bd6d559-2c0d-40f6-97e2-606ca919ac78",
+      "inputSha256": "8fd93ab5e8dd4349da040c9ec7144de1bec74fcd531995cb82bc4845f7014c2b",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f04e2d01c5de1b6da138b98f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-047f3d9906679d60bc8da3a8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-94513e3a5fa0211579cf3471",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8fd93ab5e8dd4349da040c9ec7144de1bec74fcd531995cb82bc4845f7014c2b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "A discretionary power of OVAM; it creates no duty for a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 160bis (1280395, 2016-01-08) and art. 160 read; accurate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 14.0,
+      "detail": "run once by the orchestrator at 54ba1fb8540020549be7c212be58b4f8b5452775 for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at 54ba1fb8540020549be7c212be58b4f8b5452775 for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 20
+  }
+}
