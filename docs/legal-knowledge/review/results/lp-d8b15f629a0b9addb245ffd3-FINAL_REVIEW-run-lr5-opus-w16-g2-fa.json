@@ -1,0 +1,911 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-d8b15f629a0b9addb245ffd3",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w16-g2-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "19fd74475daea9d9bd218a6636209c087c67f0cc",
+  "startedAt": "2026-12-16T14:28:54Z",
+  "completedAt": "2026-12-16T14:31:11Z",
+  "assigned": [
+    "lk-229f4b3e-5c85-4d95-83c0-596c519e4a51",
+    "lk-329ab7d4-00d2-4e42-ab5d-eb91b83ec40c",
+    "lk-3d7bce21-cffd-4203-81b5-a11cd4e81e69",
+    "lk-4842f531-8386-4146-a8c2-76902ec7fce5",
+    "lk-54de26cc-088c-43b7-b6b8-b680987aed2c",
+    "lk-94773bfd-06e6-45ec-9a88-d008cbffba75",
+    "lk-96ef0b55-8f1c-4008-9b28-1c65e9c12e00",
+    "lk-bf4834ea-d6cb-43e1-8a66-6d5e78e386db",
+    "lk-d495f9ac-3a55-40f1-bb54-441650587db0",
+    "lk-dc34dd42-4d3f-4b91-b47b-e68423449d53",
+    "lk-e6afef88-0b04-4f34-9208-0fa8d54e6666",
+    "lk-eaafb8e6-ac1d-4a12-b0be-8fac8ab049ab",
+    "lk-f6e1e4a4-e269-4471-8ecb-80a4d540aa8e"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-229f4b3e-5c85-4d95-83c0-596c519e4a51",
+      "inputSha256": "9904470d7adc314f2fdd0a35d3797f688c468ef2e537fe729c7827e8266fbc0c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-361c3634d533370540abf974",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b9c4db29fbf26b73d8432dc2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a9cfcd2b9dbb68fb6ec57196",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51bbddf11ef40c0360f1cb2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-814a94a09a6922dd4e00b772",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fe63b1fb2b5080806ac03053",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/590 on ozone-depleting substances (not archived)",
+        "Belgian Official Gazette publications of the VLAREM II amendments (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "9904470d7adc314f2fdd0a35d3797f688c468ef2e537fe729c7827e8266fbc0c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Installers and fire-protection companies working on non-classified stationary fire-protection equipment with F-gases or ODS in Flanders.",
+        "blind": true
+      },
+      "notes": "Art. 6.8.2.1 text, both exemptions with their F-gas-only and manufacturer limits, company recognition limited to installation/maintenance/repair/decommissioning, Codex currency and the 2024/573 art. 37(5)/annex X mapping verified."
+    },
+    {
+      "propositionId": "lk-329ab7d4-00d2-4e42-ab5d-eb91b83ec40c",
+      "inputSha256": "0f91b8bf792ebfa0949992ec98b95782dde3b6a605bf18461032638bbdfbc92e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "Art. 5.16.3.3, § 3, 2°, which art. 6.8.1.2 also extends, separately requires the necessary repairs 'onmiddellijk' when leakage is found and a new leak-tightness check; the record could point to that parallel duty so the fourteen-day outer limit is not read as a grace period.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation naming the parallel § 3, 2° duty (immediate repair and new check) and its record.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da4e59eb4615ddfcd60b4639",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-407d00c046de4acd9048f66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4a8094789e5e467549ffc86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47b41c6dcc4cef7f7b796aea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f1af8e59357e6c27df43349",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/590 on ozone-depleting substances (not archived)",
+        "Belgian Official Gazette publications of the VLAREM II amendments (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "0f91b8bf792ebfa0949992ec98b95782dde3b6a605bf18461032638bbdfbc92e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Operators of in-scope fixed refrigeration installations or heat pumps in Flanders, classified or non-classified via art. 6.8.1.2.",
+        "blind": true
+      },
+      "notes": "Quote, § 5 scope and exception, art. 6.8.1.2 extension and currency verified."
+    },
+    {
+      "propositionId": "lk-3d7bce21-cffd-4203-81b5-a11cd4e81e69",
+      "inputSha256": "40604bc1bdaf3619d031175ebb884d2ae60fa690bd72e9f2fb084ff56190f5d3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-81b6bad31d0cf4cf49f9650f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47b41c6dcc4cef7f7b796aea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59d3933244af80437ad06d9b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-51bbddf11ef40c0360f1cb2d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-814a94a09a6922dd4e00b772",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/590 on ozone-depleting substances (not archived)",
+        "Belgian Official Gazette publications of the VLAREM II amendments (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "40604bc1bdaf3619d031175ebb884d2ae60fa690bd72e9f2fb084ff56190f5d3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "HVAC and refrigeration contractors in Flanders working on non-classified stationary refrigeration installations or heat pumps.",
+        "blind": true
+      },
+      "notes": "Art. 6.8.1.1 text, all four exemptions, the art. 6.8.1.2 500 W chapter exclusion, Codex currency and the 2024/2215 arts. 3(3), 10, 11 claims verified."
+    },
+    {
+      "propositionId": "lk-4842f531-8386-4146-a8c2-76902ec7fce5",
+      "inputSha256": "f97b886a175e3741eedac851d4ebc74cfdc2705934deb38fc23a3ac0fb330e28",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MAJOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the paragraph does not state over which period the 100 % relative leak loss is measured and leaves the period open. The binding definition in VLAREM II art. 1.1.2 ('relatief lekverlies': the fraction of the nominal charge lost through emissions over a calendar year, L = (B/N) x 100 %, B = sum of all refills during a calendar year, N = nominal charge) settles it: the 100 % threshold is a calendar-year figure computed from refills. Leaving the trigger quantity of this notification duty undetermined when the same instrument defines it is missing context on the rule's boundary.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Replace the limitation with the art. 1.1.2 definition (quote it from flemish-vlarem-ii-1995, art. 1.1.2, as evidence): relative leak loss is measured per calendar year as the sum of refills in that year divided by the nominal charge, times 100 %; state the trigger as 'relative leak loss above 100 % in a calendar year (B/N x 100 %)'.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da4e59eb4615ddfcd60b4639",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-407d00c046de4acd9048f66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4a8094789e5e467549ffc86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47b41c6dcc4cef7f7b796aea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f1af8e59357e6c27df43349",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/590 on ozone-depleting substances (not archived)",
+        "Belgian Official Gazette publications of the VLAREM II amendments (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f97b886a175e3741eedac851d4ebc74cfdc2705934deb38fc23a3ac0fb330e28",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Operators of fixed refrigeration installations or heat pumps above 30 kg in Flanders, including those a construction company runs at its premises, fall within §§ 5-6 directly or through art. 6.8.1.2.",
+        "blind": true
+      },
+      "notes": "Correct text and scope; the trigger quantity needs the art. 1.1.2 calendar-year definition."
+    },
+    {
+      "propositionId": "lk-54de26cc-088c-43b7-b6b8-b680987aed2c",
+      "inputSha256": "323e063fffc7ffe126ce55d6f384947e0676c251876c905413505be30dd25e34",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da4e59eb4615ddfcd60b4639",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-407d00c046de4acd9048f66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4a8094789e5e467549ffc86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47b41c6dcc4cef7f7b796aea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f1af8e59357e6c27df43349",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/590 on ozone-depleting substances (not archived)",
+        "Belgian Official Gazette publications of the VLAREM II amendments (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "323e063fffc7ffe126ce55d6f384947e0676c251876c905413505be30dd25e34",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Operators of in-scope fixed refrigeration installations or heat pumps in Flanders, classified or non-classified via art. 6.8.1.2.",
+        "blind": true
+      },
+      "notes": "Third paragraph of § 6 with derogation and extension verified; consistent with the calendar-year definition of art. 1.1.2."
+    },
+    {
+      "propositionId": "lk-94773bfd-06e6-45ec-9a88-d008cbffba75",
+      "inputSha256": "f97218b6196fb3abd95a18037923e9f7b1a539a3c2a633acce3dcfe61684825d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says how 'relative leak loss' is calculated is not defined in this paragraph and is not claimed. VLAREM II art. 1.1.2 defines it (calendar-year loss, L = B/N x 100 %, B = sum of refills in a calendar year), so the record could state it with that evidence instead of leaving it open.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6"],
+          "proposedCorrection": "Cite the art. 1.1.2 definition of 'relatief lekverlies' and state the formula in quantities.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da4e59eb4615ddfcd60b4639",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-407d00c046de4acd9048f66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4a8094789e5e467549ffc86",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-47b41c6dcc4cef7f7b796aea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f1af8e59357e6c27df43349",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/590 on ozone-depleting substances (not archived)",
+        "Belgian Official Gazette publications of the VLAREM II amendments (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "f97218b6196fb3abd95a18037923e9f7b1a539a3c2a633acce3dcfe61684825d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Operators of in-scope fixed refrigeration installations or heat pumps in Flanders, classified or non-classified via art. 6.8.1.2.",
+        "blind": true
+      },
+      "notes": "Text, scope, exception and currency verified against the archived 2026-01-01 version and the 13 December 2026 Codex copy."
+    },
+    {
+      "propositionId": "lk-96ef0b55-8f1c-4008-9b28-1c65e9c12e00",
+      "inputSha256": "3a13194b32b1b9b9e7b948bae30b8340fad40098194262093455df3102a57dac",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da4e59eb4615ddfcd60b4639",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-407d00c046de4acd9048f66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4a8094789e5e467549ffc86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47b41c6dcc4cef7f7b796aea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f1af8e59357e6c27df43349",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c1ca820e9c3a8c1585974f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f660237f78ba9688a5e91eb8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-fd93079f4308aeb744242792",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/590 on ozone-depleting substances (not archived)",
+        "Belgian Official Gazette publications of the VLAREM II amendments (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "3a13194b32b1b9b9e7b948bae30b8340fad40098194262093455df3102a57dac",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Operators of in-scope fixed refrigeration installations or heat pumps in Flanders.",
+        "blind": true
+      },
+      "notes": "§ 8, 3° a) and b) verified; no retention period stated, correctly."
+    },
+    {
+      "propositionId": "lk-bf4834ea-d6cb-43e1-8a66-6d5e78e386db",
+      "inputSha256": "9fcada004d149f596f562004c67529f05564006e3ef513b683b5b9aeaeed58f3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The 'non-reusable WEEE' qualifier comes from art. 5.2.2.5bis.1 (e2); art. 5.2.2.5bis.2 does not repeat it, and art. 5.2.2.5bis.3 only links both as 'selectieve behandeling'. Stating it as a condition of this paragraph is an inference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Say the paragraph applies within subsection 5.2.2.5bis; mark the link to the non-reusable WEEE processing of art. 5.2.2.5bis.1 as context, not a textual condition.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c991a069bd967bd2ba75c67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f42711f05f4679c5faac87a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e01702574341aa8190530a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc0441e31a57ebdf7cfb59b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc02c977cf5ad294cfc2ca20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1bce604a095c9d9da21b6d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16c9e0023593f4500d38f76d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c8b3578ede7a198e7bdfb3b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/590 on ozone-depleting substances (not archived)",
+        "Belgian Official Gazette publications of the VLAREM II amendments (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "9fcada004d149f596f562004c67529f05564006e3ef513b683b5b9aeaeed58f3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies only to operators of WEEE storage and treatment installations, which a construction company normally does not run.",
+        "blind": true
+      },
+      "notes": "Text and currency verified; relevance to construction is low and stated."
+    },
+    {
+      "propositionId": "lk-d495f9ac-3a55-40f1-bb54-441650587db0",
+      "inputSha256": "49d960d9c88645379e5d88270cb05205fb32f1584f50f890f85376533eab90c2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da4e59eb4615ddfcd60b4639",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-407d00c046de4acd9048f66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4a8094789e5e467549ffc86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47b41c6dcc4cef7f7b796aea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f1af8e59357e6c27df43349",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9c1ca820e9c3a8c1585974f6",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/590 on ozone-depleting substances (not archived)",
+        "Belgian Official Gazette publications of the VLAREM II amendments (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "49d960d9c88645379e5d88270cb05205fb32f1584f50f890f85376533eab90c2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Operators and technicians of in-scope fixed refrigeration installations in Flanders.",
+        "blind": true
+      },
+      "notes": "§ 7 1° and 2° verified; EU reference currency bounded as unknown where not archived."
+    },
+    {
+      "propositionId": "lk-dc34dd42-4d3f-4b91-b47b-e68423449d53",
+      "inputSha256": "dcd252361d0c338a2679c8cbe6bd601422de10ce91b5d8d1f1d4a3f95a69eaed",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "The 'non-reusable WEEE' qualifier comes from art. 5.2.2.5bis.1 (e2), not from art. 5.2.2.5bis.2; stating it as a condition of this paragraph is an inference.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State the paragraph applies within subsection 5.2.2.5bis and treat the art. 5.2.2.5bis.1 link as context.",
+          "rootCause": "OVERGENERALISED"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-4c991a069bd967bd2ba75c67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f42711f05f4679c5faac87a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e01702574341aa8190530a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc0441e31a57ebdf7cfb59b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc02c977cf5ad294cfc2ca20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1bce604a095c9d9da21b6d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16c9e0023593f4500d38f76d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c8b3578ede7a198e7bdfb3b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/590 on ozone-depleting substances (not archived)",
+        "Belgian Official Gazette publications of the VLAREM II amendments (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "dcd252361d0c338a2679c8cbe6bd601422de10ce91b5d8d1f1d4a3f95a69eaed",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies only to operators of WEEE storage and treatment installations, which a construction company normally does not run.",
+        "blind": true
+      },
+      "notes": "Text and currency verified; relevance to construction is low and stated."
+    },
+    {
+      "propositionId": "lk-e6afef88-0b04-4f34-9208-0fa8d54e6666",
+      "inputSha256": "5e8d9a1629f5dec033d354247f4090244a9bbbbafec16ddc00af2a5847b1553d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-4c991a069bd967bd2ba75c67",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f42711f05f4679c5faac87a0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e01702574341aa8190530a2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dc0441e31a57ebdf7cfb59b3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cc02c977cf5ad294cfc2ca20",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e1bce604a095c9d9da21b6d6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-16c9e0023593f4500d38f76d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1c8b3578ede7a198e7bdfb3b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/590 on ozone-depleting substances (not archived)",
+        "Belgian Official Gazette publications of the VLAREM II amendments (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "5e8d9a1629f5dec033d354247f4090244a9bbbbafec16ddc00af2a5847b1553d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Applies to recovery within WEEE storage and treatment installations, which a construction company normally does not run.",
+        "blind": true
+      },
+      "notes": "Third to seventh paragraphs of art. 5.2.2.5bis.2 verified, exemptions correctly limited."
+    },
+    {
+      "propositionId": "lk-eaafb8e6-ac1d-4a12-b0be-8fac8ab049ab",
+      "inputSha256": "73bb565e0770decd109afe65f146e9421e898418acf85a8ddc72daae02af26e7",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da4e59eb4615ddfcd60b4639",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-407d00c046de4acd9048f66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4a8094789e5e467549ffc86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47b41c6dcc4cef7f7b796aea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f1af8e59357e6c27df43349",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c1ca820e9c3a8c1585974f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f660237f78ba9688a5e91eb8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/590 on ozone-depleting substances (not archived)",
+        "Belgian Official Gazette publications of the VLAREM II amendments (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "73bb565e0770decd109afe65f146e9421e898418acf85a8ddc72daae02af26e7",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Managers of in-scope fixed refrigeration installations or heat pumps in Flanders.",
+        "blind": true
+      },
+      "notes": "§ 8, 2° a) to j) verified against the archived text."
+    },
+    {
+      "propositionId": "lk-f6e1e4a4-e269-4471-8ecb-80a4d540aa8e",
+      "inputSha256": "8905c6af2b368c2b9cf7260c13d5de291c17f0acc5dea8374c2576c061dde925",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-5ad147a377f2db4c0ea67b11",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f289fe1ffb5ee0adb958e3b1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-af0b0f3ae797ef9bb50013eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-da4e59eb4615ddfcd60b4639",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-407d00c046de4acd9048f66a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-b4a8094789e5e467549ffc86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-47b41c6dcc4cef7f7b796aea",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9d383e2397d2f6602ebad21a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36e238dc91ad289c98f8ff58",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2f1af8e59357e6c27df43349",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9c1ca820e9c3a8c1585974f6",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f660237f78ba9688a5e91eb8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Regulation (EU) 2024/590 on ozone-depleting substances (not archived)",
+        "Belgian Official Gazette publications of the VLAREM II amendments (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "8905c6af2b368c2b9cf7260c13d5de291c17f0acc5dea8374c2576c061dde925",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Operators of in-scope fixed refrigeration installations or heat pumps in Flanders.",
+        "blind": true
+      },
+      "notes": "§ 8, 1° a) to e), including the recycled/reclaimed gas logbook note inside item a), verified."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.4,
+      "detail": "run once by the orchestrator at 19fd74475daea9d9bd218a6636209c087c67f0cc for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.9,
+      "detail": "run once by the orchestrator at 19fd74475daea9d9bd218a6636209c087c67f0cc for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 32
+  }
+}
