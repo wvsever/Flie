@@ -15,13 +15,16 @@ from pathlib import Path
 import re
 import urllib.error
 import urllib.parse
+from types import SimpleNamespace
 
 PREFIX = "merge-queue/group/"
 BOT = "github-actions[bot]"
-MAX_FILES = 100
-# Keep larger groups for small changes and smaller groups for dense changes.
-# Two compatible members may exceed this soft target, but never MAX_FILES.
-SOFT_FILES = 40
+# GitHub compare exposes at most 300 changed files. Never accept a truncated
+# member diff; exact changed_files equality remains mandatory.
+MAX_FILES = 300
+# Allow two large compatible members up to the hard cap. Additional members
+# are bounded by a softer tree-construction budget.
+SOFT_FILES = 120
 # Preparation is deliberately bounded more tightly than ordinary Factory recovery.
 PREPARE_MINUTES = 10
 # One durable bypass per skipped PR, at most three skipped PRs and twelve inspected per batch.
@@ -38,6 +41,10 @@ MARKER = "Flie merge group v1\n"
 _spec = importlib.util.spec_from_file_location("ci_scope", Path(__file__).with_name("ci-scope.py"))
 _scope = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_scope)
+_recovery_spec = importlib.util.spec_from_file_location(
+    "merge_queue_recovery", Path(__file__).with_name("merge-queue-recovery.py"))
+_recovery = importlib.util.module_from_spec(_recovery_spec)
+_recovery_spec.loader.exec_module(_recovery)
 
 
 # Admission estimates are integer seconds, not CI results or semantic proofs.
@@ -234,15 +241,33 @@ def within_file_budget(count, total, added):
     return total + added <= MAX_FILES and (count < 2 or total + added <= SOFT_FILES)
 
 
-def supported_paths(names):
-    """Allow reduced-CI content or narrowly scoped application source; never CI/workflow code."""
-    if _scope.classify(names) in ("legal", "markdown"):
-        return True
-    return all(_scope.classify([path]) in ("legal", "markdown")
-               or (re.fullmatch(r"(?:frontend|backend)/src/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.(?:ts|html|css|scss)", path)
-                   and not re.search(r"(?:^|/)(?:test|tests|__tests__)(?:/|$)|\.(?:spec|test)\.", path))
-               for path in names)
+def factory_code(path):
+    # Only ordinary Python modules and their colocated regression tests.
+    # Never admit queue, workflow, dependency, runner, or remote entrypoint changes.
+    return (re.fullmatch(r"scripts/legalfactory/(?:[A-Za-z0-9_]+/)*[A-Za-z0-9_]+\.py", path)
+            and not re.search(r"(?:^|/)(?:remote|cli|__main__|__init__|config|policy|validate|validation)(?:/|\.py$)", path)
+            or re.fullmatch(r"scripts/test-legal-[A-Za-z0-9_-]+\.py", path))
 
+
+def application_code(path):
+    return bool(re.fullmatch(
+        r"(?:frontend|backend)/src/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.(?:ts|html|css|scss)", path))
+
+
+def supported_paths(names):
+    """Allow content or bounded code/test changes, never CI/workflow infrastructure."""
+    if not names:
+        return False
+    if not all(_scope.classify([path]) in ("legal", "markdown")
+               or application_code(path) or factory_code(path) for path in names):
+        return False
+    # Do not combine implementation/test changes with legal proposition or
+    # assessment/policy records; the same trusted implementation must validate
+    # legal data. Documentation can accompany code.
+    executable = any(application_code(path) or factory_code(path) for path in names)
+    legal_records = any(_scope.classify([path]) == "legal" and not path.endswith(".md")
+                        for path in names)
+    return not (executable and legal_records)
 
 def member_changes(q, pr, owner, base, cache, preparing=False):
     require(eligible(q, pr, owner), "source PR is not eligible")
@@ -261,7 +286,8 @@ def member_changes(q, pr, owner, base, cache, preparing=False):
     if q.publication_id(ref) and not preparing:
         require(comparison["behind_by"] == 0, "Factory publication needs fenced synchronization")
     changed = comparison.get("files", [])
-    require(0 < len(changed) == pr["changed_files"] <= MAX_FILES, "incomplete or oversized diff")
+    require(0 < pr["changed_files"] <= MAX_FILES, "source exceeds hard file cap")
+    require(len(changed) == pr["changed_files"], "incomplete comparison diff")
     names = [f["filename"] for f in changed]
     require(len(set(names)) == len(names) and supported_paths(names),
             "source contains unsupported code, unknown paths or duplicate paths")
@@ -366,12 +392,14 @@ def combined_changes(q, data, owner):
         additions = member_changes(q, pr, owner, data["base"], cache)
         changes.extend(additions)
         require(len(changes) <= MAX_FILES, "group exceeds file bound")
+    require(supported_paths([c["path"] for c in changes]),
+            "combined group mixes code with legal records or unsupported paths")
     return tree_of(q, data["base"], cache), coalesce_changes(q, data["base"], changes, cache)
 
 
 def expected_tree(q, data, owner):
     root, changes = combined_changes(q, data, owner)
-    return q.api("POST", "/git/trees", {"base_tree": root, "tree": changes})["sha"]
+    return group_write(q, "POST", "/git/trees", {"base_tree": root, "tree": changes}, "CREATE_TREE")["sha"]
 
 
 def commit_matches(q, head, data, tree):
@@ -433,6 +461,8 @@ def scan(q, listed, owner, base, size, preparing=False):
             profile = workload_profile(pr, additions, cache.get(("workload-ci", pr["head"]["sha"]), ()))
             require(workload_admits(profiles, profile, pressure, MAX_FILES),
                     "group exceeds adaptive workload budget or reduces predicted throughput")
+            require(supported_paths([c["path"] for c in changes + additions]),
+                    "combined group mixes code with legal records or unsupported paths")
             coalesce_changes(q, base, changes + additions, cache)
         except (Ineligible, urllib.error.HTTPError) as error:
             q.notice(f"#{pr['number']}: not batching ({error})")
@@ -487,6 +517,30 @@ def untried_prefix(q, data):
     return None
 
 
+def group_write(q, method, path, payload, operation):
+    """Identify the failed write without logging credentials or arbitrary API bodies."""
+    try:
+        return q.api(method, path, payload)
+    except urllib.error.HTTPError as error:
+        # Only emit known, fixed diagnostic classifications; API response text is
+        # untrusted and may contain private details. Keep the GitHub request ID.
+        detail = error.read(8192).decode(errors="replace").lower() if error.fp else ""
+        if "not permitted to create or approve pull requests" in detail:
+            reason = "ACTIONS_PR_CREATION_DISABLED"
+        elif "resource not accessible by integration" in detail:
+            reason = "INTEGRATION_PERMISSION_DENIED"
+        elif "rate limit" in detail:
+            reason = "API_RATE_LIMIT"
+        else:
+            reason = "UNCLASSIFIED_HTTP_ERROR"
+        request_id = (error.headers.get("x-github-request-id", "") if error.headers else "")
+        if not re.fullmatch(r"[A-Za-z0-9:.-]{1,100}", request_id):
+            request_id = "unknown"
+        q.notice(f"Batch infrastructure failure: operation={operation} http={error.code} "
+                 f"reason={reason} request_id={request_id}")
+        raise
+
+
 def start(q, data, owner):
     name = branch(data)
     if prior_groups(q, name):
@@ -500,15 +554,19 @@ def start(q, data, owner):
     except urllib.error.HTTPError as error:
         if error.code != 404:
             raise
-        head = q.api("POST", "/git/commits", {
+        head = group_write(q, "POST", "/git/commits", {
             "message": "Flie merge group: " + ", ".join(f"#{n}" for n, _ in data["members"]),
-            "tree": tree, "parents": [data["base"]] + [m[1] for m in data["members"]]})["sha"]
-        q.api("POST", "/git/refs", {"ref": ref, "sha": head})
+            "tree": tree, "parents": [data["base"]] + [m[1] for m in data["members"]]},
+            "CREATE_COMMIT")["sha"]
+        group_write(q, "POST", "/git/refs", {"ref": ref, "sha": head}, "CREATE_REF")
+    else:
+        q.notice("Reusing existing integration ref; exact commit verification follows")
     require(commit_matches(q, head, data, tree), "existing group ref does not match expected tree")
     if q.main_sha() != data["base"]:
         return "fallback"
-    pr = q.api("POST", "/pulls", {"title": "Merge group: " + ", ".join(f"#{n}" for n, _ in data["members"]),
-                                  "head": name, "base": "main", "body": body(data), "draft": False})
+    pr = group_write(q, "POST", "/pulls", {
+        "title": "Merge group: " + ", ".join(f"#{n}" for n, _ in data["members"]),
+        "head": name, "base": "main", "body": body(data), "draft": False}, "CREATE_PR")
     require(group_pr(pr, q) and pr["head"]["sha"] == head, "group PR creation mismatch")
     q.notice(f"Created merge group #{pr['number']} with {len(data['members'])} source PRs")
     return "busy"
@@ -533,12 +591,20 @@ def group_ci(q, pr, workflow):
             if q.ci_state(observed, head, ref) != "missing":
                 return "busy"
             q.sleep(5)
-        return "failed"  # ordinary single-PR processing is the safe recovery
+        raise _recovery.InfrastructureFailure("DISPATCH_WORKFLOW", "DISPATCH_NOT_VISIBLE")
     if state == "pending":
         run = q.latest_run(runs, head, ref)
         if q.now() - q.parse_time(run["created_at"]) > q.datetime.timedelta(minutes=q.CI_STUCK_MINUTES):
-            return "failed"
+            raise _recovery.InfrastructureFailure("COMBINED_CI", "CI_STUCK")
         return "busy"
+    if state == "failed":
+        run = q.latest_run(runs, head, ref)
+        kind, _ = q.run_failure(run)
+        if kind == "infrastructure" and (run.get("run_attempt") or 1) <= q.INFRA_RETRIES:
+            q.api("POST", f"/actions/runs/{run['id']}/rerun-failed-jobs")
+            return "busy"
+        if kind in ("infrastructure", "not-started"):
+            raise _recovery.InfrastructureFailure("COMBINED_CI", "CI_" + kind.upper().replace("-", "_"))
     return state
 
 
@@ -632,19 +698,28 @@ def reconcile_group(q, pr, owner, owner_token):
             result = q.api("PUT", f"/pulls/{fresh['number']}/merge", {"sha": head, "merge_method": "merge"},
                            token=owner_token)
         except urllib.error.HTTPError as error:
+            reason = _recovery.classify(error)[0]
+            if reason in _recovery.TRANSIENT or reason in ("ACTIONS_PR_CREATION_DISABLED",
+                    "INTEGRATION_PERMISSION_DENIED", "API_PERMISSION_DENIED"):
+                raise
             detail = error.read().decode(errors="replace") if error.fp else ""
             if q.merge_refusal_retry(fresh, data["base"], run, error.code, detail):
                 q.notice(f"Merge group #{fresh['number']}: bounded required-check retry")
                 return "busy"
-            raise Ineligible(f"GitHub refused group merge ({error.code}): {detail[:200]}") from error
+            raise Ineligible(f"GitHub refused group merge ({error.code})") from error
         require(result.get("merged") is True, "GitHub refused combined merge")
         q.notice(f"Merged group #{fresh['number']}: " + ", ".join(f"#{n}" for n, _ in data["members"]))
         return "merged"
+    except _recovery.InfrastructureFailure as error:
+        return close(q, pr, f"infrastructure: {error}")
     except Ineligible as error:
         return close(q, pr, str(error))
     except urllib.error.HTTPError as error:
         # Never loop forever on a refused approval or merge. Preserve every source PR.
-        if error.code in (403, 405, 409, 422):
+        reason = _recovery.diagnostic(q.notice, "RECONCILE_GROUP", error)
+        if reason in ("ACTIONS_PR_CREATION_DISABLED", "INTEGRATION_PERMISSION_DENIED", "API_PERMISSION_DENIED"):
+            return close(q, pr, f"infrastructure: {reason}")
+        if error.code in (405, 409, 422):
             return close(q, pr, f"GitHub rejected group operation ({error.code})")
         raise
 
@@ -743,21 +818,79 @@ def step(q, owner, owner_token, size):
     listed = list(q.pages("/pulls?state=open&base=main"))
     active = [p for p in listed if group_pr(p, q)]
     if len(active) > 1:
-        raise RuntimeError("Multiple active merge groups; refusing automatic group merges")
+        # No group merges until duplicates are resolved. Keep the oldest verified
+        # group; close only bot-owned integration PRs, never source PRs or refs.
+        verified = [q.api("GET", f"/pulls/{p['number']}") for p in active]
+        for pr in verified:
+            require(group_pr(pr, q) and pr["state"] == "open", "duplicate group identity changed")
+            parse(pr)
+        for pr in sorted(verified, key=lambda p: p["number"])[1:]:
+            close(q, pr, "infrastructure: duplicate active integration group")
+        return "busy"
     if active:
-        return reconcile_group(q, q.api("GET", f"/pulls/{active[0]['number']}"), owner, owner_token)
+        pr = q.api("GET", f"/pulls/{active[0]['number']}")
+        try:
+            return reconcile_group(q, pr, owner, owner_token)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+            reason = _recovery.diagnostic(q.notice, "RECONCILE_GROUP", error)
+            # Do not keep an integration PR hostage indefinitely after transient
+            # failures. Re-read state after an ambiguous merge/close before acting.
+            fresh = q.api("GET", f"/pulls/{pr['number']}")
+            if fresh.get("merged_at"):
+                return "merged"
+            if fresh["state"] == "closed":
+                return "fallback"
+            if (reason in _recovery.TRANSIENT and
+                    q.now() - q.parse_time(fresh["created_at"]) > q.datetime.timedelta(minutes=30)):
+                require(group_pr(fresh, q) and parse(fresh) == parse(pr)
+                        and fresh["head"]["sha"] == pr["head"]["sha"], "group changed during recovery")
+                return close(q, fresh, f"infrastructure: bounded recovery exhausted ({reason})")
+            raise
     base = q.main_sha()
     deferred = []
     data = choose(q, listed, owner, base, size, deferred)
     try:
         if data is None:
-            return prepare(q, listed, owner, base, size)
+            try:
+                return prepare(q, listed, owner, base, size)
+            except (_recovery.InfrastructureFailure, urllib.error.URLError, TimeoutError, ConnectionError):
+                q.notice("Group preparation infrastructure unavailable; ordinary queue continues")
+                return "fallback"
         data = untried_prefix(q, data)
         if data is None or q.main_sha() != data["base"]:
             return "fallback"
         if not record_deferrals(q, deferred):
             return "fallback"
-        return start(q, data, owner)
-    except (Ineligible, urllib.error.HTTPError) as error:
+        if _recovery.blocker(q, data["members"][0][0], branch(data)):
+            q.notice("Exact integration group is in infrastructure cooldown; ordinary queue continues")
+            return "fallback"
+        try:
+            outcome = start(q, data, owner)
+            if outcome != "fallback":
+                return outcome
+            # A matching group may have appeared since the initial listing.
+            if any(p.get("state") == "open" for p in prior_groups(q, branch(data))):
+                return "busy"
+            return "fallback"
+        except (Ineligible, urllib.error.URLError, TimeoutError, ConnectionError) as error:
+            reason = ("GROUP_IDENTITY_UNCERTAIN" if isinstance(error, Ineligible) else
+                      _recovery.diagnostic(q.notice, "START_GROUP", error))
+            # A POST may have committed even if the response was lost. Never
+            # continue to ordinary merging until GitHub confirms no active group.
+            try:
+                result = _recovery.recover_creation(q, SimpleNamespace(
+                    branch=branch, prior_groups=prior_groups, group_pr=group_pr,
+                    parse=parse, expected_tree=expected_tree, commit_matches=commit_matches), data, owner)
+            except (_recovery.InfrastructureFailure, Ineligible) as uncertain:
+                # The outer Ineligible handler is only for pre-creation admission.
+                raise RuntimeError("Integration creation outcome uncertain; reconcile before ordinary merge") from uncertain
+            if result == "busy":
+                return result
+            try:
+                _recovery.record_blocker(q, data["members"][0][0], branch(data), "START_GROUP", reason)
+            except (urllib.error.URLError, TimeoutError, ConnectionError):
+                q.notice("Infrastructure blocker persistence failed; ordinary queue continues")
+            return "fallback"
+    except (_recovery.InfrastructureFailure, Ineligible) as error:
         q.notice(f"Merge group not started: {error}")
         return "fallback"

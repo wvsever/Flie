@@ -9,7 +9,11 @@ import re
 import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-MANIFESTS = ("docs/legal-acquisition-2026-12-07.json", "docs/legal-acquisition-retry-2026-12-07.json")
+def manifest_paths(root):
+    """Read only explicitly named, tracked-style dated candidate manifests."""
+    pattern = re.compile(r"legal-acquisition-(?:retry-)?\d{4}-\d{2}-\d{2}\.json")
+    return sorted(p for p in (root / "docs").glob("legal-acquisition-*.json")
+                  if pattern.fullmatch(p.name) and p.is_file() and not p.is_symlink())
 LANG = {"eng": "en", "nld": "nl", "fra": "fr", "deu": "de"}
 MATERIAL = {"AMENDMENT", "AMENDS", "REPEAL", "REPEALS", "COMMENCEMENT", "IMPLEMENTS",
             "IMPLEMENTING_INSTRUMENT", "TRANSITIONAL_PROVISION", "REPLACEMENT"}
@@ -202,7 +206,7 @@ def main():
     if not 0 <= args.limit <= 100:
         parser.error("limit must be 0..100")
     registry = json.loads(args.registry.read_text())
-    candidates = [s for path in MANIFESTS for s in json.loads((ROOT / path).read_text())["sources"]]
+    candidates = [s for path in manifest_paths(ROOT) for s in json.loads(path.read_text())["sources"]]
     # Include registered missing texts as leads, without granting automated permission.
     candidates += [dict(r, mode="manual") for r in registry if not r.get("sha256")]
     indexed = {r["id"]: r for line in (ROOT / "docs/legal-knowledge/generated/sources.jsonl").read_text().splitlines()
