@@ -167,6 +167,30 @@ class FindingLedgerTests(unittest.TestCase):
 
 
 class SourceIdentityRecheckTests(unittest.TestCase):
+    def test_all_indexed_discovery_recovers_missed_batches_without_regrouping(self):
+        from legalfactory import source_recheck
+        items = [{"id":"a", "recheckTargets":[{"sources":[{"sourceId":"first"}, {"sourceId":"second"}]}]},
+                 {"id":"b", "recheckTargets":[{"sources":[{"sourceId":"third"}]}]},
+                 {"id":"c", "recheckTargets":[]}]
+        plan = {"baseCommit":"commit", "asOf":"2026-12-16", "items":items,
+                "recheckPackages":[{"packageId":"original", "members":[{"id":"a"}]}]}
+        all_work = source_recheck.discovery(plan)
+        self.assertTrue(all_work["allIndexedSources"])
+        self.assertEqual(all_work["matchedSourceIds"], ["first", "second", "third"])
+        self.assertEqual([i["id"] for i in all_work["items"]], ["a", "b"])
+        self.assertEqual(all_work["recheckPackages"], plan["recheckPackages"])
+        one = source_recheck.discovery(plan, ["second"])
+        self.assertFalse(one["allIndexedSources"])
+        self.assertEqual(one["items"], [items[0]])
+        self.assertEqual(one["recheckPackages"], plan["recheckPackages"])
+        blocked = source_recheck.discovery(plan, ["third"])
+        self.assertEqual(blocked["items"], [items[1]])
+        self.assertEqual(blocked["recheckPackages"], [])
+        missing = source_recheck.discovery(plan, ["not-indexed"])
+        self.assertEqual(missing["items"], [])
+        self.assertEqual(missing["recheckPackages"], [])
+        self.assertEqual(missing["sourceIds"], ["not-indexed"])
+
     def test_explicit_instrument_labels_keep_all_candidate_manifestations(self):
         from legalfactory import source_recheck
         sources = {
