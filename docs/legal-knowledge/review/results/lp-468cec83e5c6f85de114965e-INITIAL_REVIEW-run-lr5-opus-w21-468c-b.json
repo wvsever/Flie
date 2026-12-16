@@ -1,0 +1,745 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-468cec83e5c6f85de114965e",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-468c-b",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e965518c01474d920a262622a53b622103ebd78e",
+  "startedAt": "2026-12-16T20:46:29Z",
+  "completedAt": "2026-12-16T20:49:10Z",
+  "assigned": [
+    "lk-2a32c34a-af64-426e-92af-8ec21311048b",
+    "lk-418079a9-d9db-4ef5-a172-5789419c84a5",
+    "lk-54d1b14b-cf03-42db-a896-b768f313d9d3",
+    "lk-616d0894-b951-4427-a7a8-71f00b0a54ac",
+    "lk-693a8863-ce46-49c4-9dde-6b2e21179182",
+    "lk-7b86797a-f34e-4dd6-aaa2-eb30c69abd32",
+    "lk-9ba98842-8e9f-4fc4-818f-6dc6c0bf2897",
+    "lk-a9d074ce-bdc7-427d-af1f-aac58f01d2ff",
+    "lk-adc7b0c5-d352-47ac-82ce-c7950679437f",
+    "lk-d5e7414b-f491-4da3-b8a9-2c336aa4b0f4"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-2a32c34a-af64-426e-92af-8ec21311048b",
+      "inputSha256": "402d2ac3cd112df9c7c71abb8ad8d7c529db13f9c528e62b70778e7b5b0dd549",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The actor is stated as every impétrant of a Brussels road-works site, 'including' institutional impétrants. The coordination obligation from which art. 16 exempts is placed by ordinance art. 24 (Book II, Title 4) on institutional verzoekers only ('coördineren de institutionele verzoekers hun bouwplaatsen'); the exemption list is adopted under art. 24, second paragraph. A non-institutional impétrant such as a private contractor acting for itself has no coordination obligation, so title and actor suggest broader scope than the binding text (SELF_CONTAINED probe).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e26", "e10"],
+          "proposedCorrection": "State the actor as the institutional impétrant (ordinance art. 2, 8°) subject to the coordination obligation of ordinance art. 24, citing art. 24 of the archived ordinance; add a negative scenario: a non-institutional impétrant's own site is outside the coordination obligation and this exemption is irrelevant to it.",
+          "rootCause": "OVERGENERALISED"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "Art. 16 lists alternative exemption grounds (§ 1, 1° to 3°, § 2 and § 3 items); the conditions array does not say they are alternatives, while the sub-conditions inside each ground are cumulative.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e17"],
+          "proposedCorrection": "Say that a site is exempt if it falls within any one of the listed grounds and meets all sub-conditions of that ground."
+        },
+        {
+          "id": "f3",
+          "code": "AUTHORITY",
+          "severity": "MINOR",
+          "path": "/conditions/5",
+          "explanation": "The preamble statement on connections on two roads is placed in the conditions array; a preamble is not an operative condition.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e31", "e32", "e33"],
+          "proposedCorrection": "Move the preamble remark to limitations as context only.",
+          "rootCause": "GUIDANCE_AS_LAW"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-0ade4ca35bbc08626fb060eb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-65a64b3f7d1091881cc476e7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a533b8fc308af213deb3e43",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7265e44b71028449fac076cf",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69b282a5b7078e64e294e5b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-693bace06edd06251c7763d4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcae022266fdf3608d1215da",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d04385822a329cf345d2e5c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0c1352c90ec8c84f4514fdfb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-beafe62fae2db23c669c0630",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18db303edab280e184312711",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ac85e16fe51a8953d2d5efee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e8a11caa21cb9c810b1c6bef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cabbc3f963cec745660536d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-46de569e4661dfbcf3c2a96b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6db7b08ce9b1db209bda915b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes of the decree of 4 April 2019 (annex 1 road classes, annex 4 requirements, annex 6 poster model): images in the Gazette, not read"
+      ],
+      "attestation": {
+        "propositionSha256": "402d2ac3cd112df9c7c71abb8ad8d7c529db13f9c528e62b70778e7b5b0dd549",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "NOT_APPLICABLE",
+        "applicabilityBasis": "Art. 16 sits in Book II, Title 4, which art. 49, § 2, 2°, b), leaves to a later date not yet set on the archived Justel lists, and it concerns only institutional impétrants.",
+        "blind": true
+      },
+      "notes": "Wording, thresholds and commencement match the Justel text; actor overbroad versus ordinance art. 24."
+    },
+    {
+      "propositionId": "lk-418079a9-d9db-4ef5-a172-5789419c84a5",
+      "inputSha256": "546caf9d7b4edf9c841195e2536938d5d8e948d7e90afeadfa656cf6d5e8f7b2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The actor is every impétrant of a Brussels road-works site, and the limitation says the programming obligation 'mainly' concerns institutional applicants and that a private contractor's position 'was not examined'. The archived ordinance settles it: art. 22, § 1, puts programming on institutional verzoekers for their sites subject to an authorisation, § 2 excludes their activities in a free-competition sector, and art. 14 of the decree is adopted under art. 22, § 2, second paragraph ('andere bouwplaatsen van institutionele verzoekers'). Title and actor suggest broader scope than the binding text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8", "e1"],
+          "proposedCorrection": "State the actor as the institutional impétrant (ordinance art. 2, 8°) subject to the programming obligation of ordinance art. 22, cite art. 22 and replace the 'mainly ... not examined' limitation; add a negative scenario: a non-institutional contractor's own site is not programmed at all.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "LOGIC",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The three exemption grounds of art. 14 are alternatives; the conditions array does not say so (only 2° a) and b) are cumulative).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "State that any one of 1°, 2° or 3° suffices."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-502b4d1bfe0bcab228caae5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-693bace06edd06251c7763d4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ade4ca35bbc08626fb060eb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-69b282a5b7078e64e294e5b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e2e87a6c4f6812c05fb3f4fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6c0319c9bf4c831c55a17c7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6d6ee8f49894fce66e23ebf7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes of the decree of 4 April 2019 (annex 1 road classes, annex 4 requirements, annex 6 poster model): images in the Gazette, not read"
+      ],
+      "attestation": {
+        "propositionSha256": "546caf9d7b4edf9c841195e2536938d5d8e948d7e90afeadfa656cf6d5e8f7b2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 14 (Book II, Title 3) is in force since 1 October 2019 under art. 49, § 2, and concerns only institutional impétrants; a construction company is concerned when it acts as or for one.",
+        "blind": true
+      },
+      "notes": "Text matches; actor and scope need narrowing to institutional impétrants."
+    },
+    {
+      "propositionId": "lk-54d1b14b-cf03-42db-a896-b768f313d9d3",
+      "inputSha256": "114a16c8f6e4c07e0f0acd50039a23e53cec253b1301316a937dc5ee5d1a785c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdc55ee8012da0243efcc159",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a2e3401c55042ec27595fa55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2ff84e32696285717241b7bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c80d4272e852ed84996a179e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-85eb2cc2360ab96f348bf979",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Commission decision fixing the end-of-year period (not archived)"],
+      "attestation": {
+        "propositionSha256": "114a16c8f6e4c07e0f0acd50039a23e53cec253b1301316a937dc5ee5d1a785c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 40 (Book III) is in force since 1 October 2019 and binds any impétrant, including a contractor, of a site subject to a site-execution authorisation.",
+        "blind": true
+      },
+      "notes": "Matches art. 40 in full; exceptions and the authorisation-only scope are right."
+    },
+    {
+      "propositionId": "lk-616d0894-b951-4427-a7a8-71f00b0a54ac",
+      "inputSha256": "bd4926720d60c9a37234432ca25f7b1e93633a25e1218af5eac449cdf7ae29c8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-cdc55ee8012da0243efcc159",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a2e3401c55042ec27595fa55",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9c14daf0807501e45b8d666",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fd9c9bb2368f2cc8bca39e1a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-37448996c33a756b842bd569",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-89a4bc14346b7003d5f60f1e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c80d4272e852ed84996a179e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-85eb2cc2360ab96f348bf979",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-35259ad53c3f063a5bc1c26d",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Annex 6 of the decree (poster model), image not read"],
+      "attestation": {
+        "propositionSha256": "bd4926720d60c9a37234432ca25f7b1e93633a25e1218af5eac449cdf7ae29c8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 41 and ordinance art. 67 (Book III) are in force; they bind the beneficiary of a Commission decision lifting the three-year ban, an institutional impétrant, with limited practical effect while coordination is deferred, as the record says.",
+        "blind": true
+      },
+      "notes": "Matches art. 41 and ordinance art. 67, § 2; the 6 working days / one week difference is kept open."
+    },
+    {
+      "propositionId": "lk-693a8863-ce46-49c4-9dde-6b2e21179182",
+      "inputSha256": "6539e770eda3504878f485eb7423a7929baba8f797ba1fb32c12002c6b72cf6e",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/exceptions/1",
+          "explanation": "Art. 39, § 4 (pile and sheet-pile driving, crushing debris and jackhammers only 9:00-18:00 on Sunday and 7:00-18:00 on other days, save emergency or wider hours expressly authorised) is an independent restriction with its own trigger (the technique used) and its own exceptions, not an exception to the § 1 hours; filed under 'exceptions' it inverts the Boolean logic (an exception that narrows the rule). The § 2 tunnel and tram regimes are likewise put under conditions although the action says the record covers works other than those of §§ 2 to 4. No reason for the non-split is given.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e14", "e19", "e9", "e10", "e1"],
+          "proposedCorrection": "Split § 4 into its own prohibition record (actor: impétrant on a Brussels road-works site; exceptions: emergency, wider hours expressly in the authorisation within §§ 1 to 3) with a successor edge; keep §§ 1 to 3 here with § 2 stated as a separate regime for tunnel and tram works and § 3 as the derogation.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdc55ee8012da0243efcc159",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a96fc111150d2f862d311cd0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5808ddedaacb651a390e9227",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f9731d3d25c302b95cf23506",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ebb616b0a1c3e50665abd2d9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2ff84e32696285717241b7bb",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c80d4272e852ed84996a179e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annexes of the decree of 4 April 2019 (annex 1 road classes, annex 4 requirements, annex 6 poster model): images in the Gazette, not read",
+        "Municipal police and noise regulations (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "6539e770eda3504878f485eb7423a7929baba8f797ba1fb32c12002c6b72cf6e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 39 (Book III) is in force since 1 October 2019, § 1, 1° and 2°, a), since 1 December 2020, and binds every impétrant including a non-institutional contractor.",
+        "blind": true
+      },
+      "notes": "Hours, commencement and derogations match the text; the record bundles an independent noisy-technique restriction as an exception."
+    },
+    {
+      "propositionId": "lk-7b86797a-f34e-4dd6-aaa2-eb30c69abd32",
+      "inputSha256": "eb1939723b7c47b96eb69b13f0e4743605d8748025e39cef31c27527b6a104f9",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation on the declaration regime cites ordinance arts. 47 to 49 but not art. 52 (simplified procedure): for sites exempt from particular execution conditions no intervention of the administrator is needed and the declarant completes the site on the same day it starts, which bears on the 24-hour condition of art. 24, 2°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add ordinance art. 52 to the limitation and record the same-day completion rule next to the 24-hour condition, without resolving the difference.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-b2ea597fe431a8a735bf41af",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b774b981fd1356c7cd9919fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-040749da36fb7d940c0050d3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93ba9a7ed521b6787d66602e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-56cde1a44a0e46a953e0e810",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f81ca26f26bda523c36c6ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5559f915ee645ed02f63b79c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-29de35a79bb893bb79193cb3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "eb1939723b7c47b96eb69b13f0e4743605d8748025e39cef31c27527b6a104f9",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 24 (Book II, Title 5) is in force since 1 October 2019 and applies to any impétrant declaring a small site, including a contractor.",
+        "blind": true
+      },
+      "notes": "Conditions, quarterly limit and § 2 cross-reference match art. 24."
+    },
+    {
+      "propositionId": "lk-9ba98842-8e9f-4fc4-818f-6dc6c0bf2897",
+      "inputSha256": "f2ffbcc705988bf6193e09e8ff35922d13d8490ec340894764b64dc301b9ecce",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29abf55df057efdf82a02a94",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0c4d8ab0b61a42375adbc5ae",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c9b1619366e665f504fdf46b",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": ["Any commencement decree not linked on the Justel lists (none found)"],
+      "attestation": {
+        "propositionSha256": "f2ffbcc705988bf6193e09e8ff35922d13d8490ec340894764b64dc301b9ecce",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Commencement rules of the ordinance and decree governing all Brussels road-works sites, read with the archived Justel implementing-decree lists.",
+        "blind": true
+      },
+      "notes": "Art. 49, §§ 1 and 2 match; the ordinance list is partial but marked 'include' and points to the full record."
+    },
+    {
+      "propositionId": "lk-a9d074ce-bdc7-427d-af1f-aac58f01d2ff",
+      "inputSha256": "e02ad73d47f791d66a44f90c2636be0ca3be3388bf4d1c63ad13289998f81981",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/conditions/1",
+          "explanation": "The art. 13, 1°, a), requirement (state that a permit is needed and give its number) is a completeness rule of the application with its own consequence (incomplete file), distinct from the art. 5 eligibility of works.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e10"],
+          "proposedCorrection": "Consider a separate record for art. 13, 1°, a), linked to this one, or say that it is an application-completeness rule."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-35ce44ffc205433413c358df",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-aab62368f6258944dae64663",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-86530983e21e2754763fcb80",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7e05102350ef088b88c1ff9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7fdcfab887664b4c16f24c37",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d73d8c1abccf90ba661c9214",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60905fc3cb0c9326d3cfb7dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b199b9e9b730f60da1ad9d9d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b615a1f53346bd45a10ce8a5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38995dfabb56c1b9aa0070b3",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Ministerial decree list of works (annex I) not reread here",
+        "Current status of the RENOLUTION scheme (applications still accepted), not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "e02ad73d47f791d66a44f90c2636be0ca3be3388bf4d1c63ad13289998f81981",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels premium decree of 31 March 2022 in force since 31 March 2022 with no amendment shown; it concerns the customer's premium for works a contractor carries out.",
+        "blind": true
+      },
+      "notes": "Arts. 1, 10°, 19°, 20°, 5, 6 and 13, 1°, a), match the archived Justel text."
+    },
+    {
+      "propositionId": "lk-adc7b0c5-d352-47ac-82ce-c7950679437f",
+      "inputSha256": "617d06dcb8c91efb527c43eff2e74e25d817d252fd5731d0ab1ed687d67364d8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-a2e3401c55042ec27595fa55",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c9c14daf0807501e45b8d666",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-858044432f0a2192f1583ca4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35259ad53c3f063a5bc1c26d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9a9e5b525b0c717925ff43bf",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-49c4ab4b4082373e128a8136",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "617d06dcb8c91efb527c43eff2e74e25d817d252fd5731d0ab1ed687d67364d8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 42 (Book III, Title 3) is in force since 1 October 2019 and binds any impétrant subject to ex officio measures under ordinance arts. 69 and 70.",
+        "blind": true
+      },
+      "notes": "Matches art. 42 and ordinance arts. 69 and 70."
+    },
+    {
+      "propositionId": "lk-d5e7414b-f491-4da3-b8a9-2c336aa4b0f4",
+      "inputSha256": "0d3699d9e2f95e19cef170ea2f15118d7b33ec3646a00f060fccc9ffc0f9b2b0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-0ec784a5b120977c33a5740b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f93f5f984e8e53e403abd40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7f773d022229985e093024b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29bb94a4656a6e71b33425b4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ea182ef7feb53ac1c6b58435",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cdbf6df867df7c58decc16e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-106c812036e82ff6d54f4aa7",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Annex 2 of the decree (municipal roads requiring the Commission's opinion), image not read",
+        "Annex 4, title III (bypass corridor requirements), image not read"
+      ],
+      "attestation": {
+        "propositionSha256": "0d3699d9e2f95e19cef170ea2f15118d7b33ec3646a00f060fccc9ffc0f9b2b0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Art. 20 is in force since 1 October 2019 and applies to any impétrant applying for a site-execution authorisation that needs the Commission's opinion under ordinance art. 32.",
+        "blind": true
+      },
+      "notes": "Matches art. 20 and art. 38, § 1, first paragraph, and § 2; ordinance art. 32 correctly described."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.5,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

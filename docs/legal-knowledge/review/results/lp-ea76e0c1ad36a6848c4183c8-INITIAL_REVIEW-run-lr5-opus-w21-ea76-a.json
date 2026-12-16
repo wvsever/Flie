@@ -1,0 +1,603 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-ea76e0c1ad36a6848c4183c8",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-ea76-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e965518c01474d920a262622a53b622103ebd78e",
+  "startedAt": "2026-12-16T20:42:45Z",
+  "completedAt": "2026-12-16T20:45:47Z",
+  "assigned": [
+    "lk-3c93ce18-83b8-4e2c-b433-900bebec592c",
+    "lk-4919c629-82fb-4e6e-81f7-7f4e486ff189",
+    "lk-4eb332fc-d483-4440-82ae-7c8608bfbd43",
+    "lk-507e9ebd-e52e-4c76-bc31-36ca83890350",
+    "lk-56d56cdb-47cf-4da4-917f-e2dbd417569e",
+    "lk-584b9c65-7343-4db3-ac87-0a9aa4fd6207",
+    "lk-5b69c512-b07a-432c-91b6-0944c801e52c",
+    "lk-665cc7d6-cf86-4002-9656-25239d64fd12",
+    "lk-7635c930-65f2-43f5-a28d-a70c94d407f8",
+    "lk-794713c5-a289-401b-b5cd-c7f986a1e16f"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-3c93ce18-83b8-4e2c-b433-900bebec592c",
+      "inputSha256": "af71225a69edebf5c10735042483fb31fd1d8929b12936bc09e9962fe08d618f",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins two independently amendable rules of art. 175/16 with different actors and triggers: the applicant's duty to attach an impact report to an annex B application (first paragraph) and the optional pre-application scoping opinion procedure with the administration's 30-day and the authority's 45-day deadlines, the fallback on the administration's opinion and the renewable-energy limit added by the decree of 9 July 2026 (fourth to sixth paragraphs).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "Split into (a) an obligation record: the applicant for a permit for an annex B project (not also in annex A, art. 175/15) attaches an impact report with the elements 1 to 9, and (b) a separate procedural record for the optional scoping opinion (30/45 days, fallback on the administration's opinion, later requests still possible, renewable-energy limit in force 20 August 2026).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "COVERAGE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The title and action list only elements 1-5 and 9; the non-technical summary (8) is always required and 6-7 where applicable, which appears only in the limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Name all nine elements in the obligation record, with 6 and 7 as conditional."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f7e96d9b8bc4728a3abe8db6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cdfd03d113dd56f0741a8c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43dfc1cd6c442368cb33d0c9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Archived Justel Dutch consolidation of the Brussels Planning Code (text updated to 27 October 2026); French authentic text and any amendment after 27 October 2026 not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "af71225a69edebf5c10735042483fb31fd1d8929b12936bc09e9962fe08d618f",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A construction company may be permit applicant or supply site schedule and nuisance data for an impact report on a Brussels annex B project.",
+        "blind": true
+      },
+      "notes": "Wording matches art. 175/16 as in force from 1 September 2019, with the 2026 paragraph noted; split needed for atomicity."
+    },
+    {
+      "propositionId": "lk-4919c629-82fb-4e6e-81f7-7f4e486ff189",
+      "inputSha256": "d7c8662f91027fb4aa2bdc171b499293c4572ec916f46a58bd31d17c67f37bdd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e38310a20cdbab045d85b897",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-391cf8f2881063a500fe91ca",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e48134b79cd93fc236b08a8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Archived Justel Dutch consolidation of the Brussels Planning Code (text updated to 27 October 2026); French authentic text and any amendment after 27 October 2026 not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "d7c8662f91027fb4aa2bdc171b499293c4572ec916f46a58bd31d17c67f37bdd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A builder acting as or with the designer of a Brussels project can request a project meeting before filing a permit application.",
+        "blind": true
+      },
+      "notes": "Art. 188/12 §§ 1 and 4 correctly stated; kind 'definition' is imprecise for a procedural option but harmless."
+    },
+    {
+      "propositionId": "lk-4eb332fc-d483-4440-82ae-7c8608bfbd43",
+      "inputSha256": "5022f24baa4a892933d5ebaa9d1661d83f7e867826c84d943b2c9b709a00d5ef",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-d65e4dc74642ced21a53caf3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cf86615e2fedae7f1819bc90",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a39c2911a4cd6df49c8526ef",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Archived Justel Dutch consolidation of the Brussels Planning Code (text updated to 27 October 2026); French authentic text and any amendment after 27 October 2026 not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "5022f24baa4a892933d5ebaa9d1661d83f7e867826c84d943b2c9b709a00d5ef",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Regulations adopted under art. 87 (site hours, nuisance) bind works carried out by contractors in Brussels.",
+        "blind": true
+      },
+      "notes": "Enabling provision correctly recorded as reference; not amended by the 2026 ordinance."
+    },
+    {
+      "propositionId": "lk-507e9ebd-e52e-4c76-bc31-36ca83890350",
+      "inputSha256": "ddbdbfbfa8c44320d3017c60ea5abc81ead446300de58c806098dab8169f8fb1",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Arts. 215 (safeguard list) and 234 (protected property) are separately amendable, but they set the same rule for the same actor and the only difference (ministerial approval during school summer holidays, art. 234 only) is recorded; a justified non-split should be stated in the limitations.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6"],
+          "proposedCorrection": "Add a limitation explaining why the two parallel articles are kept together."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-60a3177a619d39426be90fbc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f05172a0731e05a25c453ee5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca5780f08a00942be2ff741f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8724f9e278cf9af9395e316",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8750464401ff9ab1eec40038",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a4afb70eb993354e4196c162",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Archived Justel Dutch consolidation of the Brussels Planning Code (text updated to 27 October 2026); French authentic text and any amendment after 27 October 2026 not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "ddbdbfbfa8c44320d3017c60ea5abc81ead446300de58c806098dab8169f8fb1",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A demolition contractor may be asked to execute a mayor's demolition order on listed or protected property in Brussels.",
+        "blind": true
+      },
+      "notes": "Notification, approval and 40-day tacit enforceability match both articles."
+    },
+    {
+      "propositionId": "lk-56d56cdb-47cf-4da4-917f-e2dbd417569e",
+      "inputSha256": "cb39f2fc8387f806db4aa70b6ae21f6a9209dd5cf76ca64ed691753cb51c232b",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins art. 301 (who may detect offences, site access, information requests, questioning, house-search limits: an authority power) with art. 302 (on-site oral stop order, confirmation on pain of lapse, 10-day notification to client and contractor, summary proceedings): different actors, triggers and consequences, separately amended (2009, 2014).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e6"],
+          "proposedCorrection": "Split into (a) a reference/authority-power record for art. 301 access and investigation powers with the consent or police-judge condition for house searches, and (b) a record for art. 302 addressed to the contractor and client: stop works on an oral on-site order; the order lapses unless confirmed by the mayor or delegated official; report and confirmation served within ten days; lifting via summary proceedings; continuing works in breach is an offence under art. 300, 16°, and officials may seal the site (art. 303).",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EVIDENCE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The duty to stop is stated as the contractor's obligation, but its binding consequence (art. 300, 16°: continuing works in breach of the stop order or confirmation is an offence) is not cited; 'exceptions' lists lapse and summary proceedings, which are not exceptions.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e5"],
+          "proposedCorrection": "Cite art. 300, 16° and move lapse and the remedy to conditions/limitations."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7847750ecea0de5632fed44c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c2065c1bcfce6a88fde53529",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-285c6a3bf0e9520ae1c7fbe7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4802489ed9797f53ca9bb29e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Archived Justel Dutch consolidation of the Brussels Planning Code (text updated to 27 October 2026); French authentic text and any amendment after 27 October 2026 not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "cb39f2fc8387f806db4aa70b6ae21f6a9209dd5cf76ca64ed691753cb51c232b",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors executing works on a Brussels site are addressees of stop orders under art. 302.",
+        "blind": true
+      },
+      "notes": "Text read correctly; record is compound."
+    },
+    {
+      "propositionId": "lk-584b9c65-7343-4db3-ac87-0a9aa4fd6207",
+      "inputSha256": "a29622b838bc242d972d33925bc63791bf67d659c5de92acb95ba49c7fe24da5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-e8deedec846c6b5a8f2e42a9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5918e3c8f40623e8bc7a8c60",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c5bb04c112b26d30bf3c83ab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Archived Justel Dutch consolidation of the Brussels Planning Code (text updated to 27 October 2026); French authentic text and any amendment after 27 October 2026 not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "a29622b838bc242d972d33925bc63791bf67d659c5de92acb95ba49c7fe24da5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Phased Brussels permits held or executed by a construction company follow per-phase lapse start dates.",
+        "blind": true
+      },
+      "notes": "Art. 101/1 correctly stated; the 3-year cap binds the content of the permit."
+    },
+    {
+      "propositionId": "lk-5b69c512-b07a-432c-91b6-0944c801e52c",
+      "inputSha256": "ef80d8b23b583597c51400945b46c873c5a633e42857dafa727257930346a641",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "Four parallel provisions (arts. 210 § 4, 212 § 2, 223 § 2, 229 § 2) with the same actor and duty are combined; the different sanction wording (joint liability in art. 223 § 2, reference to art. 301 in art. 212 § 2) is recorded in limitations, so the non-split is defensible but should be stated as such.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4"],
+          "proposedCorrection": "Add a limitation stating the justified non-split."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-001f77f706dfd26db0a86d20",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cac60fde8069c591ce81f28e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-4633469cea5daead80027b96",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2baaa487f193a40c8e69daf4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f715a15cb8b4b740e296356",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2169fcd629dfc8fcaabb968f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e5bad13d84744a72ca1310da",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-82c11d58acd7db29035f4311",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bff701c40e7f7740932d2a74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-883e9b0bee2d2c977385f9c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9df10246e83da3055dafc389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f155e2b972acac8cbb4fc2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Archived Justel Dutch consolidation of the Brussels Planning Code (text updated to 27 October 2026); French authentic text and any amendment after 27 October 2026 not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "ef80d8b23b583597c51400945b46c873c5a633e42857dafa727257930346a641",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor instructed to work on a Brussels heritage property is among the persons the owner must inform.",
+        "blind": true
+      },
+      "notes": "Fifteen-day duty and art. 300, 5°, f) offence read correctly in all four articles."
+    },
+    {
+      "propositionId": "lk-665cc7d6-cf86-4002-9656-25239d64fd12",
+      "inputSha256": "6b33ce4db6bca093368e4804788af8f6e8e7f3fdd28cfd2723eda42c1a47e5ab",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins the finder's three-day declaration duty (§ 1, first paragraph; offence art. 300, 11°) with the preservation and access period of up to 21 working days, the Government extension and the owner's and permit holder's five-day onward notices (§ 2), the suspension and lapse of the permit (§ 3) and site restoration (§ 4): different actors (finder, owner, permit holder, Region) and triggers.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e5"],
+          "proposedCorrection": "Split into (a) the finder's declaration within three days to site owner, Region and, for finds during permit execution, the permit holder (art. 300, 11°); (b) the preservation/access period of at most 21 working days from the declaration, suspended for force majeure or fault of the owner or permit holder, with the § 2 extension and the five-day registered-letter duties of the owner (to tenant/user) and the permit holder (to those charged with the works); (c) the suspension of a permit whose execution threatens the goods and its lapse on listing or protection, with compensation under art. 247.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The 21-working-day period is suspended when surveys are impossible through force majeure or fault of the owner or permit holder (§ 1, third paragraph), which the record omits; the condition on the extension names only the permit holder although the owner must also inform the tenant or user.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e4"],
+          "proposedCorrection": "Add the suspension rule and both five-day duties."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-76f59b1277de55795b53cbb9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-eea72aef133e190c47573fc7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5ff89f29eaa1adf0fb208f5f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f155e2b972acac8cbb4fc2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Archived Justel Dutch consolidation of the Brussels Planning Code (text updated to 27 October 2026); French authentic text and any amendment after 27 October 2026 not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "6b33ce4db6bca093368e4804788af8f6e8e7f3fdd28cfd2723eda42c1a47e5ab",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors' workers may be the finder of archaeological goods on Brussels building sites, and their works may be suspended.",
+        "blind": true
+      },
+      "notes": "Article read in full; record is compound."
+    },
+    {
+      "propositionId": "lk-7635c930-65f2-43f5-a28d-a70c94d407f8",
+      "inputSha256": "051a6df84a2589411e5899dc1d51e6b637d0d032045d8f0b23899bf3bbc05943",
+      "digestVersion": "2",
+      "disposition": "SPLIT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The record joins two distinct procedural rules from different articles: the pre-decision defence right within thirty days of the sanctioning official's resumption letter (art. 313/4 § 3) and the post-decision suspensive appeal for annulment within thirty days of notification, with the four-month (+15 days) decision period and tacit confirmation (art. 313/9); triggers, addressees and consequences differ.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e5", "e6", "e7", "e8"],
+          "proposedCorrection": "Split into (a) art. 313/4 § 3: after the conciliation phase the sanctioning official notifies the resumption by registered letter; the offender may submit defence within thirty days of receipt and ask to be heard (hearing extends the art. 313/5 § 2 period by fifteen days); (b) art. 313/9 with art. 313/7: the fine decision is served within ten days; appeal by registered letter to the designated official within thirty days of notification, suspensive; decision within four months (+15 days if a hearing was asked), otherwise the fine is confirmed.",
+          "rootCause": "COMPOUND"
+        },
+        {
+          "id": "f2",
+          "code": "CONDITIONS",
+          "severity": "MINOR",
+          "path": "/conditions",
+          "explanation": "The defence letter is sent only after the conciliation phase of art. 313/4 § 2 and before a decision; conditions is empty.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e8"],
+          "proposedCorrection": "Add the conciliation-phase precondition."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-51e791495e4e128c2cc00d7a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a0b24d106a67b034a1497a69",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0f574acc2775ecf08c3faaf9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-96f4e9587a3dc51739345ec2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1f89dbf80282c9c129e25b0f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8307bcb9ef6bf88b52705f2",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-554408c1a9d0ec0764ac821e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3fb2ecc1ba9bc2c8668025ea",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Archived Justel Dutch consolidation of the Brussels Planning Code (text updated to 27 October 2026); French authentic text and any amendment after 27 October 2026 not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "051a6df84a2589411e5899dc1d51e6b637d0d032045d8f0b23899bf3bbc05943",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A contractor that carried out unpermitted works in Brussels can be an offender in the administrative fine procedure.",
+        "blind": true
+      },
+      "notes": "Deadlines read correctly; record is compound. Administrative fines follow the Code, not Criminal Code art. 78."
+    },
+    {
+      "propositionId": "lk-794713c5-a289-401b-b5cd-c7f986a1e16f",
+      "inputSha256": "1bc3003fe6d64b268c8d620737e9a2c2332a2e0c7f79b185531ab10a9dea2a41",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The exception entry says §§ 3-8 are covered by a separate proposition but names none; lk-20f7ec38-d913-4036-8706-0a565ddbb74e covers §§ 4-8 (suspensions), and § 3 (ten-year lapse for green-space and management permits) appears uncovered.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Name lk-20f7ec38-d913-4036-8706-0a565ddbb74e and state that § 3 is not separately recorded."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-3409117934461ffb4d492d91",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f3663205304eedc3b690c3f0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e8deedec846c6b5a8f2e42a9",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Archived Justel Dutch consolidation of the Brussels Planning Code (text updated to 27 October 2026); French authentic text and any amendment after 27 October 2026 not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "1bc3003fe6d64b268c8d620737e9a2c2332a2e0c7f79b185531ab10a9dea2a41",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction companies holding or executing Brussels urban planning permits are affected by the three-year start and one-year interruption lapse rules.",
+        "blind": true
+      },
+      "notes": "§§ 1-2 read correctly; extension kept as the rule's exception."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.5,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 30
+  }
+}

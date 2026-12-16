@@ -1,0 +1,634 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-97ea8894074056870669813f",
+  "phase": "INITIAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-97ea-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e965518c01474d920a262622a53b622103ebd78e",
+  "startedAt": "2026-12-16T20:42:48Z",
+  "completedAt": "2026-12-16T20:45:56Z",
+  "assigned": [
+    "lk-b2c970c1-7804-4d19-a7c2-2bb7b87ce335",
+    "lk-bab03e64-b5f4-4431-b2f2-97666a04b421",
+    "lk-bd08bdf2-a975-4112-9314-e78c2afed52d",
+    "lk-c05a24bc-7117-4dc2-9529-a736c1778ed7",
+    "lk-c1b779b8-8bc2-41a0-859b-4d054b46736c",
+    "lk-dd05f7d5-5633-4607-8d56-c9313b0b2e82",
+    "lk-eb9f0748-a16a-4770-a5da-7abc9463302d",
+    "lk-f5c7c273-5ec1-4b56-958a-cdbc909c0640",
+    "lk-f817d258-3f2e-4c61-96de-3c9f27a84dec",
+    "lk-fdf0866c-436c-4682-9bdc-b639e0d7b4ef"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b2c970c1-7804-4d19-a7c2-2bb7b87ce335",
+      "inputSha256": "4ffe14fe6a6c1ffa189175690e8ce8da14a98d25fa118afd902d7e4dd5a64100",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The record states when the art. 191 suspension starts but not when it ends: under § 4 second paragraph it is lifted when the acknowledgement of the complete amended file is sent; under § 5 second paragraph the decision period only starts from that acknowledgement; under § 3 third paragraph the suspension is lifted if no acknowledgement or incompleteness notice is sent within 30 days.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e5", "e6"],
+          "proposedCorrection": "Add a timing entry for the end of the suspension (§ 3 third paragraph, § 4 second paragraph, § 5 second paragraph).",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Art. 197/10bis § 2 reduces the two 30-day periods of art. 191 § 3 to 20 days for chapter IIIbis applications (school capacity and social housing applications filed up to 30 June 2025); art. 197/21 third paragraph excludes art. 191 for all chapter IIIter renewable-energy applications (solar up to 100 kW, non-geothermal heat pumps, combinations and geothermal heat pumps), not only solar and heat-pump ones as loosely described.",
+          "resolution": "OPEN",
+          "evidenceIds": [],
+          "proposedCorrection": "Mention art. 197/10bis § 2 and describe the art. 197/21 carve-out as covering all art. 197/19 § 1 applications.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8a756be5d69807e06d93d6ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7189edd1c71d96e5fd760930",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-371f92e2ff434ace082234ce",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004 French text (equally authentic) not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "4ffe14fe6a6c1ffa189175690e8ce8da14a98d25fa118afd902d7e4dd5a64100",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Planning Code permit procedure and offence rules apply to construction works and permit applications in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 191 §§ 1-6 checked against the archived consolidation; quotes, the Government refusal rule and the § 5 initiative condition are correct."
+    },
+    {
+      "propositionId": "lk-bab03e64-b5f4-4431-b2f2-97666a04b421",
+      "inputSha256": "a0fbff484da1132793f661a43ea4b04699b3fa54638e822fad9e16b90e3614a4",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "The action also states the 10° rule that extension requests go to the delegated official, which is a separate rule from simultaneous filing.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5"],
+          "proposedCorrection": "Move the 10° extension-request rule to a limitation or a separate record.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-1981bd5950ac40bdf5fd05dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-055b33bd8ce6ffc0df4cf4c8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a51994d0af8062373c35767f",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004 French text (equally authentic) not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "a0fbff484da1132793f661a43ea4b04699b3fa54638e822fad9e16b90e3614a4",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Planning Code permit procedure and offence rules apply to construction works and permit applications in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 176/1 1° to 10° read in full; inserted 2017, in force 1 September 2019, no later amendment marker."
+    },
+    {
+      "propositionId": "lk-bd08bdf2-a975-4112-9314-e78c2afed52d",
+      "inputSha256": "c97cad72df111b58ab8e1bc6c2756bd6b8297779871a2d21a24727349d1adf8d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8c0fe34c6958923cd04a73ba",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a365ef4ac7f17a633c48b3c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-36da89fedce9b53a4fb49a0e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004 French text (equally authentic) not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "c97cad72df111b58ab8e1bc6c2756bd6b8297779871a2d21a24727349d1adf8d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Planning Code permit procedure and offence rules apply to construction works and permit applications in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 116/2 and art. 105/1 (applications filed after 1 January 2019) read; quote and effect correct."
+    },
+    {
+      "propositionId": "lk-c05a24bc-7117-4dc2-9529-a736c1778ed7",
+      "inputSha256": "8a66c227a59f0394457dfc42380be9fba4afa1611bb445cfef67d05149c5c24a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/exceptions",
+          "explanation": "The Brussels Mobility consultation in art. 177 § 2 is 'onder voorbehoud van § 4' (Government list of works exempted wholly or partly from the opinions); and since 20 August 2026 art. 197/21 fourth paragraph derogates from art. 177 § 2 for art. 197/19 § 1, 1° to 3° renewable-energy applications. Neither is mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3"],
+          "proposedCorrection": "Add the § 4 exemption list (decree of 13 November 2008 as amended) and the art. 197/21 derogation as exceptions to the consultation duty.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record joins two rules with different actors: the substantive conformity requirement of art. 189/1 for the permit and the procedural consultation duty of the delegated official under art. 177 § 2, 3°.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3"],
+          "proposedCorrection": "Consider splitting conformity (art. 189/1) from consultation (art. 177 § 2, 3°).",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-e5d551b5b76342cd2ffe88ee",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3168ef1d57e2e80d2c149f46",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-aa9554fb7a276f246eef9127",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-055b33bd8ce6ffc0df4cf4c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a51994d0af8062373c35767f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4763ce615c6465e17ca8d00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e907d820578e7b925178f6c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a66bcf47dd4333ca4a8ed9a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0ed1a49e3decca9d56fbcbde",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004 French text (equally authentic) not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "8a66c227a59f0394457dfc42380be9fba4afa1611bb445cfef67d05149c5c24a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Planning Code permit procedure and offence rules apply to construction works and permit applications in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 189/1 (amended 2023) and art. 126 § 11, 3° read; the derogation is correctly limited to the regional mobility plan."
+    },
+    {
+      "propositionId": "lk-c1b779b8-8bc2-41a0-859b-4d054b46736c",
+      "inputSha256": "1f557c0f95bf780cbbc04c885dd2152b26e3c0ddc4fcfca5407baa70bfdadbc0",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "The title states that the fire service must be consulted on every urban planning permit application and that no permit may be issued without its opinion. Since 20 August 2026 art. 197/21 fourth paragraph (inserted by BESL 2026-07-09/28) provides that, by derogation from arts. 126 § 11 and 177 § 2, applications under art. 197/19 § 1, 1° to 3° (solar installations up to 100 kW, non-geothermal heat pumps under 50 MW and combinations) are not submitted to the administrations and advisory bodies; art. 197/22 even deems small solar permits granted without a decision. The record has no exception and its absolute wording is wrong for these applications, which construction companies commonly file.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e3", "e4"],
+          "proposedCorrection": "Add an exception: from 20 August 2026 applications under art. 197/19 § 1, 1° to 3° are not submitted to the fire service or other advisory bodies (art. 197/21, fourth paragraph); qualify 'every application' and 'no permit without its opinion' accordingly.",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6dd4f68b464701299c775730",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8e907d820578e7b925178f6c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a66bcf47dd4333ca4a8ed9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-055b33bd8ce6ffc0df4cf4c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a51994d0af8062373c35767f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4763ce615c6465e17ca8d00",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004 French text (equally authentic) not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "1f557c0f95bf780cbbc04c885dd2152b26e3c0ddc4fcfca5407baa70bfdadbc0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Planning Code permit procedure and offence rules apply to construction works and permit applications in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Arts. 126 §§ 2-4 and 177 §§ 2-3 read; the § 4 exemption list is correctly noted. Blocking issue is the 2026 renewable-energy derogation."
+    },
+    {
+      "propositionId": "lk-dd05f7d5-5633-4607-8d56-c9313b0b2e82",
+      "inputSha256": "42b8cdc7cb05e9d130501b5da4cca518b9a7d4eb44b93d1b5e03eeef8465b197",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-8d0ba2fd86af8d37ad8771e0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4eb6a2c67b298a1830db9b7a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9a127ffc2c3f8cccb4f37750",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004 French text (equally authentic) not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "42b8cdc7cb05e9d130501b5da4cca518b9a7d4eb44b93d1b5e03eeef8465b197",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Planning Code permit procedure and offence rules apply to construction works and permit applications in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 98 §§ 2, 2/1 and 3 read in the consolidation (last amended 2017, in force 1 September 2019); quotes and structure correct."
+    },
+    {
+      "propositionId": "lk-eb9f0748-a16a-4770-a5da-7abc9463302d",
+      "inputSha256": "1bf724bd3c4422b69c5ae98bf9d33a1a8087cd97e867543c5b041a5e634f24e5",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-1f715a15cb8b4b740e296356",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-60a3177a619d39426be90fbc",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f05172a0731e05a25c453ee5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f155e2b972acac8cbb4fc2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9df10246e83da3055dafc389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db9b7e39a8df7f54213b013",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e92b45d5211460577d7ace8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adbb267dd7b62d90f8718212",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-22e2b95e5932f462fb6a4163",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cacbf01334557589ae6e0885",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004 French text (equally authentic) not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "1bf724bd3c4422b69c5ae98bf9d33a1a8087cd97e867543c5b041a5e634f24e5",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Planning Code permit procedure and offence rules apply to construction works and permit applications in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Arts. 214, 219, 231, 236 and 300, 5° a) and b) read; the extension to protected and pending-procedure property and the offence link are correct."
+    },
+    {
+      "propositionId": "lk-f5c7c273-5ec1-4b56-958a-cdbc909c0640",
+      "inputSha256": "cc88c4dc97e044ee021c1ca0c18682a546e544777705af5feb2e3d20696a7d3e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "Art. 197/2 last paragraph reduces the 45-day periods of art. 176 third paragraph to 20 days for chapter IIIbis applications (school capacity and social housing, filed up to 30 June 2025); art. 12/2 lets the Government allow electronic filing instead of registered letter. Neither is mentioned.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2"],
+          "proposedCorrection": "Add a limitation on the art. 197/2 reduced period for pending chapter IIIbis applications and on electronic filing under art. 12/2.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-71ff337cbfae32691607698a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1981bd5950ac40bdf5fd05dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-055b33bd8ce6ffc0df4cf4c8",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004 French text (equally authentic) not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "cc88c4dc97e044ee021c1ca0c18682a546e544777705af5feb2e3d20696a7d3e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Planning Code permit procedure and offence rules apply to construction works and permit applications in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Art. 176 read in full (2017 text, in force 1 September 2019)."
+    },
+    {
+      "propositionId": "lk-f817d258-3f2e-4c61-96de-3c9f27a84dec",
+      "inputSha256": "76e0644a07261758c4dac7708e0c82eba3cdc2b28e8663cee908ff8336bff920",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "QUANTITY",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "The limitation says the criminal penalties were not read, but art. 306 is in the archived text: 8 days to 1 year and/or EUR 100-25,000, and 15 days to 2 years and/or EUR 500-50,000 for persons who build or place installations professionally (which covers contractors), with Book I of the Criminal Code applicable (so the criminal fines carry the surcharge multiplier of Criminal Code art. 78, x8 from 1 September 2026; the art. 313/2 administrative fine does not).",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e7"],
+          "proposedCorrection": "Replace 'not read' with the art. 306 penalty ranges or refer to the proposition that covers them.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "ATOMICITY",
+          "severity": "MINOR",
+          "path": "/title",
+          "explanation": "The record bundles offences 1°, 2°, 2°/1, 3° and 4° of art. 300, each with its own elements.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e2", "e3", "e4", "e6"],
+          "proposedCorrection": "Acceptable as an offence list; consider separate records if offences are used individually.",
+          "rootCause": "COMPOUND"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f155e2b972acac8cbb4fc2ae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9be592589690f944d17368e4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7847750ecea0de5632fed44c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3a66151a2f7f3267cbbe2e69",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72c24b5e69edc78e875a04c2",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-51e791495e4e128c2cc00d7a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004 French text (equally authentic) not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "76e0644a07261758c4dac7708e0c82eba3cdc2b28e8663cee908ff8336bff920",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Planning Code permit procedure and offence rules apply to construction works and permit applications in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Arts. 300, 300/1, 306 and 313/1-313/3 read; quotes, the 2°/1 knowledge condition and the 250-100,000 euro administrative fine are correct."
+    },
+    {
+      "propositionId": "lk-fdf0866c-436c-4682-9bdc-b639e0d7b4ef",
+      "inputSha256": "c814953a6c4190b9d83889d3bbd13215d601947c9293dc492e992f05200fe928",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions",
+          "explanation": "Since 20 August 2026 art. 197/21 third paragraph provides that art. 177/1 (applicant amendments before the delegated official) does not apply while an application under art. 197/19 § 1 (solar installations, heat pumps and combinations) is being handled. The record states without exception that the applicant may amend before the delegated official's decision, which is wrong for these renewable-energy applications.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e5", "e6", "e10"],
+          "proposedCorrection": "Add an exception: art. 177/1 does not apply to applications under art. 197/19 § 1 handled under chapter IIIter (art. 197/21, third paragraph, in force 20 August 2026).",
+          "rootCause": "STALE_VERSION"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The end of the suspension (lifted when the acknowledgement of the complete amended file is sent, or on expiry of the 30-day check without acknowledgement or incompleteness notice; for non-minor amendments the decision period starts only from the acknowledgement) is not stated. Art. 197/10bis § 1 reduces the art. 177/1 § 4 30-day periods to 20 days for chapter IIIbis applications.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e3", "e10", "e11"],
+          "proposedCorrection": "Add a timing entry for the end of the suspension and mention art. 197/10bis § 1.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-5a66bcf47dd4333ca4a8ed9a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0ed1a49e3decca9d56fbcbde",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ec5b73f56a8c63e5f248beaa",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d4763ce615c6465e17ca8d00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3cb84e9f8b71a217e1d0c1ce",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bdea5eb878234b0df0848f05",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9aa956908c445c16920b561c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-d688681cfc99332380acb0b8",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a0d10f6271ea8b277d6d65cc",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "brussels-planning-code-cobat-2004 French text (equally authentic) not archived"
+      ],
+      "attestation": {
+        "propositionSha256": "c814953a6c4190b9d83889d3bbd13215d601947c9293dc492e992f05200fe928",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Brussels Planning Code permit procedure and offence rules apply to construction works and permit applications in the Brussels-Capital Region.",
+        "blind": true
+      },
+      "notes": "Arts. 126/1, 177/1 and 188/4 read in full; the six-month lapse and the publicity window are correct."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.5,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}
