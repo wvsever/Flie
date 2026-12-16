@@ -3,6 +3,9 @@ import pathlib
 import tempfile
 import unittest
 import hashlib
+import json
+import subprocess
+import sys
 
 spec = importlib.util.spec_from_file_location("backlog", pathlib.Path(__file__).with_name("legal-acquisition-backlog.py"))
 b = importlib.util.module_from_spec(spec)
@@ -42,6 +45,50 @@ class BacklogTests(unittest.TestCase):
             self.assertEqual(rows[1]["status"], "SOURCE_NOT_INDEXED")
             (root / "legal-sources/test.html").write_bytes(b"bad")
             self.assertEqual(b.archive_state(root,r,{},set()), "ARCHIVE_INVALID")
+
+    def test_identity_hints_and_priority(self):
+        a = self.row("https://www.ejustice.just.fgov.be/eli/besluit/2026/04/03/2026003125/justel", "heritage")
+        c = self.row("https://publications.europa.eu/resource/celex/32024R2865?language=nld", "clp")
+        self.assertEqual(b.match_labels(["NUMAC 2026003125", "Regulation (EU) 2024/2865"], [a,c]), {"heritage","clp"})
+        self.assertFalse(b.match_labels(["NUMAC 20260031250", "unidentified act"], [a,c]))
+        impact = {"heritage":{"p1":{"priority":"P1","historicalConstructionLead":True}},
+                  "clp":{"p2":{"priority":"P2","historicalConstructionLead":True},
+                         "p3":{"priority":"P2","historicalConstructionLead":True}}}
+        rows, _ = b.build(pathlib.Path("."), [], [a,c], {}, set(), {"heritage":{"p1"},"clp":{"p2","p3"}},
+                          set(), {}, "2026-12-16", 10, impact)
+        self.assertEqual(rows[0]["sourceIds"], ["heritage"])
+        self.assertEqual(rows[0]["historicalP0P1ConstructionLeadCount"], 1)
+
+    def test_reused_id_different_manifestation_requires_review(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            (root / "legal-sources").mkdir()
+            (root / "legal-sources/test.html").write_bytes(b"sample")
+            archived = self.row("https://publications.europa.eu/resource/celex/32024R2865?language=nld",
+                                file="test.html", sha256=hashlib.sha256(b"sample").hexdigest(), status="VERIFIED")
+            candidate = self.row("https://publications.europa.eu/resource/celex/32024R2865?language=eng")
+            rows, batch = b.build(root, [archived], [candidate], {}, set(), {}, set(), {}, "2026-12-16", 10)
+            self.assertEqual(rows[0]["status"], "ARCHIVED_DIFFERENT_MANIFESTATION_REVIEW")
+            self.assertFalse(batch)
+
+    def test_attempts_distinguish_temporary_transport_and_manual_failures(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            batch = root / "batch.json"
+            report = root / "report.json"
+            output = root / "attempts.json"
+            batch.write_text(json.dumps({"sources":[{"id":s,"backlogKey":s,"url":"https://example.org/"+s}
+                                                    for s in ["challenge","truncated","wrong-language"]]}))
+            report.write_text(json.dumps({"results":[
+                {"id":"challenge","outcome":"REJECTED","reason":"access challenge or error page","httpStatus":200},
+                {"id":"truncated","outcome":"REJECTED","reason":"PDF end marker missing"},
+                {"id":"wrong-language","outcome":"REJECTED","reason":"official journal language mismatch"}]}))
+            subprocess.run([sys.executable,str(pathlib.Path(__file__).with_name("legal-acquisition-attempts.py")),
+                            str(root/"previous.json"),str(batch),str(report),str(output)],check=True)
+            data = json.loads(output.read_text())
+            self.assertTrue(data["challenge"]["retryable"])
+            self.assertTrue(data["truncated"]["retryable"])
+            self.assertTrue(data["wrong-language"]["permanent"])
 
     def test_retry_and_manual(self):
         self.assertEqual(b.failure_state({"k":{"nextAttempt":"2026-12-16"}}, "k", "2026-12-15"), "RETRY_DEFERRED")
