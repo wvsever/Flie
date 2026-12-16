@@ -1,0 +1,391 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-5d36650c36e48418e057d2c0",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-r5-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "e965518c01474d920a262622a53b622103ebd78e",
+  "startedAt": "2026-12-16T22:55:38Z",
+  "completedAt": "2026-12-16T22:58:19Z",
+  "assigned": [
+    "lk-d8636ea6-6919-4084-b3a7-5b48d42a0c93",
+    "lk-3952a88c-5694-4e8d-ad71-0283ff75b183",
+    "lk-8aea765c-fc7d-472a-a8ac-382f32afd595",
+    "lk-ef39a076-254d-4aa7-875f-ca1915f10af8",
+    "lk-1d94110c-0f79-47c7-980f-bef50c984c5c"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-d8636ea6-6919-4084-b3a7-5b48d42a0c93",
+      "inputSha256": "6534fd0463969db584dff7a5aa8edffde062513a551e4780c27dce2cf4afb5b3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Ordinance art. 9, § 2, second paragraph (in force since 1 October 2019, not among the decree art. 49, § 1 deferrals) extends by right any period that expires on a day on which the information system is unavailable for more than one working day, by the number of working days the unavailability lasted; this extension of the art. 36, § 1 period that triggers the silent refusal is not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation: ordinance art. 9, § 2, second paragraph extends a period expiring on a day of information-system unavailability (more than one working day) by the length of that unavailability; quote it from the archived ordinance.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Arts. 44, § 2 and 46 (and the deferred art. 45, § 3) apply sections 1 to 3 (art. 46: section 1, subsections 2 and 3) of chapter 1 to modification permit applications, and art. 5, 2° names Commission advice on 'wijzigingsvergunning' in the art. 32 cases; the record speaks only of execution permit applications. Not wrong for initial applications, but the scope note is incomplete.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that the same procedure applies to modification permit applications under arts. 44, § 2 and 46 (art. 45 deferred by decree art. 49, § 1, 3°), or that those are covered elsewhere.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb399f8e40104e8f40a3f27e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ca90905b49478bc865cbf3dd",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59b681e32a6dfee04542af2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9e68649fe44972cc03ca6e6e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-3952a88c-5694-4e8d-ad71-0283ff75b183": "e47c179a19e571e6f62ba62890399cd1e0d742434a13ad1f27203a59150fe8f0",
+        "lk-8aea765c-fc7d-472a-a8ac-382f32afd595": "3acb4c8565f6263ccb7bd29b970cc0d91fd515d4f7daa6965da624297909cbdd",
+        "lk-ef39a076-254d-4aa7-875f-ca1915f10af8": "db13eb8cf1eafaf17eface2d1b892fe5ee615b515aa3f1d9d9ae11b7a4e1325a"
+      },
+      "unreadSources": [
+        "Brussels Government special-powers decrees 2020/034 and 2020/048 (execution permits, not archived)",
+        "French text of the ordinance of 3 May 2018 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "6534fd0463969db584dff7a5aa8edffde062513a551e4780c27dce2cf4afb5b3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction contractors carrying out or applying for worksites on Brussels public roads are subject to the execution permit procedure of the 2018 ordinance.",
+        "blind": true
+      },
+      "notes": "Art. 36, § 2 re-read in the archived Justel text: silence is refusal; favourable Commission advice given in time counts as decision; deemed-favourable question correctly left open. In force 1 October 2019 (decree art. 49, § 1); Book VI deferral of art. 77 correct; no later commencement or amendment in the archive. Actor, conciliation pointer and transitional notes correct. No active duplicate (split original lk-2517d7ce is SPLIT)."
+    },
+    {
+      "propositionId": "lk-3952a88c-5694-4e8d-ad71-0283ff75b183",
+      "inputSha256": "e47c179a19e571e6f62ba62890399cd1e0d742434a13ad1f27203a59150fe8f0",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/quantities/0",
+          "explanation": "Ordinance art. 9, § 2, second paragraph (in force since 1 October 2019, not among the decree art. 49, § 1 deferrals) extends by right any period that expires on a day on which the information system is unavailable for more than one working day, by the number of working days the unavailability lasted; this extension of the art. 36, § 1 decision periods is not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation: ordinance art. 9, § 2, second paragraph extends a period expiring on a day of information-system unavailability (more than one working day) by the length of that unavailability; quote it from the archived ordinance.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Arts. 44, § 2 and 46 (and the deferred art. 45, § 3) apply sections 1 to 3 (art. 46: section 1, subsections 2 and 3) of chapter 1 to modification permit applications, and art. 5, 2° names Commission advice on 'wijzigingsvergunning' in the art. 32 cases; the record speaks only of execution permit applications. Not wrong for initial applications, but the scope note is incomplete.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that the same procedure applies to modification permit applications under arts. 44, § 2 and 46 (art. 45 deferred by decree art. 49, § 1, 3°), or that those are covered elsewhere.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-cb399f8e40104e8f40a3f27e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-dc724b7ba77b8e2727b468c1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-59b681e32a6dfee04542af2d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-582adf48-2868-4479-8889-d0ddd9e9845c": "7b8f60d65d2abd4fc570f3d3f34bc2b5d3150796ca5b36a384e2f6d30868b3bd",
+        "lk-8aea765c-fc7d-472a-a8ac-382f32afd595": "3acb4c8565f6263ccb7bd29b970cc0d91fd515d4f7daa6965da624297909cbdd",
+        "lk-ef39a076-254d-4aa7-875f-ca1915f10af8": "db13eb8cf1eafaf17eface2d1b892fe5ee615b515aa3f1d9d9ae11b7a4e1325a"
+      },
+      "unreadSources": [
+        "Brussels Government special-powers decrees 2020/034 and 2020/048 (execution permits, not archived)",
+        "French text of the ordinance of 3 May 2018 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "e47c179a19e571e6f62ba62890399cd1e0d742434a13ad1f27203a59150fe8f0",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction contractors carrying out or applying for worksites on Brussels public roads are subject to the execution permit procedure of the 2018 ordinance.",
+        "blind": true
+      },
+      "notes": "Art. 36, § 1 periods (30 working days without referral from acknowledgement or end of art. 31, § 1 period; 20 working days with referral from receipt of advice or end of art. 35, § 1 period) match the archived text; art. 4 counting rule and art. 2, 10° stated correctly; in force 1 October 2019. No active duplicate."
+    },
+    {
+      "propositionId": "lk-8aea765c-fc7d-472a-a8ac-382f32afd595",
+      "inputSha256": "3acb4c8565f6263ccb7bd29b970cc0d91fd515d4f7daa6965da624297909cbdd",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action/text",
+          "explanation": "Arts. 44, § 2 and 46 (and the deferred art. 45, § 3) apply sections 1 to 3 (art. 46: section 1, subsections 2 and 3) of chapter 1 to modification permit applications, and art. 5, 2° names Commission advice on 'wijzigingsvergunning' in the art. 32 cases; the record speaks only of execution permit applications. Not wrong for initial applications, but the scope note is incomplete.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that the same procedure applies to modification permit applications under arts. 44, § 2 and 46 (art. 45 deferred by decree art. 49, § 1, 3°), or that those are covered elsewhere.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/limitations",
+          "explanation": "Ordinance art. 5, § 1, 5° lets the Commission, on its own initiative or at the request of the Government or a municipality, advise on execution or modification permit applications outside the art. 32 cases. The record reads as if only art. 32 cases reach the Commission; a planning tool could wrongly exclude such an advice.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation citing art. 5, § 1, 5°: outside the art. 32 cases the Commission may still advise on its own initiative or on request; whether the art. 33-36 periods then apply is not stated.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-2897ee24f58827f6787dc8d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f93f5f984e8e53e403abd40",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-e7f773d022229985e093024b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-d5e7414b-f491-4da3-b8a9-2c336aa4b0f4": "0d3699d9e2f95e19cef170ea2f15118d7b33ec3646a00f060fccc9ffc0f9b2b0"
+      },
+      "unreadSources": [
+        "brussels-roadworks-decree-2019-gazette-annexes (annex 2 municipal road list, not checked road by road)",
+        "Brussels Government special-powers decrees 2020/034 and 2020/048 (execution permits, not archived)",
+        "French text of the ordinance of 3 May 2018 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "3acb4c8565f6263ccb7bd29b970cc0d91fd515d4f7daa6965da624297909cbdd",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction contractors carrying out or applying for worksites on Brussels public roads are subject to the execution permit procedure of the 2018 ordinance.",
+        "blind": true
+      },
+      "notes": "Art. 32 scope (regional road, listed municipal road, hypercoordination zone) and decree art. 20 exemption (outside carriageway, max 50 m2, art. 38, § 1, first paragraph and § 2, no effect on public transport stops, max 60 working days) re-read; the art. 38, § 1, third paragraph gloss is correct. Decree arts. 20-21 are in Book II title 5, not deferred by art. 49, § 2. Exemption restated with a DEPENDS_ON edge to lk-d5e7414b (decree art. 20); that is a linked restatement, not a duplicate. Split original lk-f86f7b55 is SPLIT."
+    },
+    {
+      "propositionId": "lk-ef39a076-254d-4aa7-875f-ca1915f10af8",
+      "inputSha256": "db13eb8cf1eafaf17eface2d1b892fe5ee615b515aa3f1d9d9ae11b7a4e1325a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Ordinance art. 9, § 2, second paragraph (in force since 1 October 2019, not among the decree art. 49, § 1 deferrals) extends by right any period that expires on a day on which the information system is unavailable for more than one working day, by the number of working days the unavailability lasted; this extension of the art. 35, § 1 advice period (and so the date from which art. 35, § 2 deems the advice favourable) is not mentioned.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation: ordinance art. 9, § 2, second paragraph extends a period expiring on a day of information-system unavailability (more than one working day) by the length of that unavailability; quote it from the archived ordinance.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Arts. 44, § 2 and 46 (and the deferred art. 45, § 3) apply sections 1 to 3 (art. 46: section 1, subsections 2 and 3) of chapter 1 to modification permit applications, and art. 5, 2° names Commission advice on 'wijzigingsvergunning' in the art. 32 cases; the record speaks only of execution permit applications. Not wrong for initial applications, but the scope note is incomplete.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that the same procedure applies to modification permit applications under arts. 44, § 2 and 46 (art. 45 deferred by decree art. 49, § 1, 3°), or that those are covered elsewhere.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-ca90905b49478bc865cbf3dd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f0670e5e52ce32196fa09e19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2897ee24f58827f6787dc8d7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1526e6e76a12658c3029cfe5",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1d94110c-0f79-47c7-980f-bef50c984c5c": "ea27ca5c4cd3b733a225e33d8e8bb8943f9f99cc957ee2e2d8d6620f86732da2",
+        "lk-8aea765c-fc7d-472a-a8ac-382f32afd595": "3acb4c8565f6263ccb7bd29b970cc0d91fd515d4f7daa6965da624297909cbdd"
+      },
+      "unreadSources": [
+        "Brussels Government special-powers decrees 2020/034 and 2020/048 (execution permits, not archived)",
+        "French text of the ordinance of 3 May 2018 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "db13eb8cf1eafaf17eface2d1b892fe5ee615b515aa3f1d9d9ae11b7a4e1325a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction contractors carrying out or applying for worksites on Brussels public roads are subject to the execution permit procedure of the 2018 ordinance.",
+        "blind": true
+      },
+      "notes": "Arts. 34-35 re-read: 30 working days from proposal or end of art. 33 period, shifted start points of art. 35, § 1, second and third paragraphs, deemed favourable advice (§ 2), hearing on request and hyperpilot advice in hypercoordination zones (Book II title 2 not deferred). Keeping art. 34 with art. 35 is defensible because art. 34 events set the art. 35 start; acceptable atomicity. No active duplicate."
+    },
+    {
+      "propositionId": "lk-1d94110c-0f79-47c7-980f-bef50c984c5c",
+      "inputSha256": "ea27ca5c4cd3b733a225e33d8e8bb8943f9f99cc957ee2e2d8d6620f86732da2",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing/0",
+          "explanation": "Ordinance art. 9, § 2, second paragraph (in force since 1 October 2019, not among the decree art. 49, § 1 deferrals) extends by right any period that expires on a day on which the information system is unavailable for more than one working day, by the number of working days the unavailability lasted; this extension of the art. 33 proposal period is not mentioned. The art. 4 counting rule (working days from validation in the information system, absent a contrary provision) is also not stated, unlike in lk-3952a88c.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation: ordinance art. 9, § 2, second paragraph extends a period expiring on a day of information-system unavailability (more than one working day) by the length of that unavailability; quote it from the archived ordinance. State the art. 4 counting rule as in lk-3952a88c.",
+          "rootCause": "MISSING_CONTEXT"
+        },
+        {
+          "id": "f2",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/conditions/0",
+          "explanation": "Arts. 44, § 2 and 46 (and the deferred art. 45, § 3) apply sections 1 to 3 (art. 46: section 1, subsections 2 and 3) of chapter 1 to modification permit applications, and art. 5, 2° names Commission advice on 'wijzigingsvergunning' in the art. 32 cases; the record speaks only of execution permit applications. Not wrong for initial applications, but the scope note is incomplete.",
+          "resolution": "OPEN",
+          "proposedCorrection": "Add a limitation that the same procedure applies to modification permit applications under arts. 44, § 2 and 46 (art. 45 deferred by decree art. 49, § 1, 3°), or that those are covered elsewhere.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-8fd5a53dde6b0c7988329b3a",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2897ee24f58827f6787dc8d7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-68c4fcdeffde31011fdca0bd",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-582adf48-2868-4479-8889-d0ddd9e9845c": "7b8f60d65d2abd4fc570f3d3f34bc2b5d3150796ca5b36a384e2f6d30868b3bd",
+        "lk-8aea765c-fc7d-472a-a8ac-382f32afd595": "3acb4c8565f6263ccb7bd29b970cc0d91fd515d4f7daa6965da624297909cbdd"
+      },
+      "unreadSources": [
+        "Brussels Government special-powers decrees 2020/034 and 2020/048 (execution permits, not archived)",
+        "French text of the ordinance of 3 May 2018 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "ea27ca5c4cd3b733a225e33d8e8bb8943f9f99cc957ee2e2d8d6620f86732da2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Belgian construction contractors carrying out or applying for worksites on Brussels public roads are subject to the execution permit procedure of the 2018 ordinance.",
+        "blind": true
+      },
+      "notes": "Art. 33 re-read: road manager files a proposal of decision within 20 working days of the issue of the complete-file acknowledgement or the end of the art. 31, § 1 period; no stated consequence of lateness, and art. 35, § 1 then runs from the end of the art. 33 period (correct). In force 1 October 2019. No active duplicate."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.5,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 40
+  }
+}

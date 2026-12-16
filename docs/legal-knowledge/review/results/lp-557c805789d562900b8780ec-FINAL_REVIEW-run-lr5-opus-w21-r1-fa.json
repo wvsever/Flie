@@ -1,0 +1,723 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-557c805789d562900b8780ec",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w21-r1-fa",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "d2b59c5949fd15b2a4fa0d2734727fb2934ba825",
+  "startedAt": "2026-12-16T22:11:48Z",
+  "completedAt": "2026-12-16T22:16:01Z",
+  "assigned": [
+    "lk-e0c401ac-6899-438f-8c1f-a7e8315d61ec",
+    "lk-1613e42d-8905-475c-8a15-abc902afe187",
+    "lk-690f254e-cdec-424f-aa1d-c1a61849b3f5",
+    "lk-61de9549-5bdc-4fb6-9d71-2c97bbce6143",
+    "lk-4417537f-e4be-4711-af21-026b962bd593",
+    "lk-d40e2153-569b-4cf6-a904-4353a7bbb9d7",
+    "lk-944c1352-d9b8-4010-977c-fce0a8ebe086",
+    "lk-217578b3-e045-48bf-97e7-d291f2fd60dd"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-e0c401ac-6899-438f-8c1f-a7e8315d61ec",
+      "inputSha256": "3a5f43527647a101f294bbeeddb663ebac2027e05e4c4e546458a285e664258e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-371f92e2ff434ace082234ce",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-59cd865bcd108f44ec8632ad",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-30de0b0bf12fef96722a3583",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f088ab7783b911cb33ae949e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c7c0164964e9e855d8101c04",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2d2b9039e5c11a0ac20c2184",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-073fde2ea45d7a3864a65287",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Brussels Government decree exempting acts and works from the fire service control visit (not archived)",
+        "French text of the Brussels Planning Code (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "3a5f43527647a101f294bbeeddb663ebac2027e05e4c4e546458a285e664258e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Permitted building works in Brussels cannot be used before the fire service control visit, which bears on handover planning for a construction company.",
+        "blind": true
+      },
+      "notes": "Art. 193, second paragraph and the art. 330 § 3 carve-out checked in the archived CoBAT consolidation updated to 27 October 2026; no 2025-2026 amendment marker on arts. 193 or 330; no other active record states this paragraph."
+    },
+    {
+      "propositionId": "lk-1613e42d-8905-475c-8a15-abc902afe187",
+      "inputSha256": "0de9ee541b5357b58cf6e5a54756259a5dd643f79a4a242527bba5d842e2b5f3",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/timing",
+          "explanation": "The timing array is empty although art. 10, § 2 sets two time rules (notice posted at least twenty-four hours before use; notices and markings kept until the access ban ends); both are stated only inside the action text.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e16", "e61"],
+          "proposedCorrection": "Move the twenty-four-hour advance posting and the keep-until-end rule into timing items with evidence e16 and e61."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-530588b0b53446604caf5345",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e02b8e1a163ac751fedb2a9c",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-00b2259bb0e695f92572d6c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fda1fd6b42cd36682f3d954f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a6209e93d625d5422b09899d",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-38f9e4b2d42d8eac05223ce0",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9f0486a9efbb3b6f222c0044",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54c6428dcc29edf62d96a294",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8472ad5ad8e3b9464339b53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6872354fed11a95f092e08ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b9b9a2d18feb320c241ce6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5c55e3ec9739a6bf12c034b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15d13d934b36a9bb3671938e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-180df51dda5bcc5f252becfe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628544ef645a1ebcce64f842",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffefc435d93281376bda9034",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a92553b65c94b748fa7e75e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c5cb27cd05c03ebf250cdbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Later amendments of the ordinance of 20 June 2013 after the Justel text update of 18 June 2014 (not archived)",
+        "Royal decree of 28 February 1994 product authorisations defining re-entry periods (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "0de9ee541b5357b58cf6e5a54756259a5dd643f79a4a242527bba5d842e2b5f3",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Construction or landscaping firms treating vegetation on sites open to the public in Brussels must close and announce the treated area.",
+        "blind": true
+      },
+      "notes": "Art. 10 re-read with arts. 2, 6, 9 and 11; decree of 6 June 2024 arts. 1, 2, 4 and 8 checked; 1 August 2025 count verified. The decree art. 4 extension is cross-referenced to lk-d40e2153, not duplicated as an independent rule."
+    },
+    {
+      "propositionId": "lk-690f254e-cdec-424f-aa1d-c1a61849b3f5",
+      "inputSha256": "81f20b990afa79aa428a03de45e74c370f4fb0028f86531072480a2fa7667e6c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-f7e96d9b8bc4728a3abe8db6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cdfd03d113dd56f0741a8c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43dfc1cd6c442368cb33d0c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f073a4c4e5acbc039aa5e86",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94306c5774933b0c6503dfae",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d1af81072f7a12b6fe5693c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f48f3c2f1b6257a58dd0d3fe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9be592589690f944d17368e4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4ac4efe40d47e88d026e4c19",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b431338dee4f067749534853",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d6b0a1409dc6339dd6fad51e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1eb7a260d242e6b55bb152d8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-854df7ed0e3b3575aea4aa98",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-924759a41fc0c37660bf7eab",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-50472125-f40c-4fac-849b-855fe40a869f": "157c1ec72e8c71dcd3df2ac381d6f7b3d9a3c3edfeb130a776f445d0c8d34440"
+      },
+      "unreadSources": [
+        "Annexes A, B, E and F project lists (archived but not read)",
+        "Government implementing decree on impact report content (not archived)",
+        "French text of the Brussels Planning Code (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "81f20b990afa79aa428a03de45e74c370f4fb0028f86531072480a2fa7667e6c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Builders of annex B projects in Brussels supply site and schedule data for the applicant's impact report.",
+        "blind": true
+      },
+      "notes": "Arts. 175/1, 175/15 to 175/17, 197/19, 205 and 300, 18° checked; 2026 amendments (BESL 2026-07-09/28, ORD 2026-10-22/01) do not touch the first paragraph; no other impact-report exemption found in the Code. Dependency digest for lk-50472125 recomputed and matches."
+    },
+    {
+      "propositionId": "lk-61de9549-5bdc-4fb6-9d71-2c97bbce6143",
+      "inputSha256": "2c74f1ab7c0fabd52ba3310c77501e51fc6a9b6874b26a264f92aa1ad359ba1a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/timing/1",
+          "explanation": "The bounding timing item gives the art. 177 § 3 period as 30 days. Since 6 November 2026 art. 11, § 2, 6 (ORD 2026-10-22/01, art. 13) extends the period for the Royal Commission's advice by 30 days when the advice is requested between 1 July and 15 August, and art. 11, § 2, 5 (amended by the same ordinance) adds 15 days when the quorum is not reached (passages p-05e763285ddb0a23e13a431f / p-3d3984c9d000fa2bcb1b9b04). The core art. 218 rule is unaffected.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e6", "e7"],
+          "proposedCorrection": "Add to timing[1] or the limitations that, from 6 November 2026, art. 11, § 2, 5 and 6 extend the Commission's advice period (by 15 days on lack of quorum; by 30 days for requests between 1 July and 15 August).",
+          "rootCause": "STALE_VERSION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-296deae14235a41a2835173e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-adbb267dd7b62d90f8718212",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-22e2b95e5932f462fb6a4163",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-9df10246e83da3055dafc389",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8db9b7e39a8df7f54213b013",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1e92b45d5211460577d7ace8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-cacbf01334557589ae6e0885",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a4afb70eb993354e4196c162",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3d6e5beb24a98195d5620428",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-bd3b4ba3401e3bace3a18c4f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-055b33bd8ce6ffc0df4cf4c8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a51994d0af8062373c35767f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d4763ce615c6465e17ca8d00",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-45e60a4412e27931ff99b63a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-e89b27fae240e9dcd9310bea",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-12a635bc01d1ed120578f764",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Government decree organising the art. 218 advice procedure (not archived)",
+        "French text of the Brussels Planning Code (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "2c74f1ab7c0fabd52ba3310c77501e51fc6a9b6874b26a264f92aa1ad359ba1a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Works on listed or protected Brussels property cannot start before a permit preceded by the Royal Commission's advice.",
+        "blind": true
+      },
+      "notes": "Arts. 218, 219, 231, 236, 177 and 11 read in the archived consolidation updated to 27 October 2026. No duplicate active record on art. 218."
+    },
+    {
+      "propositionId": "lk-4417537f-e4be-4711-af21-026b962bd593",
+      "inputSha256": "258bbc22a9d9cb091da6a0f8b8dad57dc9409513ffb95c32077c756e7141024d",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The actor is given as 'the applicant (verzoeker) of a worksite', which reads as the person who applied for the execution permit. Art. 2, 6° of the ordinance (passage p-1526e6e76a12658c3029cfe5) defines verzoeker as any person who intends to carry out, carries out or has carried out a worksite, or for whose account a worksite is carried out. The contractor carrying out the works on the public road is therefore itself bound by the art. 64, § 1 duty and is jointly liable under art. 55, which the record does not say, so it misstates who is bound for a construction company.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1", "e6"],
+          "proposedCorrection": "State in actor (and the title) that verzoeker (impetrant) is defined in art. 2, 6° as any person who intends to carry out, carries out or has carried out the worksite, or for whose account it is carried out, so it covers both the client and the contractor executing the works; add the art. 2, 6° passage as evidence.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c7ea8d64fbe4baa0db53cc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07b5cb1361b4a5b469b7ede9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f143aab933fc0c9944e5eb43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62803eb56b32de6f839c90c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-731f741450df289ed4ed7933",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-8be26a7d9c7834dd4f82524e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3aca0917a507635db2869203",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a1eff7e515c121605ce7e85b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdc55ee8012da0243efcc159",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-027670f8-8353-4067-81e2-4f9016623cfd": "6fd95b6ff00dd45c82a07a30663a2cba306906e944bf8c7108da30430d4edc2b",
+        "lk-383a5e77-cdf8-4294-aef8-cb5b97c8b1a2": "21934b6a33a377177efcea798342c8ae989b010e1f9a611848d60712327af054",
+        "lk-f555abba-ca32-4a0a-9e01-c9c47bf2a2b0": "9ccd9336ff3f9c2ad0e0ca6dfe67dbba05a62db8c96f040278e2ba335f4b4c79"
+      },
+      "unreadSources": ["French text of the ordinance of 3 May 2018 (not archived)"],
+      "attestation": {
+        "propositionSha256": "258bbc22a9d9cb091da6a0f8b8dad57dc9409513ffb95c32077c756e7141024d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors executing works on the Brussels public road must organise them within the widest authorised working hours to limit their duration.",
+        "blind": true
+      },
+      "notes": "Art. 64 read with arts. 2, 53 to 55 and 81 of the ordinance and arts. 39 and 49 of the decree of 4 April 2019; no amendments recorded on Justel for either text. Dependency digests recomputed and match."
+    },
+    {
+      "propositionId": "lk-d40e2153-569b-4cf6-a904-4353a7bbb9d7",
+      "inputSha256": "b2e29626a35be15582d8d3d95a3a9d9a571eb54e448ca97c29ef7b79cf422e90",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-9f0486a9efbb3b6f222c0044",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-54c6428dcc29edf62d96a294",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f8472ad5ad8e3b9464339b53",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6872354fed11a95f092e08ef",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b9b9a2d18feb320c241ce6e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-a5c55e3ec9739a6bf12c034b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-15d13d934b36a9bb3671938e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-180df51dda5bcc5f252becfe",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-628544ef645a1ebcce64f842",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ffefc435d93281376bda9034",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a92553b65c94b748fa7e75e3",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7c5cb27cd05c03ebf250cdbd",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-1613e42d-8905-475c-8a15-abc902afe187": "0de9ee541b5357b58cf6e5a54756259a5dd643f79a4a242527bba5d842e2b5f3",
+        "lk-dd42f0e2-9cb3-4a54-b8a2-8d07f64cf59d": "4035398c49b66a02158a29a85af9d2056f29a324b9d673d52cff94503eeeb7b4"
+      },
+      "unreadSources": [
+        "Federal communications on basic substances under art. 23 of Regulation 1107/2009 (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "b2e29626a35be15582d8d3d95a3a9d9a571eb54e448ca97c29ef7b79cf422e90",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Firms using non-low-risk plant protection products in publicly accessible spaces in Brussels must apply the art. 10 closure and notice conditions.",
+        "blind": true
+      },
+      "notes": "Decree of 6 June 2024 read in full (arts. 1 to 9 and preamble); first day of the thirteenth month after 17 July 2024 is 1 August 2025. Dependency digests for lk-1613e42d and lk-dd42f0e2 recomputed and match."
+    },
+    {
+      "propositionId": "lk-944c1352-d9b8-4010-977c-fce0a8ebe086",
+      "inputSha256": "5f5829afd2850bb74953592f56054b38eb441e8559c8f24e001d91e16a7380cc",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "EXCEPTIONS",
+          "severity": "MAJOR",
+          "path": "/exceptions/0",
+          "explanation": "The 2026 paragraph derogates from 'het vierde lid' of art. 175/16. Under Belgian drafting, enumerated points belong to their paragraph, so the paragraphs are: (1) the impact report with points 1° to 9°, (2) the Government's power, (3) the scoping-opinion request and deadlines, (4) the rule that the opinion does not prevent later requests for additional information. The derogation therefore limits the later-request rule: for a project concerning only renewable energy, the scope and level of detail may not be widened after the opinion. The record states timing[2] (later requests always possible) without this limit, and its limitation reads the derogation as relating to the scoping-opinion rule, so the record misstates the position for renewable-energy projects from 20 August 2026.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4", "e5", "e6"],
+          "proposedCorrection": "Restate the exception as a derogation from the fourth paragraph (timing[2]): from 20 August 2026, for a project concerning only renewable energy, the competent authority and the bodies involved may not, after the opinion given, widen the scope or level of detail of the information to be provided; qualify timing[2] accordingly and correct the limitation on paragraph counting.",
+          "rootCause": "MISREAD_TEXT"
+        },
+        {
+          "id": "f2",
+          "code": "TIME",
+          "severity": "MINOR",
+          "path": "/limitations/2",
+          "explanation": "The limitation says the Code's rules on time limits were not read; art. 12/1 (archived, passage p-62f595df2caef1ad2cdd0abf) counts periods from the day after receipt, includes the expiry day and moves an expiry on a Saturday, Sunday or public holiday to the next working day.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Replace the limitation with the art. 12/1 counting rule."
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-f7e96d9b8bc4728a3abe8db6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6cdfd03d113dd56f0741a8c4",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-43dfc1cd6c442368cb33d0c9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7f073a4c4e5acbc039aa5e86",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-690f254e-cdec-424f-aa1d-c1a61849b3f5": "81f20b990afa79aa428a03de45e74c370f4fb0028f86531072480a2fa7667e6c"
+      },
+      "unreadSources": [
+        "Government decree of 9 July 2026 amending the Code (BESL 2026-07-09/28, not archived)",
+        "French text of the Brussels Planning Code (not archived)"
+      ],
+      "attestation": {
+        "propositionSha256": "5f5829afd2850bb74953592f56054b38eb441e8559c8f24e001d91e16a7380cc",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Builders of annex B projects in Brussels may be involved in the pre-application scoping of the impact report.",
+        "blind": true
+      },
+      "notes": "Art. 175/16 read in full with arts. 175/15, 175/17 and 12/1. Dependency digest for lk-690f254e recomputed and matches."
+    },
+    {
+      "propositionId": "lk-217578b3-e045-48bf-97e7-d291f2fd60dd",
+      "inputSha256": "29b96510978f94090e9f68a45def86dfc2611783da5088afb90083f7469fb32a",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "ACTOR",
+          "severity": "MAJOR",
+          "path": "/actor",
+          "explanation": "The actor is 'the applicant (verzoeker) that asks for and obtains the mayor's exception'. Art. 64, § 3 puts the posting duty on 'de verzoeker', and art. 2, 6° (passage p-1526e6e76a12658c3029cfe5) defines verzoeker as any person who intends to carry out, carries out or has carried out the worksite, or for whose account it is carried out. The contractor executing the works is thus a verzoeker who must post the mayor's decision on site (and is jointly liable under art. 55); the record's 'applicant' wording does not tell a construction company that it is bound.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e2", "e3", "e6"],
+          "proposedCorrection": "State in actor that verzoeker (impetrant) under art. 2, 6° covers both the client and the contractor executing the works, so the on-site posting duty also binds the executing contractor; add the art. 2, 6° passage as evidence.",
+          "rootCause": "TRANSLATION"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-9c7ea8d64fbe4baa0db53cc9",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-07b5cb1361b4a5b469b7ede9",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f143aab933fc0c9944e5eb43",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-62803eb56b32de6f839c90c6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-94b97f2d540930087f62017f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f2a90b4dc1681f077459cdb6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7d57f40981639244c92413bb",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-731f741450df289ed4ed7933",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dd8a89de1a2e778e114add9f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3545b53a685f09a3a77e9b16",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-3a510a8eda572446286a27ed",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c3c60b9aabb1c152eaa64e1c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-657425483305795fa8dcb986",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-cdc55ee8012da0243efcc159",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-027670f8-8353-4067-81e2-4f9016623cfd": "6fd95b6ff00dd45c82a07a30663a2cba306906e944bf8c7108da30430d4edc2b",
+        "lk-383a5e77-cdf8-4294-aef8-cb5b97c8b1a2": "21934b6a33a377177efcea798342c8ae989b010e1f9a611848d60712327af054",
+        "lk-f555abba-ca32-4a0a-9e01-c9c47bf2a2b0": "9ccd9336ff3f9c2ad0e0ca6dfe67dbba05a62db8c96f040278e2ba335f4b4c79"
+      },
+      "unreadSources": ["French text of the ordinance of 3 May 2018 (not archived)"],
+      "attestation": {
+        "propositionSha256": "29b96510978f94090e9f68a45def86dfc2611783da5088afb90083f7469fb32a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Contractors working on the Brussels public road outside the standard hours under a mayor's exception must post the decision on site.",
+        "blind": true
+      },
+      "notes": "Art. 64, § 3 read with arts. 2, 53 to 55 and 81 and decree arts. 39 and 49. Dependency digests recomputed and match."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 12.5,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 4.4,
+      "detail": "run once by the orchestrator at e965518c01474d920a262622a53b622103ebd78e for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 45
+  }
+}
