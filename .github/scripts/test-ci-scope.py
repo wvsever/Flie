@@ -199,6 +199,20 @@ class ScopeTests(unittest.TestCase):
         self.assertNotEqual(run(BROWSER_RESULT="failure"), 0)
         self.assertNotEqual(run(MODE="unknown"), 0)
 
+    def test_lr7_contract_routing_is_not_application_or_content_only(self):
+        # Actual full-CI fallback on PR #536; #535 changed the temporal contract.
+        for name in ("quality-assessment", "temporal-attestation", "review-result"):
+            path = f"docs/legal-knowledge/review/{name}.schema.json"
+            self.assertEqual(scope.classify([path]), "full")
+            self.assertEqual(scope.classify_ci([path, "scripts/legalfactory/quality.py",
+                                                "scripts/test-legal-lr7-d.py"]), "legal-tooling")
+            self.assertEqual(scope.classify_ci([path, "backend/src/index.ts"]), "full")
+            self.assertEqual(scope.classify_ci([path, ".github/workflows/ci.yml"]), "full")
+            raw = b":100644 100644 abc def M\0" + path.encode() + b"\0"
+            with patch.object(scope, "git", return_value=raw):
+                self.assertEqual(scope.diff_mode("base"), "legal-tooling")
+        self.assertEqual(scope.classify_ci(["docs/legal-knowledge/review/unknown.schema.json"]), "full")
+
     def test_full_fallback(self):
         for path in (".github/workflows/ci.yml", "scripts/legal-review.py",
                      "frontend/src/app/app.ts", "frontend/README.md",

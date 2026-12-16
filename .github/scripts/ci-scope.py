@@ -56,6 +56,11 @@ def classify(paths):
 # compatibility classification. These paths are absent from every application's
 # sparse checkout; static checks and the complete legal index still run.
 LEGAL_TOOLING_EXACT = {
+    # Factory contracts are not application inputs. Keep classify() unchanged:
+    # contract edits require legal-tooling regressions and are not legal data.
+    "docs/legal-knowledge/review/quality-assessment.schema.json",
+    "docs/legal-knowledge/review/temporal-attestation.schema.json",
+    "docs/legal-knowledge/review/review-result.schema.json",
     "scripts/legal-sources.ts", "scripts/download-vlarem-original.py",
     ".github/scripts/acquire-legal-sources.py",
     ".github/scripts/import-reviewed-legal-sources.py",
