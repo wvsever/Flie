@@ -1,0 +1,381 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-146cad815b7292fef06bbdcc",
+  "phase": "IMPROVEMENT",
+  "actor": {
+    "role": "IMPROVER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-c961-fix",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "14b2f93968a09298080bd20b5db833edf8bccd20",
+  "startedAt": "2026-12-16T00:45:58Z",
+  "completedAt": "2026-12-16T00:50:50Z",
+  "assigned": [
+    "lk-b5622c8e-a76e-43c7-a665-a626beaa206e",
+    "lk-afc59f47-baa9-414d-83c0-57a42fb7d3ed",
+    "lk-26eaf349-5ed5-4df7-9913-a49021a30ab2"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-b5622c8e-a76e-43c7-a665-a626beaa206e",
+      "inputSha256": "e3affcc66e1473a8de68a92b7646cdd99260cba5e4eae02e6e871f699bc99a71",
+      "outputSha256": "3d86a6b99eea3101ec4434c77a03dc15ed36cb872ab0ba3cfa5874b0e570b35b",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/conditions/2",
+          "explanation": "[Opus run-lr5-opus-w7-c961-fin-a f1] The record frames the decree-of-27-October-2023 wording as 'the version then in force' and the risk-sector/principal wording as 'future law'. On the Justel annotations it reports (27 June 2025 decree in force 1 January 2026; 19 June 2026 decree in force 19 July 2026) and the archived commencement instruments (1 January 2026), the original wording of par. 2, 2deg never applied on its own and the later version is the one applicable on the research date; the 'TOEKOMSTIG RECHT' label only reflects the 9 July 2026 update. The timing element gives the dates, so a careful reader can derive this; not material for construction works, which are risk sectors under art. 79/3.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e5", "e7", "e16"],
+          "proposedCorrection": "State in actor/conditions that, per the Justel annotations (decree of 27 June 2025 not archived), the version adding the principal and limiting due diligence to risk sectors or activities applies from 1 January 2026 (risk activities from 19 July 2026) and is the version on the research date, unverified against the Official Gazette.",
+          "rootCause": "STALE_NOTE",
+          "resolutionNote": "Confirmed: the Justel annotations date the decree of 27 June 2025 from 1 January 2026, the archived instruments date the 2023 text from 1 January 2026, and the archived Flemish Government decree of 24 October 2025 implements the replaced text from that day. The record now states the replaced wording as the one applying on the research date, with the 19 July 2026 risk-activity amendment, and keeps the June 2025 decree's own commencement as unverified against the Official Gazette.",
+          "resolutionEvidence": [
+            "p-93b5afb094bb53ead2422728",
+            "p-24e2c76e5a7c6a910761d0bf",
+            "p-8c702c801b37e52b62548619"
+          ]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/title",
+          "explanation": "[Opus run-lr5-opus-w7-c961-fin-b f1] The title, actor and action state the art. 12/4_VLAAMS_GEWEST, par. 1, third paragraph in its October 2023 wording (contractor and intermediate contractor only, due diligence in every sector), and treat the June 2025 wording (principal added, direct contractor or subcontractor, due diligence only where the direct (sub)contractor belongs to the risk sectors or activities) as 'future law'. The archived binding texts show the opposite: the 2023 wording only took effect on 1 January 2026 (decree of 20 December 2024), the same day as the Justel annotation for the June 2025 replacement. The archived Flemish Government decree of 24 October 2025 (flemish-foreign-workers-amendment-2025-10-24) relies on art. 12/4, par. 1, second paragraph, 2° 'vervangen bij het decreet van 27 juni 2025'. Its arts. 2 to 5 bring arts. 79/1 to 79/3 into line from 1 January 2026, covering the principal, the direct contractor or subcontractor and the risk sectors (79/3 inserted). The decree of 19 June 2026 amends the replaced text. On the archived evidence, the 2023 wording never applied on its own. The rule a company meets in December 2026 is the amended one, and the risk-sector limit decides whether due diligence applies at all. Stating it only as a conditional 'future law' variant is a material currency and scope defect.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e6", "e7", "e12", "e15", "e16"],
+          "proposedCorrection": "Rebase the title, actor and action on the version applying from 1 January 2026: the principal, the contractor and the intermediate contractor have their direct contractor or subcontractor supply the data, where that (sub)contractor belongs to the risk sectors or activities of art. 79/3. Cite the decree of 24 October 2025 (arts. 2 to 5, in force 1 January 2026) as binding evidence that the implementing rules follow the replaced text. Keep the 2023 wording as a historical note and keep the limitation that the decree of 27 June 2025 itself is not archived, so its exact commencement rests on the Justel annotation and the implementing decree.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Confirmed against the archived decree of 24 October 2025: its legal basis cites art. 12/4, par. 1, second paragraph, 2° 'vervangen bij het decreet van 27 juni 2025', its motivation says that decree limits due diligence initially to the risk sectors and extends it to the professional principal, arts. 3 to 5 amend art. 79/1, replace art. 79/2 and insert art. 79/3, and art. 6 brings arts. 2 to 5 into force on 1 January 2026. Title, actor, action, conditions, exceptions and timing were rebased on the replaced wording (principal, contractor and intermediate contractor; direct contractor or subcontractor in a risk sector or activity; natural-person private principal excluded; the act's report sentence still names only the contractor and intermediate contractor while art. 79/2 names all three), the 2023 wording is kept as historical, and the unarchived June 2025 decree stays a stated limitation.",
+          "resolutionEvidence": [
+            "p-93b5afb094bb53ead2422728",
+            "p-24e2c76e5a7c6a910761d0bf",
+            "p-8c702c801b37e52b62548619",
+            "p-17de30dafa592b7fe1c5fd10"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-086ec861b24246a8bd8064a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-7f882754dde995e535a26d74",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-77d8f49baec78312743d6538",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-d2d85550f04da41c7c3c66ad",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5a3b1dfa4c688a1d5462a504",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24c93b949bf46e1220630434",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-72f712f823b504f7509df339",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-ee3570c683f925fa933305e7",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79f0f7668a59f1d4c16af349",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfcdc5f09b1e6b0f24f24440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3650ac01364fd62518bbbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4772b98c8efc917e6930d370",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84d487f67eab8f1fb546a962",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c7a94324071413467302c5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f544342d50d21fece20ff34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09067feb4c0bcbacd3f64e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fc7e09db768841fb7e6fe44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93b5afb094bb53ead2422728",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24e2c76e5a7c6a910761d0bf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 amending arts. 12/3 and 12/4 of the Act of 30 April 1999 (not archived; its commencement rests on the Justel annotation and the archived implementing decree of 24 October 2025)",
+        "Art. 30bis, par. 1 and par. 7 of the Act of 27 June 1969 (scope of the risk-sector works, not read for these records)"
+      ]
+    },
+    {
+      "propositionId": "lk-afc59f47-baa9-414d-83c0-57a42fb7d3ed",
+      "inputSha256": "4632a29154579b023a6f92a098e45f0fbfc587a09009bab8d7588559fc74a574",
+      "outputSha256": "c34cbd94af1efa1bffcaf33ecec5e2335e0841c741732f5884c7d48b9283f3e2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/actor",
+          "explanation": "[Opus run-lr5-opus-w7-c961-fin-b f1] The ten-year maximum and the necessity test are the same in both versions, so the rule is correct. But the actor treats the principal and the direct contractor as 'future law' only. The archived Flemish Government decree of 24 October 2025 (arts. 2 to 5, in force 1 January 2026) implements the June 2025 wording that adds them. The version labels should be updated together with the sibling record lk-b5622c8e.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e3", "e4", "e10"],
+          "proposedCorrection": "Name the principal, contractor, intermediate contractor and direct contractor or subcontractor as the actors from 1 January 2026, and keep the 2023 list as historical.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "Relabelled consistently with lk-b5622c8e: the principal, contractor, intermediate contractor and direct contractor or subcontractor are stated as the controllers from 1 January 2026 (archived decree of 24 October 2025), the 2023 list as historical; the necessity test and ten-year maximum, identical in both wordings, are unchanged.",
+          "resolutionEvidence": [
+            "p-93b5afb094bb53ead2422728",
+            "p-24e2c76e5a7c6a910761d0bf",
+            "p-17de30dafa592b7fe1c5fd10"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-086ec861b24246a8bd8064a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a3b1dfa4c688a1d5462a504",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79f0f7668a59f1d4c16af349",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfcdc5f09b1e6b0f24f24440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3650ac01364fd62518bbbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4772b98c8efc917e6930d370",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84d487f67eab8f1fb546a962",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c7a94324071413467302c5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f544342d50d21fece20ff34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09067feb4c0bcbacd3f64e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fc7e09db768841fb7e6fe44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93b5afb094bb53ead2422728",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24e2c76e5a7c6a910761d0bf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 amending arts. 12/3 and 12/4 of the Act of 30 April 1999 (not archived; its commencement rests on the Justel annotation and the archived implementing decree of 24 October 2025)",
+        "Art. 30bis, par. 1 and par. 7 of the Act of 27 June 1969 (scope of the risk-sector works, not read for these records)"
+      ]
+    },
+    {
+      "propositionId": "lk-26eaf349-5ed5-4df7-9913-a49021a30ab2",
+      "inputSha256": "2832d0d7ff62b222b2dfd3c2d06ece38f2072ed111d67a7da8cc52f69ba1453a",
+      "outputSha256": "948be6200c66e1f6935fb2fddcd619051f23b18a6e11ba6254eb97d99db2807e",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "changeKind": "SUBSTANTIVE",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "SCOPE",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w7-c961-fin-a f1] The later version narrows the controller designation to 'de persoonsgegevens, vermeld in het derde lid' and adds 'elk'; the earlier version speaks of personal data processed in meeting the condition of the first to third paragraphs without 'elk'. The action text uses the earlier, broader object and the title applies 'each' to both versions.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "Add that in the later version the designation covers the personal data of the third paragraph and that 'each' ('elk') appears only in that version.",
+          "rootCause": "MISSING_CONTEXT",
+          "resolutionNote": "Confirmed in p-17de30dafa592b7fe1c5fd10: the later wording reads 'treden elk op als verwerkingsverantwoordelijken ... voor de verwerking van de persoonsgegevens, vermeld in het derde lid'. Action and actor now state that object and confine 'elk' to the later wording; the 2023 broader object is kept as historical.",
+          "resolutionEvidence": ["p-17de30dafa592b7fe1c5fd10", "p-ac4635f9c9cf11d58d29efa7"]
+        },
+        {
+          "id": "f2",
+          "code": "CURRENCY",
+          "severity": "MINOR",
+          "path": "/action",
+          "explanation": "[Opus run-lr5-opus-w7-c961-fin-b f1] The action follows the 2023 wording ('processing of personal data in the context of meeting the condition'). The June 2025 wording, which the archived implementing decree of 24 October 2025 applies from 1 January 2026, narrows the controller role to 'de persoonsgegevens, vermeld in het derde lid'. It also adds the principal and the direct contractor, and these should be labelled as current rather than 'future law'.",
+          "resolution": "RESOLVED",
+          "evidenceIds": ["e2"],
+          "proposedCorrection": "State the current wording (each of the principal, contractor, intermediate contractor and direct contractor or subcontractor acts as controller for the personal data referred to in the third paragraph), and keep the 2023 wording as historical.",
+          "rootCause": "STALE_VERSION",
+          "resolutionNote": "The wording applying from 1 January 2026 (archived decree of 24 October 2025) is now stated as current: each of the principal, contractor, intermediate contractor and direct contractor or subcontractor is controller for the personal data of the third paragraph; the 2023 wording is kept as historical.",
+          "resolutionEvidence": [
+            "p-93b5afb094bb53ead2422728",
+            "p-24e2c76e5a7c6a910761d0bf",
+            "p-17de30dafa592b7fe1c5fd10"
+          ]
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-086ec861b24246a8bd8064a6",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-ac4635f9c9cf11d58d29efa7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-8c702c801b37e52b62548619",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-17de30dafa592b7fe1c5fd10",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-5a3b1dfa4c688a1d5462a504",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-79f0f7668a59f1d4c16af349",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dfcdc5f09b1e6b0f24f24440",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-f3650ac01364fd62518bbbc8",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-4772b98c8efc917e6930d370",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-84d487f67eab8f1fb546a962",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-2c7a94324071413467302c5e",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5f544342d50d21fece20ff34",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b09067feb4c0bcbacd3f64e0",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9fc7e09db768841fb7e6fe44",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-93b5afb094bb53ead2422728",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-24e2c76e5a7c6a910761d0bf",
+          "outcome": "YIELDED_CLAIMS"
+        }
+      ],
+      "unreadSources": [
+        "Flemish decree of 27 June 2025 amending arts. 12/3 and 12/4 of the Act of 30 April 1999 (not archived; its commencement rests on the Justel annotation and the archived implementing decree of 24 October 2025)",
+        "Art. 30bis, par. 1 and par. 7 of the Act of 27 June 1969 (scope of the risk-sector works, not read for these records)"
+      ]
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "detail": "exit 0; version-status warnings only, none for the assigned propositions; new quotations re-verified inside their passages with the archive re-extraction"
+    }
+  ],
+  "effort": {
+    "toolCalls": 27
+  }
+}

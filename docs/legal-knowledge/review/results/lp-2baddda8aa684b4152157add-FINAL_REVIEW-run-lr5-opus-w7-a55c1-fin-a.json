@@ -1,0 +1,594 @@
+{
+  "schemaVersion": "1.1.0",
+  "protocolVersion": "1.1.0",
+  "policyVersion": "2.1.0",
+  "packageId": "lp-2baddda8aa684b4152157add",
+  "phase": "FINAL_REVIEW",
+  "actor": {
+    "role": "REVIEWER",
+    "family": "Opus",
+    "sessionId": "run-lr5-opus-w7-a55c1-fin-a",
+    "assignedBy": "run-lr5-orchestrator"
+  },
+  "baseCommit": "decd6be2cc3226171cb27fa208ab91a3a8a76efc",
+  "startedAt": "2026-12-16T00:41:43Z",
+  "completedAt": "2026-12-16T00:43:40Z",
+  "assigned": [
+    "lk-837a6265-21a0-47b9-bc21-6c8f508c5bed",
+    "lk-e6d42f63-9898-4129-a8eb-027323d5c810",
+    "lk-8ed815ac-ae29-4c9b-91b6-fb88d4a0cd97",
+    "lk-48877c17-fa55-471f-bbfa-3c541f2f693c",
+    "lk-09315409-b113-43c5-93b0-08f956935e67",
+    "lk-d327f658-515f-40f3-8f82-f7eba75946a6",
+    "lk-c7fe3326-293b-4ecb-ac18-7124884bcd87",
+    "lk-9bfe4e7e-988e-4fe4-8000-67202c2b2d08"
+  ],
+  "items": [
+    {
+      "propositionId": "lk-837a6265-21a0-47b9-bc21-6c8f508c5bed",
+      "inputSha256": "7e0d222c0a4846de82d53e18c0556ca079a6ebaec9c40dce8e7a8dbf99e2ece2",
+      "digestVersion": "2",
+      "disposition": "CORRECT",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "CURRENCY",
+          "severity": "MAJOR",
+          "path": "/limitations/0",
+          "explanation": "The currency limitation says it is unknown whether the annex 15 model may still be used for new PPP agreements after 1 January 2023, but the archived consolidation settles the point: art. 1.2, 103°, of the same decree (version 1541682, in force from 1 July 2026, one of the art. 1.2 passages p-e39156c5bd160310b87cdaa9 to p-caaf4e0e5196ed9239b7c8fa, JSON ArtikelVersies index 809) defines a PPS-overeenkomst as 'de overeenkomst die voor 1 januari 2020 gesloten is conform het als bijlage 15 bij dit besluit gevoegde model'. The record's scope (title, actor, limitation) therefore overstates possible applicability: the clause concerns only legacy four-party PPP agreements concluded before 1 January 2020 on the annex 15 model, and the remaining 'unknown' is answered by binding text in the archive.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e1"],
+          "proposedCorrection": "Add evidence quoting art. 1.2, 103° (version 1541682, from 1 July 2026) and restrict the actor and title to the private partner under a four-party PPP agreement concluded before 1 January 2020 on the annex 15 model; replace the 'unknown' sentence with that definition, keep the note that art. 5.7 and Book 5, Part 1, Title 2 are repealed from 1 January 2023, and state that no new agreements fall under this definition. Earlier versions of art. 1.2 are not in the archive, so say whether the pre-2020 limit applied before 1 July 2026 is not verified.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-7a4324e9ea3f96e805f2346b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-674cc16749106a1a0060cca7",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-93568c9ec5da83c77d1a5a7f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-526277255a9ba11ce1360c0b",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-5b117551270db96968a55a15",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-03fb812d7c3bd2dc5881d35e",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Besluit van de Vlaamse Regering van 10 november 2022 (amending decree, not archived)",
+        "Act of 31 May 2017 on ten-year liability insurance (archived as ten-year-liability-insurance-act-2017, not needed for this clause)"
+      ],
+      "attestation": {
+        "propositionSha256": "7e0d222c0a4846de82d53e18c0556ca079a6ebaec9c40dce8e7a8dbf99e2ece2",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "Annex 15 is a model contract for building social rental housing whose insurance clause binds a private partner (often a construction group) under a concluded legacy PPP agreement; relevance is narrow because the definition limits it to agreements concluded before 1 January 2020.",
+        "blind": true
+      },
+      "notes": "Clause II.8.6 wording, actor and timing match the archived annex 15 text; atomicity acceptable (one insurance article, one actor). Blocking: art. 1.2, 103° of the same decree limits PPS-overeenkomsten to agreements concluded before 1 January 2020, which the record leaves as unknown."
+    },
+    {
+      "propositionId": "lk-e6d42f63-9898-4129-a8eb-027323d5c810",
+      "inputSha256": "a248ef8664c93686e249a3558eb80c468dea4a1bba3d0cb50175c6cbf5d70b9e",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6ac752381d367e4d1758e586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-29430db3af518c9d0eac314f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-0e5f071143413d5bab11dd3c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-2a6a66654b2fb17346c311c4",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-73e1f26d0f74ff0a6fa278f1",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-913582ad73edc7068a58df87",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-98ea541b78c87535fe7feb41",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a55c4862af794d7cd3465a5f",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-213c0f4ea796eb2858055ada",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18143fe42df5f27ac2187dfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a3d7c7fdb10138a76c7fa19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3743f1c103f2d0f3757c0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35878eea666dbbce4cb2c91c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fffe1ce6deb50b0dcffc19b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b139e47e12f4d02ff2a0565",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1160e2fd644a56b26da58294",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "a248ef8664c93686e249a3558eb80c468dea4a1bba3d0cb50175c6cbf5d70b9e",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company acting as seller or contractor under a Breyne Act art. 1 contract for a dwelling, outside the art. 2 exclusions, is directly concerned.",
+        "blind": true
+      },
+      "notes": "Art. 9 wording, art. 1 scope, art. 2 exclusions, art. 13 unwritten-clause rule and art. 14/6 fines verified; Act of 22 July 2026 arts. 41-42 amend only arts. 5 and 6 (checked in the archived act)."
+    },
+    {
+      "propositionId": "lk-8ed815ac-ae29-4c9b-91b6-fb88d4a0cd97",
+      "inputSha256": "59f07355b2578a1649368c4d7c0a500b6e3bc7e07ec7c427337425115949438a",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [
+        {
+          "id": "f1",
+          "code": "GRAPH",
+          "severity": "MINOR",
+          "path": "/limitations/0",
+          "explanation": "The limitation says it was not established whether a breach of royal decree art. 2 § 1 attracts Breyne Act art. 13, second paragraph, or art. 14/6. Both provisions expressly cover royal decrees implementing art. 7 ('koninklijke besluiten genomen in uitvoering van deze artikelen'; 'of de uitvoeringsbesluiten ervan'), and art. 7, g) with its last-but-one paragraph is the basis for the minimum acceptance conditions, so the archived text points to those consequences.",
+          "resolution": "OPEN",
+          "evidenceIds": ["e4"],
+          "proposedCorrection": "State that art. 13, second paragraph (nullity invocable by the buyer or principal) and art. 14/6, first paragraph (fines) refer to decrees implementing art. 7, on which art. 2 § 1 rests, while leaving their application in a given case to the company's advisor.",
+          "rootCause": "MISSING_CONTEXT"
+        }
+      ],
+      "passages": [
+        {
+          "passageId": "p-6773ce067ac301f9c31860bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8b8036ab7b68bba8070ad1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78828b49887d5a6ae1fe3779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-1cc5e41917dfb4da8ba2740f",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-f94fe6b290f994a59390da77",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-6ac752381d367e4d1758e586",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18143fe42df5f27ac2187dfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a3d7c7fdb10138a76c7fa19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3743f1c103f2d0f3757c0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35878eea666dbbce4cb2c91c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fffe1ce6deb50b0dcffc19b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b139e47e12f4d02ff2a0565",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1160e2fd644a56b26da58294",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "59f07355b2578a1649368c4d7c0a500b6e3bc7e07ec7c427337425115949438a",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company acting as seller or contractor under a Breyne Act art. 1 contract for a dwelling, outside the art. 2 exclusions, is directly concerned.",
+        "blind": true
+      },
+      "notes": "Written contradictory deed as sole proof of provisional and final acceptance verified against RD art. 2 § 1; presumptions of § 2 kept as separate records; entry into force 1 January 1972."
+    },
+    {
+      "propositionId": "lk-48877c17-fa55-471f-bbfa-3c541f2f693c",
+      "inputSha256": "ec51df8b027aed54101f27bfc58ac436af93f62fdfc2a5422f002720b55894ee",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6773ce067ac301f9c31860bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8b8036ab7b68bba8070ad1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78828b49887d5a6ae1fe3779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18143fe42df5f27ac2187dfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a3d7c7fdb10138a76c7fa19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3743f1c103f2d0f3757c0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35878eea666dbbce4cb2c91c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fffe1ce6deb50b0dcffc19b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b139e47e12f4d02ff2a0565",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1160e2fd644a56b26da58294",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "ec51df8b027aed54101f27bfc58ac436af93f62fdfc2a5422f002720b55894ee",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company acting as seller or contractor under a Breyne Act art. 1 contract for a dwelling, outside the art. 2 exclusions, is directly concerned.",
+        "blind": true
+      },
+      "notes": "RD art. 2 § 1, third paragraph verified: refusal with reasons by registered letter to the seller or contractor; no time limit stated."
+    },
+    {
+      "propositionId": "lk-09315409-b113-43c5-93b0-08f956935e67",
+      "inputSha256": "12f90e779f88a6d7cc3aeabd873e999f3195377b451214cccd52877990cc561d",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6773ce067ac301f9c31860bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8b8036ab7b68bba8070ad1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78828b49887d5a6ae1fe3779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18143fe42df5f27ac2187dfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a3d7c7fdb10138a76c7fa19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3743f1c103f2d0f3757c0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35878eea666dbbce4cb2c91c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fffe1ce6deb50b0dcffc19b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b139e47e12f4d02ff2a0565",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1160e2fd644a56b26da58294",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8ed815ac-ae29-4c9b-91b6-fb88d4a0cd97": "59f07355b2578a1649368c4d7c0a500b6e3bc7e07ec7c427337425115949438a"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "12f90e779f88a6d7cc3aeabd873e999f3195377b451214cccd52877990cc561d",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company acting as seller or contractor under a Breyne Act art. 1 contract for a dwelling, outside the art. 2 exclusions, is directly concerned.",
+        "blind": true
+      },
+      "notes": "RD art. 2 § 2, first sentence (inserted by RD 21 September 1993, in force 1 October 1993) verified; rebuttable presumption limited to provisional acceptance."
+    },
+    {
+      "propositionId": "lk-d327f658-515f-40f3-8f82-f7eba75946a6",
+      "inputSha256": "8b4329a8934afc7fa7a30ccdc911ab696df26716c347dc24139c260f10797668",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6773ce067ac301f9c31860bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8b8036ab7b68bba8070ad1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78828b49887d5a6ae1fe3779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18143fe42df5f27ac2187dfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a3d7c7fdb10138a76c7fa19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3743f1c103f2d0f3757c0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35878eea666dbbce4cb2c91c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fffe1ce6deb50b0dcffc19b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b139e47e12f4d02ff2a0565",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1160e2fd644a56b26da58294",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8ed815ac-ae29-4c9b-91b6-fb88d4a0cd97": "59f07355b2578a1649368c4d7c0a500b6e3bc7e07ec7c427337425115949438a"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "8b4329a8934afc7fa7a30ccdc911ab696df26716c347dc24139c260f10797668",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company acting as seller or contractor under a Breyne Act art. 1 contract for a dwelling, outside the art. 2 exclusions, is directly concerned.",
+        "blind": true
+      },
+      "notes": "RD art. 2 § 2, second and third sentences verified, including the exclusion for common parts and the cumulative conditions (ignored written request and non-appearance after bailiff's summons)."
+    },
+    {
+      "propositionId": "lk-c7fe3326-293b-4ecb-ac18-7124884bcd87",
+      "inputSha256": "939a7a7eb555898f9c8a9fdf76de785f5683183d7d06c3517a7aedeaa33a90f8",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-6773ce067ac301f9c31860bc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-b8b8036ab7b68bba8070ad1e",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-78828b49887d5a6ae1fe3779",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-18143fe42df5f27ac2187dfc",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-6a3d7c7fdb10138a76c7fa19",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c3743f1c103f2d0f3757c0c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-35878eea666dbbce4cb2c91c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fffe1ce6deb50b0dcffc19b5",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-3b139e47e12f4d02ff2a0565",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1160e2fd644a56b26da58294",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "dependencyDigests": {
+        "lk-8ed815ac-ae29-4c9b-91b6-fb88d4a0cd97": "59f07355b2578a1649368c4d7c0a500b6e3bc7e07ec7c427337425115949438a"
+      },
+      "unreadSources": [],
+      "attestation": {
+        "propositionSha256": "939a7a7eb555898f9c8a9fdf76de785f5683183d7d06c3517a7aedeaa33a90f8",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company acting as seller or contractor under a Breyne Act art. 1 contract for a dwelling, outside the art. 2 exclusions, is directly concerned.",
+        "blind": true
+      },
+      "notes": "RD art. 2 § 3, second sentence verified; court decides for the absent co-owner after a reasonable period set by bailiff's writ."
+    },
+    {
+      "propositionId": "lk-9bfe4e7e-988e-4fe4-8000-67202c2b2d08",
+      "inputSha256": "3679d7eeb8022ae3ab2a51ea7fb698b7f2ee63e3691ba13997bbc2ed3c91393c",
+      "digestVersion": "2",
+      "disposition": "PASS",
+      "findings": [],
+      "passages": [
+        {
+          "passageId": "p-70697d083d4a9c116082506a",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-c893744171e5782bdb819d14",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-1f7017abbd18c125a0c5a22c",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-7c49996d36bcd2c6bee63f4d",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-dcd339282cd53a018258d208",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-a04e18598b0c42384496a347",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-9b8a1f94c3eaeebbcd536811",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-bb5ccf567c763a8aab1a16c3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-24d3860568eda151a45c8b84",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-0009584c04967a8b5aef8a0b",
+          "outcome": "YIELDED_CLAIMS"
+        },
+        {
+          "passageId": "p-c8ab0e063341233e5b6b1bb3",
+          "outcome": "CONTEXT_ONLY"
+        },
+        {
+          "passageId": "p-fcd5c2bfc2171c724c4cd30a",
+          "outcome": "CONTEXT_ONLY"
+        }
+      ],
+      "unreadSources": [
+        "Implementing royal decrees under art. 2, 4° (exclusion of professions), not checked"
+      ],
+      "attestation": {
+        "propositionSha256": "3679d7eeb8022ae3ab2a51ea7fb698b7f2ee63e3691ba13997bbc2ed3c91393c",
+        "policyVersion": "2.1.0",
+        "evidenceRead": true,
+        "contextRead": true,
+        "applicability": "CONFIRMED",
+        "applicabilityBasis": "A Belgian construction company employing an architect, surveyor-expert, safety and health coordinator or other construction service provider for third-party intellectual services on Belgian immovable works is the employer addressed.",
+        "blind": true
+      },
+      "notes": "Art. 3 third paragraph, art. 2 definitions with the own-account exclusion, art. 8 global policy, art. 9 public-official exception, arts. 32-33 transition verified; Act of 22 July 2026 art. 40 changes only the first paragraph's reference."
+    }
+  ],
+  "blocked": [],
+  "checks": [
+    {
+      "command": "python3 scripts/legal-review.py check --blind",
+      "result": "PASS",
+      "kind": "EVIDENCE",
+      "seconds": 11.0,
+      "detail": "run once by the orchestrator at decd6be2cc3226171cb27fa208ab91a3a8a76efc for the wave"
+    },
+    {
+      "command": "python3 scripts/legal-factory.py graph",
+      "result": "PASS",
+      "kind": "GRAPH",
+      "seconds": 3.2,
+      "detail": "run once by the orchestrator at decd6be2cc3226171cb27fa208ab91a3a8a76efc for the wave"
+    }
+  ],
+  "effort": {
+    "toolCalls": 38
+  }
+}

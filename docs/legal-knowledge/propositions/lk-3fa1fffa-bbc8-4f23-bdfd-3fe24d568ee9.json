@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "id": "lk-3fa1fffa-bbc8-4f23-bdfd-3fe24d568ee9",
   "kind": "definition",
   "title": "A qualified electronic registered delivery service is deemed to meet a statutory registered-mail requirement and a qualified electronic timestamp a dating requirement; a timestamp provider may not claim to give a certain date (Code of Economic Law art. XII.25 §§ 7, 8 and 10)",
@@ -113,6 +113,7 @@
     "Source: Code of Economic Law of 28 February 2013 (economic-law-code-2013), Justel consolidated Dutch text as archived. The archive carries amendments up to at least the law of 20 July 2026 (in force 20 November 2026). The passages have no version ID and the registry records no effective dates, so force on the research date (8 December 2026) and any later amendment were not verified against the Belgian Official Gazette.",
     "The extracted text replaces accented characters, degree signs and the section sign with a replacement character; quotes are cut to avoid those characters, so some quotes stop mid-sentence. Read the original article before relying on the wording.",
     "Special rules for registered letters in employment law (for example notice of dismissal) or for formal notices may exclude or condition electronic delivery and were not read. Flie's own server timestamps are not qualified electronic timestamps and do not benefit from § 8; this is an interpretation.",
+    "LR5 improvement 2026-12-16 (Opus, run-lr5-opus-w7-1b18-imp, after blind initial reviews run-lr5-opus-w7-1b18-a and -b): split into lk-915b9a29-fc5d-496f-be8b-41e91ecd64cb (§ 7), lk-1e44cc45-ae81-443a-a63f-a6736219e0ed (§ 8) and lk-021ef13b-97e9-41c3-a37f-50087e3afef3 (§ 10 with the art. XV.123 sanction); this record keeps its text and history.",
     "Research proposition reviewed by Fable against the saved texts, not validated; empty arrays do not establish the absence of further conditions or exceptions. Not legal advice and no executable rule."
   ],
   "secondOpinions": [
@@ -123,14 +124,14 @@
       "report": "docs/legal-knowledge/research-results/p1-051-055-review.md"
     }
   ],
-  "review": {
-    "decision": "RESEARCH_REVIEWED",
-    "reviewer": "Fable",
-    "reviewedOn": "2026-12-09",
-    "registerId": "REG-50f8ba6a-1828-4cd3-b829-393a2fc28e1d",
-    "propositionSha256": "09732dfd5d14dabb18d7b31e5a6a26cf9fa854458ade843acf699ee53d9a1e1d",
-    "originalChecked": true,
-    "applicabilityChecked": true,
-    "notes": "Reviewed by Fable against the saved texts: read art. XII.25 in full with its amendment notes; the presumptions of §§ 7 and 8, their reservation, the ban of § 10 and the undetermined commencement of the added sentences match. It applies to a company that must send registered mail or date documents and uses electronic trust services."
+  "review": null,
+  "lifecycle": {
+    "state": "SPLIT",
+    "reason": "Compound record joining three independently amendable rules of art. XII.25: § 7 (registered-mail deeming), § 8 (dating deeming) and § 10 (a prohibition addressed to timestamp providers, filed as an exception); two blind Opus initial reviews (run-lr5-opus-w7-1b18-a and -b, package lp-1b18d5372212e535e9a58d02) asked for a split. Original meaning and history are kept.",
+    "successorIds": [
+      "lk-915b9a29-fc5d-496f-be8b-41e91ecd64cb",
+      "lk-1e44cc45-ae81-443a-a63f-a6736219e0ed",
+      "lk-021ef13b-97e9-41c3-a37f-50087e3afef3"
+    ]
   }
 }
